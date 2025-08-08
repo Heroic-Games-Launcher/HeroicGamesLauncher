@@ -332,6 +332,9 @@ export const initGamepad = () => {
   isPolling = controllers.length > 0
   if (isPolling) requestAnimationFrame(updateStatus)
 
+  let inputsEnabled = true
+  window.api.gamepad.setInputsEnabled((e, val) => (inputsEnabled = val))
+
   void updateGamepadActions()
 
   // check if an action should be triggered
@@ -343,7 +346,7 @@ export const initGamepad = () => {
     if (!actions) return
     if (isControllerNavDisabled() || gamepadPassthrough) return
 
-    if (!document.hasFocus()) {
+    if (!inputsEnabled) {
       // ignore gamepad events if Heroic is not the focused app
       //
       // the browser still detects the gamepad interactions even

@@ -559,6 +559,7 @@ interface FrontendMessages {
     >
   ) => void
   itchioOAuthCallback: (url: string) => void
+  'gamepad.setInputsEnabled': (enabled: boolean) => void
 
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void
