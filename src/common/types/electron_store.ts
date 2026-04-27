@@ -56,6 +56,7 @@ export interface StoreStructure {
     'window-props': WindowProps
     settings: AppSettings
     skipVcRuntime: boolean
+    consoleModeSounds: boolean
   }
   wineDownloaderInfoStore: {
     'wine-releases': WineVersionInfo[]
