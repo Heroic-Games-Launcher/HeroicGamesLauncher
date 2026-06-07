@@ -93,6 +93,7 @@ export interface LibraryManager {
   getBackupPaths: () => RunnerBackupPaths
   getGame: (id: string) => Game
   refresh: () => Promise<ExecResult | null>
+  refreshLocal?: () => Promise<void>
   getGameInfo: (appName: string, forceReload?: boolean) => GameInfo | undefined
   getInstallInfo: (
     appName: string,
