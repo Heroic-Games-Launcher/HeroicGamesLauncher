@@ -13,7 +13,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y gnupg libarchive-tools libopenjp2-tools rpm
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: ./.github/actions/install-deps
       - name: Check RPM signing key
         if: startsWith(github.ref, 'refs/tags/')
