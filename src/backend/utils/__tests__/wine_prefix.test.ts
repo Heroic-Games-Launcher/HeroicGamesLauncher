@@ -1,7 +1,11 @@
 import { mkdtempSync, rmSync, writeFileSync } from 'graceful-fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
-import { getWinePrefixRoot, isRegistryStringSet } from '../wine_prefix'
+import {
+  chainWineCommands,
+  getWinePrefixRoot,
+  isRegistryStringSet
+} from '../wine_prefix'
 import { WineInstallation } from 'common/types'
 
 jest.mock('../../logger')
@@ -125,5 +129,36 @@ describe('isRegistryStringSet', () => {
     await expect(
       isRegistryStringSet(join(dir, 'missing.reg'), key, 'client', data)
     ).resolves.toBe(false)
+  })
+})
+
+describe('chainWineCommands', () => {
+  test('leaves a single command untouched', () => {
+    expect(chainWineCommands([['reg', 'add', 'HKLM\\Key']])).toEqual([
+      'reg',
+      'add',
+      'HKLM\\Key'
+    ])
+  })
+
+  test('joins several commands with & under one cmd /c', () => {
+    expect(
+      chainWineCommands([
+        ['sc', 'create', 'Service'],
+        ['reg', 'add', 'HKLM\\Key', '/d', 'C:\\Program Files\\App']
+      ])
+    ).toEqual([
+      'cmd',
+      '/c',
+      'sc',
+      'create',
+      'Service',
+      '&',
+      'reg',
+      'add',
+      'HKLM\\Key',
+      '/d',
+      'C:\\Program Files\\App'
+    ])
   })
 })

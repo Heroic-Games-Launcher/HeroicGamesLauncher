@@ -24,6 +24,17 @@ export function getWinePrefixRoot({
 }
 
 /**
+ * Joins several Wine commands into one `cmd /c` invocation, so they all run
+ * in a single Wine boot instead of one boot each
+ */
+export function chainWineCommands(commands: string[][]): string[] {
+  if (commands.length === 1) {
+    return commands[0]
+  }
+  return ['cmd', '/c', ...commands.flatMap((c, i) => (i ? ['&', ...c] : c))]
+}
+
+/**
  * Escapes a string the way Wine writes it into a `.reg` file
  */
 function escapeRegString(str: string): string {
