@@ -621,6 +621,7 @@ export default React.memo(function Library(): JSX.Element {
     gog.library,
     amazon.library,
     zoom.library,
+    itchio.library,
     steam.library,
     steam.enabled,
     sideloadedLibrary,

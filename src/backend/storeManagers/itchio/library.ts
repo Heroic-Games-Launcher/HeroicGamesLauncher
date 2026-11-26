@@ -31,6 +31,7 @@ import {
 } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { sendFrontendMessage } from 'backend/ipc'
 
 import { getClient } from './butlerd'
 import { configStore, installStore, libraryStore } from './electronStores'
@@ -466,6 +467,17 @@ function pickUploadForPlatform(
   return uploads.slice().sort((a, b) => b.size - a.size)[0]
 }
 
+function markGameAsOwned(gameId: number): void {
+  const appName = `itchio-${gameId}`
+  const info = inMemoryLibrary.get(appName)
+  if (!info) return
+  info.itchio_source = 'owned'
+  info.itchio_status = 'owned'
+  info.installable = true
+  libraryStore.set('library', Array.from(inMemoryLibrary.values()))
+  sendFrontendMessage('pushGameToLibrary', info)
+}
+
 // Paid uploads stay hidden until the bundle's key is claimed; this claims it.
 async function fetchBundleOwnedUpload(
   client: ButlerdClient,
@@ -494,6 +506,7 @@ async function fetchBundleOwnedUpload(
     'Install.GetUploads',
     { gameId, profileId }
   )
+  markGameAsOwned(gameId)
   const uploads = [
     ...(result.uploads ?? []),
     ...(result.incompatibleUploads ?? [])

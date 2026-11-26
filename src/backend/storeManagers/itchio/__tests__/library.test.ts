@@ -1,5 +1,6 @@
 import type { GameInfo } from 'common/types'
 import type { ItchioGame } from 'common/types/itchio'
+import { sendFrontendMessage } from 'backend/ipc'
 
 import ItchioLibraryManager, { addGameToCatalog } from '../library'
 
@@ -29,6 +30,7 @@ jest.mock('../constants', () => ({
   butlerDbPath: '/tmp/itchio/butler.db',
   itchioStoreConfigPath: '/tmp/itchio/config.json'
 }))
+jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('backend/logger', () => ({
   logInfo: jest.fn(),
   logDebug: jest.fn(),
@@ -310,6 +312,15 @@ describe('itch.io install info', () => {
       winUpload
     )
     expect(methods).toContain('Install.GetUploads')
+    expect(sendFrontendMessage).toHaveBeenCalledWith(
+      'pushGameToLibrary',
+      expect.objectContaining({
+        app_name: 'itchio-20',
+        itchio_source: 'owned',
+        itchio_status: 'owned',
+        installable: true
+      })
+    )
   })
 
   it('does not claim anything when the uploads are already listed', async () => {
@@ -333,5 +344,6 @@ describe('itch.io install info', () => {
     )
     expect(methods).not.toContain('Install.GetUploads')
     expect(methods).not.toContain('Fetch.GameOwnership')
+    expect(sendFrontendMessage).not.toHaveBeenCalled()
   })
 })
