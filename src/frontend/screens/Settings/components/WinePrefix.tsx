@@ -14,6 +14,10 @@ const WinePrefix = () => {
   const wineVersion = getSetting('wineVersion', defaultWineVersion)
 
   const isWin = platform === 'win32'
+  const isMacWindowsSteam =
+    runner === 'steam' &&
+    platform === 'darwin' &&
+    gameInfo?.install?.platform === 'windows'
 
   const [sharedWinePrefix] = useSetting('sharedWinePrefix', '')
   const [winePrefix, setWinePrefix] = useSetting('winePrefix', sharedWinePrefix)
@@ -24,7 +28,7 @@ const WinePrefix = () => {
   }
 
   // Empty: Steam's compatdata folder
-  if (runner === 'steam') {
+  if (runner === 'steam' && !isMacWindowsSteam) {
     const compatdata = steamCompatdataPrefix(
       gameInfo?.install.install_path,
       gameInfo?.app_name

@@ -104,22 +104,38 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const [disableUMU] = useSetting('disableUMU', false)
   const [nativeFromApi, setIsNative] = useState(false)
   const isLinux = platform === 'linux'
-  const steamTargets = useSteamLaunchTargets(appName, gameInfo, isLinux)
+  const isWin = platform === 'win32'
+  const isMac = platform === 'darwin'
+  const steamTargets = useSteamLaunchTargets(
+    appName,
+    gameInfo,
+    isLinux || isMac
+  )
+  // Windows Steam games run through Wine on macOS, not through Aurelia
+  const isMacWindowsSteam =
+    gameInfo?.runner === 'steam' &&
+    isMac &&
+    gameInfo?.install?.platform === 'windows'
   // Steam: follows the chosen game version
   const steamPlatform = steamTargets.platform
-  const isNative = steamPlatform ? steamPlatform === 'linux' : nativeFromApi
+  const isNative =
+    isMac && gameInfo?.runner === 'steam'
+      ? !isMacWindowsSteam
+      : steamPlatform
+        ? steamPlatform === 'linux'
+        : nativeFromApi
   // Hide card when both rows hide
   const showSteamCard =
     gameInfo?.runner === 'steam' &&
     !isDefault &&
-    (isLinux || steamTargets.targets.length > 1)
-  const isWin = platform === 'win32'
-  const isMac = platform === 'darwin'
+    (isLinux || (isMac && steamTargets.targets.length > 1))
   const isCrossover = wineVersion?.type === 'crossover'
   const showCloudSavesTab =
     gameInfo?.runner === 'gog' ||
     gameInfo?.runner === 'legendary' ||
-    (gameInfo?.runner === 'steam' && gameInfo.is_installed)
+    (gameInfo?.runner === 'steam' &&
+      gameInfo.is_installed &&
+      !isMacWindowsSteam)
   const isBrowserGame = gameInfo?.install.platform === 'Browser'
   const isSideloaded = gameInfo?.runner === 'sideload'
   // Steam uses Modify installation instead

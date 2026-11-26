@@ -1,7 +1,8 @@
-import { existsSync } from 'graceful-fs'
-import { dirname, normalize } from 'path'
+import { existsSync, mkdirSync, writeFileSync } from 'graceful-fs'
+import { dirname, join, normalize } from 'path'
 import { dialog } from 'electron'
 import { t } from 'i18next'
+import { split as splitArgs } from 'shlex'
 import { GameConfig } from '../../game_config'
 import {
   ExtraInfo,
@@ -29,15 +30,26 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { sendGameStatusUpdate } from 'backend/utils'
+import { sendGameStatusUpdate, shutdownWine } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
-import { isLinux } from 'backend/constants/environment'
+import { isLinux, isMac } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
 import { isOnline } from 'backend/online_monitor'
-import { launchCleanup, prepareLaunch, setupWrappers } from 'backend/launcher'
+import {
+  launchCleanup,
+  prepareLaunch,
+  prepareWineLaunch,
+  runWineCommand,
+  setupWrappers,
+  setupWrapperEnvVars
+} from 'backend/launcher'
 import { removeQuoteIfNecessary } from 'backend/utils'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
-import { aureliaPrefixArgs, buildAureliaLaunchOptions } from './launch_options'
+import {
+  aureliaPrefixArgs,
+  buildAureliaLaunchOptions,
+  parseSteamLaunchLine
+} from './launch_options'
 import { userHome } from 'backend/constants/paths'
 import { syncDirectionFromArg } from './sync_args'
 import { configStore, extraInfoStore } from './electronStores'
@@ -85,6 +97,8 @@ import type {
   AureliaAchievementsResponse,
   AureliaCloudConflict,
   AureliaCloudSyncResponse,
+  AureliaLaunchOption,
+  AureliaLaunchOptionsResponse,
   AureliaLaunchTarget,
   AureliaLaunchTargetsResponse,
   AureliaMoveResult
@@ -401,7 +415,10 @@ export default class SteamGame implements Game {
     if (!isLinux || !(await aureliaPinsPlatform())) return target.flags
     const selected = configStore.get('steamLaunchTarget', {})[this.id]
     // Automatic: Aurelia picks, nothing enforced
-    const pinned = selected === target.id ? target.platform : undefined
+    const pinned =
+      selected === target.id && target.platform !== 'macos'
+        ? target.platform
+        : undefined
     const { failure } = await this.setPinnedPlatform(pinned, logWriter)
     if (failure) {
       await logWriter.logWarning(`Platform not enforced: ${failure}`)
@@ -555,6 +572,190 @@ export default class SteamGame implements Game {
       return undefined
     }
     return id
+  }
+
+  /**
+   * The Windows launch entry Heroic should start for a macOS Wine launch.
+   */
+  private async fetchWindowsLaunchEntry(
+    launchArguments: LaunchOption | undefined,
+    logWriter: LogWriter
+  ): Promise<AureliaLaunchOption | undefined> {
+    let response: AureliaLaunchOptionsResponse
+    try {
+      response = await runAurelia<AureliaLaunchOptionsResponse>([
+        'launch-options',
+        this.id
+      ])
+    } catch (error) {
+      await logWriter.logWarning(
+        `Could not list Windows launch options: ${describeError(error)}`
+      )
+      return undefined
+    }
+    const options = (response.launch_options ?? []).filter(
+      (option) =>
+        option.executable &&
+        (!option.oslist ||
+          option.oslist
+            .toLowerCase()
+            .split(',')
+            .some((os) => os.trim() === 'windows'))
+    )
+    if (!options.length) {
+      await logWriter.logWarning('No Windows launch options found')
+      return undefined
+    }
+
+    const selectedId =
+      launchArguments &&
+      launchArguments.type !== 'dlc' &&
+      launchArguments.type !== 'altExe'
+        ? launchArguments.steamLaunchId
+        : undefined
+    if (selectedId) {
+      const selected = options.find((option) => option.id === selectedId)
+      if (selected) return selected
+      await logWriter.logWarning(
+        `Launch option ${selectedId} is not a Windows launch option, using the default`
+      )
+    }
+    return options.find((option) => option.id === '0') ?? options[0]
+  }
+
+  /**
+   * Starts a Windows Steam build through Heroic's Wine settings on macOS.
+   */
+  private async launchWindowsGameOnMac(
+    gameInfo: GameInfo,
+    gameSettings: GameSettings,
+    launchArguments: LaunchOption | undefined,
+    wrappers: string[],
+    logWriter: LogWriter
+  ): Promise<boolean> {
+    const installPath = gameInfo.install.install_path
+    if (!installPath) {
+      return false
+    }
+
+    const entry = await this.fetchWindowsLaunchEntry(launchArguments, logWriter)
+    if (!entry?.executable) {
+      showDialogBoxModalAuto({
+        title: t('box.error.launchAborted', 'Launch aborted'),
+        message: t(
+          'box.error.steam.no-windows-build',
+          'This Steam game has no Windows launch entry to start.'
+        ),
+        type: 'ERROR'
+      })
+      return false
+    }
+
+    const overrideExe =
+      gameSettings.targetExe ||
+      (launchArguments?.type === 'altExe'
+        ? launchArguments.executable
+        : undefined)
+    const executable =
+      overrideExe ?? this.installRelativePath(installPath, entry.executable)
+    const workingDir = entry.working_dir?.trim()
+      ? this.installRelativePath(installPath, entry.working_dir)
+      : installPath
+
+    if (!existsSync(executable)) {
+      await logWriter.logError(`Executable not found: ${executable}`)
+      showDialogBoxModalAuto({
+        title: t('box.error.launchAborted', 'Launch aborted'),
+        message: t(
+          'box.error.steam.exe-not-found',
+          'The game executable was not found at {{path}}',
+          { path: executable }
+        ),
+        type: 'ERROR'
+      })
+      return false
+    }
+
+    if (!existsSync(workingDir)) {
+      mkdirSync(workingDir, { recursive: true })
+    }
+
+    const args = splitArgs(entry.arguments ?? '')
+    const launchWrappers = [...wrappers]
+    const envOptions = (gameSettings.enviromentOptions ?? []).map((entry) => ({
+      ...entry
+    }))
+    const setEnv = (name: string, value: string) => {
+      const existing = envOptions.find((option) => option.key === name)
+      if (existing) {
+        existing.value = value
+      } else {
+        envOptions.push({ key: name, value })
+      }
+    }
+
+    const launcherArgs = gameSettings.launcherArgs?.trim()
+    if (launcherArgs?.includes('%command%')) {
+      const steamLine = parseSteamLaunchLine(launcherArgs)
+      for (const [name, value] of steamLine?.env ?? []) {
+        setEnv(name, value)
+      }
+      launchWrappers.push(...(steamLine?.wrappers ?? []))
+      args.push(...(steamLine?.args ?? []))
+    } else if (launcherArgs) {
+      args.push(...splitArgs(launcherArgs))
+    }
+
+    setEnv('SteamAppId', this.id)
+    setEnv('SteamGameId', this.id)
+    const steamDlls =
+      'steamclient=n;steamclient64=n;steam_api=n;steam_api64=n;vstdlib_s=n;tier0_s=n'
+    const dllOverrides = envOptions.find(
+      (option) => option.key.toLowerCase() === 'winedlloverrides'
+    )
+    if (dllOverrides) {
+      dllOverrides.value = [dllOverrides.value, steamDlls]
+        .filter(Boolean)
+        .join(';')
+    } else {
+      envOptions.push({ key: 'WINEDLLOVERRIDES', value: steamDlls })
+    }
+
+    const appIdFile = join(workingDir, 'steam_appid.txt')
+    if (!existsSync(appIdFile)) {
+      try {
+        writeFileSync(appIdFile, this.id)
+      } catch (error) {
+        logWarning(
+          [`Could not write ${appIdFile}`, describeError(error)],
+          LogPrefix.Steam
+        )
+      }
+    }
+
+    await logWriter.logInfo(`Executable: ${executable}`)
+    await logWriter.logInfo(`Working directory: ${workingDir}`)
+    if (args.length)
+      await logWriter.logInfo(`Game arguments: ${args.join(' ')}`)
+
+    const { code } = await runWineCommand({
+      commandParts: [executable, ...args],
+      gameSettings: { ...gameSettings, enviromentOptions: envOptions },
+      wait: true,
+      protonVerb: 'waitforexitandrun',
+      gameInstallPath: installPath,
+      startFolder: workingDir,
+      options: {
+        env: setupWrapperEnvVars({ appName: this.id, appRunner: 'steam' }),
+        wrappers: launchWrappers,
+        logWriters: [logWriter],
+        logMessagePrefix: `Launching ${gameInfo.title}`
+      }
+    })
+    if (code) {
+      await logWriter.logWarning(`Game exited with code ${code}`)
+    }
+    return true
   }
 
   async getExtraInfo(lang = 'en-US'): Promise<ExtraInfo> {
@@ -904,7 +1105,17 @@ export default class SteamGame implements Game {
   // TODO: Add Heroic handler to Aurelia
   // Currently Aurelia handles Proton layer
   isNative(): boolean {
-    return true
+    return !this.isMacWindowsBuild()
+  }
+
+  private isMacWindowsBuild(): boolean {
+    return isMac && this.getGameInfo().install.platform === 'windows'
+  }
+
+  private installRelativePath(installPath: string, relative: string): string {
+    const cleaned = relative.trim().replace(/^[/\\]+/, '')
+    if (!cleaned) return installPath
+    return join(installPath, ...cleaned.split(/[/\\]+/).filter(Boolean))
   }
 
   async addShortcuts(fromMenu?: boolean): Promise<void> {
@@ -1344,11 +1555,18 @@ export default class SteamGame implements Game {
       return false
     }
 
+    const isMacWindows = isMac && gameInfo.install.platform === 'windows'
     logInfo(
-      `Launching ${gameInfo.title} (${this.id}) through Aurelia`,
+      `Launching ${gameInfo.title} (${this.id}) through ${
+        isMacWindows ? 'Wine on macOS' : 'Aurelia'
+      }`,
       LogPrefix.Steam
     )
-    await logWriter.logInfo(`Launching ${gameInfo.title} through Aurelia`)
+    await logWriter.logInfo(
+      `Launching ${gameInfo.title} through ${
+        isMacWindows ? 'Wine on macOS' : 'Aurelia'
+      }`
+    )
 
     await this.applyPendingDlcChanges()
 
@@ -1358,7 +1576,7 @@ export default class SteamGame implements Game {
       { ...gameSettings, steamRuntime: false },
       logWriter,
       gameInfo,
-      true
+      !isMacWindows
     )
     if (!prep.success) {
       await logWriter.logError(['Launch aborted:', prep.failureReason])
@@ -1370,29 +1588,50 @@ export default class SteamGame implements Game {
       })
       return false
     }
-    await this.applyLaunchOptions(
+    const wrappers = setupWrappers(
       gameSettings,
-      setupWrappers(
-        gameSettings,
-        prep.mangoHudCommand,
-        prep.gameModeBin,
-        prep.gameScopeCommand
-      ),
-      logWriter
-    )
-    await this.applyPrefix(gameSettings, logWriter)
-    await this.applyLinuxRuntime(
-      gameSettings,
-      gameInfo.install.platform === 'linux',
-      logWriter
+      prep.mangoHudCommand,
+      prep.gameModeBin,
+      prep.gameScopeCommand
     )
 
-    await this.keepAureliaFromSyncing(logWriter)
+    if (isMacWindows) {
+      const winePrep = await prepareWineLaunch(this, logWriter)
+      if (!winePrep.success) {
+        const message =
+          winePrep.failureReason ??
+          t(
+            'box.error.steam.wine-not-ready',
+            'Wine is not configured correctly for this game.'
+          )
+        await logWriter.logError(['Launch aborted:', message])
+        launchCleanup(prep.rpcClient)
+        showDialogBoxModalAuto({
+          title: t('box.error.launchAborted', 'Launch aborted'),
+          message,
+          type: 'ERROR'
+        })
+        return false
+      }
+    } else {
+      await this.applyLaunchOptions(gameSettings, wrappers, logWriter)
+      await this.applyPrefix(gameSettings, logWriter)
+      await this.applyLinuxRuntime(
+        gameSettings,
+        gameInfo.install.platform === 'linux',
+        logWriter
+      )
+      await this.keepAureliaFromSyncing(logWriter)
+    }
 
     // Sync before starting a game
-    const syncSaves = await this.shouldAutoSyncSaves()
+    const syncSaves = !isMacWindows && (await this.shouldAutoSyncSaves())
     if (syncSaves) {
       await this.syncCloudSaves('down', logWriter)
+    } else if (isMacWindows) {
+      await logWriter.logInfo(
+        'Steam Cloud sync skipped for Windows games launched through Wine on macOS'
+      )
     } else {
       await logWriter.logInfo('Steam Cloud sync skipped (disabled or offline)')
     }
@@ -1403,62 +1642,88 @@ export default class SteamGame implements Game {
       status: 'playing'
     })
 
-    const playCommand = ['play', this.id, '--json']
-    const pushProton = async () => {
-      const { wineVersion } = await this.getSettings()
-      if (wineVersion?.type === 'proton' && wineVersion.bin) {
-        playCommand.push('--proton', dirname(wineVersion.bin))
+    if (isMacWindows) {
+      let launched = false
+      try {
+        launched = await this.launchWindowsGameOnMac(
+          gameInfo,
+          gameSettings,
+          launchArguments,
+          wrappers,
+          logWriter
+        )
+      } catch (error) {
+        logError(
+          [`Failed to launch ${this.id} through Wine on macOS`, error],
+          LogPrefix.Steam
+        )
+        await logWriter.logError(['Launch aborted:', describeError(error)])
+      } finally {
+        launchCleanup(prep.rpcClient)
       }
-    }
-
-    const target = await this.resolveLaunchTarget(logWriter)
-    if (target) {
-      // Target flags pick build and Steam mode
-      await logWriter.logInfo(`Launch target: ${target.id}`)
-      playCommand.push(...(await this.applyPlatformPin(target, logWriter)))
-      if (isLinux && target.platform === 'windows') {
-        await pushProton()
+      if (!launched) {
+        return false
       }
     } else {
-      // Ignore on native Linux handling
-      if (isLinux && !gameInfo.is_linux_native) {
-        await pushProton()
+      const playCommand = ['play', this.id, '--json']
+      const pushProton = async () => {
+        const { wineVersion } = await this.getSettings()
+        if (wineVersion?.type === 'proton' && wineVersion.bin) {
+          playCommand.push('--proton', dirname(wineVersion.bin))
+        }
       }
-    }
 
-    const launchOptionId = await this.resolveLaunchOptionId(
-      launchArguments,
-      logWriter
-    )
-    if (launchOptionId) {
-      await logWriter.logInfo(`Launch option: ${launchOptionId}`)
-      playCommand.push('--launch-option', launchOptionId)
-    }
+      const target = await this.resolveLaunchTarget(logWriter)
+      if (target) {
+        // Target flags pick build and Steam mode
+        await logWriter.logInfo(`Launch target: ${target.id}`)
+        playCommand.push(...(await this.applyPlatformPin(target, logWriter)))
+        if (isLinux && target.platform === 'windows') {
+          await pushProton()
+        }
+      } else {
+        // Ignore on native Linux handling
+        if (isLinux && !gameInfo.is_linux_native) {
+          await pushProton()
+        }
+      }
 
-    const platformInstall = this.platformInstallTracker(
-      gameInfo,
-      'playing',
-      logWriter
-    )
-    const res = await libraryManagerMap['steam'].runRunnerCommand(playCommand, {
-      abortId: this.id,
-      logWriters: [logWriter],
-      onOutput: platformInstall.onOutput
-    })
-    await platformInstall.settle()
-
-    launchCleanup(prep.rpcClient)
-
-    if (res.error && !res.error.includes('signal')) {
-      logError(
-        [`Failed to launch ${this.id} through Aurelia`, res.error],
-        LogPrefix.Steam
+      const launchOptionId = await this.resolveLaunchOptionId(
+        launchArguments,
+        logWriter
       )
-      await this.showLaunchFailure(res, logWriter)
-      return false
-    }
-    await this.reportForcedSteam(res.stdout, logWriter)
+      if (launchOptionId) {
+        await logWriter.logInfo(`Launch option: ${launchOptionId}`)
+        playCommand.push('--launch-option', launchOptionId)
+      }
 
+      const platformInstall = this.platformInstallTracker(
+        gameInfo,
+        'playing',
+        logWriter
+      )
+      const res = await libraryManagerMap['steam'].runRunnerCommand(
+        playCommand,
+        {
+          abortId: this.id,
+          logWriters: [logWriter],
+          onOutput: platformInstall.onOutput
+        }
+      )
+      await platformInstall.settle()
+
+      launchCleanup(prep.rpcClient)
+
+      if (res.error && !res.error.includes('signal')) {
+        logError(
+          [`Failed to launch ${this.id} through Aurelia`, res.error],
+          LogPrefix.Steam
+        )
+        await this.showLaunchFailure(res, logWriter)
+        return false
+      }
+      await this.reportForcedSteam(res.stdout, logWriter)
+    }
     // Sync after game stopped
     if (syncSaves && isOnline()) {
       await this.syncCloudSaves('up', logWriter)
@@ -1576,6 +1841,14 @@ export default class SteamGame implements Game {
 
     if (!isSteamSupported()) {
       return { ...result, reason: 'not-supported' }
+    }
+    if (this.isMacWindowsBuild()) {
+      return {
+        ...result,
+        reason: 'not-supported',
+        output:
+          'Steam Cloud sync is not available for Windows games on macOS yet'
+      }
     }
     const direction = syncDirectionFromArg(arg)
     const directionFlag = direction ? [`--${direction}`] : []
@@ -1742,6 +2015,28 @@ export default class SteamGame implements Game {
     }
     const gameInfo = this.getGameInfo()
     logInfo(`Stopping ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
+    if (this.isMacWindowsBuild()) {
+      const gameSettings = await this.getSettings()
+      const stopWine =
+        gameSettings.wineVersion.type === 'crossover'
+          ? runWineCommand({
+              gameSettings,
+              commandParts: ['wineboot', '-k'],
+              wait: true,
+              protonVerb: 'run'
+            })
+          : shutdownWine(gameSettings)
+      const results = await Promise.allSettled([this.stopDownload(), stopWine])
+      for (const result of results) {
+        if (result.status === 'rejected') {
+          logWarning(
+            [`Failed to stop ${this.id}`, describeError(result.reason)],
+            LogPrefix.Steam
+          )
+        }
+      }
+      return
+    }
     // This is invoked both to stop a running game and a download
     const results = await Promise.allSettled([
       this.stopDownload(),

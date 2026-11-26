@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 import DownIcon from 'frontend/assets/down-icon.svg?react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
+import { faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
 import { SelectField } from 'frontend/components/UI'
 import SettingsContext from '../SettingsContext'
+import type { InstallPlatform } from 'common/types'
 import type { SteamLaunchTarget as Target } from 'common/types/steam'
 import type { SteamLaunchTargetsState } from 'frontend/hooks/useSteamLaunchTargets'
 import './SteamLaunchTarget.css'
@@ -55,12 +56,22 @@ const SteamLaunchTarget = ({ state }: Props) => {
   }
 
   const labelFor = (target: Target) => {
-    const isLinuxBuild = target.platform === 'linux'
-    const platformName = isLinuxBuild ? 'Linux' : 'Windows'
+    const platformName =
+      target.platform === 'linux'
+        ? 'Linux'
+        : target.platform === 'macos'
+          ? 'macOS'
+          : 'Windows'
+    const platformIcon =
+      target.platform === 'linux'
+        ? faLinux
+        : target.platform === 'macos'
+          ? faApple
+          : faWindows
     return (
       <span className="steamLaunchTarget__label">
         <FontAwesomeIcon
-          icon={isLinuxBuild ? faLinux : faWindows}
+          icon={platformIcon}
           title={platformName}
           aria-label={platformName}
         />
@@ -68,6 +79,9 @@ const SteamLaunchTarget = ({ state }: Props) => {
       </span>
     )
   }
+
+  const installPlatformFor = (platform: Target['platform']): InstallPlatform =>
+    platform === 'linux' ? 'linux' : platform === 'macos' ? 'Mac' : 'Windows'
 
   const missingLabel = (target: Target) => {
     switch (target.missing) {
@@ -101,7 +115,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         appName,
         runner: 'steam',
         path: installPath,
-        platformToInstall: current.platform === 'linux' ? 'linux' : 'Windows',
+        platformToInstall: installPlatformFor(current.platform),
         gameInfo,
         installDlcs: [],
         sdlList: [],

@@ -47,6 +47,28 @@ export default function SteamLibrarySelector({
     )
   }
 
+  if (libraries.length === 1) {
+    const library = libraries[0]
+    return (
+      <div className="InstallModal__steamLibraryNotice">
+        <span>
+          {t(
+            'install.steam-single-library',
+            'This game will be installed on your Steam library'
+          )}
+        </span>
+        <span className="smallInputInfo">
+          {library.free_bytes !== null
+            ? `${library.path} (${size(library.free_bytes)} ${t(
+                'install.free',
+                'free'
+              )})`
+            : library.path}
+        </span>
+      </div>
+    )
+  }
+
   // Guard against a value that isn't (yet) one of the options, which MUI warns
   // about — fall back to the first library.
   const value = libraries.some((lib) => lib.path === selectedPath)
@@ -58,7 +80,6 @@ export default function SteamLibrarySelector({
       label={label}
       htmlId="steamLibrarySelector"
       value={value}
-      disabled={libraries.length <= 1}
       onChange={(e) => onChange(e.target.value)}
     >
       {libraries.map((lib) => (

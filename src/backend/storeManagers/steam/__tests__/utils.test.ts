@@ -10,7 +10,7 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: jest.fn(() => ({ dir: '', bin: 'aurelia' }))
+  getAureliaBin: () => ({ dir: '', bin: 'aurelia' })
 }))
 jest.mock('backend/logger', () => ({
   logError: jest.fn(),
@@ -116,12 +116,18 @@ describe('pickLaunchTarget', () => {
 })
 
 describe('isSteamSupported', () => {
-  const load = async (env: { isMac: boolean; isFlatpak: boolean }) => {
+  const load = async (
+    env: { isMac: boolean; isFlatpak: boolean },
+    aureliaExists = false
+  ) => {
     let mod: typeof import('../utils') | undefined
     await jest.isolateModulesAsync(async () => {
       jest.doMock('backend/constants/environment', () => ({
         isWindows: false,
         ...env
+      }))
+      jest.doMock('graceful-fs', () => ({
+        existsSync: () => aureliaExists
       }))
       mod = await import('../utils')
     })
@@ -138,8 +144,13 @@ describe('isSteamSupported', () => {
     expect(utils.isSteamSupported()).toBe(false)
   })
 
-  it('is disabled on macOS', async () => {
+  it('is disabled on macOS without an Aurelia binary', async () => {
     const utils = await load({ isMac: true, isFlatpak: false })
     expect(utils.isSteamSupported()).toBe(false)
+  })
+
+  it('is supported on macOS when Aurelia is available', async () => {
+    const utils = await load({ isMac: true, isFlatpak: false }, true)
+    expect(utils.isSteamSupported()).toBe(true)
   })
 })

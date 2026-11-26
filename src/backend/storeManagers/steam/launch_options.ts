@@ -37,6 +37,12 @@ interface SteamLine {
   args: string[]
 }
 
+/** Split a Steam launch line around `%command%`. */
+export function parseSteamLaunchLine(line: string): SteamLine | undefined {
+  if (!line.includes(COMMAND_MARKER)) return undefined
+  return splitSteamLine(line)
+}
+
 /** `NAME=value` with a shell name. */
 function envAssignment(token: string): [string, string] | undefined {
   const eq = token.indexOf('=')

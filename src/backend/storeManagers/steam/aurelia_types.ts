@@ -26,7 +26,7 @@ export interface AureliaInstallListEntry {
   total_bytes?: number
   percent?: number
   status?: string
-  /** Backlog only: `windows` or `linux`. */
+  /** Backlog only: `windows`, `linux` or `macos`. */
   platform?: string
   /** Backlog only: library root. */
   library?: string
@@ -141,7 +141,7 @@ export interface AureliaLibrariesResponse {
   libraries: Array<{ path: string; free_bytes: number | null }>
 }
 
-interface AureliaLaunchOption {
+export interface AureliaLaunchOption {
   id: string | number
   description?: string
   executable?: string
@@ -198,7 +198,7 @@ export interface AureliaCapabilitiesResponse {
 /** One entry from `aurelia launch-targets <id> --json`. */
 export interface AureliaLaunchTarget {
   id: string
-  platform: 'linux' | 'windows'
+  platform: 'linux' | 'macos' | 'windows'
   steam_mode: 'runtime' | 'host' | 'none' | null
   // `aurelia play` flags selecting it
   flags: string[]

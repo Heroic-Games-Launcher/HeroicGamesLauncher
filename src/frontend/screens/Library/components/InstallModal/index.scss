@@ -73,6 +73,14 @@
   color: var(--text-secondary);
 }
 
+.InstallModal__steamLibraryNotice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+  color: var(--text-secondary);
+}
+
 .InstallModal__toggle {
   display: flex;
   align-items: center;

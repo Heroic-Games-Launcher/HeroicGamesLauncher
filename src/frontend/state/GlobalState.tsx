@@ -266,7 +266,7 @@ class GlobalState extends PureComponent<Props> {
         ? this.loadSteamLibrary()
         : [],
       username: steamConfigStore.get_nodefault('username'),
-      enabled: window.platform !== 'darwin' && !window.isFlatpak,
+      enabled: !window.isFlatpak,
       users: []
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
@@ -811,7 +811,20 @@ class GlobalState extends PureComponent<Props> {
       })
 
       await this.loadSteamUsers()
-      this.handleSuccessfulLogin('steam')
+      storage.setItem('category', 'all')
+      // The startup refresh may still be running; refresh Steam directly so the
+      // new session's library is not dropped by refreshLibrary's guard.
+      try {
+        await window.api.refreshLibrary('steam')
+      } catch (error) {
+        window.api.logError(`Steam library refresh failed: ${String(error)}`)
+      }
+      this.setState((prev) => ({
+        steam: {
+          ...(prev as StateProps).steam,
+          library: this.loadSteamLibrary()
+        }
+      }))
     }
 
     return response
@@ -934,7 +947,8 @@ class GlobalState extends PureComponent<Props> {
     }
 
     let steamLibrary: GameInfo[] = []
-    if (steam.enabled && steam.username) {
+    const steamUsername = steam.username ?? this.state.steam.username
+    if (steam.enabled && steamUsername) {
       steamLibrary = this.loadSteamLibrary(overrides)
       if (!steamLibrary.length || !steam.library.length) {
         window.api.logInfo('No cache found, getting data from steam...')
@@ -974,7 +988,10 @@ class GlobalState extends PureComponent<Props> {
         enabled: zoom.enabled
       },
       steam: {
-        library: steamLibrary,
+        // A Steam login can arrive while this refresh is running
+        library: this.state.steam.username
+          ? this.loadSteamLibrary(overrides)
+          : [],
         // Live values; loaded during refresh
         username: (prev as StateProps).steam.username,
         enabled: steam.enabled,

@@ -266,6 +266,7 @@
         "space-after-install": "After Install",
         "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
         "steam-path": "Install Path (Steam library)",
+        "steam-single-library": "This game will be installed on your Steam library",
         "tabs": {
             "ariaLabel": "Install sections",
             "components": "Components",

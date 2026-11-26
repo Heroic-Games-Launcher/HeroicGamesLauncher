@@ -159,7 +159,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   }, [steamPlatforms, runner])
 
   const hasWine =
-    platformToInstall === 'Windows' && !isWin && runner !== 'steam'
+    platformToInstall === 'Windows' && !isWin && (runner !== 'steam' || isMac)
 
   const wineSelectionValid =
     !hasWine || isWineVersionListed(wineVersion, wineVersionList)

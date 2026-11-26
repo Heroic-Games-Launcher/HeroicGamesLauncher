@@ -31,7 +31,7 @@ export interface SteamPendingDlcChange {
 /** An installed build plus how Steam runs alongside it. */
 export interface SteamLaunchTarget {
   id: string
-  platform: 'linux' | 'windows'
+  platform: 'linux' | 'macos' | 'windows'
   // Only set for Windows builds
   steamMode: 'runtime' | 'host' | 'none' | null
   available: boolean
