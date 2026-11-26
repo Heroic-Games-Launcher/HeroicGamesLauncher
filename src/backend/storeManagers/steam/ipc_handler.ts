@@ -4,6 +4,7 @@ import { libraryManagerMap } from '..'
 import {
   getSteamDownloadLimit,
   getSteamPlatformSwitchInstall,
+  getSteamRuntimeStatus,
   runAurelia,
   setSteamDownloadLimit,
   setSteamPlatformSwitchInstall
@@ -15,8 +16,18 @@ import {
   getSteamLinuxRuntime,
   setSteamLinuxRuntime
 } from './linux_runtime'
-import { logError, LogPrefix } from 'backend/logger'
+import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
+import { GlobalConfig } from 'backend/config'
+import {
+  installWineVersion,
+  updateWineVersionInfos
+} from 'backend/wine/manager/utils'
+import { notify } from 'backend/dialog/dialog'
+import { t } from 'i18next'
+import { Repositorys } from 'common/types'
+import type { WineVersionInfo } from 'common/types'
+import { isGptkRunner, selectSteamRuntimeRunner } from './runtime_runner'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
 
@@ -109,14 +120,87 @@ addHandler('applySteamLaunchTarget', (_e, appName) =>
   libraryManagerMap['steam'].getGame(appName).applyLaunchTarget()
 )
 
+addHandler('getSteamRuntimeStatus', async () => getSteamRuntimeStatus())
+
+async function latestWineStaging(): Promise<WineVersionInfo | undefined> {
+  const releases = await updateWineVersionInfos(
+    true,
+    [Repositorys.WINESTAGINGMACOS],
+    10
+  )
+  return releases
+    .filter(
+      (release) => release.type === 'Wine-Staging-macOS' && !!release.download
+    )
+    .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))[0]
+}
+
+async function ensureSteamRuntimeRunner(): Promise<void> {
+  const status = await getSteamRuntimeStatus()
+  if (status.runnerConfigured && !isGptkRunner(status.runnerPath)) {
+    return
+  }
+
+  let candidate = selectSteamRuntimeRunner(
+    await GlobalConfig.get().getAlternativeWine()
+  )
+  if (!candidate?.bin) {
+    const release = await latestWineStaging()
+    if (!release) {
+      throw new Error('No Wine Staging release is available to download.')
+    }
+    notify({ title: release.version, body: t('notify.install.startInstall') })
+    const result = await installWineVersion(release, () => {})
+    notify({
+      title: release.version,
+      body:
+        result === 'success'
+          ? t('notify.install.finished')
+          : t('notify.install.error')
+    })
+    if (result !== 'success') {
+      throw new Error(`Failed to install ${release.version}.`)
+    }
+    candidate = selectSteamRuntimeRunner(
+      await GlobalConfig.get().getAlternativeWine()
+    )
+  }
+  if (!candidate?.bin) {
+    throw new Error(
+      'Could not find a Wine build for the Windows Steam runtime.'
+    )
+  }
+  logWarning(
+    ['Configuring the Windows Steam runtime to use', candidate.bin],
+    LogPrefix.Steam
+  )
+  await runAurelia(['config', 'steam-runtime-runner', candidate.bin])
+}
+
 // Opens the Windows Steam installer under Wine
 addHandler('installSteamWineRuntime', async () => {
   try {
+    await ensureSteamRuntimeRunner()
     await runAurelia(['steam-runtime', 'install'])
     return { status: 'done' as const }
   } catch (error) {
     logError(
       ['Failed to install the in-Wine Steam runtime', describeError(error)],
+      LogPrefix.Steam
+    )
+    return { status: 'error' as const, error: describeError(error) }
+  }
+})
+
+// Opens the Windows Steam client so the user can sign in
+addHandler('loginSteamWineRuntime', async () => {
+  try {
+    await ensureSteamRuntimeRunner()
+    await runAurelia(['steam-runtime', 'login'])
+    return { status: 'done' as const }
+  } catch (error) {
+    logError(
+      ['Failed to open the in-Wine Steam sign-in', describeError(error)],
       LogPrefix.Steam
     )
     return { status: 'error' as const, error: describeError(error) }

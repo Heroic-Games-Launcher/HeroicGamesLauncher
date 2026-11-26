@@ -35,8 +35,8 @@ export interface SteamLaunchTarget {
   // Only set for Windows builds
   steamMode: 'runtime' | 'host' | 'none' | null
   available: boolean
-  // What must be installed first
-  missing: 'build' | 'steam-runtime' | 'host-steam' | null
+  // What must be installed or signed in first
+  missing: 'build' | 'steam-runtime' | 'steam-sign-in' | 'host-steam' | null
   // What Aurelia picks without a choice
   isDefault: boolean
 }
@@ -52,6 +52,16 @@ export interface SteamLaunchTargets {
 export interface SteamInstallLibrary {
   path: string
   free_bytes: number | null
+}
+
+/** The in-Wine Windows Steam runtime used for Steam-DRM Windows games. */
+export interface SteamWindowsRuntimeStatus {
+  installed: boolean
+  loggedIn: boolean
+  running: boolean
+  supported: boolean
+  runnerConfigured: boolean
+  runnerPath?: string
 }
 
 export interface SteamInstallLanguages {

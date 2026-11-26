@@ -65,6 +65,7 @@ import {
   getSteamPlatformSwitchInstall,
   aureliaSupportsLaunchOption,
   disableAureliaCloudSync,
+  getSteamRuntimeStatus,
   runAurelia,
   fetchAureliaInfo,
   parseAureliaJson,
@@ -115,6 +116,8 @@ import type LogWriter from 'backend/logger/log_writer'
 
 // Launches before a DLC change stops
 const MAX_DLC_ATTEMPTS = 3
+/** Games currently launched through the in-Wine Steam client. */
+const macSteamRuntimeLaunches = new Set<string>()
 
 /**
  * Steam game manager.
@@ -164,11 +167,48 @@ export default class SteamGame implements Game {
    * Only viable choices are returned.
    */
   private async fetchLaunchTargets(): Promise<AureliaLaunchTarget[]> {
+    if (this.isMacWindowsBuild()) {
+      return this.macWindowsLaunchTargets()
+    }
     const res = await runAurelia<AureliaLaunchTargetsResponse>([
       'launch-targets',
       this.id
     ])
     return this.viableLaunchTargets(res.targets ?? [])
+  }
+
+  /**
+   * Windows builds on macOS can run either through the in-Wine Steam client
+   * (required by Steam DRM) or directly through Heroic's Wine setup.
+   */
+  private async macWindowsLaunchTargets(): Promise<AureliaLaunchTarget[]> {
+    const runtime = await getSteamRuntimeStatus()
+    const runtimeReady = runtime.installed
+    const loggedIn = runtimeReady && runtime.loggedIn
+    return [
+      {
+        id: 'windows-runtime',
+        platform: 'windows',
+        steam_mode: 'runtime',
+        flags: ['--platform', 'windows', '--steam-mode', 'runtime'],
+        available: runtimeReady,
+        missing: !runtimeReady
+          ? 'steam-runtime'
+          : loggedIn
+            ? null
+            : 'steam-sign-in',
+        default: loggedIn
+      },
+      {
+        id: 'windows-standalone',
+        platform: 'windows',
+        steam_mode: 'none',
+        flags: [],
+        available: true,
+        missing: null,
+        default: !loggedIn
+      }
+    ]
   }
 
   /**
@@ -1595,7 +1635,19 @@ export default class SteamGame implements Game {
       prep.gameScopeCommand
     )
 
-    if (isMacWindows) {
+    const target = await this.resolveLaunchTarget(logWriter)
+    const useWindowsSteam = isMacWindows && target?.steam_mode === 'runtime'
+    if (useWindowsSteam) {
+      macSteamRuntimeLaunches.add(this.id)
+    } else {
+      macSteamRuntimeLaunches.delete(this.id)
+    }
+
+    if (useWindowsSteam) {
+      await logWriter.logInfo(
+        'Launching with the Windows Steam runtime (in-Wine)'
+      )
+    } else if (isMacWindows) {
       const winePrep = await prepareWineLaunch(this, logWriter)
       if (!winePrep.success) {
         const message =
@@ -1642,7 +1694,37 @@ export default class SteamGame implements Game {
       status: 'playing'
     })
 
-    if (isMacWindows) {
+    if (useWindowsSteam) {
+      const res = await libraryManagerMap['steam'].runRunnerCommand(
+        [
+          'play',
+          this.id,
+          '--platform',
+          'windows',
+          '--steam-mode',
+          'runtime',
+          '--json'
+        ],
+        {
+          abortId: this.id,
+          logWriters: [logWriter]
+        }
+      )
+
+      launchCleanup(prep.rpcClient)
+
+      if (res.error && !res.error.includes('signal')) {
+        logError(
+          [
+            `Failed to launch ${this.id} through the Windows Steam runtime`,
+            res.error
+          ],
+          LogPrefix.Steam
+        )
+        await this.showLaunchFailure(res, logWriter)
+        return false
+      }
+    } else if (isMacWindows) {
       let launched = false
       try {
         launched = await this.launchWindowsGameOnMac(
@@ -1673,7 +1755,6 @@ export default class SteamGame implements Game {
         }
       }
 
-      const target = await this.resolveLaunchTarget(logWriter)
       if (target) {
         // Target flags pick build and Steam mode
         await logWriter.logInfo(`Launch target: ${target.id}`)
@@ -1724,6 +1805,9 @@ export default class SteamGame implements Game {
       }
       await this.reportForcedSteam(res.stdout, logWriter)
     }
+
+    macSteamRuntimeLaunches.delete(this.id)
+
     // Sync after game stopped
     if (syncSaves && isOnline()) {
       await this.syncCloudSaves('up', logWriter)

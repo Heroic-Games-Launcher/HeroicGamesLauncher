@@ -141,6 +141,20 @@ export interface AureliaLibrariesResponse {
   libraries: Array<{ path: string; free_bytes: number | null }>
 }
 
+/** Result of `aurelia steam-runtime status --json`. */
+export interface AureliaSteamRuntimeStatus {
+  root_dir: string
+  wine_prefix: string
+  layout_kind: string
+  steam_exe: string | null
+  steam_exe_present: boolean
+  logged_in: boolean
+  running: boolean
+  steam_runtime_runner: string | null
+  steam_runtime_runner_configured: boolean
+  supported: boolean
+}
+
 export interface AureliaLaunchOption {
   id: string | number
   description?: string
@@ -203,7 +217,7 @@ export interface AureliaLaunchTarget {
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean
-  missing: 'build' | 'steam-runtime' | 'host-steam' | null
+  missing: 'build' | 'steam-runtime' | 'steam-sign-in' | 'host-steam' | null
   default: boolean
 }
 

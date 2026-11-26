@@ -87,7 +87,8 @@ import type {
   SteamLinuxRuntimeChoice,
   SteamLinuxRuntimeGame,
   SteamLinuxRuntimeSettings,
-  SteamLoginData
+  SteamLoginData,
+  SteamWindowsRuntimeStatus
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
 
@@ -297,7 +298,12 @@ interface AsyncIPCFunctions {
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
   applySteamLaunchTarget: (appName: string) => void
+  getSteamRuntimeStatus: () => Promise<SteamWindowsRuntimeStatus>
   installSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  loginSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string
   }>

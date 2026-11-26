@@ -15,9 +15,13 @@ import type {
   AureliaFeaturesResponse,
   AureliaInfoResponse,
   AureliaLibrariesResponse,
-  AureliaProgressEvent
+  AureliaProgressEvent,
+  AureliaSteamRuntimeStatus
 } from './aurelia_types'
-import type { SteamInstallLibrary } from 'common/types/steam'
+import type {
+  SteamInstallLibrary,
+  SteamWindowsRuntimeStatus
+} from 'common/types/steam'
 
 export class AureliaError extends Error {
   readonly aborted: boolean
@@ -668,6 +672,36 @@ export async function setSteamPlatformSwitchInstall(
   }>(['config', 'platform-switch-install', mode])
   logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
   return result.platform_switch_install
+}
+
+/** The in-Wine Windows Steam runtime status. */
+export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus> {
+  try {
+    const status = await runAurelia<AureliaSteamRuntimeStatus>([
+      'steam-runtime',
+      'status'
+    ])
+    return {
+      installed: status.steam_exe_present,
+      loggedIn: status.logged_in,
+      running: status.running,
+      supported: status.supported,
+      runnerConfigured: status.steam_runtime_runner_configured,
+      runnerPath: status.steam_runtime_runner ?? undefined
+    }
+  } catch (error) {
+    logWarning(
+      ['Unable to read the Windows Steam runtime status', error],
+      LogPrefix.Steam
+    )
+    return {
+      installed: false,
+      loggedIn: false,
+      running: false,
+      supported: false,
+      runnerConfigured: false
+    }
+  }
 }
 
 /**

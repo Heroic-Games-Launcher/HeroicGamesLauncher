@@ -1559,15 +1559,22 @@
                 "none": "No Steam: starts the game without Steam. Online features and DRM-protected games may not work.",
                 "runtime": "In-Wine Steam runtime: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
             },
+            "installDone": "Windows Steam installed. Sign in to it before launching.",
             "installRuntime": "Install Steam runtime",
             "missingBuild": "not downloaded",
             "missingRuntime": "Steam runtime not installed",
+            "missingSignIn": "Sign in to Windows Steam",
             "native": "Native",
             "none": "No Steam",
             "platformSwitchNote": "Switching platform downloads it on next launch.",
             "platformSwitchNoteNow": "Switching platform downloads it when you close the settings.",
             "runtime": "In-Wine Steam runtime",
-            "title": "Game version to launch"
+            "signIn": "Sign in to Windows Steam",
+            "signInOpened": "Sign in in the Steam window. This page will update automatically.",
+            "title": "Game version to launch",
+            "opening": "Opening Windows Steam…",
+            "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "steamRunning": "Windows Steam is open. Sign in in that window."
         },
         "steamPlatformSwitchInstall": "Download Steam game versions when switching",
         "steamPlatformSwitchInstall-description": "Start the download when you close the game settings after picking the Linux or Windows version of a Steam game, instead of on its next launch",
@@ -1575,6 +1582,20 @@
             "defaultLabel": "Default Steam runtime (native Linux games)",
             "label": "Steam runtime (native Linux games)",
             "noRuntimeOption": "None (run on host)"
+        },
+        "windowsSteamRuntime": {
+            "checking": "Checking…",
+            "install": "Install Windows Steam",
+            "installDone": "Windows Steam installed. Sign in to it before launching.",
+            "loginOpened": "Sign in in the Windows Steam window, then refresh this page.",
+            "notInstalled": "Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.",
+            "notSignedIn": "Windows Steam is installed but not signed in.",
+            "ready": "Windows Steam runtime is ready.",
+            "signIn": "Sign in to Windows Steam",
+            "unsupported": "This Aurelia version does not support the Windows Steam runtime.",
+            "opening": "Opening Windows Steam…",
+            "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "running": "Windows Steam is open. Sign in in that window."
         },
         "tools": {
             "open": "Open",
