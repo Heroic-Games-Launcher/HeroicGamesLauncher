@@ -1161,7 +1161,8 @@ class GlobalState extends PureComponent<Props> {
       this.refreshLibrary({
         checkForUpdates: false,
         runInBackground: true,
-        library: runner
+        library: runner,
+        localOnly: runner === 'legendary'
       })
     })
 
