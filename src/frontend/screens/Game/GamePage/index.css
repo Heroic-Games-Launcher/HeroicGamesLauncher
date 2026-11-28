@@ -264,6 +264,10 @@
   gap: 24px;
 }
 
+.gameConfigContainer .gamePage__tabs.Panel--padding-lg {
+  padding-block-start: var(--space-md-fixed);
+}
+
 .gamePage__tabs > [role='tabpanel']:empty {
   display: none;
 }
