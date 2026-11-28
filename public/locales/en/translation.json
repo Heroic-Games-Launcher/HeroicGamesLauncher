@@ -1134,6 +1134,11 @@
         }
     },
     "Recent": "Played recently",
+    "route-error": {
+        "back-to-library": "Back to Library",
+        "reload": "Reload",
+        "title": "Something went wrong on this page"
+    },
     "search": "Search for games",
     "setting": {
         "adddesktopshortcuts": "Add desktop shortcuts automatically",
