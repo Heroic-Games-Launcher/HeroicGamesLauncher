@@ -5,6 +5,7 @@ files:
   - node_modules/**/*
   - '!build/bin/*'
   - build/bin/legendary.LICENSE
+  - '!build/icons/*'
 
 asarUnpack:
   - build/icon.png
@@ -16,6 +17,10 @@ asarUnpack:
   - build/bin/**/*
   - '!build/bin/legendary.LICENSE'
   - build/preload/webviewPreload.js
+
+toolsets:
+  # Static AppImage toolset: fuse3 runtime, no libfuse2 dependency.
+  appimage: '1.0.3'
 
 protocols:
   - name: heroic
@@ -66,7 +71,7 @@ dmg:
 linux:
   artifactName: ${productName}-${version}-linux-${arch}.${ext}
   category: Game
-  icon: build/icon.png
+  icon: build/icons
   desktop:
     entry:
       Name: Heroic Games Launcher

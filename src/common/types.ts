@@ -46,6 +46,7 @@ export type ButtonVariant =
   | 'success'
   | 'info'
   | 'link'
+  | 'tertiary'
 
 export interface ButtonOptions {
   text: string
@@ -562,6 +563,8 @@ export interface CallRunnerOptions {
   abortId?: string
   cwd?: string
   waitForChildProcesses?: boolean
+  // Keep all of stdout, untrimmed
+  fullOutput?: boolean
 }
 
 export interface EnviromentVariable {
