@@ -13,6 +13,7 @@ import { NavLink } from 'react-router-dom'
 import { CircularProgress, SvgIcon } from '@mui/material'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
+import { steamCompatdataPrefix } from 'frontend/helpers/steamPrefix'
 import GameContext from '../GameContext'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import useGlobalState from 'frontend/state/GlobalStateV2'
@@ -326,12 +327,18 @@ export default function GamesSubmenu({
   }, [gameInfo])
 
   const onBrowsePrefix = useCallback(() => {
-    const path = gameSettings?.winePrefix
+    // Steam games ignore Heroic's Wine prefix: they use the custom folder from
+    // their settings, else Steam's compatdata folder in the game's library.
+    const path =
+      runner === 'steam'
+        ? gameSettings?.steamPrefix ||
+          steamCompatdataPrefix(gameInfo.install.install_path, appName)
+        : gameSettings?.winePrefix
 
     if (path) {
       window.api.openFolder(path)
     }
-  }, [gameSettings])
+  }, [gameSettings, runner, gameInfo, appName])
 
   return (
     <>
