@@ -11,7 +11,10 @@
         "move": {
             "message": "This can take a long time, are you sure?",
             "path": "Choose where you want to move",
-            "steamMessage": "Steam's Storage Manager will open to move this game to another drive. Heroic refreshes when it's done.",
+            "steam-confirm": "Move",
+            "steam-destination": "Destination (Steam library)",
+            "steam-info": "Steam must be closed during the move.",
+            "steam-no-destination": "There is no other Steam library folder to move this game to. Add a drive in Steam first.",
             "title": "Move Game Installation"
         },
         "no": "NO",

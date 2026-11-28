@@ -252,3 +252,13 @@ export interface AureliaAccount {
   email?: string
   email_validated?: boolean
 }
+
+/** Final line of `aurelia move --json`. */
+export interface AureliaMoveResult {
+  status: 'moved'
+  library: string
+  /** Where the Proton prefix lives after the move, if the game has one. */
+  prefix_path?: string | null
+  /** Notes the user should see, e.g. a destination without symlink support. */
+  warnings?: string[]
+}

@@ -76,7 +76,8 @@ import type {
   AureliaCloudConflict,
   AureliaCloudSyncResponse,
   AureliaLaunchTarget,
-  AureliaLaunchTargetsResponse
+  AureliaLaunchTargetsResponse,
+  AureliaMoveResult
 } from './aurelia_types'
 import type {
   SteamCloudFile,
@@ -496,7 +497,8 @@ export default class SteamGame implements Game {
   private async runStreamingCommand(
     commandParts: string[],
     status: Status,
-    logType: 'install' | 'update' | 'repair'
+    logType: 'install' | 'update' | 'repair',
+    onResult?: (result: unknown) => void
   ): Promise<InstallResult> {
     const logWriter = await createGameLogWriter(this.id, 'steam', logType)
     const res = await libraryManagerMap['steam'].runRunnerCommand(
@@ -513,7 +515,7 @@ export default class SteamGame implements Game {
       return { status: 'abort' }
     }
     try {
-      parseAureliaJson(res)
+      onResult?.(parseAureliaJson(res))
     } catch (error) {
       // Paused or stopped, not failed.
       if (
@@ -1168,15 +1170,42 @@ export default class SteamGame implements Game {
       LogPrefix.Steam
     )
 
+    // Aurelia moves between Steam libraries only.
+    if (!newInstallPath) {
+      return {
+        status: 'error',
+        error: t(
+          'box.error.steam-move-no-library',
+          'Choose a Steam library folder to move the game to.'
+        )
+      }
+    }
+
+    let warnings: string[] = []
     const result = await this.runStreamingCommand(
       ['move', this.id, newInstallPath],
       'moving',
-      'update'
+      'update',
+      (moved) => {
+        warnings = (moved as AureliaMoveResult | null)?.warnings ?? []
+      }
     )
 
     if (result.status === 'done') {
       await libraryManagerMap['steam'].refresh()
       sendFrontendMessage('refreshLibrary', 'steam')
+      // E.g. a library that cannot hold symlinks keeps the Proton prefix elsewhere.
+      if (warnings.length) {
+        logWarning(
+          [`Moved ${this.id} with warnings:`, ...warnings],
+          LogPrefix.Steam
+        )
+        showDialogBoxModalAuto({
+          title: t('box.warning.title', 'Warning'),
+          message: warnings.join('\n\n'),
+          type: 'MESSAGE'
+        })
+      }
     }
     if (result.status === 'error' && isSteamRunningError(result.error)) {
       return { status: 'error', error: steamRunningMessage() }

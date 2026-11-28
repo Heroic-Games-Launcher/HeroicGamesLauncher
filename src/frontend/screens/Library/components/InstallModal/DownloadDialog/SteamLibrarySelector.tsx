@@ -8,6 +8,8 @@ interface SteamLibrarySelectorProps {
   libraries: SteamInstallLibrary[]
   selectedPath: string
   onChange: (path: string) => void
+  /** Overrides the default "Install Path" label. */
+  label?: string
 }
 
 /**
@@ -19,10 +21,12 @@ interface SteamLibrarySelectorProps {
 export default function SteamLibrarySelector({
   libraries,
   selectedPath,
-  onChange
+  onChange,
+  label: customLabel
 }: SteamLibrarySelectorProps) {
   const { t } = useTranslation('gamepage')
-  const label = t('install.steam-path', 'Install Path (Steam library)')
+  const label =
+    customLabel ?? t('install.steam-path', 'Install Path (Steam library)')
 
   if (!libraries.length) {
     return (

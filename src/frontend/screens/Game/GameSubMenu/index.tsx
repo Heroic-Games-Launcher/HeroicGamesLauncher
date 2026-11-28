@@ -12,6 +12,7 @@ import { NavLink } from 'react-router-dom'
 
 import { CircularProgress, SvgIcon } from '@mui/material'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
+import SteamMoveModal from './SteamMoveModal'
 import GameContext from '../GameContext'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import useGlobalState from 'frontend/state/GlobalStateV2'
@@ -82,6 +83,7 @@ export default function GamesSubmenu({
   const [eosOverlayRefresh, setEosOverlayRefresh] = useState<boolean>(false)
   const eosOverlayAppName = '98bc04bc842e4906993fd6d6644ffb8d'
   const [showUninstallModal, setShowUninstallModal] = useState(false)
+  const [showSteamMoveModal, setShowSteamMoveModal] = useState(false)
   const [protonDBurl, setProtonDBurl] = useState(
     `https://www.protondb.com/search?q=${title}`
   )
@@ -90,12 +92,6 @@ export default function GamesSubmenu({
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
 
   async function onMoveInstallYesClick() {
-    // Steam manages the move (and destination drive selection) in its own
-    // Storage Manager, so skip Heroic's directory picker and hand off to Steam.
-    if (runner === 'steam') {
-      await window.api.moveInstall({ appName, path: '', runner })
-      return
-    }
     const { defaultInstallPath } = await window.api.requestAppSettings()
     const path = await window.api.openDialog({
       buttonLabel: t('box.choose'),
@@ -109,10 +105,14 @@ export default function GamesSubmenu({
   }
 
   function handleMoveInstall() {
+    // Steam games only move between Steam libraries, picked in their own modal.
+    if (runner === 'steam') {
+      setShowSteamMoveModal(true)
+      return
+    }
     showDialogModal({
       showDialog: true,
-      message:
-        runner === 'steam' ? t('box.move.steamMessage') : t('box.move.message'),
+      message: t('box.move.message'),
       title: t('box.move.title'),
       buttons: [
         { text: t('box.yes'), onClick: onMoveInstallYesClick },
@@ -302,6 +302,13 @@ export default function GamesSubmenu({
             runner={runner}
             onClose={() => setShowUninstallModal(false)}
             isDlc={false}
+          />
+        )}
+        {showSteamMoveModal && (
+          <SteamMoveModal
+            appName={appName}
+            installPath={gameInfo.install.install_path}
+            onClose={() => setShowSteamMoveModal(false)}
           />
         )}
         <div className={`submenu`}>
