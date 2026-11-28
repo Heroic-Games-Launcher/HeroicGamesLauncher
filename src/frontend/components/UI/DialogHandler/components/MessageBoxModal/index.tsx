@@ -70,7 +70,8 @@ const MessageBoxModal: React.FC<MessageBoxModalProps> = function (props) {
           </>
         )
       default:
-        return props.message
+        // Decoded, so line breaks from the backend show.
+        return message
     }
   }
 

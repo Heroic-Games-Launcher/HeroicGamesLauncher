@@ -6,7 +6,13 @@ import {
 } from './images_cache'
 import { fetchLastestReleases } from './utils/releases'
 import { getControllerBatteries } from './utils/controller_battery'
-import { DiskSpaceData, StatusPromise, WineInstallation } from 'common/types'
+import {
+  DiskSpaceData,
+  MoveGameOutcome,
+  StatusPromise,
+  WineInstallation
+} from 'common/types'
+import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
 import * as path from 'path'
 import {
   BrowserWindow,
@@ -1079,7 +1085,10 @@ addHandler('repair', async (event, appName, runner) => {
 
 addHandler(
   'moveInstall',
-  async (event, { appName, path, runner }): Promise<void> => {
+  async (
+    event,
+    { appName, path, runner, restartSteam, unify }
+  ): Promise<MoveGameOutcome> => {
     sendGameStatusUpdate({
       appName,
       runner,
@@ -1092,6 +1101,7 @@ addHandler(
     notify({ title, body: i18next.t('notify.moving', 'Moving game') })
 
     let validNewPath = true
+    let outcome: MoveGameOutcome = undefined
 
     const onMoveError = (error: string) => {
       notify({
@@ -1127,8 +1137,15 @@ addHandler(
     if (validNewPath) {
       const moveRes = await libraryManagerMap[runner]
         .getGame(appName)
-        .moveInstall(path)
-      if (moveRes.status === 'error') {
+        .moveInstall(path, { restartSteam, unify })
+      if (
+        moveRes.status === 'error' &&
+        runner === 'steam' &&
+        isDuplicateInstallError(moveRes.error)
+      ) {
+        // Not a failure: the frontend asks which copy to keep.
+        outcome = 'duplicate'
+      } else if (moveRes.status === 'error') {
         onMoveError(moveRes.error!)
       }
 
@@ -1143,6 +1160,7 @@ addHandler(
       runner,
       status: 'done'
     })
+    return outcome
   }
 )
 

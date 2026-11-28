@@ -11,10 +11,18 @@
         "move": {
             "message": "This can take a long time, are you sure?",
             "path": "Choose where you want to move",
+            "steam-close": "Close Steam if it is running. It starts again after the move.",
             "steam-confirm": "Move",
-            "steam-destination": "Destination (Steam library)",
+            "steam-destination": "Destination",
+            "steam-duplicate": {
+                "keep-destination": "Keep destination copy",
+                "keep-source": "Keep current copy",
+                "message": "{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.",
+                "title": "Game already installed"
+            },
             "steam-info": "Steam must be closed during the move.",
             "steam-no-destination": "There is no other Steam library folder to move this game to. Add a drive in Steam first.",
+            "steam-source": "Current location",
             "title": "Move Game Installation"
         },
         "no": "NO",
@@ -382,7 +390,8 @@
         "installing": "Installing",
         "launching": "Launching",
         "moving": "Moving Installation, please wait",
-        "moving-files": "Moving file '{{file}}': {{percent}}%",
+        "moving-preparing": "Preparing",
+        "moving-short": "Moving",
         "notinstalled": "This game is not installed",
         "notSupported": "Not supported",
         "notSupportedGame": "Not Supported",

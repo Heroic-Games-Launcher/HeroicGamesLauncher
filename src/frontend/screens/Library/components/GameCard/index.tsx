@@ -197,6 +197,7 @@ const GameCard = ({
 
   const {
     isInstalling,
+    isMoving,
     notSupportedGame,
     isUninstalling,
     isQueued,
@@ -206,9 +207,9 @@ const GameCard = ({
     haveStatus
   } = getCardStatus(status)
 
-  const installingGrayscale = isInstalling
-    ? `${125 - getProgress(progress)}%`
-    : '100%'
+  // A move fills the cover in like an install does.
+  const installingGrayscale =
+    isInstalling || isMoving ? `${125 - getProgress(progress)}%` : '100%'
 
   const handleRemoveFromQueue = () => {
     window.api.removeFromDMQueue(appName)

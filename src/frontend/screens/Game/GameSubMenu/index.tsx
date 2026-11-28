@@ -2,7 +2,7 @@ import './index.css'
 
 import { useCallback, useContext, useEffect, useState } from 'react'
 
-import { GameInfo, GameStatus, Runner } from 'common/types'
+import { GameInfo, GameStatus, MoveUnify, Runner } from 'common/types'
 
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
@@ -102,6 +102,46 @@ export default function GamesSubmenu({
     if (path) {
       await window.api.moveInstall({ appName, path, runner })
     }
+  }
+
+  // Progress and errors arrive through the game status, like other moves.
+  async function moveSteamGame(
+    path: string,
+    restartSteam: boolean,
+    unify?: MoveUnify
+  ) {
+    const outcome = await window.api.moveInstall({
+      appName,
+      path,
+      runner,
+      restartSteam,
+      unify
+    })
+    if (outcome !== 'duplicate') return
+    // Installed in both libraries: offer to keep the destination's copy.
+    showDialogModal({
+      showDialog: true,
+      title: t('box.move.steam-duplicate.title', 'Game already installed'),
+      message: t(
+        'box.move.steam-duplicate.message',
+        '{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.',
+        { game: title, destination: path }
+      ),
+      buttons: [
+        {
+          text: t(
+            'box.move.steam-duplicate.keep-destination',
+            'Keep destination copy'
+          ),
+          onClick: () => void moveSteamGame(path, restartSteam, 'destination')
+        },
+        {
+          text: t('box.move.steam-duplicate.keep-source', 'Keep current copy'),
+          onClick: () => void moveSteamGame(path, restartSteam, 'source')
+        },
+        { text: t('box.cancel', { ns: 'translation', defaultValue: 'Cancel' }) }
+      ]
+    })
   }
 
   function handleMoveInstall() {
@@ -306,8 +346,10 @@ export default function GamesSubmenu({
         )}
         {showSteamMoveModal && (
           <SteamMoveModal
-            appName={appName}
             installPath={gameInfo.install.install_path}
+            onMove={(destination, restartSteam) =>
+              void moveSteamGame(destination, restartSteam)
+            }
             onClose={() => setShowSteamMoveModal(false)}
           />
         )}

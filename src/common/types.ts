@@ -816,7 +816,17 @@ export interface MoveGameArgs {
   appName: string
   path: string
   runner: Runner
+  /** Steam only: close a running Steam for the move and start it again after. */
+  restartSteam?: boolean
+  /** Steam only: which copy to keep when the destination has one too. */
+  unify?: MoveUnify
 }
+
+/** `destination`: delete the copy being moved. `source`: replace the other one. */
+export type MoveUnify = 'destination' | 'source'
+
+/** `duplicate`: the game is already installed at the destination. */
+export type MoveGameOutcome = 'duplicate' | undefined
 
 export interface DiskSpaceData {
   free: number

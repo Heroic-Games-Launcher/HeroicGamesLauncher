@@ -7,6 +7,7 @@ import {
   InstallArgs,
   InstallInfo,
   LaunchOption,
+  MoveUnify,
   GOGAchievement,
   CloudSyncResult
 } from 'common/types'
@@ -43,7 +44,10 @@ export interface Game {
     args?: string[],
     skipVersionCheck?: boolean
   ) => Promise<boolean>
-  moveInstall: (newInstallPath: string) => Promise<InstallResult>
+  moveInstall: (
+    newInstallPath: string,
+    options?: { restartSteam?: boolean; unify?: MoveUnify }
+  ) => Promise<InstallResult>
   repair: () => Promise<ExecResult>
   syncSaves: (
     arg: string,

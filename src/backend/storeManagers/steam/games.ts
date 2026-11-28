@@ -11,6 +11,7 @@ import {
   ExecResult,
   InstallArgs,
   LaunchOption,
+  MoveUnify,
   Status,
   CloudSyncResult
 } from 'common/types'
@@ -26,7 +27,7 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { sendGameStatusUpdate } from 'backend/utils'
+import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isLinux } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
@@ -1159,7 +1160,10 @@ export default class SteamGame implements Game {
     return true
   }
 
-  async moveInstall(newInstallPath: string): Promise<InstallResult> {
+  async moveInstall(
+    newInstallPath: string,
+    options?: { restartSteam?: boolean; unify?: MoveUnify }
+  ): Promise<InstallResult> {
     if (!isSteamSupported()) {
       return { status: 'error', error: STEAM_UNSUPPORTED }
     }
@@ -1181,9 +1185,27 @@ export default class SteamGame implements Game {
       }
     }
 
+    // Clear progress left from an earlier install, so the page shows
+    // "Preparing" until the copy reports its own.
+    sendProgressUpdate({
+      appName: this.id,
+      runner: 'steam',
+      status: 'moving',
+      progress: { bytes: '', eta: '' }
+    })
+
     let warnings: string[] = []
+    // A duplicate install comes back as an error the caller turns into a question.
     const result = await this.runStreamingCommand(
-      ['move', this.id, newInstallPath],
+      [
+        'move',
+        this.id,
+        newInstallPath,
+        // Aurelia stops Steam and starts it again afterwards.
+        ...(options?.restartSteam ? ['--restart-steam'] : []),
+        // Which copy wins when the game is installed in both libraries.
+        ...(options?.unify ? [`--unify=${options.unify}`] : [])
+      ],
       'moving',
       'update',
       (moved) => {

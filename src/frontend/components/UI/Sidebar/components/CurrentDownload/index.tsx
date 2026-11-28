@@ -16,12 +16,15 @@ type Props = {
   appName: string
   runner: Runner
   state?: DownloadManagerState
+  /** A game being moved, not a download-queue entry. */
+  moving?: boolean
 }
 
 export default React.memo(function CurrentDownload({
   appName,
   runner,
-  state
+  state,
+  moving = false
 }: Props) {
   const [progress] = hasProgress(appName, runner)
   const liveProgress = useInstallProgress((s) => s[`${appName}_${runner}`])
@@ -57,6 +60,9 @@ export default React.memo(function CurrentDownload({
     if (isPreparing) {
       return t('status.preparing', 'Preparing…')
     }
+    if (moving) {
+      return t('gamepage:status.moving-short', 'Moving')
+    }
     return progress.percent && progress.percent > 98
       ? t('status.processing', 'Processing files, please wait')
       : t('status.installing', 'Installing')
@@ -67,7 +73,10 @@ export default React.memo(function CurrentDownload({
   }
 
   return (
-    <Link to={`/download-manager`} className="currentDownload">
+    <Link
+      to={moving ? `/gamepage/${runner}/${appName}` : `/download-manager`}
+      className="currentDownload"
+    >
       <span className="statusIcon" title={`${getStatus()} - ${gameTitle}`}>
         <Badge
           badgeContent={`${Math.round(progress.percent ?? 0)}%`}

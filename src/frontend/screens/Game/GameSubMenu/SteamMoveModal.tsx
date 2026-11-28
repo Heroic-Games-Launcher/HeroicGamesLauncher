@@ -8,14 +8,16 @@ import {
   ModalHeader
 } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
+import Checkbox from 'frontend/components/UI/Checkbox'
 import { UpdateComponent } from 'frontend/components/UI'
 import SteamLibrarySelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 
 interface SteamMoveModalProps {
-  appName: string
   /** `<library>/steamapps/common/<dir>` of the installed game. */
   installPath?: string
+  /** Starts the move; the modal closes itself. */
+  onMove: (destination: string, restartSteam: boolean) => void
   onClose: () => void
 }
 
@@ -35,13 +37,17 @@ export function isInLibrary(installPath: string, library: string): boolean {
  * free-form folder browser.
  */
 export default function SteamMoveModal({
-  appName,
   installPath,
+  onMove,
   onClose
 }: SteamMoveModalProps) {
   const { t } = useTranslation('gamepage')
   const [libraries, setLibraries] = useState<SteamInstallLibrary[] | null>(null)
   const [destination, setDestination] = useState('')
+  // Steam rewrites its library files on exit, so the user must agree to close it.
+  const [closeSteam, setCloseSteam] = useState(false)
+  // The library the game is in now; the install folder until that is known.
+  const [source, setSource] = useState(installPath ?? '')
 
   useEffect(() => {
     let cancelled = false
@@ -51,6 +57,10 @@ export default function SteamMoveModal({
         ? all.filter((lib) => !isInLibrary(installPath, lib.path))
         : all
       setLibraries(others)
+      const current = all.find(
+        (lib) => installPath && isInLibrary(installPath, lib.path)
+      )
+      if (current) setSource(current.path)
       setDestination(others[0]?.path ?? '')
     })
     return () => {
@@ -58,14 +68,9 @@ export default function SteamMoveModal({
     }
   }, [installPath])
 
-  const onMove = () => {
-    if (!destination) return
-    // Progress and errors arrive through the game status, like other moves.
-    void window.api.moveInstall({
-      appName,
-      path: destination,
-      runner: 'steam'
-    })
+  const confirm = () => {
+    if (!destination || !closeSteam) return
+    onMove(destination, closeSteam)
     onClose()
   }
 
@@ -89,6 +94,16 @@ export default function SteamMoveModal({
           </p>
         ) : (
           <>
+            {source && (
+              <div className="SteamMoveModal__source">
+                <span className="SteamMoveModal__sourceLabel">
+                  {t('box.move.steam-source', 'Current location')}
+                </span>
+                <span className="SteamMoveModal__sourcePath" title={source}>
+                  {source}
+                </span>
+              </div>
+            )}
             <SteamLibrarySelector
               libraries={libraries}
               selectedPath={destination}
@@ -109,6 +124,19 @@ export default function SteamMoveModal({
                 'Steam must be closed during the move.'
               )}
             </p>
+            <label className="SteamMoveModal__closeSteam">
+              <Checkbox
+                size="small"
+                checked={closeSteam}
+                onChange={(event) => setCloseSteam(event.target.checked)}
+              />
+              <span>
+                {t(
+                  'box.move.steam-close',
+                  'Close Steam if it is running. It starts again after the move.'
+                )}
+              </span>
+            </label>
           </>
         )}
       </ModalContent>
@@ -116,7 +144,7 @@ export default function SteamMoveModal({
         <Button variant="secondary" onClick={onClose}>
           {t('box.cancel', { ns: 'translation', defaultValue: 'Cancel' })}
         </Button>
-        <Button onClick={onMove} disabled={!destination}>
+        <Button onClick={confirm} disabled={!destination || !closeSteam}>
           {t('box.move.steam-confirm', 'Move')}
         </Button>
       </ModalFooter>
