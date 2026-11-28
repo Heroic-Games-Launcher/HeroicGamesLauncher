@@ -1,19 +1,22 @@
 import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { InfoBox, TextInputField } from 'frontend/components/UI'
+import { TextInputField } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
 import SettingsContext from '../SettingsContext'
 
 const LauncherArgs = () => {
   const { t } = useTranslation()
-  const { isDefault } = useContext(SettingsContext)
+  const { isDefault, runner } = useContext(SettingsContext)
   const [launcherArgs, setLauncherArgs] = useSetting('launcherArgs', '')
   const [error, setError] = useState('')
 
   const handleLauncherArgs = (newValue: string) => setLauncherArgs(newValue)
 
   useEffect(() => {
-    if (launcherArgs.match(/%command/)) {
+    // Aurelia accepts Steam launch lines
+    if (runner === 'steam') {
+      setError('')
+    } else if (launcherArgs.match(/%command/)) {
       setError(
         t(
           'options.gameargs.error.command',
@@ -30,23 +33,11 @@ const LauncherArgs = () => {
     } else {
       setError('')
     }
-  }, [launcherArgs])
+  }, [launcherArgs, runner])
 
   if (isDefault) {
     return <></>
   }
-
-  const launcherArgsInfo = (
-    <InfoBox text="infobox.help">
-      <span>
-        {t('help.other.part4')}
-        <strong>{t('help.other.part5')}</strong>
-        {t('help.other.part6')}
-        <strong>{` -nolauncher `}</strong>
-        {t('help.other.part7')}
-      </span>
-    </InfoBox>
-  )
 
   let errorDiv = <></>
   if (error) {
@@ -55,20 +46,26 @@ const LauncherArgs = () => {
 
   return (
     <TextInputField
+      info={
+        <>
+          <span>
+            {t('help.other.part4')}
+            <strong>{t('help.other.part5')}</strong>
+            {t('help.other.part6')}
+            <strong>{` -nolauncher `}</strong>
+            {t('help.other.part7')}
+          </span>
+        </>
+      }
       label={t(
         'options.gameargs.title',
-        'Game Arguments (appended to game launch command)'
+        'Game arguments (appended to game launch command)'
       )}
       htmlId="launcherArgs"
       placeholder={t('options.gameargs.placeholder')}
       value={launcherArgs}
       onChange={handleLauncherArgs}
-      afterInput={
-        <>
-          {errorDiv}
-          {launcherArgsInfo}
-        </>
-      }
+      afterInput={<>{errorDiv}</>}
     />
   )
 }

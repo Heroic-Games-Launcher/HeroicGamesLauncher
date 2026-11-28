@@ -10,7 +10,8 @@
         "move": {
             "message": "Bu uzun müddət çəkə bilər, əminsinizmi?",
             "path": "Hara köçmək istədiyinizi seçin",
-            "title": "Move Oyun Quraşdırması"
+            "title": "Move Oyun Quraşdırması",
+            "steamMessage": ""
         },
         "no": "XEYR",
         "repair": {
@@ -97,7 +98,11 @@
         "browse_wine_prefix": "",
         "play": "",
         "browse_files": "",
-        "edit-game": "Edit App/Game"
+        "edit-game": "Edit App/Game",
+        "backToLibrary": "",
+        "favourite": "",
+        "unfavourite": "",
+        "steamStore": ""
     },
     "cloud_save_unsupported": "Dəstəklənmir",
     "disabled": "Əlil",
@@ -133,7 +138,12 @@
             "version": "Versiya"
         },
         "changelogFor": "{{gameTitle}} üçün dəyişiklik jurnalı",
-        "achievements": ""
+        "achievements": "",
+        "details": "Game Defaults",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": ""
     },
     "gamecard": {
         "moving": "Hərəkət edir",
@@ -163,7 +173,21 @@
         "installedInfo": "Quraşdırılmış Məlumat",
         "protondb-compatibility-info": "Proton Uyğunluq Səviyyəsi",
         "steamdeck-compatibility-info": "SteamDeck Uyğunluğu",
-        "third-party-app": "Üçüncü-Tərəf İdarəedici"
+        "third-party-app": "Üçüncü-Tərəf İdarəedici",
+        "steamdeck": {
+            "verified": "",
+            "unknown": "",
+            "playable": "",
+            "unsupported": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLC-Əlavə Genişləmə Paketləri",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Yer Mövcuddur",
@@ -181,7 +205,10 @@
             "title": "Antiçit İşləmir/Danır",
             "multiplayer_message": "Antiçit dəstəyi ya işləmir, ya da danır. Oyun açıla bilər ancaq, çoxoyunçu funksiyaları işləməyəcək. Buna baxmayaraq oyunu quraşdırmaq istəyirsiniz?"
         },
-        "flatpak-path-not-writtable": "Xəta: Səndboks girişi bu \"fayl məkanına-path\" verilməyib, məlumat itkiləri baş verəcək."
+        "flatpak-path-not-writtable": "Xəta: Səndboks girişi bu \"fayl məkanına-path\" verilməyib, məlumat itkiləri baş verəcək.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -191,7 +218,8 @@
         "playing": {
             "start": "İndi oyna",
             "stop": "Oynanır (Dayandır)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Sinxronizasiya Saxlamalar"
@@ -202,7 +230,9 @@
         "redist": "Redistributables-Lazımi Fayllar Quraşdırılır",
         "steam": {
             "pleaseWait": "Please wait..."
-        }
+        },
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Başlama Seçimləri...",
@@ -236,7 +266,9 @@
             "title": "Game/App Title",
             "broser": "BrowserURL",
             "fullscreen": "Tam Ekranda Başlat (çıxmaq üçün F11-ə basın)",
-            "useragent": "Özəl İstifadəçi Agenti"
+            "useragent": "Özəl İstifadəçi Agenti",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Paste an Image URL here",
@@ -247,11 +279,19 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "finish": "Finish"
         }
     },
     "specs": {
         "minimum": "Minimum",
-        "recommended": "Tövsiyə"
+        "recommended": "Tövsiyə",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "Yeniləmək üçün klikləyin",
@@ -298,7 +338,9 @@
         "verify": "Doğrulayın və Təmir edin",
         "extraInfo": "Əlavə məlumat",
         "logs": "Qeydlər",
-        "categories": "Kateqoriyalar"
+        "categories": "Kateqoriyalar",
+        "more": "",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "Bu oyun bulud qənaətlərini dəstəkləmir. Bu məlumat oyun tərtibatçıları tərəfindən verilir. Bəzi oyunlar öz bulud qənaət sistemini tətbiq edir",
@@ -338,6 +380,37 @@
         "placeholder": {
             "image": "Paste an Image URL here"
         },
-        "title": "Edit App/Game"
+        "title": "Edit App/Game",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "advanced": "",
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLC-Əlavə Genişləmə Paketləri",
+            "achievements": "",
+            "launchOptions": "",
+            "installInfo": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

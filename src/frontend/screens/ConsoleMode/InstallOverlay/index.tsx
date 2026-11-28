@@ -4,7 +4,8 @@ import { useContext, useEffect, useMemo, useRef, useState } from 'react'
 
 import './index.scss'
 
-import { install, writeConfig } from 'frontend/helpers'
+import { writeConfig } from 'frontend/helpers'
+import { install } from 'frontend/helpers/library'
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import ContextProvider from 'frontend/state/ContextProvider'
 
@@ -28,7 +29,7 @@ export default function InstallOverlay({
   onDismiss: () => void
 }) {
   const { t } = useTranslation()
-  const { platform } = useContext(ContextProvider)
+  const { platform, isLinuxArm } = useContext(ContextProvider)
   const [progress] = hasProgress(game.app_name, game.runner)
 
   const isWin = platform === 'win32'
@@ -51,7 +52,7 @@ export default function InstallOverlay({
 
   const defaultPlatform: InstallPlatform =
     (isMac && game.is_mac_native && 'Mac') ||
-    (isLinux && game.is_linux_native && 'linux') ||
+    (isLinux && !isLinuxArm && game.is_linux_native && 'linux') ||
     'Windows'
 
   const [platformIndex, setPlatformIndex] = useState(() => {

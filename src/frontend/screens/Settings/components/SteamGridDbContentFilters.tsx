@@ -34,18 +34,14 @@ const SteamGridDbContentFilters = () => {
 
   return (
     <>
-      <h4 className="settingSubheader">
-        {t('settings.steamgriddb.filters.title', 'SteamGridDB content filters')}
-      </h4>
       {sgdbContentFilters.map((filter) => (
-        <div className="toggleRow" key={filter}>
-          <ToggleSwitch
-            htmlId={`steamGridDbContentFilter-${filter}`}
-            value={filters.includes(filter)}
-            handleChange={() => toggle(filter)}
-            title={labels[filter]}
-          />
-        </div>
+        <ToggleSwitch
+          key={filter}
+          htmlId={`steamGridDbContentFilter-${filter}`}
+          value={filters.includes(filter)}
+          handleChange={() => toggle(filter)}
+          title={labels[filter]}
+        />
       ))}
     </>
   )

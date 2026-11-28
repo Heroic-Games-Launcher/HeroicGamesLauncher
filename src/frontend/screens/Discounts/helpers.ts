@@ -2,6 +2,7 @@ import type {
   CatalogLocaleSettings,
   CatalogProduct,
   CatalogRating,
+  CatalogTag,
   DiscountStore,
   GogDealsRegion
 } from 'common/types/discounts'
@@ -263,8 +264,13 @@ const AFFILIATE_STRATEGIES: Record<DiscountStore, AffiliateStrategy> = {
   humble: { kind: 'rewrite', rewrite: withHumbleAffiliate }
 }
 
-export const getAffiliateLink = (product: CatalogProduct): string => {
-  const strategy = AFFILIATE_STRATEGIES[product.store ?? 'gog']
+export const getAffiliateLink = (
+  product: CatalogProduct,
+  disableGOGAffiliate = true
+): string => {
+  const store = product.store ?? 'gog'
+  if (store === 'gog' && disableGOGAffiliate) return product.storeLink
+  const strategy = AFFILIATE_STRATEGIES[store]
   return strategy.kind === 'rewrite'
     ? strategy.rewrite(product.storeLink)
     : product.storeLink
@@ -333,6 +339,29 @@ export const getPegiAge = (ratings?: CatalogRating[]): number | null => {
   return Number.isFinite(n) ? n : null
 }
 
+// filter out sexual/adult content specifically
+const EXPLICIT_TAG_SLUGS = new Set([
+  'sexual-content',
+  'nudity',
+  'nsfw',
+  'hentai',
+  'erotic',
+  'sexual-violence'
+])
+
+export const isMatureProduct = (
+  tags?: CatalogTag[],
+  ratings?: CatalogRating[]
+): boolean => {
+  if (!tags) return false
+  const hasExplicitTag = tags.some((tag) => EXPLICIT_TAG_SLUGS.has(tag.slug))
+  const isAdultRated = ratings?.some((r) => {
+    const n = parseInt(r.ageRating, 10)
+    return Number.isFinite(n) && n >= 18
+  })
+  return hasExplicitTag && !!isAdultRated
+}
+
 // Persisted filter state (excluding regionOverride, which has its own key).
 // Stored in localStorage so filters survive navigation and page reloads.
 interface StoredDiscountFilters {
@@ -346,6 +375,7 @@ interface StoredDiscountFilters {
   maxPegiAge?: PegiAge | null
   searchQuery?: string
   hideDlcs?: boolean
+  showMature?: boolean
   hideOwned?: boolean
   wishlistOnly?: boolean
   pageSize?: number

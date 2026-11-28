@@ -38,7 +38,8 @@
         "move": {
             "message": "ამ პროცესს შეიძლება დიდი ხანი დაჭირდეს, დარწმუნებული ხართ?",
             "path": "აირჩიეთ სად გსურთ რომ გადაიტანოთ",
-            "title": "გადაიტანეთ თამაშის ინსტალაცია"
+            "title": "გადაიტანეთ თამაშის ინსტალაცია",
+            "steamMessage": ""
         },
         "repair": {
             "message": "გსურთ ამ თამაშის აღდგენა სცადოთ? ამას შეიძლება დიდი დრო დასჭირდეს.",
@@ -96,7 +97,16 @@
         "remove_from_favourites": "",
         "play": "",
         "no-path-selected": "",
-        "edit-game": "აპის/თამაშის ჩასწორება"
+        "edit-game": "აპის/თამაშის ჩასწორება",
+        "backToLibrary": "",
+        "favourite": "",
+        "unfavourite": "",
+        "steamStore": "",
+        "back": "უკან",
+        "next": "შემდეგი",
+        "skip-installer": {
+            "title": "გამოტოვება"
+        }
     },
     "cloud_save_unsupported": "მხარდაუწერელი",
     "disabled": "გათიშულია",
@@ -128,7 +138,12 @@
         "getting-install-size": "",
         "totalPlayed": "",
         "platform": "",
-        "achievements": ""
+        "achievements": "",
+        "tabs": "",
+        "overview": "",
+        "details": "",
+        "hoursPlayedShort": "",
+        "about": "შესახებ"
     },
     "gamecard": {
         "moving": "გადაადგილება",
@@ -153,7 +168,21 @@
         "protondb-compatibility-info": "",
         "apple-gaming-wiki": "",
         "third-party-app": "",
-        "installedPlatform": ""
+        "installedPlatform": "",
+        "steamdeck": {
+            "unsupported": "მხარდაუწერელი",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "anticheat-warning": {
@@ -171,7 +200,10 @@
         "not-enough-disk-space": "",
         "path": "",
         "flatpak-path-not-writtable": "",
-        "path-not-writtable": ""
+        "path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "launching": "ეშვება",
@@ -184,7 +216,8 @@
         "playing": {
             "start": "",
             "start_with_logs": "",
-            "stop": ""
+            "stop": "",
+            "start_with_logs_hint": ""
         },
         "redist": "",
         "game": {
@@ -193,7 +226,9 @@
         },
         "saves": {
             "syncing": ""
-        }
+        },
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "modifyInstall": {
         "dlcsCollapsible": "DLC",
@@ -223,7 +258,9 @@
             "title": "",
             "useragent": "",
             "fullscreen": "",
-            "image": ""
+            "image": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "url": "",
@@ -234,11 +271,20 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "finish": "დასრულება",
+            "install": "დაყენების გაჩერება"
         }
     },
     "specs": {
         "minimum": "მინიმუმი",
-        "recommended": "რეკომენდებულია"
+        "recommended": "რეკომენდებულია",
+        "other": "სხვა",
+        "notes": ""
     },
     "status": {
         "downloading": "გადმოწერა",
@@ -283,7 +329,9 @@
         "addToSteam": "",
         "removeFromSteam": "",
         "removeShortcut": "",
-        "move": ""
+        "move": "",
+        "more": "",
+        "options": "მორგება"
     },
     "third-party-managed": {
         "header": "",
@@ -329,6 +377,39 @@
     "wikiLink": "",
     "edit-game": {
         "advanced": "დამატებით",
-        "title": "აპის/თამაშის ჩასწორება"
+        "title": "აპის/თამაშის ჩასწორება",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "placeholder": {
+            "image": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLC",
+            "installInfo": "გადმოწერის ზომა",
+            "achievements": "",
+            "launchOptions": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

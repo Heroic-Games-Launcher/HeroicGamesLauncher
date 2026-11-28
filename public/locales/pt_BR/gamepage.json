@@ -10,7 +10,8 @@
         "move": {
             "message": "Isto pode demorar, tem certeza disso?",
             "path": "Selecione a pasta para onde deseja mover",
-            "title": "Mover a pasta de instalação do jogo"
+            "title": "Mover a pasta de instalação do jogo",
+            "steamMessage": ""
         },
         "no": "NÃO",
         "repair": {
@@ -96,8 +97,17 @@
         "changelog": "Mostrar lista de mudanças",
         "browse_files": "Navegar pelos arquivos",
         "browse_wine_prefix": "Navegar pelo prefixo Wine",
-        "play": "JOGAR",
-        "edit-game": "Editar jogo"
+        "play": "Jogar",
+        "edit-game": "Editar jogo",
+        "favourite": "Adicionar aos favoritos",
+        "unfavourite": "Remover dos favoritos",
+        "backToLibrary": "Voltar à biblioteca",
+        "steamStore": "",
+        "back": "Voltar",
+        "next": "Próximo",
+        "skip-installer": {
+            "title": "Pular"
+        }
     },
     "cloud_save_unsupported": "Não suportado",
     "disabled": "Desabilitado",
@@ -115,7 +125,7 @@
         "lastPlayed": "Jogado pela última vez em",
         "neverPlayed": "Nunca",
         "platform": "Selecione a versão da plataforma para instalar",
-        "requirements": "Requisitos",
+        "requirements": "Requisitos do sistema",
         "totalPlayed": "Tempo de jogo",
         "dlcs": "DLCs",
         "branch": {
@@ -131,9 +141,14 @@
         },
         "changelogFor": "Log de alterações para {{gameTitle}}",
         "modify": "Modificar instalação",
-        "extra_info": "Informações extras",
-        "install_info": "Dados da instalação",
-        "achievements": "Conquistas"
+        "extra_info": "Informações adicionais",
+        "install_info": "Informação da instalação",
+        "achievements": "Conquistas",
+        "details": "Game details",
+        "tabs": "Sobre o jogo",
+        "overview": "Sobre",
+        "hoursPlayedShort": "{{hours}} Horas",
+        "about": "Sobre o Heroic"
     },
     "gamecard": {
         "moving": "Movendo",
@@ -163,7 +178,21 @@
         "game-scores": "Pontuações do jogo",
         "protondb-compatibility-info": "Compatibilidade com o Proton",
         "steamdeck-compatibility-info": "Compatibilidade com o Steam Deck",
-        "third-party-app": "Gerenciador de aplicativos de terceiros"
+        "third-party-app": "Gerenciador de aplicativos de terceiros",
+        "genres": "Gêneros",
+        "steamdeck": {
+            "unsupported": "Não suportado",
+            "verified": "Verificado",
+            "unknown": "Desconhecido",
+            "playable": "Jogavel"
+        },
+        "developer": "Desenvolvedor",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Espaço restante no dispositivo",
@@ -183,7 +212,10 @@
             "multiplayer_message": "Suporte ao sistema anti trapaça foi negado ou comprometido. Talvez o jogo funcione, mas a função multijogador não funcionará. Instalar mesmo assim?",
             "disabled_installation": "Este jogo utiliza sistema anti-trapaça que não é compatível com seu sistema operacional ou o suporte não esta disponível pelos desenvolvedores. Isto significa que recursos multijogador não funcionarão e não há nada que você (ou o Time Heroic) possa fazer sobre isso. <br /><br /> Para instalar este jogo ou tentar de alguma forma, vá para Configurações, Avançado e marque a opção para permitir a instalação de jogos com anti-trapaça quebrado ou negado.<br /><br /> Note que não há solução para isso e você terá risco de ser banido do jogo."
         },
-        "flatpak-path-not-writtable": "Erro: Acesso ao sandbox não concedido a este caminho, ocorrerá perda de dados."
+        "flatpak-path-not-writtable": "Erro: Acesso ao sandbox não concedido a este caminho, ocorrerá perda de dados.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -193,7 +225,8 @@
         "playing": {
             "start": "Jogar",
             "stop": "Jogando (parar)",
-            "start_with_logs": "Jogar agora (com logs)"
+            "start_with_logs": "Jogar (com registros)",
+            "start_with_logs_hint": "Inicia o jogo enquanto faz um registro sobre, útil quando você precisa saber de um erro"
         },
         "saves": {
             "syncing": "Sincronizando saves"
@@ -228,7 +261,9 @@
             "specificVersion-pt2": "archive.org",
             "specificVersion-pt3": "feito para funcionar através do Heroic, desde que as versões da Steam não irão funcionar no macOS.",
             "hardware": "Apple Silicon M1+ (Para Macs Intel, a Steam irá funcionar com Crossover)"
-        }
+        },
+        "releaseDate": "Data de lançamento",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Opções de inicialização...",
@@ -278,11 +313,19 @@
         },
         "images": {
             "summary": "Imagens"
+        },
+        "step": {
+            "compat": "Verificar compatibilidade",
+            "finish": "Terminar",
+            "images": "Imagens",
+            "install": "Parar a Instalação"
         }
     },
     "specs": {
         "minimum": "Mínimo",
-        "recommended": "Recomendado"
+        "recommended": "Recomendado",
+        "notes": "Notas",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Clique para atualizar",
@@ -330,7 +373,9 @@
         "verify": "Verificar e reparar",
         "extraInfo": "Informação extra",
         "logs": "Registros",
-        "categories": "Categorias"
+        "categories": "Categorias",
+        "more": "Mais",
+        "options": "Opções"
     },
     "help": {
         "cloud_save_unsupported": "Este jogo não suporta salvamentos em nuvem (Informação fornecida por desenvolvedores do jogo). Alguns jogos possuem sistema próprio de salvamento em nuvem.",
@@ -383,5 +428,24 @@
         },
         "square": "Arte quadrada",
         "title": "Editar Jogo"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Pastas instaladas pelo app do itch.io são totalmente importadas, incluindo atualizações. Para qualquer outra pasta, o Heroic não pode procurar atualizações e desinstalar não vai deletar os arquivos do jogo."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Conquistas",
+            "dlc": "DLC",
+            "installInfo": "Tamanho do download",
+            "launchOptions": "Opções de inicialização",
+            "storeInfo": "Informações do sistema"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

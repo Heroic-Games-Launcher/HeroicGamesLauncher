@@ -9,14 +9,16 @@ export interface Item {
   label: string
   onclick: () => void
   show: boolean
+  tone?: 'default' | 'danger'
 }
 
 interface Props {
   children: React.ReactNode
   items: Item[]
+  className?: string
 }
 
-function ContextMenu({ children, items }: Props) {
+function ContextMenu({ children, items, className }: Props) {
   const [contextMenu, setContextMenu] = React.useState<{
     mouseX: number
     mouseY: number
@@ -44,7 +46,11 @@ function ContextMenu({ children, items }: Props) {
   }
 
   return (
-    <div onContextMenu={handleContextMenu} style={{ cursor: 'context-menu' }}>
+    <div
+      className={className}
+      onContextMenu={handleContextMenu}
+      style={{ cursor: 'context-menu' }}
+    >
       {children}
       <Menu
         open={contextMenu !== null}
@@ -58,9 +64,15 @@ function ContextMenu({ children, items }: Props) {
         }
       >
         {items.map(
-          ({ label, onclick, show, icon }, i) =>
+          ({ label, onclick, show, icon, tone = 'default' }, i) =>
             show && (
-              <MenuItem key={i} onClick={() => handleClick(onclick)}>
+              <MenuItem
+                key={i}
+                className={
+                  tone === 'danger' ? 'contextMenu__item--danger' : undefined
+                }
+                onClick={() => handleClick(onclick)}
+              >
                 <ListItemIcon>{icon}</ListItemIcon>
                 {label}
               </MenuItem>
