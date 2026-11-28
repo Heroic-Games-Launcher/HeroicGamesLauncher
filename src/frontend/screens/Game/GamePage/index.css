@@ -407,7 +407,7 @@
 }
 
 .gameConfigContainer .anticheatInfo {
-  max-width: none;
+  max-width: 72ch;
   margin: 0;
 }
 
