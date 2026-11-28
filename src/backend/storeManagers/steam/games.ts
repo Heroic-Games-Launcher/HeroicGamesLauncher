@@ -17,7 +17,6 @@ import {
   CloudSyncResult,
   DMStatus
 } from 'common/types'
-import { sendProgressUpdate } from 'backend/utils'
 import {
   logError,
   logInfo,
@@ -30,7 +29,12 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { sendGameStatusUpdate, shutdownWine } from 'backend/utils'
+import {
+  sendGameStatusUpdate,
+  removeQuoteIfNecessary,
+  shutdownWine,
+  sendProgressUpdate
+} from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isLinux, isMac } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
@@ -43,7 +47,6 @@ import {
   setupWrappers,
   setupWrapperEnvVars
 } from 'backend/launcher'
-import { removeQuoteIfNecessary } from 'backend/utils'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import {
   aureliaPrefixArgs,
