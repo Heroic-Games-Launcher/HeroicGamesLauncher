@@ -66,6 +66,7 @@ import {
   steamRunningMessage
 } from './utils'
 import { buildReqs, stripSteamMarkup, toInstallPlatforms } from './store_info'
+import { fetchSteamScreenshots } from './store_screenshots'
 import {
   installLanguageArgs,
   isSteamLanguageName,
@@ -351,10 +352,13 @@ export default class SteamGame implements Game {
 
     return steamCall(
       async () => {
-        const [details] = await fetchAureliaInfo([this.id], {
-          extended: true,
-          language: steamLang
-        })
+        const [[details], screenshots] = await Promise.all([
+          fetchAureliaInfo([this.id], {
+            extended: true,
+            language: steamLang
+          }),
+          fetchSteamScreenshots(this.id)
+        ])
         if (!details) {
           return empty
         }
@@ -386,7 +390,8 @@ export default class SteamGame implements Game {
             typeof ext.metacritic === 'number'
               ? String(ext.metacritic)
               : undefined,
-          platforms: toInstallPlatforms(details.platforms)
+          platforms: toInstallPlatforms(details.platforms),
+          screenshots
         }
 
         extraInfoStore.set(cacheKey, extraInfo)
