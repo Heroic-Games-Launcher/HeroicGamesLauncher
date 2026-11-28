@@ -286,6 +286,7 @@ function removeFromQueue(appName: string) {
     const index = elements.findIndex(
       (queueElement) => queueElement?.params.appName === appName
     )
+    const runner = elements[index]?.params.runner
     if (index !== -1) {
       elements.splice(index, 1)
       downloadManager.delete('queue')
@@ -294,6 +295,7 @@ function removeFromQueue(appName: string) {
 
     sendGameStatusUpdate({
       appName,
+      runner,
       status: 'done'
     })
 
