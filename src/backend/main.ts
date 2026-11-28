@@ -1014,12 +1014,11 @@ addHandler('refreshLibrary', async (e, { library, localOnly } = {}) => {
     return manager.refresh()
   }
 
-  const managers =
-    library !== undefined && library !== 'all'
-      ? [libraryManagerMap[library]]
-      : Object.values(libraryManagerMap)
-
-  await Promise.allSettled(managers.map(doRefresh))
+  if (library !== undefined && library !== 'all') {
+    await doRefresh(libraryManagerMap[library])
+  } else {
+    await Promise.allSettled(Object.values(libraryManagerMap).map(doRefresh))
+  }
 })
 
 // get pid/tid on launch and inject

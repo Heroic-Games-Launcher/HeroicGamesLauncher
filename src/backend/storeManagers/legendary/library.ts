@@ -192,6 +192,10 @@ export default class LegendaryLibraryManager implements LibraryManager {
    */
   async refreshLocal(): Promise<void> {
     logInfo('Refreshing library locally...', LogPrefix.Legendary)
+    if (!LegendaryUser.isLoggedIn()) {
+      return
+    }
+
     const arr = await this.applyLocalData()
     logInfo(
       ['Game list updated locally, got', `${arr.length}`, 'games & DLCs'],
