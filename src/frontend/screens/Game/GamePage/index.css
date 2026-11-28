@@ -1,7 +1,8 @@
 .gameConfigContainer {
   --game-page-gutter: clamp(16px, 4vw, 48px);
   --game-page-max-width: 1280px;
-  --game-panel-opacity: 55%;
+  --game-panel-opacity-dark: 0.55;
+  --game-panel-opacity-light: 0.8;
   --game-panel-blur: var(--blur-light);
 
   position: relative;
@@ -66,15 +67,26 @@
 }
 
 .gameConfigContainer .gamePage__tabs {
-  background: color-mix(
-    in oklab,
-    var(--panel-surface) var(--game-panel-opacity),
-    transparent
+  background: oklch(
+    from var(--panel-surface) l c h /
+      clamp(
+        var(--game-panel-opacity-dark),
+        calc(var(--game-panel-opacity-dark) + (l - 0.5) * 0.9),
+        var(--game-panel-opacity-light)
+      )
   );
   backdrop-filter: blur(var(--game-panel-blur));
 }
 
 .gamePage__hero {
+  --hero-ink: var(--ink-on-overlay);
+  --hero-ink-soft: color-mix(
+    in oklab,
+    var(--ink-on-overlay) 88%,
+    var(--color-neutral-300)
+  );
+  --hero-ink-muted: color-mix(in oklab, var(--ink-on-overlay) 78%, transparent);
+
   position: relative;
   z-index: 2;
   display: grid;
@@ -90,7 +102,7 @@
 
 .gamePage__hero .aboutGame .summary {
   gap: var(--space-xs-fixed);
-  color: var(--on-panel, var(--text-default));
+  color: var(--hero-ink-soft);
   text-shadow: 0 1px 2px rgba(6, 10, 15, 0.6);
 }
 
@@ -108,7 +120,7 @@
   font-weight: var(--bold);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: var(--on-panel, var(--text-default));
+  color: var(--hero-ink);
   text-align: start;
   overflow-wrap: anywhere;
 }
@@ -196,14 +208,18 @@
   margin-block-end: 8px;
 }
 
+.gameStatus .installProgress .ProgressBar__value {
+  color: var(--hero-ink);
+}
+
 .gameStatus__label {
   margin: 0;
   font-size: var(--body-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--hero-ink-muted);
 }
 
 .gameStatus__label--busy {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--hero-ink-muted);
 }
 
 .gameStatus__label a {
