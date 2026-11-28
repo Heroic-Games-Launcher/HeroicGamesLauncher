@@ -670,7 +670,7 @@
 }
 
 .installationInfo .steamDlcStatus.notInstalled {
-  color: var(--accent);
+  color: var(--danger);
 }
 
 .installationInfo .steamDlcStatus.notBought {
