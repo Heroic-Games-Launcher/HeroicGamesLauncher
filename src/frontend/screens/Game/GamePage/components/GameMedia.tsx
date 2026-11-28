@@ -1,18 +1,27 @@
 import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
-import { Carousel } from 'frontend/components/UI'
+import { Carousel, StoreBadge } from 'frontend/components/UI'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
-import heroicCard from 'frontend/assets/heroic_card.jpg'
+import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 import GameContext from '../../GameContext'
 
 interface Props {
   gameInfo: GameInfo
 }
 
+const STORE_NAMES: Record<string, string> = {
+  legendary: 'Epic Games',
+  gog: 'GOG',
+  nile: 'Amazon Games',
+  zoom: 'ZOOM',
+  itchio: 'itch.io',
+  sideload: 'Sideloaded'
+}
+
 const GameMedia = ({ gameInfo }: Props) => {
   const { t } = useTranslation('gamepage')
-  const { gameExtraInfo } = useContext(GameContext)
+  const { gameExtraInfo, runner } = useContext(GameContext)
 
   const title = gameInfo.overrides?.title || gameInfo.title
   const screenshots = gameExtraInfo?.screenshots
@@ -59,15 +68,7 @@ const GameMedia = ({ gameInfo }: Props) => {
       logo
     )
 
-    if (artwork.length) return artwork
-
-    return [
-      {
-        src: heroicCard,
-        alt: t('game.heroicLogoAlt', 'Heroic Games Launcher logo'),
-        fit: 'contain'
-      }
-    ]
+    return artwork
   }, [screenshots, background, cover, logo, title, t])
 
   return (
@@ -75,6 +76,15 @@ const GameMedia = ({ gameInfo }: Props) => {
       className="gamePage__media"
       images={images}
       label={t('game.screenshots', 'Screenshots')}
+      placeholder={
+        <HeroicIcon
+          role="img"
+          aria-label={t('game.heroicLogoAlt', 'Heroic Games Launcher logo')}
+        />
+      }
+      badge={
+        <StoreBadge runner={runner} title={STORE_NAMES[runner] ?? runner} />
+      }
     />
   )
 }
