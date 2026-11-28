@@ -1,7 +1,7 @@
 import https from 'https'
 import fs from 'fs'
 import path from 'path'
-import extract from 'extract-zip'
+import AdmZip from 'adm-zip'
 import { readdir, stat } from 'fs/promises'
 import { URL } from 'url'
 import { GameInfo } from 'common/types'
@@ -120,16 +120,20 @@ export function downloadAndExtract(
               fs.renameSync(outFilePath, finalFileName)
               return resolve()
             }
-            extract(outFilePath, { dir: path.resolve(outputDir) })
-              .then(() => {
-                fs.writeFileSync(
-                  path.join(outputDir, '__extracted_successfully.txt'),
-                  ''
-                )
-                fs.unlinkSync(outFilePath)
-                resolve()
-              })
-              .catch(reject)
+            try {
+              new AdmZip(outFilePath).extractAllTo(
+                path.resolve(outputDir),
+                true
+              )
+              fs.writeFileSync(
+                path.join(outputDir, '__extracted_successfully.txt'),
+                ''
+              )
+              fs.unlinkSync(outFilePath)
+              resolve()
+            } catch (error) {
+              reject(error instanceof Error ? error : new Error(String(error)))
+            }
           })
         }
       )

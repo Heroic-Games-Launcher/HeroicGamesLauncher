@@ -4,7 +4,7 @@ import { logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { Order, OrderMap, Subproduct } from './constants'
 import { apiInfoCache, gridImageCache, libraryStore } from './electronStores'
 import HumbleBundleGame, { getGameInfo as getGameInfoGame } from './games'
-import { LibraryManager } from 'common/types/game_manager'
+import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 
 const defaultExecResult = {
   stderr: '',
@@ -14,6 +14,14 @@ const defaultExecResult = {
 export default class HumbleBundleLibraryManager implements LibraryManager {
   async init(): Promise<void> {
     await this.refresh()
+  }
+
+  getBackupPaths(): RunnerBackupPaths {
+    // Login lives in session cookies
+    return {
+      credentials: [],
+      libraryCache: []
+    }
   }
 
   getGame(id: string): HumbleBundleGame {

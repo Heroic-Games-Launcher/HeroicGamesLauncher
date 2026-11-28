@@ -11,7 +11,13 @@
         "content_font_family_default": "Γραμματοσειρά Περιεχομένου (Προεπιλογή: {{fontFamily}})",
         "actions_font_family_default": "Γραμματοσειρά Ενεργειών (Προεπιλογή: {{fontFamily}})",
         "disable_smooth_scrolling": "Απενεργοποίηση ομαλής κύλισης (απαιτείται επανεκκίνηση)",
-        "disable_animations": "Απενεργοποίηση κινούμενων εικόνων UI"
+        "disable_animations": "Απενεργοποίηση κινούμενων εικόνων UI",
+        "section": {
+            "library": "Συλλογή",
+            "motion": "",
+            "appearance": ""
+        },
+        "subtitle": ""
     },
     "add_game": "Προσθήκη Παιχνιδιού",
     "All": "Όλα",
@@ -22,7 +28,8 @@
         "source": "Πηγή",
         "status": "Κατάσταση",
         "title": "Αυτό το παιχνίδι περιλαμβάνει λογισμικό anticheat",
-        "multiplayer_may_not_work": "Μπορεί να μην λειτουργεί λόγω άρνησης ή ελλειπής υποστήριξης anticheat."
+        "multiplayer_may_not_work": "Μπορεί να μην λειτουργεί λόγω άρνησης ή ελλειπής υποστήριξης anticheat.",
+        "removed": ""
     },
     "box": {
         "cache-cleared": {
@@ -34,7 +41,7 @@
         "choose-gogdl-binary": "Επιλογή δυαδικού αρχείου GOGDL (χρειάζεται επανεκκίνηση)",
         "choose-legendary-binary": "Επιλέξτε το δυαδικό αρχείο του Legendary",
         "customWine": "Επιλέξτε το δυαδικό αρχείο Wine ή Proton",
-        "default-install-path": "Επιλέξτε Κύρια Διαδρομή Εγκατάστασης",
+        "default-install-path": "Επιλέξτε νέα διαδρομή εγκατάστασης",
         "default-steam-path": "Διαδρομή Steam.",
         "downloadNow": "Κατεβάστε τώρα",
         "error": {
@@ -98,7 +105,18 @@
                 "title": "Σφάλμα Λήψης DXMT"
             },
             "executableNotFound": "Δεν βρέθηκε εκτελέσιμο αρχείο",
-            "executableNotFoundMessage": "Το Heroic δεν μπόρεσε να βρει το εκτελέσιμο αρχείο για αυτό το παιχνίδι. Ορίστε το χειροκίνητα στις ρυθμίσεις του παιχνιδιού."
+            "executableNotFoundMessage": "Το Heroic δεν μπόρεσε να βρει το εκτελέσιμο αρχείο για αυτό το παιχνίδι. Ορίστε το χειροκίνητα στις ρυθμίσεις του παιχνιδιού.",
+            "remove": {
+                "steam": {
+                    "body": "Η κατάργηση του {{game}} από το Steam απέτυχε με:{{newLine}} {{error}}",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "running": "",
+                "running-gamemode": ""
+            },
+            "steam-running": ""
         },
         "info": {
             "update": {
@@ -174,14 +192,15 @@
                     "message": "Οποιαδήποτε μη αποθηκευμένη πρόοδος μπορεί να χαθεί"
                 }
             },
-            "snap": {
-                "checkbox": "Μην εμφανίσετε ξανά αυτό το μήνυμα",
-                "title": "Το Heroic τρέχει ως Snap",
-                "message": "Ορισμένες λειτουργίες δεν είναι διαθέσιμες στην έκδοση Snap της εφαρμογής προς το παρόν και προσπαθούμε να τις διορθώσουμε.{{newLine}}Οι τρέχοντες περιορισμοί είναι: {{newLine}}}Το Heroic δεν θα είναι σε θέση να βρει το Proton από το Steam ή το Wine από το Lutris.{{newLine}}{{newLine}}{{newLine}}Τα Gamecope, GameMode και MangoHud δεν θα λειτουργούν επίσης, καθώς το Heroic δεν μπορεί να έχει πρόσβαση σε αυτά.{{newLine}}{{newLine}}{{newLine}}Για να έχετε πρόσβαση σε αυτό το χαρακτηριστικό, παρακαλούμε εγκαταστήστε το Heroic ως Flatpak, DEB ή από το AppImage."
-            },
             "rosetta": {
                 "message": "Το Heroic απαιτεί το Rosetta για να εκτελεστεί σωστά σε macOS με Apple Silicon τσιπ. Εγκαταστήστε το από το τερματικό macOS χρησιμοποιώντας την ακόλουθη εντολή: \"softwareupdate --install-rosetta\" και επανεκκινήστε το Heroic. ",
                 "title": "Το Rosetta δεν βρέθηκε"
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
             }
         },
         "wineprefix": "Επιλέξτε φάκελο για το πρόθεμα Wine",
@@ -190,7 +209,24 @@
         "choose-nile-binary": "Επιλέξτε Nile binary",
         "update": "Ενημέρωση",
         "postpone": "Αναβολή",
-        "changelog": "Αρχείο Αλλαγών"
+        "changelog": "Αρχείο Αλλαγών",
+        "cancel": "Ακύρωση",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "",
+        "saveConflict": {
+            "cancel": "Ακύρωση"
+        }
     },
     "button": {
         "cancel": "Ακύρωση",
@@ -199,7 +235,9 @@
         "sync": "Συγχρονισμός",
         "syncing": "Συγχρονισμός",
         "unsync": "Αποσυγχρονισμός",
-        "continue": "Συνέχεια"
+        "continue": "Συνέχεια",
+        "close": "Kλείσιμο",
+        "backToLibrary": ""
     },
     "controller": {
         "hints": {
@@ -218,7 +256,13 @@
             "scroll": "Scroll",
             "select": "Επιλογή",
             "space": "Space",
-            "update_game": "Ενημέρωση παιχνιδιού"
+            "update_game": "Ενημέρωση παιχνιδιού",
+            "move_focus": "",
+            "previous_page": "",
+            "search": "",
+            "exit": "",
+            "url_bar": "",
+            "next_page": ""
         }
     },
     "docs": "Εγχειρίδιο χρήσης",
@@ -229,30 +273,47 @@
         },
         "label": {
             "disk": "Δίσκος",
-            "speed": "Download"
+            "speed": "Download",
+            "unit": ""
         },
         "link": "Λήψεις",
         "queue": {
             "end-time": "Ολοκληρώθηκε στις",
             "queue-time": "Προστέθηκε στις",
             "start-time": "Ξεκίνησε στις",
-            "type": "Type"
+            "type": "Type",
+            "status": "Κατάσταση"
         },
         "title": "Downloads",
-        "ETA": "Αναμενόμενη ώρα"
+        "ETA": "Αναμενόμενη ώρα",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": ""
+        }
     },
     "epic": {
         "offline-notification-body": "Οι διαδικτυακές υπηρεσίες πιθανό να μη λειτουργούν πλήρως καθώς οι διακομιστές Epic Games ειναι εκτός σύνδεσης!",
         "offline-notification-title": "Εκτός Σύνδεσης"
     },
     "Epic Games": "Epic Games",
-    "error": "Error",
+    "error": {
+        "recovery": ""
+    },
     "favourites": "Αγαπημένα",
     "game": {
         "status": "Κατάσταση",
         "store": "Κατάστημα",
         "title": "Τίτλος παιχνιδιού",
-        "modify": "Τροποποίηση Εγκατάστασης"
+        "modify": "Τροποποίηση Εγκατάστασης",
+        "settings": "Ρυθμίσεις παιχνιδιού"
     },
     "generic": {
         "error": {
@@ -287,7 +348,13 @@
         "only": "μόνο",
         "show_updates_only": "Εμφάνιση μόνο παιχνιδιών με ενημερώσεις",
         "show_support_offline_only": "Εμφάνιση μόνο όσων υποστηρίζονται εκτός σύνδεσης",
-        "show_third_party_managed_only": "Εμφάνιση μόνο όσων διαχειρίζονται τρίτοι"
+        "show_third_party_managed_only": "Εμφάνιση μόνο όσων διαχειρίζονται τρίτοι",
+        "platforms": "Platform",
+        "stores": "Καταστήματα",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": ""
     },
     "help": {
         "amdfsr": "Το FSR της AMD συμβάλλει στην ενίσχυση του ρυθμού καρέ αναβαθμίζοντας χαμηλότερες αναλύσεις σε λειτουργία πλήρους οθόνης. Η ποιότητα της εικόνας αυξάνεται από 5 σε 1 με το κόστος μιας μικρής μείωσης της απόδοσης. Η ενεργοποίηση μπορεί να βελτιώσει την απόδοση.",
@@ -374,8 +441,10 @@
         "wine-wayland": "Το πειραματικό πρόγραμμα οδήγησης Wine-Wayland επιτρέπει στα παιχνίδια να εκτελούνται εγγενώς με το πρωτόκολλο εμφάνισης Wayland. Η ενεργοποίησή του ενδέχεται να προκαλέσει προβλήματα σε ορισμένα παιχνίδια.",
         "WoW64": "Η λειτουργία Wine WoW64 επιτρέπει την εκτέλεση παιχνιδιών 32-bit Windows σε Wine 64-bit. Η ενεργοποίησή της μπορεί να βελτιώσει την απόδοση, αλλά θα μπορούσε επίσης να προκαλέσει προβλήματα σε παλαιότερα 32-bit παιχνίδια.",
         "nvidiaprime": {
-            "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)"
-        }
+            "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)",
+            "link": ""
+        },
+        "hide-window-on-protocol-launch": ""
     },
     "info": {
         "heroic": {
@@ -422,7 +491,9 @@
             "list": "Εναλλαγή σε διάταξη λίστας"
         },
         "hideAlphabetFilter": "Απόκρυψη Αλφαβητικού Φίλτρου",
-        "showAlphabetFilter": "Εμφάνιση Αλφαβητικού Φίλτρου"
+        "showAlphabetFilter": "Εμφάνιση Αλφαβητικού Φίλτρου",
+        "gamesCount_one": "",
+        "gamesCount_other": ""
     },
     "Library": "Συλλογή",
     "loading": {
@@ -436,7 +507,36 @@
         "message": "Συνδεθείτε με την πλατφόρμα σας. Μπορείτε να συνδεθείτε σε περισσότερες από μία πλατφόρμες ταυτόχρονα.",
         "amazon": "Είσοδος Amazon",
         "old-mac": "Η έκδοση του macOS σας είναι η {{version}}. Απαιτείται macOS 12 ή νεότερο για να συνδεθείτε.",
-        "zoom": "Σύνδεση στο Zoom"
+        "zoom": "Σύνδεση στο Zoom",
+        "itchio": "",
+        "button": "Σύνδεση",
+        "logout_confirm": {
+            "message": "Είστε σίγουροι πως θέλετε να αποσυνδεθείτε;",
+            "title": "Αποσύνδεση"
+        },
+        "title_epic": "Epic Games",
+        "title_gog": "GOG",
+        "gog_affiliate": {
+            "activate": "Ενεργοποίηση",
+            "confirm": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "logged_in": "Σύνδεση",
+        "title_steam": "",
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "title_amazon": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": ""
     },
     "message": {
         "sync": "Ο συγχρονισμός ολοκληρώθηκε",
@@ -452,14 +552,16 @@
                 "steam": {
                     "corrupt": "Δεν ήταν δυνατή η προσθήκη του {{game}} σε όλους τους χρήστες Steam που βρέθηκαν. Δείτε τα αρχεία καταγραφής για περισσότερες πληροφορίες. Απαιτείται επανεκκίνηση του Steam για να ισχύσουν οι αλλαγές.",
                     "success": "Το {{game}} προστέθηκε με επιτυχία στο Steam. Απαιτείται επανεκκίνηση του Steam για να ισχύσουν οι αλλαγές.",
-                    "title": "Προστέθηκε στο Steam"
+                    "title": "Προστέθηκε στο Steam",
+                    "success-no-restart": ""
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "Δεν ήταν δυνατή η αφαίρεση του {{game}} από όλους τους χρήστες του Steam που βρέθηκαν. Δείτε τα αρχεία καταγραφής για περισσότερες πληροφορίες. Απαιτείται επανεκκίνηση του Steam για να ισχύσουν οι αλλαγές.",
                     "success": "Το {{game}} αφαιρέθηκε με επιτυχία από το Steam. Απαιτείται επανεκκίνηση του Steam για να ισχύσουν οι αλλαγές.",
-                    "title": "Καταργήθηκε από το Steam"
+                    "title": "Καταργήθηκε από το Steam",
+                    "success-no-restart": ""
                 }
             },
             "reparing": "Ολοκλήρωση Επιδιόρθωσης"
@@ -471,7 +573,7 @@
             "imported": "Το παιχνίδι εισάχθηκε",
             "startInstall": "Η Εγκατάσταση έχει ξεκινήσει",
             "failed": "Αποτυχημένη Εγκατάσταση",
-            "paused": "Εγκατάσταση σε παύση"
+            "paused": "Αποτυχημένη Εγκατάσταση"
         },
         "moved": "Η μετακίνηση ολοκληρώθηκε",
         "moving": "Μετακίνηση παιχνιδιού",
@@ -496,7 +598,8 @@
         "ignore": "Ignore",
         "offline": "Offline",
         "offline-retry-in": "Εκτός σύνδεσης. Επανάληψη σε {{seconds}} δευτερόλεπτα.",
-        "retrying": "Επανάληψη προσπάθειας"
+        "retrying": "Επανάληψη προσπάθειας",
+        "hint-label": ""
     },
     "Open": "Ανοιξε",
     "options": {
@@ -505,16 +608,22 @@
             "placeHolderKey": "NAME",
             "placeHolderValue": "Π.χ..: Διαδρομή/Στα/ΕπιπλέονΑρχεία",
             "title": "Μεταβλητές Περιβάλλοντος",
-            "value": "Τιμή"
+            "value": "Τιμή",
+            "placeHolderV": ""
         },
         "env_variables": {
             "error": {
                 "empty_key": "Τα ονόματα μεταβλητών δεν μπορούν να είναι κενά",
                 "equal_sign_in_key": "Τα ονόματα μεταβλητών δεν μπορούν να περιέχουν το σύμβολο \"=\"",
-                "space_in_key": "Τα ονόματα μεταβλητών δεν μπορούν να περιέχουν κενά"
+                "space_in_key": "Τα ονόματα μεταβλητών δεν μπορούν να περιέχουν κενά",
+                "duplicate_key": ""
             },
             "example": "ΜΗΝ συμπεριλάβετε το σύμβολο \"=\", π.χ.: για μια ρύθμιση όπως \"MY_FLAG=123\", ορίστε το MY_FLAG στο ΟΝΟΜΑ και το 123 στο ΤΙΜΗ.",
-            "info": "Ορίστε τις μεταβλητές περιβάλλοντος που θα προστεθούν στην εντολή."
+            "info": "Ορίστε τις μεταβλητές περιβάλλοντος που θα προστεθούν στην εντολή.",
+            "clear_all_confirm": "",
+            "add_new": "",
+            "bulk_edit": "",
+            "bulk_edit_error": ""
         },
         "gameargs": {
             "placeholder": "Εισαγάγετε τα επιχειρήματα εκκινητή",
@@ -553,7 +662,8 @@
         "gogdl-version": "Έκδοση GOGDL: ",
         "legendary-version": "Έκδοση Legendary: ",
         "weblate": "Βοηθήστε να μεταφραστεί το Heroic.",
-        "nile-version": "Έκδοση Nile: "
+        "nile-version": "Έκδοση Nile: ",
+        "aurelia-version": ""
     },
     "Other": "Other",
     "placeholder": {
@@ -563,7 +673,8 @@
         "dxvkfpsvalue": "Θετική ακέραια τιμή (π.χ. 30, 60, ...)",
         "egs-prefix": "Πρόθημα διαδρομής εγκατάστασης EGS",
         "prefered_language": "Κωδικός 2 ή 4 χαρακτήρων (π.χ.: \"en\" ή \" en-US\")",
-        "alt-nile-bin": "Χρησιμοποιώντας το ενσωματωμένο δυαδικό σύστημα Nile..."
+        "alt-nile-bin": "Χρησιμοποιώντας το ενσωματωμένο δυαδικό σύστημα Nile...",
+        "alt-aurelia-bin": "Χρήση ενσωματωμένου δυαδικού αρχείου Aurelia..."
     },
     "platforms": {
         "linux": "Linux",
@@ -583,7 +694,8 @@
             "queued": "Σε ουρά",
             "remove": "Remove from Downloads",
             "pause": "Παύση λήψης",
-            "resume": "Συνέχιση λήψης"
+            "resume": "Συνέχιση λήψης",
+            "paused": ""
         }
     },
     "Recent": "Παίχτηκε Πρόσφατα",
@@ -630,7 +742,8 @@
             "removeConfirm": "Είστε βέβαιοι ότι θέλετε να απεγκαταστήσετε την επικάλυψη EOS;",
             "removeConfirmTitle": "Επιβεβαίωση αφαίρεσης επικάλυψης",
             "updateNow": "Ενημέρωση",
-            "updating": "Ενημέρωση..."
+            "updating": "Ενημέρωση...",
+            "description": ""
         },
         "esync": "Ενεργοποίηση Esync",
         "exit-to-tray": "Έξοδος σε Μπάρα Εργαλειών",
@@ -689,10 +802,15 @@
                 "heroic": "Γενικό αρχείο καταγραφής του Heroic",
                 "legendary": "Αρχείο καταγραφής του Epic Games / Legendary",
                 "nile": "Αρχείο καταγραφής του Amazon / Nile",
-                "zoom": "Αρχείο καταγραφής του Zoom"
+                "zoom": "Αρχείο καταγραφής του Zoom",
+                "itchio": "",
+                "steam": ""
             },
             "join-heroic-discord": "Γίνετε μέλος του Discord μας",
-            "show-uploads": "Εμφάνιση μεταφορτωμένων αρχείων καταγραφής"
+            "show-uploads": "Εμφάνιση μεταφορτωμένων αρχείων καταγραφής",
+            "error": "",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "mangohud": "Ενεργοποίηση Mangohud (απαραίτητη η εγκατάσταση του Mangohud)",
         "manualsync": {
@@ -712,12 +830,15 @@
         "preferSystemLibs": "Προτίμηση βιβλιοθηκών συστήματος",
         "runexe": {
             "message": "Εναποθέστε αρχεία εδώ",
-            "title": "Εκτέλεση EXE με Πρόθημα"
+            "title": "Εκτέλεση EXE με Πρόθημα",
+            "description": ""
         },
         "savefolder": {
             "not-found": "Ο φάκελος αποθήκευσης δεν βρέθηκε, επιλέξτε τον χειροκίνητα (κάντε κλικ για να προσπαθήσετε ξανά)",
             "placeholder": "Διαλέξτε τον ακριβή φάκελο αποθήκευσης παιχνιδιών",
-            "warning": "Ελέγξτε αν η διαδρομή είναι σωστή (κάντε κλικ για να προσπαθήσετε ξανά)"
+            "warning": "Ελέγξτε αν η διαδρομή είναι σωστή (κάντε κλικ για να προσπαθήσετε ξανά)",
+            "retry": "",
+            "title": ""
         },
         "select_theme": "Επιλογή θέματος",
         "showfps": "Ένδειξη ταχύτητας καρέ (DX9, 10 και 11)",
@@ -787,24 +908,133 @@
             "enableLimiter": "Ενεργοποίηση περιορισμού FPS",
             "enableUpscaling": "Ενεργοποίηση Upscaling",
             "missingMsg": "Το gamescope δεν βρέθηκε στο PATH. Εγκαταστήστε το ή προσθέστε το στο PATH.",
-            "warningFlatpak": "Δεν βρέθηκε κάποια συμβατή έκδοση του Gamescope. Εγκαταστήστε το πακέτο flatpak του Gamescope με το περιβάλλον εκτέλεσης {{runtimeVersion}} και επανεκκινήστε το Heroic."
+            "warningFlatpak": "Δεν βρέθηκε κάποια συμβατή έκδοση του Gamescope. Εγκαταστήστε το πακέτο flatpak του Gamescope με το περιβάλλον εκτέλεσης {{runtimeVersion}} και επανεκκινήστε το Heroic.",
+            "enableHDR": "Ενεργοποίηση HDR"
         },
         "hdr": "Ενεργοποίηση HDR",
         "no-tray-icon": "Απόκρυψη εικονιδίου γραμμής εργασιών (απαιτείται επανεκκίνηση)",
         "scripts": "Scripts:",
         "verboseLogs": {
-            "description": "Ενεργοποίηση λεπτομερών αρχείων καταγραφής"
+            "description": "Ενεργοποίηση λεπτομερών αρχείων καταγραφής",
+            "hint": ""
         },
         "wineWayland": "Ενεργοποίηση του Wine-Wayland (Experimental) (η έκδοση Wine πρέπει να την υποστηρίζει)",
         "WoW64": "Ενεργοποίηση του WoW64 (Experimental)",
         "enable-quick-sync-menu": "Ενεργοποίηση Quick Save-Sync Menu στο game page",
         "disable_gog_presence": "Απενεργοποίηση ενημερώσεων GOG Presence",
-        "start-in-console-mode": ""
+        "start-in-console-mode": "",
+        "steamRuntime": {
+            "label": "Χρήση Steam Runtime",
+            "noRuntimeOption": "None"
+        },
+        "tools": {
+            "open": "Άνοιγμα",
+            "selectExe": "Επιλογή αρχείου EXE",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "gamepad-repeat-frequency": "",
+        "fsync-description": "",
+        "hide-window-on-protocol-launch": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "nvidiaprime": {
+            "description": ""
+        },
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "gamepad-initial-repeat-delay": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "alt-aurelia-bin": "Επιλέξτε ένα εναλλακτικό δυαδικό αρχείο Aurelia",
+        "steamLaunchTarget": {
+            "downloadBuild": "Download",
+            "missingRuntime": "Το VCRuntime δεν είναι εγκατεστημένο",
+            "missingBuild": "",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": ""
+        },
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": ""
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Εγκατάσταση του BattlEye Runtime...",
-            "name": "Χώρος Εκτέλεσης BattlEye AntiCheat"
+            "name": "Χώρος Εκτέλεσης BattlEye AntiCheat",
+            "hint": ""
         },
         "clear-cache": "Εκκαθάριση κρυφής μνήμης Heroic",
         "copiedToClipboard": "Αντιγράφηκε στο πρόχειρο!",
@@ -816,7 +1046,8 @@
                 "title": "Απαιτείται το GameMode"
             },
             "installing": "Εγκατάσταση του EAC Runtime...",
-            "name": "Χώρος Εκτέλεσης  EasyAntiCheat"
+            "name": "Χώρος Εκτέλεσης  EasyAntiCheat",
+            "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -837,7 +1068,9 @@
             "wineExt": "Wine Extensions",
             "gamescope": "Gamescope",
             "systemInformation": "Πληροφορίες Συστήματος",
-            "legacy": "Legacy"
+            "legacy": "Legacy",
+            "categories": "Κατηγορίες",
+            "tabs": ""
         },
         "open-config-file": "Άνοιγμα αρχείου παραμετροποίησης",
         "reset-heroic": "Επαναφορά Heroic",
@@ -858,15 +1091,21 @@
                 "help4": "Πληροφορίες συλλογής GOG (λίστα παιχνιδιών, πληροφορίες παραθύρου διαλόγου εγκατάστασης, πληροφορίες API, π.χ.: απαιτήσεις)",
                 "help5": "Πληροφορίες συλλογής Amazon (λίστα παιχνιδιών, πληροφορίες παραθύρου διαλόγου εγκατάστασης)",
                 "help6": "Αυτό ΔΕΝ θα διαγράψει:",
-                "help7": "Σύνδεση στο κατάστημα"
+                "help7": "Σύνδεση στο κατάστημα",
+                "description": ""
             },
             "details": "Λεπτομέριες",
             "title": {
                 "resetHeroic": "Επαναφορά Heroic",
-                "clearCache": "Εκκαθάριση προσωρινής μνήμης"
+                "clearCache": "Εκκαθάριση προσωρινής μνήμης",
+                "clearImagesCache": ""
             },
             "resetHeroic": {
-                "help": "Αυτό θα αφαιρέσαι όλες τις Ρυθμίσεις και την προσωρινή μνήμη, αλλά δεν θα αφαιρέσει τα εγκατεστημένα παιχνίδια ή τις πληροφορίες εισόδου του Epic. Οι φορητές εκδόσεις (AppImage, WinPortable, ...) του Heroic θα πρέπει να επανεκκινηθούν χειροκίνητα."
+                "help": "Αυτό θα αφαιρέσαι όλες τις Ρυθμίσεις και την προσωρινή μνήμη, αλλά δεν θα αφαιρέσει τα εγκατεστημένα παιχνίδια ή τις πληροφορίες εισόδου του Epic. Οι φορητές εκδόσεις (AppImage, WinPortable, ...) του Heroic θα πρέπει να επανεκκινηθούν χειροκίνητα.",
+                "description": ""
+            },
+            "clearImagesCache": {
+                "description": ""
             }
         },
         "systemInformation": {
@@ -890,7 +1129,10 @@
             "software": "Λογισμικό:",
             "steamDeck": "Steam Deck {{model}}",
             "systemModel": "Μοντέλο συστήματος:",
-            "systemSpecifications": "Προδιαγραφές συστήματος:"
+            "systemSpecifications": "Προδιαγραφές συστήματος:",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
         },
         "launchOptions": "Ρυθμίσεις Εκκίνησης",
         "custom_css": {
@@ -915,19 +1157,67 @@
             "help": {
                 "description": ""
             }
+        },
+        "section": {
+            "downloads": "Downloads",
+            "experimental": "Πειραματικές Λειτουργίες",
+            "launch": "Ρυθμίσεις Εκκίνησης",
+            "wineTools": "Εργαλεία",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "binaries": "",
+            "graphics": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "wineVersion": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "epic": "Epic Games",
+            "gog": "GOG",
+            "gamescopeAdditionalOptions": "Επιπρόσθετες επιλογές"
+        },
+        "open-game-settings-file-hint": "",
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": ""
+        },
+        "clear-images-cache": "",
+        "copySettings": {
+            "button": "Αντιγραφή"
+        },
+        "gamepad": {
+            "button": {
+                "back": "Πίσω",
+                "guide": "Λειτουργία κονσόλας"
+            }
         }
     },
     "Settings": "Ρυθμίσεις",
     "sidebar": {
         "collapse": "Σύμπτυξη πλαϊνής γραμμής",
         "uncollapse": "Κατάργηση σύμπτυξης πλαϊνής γραμμής",
-        "console": "Λειτουργία κονσόλας"
+        "console": "Λειτουργία κονσόλας",
+        "storesLogin": "Σύνδεση στο κατάστημα"
     },
     "status": {
         "installing": "Εγκατάσταση",
         "logging": "Σύνδεση...",
         "processing": "Επεξεργασία αρχείων, παρακαλώ περιμένετε",
-        "preparing_login": "Προετοιμασία σύνδεσης... "
+        "preparing_login": "Προετοιμασία σύνδεσης... ",
+        "installed": "Εγκατάσταση",
+        "preparing": ""
     },
     "store": "Κατάστημα Epic",
     "stores": "Καταστήματα",
@@ -951,7 +1241,10 @@
         "show": "Εμφάνιση"
     },
     "two_col_table": {
-        "save_hint": "Οι αλλαγές σε αυτόν τον πίνακα δεν αποθηκεύονται αυτόματα. Κάντε κλικ στο κουμπί +"
+        "save_hint": "Οι αλλαγές σε αυτόν τον πίνακα δεν αποθηκεύονται αυτόματα. Κάντε κλικ στο κουμπί +",
+        "add": "Προσθήκη",
+        "edit": "",
+        "remove": ""
     },
     "Update Available!": "Ενημέρωση διαθέσιμη!",
     "userselector": {
@@ -962,14 +1255,18 @@
         "manageaccounts": "Λογαριασμοί",
         "quit": "Έξοδος",
         "cancel": "Ακύρωση",
-        "quitMessage": "Είσαι σίγουρος ότι θέλεις να παραιτηθείς?"
+        "quitMessage": "Είσαι σίγουρος ότι θέλεις να παραιτηθείς?",
+        "manage": ""
     },
     "webview": {
         "controls": {
             "back": "Πήγαινε πίσω",
             "forward": "Πήγαινε μπροστά",
             "openInBrowser": "Άνοιγμα σε πρόγραμμα περιήγησης",
-            "reload": "Επαναφόρτωση σελίδας"
+            "reload": "Επαναφόρτωση σελίδας",
+            "enableGameInput": "",
+            "home": "",
+            "disableGameInput": ""
         }
     },
     "wine": {
@@ -984,7 +1281,8 @@
             "open_folder": "",
             "update": "Ενημέρωση",
             "settings": "Ρυθμίσεις",
-            "no-results": ""
+            "no-results": "",
+            "subtitle": ""
         },
         "release": "Ημερομηνία κυκλοφορίας",
         "size": "Μέγεθος",
@@ -1045,7 +1343,10 @@
     },
     "emptyLibrary": {
         "noResults": "Τα τρέχοντα φίλτρα δεν παρήγαγαν κανένα αποτέλεσμα.",
-        "noGames": "Η βιβλιοθήκη σας είναι κενή.<br /><br />Κάντε κλικ <4>εδώ</4> για να συνδεθείτε με τους λογαριασμούς σας Epic, GOG.com ή Amazon. Στη συνέχεια, τα παιχνίδια σας θα εμφανιστούν εδώ στη Βιβλιοθήκη.<br /><br />Για να χρησιμοποιήσετε παιχνίδια ή εφαρμογές από άλλες πηγές, κάντε κλικ <br /> για να τα προσθέσετε χειροκίνητα."
+        "noGames": "Η βιβλιοθήκη σας είναι κενή.<br /><br />Κάντε κλικ <4>εδώ</4> για να συνδεθείτε με τους λογαριασμούς σας Epic, GOG.com ή Amazon. Στη συνέχεια, τα παιχνίδια σας θα εμφανιστούν εδώ στη Βιβλιοθήκη.<br /><br />Για να χρησιμοποιήσετε παιχνίδια ή εφαρμογές από άλλες πηγές, κάντε κλικ <br /> για να τα προσθέσετε χειροκίνητα.",
+        "description": "",
+        "noResultsTitle": "",
+        "title": ""
     },
     "window": {
         "close": "Kλείσιμο",
@@ -1116,10 +1417,10 @@
     "amazon-luna": "Amazon Luna",
     "wineExplanation": {
         "proton-ge": "Το GE-Proton είναι μια παραλλαγή του Proton που δημιουργήθηκε από το Glorious Eggroll. Προορίζεται για χρήση μαζί με τον umu launcher (προεπιλογή στο Heroic).",
-        "wine-ge": "Το Wine-GE-Proton είναι μια παραλλαγή του Wine που δημιουργήθηκε από την Glorious Eggroll. Έχει καταργηθεί υπέρ του GE-Proton με τον umu launcher.",
         "gpt": "",
         "wine-crossover": "",
-        "wine-staging-macos": ""
+        "wine-staging-macos": "",
+        "proton-cachyos": ""
     },
     "zoom-store": "Κατάστημα Zoom",
     "launch": {
@@ -1156,7 +1457,8 @@
                 "PL": "",
                 "BR": "",
                 "CH": "",
-                "TR": ""
+                "TR": "",
+                "ZA": ""
             },
             "auto": "",
             "label": ""
@@ -1177,9 +1479,13 @@
             "genresPlaceholder": "",
             "features": "",
             "featuresPlaceholder": "",
-            "ageRatingAll": "",
+            "ageRatingAll": "Όλα",
             "pageSize": "",
-            "releaseYear": ""
+            "releaseYear": "",
+            "platform": "Platform",
+            "hideOwned": "",
+            "wishlistOnly": "",
+            "platformAny": ""
         },
         "sidebar": "Προσφορές",
         "sort": {
@@ -1203,17 +1509,36 @@
         "title": "Προσφορές GOG",
         "pagination": {
             "prev": ""
-        }
+        },
+        "tabs": {
+            "label": "Κατάστημα",
+            "all": ""
+        },
+        "titleMulti": "Προσφορές",
+        "currency": {
+            "label": ""
+        },
+        "view": {
+            "label": "",
+            "list": "",
+            "grid": ""
+        },
+        "storeBadge": {
+            "gmgDrmHint": "",
+            "gmgHint": "",
+            "humbleHint": ""
+        },
+        "affiliateBanner": ""
     },
     "steamgriddb": {
         "error": {
             "no-games": "",
-            "no-grids": "",
+            "no-grids": "Δεν βρέθηκαν αρχεία καταγραφής για το παιχνίδι",
             "search": "",
             "grids": ""
         },
         "picker": {
-            "search": "",
+            "search": "Αναζήτηση για Παιχνίδια",
             "title": "",
             "select-game": ""
         }
@@ -1225,7 +1550,12 @@
             "title": "",
             "hintSuffix": ""
         },
-        "sort": "",
+        "sort": {
+            "last_played": "Παίχτηκε Τελευταία φορά",
+            "label": "",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
         "cancel": {
             "hintSuffix": "",
             "hintPrefix": ""
@@ -1249,7 +1579,213 @@
         "empty": "",
         "games": "Εγκατεστημένα Παιχνίδια",
         "quitApp": "",
-        "loading": ""
+        "loading": "",
+        "install": {
+            "platform": "Platform",
+            "title": "Εγκατάσταση παιχνιδιού",
+            "wineLoading": "Φόρτωση",
+            "path": "Εγκατάσταση",
+            "wineMissing": "No path selected",
+            "wine": ""
+        },
+        "cancelUpdate": {
+            "title": "",
+            "message": ""
+        },
+        "removeFromQueue": {
+            "message": ""
+        },
+        "cancelInstall": {
+            "title": "",
+            "message": ""
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": ""
     },
-    "next": "Επόμενο"
+    "next": "Επόμενο",
+    "common": {
+        "add": "Προσθήκη",
+        "cancel": "Ακύρωση",
+        "warning": "Προειδοποίηση",
+        "edit": "",
+        "save": "",
+        "clear_all": "",
+        "duplicate": "",
+        "confirm": "",
+        "remove": ""
+    },
+    "Community": "",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "",
+            "toggle": "",
+            "description": ""
+        }
+    },
+    "Accounts": "",
+    "General": "",
+    "itchio-store": "",
+    "Update available!": "Ενημέρωση διαθέσιμη!",
+    "support": {
+        "actions": {
+            "open": "Άνοιγμα",
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": ""
+        },
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": ""
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": ""
+        },
+        "title": "",
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "",
+            "membership": "",
+            "drmFree": "",
+            "donation": ""
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "cloudSync": {
+        "back": "Πίσω",
+        "button": {
+            "download": "Download",
+            "view": "",
+            "keep": "",
+            "sync": "",
+            "upload": ""
+        },
+        "column": {
+            "size": "Μέγεθος",
+            "modified": "",
+            "file": ""
+        },
+        "never": "Ποτέ",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "",
+            "cloudEmpty": "",
+            "fileCount_other": ""
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "download": "Γίνεται λήψη"
+        },
+        "back": "Πίσω",
+        "close": "Kλείσιμο",
+        "installed-games": "Εγκατεστημένα Παιχνίδια",
+        "next": "Επόμενο",
+        "per-game": "Ρυθμίσεις παιχνιδιού",
+        "platform": "Platform",
+        "stage": {
+            "credentials": "Σύνδεση στο κατάστημα",
+            "globalSettings": "Καθολικές Ρυθμίσεις",
+            "perGameSettings": "Ρυθμίσεις παιχνιδιού"
+        },
+        "step3": {
+            "title": "Καθολικές Ρυθμίσεις"
+        },
+        "step4": {
+            "selectAll": "Επιλογή Όλων"
+        },
+        "step5": {
+            "title": "Σύνδεση στο κατάστημα"
+        },
+        "step6": {
+            "prefixPath": "Wine Prefix",
+            "wine-downloadable": "Download",
+            "wine-unavailable": "Δεν υπάρχει διαθέσιμο DLC"
+        },
+        "steps": {
+            "credentials": "Σύνδεση στο κατάστημα",
+            "done": "Ολοκληρώθηκε",
+            "global-settings": "Καθολικές Ρυθμίσεις",
+            "per-game": "Ρυθμίσεις παιχνιδιού"
+        },
+        "summaryValue": "Τιμή",
+        "version": "Έκδοση Heroic",
+        "wine-versions": "Έκδοση Wine"
+    }
 }

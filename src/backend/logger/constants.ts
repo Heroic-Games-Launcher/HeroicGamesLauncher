@@ -6,6 +6,8 @@ const LogPrefix = {
   Gog: 'Gog',
   Nile: 'Nile',
   Zoom: 'Zoom',
+  Itchio: 'Itchio',
+  Steam: 'Steam',
   WineDownloader: 'WineDownloader',
   ToolInstaller: 'ToolInstaller',
   GlobalConfig: 'GlobalConfig',
@@ -21,6 +23,7 @@ const LogPrefix = {
   ExtraGameInfo: 'ExtraGameInfo',
   Sideload: 'Sideload',
   LogUploader: 'LogUploader',
+  ImportExport: 'ImportExport',
   HumbleBundle: 'HumbleBundle'
 }
 type LogPrefix = (typeof LogPrefix)[keyof typeof LogPrefix]
@@ -35,6 +38,8 @@ const RunnerToLogPrefixMap: Record<Runner, LogPrefix> = {
   nile: LogPrefix.Nile,
   sideload: LogPrefix.Sideload,
   zoom: LogPrefix.Zoom,
+  itchio: LogPrefix.Itchio,
+  steam: LogPrefix.Steam,
   'humble-bundle': LogPrefix.HumbleBundle
 }
 

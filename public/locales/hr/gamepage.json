@@ -10,7 +10,8 @@
         "move": {
             "message": "Ovo može potrajati, jeste li sigurni?",
             "path": "Odaberi kamo premjestiti",
-            "title": "Premjestite instalaciju igre"
+            "title": "Premjestite instalaciju igre",
+            "steamMessage": ""
         },
         "no": "NE",
         "repair": {
@@ -95,7 +96,16 @@
         "changelog": "",
         "browse_wine_prefix": "",
         "play": "",
-        "browse_files": ""
+        "browse_files": "",
+        "edit-game": "Edit App/Game",
+        "favourite": "Dodaj u omiljene",
+        "unfavourite": "Makni iz omiljenih",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Back",
+        "skip-installer": {
+            "title": "Preskoči"
+        }
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Onemogućeno",
@@ -129,9 +139,14 @@
         },
         "modify": "Promjeni instalaciju",
         "changelogFor": "",
-        "install_info": "",
+        "install_info": "Instaliranje u tijeku",
         "extra_info": "",
-        "achievements": ""
+        "achievements": "",
+        "details": "Detalji igre",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "About"
     },
     "gamecard": {
         "moving": "Premještanje",
@@ -161,7 +176,21 @@
         "installedInfo": "Instalirane informacije",
         "protondb-compatibility-info": "Razina kompatibilnosti protona",
         "steamdeck-compatibility-info": "Kompatibilnost sa SteamDeckom",
-        "third-party-app": ""
+        "third-party-app": "",
+        "steamdeck": {
+            "unsupported": "Unsupported",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Prostora dostupno",
@@ -179,7 +208,10 @@
             "multiplayer_message": "",
             "title": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -189,7 +221,8 @@
         "playing": {
             "start": "Igraj Sada",
             "stop": "Igra se (Prekini)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Sinkoniziranje podataka"
@@ -202,7 +235,9 @@
             "installation": "Zaustavi instalaciju"
         },
         "winetricks": "",
-        "redist": ""
+        "redist": "",
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Opcije za pokretanje...",
@@ -236,7 +271,9 @@
             "title": "Game/App Title",
             "broser": "URL preglednika",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Paste an Image URL here",
@@ -247,11 +284,21 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "Provjeri Kompatibilnost",
+            "finish": "Završi",
+            "install": "Zaustavi instalaciju"
         }
     },
     "specs": {
         "minimum": "Minimalno",
-        "recommended": "Preporučeno"
+        "recommended": "Preporučeno",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "Klikni za ažuriranje",
@@ -298,7 +345,9 @@
         "verify": "Provjeri i popravi",
         "extraInfo": "Dodatne informacije",
         "logs": "Dnevnici",
-        "categories": "Kategorije"
+        "categories": "Kategorije",
+        "more": "",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "Ova igra ne podržava spremanje u oblak. Ove informacije pružaju programeri igre. Neke igre implementiraju vlastiti sustav spremanja u oblak",
@@ -333,5 +382,42 @@
         "notice1": ""
     },
     "open-saves-folder": "",
-    "wikiLink": ""
+    "wikiLink": "",
+    "edit-game": {
+        "advanced": "Advanced",
+        "placeholder": {
+            "image": "Paste an Image URL here"
+        },
+        "title": "Edit App/Game",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLCs",
+            "installInfo": "Veličina Preuzimanja",
+            "achievements": "",
+            "launchOptions": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

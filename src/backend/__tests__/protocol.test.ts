@@ -3,8 +3,7 @@ const mockIsCLINoGui = jest.fn()
 jest.mock('../constants/environment', () => ({
   get isCLINoGui() {
     return mockIsCLINoGui()
-  },
-  isSnap: false
+  }
 }))
 
 // Mock paths to avoid XDG_CONFIG_HOME issues
@@ -26,7 +25,11 @@ jest.mock('../config', () => ({
   }
 }))
 
-import { handleProtocol, shouldHideWindowForProtocolArgs } from '../protocol'
+import {
+  handleProtocol,
+  isGameLaunchArgs,
+  shouldHideWindowForProtocolArgs
+} from '../protocol'
 import { app, dialog } from 'electron'
 import { libraryManagerMap } from '../storeManagers'
 import { getMainWindow } from '../main_window'
@@ -62,7 +65,13 @@ jest.mock('../storeManagers', () => ({
     nile: {
       getGame: jest.fn()
     },
+    zoom: {
+      getGame: jest.fn()
+    },
     sideload: {
+      getGame: jest.fn()
+    },
+    steam: {
       getGame: jest.fn()
     }
   }
@@ -140,7 +149,13 @@ describe('protocol.ts --no-gui behavior', () => {
     ;(libraryManagerMap.nile.getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
+    ;(libraryManagerMap.zoom.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
     ;(libraryManagerMap.sideload.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap.steam.getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
   })
@@ -362,6 +377,26 @@ describe('protocol.ts --no-gui behavior', () => {
       expect(
         shouldHideWindowForProtocolArgs(['/path/to/heroic', '--some-flag'])
       ).toBe(false)
+    })
+  })
+
+  describe('isGameLaunchArgs', () => {
+    test('returns true for old-style launch URLs', () => {
+      expect(isGameLaunchArgs(['heroic://launch/test-game'])).toBe(true)
+    })
+
+    test('returns true for new-style launch URLs', () => {
+      expect(
+        isGameLaunchArgs(['heroic://launch?appName=test-game&runner=legendary'])
+      ).toBe(true)
+    })
+
+    test('returns false for non-launch protocol URLs', () => {
+      expect(isGameLaunchArgs(['heroic://ping'])).toBe(false)
+    })
+
+    test('returns false when no heroic URL is present', () => {
+      expect(isGameLaunchArgs(['/path/to/heroic', '--some-flag'])).toBe(false)
     })
   })
 })

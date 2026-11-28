@@ -5,12 +5,13 @@
             "path": "Vyberte novou cestu pro instalaci",
             "title": "Změnit cestu instalace her"
         },
-        "choose": "Vybrat",
+        "choose": "Vyberte",
         "importpath": "Vyberte složku hry pro importování",
         "move": {
             "message": "Toto může trvat dlouho, jste si jisti?",
             "path": "Vyberte, kam se chcete přesunout",
-            "title": "Přesunout instalaci hry"
+            "title": "Přesunout instalaci hry",
+            "steamMessage": "Otevře se Správce úložiště služby Steam, abyste mohli tuto hru přesunout na jiný disk. Po dokončení se stránka Heroic znovu načte."
         },
         "no": "NE",
         "repair": {
@@ -21,7 +22,7 @@
             "title": "Vyberte EXE ke spuštění"
         },
         "select": {
-            "button": "Zvolit",
+            "button": "Vybrat",
             "image": "Vybrat Obrázek"
         },
         "sideload": {
@@ -85,18 +86,34 @@
         "remove_from_favourites": "Odebrat z oblíbených",
         "remove_from_recent": "Odebrat z nedávných",
         "run-exe-first": "Nejprve spustit instalátor",
-        "running-setup": "Spouštění nastavení",
+        "running-setup": "Spouštím instalační program...",
         "sideload": {
             "edit": "Upravit aplikaci/hru"
         },
         "unhide_game": "Odkrýt hru",
         "uninstall": "Odinstalovat",
-        "update": "Update",
+        "update": "Aktualizace",
         "details": "Podrobnosti",
         "changelog": "Zobrazit seznam změn",
         "browse_files": "Procházet soubory",
         "browse_wine_prefix": "Procházet předpony Wine",
-        "play": "HRÁT"
+        "play": "Hrát",
+        "edit-game": "Upravit Hru",
+        "favourite": "Přidat do oblíbených",
+        "unfavourite": "Odebrat z oblíbených",
+        "backToLibrary": "Zpět do knihovny",
+        "steamStore": "Otevřít stránku na Steamu",
+        "back": "Zpět",
+        "next": "Další",
+        "skip-installer": {
+            "title": "Přeskočit",
+            "subtitle": "Už mám spustitelný soubor hry, který mohu spustit a hrát hru"
+        },
+        "run-installer": {
+            "subtitle": "Hra obsahuje instalační program, který je nutné spustit, než ji lze hrát",
+            "title": "Spustit instalační program"
+        },
+        "skip-waiting": "Přeskočit čekání"
     },
     "cloud_save_unsupported": "Nepodporováno",
     "disabled": "Zakázáno",
@@ -130,9 +147,14 @@
         },
         "changelogFor": "Seznam změn hry {{gameTitle}}",
         "modify": "Upravit instalaci",
-        "extra_info": "Další informace",
-        "install_info": "Informace o instalaci",
-        "achievements": "Úspěchy"
+        "extra_info": "Extra",
+        "install_info": "Informace k instalaci",
+        "achievements": "Úspěchy",
+        "details": "Podrobnosti o hře",
+        "about": "O aplikaci",
+        "hoursPlayedShort": "{{hours}} hodin",
+        "overview": "Přehled",
+        "tabs": "Informace o hře"
     },
     "gamecard": {
         "moving": "Přesouvám",
@@ -162,7 +184,21 @@
         "installedInfo": "Instalované informace",
         "protondb-compatibility-info": "Úroveň protonové kompatibility",
         "steamdeck-compatibility-info": "Kompatibilita se SteamDeck",
-        "third-party-app": "Správce třetí strany"
+        "third-party-app": "Správce třetí strany",
+        "genres": "Žánry",
+        "steamdeck": {
+            "unsupported": "Nepodporováno",
+            "playable": "Hratelné",
+            "unknown": "Neznámé",
+            "verified": "Ověřené"
+        },
+        "developer": "Vývojář",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "Povoleno — kliknutím zakážete",
+            "notBought": "Nevlastněné",
+            "disabled": "Zakázáno — kliknutím povolíte"
+        }
     },
     "install": {
         "disk-space-left": "Volné místo",
@@ -182,7 +218,10 @@
             "ok": "Ok",
             "disabled_installation": "Tato hra používá anticheat program, který není kompatibilní s vaším operačním systémem, nebo vývojáři hry nepovolili jeho podporu. To znamená, že funkce pro více hráčů nebudou fungovat a vy (ani tým Heroic) s tím nemůžete nic udělat.<br /><br />Chcete-li tuto hru přesto nainstalovat a vyzkoušet, přejděte do Nastavení, Rozšířené a zaškrtněte možnost povolit instalaci her s nefunkčním nebo zakázaným anticheatem.<br /><br />Upozorňujeme, že pro tuto situaci neexistuje žádné řešení a riskujete, že budete ve hře zablokován."
         },
-        "flatpak-path-not-writtable": "Chyba: této cestě nebyl udělen přístup k sandboxu, vyskytne se ztráta dat."
+        "flatpak-path-not-writtable": "Chyba: této cestě nebyl udělen přístup k sandboxu, vyskytne se ztráta dat.",
+        "free": "zdarma",
+        "steam-no-libraries": "Nebyly nalezeny žádné složky knihovny Steam – nejprve přidejte disk do Steamu.",
+        "steam-path": "Cesta k instalaci (knihovna Steam)"
     },
     "label": {
         "game": {
@@ -192,7 +231,8 @@
         "playing": {
             "start": "Hrát",
             "stop": "Hraji (Zastavit)",
-            "start_with_logs": "Hrát nyní (s protokoly)"
+            "start_with_logs": "Hrát (s logy)",
+            "start_with_logs_hint": "Spustí hru a zároveň zaznamená podrobný log, což se hodí, když potřebujete nahlásit problém"
         },
         "saves": {
             "syncing": "Synchronizuji uložené soubory"
@@ -227,7 +267,9 @@
             "specificVersion-pt1": "Tím se stáhne určitá verze služby Steam z",
             "specificVersion-pt2": "archive.org",
             "specificVersion-pt3": "zprovozněna přes Heroic, protože nové verze Steamu v systému MacOS nefungují."
-        }
+        },
+        "releaseDate": "Datum Vydání",
+        "steam-family-share": "Sdílení v rámci rodiny na Steamu"
     },
     "launch": {
         "options": "Možnosti spuštění...",
@@ -261,7 +303,14 @@
             "title": "Název hry/aplikace",
             "broser": "Adresa URL prohlížeče",
             "useragent": "Vlastní User Agent",
-            "fullscreen": "Spustit na celé obrazovce (F11 pro opuštění)"
+            "fullscreen": "Spustit na celé obrazovce (F11 pro opuštění)",
+            "cover-hint": "Ikona/Grafika (klikněte na obrázek pro hledání v SteamGridDB)",
+            "image-hint": "Čtvercová Ikona (klikněte na obrázek pro hledání v SteamGridDB)",
+            "no-proton-shortcuts": {
+                "subtitle": "Heroic nezjistil žádný nainstalovaný software. Vyberte prosím spustitelný soubor ručně.",
+                "title": "Nebyly nalezeny žádné odkazy"
+            },
+            "proton-shortcuts": "Zjištěný software"
         },
         "placeholder": {
             "image": "Sem vložte URL obrázku, nebo vyberte soubor z vašeho zařízení",
@@ -271,12 +320,36 @@
         },
         "import-hint": {
             "content": "Tuto funkci k této akci NEPOUŽÍVEJTE.<br />Namísto toho se <3>přihlaste do obchodu</3>, vyhledejte hru ve své knihovně, otevřete instalační dialog a klikněte na tlačítko &quot;Importovat hru&quot;",
-            "title": "Důležité! Přidáváte hru z obchodu Epic/GOG/Amazon? Klikněte sem!"
+            "title": "Důležité! Přidáváte hru z Epic/GOG/Amazon?"
+        },
+        "images": {
+            "summary": "Obrázky",
+            "heading": "Vyberte obal hry",
+            "preview": "Náhled",
+            "subheading": "Vyberte si čtvercový obal a banner s hrdinou, nebo vyhledejte na SteamGridDB"
+        },
+        "step": {
+            "compat": "Zkontrolovat kompatibilitu",
+            "finish": "Dokončit",
+            "images": "Obrázky",
+            "install": "Zastavit instalaci",
+            "compat-desc": "Nastavení Wine / Proton",
+            "finish-desc": "Spustitelný soubor a volby",
+            "images-desc": "Obal a obrázek hrdiny",
+            "install-desc": "Spustit instalační program",
+            "meta": "Metadata",
+            "meta-desc": "Název a platforma"
+        },
+        "install": {
+            "installing": "Probíhá instalace {{title}}…",
+            "waiting-log": "Čekám na výstup instalačního programu…"
         }
     },
     "specs": {
         "minimum": "Minimální",
-        "recommended": "Doporučené"
+        "recommended": "Doporučené",
+        "notes": "Poznámky",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Click to Update",
@@ -324,7 +397,9 @@
         "verify": "Zkontrolovat a opravit",
         "extraInfo": "Další informace",
         "logs": "Protokoly",
-        "categories": "Kategorie"
+        "categories": "Kategorie",
+        "more": "Více",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "Tato hra nepodporuje ukládání do cloudu. Tyto informace poskytují vývojáři hry. Některé hry implementují svůj vlastní cloudový systém ukládání.",
@@ -359,5 +434,42 @@
             "pause": "Pozastavit stahování"
         }
     },
-    "open-saves-folder": "Otevřít složku s uloženým postupem"
+    "open-saves-folder": "Otevřít složku s uloženým postupem",
+    "edit-game": {
+        "advanced": "Pokročilé",
+        "cover": "Ikona Hry",
+        "info": {
+            "cover": "Obrázek Ikony",
+            "square": "Čtvercový Obrázek"
+        },
+        "placeholder": {
+            "image": "Vložit URL obrázku"
+        },
+        "reset": "Vrátit do výchozího",
+        "sgdb": {
+            "no-key-link": "Nastavení -> Pokročilé",
+            "no-key-prefix": "Pro hledání Ikon v SteamGridDB vložte klíč API"
+        },
+        "square": "Čtvercová Ikona",
+        "title": "Upravit Hru"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Složky nainstalované itch.io se importují v plném rozsahu, včetně aktualizací. U ostatních složek nemůže Heroic kontrolovat dostupnost aktualizací a jejich odinstalování nevede k odstranění herních souborů."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Úspěchy",
+            "dlc": "DLC",
+            "installInfo": "Velikost ke stažení",
+            "launchOptions": "Možnosti spuštění",
+            "storeInfo": "Systémové informace"
+        },
+        "loggedOut": {
+            "failed": "Načtení {{data}} se nezdařilo.",
+            "message": "Online funkce nemusí fungovat.",
+            "title": "Účet Steam není přihlášen do Heroic"
+        }
+    }
 }

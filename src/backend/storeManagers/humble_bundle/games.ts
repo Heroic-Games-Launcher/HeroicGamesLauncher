@@ -1,5 +1,6 @@
 import LogWriter from 'backend/logger/log_writer'
 import {
+  CloudSyncResult,
   ExecResult,
   ExtraInfo,
   GameInfo,
@@ -295,9 +296,15 @@ export default class HumbleBundleGame implements Game {
     return { stderr: '', stdout: '' }
   }
 
-  async syncSaves(): Promise<string> {
-    // there's no online saves with humble bundle
-    return ''
+  async syncSaves(): Promise<CloudSyncResult> {
+    // Humble has no cloud saves
+    return {
+      appName: this.appName,
+      runner: 'humble-bundle',
+      state: 'failed',
+      reason: 'not-supported',
+      output: 'Sync saves not supported'
+    }
   }
 
   async uninstall({

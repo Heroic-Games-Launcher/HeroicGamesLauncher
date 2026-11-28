@@ -17,6 +17,13 @@ import {
   InstallInfo
 } from 'common/types'
 import { NileLoginData, NileRegisterData } from 'common/types/nile'
+import {
+  ItchioLoginData,
+  ItchioOAuthCodeData,
+  ItchioOAuthLoginData,
+  ItchioRegisterData
+} from 'common/types/itchio'
+import { SteamAccount, SteamLoginData } from 'common/types/steam'
 
 export type Category =
   | 'all'
@@ -25,6 +32,8 @@ export type Category =
   | 'sideload'
   | 'nile'
   | 'zoom'
+  | 'itchio'
+  | 'steam'
   | 'humble-bundle'
 
 export interface ContextType {
@@ -40,6 +49,7 @@ export interface ContextType {
   handleLibraryTopSection: (value: LibraryTopSectionOptions) => void
   platform: NodeJS.Platform | 'unknown'
   isIntelMac: boolean
+  isLinuxArm: boolean
   refresh: (library: Runner, checkUpdates?: boolean) => Promise<void>
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean
@@ -96,6 +106,27 @@ export interface ContextType {
     logout: () => Promise<void>
     enabled: boolean
   }
+  itchio: {
+    library: GameInfo[]
+    username?: string
+    getLoginData: () => Promise<ItchioLoginData>
+    getOAuthUrl: () => Promise<ItchioOAuthLoginData>
+    login: (data: ItchioRegisterData) => Promise<string>
+    loginWithOAuthCode: (data: ItchioOAuthCodeData) => Promise<string>
+    logout: () => Promise<void>
+  }
+  steam: {
+    library: GameInfo[]
+    username?: string
+    login: (
+      credentials: SteamLoginData
+    ) => Promise<{ status: 'done' | 'error'; error?: string }>
+    loginQr: () => Promise<{ status: 'done' | 'error'; error?: string }>
+    logout: () => Promise<void>
+    enabled: boolean
+    users: SteamAccount[]
+    logoutUser: (steamId: string) => void
+  }
   humbleBundle: {
     library: GameInfo[]
     email?: string
@@ -121,6 +152,10 @@ export interface ContextType {
   sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
   setHideChangelogsOnStartup: (value: boolean) => void
+  disableDiscounts: boolean
+  setDisableDiscounts: (value: boolean) => void
+  disableGOGAffiliate: boolean
+  setDisableGOGAffiliate: (value: boolean) => void
   lastChangelogShown: string | null
   setLastChangelogShown: (value: string) => void
   help: {
@@ -141,6 +176,7 @@ export type DialogModalOptions = {
   title?: string
   message?: string | React.ReactElement
   buttons?: Array<ButtonOptions>
+  buttonLayout?: 'inline' | 'stacked'
   type?: DialogType
   className?: string
   onClose?: () => void
@@ -179,7 +215,7 @@ declare global {
       canvas_width: number,
       canvas_height: number
     ) => Promise<string>
-    setTheme: (themeClass: string) => void
+    setTheme: (themeClass: string) => Promise<string>
     isSteamDeck: boolean
     isSteamDeckGameMode: boolean
     isFlatpak: boolean
@@ -219,6 +255,8 @@ export interface StoresFilters {
   nile: boolean
   sideload: boolean
   zoom: boolean
+  itchio: boolean
+  steam: boolean
   'humble-bundle': boolean
 }
 
@@ -257,6 +295,8 @@ export interface LibraryContextType {
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
+  showSteamOwnedOnly: boolean
+  setShowSteamOwnedOnly: (value: boolean) => void
   setShowCategories: (value: boolean) => void
   showAlphabetFilter: boolean
   onToggleAlphabetFilter: () => void

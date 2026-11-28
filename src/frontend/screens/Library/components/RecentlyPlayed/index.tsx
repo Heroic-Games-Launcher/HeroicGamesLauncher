@@ -1,8 +1,11 @@
-import React, { useContext, useEffect, useState } from 'react'
+import { memo, useCallback, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { GameInfo, Runner } from 'common/types'
 import GamesList from '../GamesList'
+import { SectionHeader } from 'frontend/components/UI'
+import LibraryContext from '../../LibraryContext'
+import { countGames } from 'frontend/helpers/library'
 import { configStore } from 'frontend/helpers/electronStores'
 
 interface Props {
@@ -33,19 +36,28 @@ function getRecentGames(
   return games
 }
 
-export default React.memo(function RecentlyPlayed({
+export default memo(function RecentlyPlayed({
   handleModal,
   onlyInstalled,
   showHidden
 }: Props) {
   const { t } = useTranslation()
-  const { epic, gog, sideloadedLibrary, amazon, zoom, humbleBundle } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    sideloadedLibrary,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle
+  } = useContext(ContextProvider)
+  const { layout } = useContext(LibraryContext)
   const [recentGames, setRecentGames] = useState<GameInfo[]>([])
 
   const hiddenGames = useContext(ContextProvider).hiddenGames
 
-  const loadRecentGames = async () => {
+  const loadRecentGames = useCallback(async () => {
     const hiddenAppNames = hiddenGames.list.map((game) => game.appName)
     const { maxRecentGames } = await window.api.requestAppSettings()
     let newRecentGames = getRecentGames(
@@ -55,6 +67,8 @@ export default React.memo(function RecentlyPlayed({
         ...sideloadedLibrary,
         ...amazon.library,
         ...zoom.library,
+        ...itchio.library,
+        ...steam.library,
         ...humbleBundle.library
       ],
       maxRecentGames,
@@ -66,13 +80,23 @@ export default React.memo(function RecentlyPlayed({
       )
     }
     setRecentGames(newRecentGames)
-  }
+  }, [
+    epic.library,
+    gog.library,
+    sideloadedLibrary,
+    amazon.library,
+    zoom.library,
+    steam.library,
+    hiddenGames,
+    onlyInstalled,
+    showHidden
+  ])
 
   useEffect(() => {
-    loadRecentGames()
+    void loadRecentGames()
 
     const onRecentGamesUpdated = () => {
-      loadRecentGames()
+      void loadRecentGames()
     }
 
     const recentGamesChangedRemoveListener =
@@ -86,6 +110,8 @@ export default React.memo(function RecentlyPlayed({
     gog.library,
     amazon.library,
     zoom.library,
+    itchio.library,
+    steam.library,
     humbleBundle.library,
     sideloadedLibrary,
     hiddenGames,
@@ -98,9 +124,18 @@ export default React.memo(function RecentlyPlayed({
 
   return (
     <>
-      <h5 className="libraryHeader">{t('Recent', 'Played Recently')}</h5>
+      <SectionHeader
+        className="librarySectionHeader"
+        title={t('Recent', 'Played recently')}
+        subtitle={t('library.gamesCount', {
+          count: countGames(recentGames),
+          defaultValue_one: '{{count}} game',
+          defaultValue_other: '{{count}} games'
+        })}
+      />
       <GamesList
         library={recentGames}
+        layout={layout}
         isFirstLane
         handleGameCardClick={handleModal}
         onlyInstalled={onlyInstalled}

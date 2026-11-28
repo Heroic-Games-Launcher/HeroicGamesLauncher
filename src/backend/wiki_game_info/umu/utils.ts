@@ -12,15 +12,17 @@ const storeMapping: Record<Runner, string> = {
   nile: 'amazon',
   sideload: 'sideload',
   zoom: 'zoomplatform',
-  'humble-bundle': 'humble-bundle'
+  itchio: 'itchio',
+  steam: 'none',
+  'humble-bundle': 'humble'
 }
 
 export async function getUmuId(
   appName: string,
   runner: Runner
 ): Promise<string | null> {
-  // if it's a sideload, there won't be any umu id
-  if (runner === 'sideload') {
+  // sideload and itchio aren't tracked in umu's database
+  if (runner === 'sideload' || runner === 'itchio') {
     return null
   }
 

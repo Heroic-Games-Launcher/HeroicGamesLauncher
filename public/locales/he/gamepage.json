@@ -20,7 +20,8 @@
         "move": {
             "path": "בחרו לאיפה אתם רוצים להזיז",
             "title": "הזז מיקום התקנה של המשחק",
-            "message": "זה עלול לקחת זמן רב, אתם בטוחים?"
+            "message": "זה עלול לקחת זמן רב, אתם בטוחים?",
+            "steamMessage": ""
         },
         "no": "לא",
         "repair": {
@@ -54,16 +55,16 @@
         },
         "ok": "אישור",
         "offline_warning": {
-            "message": "",
-            "playAnyway": "",
-            "title": ""
+            "message": "יתכן שהמשחק הזה לא יעבוד כראוי ללא גישה לאינטרנט. רוצה לנסות בכל זאת?",
+            "playAnyway": "שחק בכל מקרה",
+            "title": "אין רשת"
         },
         "selectLaunchOption": {
             "title": "",
-            "body": ""
+            "body": "אנא בחר אפשרות הרצה למשחק זה (ניתן שינוי מאוחר יותר בהגדרות המשחק):"
         },
         "sync": {
-            "force_download_warning": "",
+            "force_download_warning": "קבצים מקומיים שנשמרו ימחקו. מעוניין להמשיך?",
             "force_upload_warning": ""
         }
     },
@@ -95,7 +96,13 @@
         "changelog": "הצג שינויים",
         "browse_wine_prefix": "",
         "play": "",
-        "browse_files": ""
+        "browse_files": "",
+        "edit-game": "ערוך אפליקציה/משחק",
+        "favourite": "הוסף למועדפים",
+        "unfavourite": "הסר ממועדפים",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "חזור"
     },
     "gamecard": {
         "repairing": "מתקן",
@@ -114,7 +121,21 @@
         "steamdeck-compatibility-info": "התאמה לSteamDeck",
         "syncsaves": "סנכרון שמירות",
         "protondb-compatibility-info": "רמת תאימות Proton",
-        "third-party-app": ""
+        "third-party-app": "",
+        "steamdeck": {
+            "unsupported": "לא נתמך",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCים",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "sideload": {
         "info": {
@@ -123,7 +144,9 @@
             "image": "תמונת אפליקציה",
             "title": "כותרת אפליקציה/משחק",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "title": "הוסיפו כותרת למשחק/אפליקציה שלכם",
@@ -137,6 +160,14 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "בדוק התאמה",
+            "finish": "סיים",
+            "install": "הפסק התקנה"
         }
     },
     "status": {
@@ -182,8 +213,10 @@
         "move": "הזז משחק",
         "addShortcut": "הוסף קיצור דרך",
         "addToSteam": "הוסף ל-Steam",
-        "verify": "אמת קבצים ותקן",
-        "categories": ""
+        "verify": "אימות קבצי המשחק ותיקונם",
+        "categories": "",
+        "more": "",
+        "options": "אפשרויות"
     },
     "cloud_save_unsupported": "לא נתמך",
     "enabled": "מופעל",
@@ -214,9 +247,14 @@
         },
         "changelogFor": "",
         "modify": "",
-        "install_info": "",
+        "install_info": "מתקין",
         "extra_info": "",
-        "achievements": ""
+        "achievements": "",
+        "details": "פרטי משחק",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "אודות"
     },
     "dlc": {
         "installDlcs": "התקן את כל הDLCים"
@@ -250,7 +288,8 @@
         "playing": {
             "stop": "משחק (עצור)",
             "start": "שחקו עכשיו",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "ubisoft": "מתקין Ubisoft Connect",
         "saves": {
@@ -262,7 +301,9 @@
             "installation": "הפסק התקנה"
         },
         "winetricks": "",
-        "redist": ""
+        "redist": "",
+        "releaseDate": "תאריך יציאה",
+        "steam-family-share": ""
     },
     "install": {
         "wineversion": "גרסת Wine",
@@ -282,7 +323,10 @@
             "install_anyway": "",
             "ok": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "not_logged_in": {
         "amazon": "אתה לא מחובר לחשבון אמזון בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
@@ -308,7 +352,9 @@
     },
     "specs": {
         "minimum": "מינימום",
-        "recommended": "מומלצים"
+        "recommended": "מומלצים",
+        "other": "אחר",
+        "notes": ""
     },
     "Open": "פתוח",
     "queue": {
@@ -334,5 +380,42 @@
         "notice1": ""
     },
     "open-saves-folder": "",
-    "wikiLink": ""
+    "wikiLink": "",
+    "edit-game": {
+        "advanced": "מתקדם",
+        "placeholder": {
+            "image": "הדבק קישור תמונה לפה"
+        },
+        "title": "ערוך אפליקציה/משחק",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLCים",
+            "installInfo": "גודל הורדה",
+            "storeInfo": "מידע מערכת",
+            "achievements": "",
+            "launchOptions": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }
