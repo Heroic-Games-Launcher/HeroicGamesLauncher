@@ -10,7 +10,8 @@
         "move": {
             "message": "ഇതിനിത്തിരി നേരമെടുക്കും, കുഴപ്പമില്ലല്ലോ?",
             "path": "എങ്ങോട്ടു മാറ്റണമെന്ന് പറയൂ",
-            "title": "കളിയുടെ നടീല് മാറ്റിക്കോളൂ"
+            "title": "കളിയുടെ നടീല് മാറ്റിക്കോളൂ",
+            "steamMessage": ""
         },
         "no": "വേണ്ട",
         "repair": {
@@ -95,7 +96,13 @@
         "changelog": "",
         "browse_wine_prefix": "",
         "play": "",
-        "browse_files": ""
+        "browse_files": "",
+        "edit-game": "Edit App/Game",
+        "favourite": "Add To Favourites",
+        "unfavourite": "Remove From Favourites",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "പുറകോട്ട്"
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "പ്രവര്ത്തനരഹിതം",
@@ -129,9 +136,14 @@
         },
         "changelogFor": "",
         "modify": "",
-        "install_info": "",
+        "install_info": "Installing",
         "extra_info": "",
-        "achievements": ""
+        "achievements": "",
+        "details": "Game details",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "ഇതിനെക്കിറിച്ച്"
     },
     "gamecard": {
         "moving": "മാറ്റുന്നു",
@@ -161,7 +173,21 @@
         "installedInfo": "ഇൻസ്റ്റാൾ ചെയ്ത വിവരങ്ങൾ",
         "protondb-compatibility-info": "പ്രോട്ടോൺ കോംപാറ്റിബിലിറ്റി ടയർ",
         "steamdeck-compatibility-info": "SteamDeck അനുയോജ്യത",
-        "third-party-app": ""
+        "third-party-app": "",
+        "steamdeck": {
+            "unsupported": "Unsupported",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Space Available",
@@ -179,7 +205,10 @@
             "multiplayer_message": "",
             "title": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -189,7 +218,8 @@
         "playing": {
             "start": "കളിക്കാം",
             "stop": "നടക്കുന്നു(നിര്ത്തൂ)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "സൂക്ഷിപ്പുകള് ഒന്നിപ്പിക്കുന്നു"
@@ -202,7 +232,9 @@
             "installation": "നടീല് നിര്ത്തൂ"
         },
         "winetricks": "",
-        "redist": ""
+        "redist": "",
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "വിക്ഷേപണ ബദലുകൾ...",
@@ -236,7 +268,9 @@
             "title": "Game/App Title",
             "broser": "ബ്രൗസർURL",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Paste an Image URL here",
@@ -247,11 +281,21 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "പറ്റുമോന്നു നോക്കൂ",
+            "finish": "Finish",
+            "install": "നടീല് നിര്ത്തൂ"
         }
     },
     "specs": {
         "minimum": "കുറഞ്ഞത്",
-        "recommended": "വേണ്ടുന്നത്"
+        "recommended": "വേണ്ടുന്നത്",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "പുതുക്കാന് അമര്ത്തൂ",
@@ -295,10 +339,12 @@
         "removeShortcut": "Remove shortcuts",
         "settings": "ക്രമീകരണങ്ങള്",
         "store": "കടത്താള്",
-        "verify": "കണ്ടെത്തി നന്നാക്കൂ",
+        "verify": "ഉറപ്പുവരുത്തി നന്നാക്കൂ",
         "extraInfo": "അധിക വിവരങ്ങൾ",
         "logs": "രേഖകൾ",
-        "categories": "വിഭാഗങ്ങൾ"
+        "categories": "വിഭാഗങ്ങൾ",
+        "more": "",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "ഈ ഗെയിം ക്ലൗഡ് സേവുകളെ പിന്തുണയ്ക്കുന്നില്ല. ഗെയിം ഡെവലപ്പർമാരാണ് ഈ വിവരങ്ങൾ നൽകിയിരിക്കുന്നത്. ചില ഗെയിമുകൾ അവരുടെ സ്വന്തം ക്ലൗഡ് സേവ് സിസ്റ്റം നടപ്പിലാക്കുന്നു",
@@ -335,6 +381,40 @@
     "open-saves-folder": "",
     "wikiLink": "",
     "edit-game": {
-        "advanced": "Advanced"
+        "advanced": "Advanced",
+        "placeholder": {
+            "image": "Paste an Image URL here"
+        },
+        "title": "Edit App/Game",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLCs",
+            "installInfo": "ഇറക്കിയെടുപ്പിന്റെ വലുപ്പം",
+            "launchOptions": "വിക്ഷേപണ ബദലുകൾ...",
+            "storeInfo": "സിസ്റ്റം വിവരങ്ങൾ",
+            "achievements": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

@@ -11,7 +11,8 @@
         "move": {
             "message": "อาจจะใช้เวลานาน, คุณแน่ใจไหม?",
             "path": "เลือกที่ที่คุณจะย้ายไป",
-            "title": "ย้ายข้อมูลไฟล์เกม"
+            "title": "ย้ายข้อมูลไฟล์เกม",
+            "steamMessage": ""
         },
         "repair": {
             "message": "คุณต้องการที่จะลองซ่อมแซมเกมนี้หรือไม่? นี่อาจจะใช้เวลานาน.",
@@ -95,7 +96,12 @@
         "running-setup": "",
         "play": "",
         "no-path-selected": "",
-        "browse_files": ""
+        "browse_files": "",
+        "favourite": "เพิ่มไปยังรายการโปรด",
+        "unfavourite": "ลบออกจากรายการโปรด",
+        "edit-game": "",
+        "backToLibrary": "",
+        "steamStore": ""
     },
     "cloud_save_unsupported": "ไม่ได้สนับสนุน",
     "disabled": "ปิดใช้งานแล้ว",
@@ -127,7 +133,12 @@
         "totalPlayed": "",
         "firstPlayed": "",
         "platform": "",
-        "achievements": ""
+        "achievements": "",
+        "tabs": "",
+        "overview": "",
+        "details": "",
+        "hoursPlayedShort": "",
+        "about": ""
     },
     "gamecard": {
         "moving": "กำลังย้าย",
@@ -161,14 +172,29 @@
         "protondb-compatibility-info": "",
         "apple-gaming-wiki": "",
         "third-party-app": "",
-        "installedPlatform": ""
+        "installedPlatform": "",
+        "steamdeck": {
+            "unsupported": "ไม่ได้สนับสนุน",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "dlcs": ""
     },
     "label": {
         "launching": "กำลังเปิด",
         "playing": {
             "start": "เล่นตอนนี้",
             "stop": "กำลังเล่น (หยุด)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "winetricks": "",
         "redist": "",
@@ -178,7 +204,9 @@
         },
         "saves": {
             "syncing": ""
-        }
+        },
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "modifyInstall": {
         "versionCollapsable": "เวอร์ชั่นเกม",
@@ -204,7 +232,9 @@
             "broser": "",
             "title": "",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "url": "",
@@ -218,11 +248,21 @@
         },
         "field": {
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "ตรวจสอบความเข้ากันได้",
+            "finish": "เสร็จสิ้น",
+            "install": "หยุดการติดตั้ง"
         }
     },
     "specs": {
         "minimum": "ขั้นต่ำ",
-        "recommended": "แนะนำ"
+        "recommended": "แนะนำ",
+        "notes": "",
+        "other": ""
     },
     "status": {
         "clickToUpdate": "คลิกเพื่ออัปเดต",
@@ -264,10 +304,11 @@
         "settings": "การตั้งค่า",
         "store": "หน้าร้านค้า",
         "verify": "ตรวจสอบและซ่อมแซม",
-        "change": "",
+        "change": "เลือกตำแหน่งการติดตั้งใหม่",
         "logs": "",
         "enableEosOverlay": "",
-        "disableEosOverlay": ""
+        "disableEosOverlay": "",
+        "more": ""
     },
     "third-party-managed": {
         "header": "",
@@ -305,7 +346,10 @@
         "path": "",
         "flatpak-path-not-writtable": "",
         "path-not-writtable": "",
-        "wineversion": ""
+        "wineversion": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "sdl": {
         "title": ""
@@ -320,5 +364,42 @@
         "noDescription": ""
     },
     "report_problem": "",
-    "wikiLink": ""
+    "wikiLink": "",
+    "edit-game": {
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "placeholder": {
+            "image": ""
+        },
+        "square": "",
+        "title": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "advanced": "",
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "installInfo": "ขนาดดาวน์โหลด",
+            "achievements": "",
+            "dlc": "",
+            "launchOptions": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }
