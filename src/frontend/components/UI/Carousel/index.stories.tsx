@@ -1,7 +1,10 @@
+import { useEffect, useState } from 'react'
 import { expect } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import heroicCard from 'frontend/assets/heroic_card.jpg'
+import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 
+import StoreBadge from '../StoreBadge'
 import Carousel, { type CarouselImage } from '.'
 
 const HUES = [190, 280, 20, 140, 330, 45]
@@ -49,6 +52,17 @@ export const SingleImage: Story = {
   args: { images: screenshots.slice(0, 1) }
 }
 
+export const WithBadge: Story = {
+  args: {
+    badge: <StoreBadge runner="legendary" title="Epic Games" />
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('img', { name: 'Epic Games' })
+    ).toBeInTheDocument()
+  }
+}
+
 export const FallbackArtwork: Story = {
   args: {
     images: [
@@ -73,19 +87,17 @@ export const SelectingAThumbnailShowsThatImage: Story = {
   }
 }
 
-export const NextAndPreviousWrapAround: Story = {
-  args: { autoplayInterval: 0 },
+export const ClickingAThumbnailKeepsTheSlideshowPlaying: Story = {
+  args: { autoplayInterval: 300 },
   play: async ({ canvas, userEvent }) => {
-    await userEvent.click(
-      canvas.getByRole('button', { name: 'Previous image' })
-    )
-    await expect(
-      canvas.getByRole('group', { name: '8 of 8' })
-    ).toBeInTheDocument()
+    await userEvent.hover(canvas.getByRole('group', { name: '1 of 8' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Show image 3' }))
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Next image' }))
     await expect(
-      canvas.getByRole('group', { name: '1 of 8' })
+      await canvas.findByRole('group', { name: '4 of 8' }, { timeout: 2000 })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: 'Pause slideshow' })
     ).toBeInTheDocument()
   }
 }
@@ -105,5 +117,108 @@ export const SingleImageHasNoControls: Story = {
   args: { images: screenshots.slice(0, 1) },
   play: async ({ canvas }) => {
     await expect(canvas.queryAllByRole('button')).toHaveLength(0)
+  }
+}
+
+function LateScreenshots() {
+  const [images, setImages] = useState(screenshots.slice(0, 1))
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setImages(screenshots), 50)
+    return () => window.clearTimeout(timer)
+  }, [])
+
+  return (
+    <div style={{ maxWidth: '34rem' }}>
+      <Carousel
+        images={images}
+        label="Example game screenshots"
+        autoplayInterval={300}
+      />
+    </div>
+  )
+}
+
+export const StartsPlayingWhenMoreImagesArrive: Story = {
+  render: () => <LateScreenshots />,
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole('button', { name: 'Pause slideshow' })
+    ).toBeInTheDocument()
+    await expect(
+      await canvas.findByRole('group', { name: '2 of 8' }, { timeout: 2000 })
+    ).toBeInTheDocument()
+  }
+}
+
+export const KeyboardFocusHoldsTheCurrentImage: Story = {
+  args: { autoplayInterval: 300 },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.tab()
+    await expect(
+      canvas.getByRole('button', { name: 'Pause slideshow' })
+    ).toHaveFocus()
+
+    await new Promise((resolve) => window.setTimeout(resolve, 900))
+    await expect(
+      canvas.getByRole('group', { name: '1 of 8' })
+    ).toBeInTheDocument()
+  }
+}
+
+export const OnlyFiveThumbnailsShow: Story = {
+  args: { autoplayInterval: 0 },
+  play: async ({ canvasElement }) => {
+    const list = canvasElement.querySelector('.Carousel__thumbnails')
+    const thumbnails = canvasElement.querySelectorAll('.Carousel__thumbnail')
+    const listRight = list!.getBoundingClientRect().right
+    const stageRight = canvasElement
+      .querySelector('.Carousel__stage')!
+      .getBoundingClientRect().right
+
+    await expect(listRight).toBeCloseTo(stageRight, 0)
+    await expect(
+      thumbnails[4].getBoundingClientRect().right
+    ).toBeLessThanOrEqual(listRight + 0.5)
+    await expect(
+      thumbnails[5].getBoundingClientRect().left
+    ).toBeGreaterThanOrEqual(listRight)
+  }
+}
+
+export const EmptyWithPlaceholder: Story = {
+  args: {
+    images: [],
+    placeholder: (
+      <HeroicIcon role="img" aria-label="Heroic Games Launcher logo" />
+    ),
+    badge: <StoreBadge runner="sideload" title="Sideloaded" />
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('img', { name: 'Heroic Games Launcher logo' })
+    ).toBeInTheDocument()
+    await expect(canvas.queryAllByRole('button')).toHaveLength(0)
+  }
+}
+
+export const BrokenImageShowsPlaceholder: Story = {
+  args: {
+    autoplayInterval: 0,
+    images: [
+      { src: 'data:image/png;base64,broken', alt: 'Broken screenshot' },
+      ...screenshots.slice(1, 3)
+    ],
+    placeholder: (
+      <HeroicIcon role="img" aria-label="Heroic Games Launcher logo" />
+    )
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      await canvas.findByRole('img', { name: 'Heroic Games Launcher logo' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('img', { name: 'Broken screenshot' })
+    ).not.toBeInTheDocument()
   }
 }

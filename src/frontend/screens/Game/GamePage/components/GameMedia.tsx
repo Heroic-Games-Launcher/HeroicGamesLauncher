@@ -75,7 +75,6 @@ const GameMedia = ({ gameInfo }: Props) => {
       className="gamePage__media"
       images={images}
       label={t('game.screenshots', 'Screenshots')}
-      fallbackSrc={heroicCard}
     />
   )
 }
