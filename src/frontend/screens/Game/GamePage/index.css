@@ -49,19 +49,10 @@
   pointer-events: none;
 }
 
-.topRowWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  width: 100%;
-  max-width: var(--game-page-max-width);
-  margin: 0 auto;
+.gamePage__back {
+  position: relative;
   z-index: 2;
-}
-
-.App.frameless:not(.fullscreen) .topRowWrapper {
-  margin-right: var(--overlay-controls-width);
+  align-self: flex-start;
 }
 
 .gamePage__content {

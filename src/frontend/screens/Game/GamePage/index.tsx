@@ -487,12 +487,12 @@ export default React.memo(function GamePage(): JSX.Element | null {
             )}
             <div className="gamePage__scrim" />
 
-            <div className="topRowWrapper">
-              <BackButton
-                to={backRoute}
-                label={t('button.backToLibrary', 'Back to library')}
-              />
-            </div>
+            <BackButton
+              className="gamePage__back"
+              to={backRoute}
+              label={t('button.backToLibrary', 'Back to library')}
+              iconOnly
+            />
 
             <div className="gamePage__content">
               {runner === 'steam' && (
