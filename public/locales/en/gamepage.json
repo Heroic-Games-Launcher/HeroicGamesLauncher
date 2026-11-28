@@ -139,6 +139,7 @@
     "game": {
         "about": "About",
         "achievements": "Achievements",
+        "backgroundAlt": "{{title}} artwork",
         "branch": {
             "disabled": "Disabled",
             "password": "Set private channel password",
@@ -151,6 +152,7 @@
             "version": "Version"
         },
         "changelogFor": "Changelog for {{gameTitle}}",
+        "coverAlt": "{{title}} cover art",
         "details": "Game details",
         "dlcs": "DLC's",
         "downloadSize": "Download Size",
@@ -158,15 +160,21 @@
         "firstPlayed": "First played",
         "getting-download-size": "Getting download size",
         "getting-install-size": "Getting install size",
+        "heroicLogoAlt": "Heroic Games Launcher logo",
         "hoursPlayedShort": "{{hours}} hours",
-        "install_info": "Installation info",
+        "info": "Info",
+        "installation": "Installation",
         "installSize": "Install Size",
         "language": "Language",
         "lastPlayed": "Last played",
+        "logoAlt": "{{title}} logo",
         "modify": "Modify installation",
         "neverPlayed": "Never",
         "platform": "Select Platform Version to Install",
         "requirements": "System requirements",
+        "screenshotAlt": "{{title}} screenshot {{index}}",
+        "screenshots": "Screenshots",
+        "status": "Status",
         "tabs": "Game information",
         "totalPlayed": "Time played"
     },

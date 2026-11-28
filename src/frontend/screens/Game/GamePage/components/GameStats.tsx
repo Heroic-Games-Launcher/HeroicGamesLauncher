@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import { Clock, MonitorPlay } from 'lucide-react'
 import { GameInfo } from 'common/types'
-import { StatCard } from 'frontend/components/UI'
+import { DetailList } from 'frontend/components/UI'
+import type { DetailItem } from 'frontend/components/UI/DetailList'
 import { hasPlaytime } from 'frontend/hooks/hasPlaytime'
 import { getIntlLocale } from 'frontend/helpers'
 
 interface Props {
   gameInfo: GameInfo
+  achievementPercentage?: number
 }
 
 const DIVISIONS: { amount: number; unit: Intl.RelativeTimeFormatUnit }[] = [
@@ -33,7 +34,7 @@ function formatRelative(date: Date, locale: string) {
   return formatter.format(Math.round(duration), 'year')
 }
 
-const GameStats = ({ gameInfo }: Props) => {
+const GameStats = ({ gameInfo, achievementPercentage }: Props) => {
   const { t, i18n } = useTranslation('gamepage')
   const { totalPlayed, firstPlayed, lastPlayed } = hasPlaytime(gameInfo)
   const locale = getIntlLocale(i18n.language)
@@ -49,34 +50,42 @@ const GameStats = ({ gameInfo }: Props) => {
         ).format(firstPlayedDate)}`
       : undefined
 
+  const items: DetailItem[] = [
+    {
+      label: t('game.totalPlayed', 'Time played'),
+      value: t('game.hoursPlayedShort', '{{hours}} hours', { hours }),
+      title: firstPlayedTitle
+    },
+    {
+      label: t('game.lastPlayed', 'Last played'),
+      value:
+        lastPlayedDate && !Number.isNaN(lastPlayedDate.getTime())
+          ? formatRelative(lastPlayedDate, locale)
+          : t('game.neverPlayed', 'Never'),
+      title:
+        lastPlayedDate && !Number.isNaN(lastPlayedDate.getTime())
+          ? new Intl.DateTimeFormat(locale, {
+              dateStyle: 'medium',
+              timeStyle: 'short'
+            }).format(lastPlayedDate)
+          : undefined
+    }
+  ]
+
+  if (achievementPercentage !== undefined) {
+    items.push({
+      label: t('game.achievements', 'Achievements'),
+      value: new Intl.NumberFormat(locale, { style: 'percent' }).format(
+        achievementPercentage / 100
+      )
+    })
+  }
+
   return (
-    <div className="gameStats">
-      <StatCard
-        surface="none"
-        glyph={Clock}
-        label={t('game.totalPlayed', 'Time played')}
-        value={t('game.hoursPlayedShort', '{{hours}} hours', { hours })}
-        title={firstPlayedTitle}
-      />
-      <StatCard
-        surface="none"
-        glyph={MonitorPlay}
-        label={t('game.lastPlayed', 'Last played')}
-        value={
-          lastPlayedDate && !Number.isNaN(lastPlayedDate.getTime())
-            ? formatRelative(lastPlayedDate, locale)
-            : t('game.neverPlayed', 'Never')
-        }
-        title={
-          lastPlayedDate && !Number.isNaN(lastPlayedDate.getTime())
-            ? new Intl.DateTimeFormat(locale, {
-                dateStyle: 'medium',
-                timeStyle: 'short'
-              }).format(lastPlayedDate)
-            : undefined
-        }
-      />
-    </div>
+    <section className="gameStats gamePage__infoColumn">
+      <h3 className="gamePage__infoTitle">{t('game.status', 'Status')}</h3>
+      <DetailList items={items} />
+    </section>
   )
 }
 

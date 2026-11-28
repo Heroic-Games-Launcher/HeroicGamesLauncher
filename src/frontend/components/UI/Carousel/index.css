@@ -1,0 +1,107 @@
+.Carousel {
+  --carousel-gap: var(--space-xs-fixed);
+  --carousel-visible-thumbnails: 5;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--carousel-gap);
+  min-width: 0;
+}
+
+.Carousel__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--panel-base);
+}
+
+.Carousel__slides,
+.Carousel__slide {
+  position: absolute;
+  inset: 0;
+}
+
+.Carousel__slide {
+  animation: Carousel-fade-in 300ms ease;
+}
+
+.Carousel__image,
+.Carousel__thumbnailImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Carousel__image--contain {
+  object-fit: contain;
+}
+
+.Carousel__controls {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: var(--space-sm-fixed);
+  inset-inline-end: var(--space-sm-fixed);
+  display: flex;
+  gap: var(--space-2xs-fixed);
+}
+
+.Carousel__thumbnails {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--carousel-visible-thumbnails) - 1) * var(--carousel-gap)) /
+      var(--carousel-visible-thumbnails)
+  );
+  gap: var(--carousel-gap);
+  overflow-x: auto;
+  margin: calc(-1 * var(--carousel-gap));
+  padding: var(--carousel-gap);
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.Carousel__thumbnail {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--panel-base);
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    opacity 150ms ease,
+    border-color 150ms ease;
+}
+
+.Carousel__thumbnail:hover,
+.Carousel__thumbnail:focus-visible,
+.Carousel__thumbnail--active {
+  opacity: 1;
+}
+
+.Carousel__thumbnail--active {
+  border-color: var(--accent);
+}
+
+@keyframes Carousel-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Carousel__slide {
+    animation: none;
+  }
+
+  .Carousel__thumbnails {
+    scroll-behavior: auto;
+  }
+}

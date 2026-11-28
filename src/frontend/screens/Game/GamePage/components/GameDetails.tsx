@@ -56,9 +56,9 @@ const GameDetails = ({ gameInfo }: Props) => {
   }
 
   return (
-    <section className="gameDetails">
+    <section className="gameDetails gamePage__infoColumn">
       <div className="gameDetails__header">
-        <h3 className="gameDetails__title">
+        <h3 className="gamePage__infoTitle">
           {t('game.details', 'Game details')}
         </h3>
         <StoreBadge runner={runner} title={STORE_NAMES[runner] ?? runner} />

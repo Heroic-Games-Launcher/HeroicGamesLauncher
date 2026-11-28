@@ -51,6 +51,7 @@ import {
   GameActions,
   GameBadges,
   GameDetails,
+  GameMedia,
   GameStats,
   GameStatus,
   HLTB,
@@ -422,10 +423,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
       ) ?? []
 
     const tabs: TabItem<GameTab>[] = [
-      { value: 'overview', label: t('game.about', 'About') },
+      { value: 'overview', label: t('game.info', 'Info') },
       {
         value: 'info',
-        label: t('game.install_info', 'Installation info')
+        label: t('game.installation', 'Installation')
       }
     ]
 
@@ -497,10 +498,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
               {runner === 'steam' && (
                 <SteamLoginBanner appName={appName} failures={steamFailures} />
               )}
-              <Panel tone="glass" padding="lg" className="gamePage__hero">
+              <section className="gamePage__hero">
                 <div className="gamePage__heroMain">
                   <h1 className="gamePage__title">{title}</h1>
                   <GameBadges gameInfo={gameInfo} genres={genres} />
+                  <Description />
 
                   <GameActions
                     gameInfo={gameInfo}
@@ -515,12 +517,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   {wikiLink}
                 </div>
 
-                {!notInstallable && (
-                  <div className="gamePage__heroAside">
-                    <GameStats gameInfo={gameInfo} />
-                  </div>
-                )}
-              </Panel>
+                <GameMedia gameInfo={gameInfo} />
+              </section>
 
               <Panel tone="glass" padding="lg" className="gamePage__tabs">
                 <Tabs
@@ -535,12 +533,19 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   index="overview"
                   className="overviewTab"
                 >
-                  <div className="overviewTab__main">
-                    <Description />
+                  <div className="gamePage__infoColumns">
+                    <GameDetails gameInfo={gameInfo} />
+                    {!notInstallable && (
+                      <GameStats
+                        gameInfo={gameInfo}
+                        achievementPercentage={
+                          hasAchievements ? achievementPercentage : undefined
+                        }
+                      />
+                    )}
                     <Scores gameInfo={gameInfo} />
-                    <ReportIssue gameInfo={gameInfo} />
                   </div>
-                  <GameDetails gameInfo={gameInfo} />
+                  <ReportIssue gameInfo={gameInfo} />
                 </TabPanel>
 
                 <TabPanel value={activeTab} index="info" className="infoTab">

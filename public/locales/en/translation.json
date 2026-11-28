@@ -248,6 +248,16 @@
         "close": "Close",
         "continue": "Continue"
     },
+    "carousel": {
+        "next": "Next image",
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "position": "{{index}} of {{total}}",
+        "previous": "Previous image",
+        "roleDescription": "carousel",
+        "show": "Show image {{index}}",
+        "slide": "slide"
+    },
     "categories-manager": {
         "add": "Add",
         "add-placeholder": "Add new category",
