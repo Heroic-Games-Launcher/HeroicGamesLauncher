@@ -2,6 +2,7 @@ import { HumbleBundleUserInfo } from 'common/types/humble_bundle'
 import { BrowserWindow, session } from 'electron'
 import { configStore } from './electronStores'
 import { clearCache } from 'backend/utils'
+import { LogPrefix, logWarning } from 'backend/logger'
 
 export class HumbleBundleUser {
   static async logout(): Promise<void> {
@@ -112,8 +113,12 @@ export class HumbleBundleUser {
           ...cookie,
           url: 'www.humblebundle.com'
         })
-      } catch {
-        // ignore
+      } catch (error) {
+        // Missing cookies are non-critical
+        logWarning(
+          ['Failed to copy Humble cookie:', error],
+          LogPrefix.HumbleBundle
+        )
       }
     })
 

@@ -22,6 +22,7 @@ import { isWindows } from 'backend/constants/environment'
  * @param installInfo Allows passing install instructions directly
  */
 export async function setup(gameInfo: GameInfo): Promise<void> {
+  // Wine prefix setup is non-Windows only
   if (isWindows) {
     return
   }

@@ -33,7 +33,6 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
       return defaultExecResult
     }
     await refreshHumble()
-    loadGamesInAccount()
     return defaultExecResult
   }
 
@@ -110,12 +109,25 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
   }
 }
 
-async function loadGamesInAccount() {
-  if (!(await HumbleBundleUser.isLoggedIn())) {
-    return
-  }
-
-  refreshHumble()
+// Parallel map, capped concurrency
+async function mapConcurrent<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results: R[] = new Array(items.length)
+  let next = 0
+  const workers = Array.from(
+    { length: Math.min(limit, items.length) },
+    async () => {
+      while (next < items.length) {
+        const index = next++
+        results[index] = await fn(items[index])
+      }
+    }
+  )
+  await Promise.all(workers)
+  return results
 }
 
 async function refreshHumble() {
@@ -124,40 +136,32 @@ async function refreshHumble() {
     return
   }
 
+  const cookie = await HumbleBundleUser.getCookies()
   const response = await fetch(
     'https://www.humblebundle.com/api/v1/user/order',
-    {
-      redirect: 'manual',
-      headers: {
-        cookie: await HumbleBundleUser.getCookies()
-      }
-    }
+    { redirect: 'manual', headers: { cookie } }
   )
 
-  let keys: string[] = (await response.json()).map(
+  const keys: string[] = (await response.json()).map(
     (r: { gamekey: string }) => r['gamekey']
   )
-  const batch_size = 10
-  let orders: OrderMap = {}
-  while (keys.length > 0) {
-    const currentKeys = keys.slice(0, batch_size)
-    keys = keys.slice(batch_size, keys.length)
-    const keysQuery = currentKeys
+  const batchSize = 10
+  const batches: string[][] = []
+  for (let k = 0; k < keys.length; k += batchSize) {
+    batches.push(keys.slice(k, k + batchSize))
+  }
+
+  const batchResults = await mapConcurrent(batches, 4, async (batch) => {
+    const keysQuery = batch
       .map((key) => `gamekeys=${encodeURIComponent(key)}`)
       .join('&')
-
-    const response = await fetch(
+    const res = await fetch(
       `https://www.humblebundle.com/api/v1/orders?all_tpkds=true&${keysQuery}`,
-      {
-        headers: {
-          cookie: await HumbleBundleUser.getCookies()
-        }
-      }
+      { headers: { cookie } }
     )
-
-    const currentOrders = (await response.json()) as OrderMap
-    orders = { ...orders, ...currentOrders }
-  }
+    return (await res.json()) as OrderMap
+  })
+  const orders: OrderMap = Object.assign({}, ...batchResults)
 
   const allOrders = Object.values(orders)
   const currentGames = libraryStore.get('games') || []
@@ -205,27 +209,22 @@ export async function extractGameInfoFromProduct(
 }
 
 async function extractGameInfoFromOrder(orders: Order[]) {
-  const games: GameInfo[] = []
   const apiCache: { [key: string]: Subproduct } = {}
-  // Dedupe
-  const seen = new Set<string>()
+  // Dedupe across bundles
+  const products: Subproduct[] = []
   for (const order of orders) {
     for (const product of order.subproducts) {
-      if (seen.has(product.machine_name)) {
+      if (apiCache[product.machine_name] || !isGame(product)) {
         continue
       }
-      const gameInfo = await extractGameInfoFromProduct(product)
-      if (!gameInfo) {
-        continue
-      }
-      seen.add(product.machine_name)
       apiCache[product.machine_name] = product
-      games.push(gameInfo)
+      products.push(product)
     }
   }
   apiInfoCache.set('humble_api_info', { ...apiCache })
 
-  return games
+  const games = await mapConcurrent(products, 8, extractGameInfoFromProduct)
+  return games.filter((game): game is GameInfo => game !== null)
 }
 
 function isGame(subproduct: Subproduct) {
