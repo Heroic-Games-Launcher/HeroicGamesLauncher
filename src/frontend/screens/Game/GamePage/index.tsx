@@ -56,7 +56,7 @@ import {
   Genres,
   HLTB,
   InstalledInfo,
-  SteamDlcList,
+  DlcList,
   ReportIssue,
   Requirements,
   Scores
@@ -553,7 +553,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
                 <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
                   <Panel tone="glass" className="installationInfo">
-                    <SteamDlcList dlcs={dlcs} onChange={() => loadDlcs()} />
+                    <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
                   </Panel>
                 </TabPanel>
 
