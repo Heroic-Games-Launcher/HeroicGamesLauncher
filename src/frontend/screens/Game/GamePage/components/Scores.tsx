@@ -60,8 +60,8 @@ const Scores = ({ gameInfo }: Props) => {
       title: clickToOpen,
       onClick: () =>
         createNewWindow(
-          metacritic?.urlid
-            ? `https://www.igdb.com/games/${metacritic.urlid}`
+          igdb.urlid
+            ? `https://www.igdb.com/games/${igdb.urlid}`
             : `https://www.igdb.com/search?type=1&q=${title}`
         )
     })
