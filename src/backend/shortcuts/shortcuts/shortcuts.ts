@@ -298,21 +298,28 @@ async function convertPngToICO(
 ): Promise<string | undefined> {
   try {
     const iconPath = await getIcon(app_name, gameInfo)
-    const iconBuffer = readFileSync(iconPath)
-    const pngTemp = join(dest, `${app_name}-shortcut-temp.png`)
-    const resized = nativeImage
-      .createFromBuffer(iconBuffer)
-      .resize({ width: 256 })
-      .crop({ x: 0, y: 0, width: 256, height: 256 })
+    const image = nativeImage.createFromPath(iconPath)
+    if (image.isEmpty()) {
+      throw new Error(`Could not read image ${iconPath}`)
+    }
+
+    // Center-crop to a square, then scale to the largest ICO size
+    const { width, height } = image.getSize()
+    const side = Math.min(width, height)
+    const png = image
+      .crop({
+        x: Math.floor((width - side) / 2),
+        y: Math.floor((height - side) / 2),
+        width: side,
+        height: side
+      })
+      .resize({ width: 256, height: 256 })
       .toPNG()
 
-    writeFileSync(pngTemp, resized)
-
-    const icoPath = join(dest, `${app_name}-shortcut.ico`)
+    const icoPath = join(dest, `${sanitize(app_name)}-shortcut.ico`)
     const ico = new IconIco()
-    ico.addFromPng(readFileSync(pngTemp), null, false)
+    ico.addFromPng(png, null, false)
     writeFileSync(icoPath, ico.encode())
-    unlinkSync(pngTemp)
 
     return icoPath
   } catch (error) {
