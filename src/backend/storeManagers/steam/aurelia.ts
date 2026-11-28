@@ -422,7 +422,7 @@ export function makeAureliaProgressHandler(
 }
 
 /** `platform_install` event of `aurelia play --json`. */
-export interface AureliaPlatformInstallEvent {
+interface AureliaPlatformInstallEvent {
   state: 'started' | 'finished' | 'failed'
   platform: string
 }
@@ -655,7 +655,7 @@ export async function setSteamDownloadLimit(kbit: number): Promise<number> {
 }
 
 /** When Aurelia downloads a game version the user switched to. */
-export type SteamPlatformSwitchInstall = 'play' | 'switch'
+type SteamPlatformSwitchInstall = 'play' | 'switch'
 
 /** Undefined when this Aurelia has no such setting. */
 export async function getSteamPlatformSwitchInstall(): Promise<
