@@ -50,7 +50,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
 
     return (
       <div className="installationInfo">
-        <DetailList items={items} columns={2} />
+        <DetailList layout="inline" items={items} columns={2} />
       </div>
     )
   }
@@ -144,7 +144,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
 
   return (
     <div className="installationInfo">
-      <DetailList items={items} columns={2} />
+      <DetailList layout="inline" items={items} columns={2} />
       {cloudSave.menu}
     </div>
   )

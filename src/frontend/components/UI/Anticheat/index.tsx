@@ -98,7 +98,7 @@ export default function Anticheat({ anticheatInfo }: Props) {
           )}
         </p>
       )}
-      <DetailList items={items} />
+      <DetailList layout="inline" items={items} />
     </Alert>
   )
 }
