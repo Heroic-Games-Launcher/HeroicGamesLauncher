@@ -1,28 +1,27 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
-import { DetailList, StoreBadge } from 'frontend/components/UI'
+import { DetailList } from 'frontend/components/UI'
 import type { DetailItem } from 'frontend/components/UI/DetailList'
 import { getIntlLocale } from 'frontend/helpers'
 import { getReleaseDate } from 'frontend/helpers/releaseDate'
 import GameContext from '../../GameContext'
+import { usePlayStats } from './GameStats'
 
 interface Props {
   gameInfo: GameInfo
+  showPlayStats: boolean
+  achievementPercentage?: number
 }
 
-const STORE_NAMES: Record<string, string> = {
-  legendary: 'Epic Games',
-  gog: 'GOG',
-  nile: 'Amazon Games',
-  zoom: 'ZOOM',
-  itchio: 'itch.io',
-  sideload: 'Sideloaded'
-}
-
-const GameDetails = ({ gameInfo }: Props) => {
+const GameDetails = ({
+  gameInfo,
+  showPlayStats,
+  achievementPercentage
+}: Props) => {
   const { t, i18n } = useTranslation('gamepage')
-  const { gameExtraInfo, runner, wikiInfo, is } = useContext(GameContext)
+  const playStats = usePlayStats(gameInfo, achievementPercentage)
+  const { gameExtraInfo, wikiInfo, is } = useContext(GameContext)
 
   const releaseDate = getReleaseDate(
     wikiInfo?.pcgamingwiki?.releaseDate,
@@ -55,15 +54,16 @@ const GameDetails = ({ gameInfo }: Props) => {
     })
   }
 
+  if (showPlayStats) {
+    items.push(...playStats)
+  }
+
   return (
     <section className="gameDetails gamePage__infoColumn">
-      <div className="gameDetails__header">
-        <h3 className="gamePage__infoTitle">
-          {t('game.details', 'Game details')}
-        </h3>
-        <StoreBadge runner={runner} title={STORE_NAMES[runner] ?? runner} />
-      </div>
-      <DetailList items={items} />
+      <h3 className="gamePage__infoTitle">
+        {t('game.detailsSection', 'Details')}
+      </h3>
+      <DetailList layout="inline" items={items} />
     </section>
   )
 }

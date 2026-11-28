@@ -13,12 +13,13 @@ interface Props {
 
 const Scores = ({ gameInfo }: Props) => {
   const { t } = useTranslation('gamepage')
-  const { wikiInfo } = useContext(GameContext)
+  const { wikiInfo, gameExtraInfo, runner, is } = useContext(GameContext)
 
   const pcgamingwiki = wikiInfo?.pcgamingwiki
   const applegamingwiki = wikiInfo?.applegamingwiki
 
   const { metacritic, opencritic, igdb } = pcgamingwiki ?? {}
+  const metacriticScore = metacritic?.score || gameExtraInfo?.score
 
   const title = gameInfo.overrides?.title || gameInfo.title
   const clickToOpen = t('info.clickToOpen', 'Click to open')
@@ -39,14 +40,14 @@ const Scores = ({ gameInfo }: Props) => {
     })
   }
 
-  if (metacritic?.score) {
+  if (metacriticScore) {
     items.push({
       label: 'MetaCritic',
-      value: <ScoreValue value={metacritic.score} />,
+      value: <ScoreValue value={metacriticScore} />,
       title: clickToOpen,
       onClick: () =>
         createNewWindow(
-          metacritic.urlid
+          metacritic?.urlid
             ? `https://www.metacritic.com/game/pc/${metacritic.urlid}`
             : `https://www.metacritic.com/search/all/${title}/results`
         )
@@ -81,8 +82,13 @@ const Scores = ({ gameInfo }: Props) => {
     })
   }
 
-  if (!items.length) {
-    return null
+  const notAvailable = t('info.scoreNotAvailable', 'Not available')
+  const emptyItems: DetailItem[] = [
+    { label: 'Open Critic', value: notAvailable },
+    { label: 'MetaCritic', value: notAvailable }
+  ]
+  if (is.mac && runner !== 'steam') {
+    emptyItems.push({ label: 'AppleGamingWiki', value: notAvailable })
   }
 
   return (
@@ -90,7 +96,7 @@ const Scores = ({ gameInfo }: Props) => {
       <h3 className="gamePage__infoTitle">
         {t('info.game-scores', 'Game Scores')}
       </h3>
-      <DetailList items={items} />
+      <DetailList layout="inline" items={items.length ? items : emptyItems} />
     </section>
   )
 }

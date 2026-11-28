@@ -1,14 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
-import { DetailList } from 'frontend/components/UI'
 import type { DetailItem } from 'frontend/components/UI/DetailList'
 import { hasPlaytime } from 'frontend/hooks/hasPlaytime'
 import { getIntlLocale } from 'frontend/helpers'
-
-interface Props {
-  gameInfo: GameInfo
-  achievementPercentage?: number
-}
 
 const DIVISIONS: { amount: number; unit: Intl.RelativeTimeFormatUnit }[] = [
   { amount: 60, unit: 'second' },
@@ -34,7 +28,10 @@ function formatRelative(date: Date, locale: string) {
   return formatter.format(Math.round(duration), 'year')
 }
 
-const GameStats = ({ gameInfo, achievementPercentage }: Props) => {
+export function usePlayStats(
+  gameInfo: GameInfo,
+  achievementPercentage?: number
+): DetailItem[] {
   const { t, i18n } = useTranslation('gamepage')
   const { totalPlayed, firstPlayed, lastPlayed } = hasPlaytime(gameInfo)
   const locale = getIntlLocale(i18n.language)
@@ -81,12 +78,5 @@ const GameStats = ({ gameInfo, achievementPercentage }: Props) => {
     })
   }
 
-  return (
-    <section className="gameStats gamePage__infoColumn">
-      <h3 className="gamePage__infoTitle">{t('game.status', 'Status')}</h3>
-      <DetailList items={items} />
-    </section>
-  )
+  return items
 }
-
-export default GameStats

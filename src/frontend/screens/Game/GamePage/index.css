@@ -235,10 +235,6 @@
   text-align: start;
 }
 
-.gameDetails__header .gamePage__infoTitle {
-  margin: 0;
-}
-
 .gameScores .Score__value {
   font-size: inherit;
   line-height: inherit;
@@ -275,14 +271,6 @@
 
 .aboutGame .summary p {
   margin: 0;
-}
-
-.gameDetails__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-block-end: 16px;
 }
 
 .infoTab > div {

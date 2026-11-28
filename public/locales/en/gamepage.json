@@ -153,7 +153,7 @@
         },
         "changelogFor": "Changelog for {{gameTitle}}",
         "coverAlt": "{{title}} cover art",
-        "details": "Game details",
+        "detailsSection": "Details",
         "dlcs": "DLC's",
         "downloadSize": "Download Size",
         "extra_info": "Extra",
@@ -174,7 +174,6 @@
         "requirements": "System requirements",
         "screenshotAlt": "{{title}} screenshot {{index}}",
         "screenshots": "Screenshots",
-        "status": "Status",
         "tabs": "Game information",
         "totalPlayed": "Time played"
     },
@@ -215,6 +214,7 @@
         "installedPlatform": "Installed platform",
         "path": "Install Path",
         "protondb-compatibility-info": "Proton Compatibility Tier",
+        "scoreNotAvailable": "Not available",
         "size": "Size",
         "steamdeck": {
             "playable": "Playable",

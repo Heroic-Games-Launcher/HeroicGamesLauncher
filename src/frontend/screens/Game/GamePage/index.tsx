@@ -51,7 +51,6 @@ import {
   GameBadges,
   GameDetails,
   GameMedia,
-  GameStats,
   GameStatus,
   HLTB,
   InstalledInfo,
@@ -530,15 +529,13 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   className="overviewTab"
                 >
                   <div className="gamePage__infoColumns">
-                    <GameDetails gameInfo={gameInfo} />
-                    {!notInstallable && (
-                      <GameStats
-                        gameInfo={gameInfo}
-                        achievementPercentage={
-                          hasAchievements ? achievementPercentage : undefined
-                        }
-                      />
-                    )}
+                    <GameDetails
+                      gameInfo={gameInfo}
+                      showPlayStats={!notInstallable}
+                      achievementPercentage={
+                        hasAchievements ? achievementPercentage : undefined
+                      }
+                    />
                     <Scores gameInfo={gameInfo} />
                   </div>
                   <ReportIssue gameInfo={gameInfo} />
