@@ -1,85 +1,77 @@
 import { HumbleBundleUserInfo } from 'common/types/humble_bundle'
-import { BrowserWindow, session } from 'electron'
+import { session } from 'electron'
 import { configStore } from './electronStores'
 import { clearCache } from 'backend/utils'
 import { LogPrefix, logWarning } from 'backend/logger'
 
+const AUTH_URL = 'https://auth.humblebundle.com'
+
+interface WhoamiResponse {
+  active?: boolean
+  identity?: { traits?: { email?: string } }
+}
+
+interface LogoutFlow {
+  logout_url?: string
+}
+
+function humbleSession() {
+  return session.fromPartition('persist:humble-bundle')
+}
+
 export class HumbleBundleUser {
   static async logout(): Promise<void> {
-    if (!(await this.isLoggedIn())) {
-      return
+    const ses = humbleSession()
+    try {
+      // Revoke the session server-side
+      const flow = await ses.fetch(`${AUTH_URL}/self-service/logout/browser`, {
+        headers: { Accept: 'application/json' },
+        credentials: 'include'
+      })
+      if (flow.ok) {
+        const { logout_url } = (await flow.json()) as LogoutFlow
+        if (logout_url) {
+          await ses.fetch(logout_url, {
+            credentials: 'include',
+            redirect: 'manual'
+          })
+        }
+      }
+    } catch (error) {
+      logWarning(
+        ['Humble server-side logout failed:', error],
+        LogPrefix.HumbleBundle
+      )
     }
 
-    const browser = await this.openBrowser()
-    await browser.loadURL('https://www.humblebundle.com/user/settings')
-    await browser.webContents.executeJavaScript(`
-      document.querySelector('.js-login-form') ||
-      document.querySelector('.navbar-item-dropdown-item.js-navbar-logout').click();
-    `)
-    browser.close()
     configStore.delete('userData')
     configStore.set('isLoggedIn', false)
-    const ses = session.fromPartition('persist:humble-bundle')
     await ses.clearStorageData()
     await ses.clearCache()
     await ses.clearAuthCache()
     await ses.clearHostResolverCache()
     clearCache('humble-bundle')
   }
+
   static async login(): Promise<{
     status: 'done' | 'error'
     data?: HumbleBundleUserInfo
   }> {
-    if (await this.isLoggedIn()) {
-      const response = await fetch(
-        'https://www.humblebundle.com/user/settings',
-        {
-          redirect: 'manual',
-          headers: {
-            cookie: await this.getCookies()
-          }
-        }
-      )
-      const settings = await response.text()
-      const emailMatch = settings.match(
-        /<input[^>]*id=["']email["'][^>]*value=["']([^"']+)["']/
-      )
-
-      if (!emailMatch) {
-        return {
-          status: 'error',
-          data: undefined
-        }
-      }
-
-      const userData = { email: emailMatch[1] }
-
-      configStore.set('userData', userData)
-      configStore.set('isLoggedIn', true)
-
-      return {
-        status: 'done',
-        data: userData
-      }
-    } else {
+    const email = await this.getSessionEmail()
+    if (!email) {
       configStore.set('isLoggedIn', false)
       configStore.delete('userData')
-
-      return {
-        status: 'error',
-        data: undefined
-      }
+      return { status: 'error', data: undefined }
     }
+
+    const userData = { email }
+    configStore.set('userData', userData)
+    configStore.set('isLoggedIn', true)
+    return { status: 'done', data: userData }
   }
 
   public static async isLoggedIn(): Promise<boolean> {
-    const response = await fetch('https://www.humblebundle.com/user/settings', {
-      redirect: 'manual',
-      headers: {
-        cookie: await this.getCookies()
-      }
-    })
-    return response.status == 200
+    return !!(await this.getSessionEmail())
   }
 
   public static async getUserInfo(): Promise<HumbleBundleUserInfo | undefined> {
@@ -91,37 +83,36 @@ export class HumbleBundleUser {
   }
 
   public static async getCookies() {
-    const ses = session.fromPartition('persist:humble-bundle')
-
-    const cookies = await ses.cookies.get({ name: '_simpleauth_sess' })
-    const cookieString = cookies.map((c) => `${c.name}=${c.value}`).join('; ')
-    return cookieString
+    const cookies = await humbleSession().cookies.get({
+      domain: 'humblebundle.com'
+    })
+    return cookies.map((c) => `${c.name}=${c.value}`).join('; ')
   }
 
-  private static async openBrowser() {
-    const ses = session.fromPartition('persist:humble-bundle')
-    const win = new BrowserWindow({
-      width: 1280,
-      height: 1024,
-      show: false
-    })
-
-    const cookies = await ses.cookies.get({})
-    cookies.forEach(async (cookie) => {
-      try {
-        await win.webContents.session.cookies.set({
-          ...cookie,
-          url: 'www.humblebundle.com'
-        })
-      } catch (error) {
-        // Missing cookies are non-critical
-        logWarning(
-          ['Failed to copy Humble cookie:', error],
-          LogPrefix.HumbleBundle
-        )
+  // Email of the active session
+  private static async getSessionEmail(): Promise<string | undefined> {
+    try {
+      const response = await humbleSession().fetch(
+        `${AUTH_URL}/sessions/whoami`,
+        {
+          headers: { Accept: 'application/json' },
+          credentials: 'include'
+        }
+      )
+      if (!response.ok) {
+        return undefined
       }
-    })
-
-    return win
+      const whoami = (await response.json()) as WhoamiResponse
+      if (whoami.active === false) {
+        return undefined
+      }
+      return whoami.identity?.traits?.email || undefined
+    } catch (error) {
+      logWarning(
+        ['Could not check Humble session:', error],
+        LogPrefix.HumbleBundle
+      )
+      return undefined
+    }
   }
 }

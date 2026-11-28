@@ -142,6 +142,18 @@ async function refreshHumble() {
     { redirect: 'manual', headers: { cookie } }
   )
 
+  // Legacy API may be gone
+  if (
+    !response.ok ||
+    !response.headers.get('content-type')?.includes('application/json')
+  ) {
+    logWarning(
+      ['Humble order API unavailable, status:', response.status],
+      LogPrefix.HumbleBundle
+    )
+    return
+  }
+
   const keys: string[] = (await response.json()).map(
     (r: { gamekey: string }) => r['gamekey']
   )

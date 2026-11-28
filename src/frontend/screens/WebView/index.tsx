@@ -119,7 +119,9 @@ export default function WebView() {
   const zoomLoginUrl =
     'https://www.zoom-platform.com/login?li=heroic&return_li_token=true'
 
-  const humbleBundleLoginUrl = 'https://www.humblebundle.com/login?goto=%2F'
+  const humbleBundleLoginUrl =
+    'https://auth.humblebundle.com/self-service/login/browser?return_to=' +
+    encodeURIComponent('https://www.humblebundle.com/home/library')
 
   const trueAsStr = 'true' as unknown as boolean | undefined
 
@@ -393,15 +395,13 @@ export default function WebView() {
             }
           }
         } else if (runner === 'humble-bundle') {
-          void webview
-            .executeJavaScript(
-              '(() => { try { OneTrust.RejectAll() } catch (e) {} try { return models.user_json.email } catch (e) { return null } })()'
-            )
-            .then(async (email) => {
-              if (!email) return
-              await humbleBundle.login()
-              handleSuccessfulLogin()
+          // Auth redirects back after login
+          const { hostname } = new URL(webview.getURL())
+          if (hostname === 'www.humblebundle.com') {
+            void humbleBundle.login().then((status) => {
+              if (status === 'done') handleSuccessfulLogin()
             })
+          }
         }
       }
 
