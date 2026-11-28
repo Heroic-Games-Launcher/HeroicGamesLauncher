@@ -38,6 +38,11 @@
   color: var(--text-neutral-muted);
 }
 
+.Alert__message a {
+  color: var(--text-neutral);
+  text-decoration: underline;
+}
+
 .Alert__actions {
   display: flex;
   align-items: center;

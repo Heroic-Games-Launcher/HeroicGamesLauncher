@@ -408,20 +408,7 @@
 }
 
 .gameConfigContainer .wikiLink {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  margin: 0;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--status-warning);
-  color: #000;
-}
-
-.gameConfigContainer .wikiLink a {
-  color: #000;
-  text-decoration: underline;
+  align-self: stretch;
 }
 
 .game-actions {
