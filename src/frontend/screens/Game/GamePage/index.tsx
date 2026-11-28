@@ -435,7 +435,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     if (hasAchievements) {
       tabs.push({
         value: 'achievements',
-        label: `${t('game.achievements', 'Achievements')} · ${achievementPercentage}%`
+        label: t('game.achievements', 'Achievements')
       })
     }
 
