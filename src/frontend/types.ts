@@ -48,6 +48,7 @@ export interface ContextType {
   handleLibraryTopSection: (value: LibraryTopSectionOptions) => void
   platform: NodeJS.Platform | 'unknown'
   isIntelMac: boolean
+  isLinuxArm: boolean
   refresh: (library: Runner, checkUpdates?: boolean) => Promise<void>
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean
@@ -168,6 +169,7 @@ export type DialogModalOptions = {
   title?: string
   message?: string | React.ReactElement
   buttons?: Array<ButtonOptions>
+  buttonLayout?: 'inline' | 'stacked'
   type?: DialogType
   className?: string
   onClose?: () => void
@@ -206,7 +208,7 @@ declare global {
       canvas_width: number,
       canvas_height: number
     ) => Promise<string>
-    setTheme: (themeClass: string) => void
+    setTheme: (themeClass: string) => Promise<string>
     isSteamDeck: boolean
     isSteamDeckGameMode: boolean
     isFlatpak: boolean

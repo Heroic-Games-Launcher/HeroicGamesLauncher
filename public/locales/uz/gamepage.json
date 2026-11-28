@@ -15,16 +15,23 @@
             "title": "O'yin/ilova nomi",
             "broser": "BrowserURL",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
         }
     },
     "specs": {
         "minimum": "Eng kam",
-        "recommended": "Tavsiya etilgan"
+        "recommended": "Tavsiya etilgan",
+        "notes": "",
+        "other": ""
     },
     "status": {
         "clickToUpdate": "Yangilash uchun bosing",
@@ -67,7 +74,8 @@
         "move": {
             "message": "Bu uzoq vaqt talab qilishi mumkin, ishonchingiz komilmi?",
             "path": "Qayerga ko'chmoqchi bo'lganingizni tanlang",
-            "title": "O'yinni ko'chirish"
+            "title": "O'yinni ko'chirish",
+            "steamMessage": ""
         },
         "no": "YO'Q",
         "repair": {
@@ -152,7 +160,12 @@
         "changelog": "",
         "browse_wine_prefix": "",
         "play": "",
-        "browse_files": ""
+        "browse_files": "",
+        "edit-game": "",
+        "backToLibrary": "",
+        "favourite": "",
+        "unfavourite": "",
+        "steamStore": ""
     },
     "cloud_save_unsupported": "Qo'llab-quvvatlanmaydi",
     "disabled": "O'chirilgan",
@@ -188,7 +201,12 @@
         },
         "install_info": "",
         "extra_info": "",
-        "achievements": ""
+        "achievements": "",
+        "tabs": "",
+        "overview": "",
+        "details": "",
+        "hoursPlayedShort": "",
+        "about": ""
     },
     "gamecard": {
         "moving": "Harakatlanuvchi",
@@ -227,7 +245,21 @@
         "installedInfo": "O'rnatilgan ma'lumotlar",
         "protondb-compatibility-info": "Proton muvofiqlik darajasi",
         "steamdeck-compatibility-info": "SteamDeck mosligi",
-        "third-party-app": ""
+        "third-party-app": "",
+        "steamdeck": {
+            "verified": "",
+            "unknown": "",
+            "playable": "",
+            "unsupported": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "dlcs": ""
     },
     "install": {
         "disk-space-left": "Bo'sh joy mavjud",
@@ -245,7 +277,10 @@
             "multiplayer_message": "",
             "title": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -256,14 +291,17 @@
         "playing": {
             "start": "Hozir O'yna",
             "stop": "Oʻynamoqda (Toʻxtatish)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Saqlashlarni sinxronlash"
         },
         "ubisoft": "Ubisoft Connect o'rnatilmoqda",
         "winetricks": "",
-        "redist": ""
+        "redist": "",
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Ishga tushirish parametrlari...",
@@ -302,7 +340,8 @@
         "settings": "Sozlamalar",
         "store": "Do'kon sahifasi",
         "verify": "Tasdiqlash va ta'mirlash",
-        "categories": ""
+        "categories": "",
+        "more": ""
     },
     "third-party-managed": {
         "header": "",
@@ -328,5 +367,42 @@
     },
     "open-saves-folder": "",
     "Open": "",
-    "wikiLink": ""
+    "wikiLink": "",
+    "edit-game": {
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "placeholder": {
+            "image": ""
+        },
+        "square": "",
+        "title": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "advanced": "",
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "",
+            "dlc": "",
+            "launchOptions": "",
+            "installInfo": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

@@ -6,7 +6,6 @@ import { DMQueueElement, DownloadManagerState } from 'common/types'
 import {
   CircleCheck,
   CircleX,
-  Download,
   Gamepad2,
   Loader,
   Pause,
@@ -22,6 +21,7 @@ import {
   Icon,
   ProgressBar,
   StoreBadge,
+  PlatformIcon,
   Tooltip
 } from 'frontend/components/UI'
 import { handleStopInstallation } from 'frontend/helpers/library'
@@ -41,6 +41,7 @@ type Props = {
   /** Leading hero action, e.g. limiter. */
   extraAction?: ReactNode
   handleClearItem?: (appName: string) => void
+  showStatusColumn?: boolean
 }
 
 /*
@@ -77,7 +78,8 @@ const DownloadManagerItem = ({
   position,
   variant = 'row',
   extraAction,
-  handleClearItem
+  handleClearItem,
+  showStatusColumn = false
 }: Props) => {
   const { amazon, epic, gog, itchio, zoom, steam, showDialogModal } =
     useContext(ContextProvider)
@@ -246,7 +248,7 @@ const DownloadManagerItem = ({
     if (isHero) {
       if (isPreparing) {
         return (
-          <Badge variant="info" glyph={Loader}>
+          <Badge variant="warning" glyph={Loader}>
             {t2('queue.label.preparing', 'Preparing')}
           </Badge>
         )
@@ -255,17 +257,23 @@ const DownloadManagerItem = ({
         <Badge variant="warning" glyph={Pause}>
           {t2('queue.label.paused', 'Paused')}
         </Badge>
-      ) : (
-        <Badge variant="success" glyph={Download}>
-          {t2('queue.label.downloading', 'Downloading')}
-        </Badge>
-      )
+      ) : null
     }
 
     if (finished) {
       return (
         <Badge variant="success" glyph={CircleCheck}>
-          {t2('queue.label.finished', 'Completed')}
+          {type === 'update'
+            ? t2('queue.label.updated', 'Updated')
+            : t2('queue.label.downloaded', 'Downloaded')}
+        </Badge>
+      )
+    }
+
+    if (status === 'error') {
+      return (
+        <Badge variant="error" glyph={CircleX}>
+          {t2('queue.label.failed', 'Failed')}
         </Badge>
       )
     }
@@ -320,10 +328,13 @@ const DownloadManagerItem = ({
   const isPreparing =
     current && !isPaused && !finished && !canceled && !hasStarted
 
-  const progressSummary = [
-    size,
-    `(${progress.bytes} · ${Math.round(progress.percent ?? 0)}%)`
+  const progressDetail = [
+    progress.bytes,
+    `${Math.round(progress.percent ?? 0)}%`
   ]
+    .filter(Boolean)
+    .join(' · ')
+  const progressSummary = [size, `(${progressDetail})`]
     .filter(Boolean)
     .join(' ')
 
@@ -394,6 +405,13 @@ const DownloadManagerItem = ({
           ) : (
             <Icon glyph={Gamepad2} size="lg" />
           )}
+          {isHero && (
+            <StoreBadge
+              runner={runner}
+              title={storeName}
+              className="DownloadItem__coverStore"
+            />
+          )}
         </span>
         <div className="DownloadItem__text">
           <div className="DownloadItem__titleRow">
@@ -412,13 +430,15 @@ const DownloadManagerItem = ({
             >
               {title}
             </span>
-            {statusBadge()}
-            {isHero && <Badge variant="info">{storeName}</Badge>}
-            {isHero && platform && <Badge variant="accent">{platform}</Badge>}
+            {isHero && platformToInstall && (
+              <PlatformIcon platform={platformToInstall} />
+            )}
+            {!isHero && !showStatusColumn && statusBadge()}
           </div>
           <span className="DownloadItem__details" title={path}>
             {details}
           </span>
+          {isHero && statusBadge()}
           {isHero && (
             <div className="DownloadItem__progress">
               <span className="DownloadItem__progressSummary">
@@ -428,7 +448,7 @@ const DownloadManagerItem = ({
               </span>
               <ProgressBar
                 size="md"
-                tone={isPreparing ? 'accent' : isPaused ? 'warning' : 'success'}
+                tone={isPreparing || isPaused ? 'warning' : 'success'}
                 value={isPreparing ? undefined : progress.percent}
                 label={t2('queue.label.downloading', 'Downloading')}
               />
@@ -438,11 +458,13 @@ const DownloadManagerItem = ({
         </div>
       </div>
 
+      {showStatusColumn && (
+        <span className="DownloadItem__status">{statusBadge()}</span>
+      )}
+
       {!isHero && (
         <span className="DownloadItem__type">
-          <Badge variant={type === 'update' ? 'info' : 'neutral'}>
-            {translatedTypes[type]}
-          </Badge>
+          <Badge variant="neutral">{translatedTypes[type]}</Badge>
         </span>
       )}
 

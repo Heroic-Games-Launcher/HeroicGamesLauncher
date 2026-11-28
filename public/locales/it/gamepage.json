@@ -10,7 +10,8 @@
         "move": {
             "message": "Quest'operazione può richiedere molto tempo, sei sicuro?",
             "path": "Seleziona dove vuoi spostarla",
-            "title": "Sposta l'installazione del gioco"
+            "title": "Sposta l'installazione del gioco",
+            "steamMessage": ""
         },
         "no": "NO",
         "repair": {
@@ -99,7 +100,14 @@
         "play": "GIOCA",
         "edit-game": "Modifica gioco",
         "favourite": "Aggiungi Ai Preferiti",
-        "unfavourite": "Rimuovi Dai Preferiti"
+        "unfavourite": "Rimuovi Dai Preferiti",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Indietro",
+        "next": "Prossimo",
+        "skip-installer": {
+            "title": "Salta"
+        }
     },
     "cloud_save_unsupported": "Non supportato",
     "disabled": "Disattivato",
@@ -136,7 +144,11 @@
         "extra_info": "Informazioni aggiuntive",
         "install_info": "Informazioni d'installazione",
         "achievements": "Trofei",
-        "details": "Dettagli del gioco"
+        "details": "Dettagli del gioco",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Informazioni su"
     },
     "gamecard": {
         "moving": "Spostamento in corso",
@@ -169,7 +181,17 @@
         "third-party-app": "Gestore Terze Parti",
         "genres": "Generi",
         "steamdeck": {
-            "unsupported": "Non supportato"
+            "unsupported": "Non supportato",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
         }
     },
     "install": {
@@ -190,7 +212,10 @@
             "disabled_installation": "Questo gioco utilizza un anticheat che non è compatibile con il tuo sistema operativo o il supporto non è stato abilitato dagli sviluppatori. Questo significa che le funzionalità multigiocatore non saranno disponibili e non c'è nulla che tu (o il team di Heroic) possa fare.<br /><br />Per installare questo gioco e provarlo comunque, vai nelle Impostazioni, Avanzate, e abilita l'opzione per consentire l'installazione di giochi con anticheat non funzionanti o rifiutati.<br /><br />Considera che non c'è alcuna soluzione e che rischi di essere bannato in gioco.",
             "multiplayer_message": "Il supporto dell'anticheat è bloccato o non funzionante. Il gioco potrebbe aprirsi ma le funzionalità multiplayer non funzioneranno. Vuoi installarlo comunque?"
         },
-        "flatpak-path-not-writtable": "Errore: accesso a Sandbox non garantito su questa posizione, i dati andranno persi."
+        "flatpak-path-not-writtable": "Errore: accesso a Sandbox non garantito su questa posizione, i dati andranno persi.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -200,7 +225,8 @@
         "playing": {
             "start": "Esegui ora",
             "stop": "In esecuzione (Stop)",
-            "start_with_logs": "Esegui (con log)"
+            "start_with_logs": "Esegui (con log)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Sincronizzando i salvataggi"
@@ -235,7 +261,8 @@
             "specificVersion-pt2": "archive.org",
             "specificVersion-pt3": "è stato reso compatibile con Heroic poiché le nuove versioni di Steam non funzionano su macOS."
         },
-        "releaseDate": "Data Rilascio"
+        "releaseDate": "Data Rilascio",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Opzioni di avvio...",
@@ -285,11 +312,19 @@
         },
         "images": {
             "summary": "Immagini"
+        },
+        "step": {
+            "compat": "Controlla compatibilità",
+            "finish": "Termina",
+            "images": "Immagini",
+            "install": "Ferma l'installazione"
         }
     },
     "specs": {
         "minimum": "Minime",
-        "recommended": "Raccomandate"
+        "recommended": "Raccomandate",
+        "notes": "Note",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Clicca per aggiornare",
@@ -336,7 +371,9 @@
         "verify": "Verifica e ripara",
         "extraInfo": "Ulteriori informazioni",
         "logs": "Registri",
-        "categories": "Categorie"
+        "categories": "Categorie",
+        "more": "",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "Questo gioco non supporta i salvataggi nel cloud. Queste informazioni sono fornite dagli sviluppatori del gioco. Alcuni giochi implementano il proprio sistema di salvataggio nel cloud.",
@@ -389,5 +426,24 @@
         },
         "square": "Grafica quadrata",
         "title": "Modifica gioco"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Trofei",
+            "dlc": "DLC",
+            "installInfo": "Dimensione del download",
+            "launchOptions": "Opzioni di avvio",
+            "storeInfo": "Informazioni di Sistema"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

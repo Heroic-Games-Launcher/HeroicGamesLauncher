@@ -10,7 +10,8 @@
         "move": {
             "message": "На гэта можа спатрэбіцца шмат часу, вы ўпэўнены?",
             "path": "Выберыце куды перамясціць",
-            "title": "Перамяшчэнне файлаў гульні"
+            "title": "Перамяшчэнне файлаў гульні",
+            "steamMessage": ""
         },
         "no": "НЕ",
         "repair": {
@@ -99,7 +100,14 @@
         "play": "",
         "edit-game": "Рэдагаваць праграму/гульню",
         "favourite": "Дадаць у абранае",
-        "unfavourite": "Выдаліць з абранага"
+        "unfavourite": "Выдаліць з абранага",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Назад",
+        "next": "Далей",
+        "skip-installer": {
+            "title": "Прапусціць"
+        }
     },
     "cloud_save_unsupported": "Не падтрымліваецца",
     "disabled": "Адключана",
@@ -136,7 +144,11 @@
         "extra_info": "Дадатковая інфармацыя",
         "install_info": "Звесткі пра ўсталяванне",
         "achievements": "",
-        "details": "Дэталі гульні"
+        "details": "Дэталі гульні",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Аб праграме"
     },
     "gamecard": {
         "moving": "Перамяшчэнне",
@@ -168,7 +180,18 @@
         "steamdeck-compatibility-info": "Сумяшчальнасць са SteamDeck",
         "third-party-app": "Старонні менеджар",
         "steamdeck": {
-            "unsupported": "Не Падтрымліваецца"
+            "unsupported": "Не Падтрымліваецца",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
         }
     },
     "install": {
@@ -189,7 +212,10 @@
             "ok": "Ок",
             "install_anyway": "Так (я разумею што шматкарытсальніцкі рэжым не будзе працаваць)"
         },
-        "flatpak-path-not-writtable": "Памылка: доступ да пясочніцы не прадастаўлены для гэтага шляху, адбудзецца страта даных."
+        "flatpak-path-not-writtable": "Памылка: доступ да пясочніцы не прадастаўлены для гэтага шляху, адбудзецца страта даных.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -199,7 +225,8 @@
         "playing": {
             "start": "Гуляць зараз",
             "stop": "Гульня запушчана (Спыніць)",
-            "start_with_logs": "Гуляць зараз (з журналамі)"
+            "start_with_logs": "Гуляць зараз (з журналамі)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Сінхранізацыя захаванняў"
@@ -235,7 +262,8 @@
             "specificVersion-pt3": "зроблена для працы праз Heroic, бо новыя версіі Steam не будуць працаваць на macOS.",
             "launch": "Запусціце Steam, выкарыстоўваючы ўзровень сумяшчальнасці ў Heroic"
         },
-        "releaseDate": "Дата выпуску"
+        "releaseDate": "Дата выпуску",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Параметры запуску...",
@@ -269,7 +297,9 @@
             "title": "Назва гульні/праграмы",
             "broser": "URL-адрас браўзера",
             "useragent": "Уласны User Agent",
-            "fullscreen": "Запуск у поўнаэкранным рэжыме (F11, каб выйсці)"
+            "fullscreen": "Запуск у поўнаэкранным рэжыме (F11, каб выйсці)",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Устаўце URL-адрас выявы або выберыце файл на сваім камп'ютары",
@@ -280,11 +310,21 @@
         "import-hint": {
             "content": "НЕ выкарыстоўвайце функцыю для гэтага.<br />Замест яе выкарыстання, трэба <3>ўвайсці</3> ў краму і знайсці гульню ў сваёй бібліятэцы, затым адкрыйце дыялогавае акно ўсталявання і націсніце кнопку &quot;Імпартаваць гульню&quot;",
             "title": "Важная інфармацыя! Вы дадаяце гульню з Epic/GOG/Amazon? Націсніце сюды!"
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "Праверыць сумяшчальнасць",
+            "finish": "Скончыць",
+            "install": "Спыніць усталёўку"
         }
     },
     "specs": {
         "minimum": "Мінімальныя",
-        "recommended": "Рэкамендаваныя"
+        "recommended": "Рэкамендаваныя",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "Націсніце, каб абнавіць",
@@ -332,7 +372,9 @@
         "verify": "Праверка і аднаўленне",
         "extraInfo": "Дадатковая інфармацыя",
         "logs": "Журналы",
-        "categories": "Катэгорыі"
+        "categories": "Катэгорыі",
+        "more": "",
+        "options": "Параметры"
     },
     "help": {
         "cloud_save_unsupported": "Гэтая гульня не падтрымлівае захаванні ў воблаку. Інфармацыя пададзена распрацоўшчыкамі гульні. Некаторыя гульні рэалізуюць уласную сістэму захавання ў воблаку",
@@ -373,6 +415,36 @@
         "placeholder": {
             "image": "Устаўце сюды URL выявы"
         },
-        "title": "Рэдагаваць праграму/гульню"
+        "title": "Рэдагаваць праграму/гульню",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLC",
+            "installInfo": "Памер спампоўкі",
+            "storeInfo": "Інфармацыя аб сістэме",
+            "achievements": "",
+            "launchOptions": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

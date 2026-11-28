@@ -10,9 +10,10 @@ import {
   Wine
 } from 'lucide-react'
 import { GameInfo } from 'common/types'
-import { DetailList, Panel } from 'frontend/components/UI'
+import { DetailList } from 'frontend/components/UI'
 import type { DetailItem } from 'frontend/components/UI/DetailList'
 import GameContext from '../../GameContext'
+import { steamCompatdataPrefix } from 'frontend/helpers/steamPrefix'
 import { useCloudSaveDetail } from './CloudSavesSync'
 import SteamDlcList from './SteamDlcList'
 
@@ -44,14 +45,14 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   if (installPlatform === 'Browser') {
     items.push({
       glyph: MonitorPlay,
-      label: t('info.installedPlatform', 'Installed Platform'),
+      label: t('info.installedPlatform', 'Installed platform'),
       value: installPlatform
     })
 
     return (
-      <Panel tone="glass" className="installationInfo">
+      <div className="installationInfo">
         <DetailList items={items} columns={2} />
-      </Panel>
+      </div>
     )
   }
 
@@ -70,7 +71,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
 
   items.push({
     glyph: MonitorPlay,
-    label: t('info.installedPlatform', 'Installed Platform'),
+    label: t('info.installedPlatform', 'Installed platform'),
     value: installPlatform === 'osx' ? 'macOS' : installPlatform
   })
 
@@ -105,7 +106,13 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   }
 
   if (!is.win && !is.native) {
-    const { wineVersion, winePrefix, wineCrossoverBottle } = gameSettings
+    const { wineVersion, wineCrossoverBottle } = gameSettings
+    // Steam: custom folder, else compatdata
+    const winePrefix =
+      runner === 'steam'
+        ? gameSettings.steamPrefix ||
+          steamCompatdataPrefix(install_path, gameInfo.app_name)
+        : gameSettings.winePrefix
     let wineName = wineVersion.name
       .replace('Wine - ', '')
       .replace('Proton - ', '')
@@ -121,7 +128,7 @@ const InstalledInfo = ({ gameInfo }: Props) => {
         label: t2('setting.winecrossoverbottle', 'Bottle'),
         value: wineCrossoverBottle
       })
-    } else {
+    } else if (winePrefix) {
       items.push({
         glyph: FolderOpen,
         label: t2('setting.wineprefix', 'WinePrefix'),
@@ -137,11 +144,11 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   }
 
   return (
-    <Panel tone="glass" className="installationInfo">
+    <div className="installationInfo">
       <DetailList items={items} columns={2} />
       {runner === 'steam' && <SteamDlcList appName={gameInfo.app_name} />}
       {cloudSave.menu}
-    </Panel>
+    </div>
   )
 }
 

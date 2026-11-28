@@ -21,6 +21,7 @@ import { downloadManagerStore } from 'frontend/helpers/electronStores'
 import { DMQueue } from 'frontend/types'
 import DownloadManagerItem from './components/DownloadManagerItem'
 import DownloadLimit from './components/DownloadLimit'
+
 import { hasHelp } from 'frontend/hooks/hasHelp'
 
 export default React.memo(function DownloadManager(): JSX.Element | null {
@@ -111,7 +112,6 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
             'What is installing now, what comes next and what is already done'
           )}
         />
-
         <Panel
           tone="glass"
           padding="lg"
@@ -204,7 +204,7 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
             }
             className="DownloadManager__section"
           >
-            <div className="DownloadList">
+            <div className="DownloadList DownloadList--finished">
               <DownloadManagerHeader time="finished" />
               {doneElements.map((el) => (
                 <DownloadManagerItem
@@ -212,6 +212,7 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
                   element={el}
                   current={false}
                   handleClearItem={handleClearItem}
+                  showStatusColumn
                 />
               ))}
             </div>

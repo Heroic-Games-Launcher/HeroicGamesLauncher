@@ -28,7 +28,12 @@
         "browse_wine_prefix": "",
         "play": "",
         "browse_files": "",
-        "edit-game": "Измените апликацију/игру"
+        "edit-game": "Измените апликацију/игру",
+        "backToLibrary": "",
+        "favourite": "",
+        "unfavourite": "",
+        "steamStore": "",
+        "back": "Назад"
     },
     "cloud_save_unsupported": "Неподржано",
     "submenu": {
@@ -46,7 +51,9 @@
         "verify": "Провери и поправи",
         "extraInfo": "Ектра Инфо",
         "logs": "Дневници",
-        "categories": "Категорије"
+        "categories": "Категорије",
+        "more": "",
+        "options": "Опције"
     },
     "box": {
         "change": {
@@ -59,7 +66,8 @@
         "move": {
             "message": "Ово може потрајати дуже време, јесте ли сигурни?",
             "path": "Изаберите где желите да померите",
-            "title": "Померите инсталацију игре"
+            "title": "Померите инсталацију игре",
+            "steamMessage": ""
         },
         "no": "НЕ",
         "repair": {
@@ -150,7 +158,11 @@
         "install_info": "",
         "extra_info": "",
         "achievements": "",
-        "details": "Детаљи игре"
+        "details": "Детаљи игре",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": ""
     },
     "gamecard": {
         "moving": "Кретање",
@@ -180,7 +192,21 @@
         "installedInfo": "Инсталиране информације",
         "protondb-compatibility-info": "Протонски ниво компатибилности",
         "steamdeck-compatibility-info": "СтеамДецк компатибилност",
-        "third-party-app": ""
+        "third-party-app": "",
+        "steamdeck": {
+            "verified": "",
+            "unknown": "",
+            "playable": "",
+            "unsupported": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "dlcs": ""
     },
     "install": {
         "disk-space-left": "Доступан простор",
@@ -198,7 +224,10 @@
             "multiplayer_message": "",
             "title": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -208,7 +237,8 @@
         "playing": {
             "start": "Играј сад",
             "stop": "Игра се (заустави)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Синхронизовање чувања"
@@ -216,7 +246,9 @@
         "launching": "Лансирање",
         "ubisoft": "Инсталирање Убисофт Цоннецт-а",
         "winetricks": "",
-        "redist": ""
+        "redist": "",
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Опције покретања...",
@@ -250,7 +282,9 @@
             "title": "Игра/Наслов апликације",
             "broser": "БровсерУРЛ",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Налепите URL слике овде",
@@ -261,11 +295,16 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
         }
     },
     "specs": {
         "minimum": "Минимум",
-        "recommended": "Препоручено"
+        "recommended": "Препоручено",
+        "notes": "",
+        "other": ""
     },
     "status": {
         "clickToUpdate": "Кликните да бисте ажурирали",
@@ -335,6 +374,37 @@
         "placeholder": {
             "image": "Налепите URL слике овде"
         },
-        "title": "Измените апликацију/игру"
+        "title": "Измените апликацију/игру",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "advanced": "",
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "launchOptions": "Опције покретања...",
+            "achievements": "",
+            "dlc": "",
+            "installInfo": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

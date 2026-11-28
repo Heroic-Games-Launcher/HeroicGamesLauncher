@@ -101,7 +101,9 @@ export default function SidebarLinks() {
           </linearGradient>
         </defs>
       </svg>
-      <div className="Sidebar__sectionLabel">{t('General', 'General')}</div>
+      <div className="Sidebar__sectionLabel" data-tour="sidebar-general-label">
+        {t('General', 'General')}
+      </div>
       <SidebarItem
         isActiveFallback={location.pathname.includes('gamepage')}
         url="/"
@@ -164,7 +166,12 @@ export default function SidebarLinks() {
 
       <QuitButton dataTour="sidebar-quit" />
 
-      <div className="Sidebar__sectionLabel">{t('Community', 'Community')}</div>
+      <div
+        className="Sidebar__sectionLabel"
+        data-tour="sidebar-community-label"
+      >
+        {t('Community', 'Community')}
+      </div>
 
       <SidebarItem
         url="/wiki"
@@ -179,6 +186,7 @@ export default function SidebarLinks() {
           onClick={() => handleExternalLink(openDiscordLink)}
           icon={<FontAwesomeIcon icon={faDiscord} />}
           label={t('userselector.discord', 'Discord')}
+          dataTour="sidebar-discord"
         />
 
         <SidebarItem
@@ -190,7 +198,7 @@ export default function SidebarLinks() {
               fill="url(#heroicSupportGradient)"
             />
           }
-          label={t('support.title', 'Support Us')}
+          label={t('support.title', 'Support us')}
           dataTour="sidebar-support"
         />
       </div>

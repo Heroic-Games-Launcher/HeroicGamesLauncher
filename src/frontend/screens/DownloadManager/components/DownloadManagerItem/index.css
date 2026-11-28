@@ -129,6 +129,12 @@
   color: var(--on-panel-faint, var(--text-secondary));
 }
 
+.DownloadItem__status {
+  grid-area: status;
+  display: inline-flex;
+  align-items: center;
+}
+
 .DownloadItem__actions {
   grid-area: actions;
   display: inline-flex;
@@ -159,8 +165,12 @@
   gap: var(--space-md-fixed);
   padding: var(--space-sm-fixed) var(--space-xs-fixed);
   margin-inline: calc(var(--space-xs-fixed) * -1);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   transition: background-color 150ms ease;
+}
+
+.DownloadList--finished .DownloadItem--row {
+  grid-template-areas: 'game status type store time actions';
 }
 
 .DownloadItem--row:hover,
@@ -188,14 +198,28 @@
 }
 
 .DownloadItem--hero .DownloadItem__cover {
+  position: relative;
   width: 136px;
   aspect-ratio: 3 / 4;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
+}
+
+.DownloadItem__coverStore {
+  position: absolute;
+  top: var(--space-xs-fixed);
+  left: var(--space-xs-fixed);
+  width: 32px;
+  height: 32px;
+  padding: 6px;
 }
 
 .DownloadItem--hero .DownloadItem__text {
   flex: 1 1 auto;
   gap: var(--space-2xs-fixed);
+}
+
+.DownloadItem--hero .DownloadItem__text > .Badge {
+  align-self: flex-start;
 }
 
 .DownloadItem--hero .DownloadItem__title {
@@ -227,6 +251,13 @@
       'type store time .';
     row-gap: var(--space-xs-fixed);
     column-gap: var(--space-sm-fixed);
+  }
+
+  .DownloadList--finished .DownloadItem--row {
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'game game game actions'
+      'status type store time';
   }
 }
 

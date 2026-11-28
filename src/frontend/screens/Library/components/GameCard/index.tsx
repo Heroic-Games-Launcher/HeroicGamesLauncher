@@ -9,7 +9,6 @@ import {
   useEffect
 } from 'react'
 
-import FamilyShareIcon from 'frontend/assets/ico_familysharing.svg?react'
 import { FavouriteGame, GameInfo, HiddenGame, Runner } from 'common/types'
 import { Link, useNavigate } from 'react-router-dom'
 import {
@@ -28,6 +27,7 @@ import {
   Play,
   Settings,
   Trash2,
+  Users,
   X
 } from 'lucide-react'
 import {
@@ -45,7 +45,8 @@ import {
   GameActionButton,
   Icon,
   StoreBadge,
-  SvgButton
+  SvgButton,
+  Tooltip
 } from 'frontend/components/UI'
 import ContextMenu, { Item } from '../ContextMenu'
 import { hasProgress } from 'frontend/hooks/hasProgress'
@@ -72,6 +73,8 @@ interface Card {
 }
 
 const storage: Storage = window.localStorage
+
+const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
 
 const GameCard = ({
   hasUpdate,
@@ -215,6 +218,7 @@ const GameCard = ({
     if (!isInstallable) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="unavailable"
           label={t(
             'label.game.not-installable-game',
@@ -227,6 +231,7 @@ const GameCard = ({
     if (notSupportedGame) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="unavailable"
           label={t(
             'label.game.third-party-game',
@@ -236,11 +241,18 @@ const GameCard = ({
       )
     }
     if (isUninstalling) {
-      return <GameActionButton action="busy" label={t('status.uninstalling')} />
+      return (
+        <GameActionButton
+          action="busy"
+          iconOnly={grid}
+          label={t('status.uninstalling')}
+        />
+      )
     }
     if (isQueued) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="queue"
           label={t('button.queue.remove', 'Remove from Queue')}
           onClick={() => handleRemoveFromQueue()}
@@ -250,6 +262,7 @@ const GameCard = ({
     if (isPlaying) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="stop"
           label={t('label.playing.stop')}
           title={`${t('label.playing.stop')} (${title})`}
@@ -260,6 +273,7 @@ const GameCard = ({
     if (isInstalling || isQueued) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="cancel"
           label={t('button.cancel')}
           title={`${t('button.cancel')} (${title})`}
@@ -273,6 +287,7 @@ const GameCard = ({
         ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status!)
       return (
         <GameActionButton
+          iconOnly={grid}
           action={notAvailable ? 'unavailable' : 'play'}
           label={t('button.play', 'Play')}
           title={`${t('label.playing.start')} (${title})`}
@@ -283,7 +298,9 @@ const GameCard = ({
     }
     return (
       <GameActionButton
+        iconOnly={grid}
         action="install"
+        variant={grid ? undefined : 'ghost'}
         label={t('button.install')}
         title={`${t('button.install')} (${title})`}
         onClick={() => buttonClick()}
@@ -442,7 +459,8 @@ const GameCard = ({
       label: t('button.uninstall'),
       onclick: onUninstallClick,
       show: isInstalled && !isUpdating && !isPlaying,
-      icon: <Icon glyph={Trash2} size="md" />
+      icon: <Icon glyph={Trash2} size="md" />,
+      tone: 'danger'
     }
   ]
 
@@ -471,9 +489,6 @@ const GameCard = ({
     )
   }
 
-  const showUpdateBadge =
-    hasUpdate && !isUpdating && !isQueued && activeController
-
   return (
     <div className="gameCardWrapper">
       {showUninstallModal && (
@@ -491,13 +506,14 @@ const GameCard = ({
           data-tour={dataTour}
         >
           {haveStatus && (
-            <Badge variant="success" onOverlay className="gameCardStatus">
+            <Badge
+              variant="success"
+              onOverlay
+              className={classNames('gameCardStatus', {
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+              })}
+            >
               {label}
-            </Badge>
-          )}
-          {showUpdateBadge && (
-            <Badge variant="info" onOverlay className="gameCardUpdateBadge">
-              {t('status.hasUpdates')}
             </Badge>
           )}
           <Link
@@ -509,12 +525,14 @@ const GameCard = ({
           >
             <StoreBadge runner={runner} />
             {gameInfo.isFamilyShare && (
-              <span
-                className="family-share-icon"
-                title={t('label.steam-family-share', 'Steam Family Sharing')}
+              <Tooltip
+                content={t('label.steam-family-share', 'Steam Family Sharing')}
+                asChild
               >
-                <FamilyShareIcon />
-              </span>
+                <span className="family-share-icon">
+                  <Users />
+                </span>
+              </Tooltip>
             )}
             {justPlayed ? (
               <CachedImage
@@ -524,16 +542,20 @@ const GameCard = ({
               />
             ) : (
               <CachedImage
-                src={steamCover || getImageFormatting(cover, runner)}
+                src={
+                  grid
+                    ? steamCover || getImageFormatting(cover, runner)
+                    : art_cover || getImageFormatting(cover, runner)
+                }
                 fallback={art_cover}
                 className={imgClasses}
-                alt="cover"
+                alt={title}
                 onError={handleCoverError}
               />
             )}
             {(justPlayed || runner !== 'nile') && logo && (
               <CachedImage
-                alt="logo"
+                alt=""
                 src={`${logo}?h=400&resize=1&w=300`}
                 className={logoClasses}
               />
@@ -575,7 +597,7 @@ const GameCard = ({
                   action="update"
                   label={t('button.update')}
                   title={`${t('button.update')} (${title})`}
-                  iconOnly={!grid}
+                  iconOnly
                   onClick={() => handleUpdate()}
                 />
               )}

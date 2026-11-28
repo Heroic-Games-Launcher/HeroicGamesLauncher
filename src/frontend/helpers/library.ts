@@ -116,10 +116,14 @@ function handleStopInstallation(
   showDialogModal({
     title: t('gamepage:box.stopInstall.title'),
     message: t('gamepage:box.stopInstall.message'),
+    buttonLayout: 'inline',
     buttons: [
-      { text: t('gamepage:box.stopInstall.keepInstalling') },
       {
-        text: t('box.yes'),
+        text: t(
+          'gamepage:box.stopInstall.stopKeepFiles',
+          'Stop and keep files'
+        ),
+        variant: 'primary',
         onClick: () => {
           storage.setItem(
             appName,
@@ -129,11 +133,19 @@ function handleStopInstallation(
         }
       },
       {
-        text: t('box.no'),
+        text: t(
+          'gamepage:box.stopInstall.stopDeleteFiles',
+          'Stop and delete files'
+        ),
+        variant: 'dangerSubtle',
         onClick: () => {
           cancel(true)
           storage.removeItem(appName)
         }
+      },
+      {
+        text: t('gamepage:box.stopInstall.keepInstalling'),
+        variant: 'tertiary'
       }
     ]
   })
@@ -490,13 +502,16 @@ export const normalizeTitle = (title: string) => {
   return title.replace(/[^\w\s]/g, '').toLowerCase()
 }
 
-const getSortTitle = (game: Pick<GameInfo, 'title'>) =>
-  game.title.replace(/^the\s+/i, '').toUpperCase()
+type SortableGame = Pick<GameInfo, 'title' | 'app_name' | 'overrides'>
 
-export const compareGameTitles = (
-  a: Pick<GameInfo, 'title'>,
-  b: Pick<GameInfo, 'title'>
-) => getSortTitle(a).localeCompare(getSortTitle(b))
+// Cached games can lack a title
+const getSortTitle = (game: SortableGame) =>
+  (game.overrides?.title || game.title || game.app_name || '')
+    .replace(/^the\s+/i, '')
+    .toUpperCase()
+
+export const compareGameTitles = (a: SortableGame, b: SortableGame) =>
+  getSortTitle(a).localeCompare(getSortTitle(b))
 
 export const epicCategories = ['all', 'legendary', 'epic']
 export const gogCategories = ['all', 'gog']

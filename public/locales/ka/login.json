@@ -6,7 +6,8 @@
         "open": "",
         "login": "შესვლა",
         "error": "",
-        "close": "დახურვა"
+        "close": "დახურვა",
+        "itchio_error": ""
     },
     "welcome": "მოგესალმებით!",
     "message": {
@@ -18,5 +19,43 @@
         "part5": "",
         "part6": "",
         "part4": ""
+    },
+    "itchio": {
+        "paste_and_login": "",
+        "api_key_placeholder": "",
+        "instructions": ""
+    },
+    "sid": {
+        "paste_and_login": "",
+        "placeholder": ""
+    },
+    "steam": {
+        "notice": {
+            "text": "",
+            "title": "",
+            "agree": ""
+        },
+        "qr": {
+            "denied": "",
+            "scanned": "",
+            "offline": "",
+            "expired": "",
+            "caption": "",
+            "title": "",
+            "error": ""
+        },
+        "error": "",
+        "username": "",
+        "guard": {
+            "email": "",
+            "device": "",
+            "placeholder": "",
+            "deviceConfirmation": ""
+        },
+        "submitCode": "",
+        "accountName": "",
+        "signingIn": "",
+        "password": "",
+        "welcome": ""
     }
 }

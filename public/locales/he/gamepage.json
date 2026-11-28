@@ -20,7 +20,8 @@
         "move": {
             "path": "בחרו לאיפה אתם רוצים להזיז",
             "title": "הזז מיקום התקנה של המשחק",
-            "message": "זה עלול לקחת זמן רב, אתם בטוחים?"
+            "message": "זה עלול לקחת זמן רב, אתם בטוחים?",
+            "steamMessage": ""
         },
         "no": "לא",
         "repair": {
@@ -98,7 +99,10 @@
         "browse_files": "",
         "edit-game": "ערוך אפליקציה/משחק",
         "favourite": "הוסף למועדפים",
-        "unfavourite": "הסר ממועדפים"
+        "unfavourite": "הסר ממועדפים",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "חזור"
     },
     "gamecard": {
         "repairing": "מתקן",
@@ -119,7 +123,18 @@
         "protondb-compatibility-info": "רמת תאימות Proton",
         "third-party-app": "",
         "steamdeck": {
-            "unsupported": "לא נתמך"
+            "unsupported": "לא נתמך",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCים",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
         }
     },
     "sideload": {
@@ -129,7 +144,9 @@
             "image": "תמונת אפליקציה",
             "title": "כותרת אפליקציה/משחק",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "title": "הוסיפו כותרת למשחק/אפליקציה שלכם",
@@ -143,6 +160,14 @@
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "בדוק התאמה",
+            "finish": "סיים",
+            "install": "הפסק התקנה"
         }
     },
     "status": {
@@ -188,8 +213,10 @@
         "move": "הזז משחק",
         "addShortcut": "הוסף קיצור דרך",
         "addToSteam": "הוסף ל-Steam",
-        "verify": "אמת קבצים ותקן",
-        "categories": ""
+        "verify": "אימות קבצי המשחק ותיקונם",
+        "categories": "",
+        "more": "",
+        "options": "אפשרויות"
     },
     "cloud_save_unsupported": "לא נתמך",
     "enabled": "מופעל",
@@ -223,7 +250,11 @@
         "install_info": "מתקין",
         "extra_info": "",
         "achievements": "",
-        "details": "פרטי משחק"
+        "details": "פרטי משחק",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "אודות"
     },
     "dlc": {
         "installDlcs": "התקן את כל הDLCים"
@@ -257,7 +288,8 @@
         "playing": {
             "stop": "משחק (עצור)",
             "start": "שחקו עכשיו",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "ubisoft": "מתקין Ubisoft Connect",
         "saves": {
@@ -270,7 +302,8 @@
         },
         "winetricks": "",
         "redist": "",
-        "releaseDate": "תאריך יציאה"
+        "releaseDate": "תאריך יציאה",
+        "steam-family-share": ""
     },
     "install": {
         "wineversion": "גרסת Wine",
@@ -290,7 +323,10 @@
             "install_anyway": "",
             "ok": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "not_logged_in": {
         "amazon": "אתה לא מחובר לחשבון אמזון בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
@@ -316,7 +352,9 @@
     },
     "specs": {
         "minimum": "מינימום",
-        "recommended": "מומלצים"
+        "recommended": "מומלצים",
+        "other": "אחר",
+        "notes": ""
     },
     "Open": "פתוח",
     "queue": {
@@ -348,6 +386,36 @@
         "placeholder": {
             "image": "הדבק קישור תמונה לפה"
         },
-        "title": "ערוך אפליקציה/משחק"
+        "title": "ערוך אפליקציה/משחק",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLCים",
+            "installInfo": "גודל הורדה",
+            "storeInfo": "מידע מערכת",
+            "achievements": "",
+            "launchOptions": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

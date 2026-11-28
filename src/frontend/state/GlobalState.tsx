@@ -43,6 +43,7 @@ import {
   steamInstalledGamesStore,
   steamLibraryStore
 } from '../helpers/electronStores'
+import { DEFAULT_THEME, isBuiltinTheme, migrateTheme } from '../helpers/themes'
 import { NileRegisterData } from 'common/types/nile'
 import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
@@ -98,6 +99,7 @@ interface StateProps {
   libraryTopSection: string
   platform: NodeJS.Platform
   isIntelMac: boolean
+  isLinuxArm: boolean
   refreshing: boolean
   refreshingInTheBackground: boolean
   hiddenGames: HiddenGame[]
@@ -258,7 +260,10 @@ class GlobalState extends PureComponent<Props> {
       username: itchioConfigStore.get_nodefault('userData.username')
     },
     steam: {
-      library: this.loadSteamLibrary(),
+      // Logged out: no list or search
+      library: steamConfigStore.get_nodefault('username')
+        ? this.loadSteamLibrary()
+        : [],
       username: steamConfigStore.get_nodefault('username'),
       enabled: window.platform !== 'darwin',
       users: []
@@ -271,6 +276,7 @@ class GlobalState extends PureComponent<Props> {
     libraryTopSection: globalSettings?.libraryTopSection || 'disabled',
     platform: window.platform,
     isIntelMac: false,
+    isLinuxArm: false,
     refreshing: false,
     refreshingInTheBackground: true,
     hiddenGames: configStore.get('games.hidden', []),
@@ -280,7 +286,7 @@ class GlobalState extends PureComponent<Props> {
     ),
     favouriteGames: configStore.get('games.favourites', []),
     customCategories: configStore.get('games.customCategories', {}),
-    theme: configStore.get('theme', 'midnightMirage'),
+    theme: migrateTheme(configStore.get('theme', DEFAULT_THEME)),
     isFullscreen: false,
     isFrameless: false,
     zoomPercent: configStore.get('zoomPercent', 100),
@@ -341,7 +347,12 @@ class GlobalState extends PureComponent<Props> {
   setTheme = (newThemeName: string) => {
     configStore.set('theme', newThemeName)
     this.setState({ theme: newThemeName })
-    window.setTheme(newThemeName)
+    void window.setTheme(newThemeName).then((theme) => {
+      if (theme !== newThemeName) {
+        configStore.set('theme', theme)
+        this.setState({ theme })
+      }
+    })
   }
 
   zoomTimer: NodeJS.Timeout | undefined = undefined
@@ -834,18 +845,18 @@ class GlobalState extends PureComponent<Props> {
 
   loadSteamUsers = async () => {
     const users = await window.api.getSteamUsers()
-    this.setState({
-      steam: { ...this.state.steam, users }
-    })
+    // Updater: batched with username refresh
+    this.setState((prev) => ({
+      steam: { ...(prev as StateProps).steam, users }
+    }))
   }
 
   logoutSteamUser = (steamId: string) => {
     window.api.logoutSteamAccount(steamId)
-    const users = this.state.steam.users.filter(
-      (user) => user.steamId !== steamId
-    )
-    this.setState({
-      steam: { ...this.state.steam, users }
+    this.setState((prev) => {
+      const { steam } = prev as StateProps
+      const users = steam.users.filter((user) => user.steamId !== steamId)
+      return { steam: { ...steam, users } }
     })
     void this.refreshLibrary({ runInBackground: true })
   }
@@ -923,7 +934,7 @@ class GlobalState extends PureComponent<Props> {
     }
 
     let steamLibrary: GameInfo[] = []
-    if (steam.enabled) {
+    if (steam.enabled && steam.username) {
       steamLibrary = this.loadSteamLibrary(overrides)
       if (!steamLibrary.length || !steam.library.length) {
         window.api.logInfo('No cache found, getting data from steam...')
@@ -948,7 +959,7 @@ class GlobalState extends PureComponent<Props> {
 
     const updatedSideload = sideloadLibrary.get('games', [])
 
-    this.setState({
+    this.setState((prev) => ({
       epic: {
         library: applyGameOverrides(epicLibrary, overrides),
         username: epic.username
@@ -964,9 +975,10 @@ class GlobalState extends PureComponent<Props> {
       },
       steam: {
         library: steamLibrary,
-        username: steam.username,
+        // Live values; loaded during refresh
+        username: (prev as StateProps).steam.username,
         enabled: steam.enabled,
-        users: steam.users
+        users: (prev as StateProps).steam.users
       },
       amazon: {
         library: amazonLibrary,
@@ -981,7 +993,7 @@ class GlobalState extends PureComponent<Props> {
       refreshing: false,
       refreshingInTheBackground: true,
       sideloadedLibrary: applyGameOverrides(updatedSideload, overrides)
-    })
+    }))
 
     if (currentLibraryLength !== epicLibrary.length) {
       window.api.logInfo('Force Update')
@@ -1103,6 +1115,16 @@ class GlobalState extends PureComponent<Props> {
       platform
     } = this.state
 
+    // Re-apply the theme with the same fallback used on startup, so a stale
+    // theme value ends up as the default theme in the selector as well.
+    if (!isBuiltinTheme(this.state.theme)) {
+      const appliedTheme = await window.setTheme(this.state.theme)
+      if (appliedTheme !== this.state.theme) {
+        configStore.set('theme', appliedTheme)
+        this.setState({ theme: appliedTheme })
+      }
+    }
+
     if (steam.enabled) {
       void this.loadSteamUsers()
     }
@@ -1213,6 +1235,10 @@ class GlobalState extends PureComponent<Props> {
       this.setState({ isIntelMac: await window.api.isIntelMac() })
     }
 
+    if (platform === 'linux') {
+      this.setState({ isLinuxArm: await window.api.isLinuxArm() })
+    }
+
     this.setState({
       isFullscreen: await window.api.isFullscreen(),
       isFrameless: await window.api.isFrameless()
@@ -1246,7 +1272,14 @@ class GlobalState extends PureComponent<Props> {
     }
 
     if (steam.enabled && steamUser) {
-      await window.api.getSteamUserInfo()
+      // Refresh name from live session
+      const steamInfo = await window.api.getSteamUserInfo()
+      this.setState((prev) => ({
+        steam: {
+          ...(prev as StateProps).steam,
+          username: steamInfo?.username
+        }
+      }))
     }
 
     if (!gameUpdates.length) {

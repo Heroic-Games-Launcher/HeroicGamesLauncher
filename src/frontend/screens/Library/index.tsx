@@ -10,7 +10,7 @@ import React, {
 } from 'react'
 
 import ArrowDropUp from '@mui/icons-material/ArrowDropUpOutlined'
-import { SectionHeader, UpdateComponent } from 'frontend/components/UI'
+import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import Fuse from 'fuse.js'
 
@@ -40,8 +40,6 @@ import EmptyLibraryMessage from './components/EmptyLibrary'
 import CategoriesManager from './components/CategoriesManager'
 import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
-import AddGameButton from './components/AddGameButton'
-import ConsoleModeButton from './components/ConsoleModeButton'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 const storage = window.localStorage
@@ -82,7 +80,6 @@ export default React.memo(function Library(): JSX.Element {
   )
 
   const [layout, setLayout] = useState(storage.getItem('layout') || 'grid')
-  const [hasRecentGames, setHasRecentGames] = useState(false)
   const handleLayout = (layout: string) => {
     storage.setItem('layout', layout)
     setLayout(layout)
@@ -427,7 +424,7 @@ export default React.memo(function Library(): JSX.Element {
     if (storesFilters['legendary'] && epic.username) {
       displayedStores.push('legendary')
     }
-    if (storesFilters['nile'] && amazon.username) {
+    if (storesFilters['nile'] && (amazon.user_id || amazon.username)) {
       displayedStores.push('nile')
     }
     if (storesFilters['sideload']) {
@@ -449,7 +446,8 @@ export default React.memo(function Library(): JSX.Element {
 
     const showEpic = epic.username && displayedStores.includes('legendary')
     const showGog = gog.username && displayedStores.includes('gog')
-    const showAmazon = amazon.user_id && displayedStores.includes('nile')
+    const showAmazon =
+      (amazon.user_id || amazon.username) && displayedStores.includes('nile')
     const showSideloaded = displayedStores.includes('sideload')
     const showZoom = zoom.username && displayedStores.includes('zoom')
     const showItchio = itchio.username && displayedStores.includes('itchio')
@@ -745,7 +743,6 @@ export default React.memo(function Library(): JSX.Element {
             handleModal={handleModal}
             onlyInstalled={libraryTopSection.endsWith('installed')}
             showHidden={showHidden}
-            onRecentGamesChange={setHasRecentGames}
           />
         )}
 
@@ -784,14 +781,6 @@ export default React.memo(function Library(): JSX.Element {
               defaultValue_one: '{{count}} game',
               defaultValue_other: '{{count}} games'
             })}
-            actions={
-              hasRecentGames ? undefined : (
-                <>
-                  <ConsoleModeButton data-tour="library-console-mode" />
-                  <AddGameButton data-tour="library-add-game" />
-                </>
-              )
-            }
           />
         )}
 
@@ -808,9 +797,17 @@ export default React.memo(function Library(): JSX.Element {
           )}
       </div>
 
-      <button id="backToTopBtn" onClick={backToTop} ref={backToTopElement}>
-        <ArrowDropUp id="backToTopArrow" className="material-icons" />
-      </button>
+      <Tooltip content={t('library.backToTop', 'Back to top')} asChild>
+        <button
+          id="backToTopBtn"
+          type="button"
+          aria-label={t('library.backToTop', 'Back to top')}
+          onClick={backToTop}
+          ref={backToTopElement}
+        >
+          <ArrowDropUp id="backToTopArrow" className="material-icons" />
+        </button>
+      </Tooltip>
 
       {showCategories && <CategoriesManager />}
     </LibraryContext.Provider>

@@ -6,7 +6,11 @@ import type {
   AntiCheatInfo,
   AppSettings,
   ButtonOptions,
+  CloudSyncResult,
   ConnectivityStatus,
+  ControllerBattery,
+  DetectSavePathsResult,
+  SaveBackupEntry,
   DialogType,
   DiskSpaceData,
   DMQueueElement,
@@ -62,6 +66,15 @@ import type {
 import type { GameOverride, SelectiveDownload } from './legendary'
 import type { GetLogFileArgs } from 'backend/logger/paths'
 import type {
+  HeroicApplyOptions,
+  HeroicApplyResult,
+  HeroicBackupDiscoveryResult,
+  HeroicBackupValidationReport,
+  HeroicExportOptions,
+  HeroicExportResult,
+  HeroicRollbackSnapshot
+} from './importExport'
+import type {
   SteamAccount,
   SteamCloudFile,
   SteamCloudSyncDirection,
@@ -72,9 +85,11 @@ import type {
   SteamLaunchTargets,
   SteamLoginData
 } from './steam'
+import { ParsedProtonShorctut } from './proton_shorctuts'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
+  cancelSavePathsDetection: (appName: string, runner: Runner) => void
   setZoomFactor: (zoomFactor: string) => void
   changeLanguage: (language: string) => void
   notify: (args: { title: string; body: string }) => void
@@ -88,6 +103,7 @@ interface SyncIPCFunctions {
   openReleases: () => void
   openWeblate: () => void
   showAboutWindow: () => void
+  focusMainWindow: () => void
   openLoginPage: () => void
   openDiscordLink: () => void
   openPatreonPage: () => void
@@ -193,6 +209,7 @@ interface AsyncIPCFunctions {
   updateAll: () => Promise<({ status: 'done' | 'error' | 'abort' } | null)[]>
   getMaxCpus: () => number
   getHeroicVersion: () => string
+  getControllerBatteries: () => Promise<ControllerBattery[]>
   getLegendaryVersion: () => Promise<string>
   getGogdlVersion: () => Promise<string>
   getCometVersion: () => Promise<string>
@@ -278,13 +295,15 @@ interface AsyncIPCFunctions {
     user: ItchioUserData | undefined
   }>
   authZoom: (url: string) => Promise<{ status: 'done' | 'error' }>
-  loginSteam: (
-    credentials: SteamLoginData
-  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  loginSteam: (credentials: SteamLoginData) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
   loginSteamQr: () => Promise<{ status: 'done' | 'error'; error?: string }>
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
   logoutItchio: () => Promise<void>
+
   getAlternativeWine: () => Promise<WineInstallation[]>
   readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>
   requestAppSettings: () => AppSettings
@@ -310,8 +329,26 @@ interface AsyncIPCFunctions {
     gogSaves: GOGCloudSavesLocation[],
     appname: string,
     arg: string
-  ) => Promise<string>
-  syncSaves: (args: SaveSyncArgs) => Promise<string>
+  ) => Promise<CloudSyncResult>
+  syncSaves: (args: SaveSyncArgs) => Promise<CloudSyncResult>
+  getSaveBackups: (
+    appName: string,
+    runner: Runner
+  ) => Promise<SaveBackupEntry[]>
+  getSaveBackupPath: (appName: string) => Promise<string>
+  detectSavePaths: (
+    appName: string,
+    runner: Runner
+  ) => Promise<DetectSavePathsResult>
+  restoreSaveBackup: (
+    appName: string,
+    runner: Runner,
+    backupId: string
+  ) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+    alreadyCurrent?: boolean
+  }>
   gamepadAction: (args: GamepadActionArgs) => Promise<void>
   runWineCommandForGame: (args: RunWineCommandArgs) => Promise<ExecResult>
   getShellPath: (path: string) => Promise<string>
@@ -401,6 +438,11 @@ interface AsyncIPCFunctions {
   getAmazonLoginData: () => Promise<NileLoginData>
   getItchioLoginData: () => Promise<ItchioLoginData>
   hasExecutable: (executable: string) => Promise<boolean>
+  getPrimaryDisplay: () => Promise<{
+    width: number
+    height: number
+    scaleFactor: number
+  }>
 
   setPrivateBranchPassword: (appName: string, password: string) => void
   getPrivateBranchPassword: (appName: string) => string
@@ -419,6 +461,7 @@ interface AsyncIPCFunctions {
   getUploadedLogFiles: () => Promise<Record<string, UploadedLogData>>
   getCustomCSS: () => Promise<string>
   isIntelMac: () => boolean
+  isLinuxArm: () => boolean
   getSteamUsers: () => Promise<SteamAccount[]>
   getGogDealsRegion: () => Promise<GogDealsRegion | null>
   getGogDiscounts: (
@@ -443,6 +486,24 @@ interface AsyncIPCFunctions {
     styles?: string[]
     dimensions?: string[]
   }) => Promise<Array<{ id: number; url: string; thumb: string }>>
+  getProtonShortcuts: (prefix: string) => Promise<Array<ParsedProtonShorctut>>
+  getHomeDir: () => Promise<string>
+  listHeroicBackups: () => Promise<HeroicBackupDiscoveryResult>
+  getWineImportProgress: () => Promise<{
+    completed: number
+    total: number
+    pending: string[]
+  }>
+  exportHeroicBackup: (
+    options: HeroicExportOptions
+  ) => Promise<HeroicExportResult>
+  validateHeroicBackup: (
+    sourcePath: string
+  ) => Promise<HeroicBackupValidationReport>
+  applyHeroicBackup: (options: HeroicApplyOptions) => Promise<HeroicApplyResult>
+  getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
+  rollbackHeroicBackup: () => Promise<HeroicApplyResult>
+  restartHeroic: () => Promise<void>
 }
 
 interface FrontendMessages {
@@ -476,6 +537,11 @@ interface FrontendMessages {
     installingComponent: string
   }) => void
   progressOfWineManager: (version: string, progress: WineManagerStatus) => void
+  wineImportProgress: (state: {
+    completed: number
+    total: number
+    pending: string[]
+  }) => void
   'installing-winetricks-component': (component: string) => void
   logFileUploaded: (url: string, data: UploadedLogData) => void
   logFileUploadDeleted: (url: string) => void

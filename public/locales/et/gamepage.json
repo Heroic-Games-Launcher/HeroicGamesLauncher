@@ -10,7 +10,8 @@
         "move": {
             "message": "See võib võtta kaua aega, kas olete kindel?",
             "path": "Valige, kuhu soovite liigutada",
-            "title": "Liiguta mängu paigaldus"
+            "title": "Liiguta mängu paigaldus",
+            "steamMessage": ""
         },
         "no": "EI",
         "repair": {
@@ -34,13 +35,13 @@
         },
         "uninstall": {
             "checkbox": "Eemalda prefiks: {{prefix}}{{newLine}}Märkus: seda ei saa tagasi võtta ja see eemaldab ka varundamata salvestusfailid.",
-            "message": "Kas soovite eemaldada \"{{title}}\"?",
-            "settingcheckbox": "Kustuta seaded ja eemalda logi{{newLine}}Märkus: seda ei saa tagasi võtta. Kõik muudetud seaded unustatakse ja logi kustutataksee.",
-            "title": "Eemalda",
+            "message": "Kas soovite desinstalleerida \"{{title}}\"?",
+            "settingcheckbox": "Kustuta seaded ja eemalda logi{{newLine}}Märkus: seda ei saa tagasi võtta. Kõik muudetud seaded unustatakse ja logi kustutatakse.",
+            "title": "Desinstalleeri",
             "prefix_warning": "Selle mängu WinePrefiks on vaikimisi prefiks. Kui soovite seda tõesti kustutada, peate seda käsitsi tegema.",
-            "dlc": "Kas soovite eemaldada \"{{title}}\" (DLC)?",
-            "cannotUninstallEpic": "Epicu mänge ei saa eemaldada samal ajal, kui teist Epicu mängu paigaldatakse.",
-            "gameIsRunning": "{{title}} hetkel jookseb. Sulgege mäng, et see eemaldada."
+            "dlc": "Kas soovite desinstalleerida \"{{title}}\" (DLC)?",
+            "cannotUninstallEpic": "Epicu mänge ei saa desinstalleerida samal ajal, kui teist Epicu mängu paigaldatakse.",
+            "gameIsRunning": "{{title}} hetkel jookseb. Sulgege mäng, et see desinstalleerida."
         },
         "update": {
             "message": "Sellele mängule on saadaval uuendus, rakenda uuendus kohe?",
@@ -90,16 +91,23 @@
             "edit": "Muuda rakendust/mängu"
         },
         "unhide_game": "Näita mäng",
-        "uninstall": "Eemalda",
+        "uninstall": "Desinstalleeri",
         "update": "Uuenda",
         "details": "Üksikasjad",
         "changelog": "Näita muutuste nimekirja",
         "browse_files": "Sirvi faile",
         "browse_wine_prefix": "Sirvi Wine'i prefiksi",
-        "play": "MÄNGI",
+        "play": "Mängi",
         "edit-game": "Muuda rakendust/mängu",
         "favourite": "Lisa lemmikute hulka",
-        "unfavourite": "Eemalda lemmikutest"
+        "unfavourite": "Eemalda lemmikutest",
+        "backToLibrary": "Tagasi varamusse",
+        "steamStore": "",
+        "back": "Tagasi",
+        "next": "Järgmine",
+        "skip-installer": {
+            "title": "Jäta vahele"
+        }
     },
     "cloud_save_unsupported": "Mitte toetatud",
     "disabled": "Keelatud",
@@ -136,7 +144,11 @@
         "extra_info": "Lisainfo",
         "install_info": "Paigaldamise info",
         "achievements": "Saavutused",
-        "details": "Mängu üksikasjad"
+        "details": "Mängu üksikasjad",
+        "about": "Info",
+        "hoursPlayedShort": "{{hours}} tundi",
+        "overview": "Ülevaade",
+        "tabs": "Teave mängu kohta"
     },
     "gamecard": {
         "moving": "Liigutamine",
@@ -169,7 +181,17 @@
         "third-party-app": "Kolmanda osapoole haldur",
         "genres": "Žanrid",
         "steamdeck": {
-            "unsupported": "Mitte toetatud"
+            "unsupported": "Mitte toetatud",
+            "playable": "Mängitav",
+            "unknown": "Tundmatu",
+            "verified": "Kinnitatud"
+        },
+        "developer": "Arendaja",
+        "dlcs": "DLC'd",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
         }
     },
     "install": {
@@ -190,7 +212,10 @@
             "install_anyway": "Jah (ma saan aru, et mitmikmängu funktsioonid ei toimi)",
             "disabled_installation": "See mäng kasutab sohivastast tarkvara, mis ei ühildu teie operatsioonisüsteemiga, või mängu loojad ei ole selle tuge lubanud. See tähendab, et mitmikmängu funktsioonid ei toimi ning selle vastu pole teil (ega Heroicu tiimil) võimalik midagi teha.<br /><br />Et seda mängu siiski paigaldada ja käivitada, minge Seaded, Täpsem, ja pange linnuke sättele, mis lubab katkiste või keelatud sohivastaste meetmetega mängude paigaldamist.<br /><br />Pange tähele, et selle vastu ei ole lahendust ning mäng võib teie konto blokeerida."
         },
-        "flatpak-path-not-writtable": "Viga: Liivakasti ligipääsu ei ole antud sellele asukohale, jätkates esineb andmete kadumine."
+        "flatpak-path-not-writtable": "Viga: Liivakasti ligipääsu ei ole antud sellele asukohale, jätkates esineb andmete kadumine.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -200,7 +225,8 @@
         "playing": {
             "start": "Mängi",
             "stop": "Mängib (Peata)",
-            "start_with_logs": "Mängi kohe (logidega)"
+            "start_with_logs": "Mängi logidega",
+            "start_with_logs_hint": "Käivitab mängu samaaegselt salvestades üksikasjalikku logi. Kasulik, kui pead probleemist teavitama"
         },
         "saves": {
             "syncing": "Salvestuste sünkroonimine"
@@ -235,7 +261,8 @@
             "specificVersion-pt2": "archive.org",
             "specificVersion-pt3": "mis toimib läbi Heroicu, sest uued Steami versioonid ei tööta macOS-il."
         },
-        "releaseDate": "Väljalaske kuupäev"
+        "releaseDate": "Väljalaske kuupäev",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Käivitusvalikud...",
@@ -285,11 +312,19 @@
         },
         "images": {
             "summary": "Pildid"
+        },
+        "step": {
+            "compat": "Kontrolli ühilduvust",
+            "finish": "Valmis",
+            "images": "Pildid",
+            "install": "Peata paigaldamine"
         }
     },
     "specs": {
         "minimum": "Miinimum",
-        "recommended": "Soovitatav"
+        "recommended": "Soovitatav",
+        "notes": "Märkused",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Uuendamiseks klõpsake",
@@ -306,7 +341,7 @@
         "reparing": "Mängu parandamine, palun oodake",
         "this-game-uses-third-party": "See mäng kasutab kolmanda osapoole käivitajat ning seda veel ei toetata",
         "totalDownloaded": "Allalaaditud kokku",
-        "uninstalling": "Eemaldamine",
+        "uninstalling": "Desinstalleerimine",
         "updating": "Mängu uuendamine",
         "playing": "Mängib",
         "moving-files": "Faili „{{file}}” teisaldamine: {{percent}}%",
@@ -336,7 +371,9 @@
         "verify": "Kontrolli ja paranda",
         "extraInfo": "Lisainfo",
         "logs": "Logid",
-        "categories": "Kategooriad"
+        "categories": "Kategooriad",
+        "more": "Veel",
+        "options": "Valikud"
     },
     "help": {
         "cloud_save_unsupported": "See mäng ei toeta pilvesalvestust. Seda teavet pakuvad mängu arendajad. Mõned mängud rakendavad omaenda pilvesalvestussüsteemi.",
@@ -389,5 +426,24 @@
             "no-key-prefix": "Et otsida kaanepilti SteamGridDB-st, lisage API võti"
         },
         "square": "Ruudukujuline kunst"
+    },
+    "itchio": {
+        "import": {
+            "warning": "itch.io äpi poolt paigaldatud kaustad on täielikult imporditud, koos uuendustega. Teiste kaustade puhul ei saa Heroic kontrollida uuendusi, ning desinstalleerimine ei kustuta mängu faile."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Saavutused",
+            "dlc": "DLC",
+            "installInfo": "Allalaadimise suurus",
+            "launchOptions": "Käivitusvalikud",
+            "storeInfo": "Süsteemi teave"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }
