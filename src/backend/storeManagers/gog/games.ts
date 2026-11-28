@@ -78,6 +78,7 @@ import { t } from 'i18next'
 import { dialog } from 'electron'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
+import { getGogScreenshots } from '../storeManagerCommon/screenshots'
 import { Game, RemoveArgs } from 'common/types/game_manager'
 import {
   getWineFlagsArray,
@@ -170,7 +171,8 @@ export default class GOGGame implements Game {
       reqs,
       releaseDate,
       storeUrl: gogStoreUrl,
-      changelog: productInfo?.data.changelog
+      changelog: productInfo?.data.changelog,
+      screenshots: getGogScreenshots(gamesData)
     }
     return extra
   }

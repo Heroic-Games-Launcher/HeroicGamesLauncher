@@ -104,7 +104,8 @@ export default class NileGameManager implements Game {
           }
         : undefined,
       releaseDate: info?.extra?.releaseDate,
-      genres: info?.extra?.genres
+      genres: info?.extra?.genres,
+      screenshots: info?.extra?.screenshots
     }
   }
 
