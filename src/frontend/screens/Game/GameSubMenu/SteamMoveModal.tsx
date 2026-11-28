@@ -25,7 +25,7 @@ const unifySeparators = (path: string) =>
   path.replaceAll('\\', '/').replace(/\/+$/, '')
 
 /** Whether the game at `installPath` lives in `library`. */
-export function isInLibrary(installPath: string, library: string): boolean {
+function isInLibrary(installPath: string, library: string): boolean {
   return unifySeparators(installPath)
     .toLowerCase()
     .startsWith(`${unifySeparators(library).toLowerCase()}/steamapps/`)
