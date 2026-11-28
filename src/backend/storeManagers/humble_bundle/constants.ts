@@ -1,6 +1,3 @@
-import { appFolder } from 'backend/constants/paths'
-import { join } from 'path'
-
 export type OrderMap = Record<string, Order>
 
 export interface Order {
@@ -104,6 +101,3 @@ interface Tpk {
   is_expired: boolean
   disclaimer: string
 }
-
-export const configPath = join(appFolder, 'humble_config', 'humble')
-export const library = join(configPath, 'library.json')

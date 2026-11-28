@@ -8,7 +8,7 @@ import { GameInfo } from 'common/types'
 import { throttle } from 'backend/utils'
 import { logDebug, LogPrefix } from 'backend/logger'
 
-export interface InstallProgress {
+interface InstallProgress {
   bytes: string
   eta: string
   folder?: string

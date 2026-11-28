@@ -66,7 +66,7 @@ export function getGameInfo(appName: string): GameInfo | undefined {
   return games?.find((game) => game.app_name == appName)
 }
 
-export function saveGameInfo(gameInfo: GameInfo) {
+function saveGameInfo(gameInfo: GameInfo) {
   const games = libraryStore.get('games') || []
   const gameIndex = games
     ?.map((game) => game.app_name)

@@ -189,7 +189,7 @@ async function refreshHumble() {
   libraryStore.set('games', mergedGames)
 }
 
-export async function extractGameInfoFromProduct(
+async function extractGameInfoFromProduct(
   product: Subproduct
 ): Promise<GameInfo | null> {
   if (!isGame(product)) {
