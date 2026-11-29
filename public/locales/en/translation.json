@@ -653,6 +653,16 @@
     },
     "favourites": "Favourites",
     "game": {
+        "drm": {
+            "denuvo": "Denuvo",
+            "none": "No DRM detected",
+            "noneHint": "No Steam DRM or third-party DRM notice found. This does not guarantee the game runs without Steam.",
+            "noSteam": "No Steam DRM",
+            "noSteamHint": "No Steam DRM wrapper found. Third-party DRM was not checked.",
+            "steam": "Steam DRM",
+            "steamHint": "Steam DRM wrapper detected. This game needs the Steam client.",
+            "thirdParty": "Third-party DRM"
+        },
         "modify": "Modify installation",
         "settings": "Game settings",
         "store": "Store",

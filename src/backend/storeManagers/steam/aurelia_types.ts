@@ -101,6 +101,7 @@ export interface AureliaInfoResponse {
     tags?: string[]
     metacritic?: number | null
     website?: string | null
+    drm_notice?: string | null
     requirements?: {
       minimum?: string[]
       recommended?: string[]

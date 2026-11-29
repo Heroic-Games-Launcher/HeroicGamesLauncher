@@ -108,9 +108,11 @@ import type {
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
+  SteamDrmInfo,
   SteamLaunchTargets,
   SteamPendingDlcChange
 } from 'common/types/steam'
+import { detectSteamDrm } from './drm'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -798,6 +800,52 @@ export default class SteamGame implements Game {
     return true
   }
 
+  /**
+   * Steam DRM and Steamworks markers on the launch executable.
+   */
+  private async getSteamDrmInfo(): Promise<SteamDrmInfo> {
+    const info = this.getGameInfo()
+    const installPath = info.install.install_path
+    const unscanned: SteamDrmInfo = {
+      steamDrm: false,
+      steamworks: false,
+      scanned: false,
+      storeChecked: false
+    }
+    if (!isSteamSupported() || !info.is_installed || !installPath) {
+      return unscanned
+    }
+
+    let executable: string | undefined
+    try {
+      const response = await runAurelia<AureliaLaunchOptionsResponse>([
+        'launch-options',
+        this.id
+      ])
+      const options = (response.launch_options ?? []).filter(
+        (option) => option.executable
+      )
+      const entry =
+        options.find((option) => String(option.id) === '0') ?? options[0]
+      if (entry?.executable) {
+        executable = this.installRelativePath(installPath, entry.executable)
+      }
+    } catch (error) {
+      logWarning(
+        [
+          `Unable to read launch options for ${this.id} DRM detection:`,
+          describeError(error)
+        ],
+        LogPrefix.Steam
+      )
+    }
+
+    if (!executable) {
+      return unscanned
+    }
+    return detectSteamDrm(installPath, executable)
+  }
+
   async getExtraInfo(lang = 'en-US'): Promise<ExtraInfo> {
     const steamLang = toSteamApiLanguage(lang)
     const cacheKey = `${this.id}-${steamLang}`
@@ -806,13 +854,15 @@ export default class SteamGame implements Game {
       return cached
     }
 
+    const localDrm = await this.getSteamDrmInfo()
     const empty: ExtraInfo = {
       about: { description: '', shortDescription: '' },
       reqs: [],
       releaseDate: undefined,
       storeUrl: libraryManagerMap['steam'].getGameInfo(this.id)?.store_url,
       changelog: undefined,
-      genres: []
+      genres: [],
+      steamDrm: localDrm
     }
 
     if (!isSteamSupported()) {
@@ -838,6 +888,8 @@ export default class SteamGame implements Game {
 
         // `--extended` populate rich fields
         const ext = details.extended ?? {}
+        const storeChecked =
+          !!details.extended && 'drm_notice' in details.extended
         const assets = details.assets ?? {}
 
         const extraInfo: ExtraInfo = {
@@ -864,7 +916,12 @@ export default class SteamGame implements Game {
               ? String(ext.metacritic)
               : undefined,
           platforms: toInstallPlatforms(details.platforms),
-          screenshots
+          screenshots,
+          steamDrm: {
+            ...localDrm,
+            notice: ext.drm_notice ?? undefined,
+            storeChecked
+          }
         }
 
         extraInfoStore.set(cacheKey, extraInfo)

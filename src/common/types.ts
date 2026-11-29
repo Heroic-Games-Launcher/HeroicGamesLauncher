@@ -20,7 +20,11 @@ import {
   ZoomInstalledInfo,
   ZoomInstallInfo
 } from './types/zoom'
-import { SteamInstallInfo, SteamLinuxRuntimeChoice } from './types/steam'
+import {
+  SteamDrmInfo,
+  SteamInstallInfo,
+  SteamLinuxRuntimeChoice
+} from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
@@ -214,6 +218,7 @@ export interface ExtraInfo {
   score?: string
   platforms?: InstallPlatform[]
   screenshots?: GameScreenshot[]
+  steamDrm?: SteamDrmInfo
 }
 
 export interface GameScreenshot {

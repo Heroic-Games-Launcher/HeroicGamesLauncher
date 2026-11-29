@@ -693,7 +693,12 @@ export default React.memo(function GamePage(): JSX.Element | null {
                 <section className="gamePage__hero">
                   <div className="gamePage__heroMain">
                     <h1 className="gamePage__title">{title}</h1>
-                    <GameBadges gameInfo={gameInfo} genres={genres} />
+                    <GameBadges
+                      gameInfo={gameInfo}
+                      genres={genres}
+                      runner={runner}
+                      extraInfo={extraInfo}
+                    />
                     <Description />
 
                     {showInstallInfoError && (

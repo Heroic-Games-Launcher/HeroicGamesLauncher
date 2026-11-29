@@ -54,6 +54,20 @@ export interface SteamInstallLibrary {
   free_bytes: number | null
 }
 
+/** Best-effort DRM information for an installed Steam game. */
+export interface SteamDrmInfo {
+  /** Third-party DRM declared on the Steam store, e.g. Denuvo. */
+  notice?: string
+  /** SteamStub wrapper found on the launch executable. */
+  steamDrm: boolean
+  /** Steamworks API DLLs present. Not DRM by itself. */
+  steamworks: boolean
+  /** The installed executable was read successfully. */
+  scanned: boolean
+  /** The store notice was checked (Aurelia returns the field). */
+  storeChecked: boolean
+}
+
 /** The in-Wine Windows Steam runtime used for Steam-DRM Windows games. */
 export interface SteamWindowsRuntimeStatus {
   installed: boolean
