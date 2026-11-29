@@ -28,6 +28,8 @@ import {
 import { isOnline } from '../../online_monitor'
 import { apiUrl, tokenPath, zoomConfigPath } from './constants'
 import { GlobalConfig } from 'backend/config'
+import { isAxiosError } from 'axios'
+import { installerLookupError } from './errors'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 
@@ -320,22 +322,28 @@ export default class ZoomLibraryManager implements LibraryManager {
     platform: string,
     appName: string
   ): Promise<ZoomDownloadFile[]> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
+    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform) {
+      logWarning(
+        `Zoom platform is disabled, not fetching installers for ${appName}`,
+        LogPrefix.Zoom
+      )
       return []
+    }
+
+    const endpoint = `${apiUrl}/li/game/${appName}/files`
 
     logDebug(
       `Fetching installers for ${appName} on platform ${platform}`,
       LogPrefix.Zoom
     )
     try {
-      const filesRequest: ZoomFilesResponse = await ZoomUser.makeRequest(
-        `${apiUrl}/li/game/${appName}/files`
-      )
+      const filesRequest: ZoomFilesResponse =
+        await ZoomUser.makeRequest(endpoint)
       const files = filesRequest[platform as keyof ZoomFilesResponse] || []
 
       if (files.length === 0) {
         logWarning(
-          `No installer files found for ${appName} on platform ${platform}`,
+          `No installer files found for ${appName} on platform ${platform} (${endpoint})`,
           LogPrefix.Zoom
         )
         return []
@@ -358,8 +366,17 @@ export default class ZoomLibraryManager implements LibraryManager {
       }
       return returnValue
     } catch (error) {
-      logError(['Error fetching Zoom installers:', error], LogPrefix.Zoom)
-      return []
+      const status = isAxiosError(error) ? error.response?.status : undefined
+      logError(
+        [
+          `Zoom installer lookup failed for ${appName} on ${platform}`,
+          endpoint,
+          `status=${status ?? 'unknown'}`,
+          error
+        ],
+        LogPrefix.Zoom
+      )
+      throw new Error(installerLookupError(status))
     }
   }
 

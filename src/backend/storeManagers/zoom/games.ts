@@ -52,6 +52,7 @@ import shlex from 'shlex'
 import { ZoomInstallPlatform, ZoomDownloadFile } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
 import { linuxInstallerPath, resolveStartScript } from './install'
+import { missingInstallersError } from './errors'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
@@ -240,15 +241,25 @@ export default class ZoomGame implements Game {
     let finalInstallPlatform = installPlatform
 
     // Fetch installer URL
-    const installers: ZoomDownloadFile[] = await libraryManagerMap[
-      'zoom'
-    ].getInstallers(installPlatform, this.id)
-    if (installers.length === 0 || !installers[0].url) {
+    let installers: ZoomDownloadFile[]
+    try {
+      installers = await libraryManagerMap['zoom'].getInstallers(
+        installPlatform,
+        this.id
+      )
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
       logError(
-        `No installer found for ${this.id} on ${installPlatform}`,
+        [`Installer lookup failed for ${this.id}:`, message],
         LogPrefix.Zoom
       )
-      return { status: 'error', error: 'No installer found' }
+      return { status: 'error', error: message }
+    }
+
+    if (installers.length === 0 || !installers[0].url) {
+      const error = missingInstallersError(installPlatform)
+      logError(`${error} (${this.id})`, LogPrefix.Zoom)
+      return { status: 'error', error }
     }
 
     const installPath = join(path, gameInfo.folder_name)
