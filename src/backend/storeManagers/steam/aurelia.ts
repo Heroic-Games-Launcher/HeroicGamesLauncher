@@ -616,7 +616,7 @@ export async function getSteamInstallLibraries(): Promise<
 let featureCache: { stamp: string; features: string[] } | undefined
 
 /** Does Aurelia report this capability feature? */
-export async function aureliaHasFeature(feature: string): Promise<boolean> {
+async function aureliaHasFeature(feature: string): Promise<boolean> {
   const stamp = aureliaBinaryStamp()
   if (featureCache?.stamp !== stamp) {
     try {
