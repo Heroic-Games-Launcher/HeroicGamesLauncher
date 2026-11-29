@@ -1,4 +1,4 @@
-import { getProgressSummary } from '../getProgressSummary'
+import { getProgressSummary, rowAmountUnits } from '../getProgressSummary'
 
 describe('getProgressSummary', () => {
   it('renders the downloaded amount and percent in MiB', () => {
@@ -26,5 +26,16 @@ describe('getProgressSummary', () => {
 
   it('still shows a percent when none was reported', () => {
     expect(getProgressSummary({ eta: '' }, 'mib')).toBe('(0%)')
+  })
+})
+
+describe('rowAmountUnits', () => {
+  it('follows the setting while the row has a numeric size', () => {
+    expect(rowAmountUnits(true, 'mb')).toBe('mb')
+    expect(rowAmountUnits(true, 'mib')).toBe('mib')
+  })
+
+  it('forces the binary family for legacy rows with a preformatted total', () => {
+    expect(rowAmountUnits(false, 'mb')).toBe('mib')
   })
 })

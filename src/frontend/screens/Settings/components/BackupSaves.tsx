@@ -4,8 +4,8 @@ import { SelectField, ToggleSwitch } from 'frontend/components/UI'
 import { MenuItem } from '@mui/material'
 import useSetting from 'frontend/hooks/useSetting'
 import SettingsContext from '../SettingsContext'
-import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { backupSizeLabel } from './backupSizeLabel'
 
 const BackupSaves = () => {
   const { t } = useTranslation()
@@ -47,7 +47,7 @@ const BackupSaves = () => {
         >
           {[1, 2, 5, 10].map((size) => (
             <MenuItem key={size} value={size}>
-              {formatSize(size * 1024 ** 3, units)}
+              {backupSizeLabel(size, units)}
             </MenuItem>
           ))}
         </SelectField>

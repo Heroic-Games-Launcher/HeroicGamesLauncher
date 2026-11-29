@@ -28,7 +28,7 @@ import { handleStopInstallation } from 'frontend/helpers/library'
 import { getGameInfo, getIntlLocale, getStoreName } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import { hasProgress } from 'frontend/hooks/hasProgress'
-import { getProgressSummary } from './getProgressSummary'
+import { getProgressSummary, rowAmountUnits } from './getProgressSummary'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
@@ -325,10 +325,12 @@ const DownloadManagerItem = ({
   const storeName = getStoreName(runner, t2('Other'))
   const units = useDisplayUnits((state) => state.units)
   const hasNumericSize = sizeBytes !== undefined
-  const sizeText = hasNumericSize ? formatSize(sizeBytes, units) : (size ?? '')
+  const sizeText = hasNumericSize
+    ? formatSize(sizeBytes, units)
+    : size || formatSize(undefined, units)
   // Legacy rows keep the old preformatted total, so their amount must stay in
   // the same (binary) family instead of following the setting.
-  const amountUnits = hasNumericSize ? units : 'mib'
+  const amountUnits = rowAmountUnits(hasNumericSize, units)
   const details = isHero
     ? `${date} ${hour}`
     : [sizeText, platform].filter(Boolean).join(' · ')
