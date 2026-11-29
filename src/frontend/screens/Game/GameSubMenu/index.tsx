@@ -88,6 +88,8 @@ export default function GamesSubmenu({
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
+  // Zoom has no update or repair flow yet, so don't offer dead controls
+  const supportsUpdateAndRepair = runner !== 'zoom'
 
   async function onMoveInstallYesClick() {
     // Steam manages the move (and destination drive selection) in its own
@@ -324,15 +326,17 @@ export default function GamesSubmenu({
               >
                 {t('button.uninstall', 'Uninstall')}
               </MenuItem>{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
-                <MenuItem
-                  glyph={ArrowUpCircle}
-                  onClick={async () => handleUpdate()}
-                  disabled={disableUpdate}
-                >
-                  {t('button.force_update', 'Force update if available')}
-                </MenuItem>
-              )}{' '}
+              {supportsUpdateAndRepair &&
+                !isSideloaded &&
+                !isThirdPartyManaged && (
+                  <MenuItem
+                    glyph={ArrowUpCircle}
+                    onClick={async () => handleUpdate()}
+                    disabled={disableUpdate}
+                  >
+                    {t('button.force_update', 'Force update if available')}
+                  </MenuItem>
+                )}{' '}
               {!isSideloaded && !isThirdPartyManaged && (
                 <MenuItem
                   glyph={HardDriveDownload}
@@ -349,14 +353,16 @@ export default function GamesSubmenu({
                   {t('submenu.change', 'Change install path')}
                 </MenuItem>
               )}{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
-                <MenuItem
-                  glyph={CircleCheck}
-                  onClick={async () => handleRepair(appName)}
-                >
-                  {t('submenu.verify', 'Verify and repair')}
-                </MenuItem>
-              )}{' '}
+              {supportsUpdateAndRepair &&
+                !isSideloaded &&
+                !isThirdPartyManaged && (
+                  <MenuItem
+                    glyph={CircleCheck}
+                    onClick={async () => handleRepair(appName)}
+                  >
+                    {t('submenu.verify', 'Verify and repair')}
+                  </MenuItem>
+                )}{' '}
               {isLinux &&
                 runner === 'legendary' &&
                 (eosOverlayRefresh ? (

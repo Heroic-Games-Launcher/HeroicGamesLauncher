@@ -457,10 +457,8 @@ export default class ZoomLibraryManager implements LibraryManager {
     sendFrontendMessage('pushGameToLibrary', game)
   }
 
+  // Zoom has no update flow yet, so no game is ever reported as updateable
   async listUpdateableGames(): Promise<string[]> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return []
-    logWarning('listUpdateableGames not implemented for Zoom', LogPrefix.Zoom)
     return []
   }
 
