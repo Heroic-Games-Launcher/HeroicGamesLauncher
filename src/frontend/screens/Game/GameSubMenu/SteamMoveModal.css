@@ -1,3 +1,8 @@
+/* Sits right below the title. */
+.SteamMoveModal__warning {
+  margin-bottom: var(--space-md);
+}
+
 /* The picker keeps SelectField's default look: label above the dropdown. */
 .SteamMoveModal .selectFieldWrapper {
   width: 100%;
@@ -46,7 +51,6 @@
   display: flex;
   align-items: center;
   gap: var(--space-xs-fixed);
-  margin-top: var(--space-md);
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
   color: var(--text-default);

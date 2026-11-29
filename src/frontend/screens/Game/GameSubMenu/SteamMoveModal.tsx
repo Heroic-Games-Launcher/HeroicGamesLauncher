@@ -9,7 +9,7 @@ import {
 } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
 import Checkbox from 'frontend/components/UI/Checkbox'
-import { UpdateComponent } from 'frontend/components/UI'
+import { Alert, UpdateComponent } from 'frontend/components/UI'
 import SteamLibrarySelector from 'frontend/screens/Library/components/InstallModal/DownloadDialog/SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 
@@ -94,6 +94,12 @@ export default function SteamMoveModal({
           </p>
         ) : (
           <>
+            <Alert variant="warning" className="SteamMoveModal__warning">
+              {t(
+                'box.move.steam-warning',
+                'Be aware that this can take a long time. Steam must be closed during the move.'
+              )}
+            </Alert>
             {source && (
               <div className="SteamMoveModal__source">
                 <span className="SteamMoveModal__sourceLabel">
@@ -113,17 +119,6 @@ export default function SteamMoveModal({
                 'Destination (Steam library)'
               )}
             />
-            <p className="SteamMoveModal__text">
-              {t(
-                'box.move.message',
-                'This can take a long time, are you sure?'
-              )}
-              <br />
-              {t(
-                'box.move.steam-info',
-                'Steam must be closed during the move.'
-              )}
-            </p>
             <label className="SteamMoveModal__closeSteam">
               <Checkbox
                 size="small"
