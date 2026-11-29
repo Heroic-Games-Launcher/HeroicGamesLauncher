@@ -1,6 +1,6 @@
 import { sep } from 'path'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
-import { isMac, isWindows } from 'backend/constants/environment'
+import { isFlatpak, isMac, isWindows } from 'backend/constants/environment'
 import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -8,12 +8,14 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
 import { AureliaError } from './aurelia'
 
-/** Returned by every command on macOS. */
-export const STEAM_UNSUPPORTED = 'Steam is not supported on macOS'
+/** Returned by every unsupported command. */
+export const STEAM_UNSUPPORTED = isFlatpak
+  ? 'Steam is not supported in the Flatpak'
+  : 'Steam is not supported on macOS'
 
-// No Aurelia binaries for macOS
+// No macOS binaries, Flatpak unsupported
 export function isSteamSupported(): boolean {
-  return !isMac
+  return !isMac && !isFlatpak
 }
 
 export function describeError(error: unknown): string {
