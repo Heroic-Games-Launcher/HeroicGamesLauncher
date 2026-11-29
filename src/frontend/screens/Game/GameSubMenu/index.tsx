@@ -3,6 +3,7 @@ import './index.css'
 import { useCallback, useContext, useEffect, useState } from 'react'
 
 import { GameInfo, GameStatus, Runner } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
@@ -88,8 +89,8 @@ export default function GamesSubmenu({
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
-  // Zoom has no update or repair flow yet, so don't offer dead controls
-  const supportsUpdateAndRepair = runner !== 'zoom'
+  const canUpdate = supportsCapability(runner, 'update')
+  const canRepair = supportsCapability(runner, 'repair')
 
   async function onMoveInstallYesClick() {
     // Steam manages the move (and destination drive selection) in its own
@@ -326,17 +327,15 @@ export default function GamesSubmenu({
               >
                 {t('button.uninstall', 'Uninstall')}
               </MenuItem>{' '}
-              {supportsUpdateAndRepair &&
-                !isSideloaded &&
-                !isThirdPartyManaged && (
-                  <MenuItem
-                    glyph={ArrowUpCircle}
-                    onClick={async () => handleUpdate()}
-                    disabled={disableUpdate}
-                  >
-                    {t('button.force_update', 'Force update if available')}
-                  </MenuItem>
-                )}{' '}
+              {canUpdate && !isSideloaded && !isThirdPartyManaged && (
+                <MenuItem
+                  glyph={ArrowUpCircle}
+                  onClick={async () => handleUpdate()}
+                  disabled={disableUpdate}
+                >
+                  {t('button.force_update', 'Force update if available')}
+                </MenuItem>
+              )}{' '}
               {!isSideloaded && !isThirdPartyManaged && (
                 <MenuItem
                   glyph={HardDriveDownload}
@@ -353,16 +352,14 @@ export default function GamesSubmenu({
                   {t('submenu.change', 'Change install path')}
                 </MenuItem>
               )}{' '}
-              {supportsUpdateAndRepair &&
-                !isSideloaded &&
-                !isThirdPartyManaged && (
-                  <MenuItem
-                    glyph={CircleCheck}
-                    onClick={async () => handleRepair(appName)}
-                  >
-                    {t('submenu.verify', 'Verify and repair')}
-                  </MenuItem>
-                )}{' '}
+              {canRepair && !isSideloaded && !isThirdPartyManaged && (
+                <MenuItem
+                  glyph={CircleCheck}
+                  onClick={async () => handleRepair(appName)}
+                >
+                  {t('submenu.verify', 'Verify and repair')}
+                </MenuItem>
+              )}{' '}
               {isLinux &&
                 runner === 'legendary' &&
                 (eosOverlayRefresh ? (

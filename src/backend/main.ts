@@ -7,6 +7,7 @@ import {
 import { fetchLastestReleases } from './utils/releases'
 import { getControllerBatteries } from './utils/controller_battery'
 import { DiskSpaceData, StatusPromise, WineInstallation } from 'common/types'
+import { runnerCapabilities } from 'common/runnerCapabilities'
 import * as path from 'path'
 import {
   BrowserWindow,
@@ -715,6 +716,9 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
   for (const runner of Object.keys(
     libraryManagerMap
   ) as (keyof typeof libraryManagerMap)[]) {
+    // Stores without an update flow never contribute to the update badges
+    if (!runnerCapabilities[runner].update) continue
+
     let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
     if (autoUpdateGames) {
       gamesToUpdate = autoUpdate(runner, gamesToUpdate)
