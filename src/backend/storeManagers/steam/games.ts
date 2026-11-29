@@ -682,10 +682,14 @@ export default class SteamGame implements Game {
   /** Pass the runtime choice to Aurelia. */
   private async applyLinuxRuntime(
     gameSettings: GameSettings,
+    nativeBuild: boolean,
     logWriter: LogWriter
   ): Promise<void> {
     if (!isLinux) return
-    const choice = gameSettings.aureliaLinuxRuntime ?? 'auto'
+    // Proton picks its own runtime
+    const choice = nativeBuild
+      ? (gameSettings.aureliaLinuxRuntime ?? 'auto')
+      : 'auto'
     try {
       const applied = await applySteamLinuxRuntime(this.id, choice)
       if (applied && choice !== 'auto') {
@@ -1095,7 +1099,11 @@ export default class SteamGame implements Game {
       logWriter
     )
     await this.applyPrefix(gameSettings, logWriter)
-    await this.applyLinuxRuntime(gameSettings, logWriter)
+    await this.applyLinuxRuntime(
+      gameSettings,
+      gameInfo.install.platform === 'linux',
+      logWriter
+    )
 
     await this.keepAureliaFromSyncing(logWriter)
 

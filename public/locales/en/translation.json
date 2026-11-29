@@ -1172,7 +1172,6 @@
         "aureliaLinuxRuntime": {
             "auto": "Auto, like Steam",
             "autoNative": "Auto, like Steam ({{name}})",
-            "autoProton": "Auto, the runtime Proton requires",
             "host": "no container",
             "label": "Steam Linux Runtime",
             "none": "None (run on host)"

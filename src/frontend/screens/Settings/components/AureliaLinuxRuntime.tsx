@@ -35,7 +35,9 @@ function AureliaLinuxRuntime() {
   // undefined: loading; null: unsupported
   const [effective, setEffective] = useState<string | null>()
 
-  const shown = platform === 'linux' && !isDefault && runner === 'steam'
+  // Only native builds use these
+  const shown =
+    platform === 'linux' && !isDefault && runner === 'steam' && isLinuxNative
 
   useEffect(() => {
     if (!shown) return
@@ -49,18 +51,8 @@ function AureliaLinuxRuntime() {
     return <></>
   }
 
-  // Proton picks its own runtime
-  const choices = isLinuxNative
-    ? CHOICES
-    : CHOICES.filter((c) => c === 'auto' || c === 'none')
-
-  // Effective is Steam's pick only on auto
-  const autoLabel = !isLinuxNative
-    ? t(
-        'setting.aureliaLinuxRuntime.autoProton',
-        'Auto, the runtime Proton requires'
-      )
-    : choice === 'auto'
+  const autoLabel =
+    choice === 'auto'
       ? t(
           'setting.aureliaLinuxRuntime.autoNative',
           'Auto, like Steam ({{name}})',
@@ -100,9 +92,9 @@ function AureliaLinuxRuntime() {
           onChange={(event) =>
             setChoice(event.target.value as SteamLinuxRuntimeChoice)
           }
-          value={choices.includes(choice) ? choice : 'auto'}
+          value={CHOICES.includes(choice) ? choice : 'auto'}
         >
-          {choices.map((id) => (
+          {CHOICES.map((id) => (
             <MenuItem key={id} value={id}>
               {id === 'auto'
                 ? autoLabel
