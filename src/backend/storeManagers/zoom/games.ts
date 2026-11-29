@@ -521,6 +521,7 @@ export default class ZoomGame implements Game {
       isDosbox,
       dosboxConf,
       install_size: getFileSize(totalSize), // This might need to be the actual installed size, not just installer size
+      install_size_bytes: totalSize,
       is_dlc: false,
       version: '1.0', // Placeholder, ideally extracted from installer or API
       appName: this.id,

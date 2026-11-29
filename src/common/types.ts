@@ -388,6 +388,7 @@ export interface InstalledInfo {
   executable: string
   install_path: string
   install_size: string
+  install_size_bytes?: number
   is_dlc: boolean
   isDosbox?: boolean
   dosboxConf?: string[]
@@ -497,6 +498,7 @@ export interface InstallParams extends InstallArgs {
   gameInfo: GameInfo
   runner: Runner
   size?: string
+  sizeBytes?: number
 }
 
 export interface UpdateParams {

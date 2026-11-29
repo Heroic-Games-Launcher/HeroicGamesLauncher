@@ -2,6 +2,7 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 import {
   formatMeasured,
+  formatSize,
   formatSpeed,
   MEBIBYTES,
   MEBIBYTES_PER_SECOND
@@ -102,5 +103,38 @@ describe('formatSpeed wrapper', () => {
     ).limit
     expect(limit.short).not.toMatch(/MiB|MB|Mbit/)
     expect(limit.tooltip).not.toMatch(/MiB|MB|Mbit/)
+  })
+})
+
+describe('formatSize', () => {
+  it('keeps raw bytes below the base', () => {
+    expect(formatSize(512, 'mib')).toBe('512\u00A0B')
+    expect(formatSize(512, 'mb')).toBe('512\u00A0B')
+  })
+
+  it('uses binary and decimal symbols per mode', () => {
+    expect(formatSize(1024, 'mib')).toBe('1\u00A0KiB')
+    expect(formatSize(1000, 'mb')).toBe('1\u00A0kB')
+  })
+
+  it('converts real byte counts between families', () => {
+    expect(formatSize(636.9 * 1024 ** 2, 'mib')).toBe('636.9\u00A0MiB')
+    expect(formatSize(636.9 * 1024 ** 2, 'mb')).toBe('667.8\u00A0MB')
+    expect(formatSize(1.5 * 1024 ** 3, 'mb')).toBe('1.6\u00A0GB')
+  })
+
+  it('promotes when rounding reaches the next base', () => {
+    expect(formatSize(1023.96 * 1024 ** 2, 'mib')).toBe('1\u00A0GiB')
+    expect(formatSize(999.96 * 1000 ** 2, 'mb')).toBe('1\u00A0GB')
+  })
+
+  it('does not promote below the base', () => {
+    expect(formatSize(999.96 * 1024 ** 2, 'mib')).toBe('1000\u00A0MiB')
+  })
+
+  it('renders zero and unknown values', () => {
+    expect(formatSize(0, 'mb')).toBe('0\u00A0B')
+    expect(formatSize(undefined, 'mib')).toBe('—')
+    expect(formatSize(null, 'mib')).toBe('—')
   })
 })
