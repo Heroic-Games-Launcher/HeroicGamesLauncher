@@ -50,6 +50,7 @@ import {
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform, ZoomDownloadFile } from 'common/types/zoom'
+import { steamRuntimeForWrappers } from './launch'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
@@ -632,7 +633,7 @@ export default class ZoomGame implements Game {
       mangoHudCommand,
       gameModeBin,
       gameScopeCommand,
-      steamRuntime?.length ? [...steamRuntime] : undefined
+      steamRuntimeForWrappers(this.isNative(), steamRuntime)
     )
 
     const launchArgumentsArgs =
