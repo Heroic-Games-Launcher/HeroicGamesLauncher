@@ -21,10 +21,10 @@ import {
 import { BuildItem, DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import { ZoomInstallInfo } from 'common/types/zoom'
 import {
+  carryZoomSelection,
   hasSelectedGameFile,
   shouldShowZoomCollections,
-  ZoomFileGroups,
-  zoomSelectionDefaults
+  ZoomFileGroups
 } from 'common/zoomFiles'
 import { PathSelectionBox, ToggleSwitch } from 'frontend/components/UI'
 import Anticheat from 'frontend/components/UI/Anticheat'
@@ -176,7 +176,7 @@ export default function DownloadDialog({
     if (!picker) return
 
     picker.scrollIntoView({ block: 'center', behavior: 'smooth' })
-    picker.focus()
+    picker.focus({ preventScroll: true })
   }
 
   const handleZoomFileToggle = useCallback((fileId: string) => {
@@ -421,8 +421,8 @@ export default function DownloadDialog({
           const zoomInfo = gameInstallInfo as ZoomInstallInfo | null
           const files = zoomInfo?.files ?? { game: [], extras: [] }
           setZoomFiles(files)
-          setSelectedZoomFiles(
-            zoomSelectionDefaults(files, zoomInfo?.installedFileIds)
+          setSelectedZoomFiles((previous) =>
+            carryZoomSelection(files, previous, zoomInfo?.installedFileIds)
           )
         }
 
@@ -888,9 +888,9 @@ export default function DownloadDialog({
             files={zoomFiles}
             selectedIds={selectedZoomFiles}
             onToggle={handleZoomFileToggle}
-            onChangePlatform={
-              availablePlatforms.length > 1 ? focusPlatformPicker : undefined
-            }
+            canChangePlatform={availablePlatforms.length > 1}
+            onChangePlatform={focusPlatformPicker}
+            onBack={backdropClick}
           />
         )}
         {(haveDLCs || haveSDL) && (

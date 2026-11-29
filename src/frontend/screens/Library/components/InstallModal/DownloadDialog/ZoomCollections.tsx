@@ -14,7 +14,9 @@ interface Props {
   files: ZoomFileGroups
   selectedIds: string[]
   onToggle: (fileId: string) => void
-  onChangePlatform?: () => void
+  canChangePlatform: boolean
+  onChangePlatform: () => void
+  onBack: () => void
 }
 
 function FileRow({
@@ -54,7 +56,9 @@ export default function ZoomCollections({
   files,
   selectedIds,
   onToggle,
-  onChangePlatform
+  canChangePlatform,
+  onChangePlatform,
+  onBack
 }: Props) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
@@ -97,15 +101,23 @@ export default function ZoomCollections({
               {t(
                 'zoom.collections.noBuild',
                 'No game files are available for this platform.'
-              )}{' '}
-              {t(
-                'zoom.collections.noBuildHint',
-                'Choose another platform to see its files.'
               )}
             </p>
-            {onChangePlatform && (
-              <Button variant="secondary" onClick={onChangePlatform}>
-                {t('zoom.collections.changePlatform', 'Change platform')}
+            {canChangePlatform ? (
+              <>
+                <p className="ZoomCollections__hint">
+                  {t(
+                    'zoom.collections.noBuildHint',
+                    'Choose another platform to see its files.'
+                  )}
+                </p>
+                <Button variant="secondary" onClick={onChangePlatform}>
+                  {t('zoom.collections.changePlatform', 'Change platform')}
+                </Button>
+              </>
+            ) : (
+              <Button variant="secondary" onClick={onBack}>
+                {t('zoom.collections.back', 'Back')}
               </Button>
             )}
           </div>

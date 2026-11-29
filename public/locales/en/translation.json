@@ -633,6 +633,7 @@
             "description": "This product includes more than one file. Pick what you want to install.",
             "extrasGroup": "Extras",
             "extrasSummary": "{{count}} files · {{size}}",
+            "back": "Back",
             "changePlatform": "Change platform",
             "selectedTotal": "Selected: {{size}}",
             "gameGroup": "Game files",

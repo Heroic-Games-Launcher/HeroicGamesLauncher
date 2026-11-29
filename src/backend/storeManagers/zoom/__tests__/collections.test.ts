@@ -1,4 +1,5 @@
 import {
+  carryZoomSelection,
   hasSelectedGameFile,
   selectedZoomFileGroups,
   shouldShowZoomCollections,
@@ -53,6 +54,21 @@ describe('zoom file selection', () => {
     expect(hasSelectedGameFile(twoBuilds, ['x'])).toBe(false)
     expect(hasSelectedGameFile(twoBuilds, ['b'])).toBe(true)
     expect(selectedZoomFileGroups(twoBuilds, ['a']).extras).toEqual([])
+  })
+
+  it('keeps only ids that exist when the platform changes', () => {
+    expect(carryZoomSelection(twoBuilds, ['a', 'x'])).toEqual(['a', 'x'])
+    expect(carryZoomSelection(twoBuilds, ['a', 'gone'])).toEqual(['a'])
+  })
+
+  it('falls back to the new platform defaults when no game id survives', () => {
+    const otherPlatform = {
+      game: [file('b'), file('c')],
+      extras: [file('x', true)]
+    }
+
+    expect(carryZoomSelection(otherPlatform, ['a', 'x'])).toEqual(['b', 'c'])
+    expect(carryZoomSelection(otherPlatform, [])).toEqual(['b', 'c'])
   })
 
   it('rejects an install without a game file', () => {

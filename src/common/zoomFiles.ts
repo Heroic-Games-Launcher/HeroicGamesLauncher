@@ -40,6 +40,23 @@ export function shouldShowZoomCollections(files: ZoomFileGroups): boolean {
   return !(files.game.length === 1 && files.extras.length === 0)
 }
 
+// Changing platform reloads the file list: keep only the ids that still
+// exist, and fall back to the defaults when no selected game file survives.
+export function carryZoomSelection(
+  files: ZoomFileGroups,
+  previousIds: string[],
+  storedIds?: string[]
+): string[] {
+  const knownIds = new Set(allZoomFiles(files).map((file) => file.id))
+  const carried = previousIds.filter((id) => knownIds.has(id))
+
+  if (hasSelectedGameFile(files, carried)) {
+    return carried
+  }
+
+  return zoomSelectionDefaults(files, storedIds)
+}
+
 // Stored ids win when at least one of them is still a game file, so a
 // reinstall keeps the previous selection. Missing ids are dropped silently;
 // if none of the stored game files exist anymore, fall back to all game files.
