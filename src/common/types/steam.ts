@@ -136,3 +136,20 @@ export interface SteamDataFetchFailure {
   /** Aurelia reported no login. */
   authRequired: boolean
 }
+
+/** Steam Linux Runtime for one Steam game. */
+export type SteamLinuxRuntimeChoice =
+  | 'auto'
+  | 'none'
+  | 'scout'
+  | 'soldier'
+  | 'sniper'
+  | 'steamrt4'
+
+/** Aurelia's global Steam Linux Runtime switches. */
+export interface SteamLinuxRuntimeSettings {
+  // Aurelia supports runtime containers
+  supported: boolean
+  enabled: boolean
+  autoInstall: boolean
+}

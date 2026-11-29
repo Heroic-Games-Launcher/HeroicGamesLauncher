@@ -634,6 +634,7 @@
         "advertiseAvxForRosetta": "Enables AVX instruction set support when running windows games through Rosetta on Apple Silicon macs. This may be required for some games like Death Stranding that need AVX support.",
         "amdfsr": "AMD's FSR 1.0 fullscreen hack only works with GE-Proton/TKG under X11. It is not available in Valve Proton or upstream Wine and is incompatible with Wine-Wayland.",
         "analytics": "Enables Heroic to collect 100% anonymous usage data to help improve the application. Needs restart to take effect.",
+        "aureliaLinuxRuntime": "Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.",
         "backupSaves": "Backups are incremental and stored in the Saves_Backup folder inside your default install path",
         "button": {
             "close": "Close help",
@@ -1168,6 +1169,14 @@
             "description": "Share anonymous usage data to help improve Heroic"
         },
         "analyticsOptIn": "Send anonymous data to help Heroic development",
+        "aureliaLinuxRuntime": {
+            "auto": "Auto, like Steam",
+            "autoNative": "Auto, like Steam ({{name}})",
+            "autoProton": "Auto, the runtime Proton requires",
+            "host": "no container",
+            "label": "Steam Linux Runtime",
+            "none": "None (run on host)"
+        },
         "autodxvk": "Auto install/update DXVK on prefix",
         "autodxvk-description": "Translate DirectX 9, 10 and 11 calls to Vulkan for better performance",
         "autodxvknvapi": "Auto install/update DXVK-NVAPI on prefix",
@@ -1461,6 +1470,12 @@
         "start-in-console-mode": "Start in console mode",
         "start-in-console-mode-description": "Open Heroic in the big-picture interface built for controllers",
         "start-in-tray": "Start minimized",
+        "steam_linux_runtime": {
+            "auto-install": "Download missing Steam Linux Runtimes before launching",
+            "auto-install-description": "When off, a game whose runtime is missing runs without it.",
+            "enabled": "Run Steam games in the Steam Linux Runtime",
+            "enabled-description": "Like Steam: native games use the runtime Steam picks for them, Proton runs in the runtime it requires. Games can override this in their settings."
+        },
         "steamLaunchTarget": {
             "automatic": "Automatic",
             "downloadBuild": "Download",

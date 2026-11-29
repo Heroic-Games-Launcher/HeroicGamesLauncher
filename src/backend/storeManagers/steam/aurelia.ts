@@ -17,11 +17,18 @@ import type {
   AureliaCloudSyncConfigResponse,
   AureliaConfigShowResponse,
   AureliaDownloadLimitResponse,
+  AureliaFeaturesResponse,
   AureliaInfoResponse,
   AureliaLibrariesResponse,
+  AureliaLinuxRuntimeAutoInstallResponse,
+  AureliaLinuxRuntimeResponse,
   AureliaProgressEvent
 } from './aurelia_types'
-import type { SteamInstallLibrary } from 'common/types/steam'
+import type {
+  SteamInstallLibrary,
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeSettings
+} from 'common/types/steam'
 
 export class AureliaError extends Error {
   readonly aborted: boolean
@@ -603,4 +610,96 @@ export async function getSteamInstallLibraries(): Promise<
     logError(['Unable to list Steam install libraries', error], LogPrefix.Steam)
     return []
   }
+}
+
+/** Features of the Aurelia binary, cached per binary. */
+let featureCache: { stamp: string; features: string[] } | undefined
+
+/** Does Aurelia report this capability feature? */
+export async function aureliaHasFeature(feature: string): Promise<boolean> {
+  const stamp = aureliaBinaryStamp()
+  if (featureCache?.stamp !== stamp) {
+    try {
+      const { features } = await runAurelia<AureliaFeaturesResponse>([
+        'capabilities'
+      ])
+      featureCache = { stamp, features: features ?? [] }
+    } catch (error) {
+      logWarning(['Unable to read Aurelia features', error], LogPrefix.Steam)
+      return false
+    }
+  }
+  return featureCache.features.includes(feature)
+}
+
+/** Aurelia's Steam Linux Runtime switches. */
+export async function getSteamLinuxRuntimeSettings(): Promise<SteamLinuxRuntimeSettings> {
+  const off = { supported: false, enabled: false, autoInstall: false }
+  if (!(await aureliaHasFeature('play.linux_runtime'))) return off
+  try {
+    const [runtime, autoInstall] = await Promise.all([
+      runAurelia<AureliaLinuxRuntimeResponse>(['config', 'linux-runtime']),
+      runAurelia<AureliaLinuxRuntimeAutoInstallResponse>([
+        'config',
+        'linux-runtime-auto-install'
+      ])
+    ])
+    return {
+      supported: true,
+      enabled: runtime.linux_runtime ?? true,
+      autoInstall: autoInstall.linux_runtime_auto_install ?? true
+    }
+  } catch (error) {
+    logWarning(
+      ['Unable to read Steam Linux Runtime settings', error],
+      LogPrefix.Steam
+    )
+    return off
+  }
+}
+
+/** Set one Steam Linux Runtime switch. */
+export async function setSteamLinuxRuntimeSetting(
+  key: 'enabled' | 'autoInstall',
+  value: boolean
+): Promise<SteamLinuxRuntimeSettings> {
+  const command =
+    key === 'enabled' ? 'linux-runtime' : 'linux-runtime-auto-install'
+  await runAurelia(['config', command, value ? 'on' : 'off'])
+  logInfo(['Steam Linux Runtime', command, 'set to', value], LogPrefix.Steam)
+  return getSteamLinuxRuntimeSettings()
+}
+
+/** Store a game's choice; return the native runtime. */
+export async function syncSteamLinuxRuntime(
+  appId: string,
+  choice: SteamLinuxRuntimeChoice
+): Promise<string | undefined> {
+  if (!(await aureliaHasFeature('play.linux_runtime'))) return undefined
+  try {
+    const result = await runAurelia<{ linux_runtime_effective?: string }>([
+      'config',
+      'game',
+      appId,
+      '--linux-runtime',
+      choice
+    ])
+    return result.linux_runtime_effective
+  } catch (error) {
+    logWarning(
+      ['Unable to read the Steam Linux Runtime of', appId, error],
+      LogPrefix.Steam
+    )
+    return undefined
+  }
+}
+
+/** Push a game's runtime choice to Aurelia. */
+export async function applySteamLinuxRuntime(
+  appId: string,
+  choice: SteamLinuxRuntimeChoice
+): Promise<boolean> {
+  if (!(await aureliaHasFeature('play.linux_runtime'))) return false
+  await runAurelia(['config', 'game', appId, '--linux-runtime', choice])
+  return true
 }

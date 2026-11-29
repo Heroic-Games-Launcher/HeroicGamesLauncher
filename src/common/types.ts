@@ -15,7 +15,7 @@ import {
   ZoomInstalledInfo,
   ZoomInstallInfo
 } from './types/zoom'
-import { SteamInstallInfo } from './types/steam'
+import { SteamInstallInfo, SteamLinuxRuntimeChoice } from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
@@ -310,6 +310,8 @@ export interface GameSettings {
   targetExe: string
   useGameMode: boolean
   steamRuntime: SteamRuntimeName | false
+  // Steam games: Aurelia's runtime container
+  aureliaLinuxRuntime?: SteamLinuxRuntimeChoice
   // Steam games: custom compatdata folder
   steamPrefix?: string
   wineCrossoverBottle: string

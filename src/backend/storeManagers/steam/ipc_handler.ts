@@ -3,8 +3,11 @@ import { SteamUser } from './user'
 import { libraryManagerMap } from '..'
 import {
   getSteamDownloadLimit,
+  getSteamLinuxRuntimeSettings,
   runAurelia,
-  setSteamDownloadLimit
+  setSteamDownloadLimit,
+  setSteamLinuxRuntimeSetting,
+  syncSteamLinuxRuntime
 } from './aurelia'
 import { describeError } from './utils'
 import { logError, LogPrefix } from 'backend/logger'
@@ -23,6 +26,18 @@ addHandler('getSteamDownloadLimit', async () => getSteamDownloadLimit())
 
 addHandler('setSteamDownloadLimit', async (_e, kbit) =>
   setSteamDownloadLimit(kbit)
+)
+
+addHandler('getSteamLinuxRuntimeSettings', async () =>
+  getSteamLinuxRuntimeSettings()
+)
+
+addHandler('setSteamLinuxRuntimeSetting', async (_e, key, value) =>
+  setSteamLinuxRuntimeSetting(key, value)
+)
+
+addHandler('syncSteamLinuxRuntime', async (_e, appName, choice) =>
+  syncSteamLinuxRuntime(appName, choice)
 )
 
 addHandler('getSteamCloudSyncStatus', (_e, appName) =>

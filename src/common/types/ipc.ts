@@ -83,6 +83,8 @@ import type {
   SteamDLCInfo,
   SteamInstallLibrary,
   SteamLaunchTargets,
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeSettings,
   SteamLoginData
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
@@ -267,6 +269,15 @@ interface AsyncIPCFunctions {
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
+  getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
+  setSteamLinuxRuntimeSetting: (
+    key: 'enabled' | 'autoInstall',
+    value: boolean
+  ) => Promise<SteamLinuxRuntimeSettings>
+  syncSteamLinuxRuntime: (
+    appName: string,
+    choice: SteamLinuxRuntimeChoice
+  ) => Promise<string | undefined>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>

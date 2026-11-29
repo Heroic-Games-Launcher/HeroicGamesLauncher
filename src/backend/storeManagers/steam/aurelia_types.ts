@@ -153,6 +153,31 @@ export interface AureliaLaunchOptionsResponse {
   launch_options: AureliaLaunchOption[]
 }
 
+/** Result of `aurelia capabilities --json`. */
+export interface AureliaFeaturesResponse {
+  features?: string[]
+}
+
+/** Result of `aurelia config linux-runtime --json`. */
+export interface AureliaLinuxRuntimeResponse {
+  linux_runtime?: boolean
+}
+
+/** Result of `aurelia config linux-runtime-auto-install --json`. */
+export interface AureliaLinuxRuntimeAutoInstallResponse {
+  linux_runtime_auto_install?: boolean
+}
+
+/** `linux_runtime` line from `aurelia play --json`. */
+export interface AureliaLinuxRuntimeEvent {
+  event: 'linux_runtime'
+  state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
+  runtime: string
+  name: string
+  percent?: number
+  error?: string
+}
+
 /** Result of `aurelia capabilities <command> --json`. */
 export interface AureliaCapabilitiesResponse {
   flags?: Array<{ long: string }>

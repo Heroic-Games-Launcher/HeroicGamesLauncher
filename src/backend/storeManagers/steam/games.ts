@@ -46,6 +46,7 @@ import {
   recordCloudSyncResult
 } from './cloud_sync_status'
 import {
+  applySteamLinuxRuntime,
   aureliaSupportsLaunchOption,
   disableAureliaCloudSync,
   runAurelia,
@@ -54,6 +55,7 @@ import {
   makeAureliaProgressHandler,
   AureliaError
 } from './aurelia'
+import { linuxRuntimeOutputHandler } from './linux_runtime'
 import {
   aureliaPlatform,
   describeError,
@@ -677,6 +679,28 @@ export default class SteamGame implements Game {
   }
 
   /** Pass the custom prefix to Aurelia. */
+  /** Pass the runtime choice to Aurelia. */
+  private async applyLinuxRuntime(
+    gameSettings: GameSettings,
+    logWriter: LogWriter
+  ): Promise<void> {
+    if (!isLinux) return
+    const choice = gameSettings.aureliaLinuxRuntime ?? 'auto'
+    try {
+      const applied = await applySteamLinuxRuntime(this.id, choice)
+      if (applied && choice !== 'auto') {
+        await logWriter.logInfo(`Steam Linux Runtime: ${choice}`)
+      }
+    } catch (error) {
+      const message = describeError(error)
+      logWarning(
+        [`Could not set the Steam Linux Runtime for ${this.id}`, message],
+        LogPrefix.Steam
+      )
+      await logWriter.logWarning(`Steam Linux Runtime not applied: ${message}`)
+    }
+  }
+
   private async applyPrefix(
     gameSettings: GameSettings,
     logWriter?: LogWriter
@@ -1071,6 +1095,7 @@ export default class SteamGame implements Game {
       logWriter
     )
     await this.applyPrefix(gameSettings, logWriter)
+    await this.applyLinuxRuntime(gameSettings, logWriter)
 
     await this.keepAureliaFromSyncing(logWriter)
 
@@ -1122,7 +1147,8 @@ export default class SteamGame implements Game {
 
     const res = await libraryManagerMap['steam'].runRunnerCommand(playCommand, {
       abortId: this.id,
-      logWriters: [logWriter]
+      logWriters: [logWriter],
+      onOutput: linuxRuntimeOutputHandler(this.id, logWriter)
     })
 
     launchCleanup(prep.rpcClient)
