@@ -4,8 +4,7 @@ import { SelectField } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
-import InfoTooltip from 'frontend/components/UI/InfoTooltip'
-import { Box, MenuItem, Stack, Typography } from '@mui/material'
+import { MenuItem } from '@mui/material'
 import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
 
 // Names as they appear in the Steam client
@@ -65,54 +64,28 @@ function AureliaLinuxRuntime() {
       : t('setting.aureliaLinuxRuntime.auto', 'Auto, like Steam')
 
   return (
-    <Stack
-      direction="row"
-      alignItems="center"
-      justifyContent="space-between"
-      gap={2}
+    <SelectField
+      htmlId="aureliaLinuxRuntime"
+      label={t('setting.aureliaLinuxRuntime.label', 'Steam Linux Runtime')}
+      info={t(
+        'help.aureliaLinuxRuntime',
+        'Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.'
+      )}
+      onChange={(event) =>
+        setChoice(event.target.value as SteamLinuxRuntimeChoice)
+      }
+      value={CHOICES.includes(choice) ? choice : 'auto'}
     >
-      <Typography>
-        {t('setting.aureliaLinuxRuntime.label', 'Steam Linux Runtime')}
-      </Typography>
-      <Box
-        display="flex"
-        flexDirection="row"
-        alignItems="center"
-        gap={2}
-        width="60%"
-        sx={{
-          [`& .selectFieldWrapper`]: {
-            paddingTop: 0,
-            paddingBottom: 0
-          }
-        }}
-      >
-        <SelectField
-          htmlId="aureliaLinuxRuntime"
-          onChange={(event) =>
-            setChoice(event.target.value as SteamLinuxRuntimeChoice)
-          }
-          value={CHOICES.includes(choice) ? choice : 'auto'}
-        >
-          {CHOICES.map((id) => (
-            <MenuItem key={id} value={id}>
-              {id === 'auto'
-                ? autoLabel
-                : id === 'none'
-                  ? t('setting.aureliaLinuxRuntime.none', 'None (run on host)')
-                  : RUNTIME_NAMES[id]}
-            </MenuItem>
-          ))}
-        </SelectField>
-        <InfoTooltip
-          content={t(
-            'help.aureliaLinuxRuntime',
-            'Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.'
-          )}
-          label={t('setting.aureliaLinuxRuntime.label', 'Steam Linux Runtime')}
-        />
-      </Box>
-    </Stack>
+      {CHOICES.map((id) => (
+        <MenuItem key={id} value={id}>
+          {id === 'auto'
+            ? autoLabel
+            : id === 'none'
+              ? t('setting.aureliaLinuxRuntime.none', 'None (run on host)')
+              : RUNTIME_NAMES[id]}
+        </MenuItem>
+      ))}
+    </SelectField>
   )
 }
 
