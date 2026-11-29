@@ -408,7 +408,11 @@ export const initGamepad = () => {
       }
 
       // Back must not leave Console Mode
-      if (action === 'back' && window.location.hash.startsWith('#/console')) {
+      if (
+        action === 'back' &&
+        window.location.hash.startsWith('#/console') &&
+        document.body.classList.contains('console-ignore-back')
+      ) {
         return
       }
 
