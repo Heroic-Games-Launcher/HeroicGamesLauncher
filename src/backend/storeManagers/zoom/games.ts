@@ -44,6 +44,7 @@ import {
   prepareWineLaunch,
   runWineCommand
 } from '../../launcher'
+import { moveOnUnix, moveOnWindows } from '../../utils'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
@@ -768,14 +769,34 @@ export default class ZoomGame implements Game {
     }
   }
 
-  async moveInstall(): Promise<
-    { status: 'done' } | { status: 'error'; error: string }
-  > {
-    logWarning(
-      `Move install not implemented for Zoom: ${this.id}`,
-      LogPrefix.Zoom
+  async moveInstall(
+    newInstallPath: string
+  ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
+    const gameInfo = this.getGameInfo()
+    logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Zoom)
+
+    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
+    const moveResult = await moveImpl(newInstallPath, gameInfo)
+
+    if (moveResult.status === 'error') {
+      logError(
+        [
+          'Error moving',
+          gameInfo.title,
+          'to',
+          newInstallPath,
+          moveResult.error
+        ],
+        LogPrefix.Zoom
+      )
+      return { status: 'error', error: moveResult.error }
+    }
+
+    await libraryManagerMap['zoom'].changeGameInstallPath(
+      this.id,
+      moveResult.installPath
     )
-    return { status: 'error', error: 'Move install not implemented' }
+    return { status: 'done' }
   }
 
   async repair(): Promise<ExecResult> {

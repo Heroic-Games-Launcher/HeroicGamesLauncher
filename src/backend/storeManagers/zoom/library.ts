@@ -30,6 +30,7 @@ import { apiUrl, tokenPath, zoomConfigPath } from './constants'
 import { GlobalConfig } from 'backend/config'
 import { isAxiosError } from 'axios'
 import { installerLookupError } from './errors'
+import { withInstallPath } from './move'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 
@@ -403,13 +404,24 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
 
     const installedArray = installedGamesStore.get('installed', [])
-    const gameIndex = installedArray.findIndex(
-      (value) => value.appName === appName
+    const updatedArray = withInstallPath(
+      installedArray,
+      appName,
+      newInstallPath
     )
 
-    installedArray[gameIndex].install_path = newInstallPath
+    if (!updatedArray) {
+      logError(
+        `Changing install path failed: ${appName} is not installed`,
+        LogPrefix.Zoom
+      )
+      return
+    }
+
+    installedGamesStore.set('installed', updatedArray)
     cachedGameData.install.install_path = newInstallPath
-    installedGamesStore.set('installed', installedArray)
+    this.refreshInstalled()
+    sendFrontendMessage('pushGameToLibrary', cachedGameData)
   }
 
   installState() {

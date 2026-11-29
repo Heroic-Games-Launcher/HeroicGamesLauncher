@@ -1,0 +1,27 @@
+import { withInstallPath } from '../move'
+
+const installed = [
+  { appName: 'zoom-1', install_path: '/games/one' },
+  { appName: 'zoom-2', install_path: '/games/two' }
+]
+
+describe('withInstallPath', () => {
+  it('rewrites only the moved game', () => {
+    const updated = withInstallPath(installed, 'zoom-2', '/new/two')
+
+    expect(updated).toEqual([
+      { appName: 'zoom-1', install_path: '/games/one' },
+      { appName: 'zoom-2', install_path: '/new/two' }
+    ])
+  })
+
+  it('does not mutate the stored list', () => {
+    withInstallPath(installed, 'zoom-1', '/new/one')
+
+    expect(installed[0].install_path).toBe('/games/one')
+  })
+
+  it('returns undefined for an unknown game', () => {
+    expect(withInstallPath(installed, 'zoom-3', '/new/three')).toBeUndefined()
+  })
+})
