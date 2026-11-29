@@ -51,6 +51,7 @@ import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform, ZoomDownloadFile } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
+import { linuxInstallerPath, resolveStartScript } from './install'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
@@ -315,7 +316,10 @@ export default class ZoomGame implements Game {
     let executable: string = ''
 
     if (installPlatform === 'linux') {
-      const downloadPath = join(installPath, installers[0].filename)
+      const downloadPath = linuxInstallerPath(
+        downloadRoot,
+        installers[0].filename
+      )
 
       if (downloadPath.endsWith('.tar.xz')) {
         logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
@@ -328,18 +332,23 @@ export default class ZoomGame implements Game {
         let gamePath = installPath
         const files = await fs.promises.readdir(installPath)
         const gameDir = files.find((f) =>
-          fs.statSync(join(path, gameInfo.folder_name!, f)).isDirectory()
+          fs.statSync(join(installPath, f)).isDirectory()
         )
         if (gameDir) {
           gamePath = join(installPath, gameDir)
         }
 
-        const exe = join(gamePath, 'start.sh')
-        if (existsSync(exe)) {
-          executable = exe
-          await fs.promises.chmod(executable, '755')
+        const exe = resolveStartScript(gamePath)
+        if (!exe) {
+          const error = `Could not find start.sh after extracting ${downloadPath}`
+          logError(error, LogPrefix.Zoom)
+          return { status: 'error', error }
         }
+
+        executable = exe
+        await fs.promises.chmod(executable, '755')
       } else {
+        executable = downloadPath
         await fs.promises.chmod(executable, '755')
         installResult = await spawnAsync(executable, [], {
           cwd: installPath
