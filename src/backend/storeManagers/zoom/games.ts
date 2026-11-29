@@ -52,7 +52,8 @@ import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
-import { findStartScript, linuxInstallerPath } from './install'
+import { linuxInstallerPath } from './install'
+import { applyLinuxGameFiles } from './linuxInstall'
 import { missingInstallersError } from './errors'
 import { resolveZoomInstallSelection } from './selection'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
@@ -280,7 +281,7 @@ export default class ZoomGame implements Game {
     const downloadRoot = join(path, '.zoom-download')
     const infFilePath = join(downloadRoot, 'zoom_installer.inf')
 
-    const totalSize = zoomFilesBytes(selectedFiles)
+    let totalSize = zoomFilesBytes(selectedFiles)
     let downloaded = 0
 
     for (const file of selectedFiles) {
@@ -324,6 +325,15 @@ export default class ZoomGame implements Game {
 
           downloaded = downloaded + file.total_size
         } catch (error) {
+          if (selection.extras.some((extra) => extra.id === file.id)) {
+            logWarning(
+              [`Failed to download extra ${file.name}:`, error],
+              LogPrefix.Zoom
+            )
+            totalSize -= file.total_size
+            continue
+          }
+
           logError(['Failed to download file:', error], LogPrefix.Zoom)
           return {
             status: 'error',
@@ -342,41 +352,39 @@ export default class ZoomGame implements Game {
     let executable: string = ''
 
     if (installPlatform === 'linux') {
-      for (const file of selection.game) {
-        const downloadPath = linuxInstallerPath(downloadRoot, file.filename)
+      const linuxResult = await applyLinuxGameFiles(
+        selection.game,
+        installPath,
+        async (file) => {
+          const downloadPath = linuxInstallerPath(downloadRoot, file.filename)
 
-        if (downloadPath.endsWith('.tar.xz')) {
-          logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
-          installResult = await spawnAsync('tar', [
-            '-xf',
-            downloadPath,
-            '-C',
-            installPath
-          ])
-          if (installResult.error) {
-            break
+          if (downloadPath.endsWith('.tar.xz')) {
+            logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
+            return spawnAsync('tar', ['-xf', downloadPath, '-C', installPath])
           }
 
-          const exe = findStartScript(installPath)
-          if (!exe) {
-            const error = `Could not find start.sh after extracting ${downloadPath}`
-            logError(error, LogPrefix.Zoom)
-            return { status: 'error', error }
-          }
+          await fs.promises.chmod(downloadPath, '755')
+          return spawnAsync(downloadPath, [], { cwd: installPath })
+        },
+        (message) => logInfo(message, LogPrefix.Zoom)
+      )
 
-          executable = exe
-          await fs.promises.chmod(executable, '755')
-        } else {
-          executable = downloadPath
-          await fs.promises.chmod(executable, '755')
-          installResult = await spawnAsync(executable, [], {
-            cwd: installPath
-          })
-          if (installResult.error) {
-            break
-          }
+      if (linuxResult.error) {
+        return {
+          status: 'error',
+          error: `Installer execution failed: ${linuxResult.error}`
         }
       }
+
+      executable = linuxResult.executable ?? ''
+      if (!executable) {
+        const error =
+          'Could not find start.sh after installing the selected files'
+        logError(error, LogPrefix.Zoom)
+        return { status: 'error', error }
+      }
+
+      installResult = { stdout: '', stderr: '' }
     } else {
       // windows
 

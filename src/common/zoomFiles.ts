@@ -31,13 +31,27 @@ export function hasSelectedGameFile(
 }
 
 // One game file and no extras installs in one click, everything else needs
-// the file selection step.
+// the file selection step. A product with no files still shows the step so it
+// can explain why there is nothing to install.
 export function shouldShowZoomCollections(files: ZoomFileGroups): boolean {
-  if (!files.game.length && !files.extras.length) {
-    return false
+  return !(files.game.length === 1 && files.extras.length === 0)
+}
+
+// Zoom lists bonus content and occasionally non-installable archives in the
+// game group. Only offer what the platform install loop can actually apply.
+export function isInstallableZoomFile(
+  filename: string,
+  platform: 'windows' | 'linux'
+): boolean {
+  const name = filename.toLowerCase()
+
+  if (platform === 'windows') {
+    return name.endsWith('.exe')
   }
 
-  return !(files.game.length === 1 && files.extras.length === 0)
+  return (
+    name.endsWith('.tar.xz') || name.endsWith('.sh') || name.endsWith('.run')
+  )
 }
 
 // Changing platform reloads the file list: keep only the ids that still

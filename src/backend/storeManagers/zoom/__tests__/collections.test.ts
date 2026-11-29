@@ -1,6 +1,7 @@
 import {
   carryZoomSelection,
   hasSelectedGameFile,
+  isInstallableZoomFile,
   selectedZoomFileGroups,
   shouldShowZoomCollections,
   zoomFilesBytes,
@@ -22,11 +23,23 @@ const buildWithExtras = { game: [file('a')], extras: [file('x', true)] }
 const twoBuilds = { game: [file('a'), file('b')], extras: [file('x', true)] }
 
 describe('zoom file selection', () => {
-  it('skips the step for a single game file without extras', () => {
+  it('skips the step only for a single game file without extras', () => {
     expect(shouldShowZoomCollections(oneBuild)).toBe(false)
     expect(shouldShowZoomCollections(buildWithExtras)).toBe(true)
     expect(shouldShowZoomCollections(twoBuilds)).toBe(true)
-    expect(shouldShowZoomCollections({ game: [], extras: [] })).toBe(false)
+    // No files still shows the step so it can explain the empty product
+    expect(shouldShowZoomCollections({ game: [], extras: [] })).toBe(true)
+  })
+
+  it('only offers files the platform install loop can apply', () => {
+    expect(isInstallableZoomFile('setup.exe', 'windows')).toBe(true)
+    expect(isInstallableZoomFile('manual.pdf', 'windows')).toBe(false)
+
+    expect(isInstallableZoomFile('game.tar.xz', 'linux')).toBe(true)
+    expect(isInstallableZoomFile('install.sh', 'linux')).toBe(true)
+    expect(isInstallableZoomFile('installer.run', 'linux')).toBe(true)
+    expect(isInstallableZoomFile('setup.exe', 'linux')).toBe(false)
+    expect(isInstallableZoomFile('soundtrack.zip', 'linux')).toBe(false)
   })
 
   it('preselects every game file and leaves extras unchecked by default', () => {

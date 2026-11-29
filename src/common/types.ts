@@ -111,8 +111,8 @@ export type ExperimentalFeatures = {
   cometSupport: boolean
   umuSupport?: boolean
   /**
-   * @deprecated Zoom Platform is no longer experimental. The stored value is
-   * only read once to show the library banner and is ignored otherwise.
+   * @deprecated Zoom Platform is no longer experimental. Nothing reads this
+   * flag; it stays optional so old configs keep loading until it is removed.
    */
   zoomPlatform?: boolean
 }

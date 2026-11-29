@@ -30,6 +30,7 @@ import { isOnline } from '../../online_monitor'
 import { apiUrl, tokenPath, zoomConfigPath } from './constants'
 import { isAxiosError } from 'axios'
 import { installerLookupError } from './errors'
+import { isInstallableZoomFile } from 'common/zoomFiles'
 import { withInstallPath } from './move'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
@@ -340,10 +341,12 @@ export default class ZoomLibraryManager implements LibraryManager {
         size: file.size
       })
 
+      const platformKey = platform.toLowerCase() as 'windows' | 'linux'
+
       return {
-        game: (filesRequest[platform as keyof ZoomFilesResponse] || []).map(
-          toDownloadFile
-        ),
+        game: (filesRequest[platformKey] || [])
+          .filter((file) => isInstallableZoomFile(file.name, platformKey))
+          .map(toDownloadFile),
         extras: [
           ...(filesRequest.manual || []),
           ...(filesRequest.misc || []),
