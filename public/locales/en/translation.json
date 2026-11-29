@@ -1170,8 +1170,8 @@
         },
         "analyticsOptIn": "Send anonymous data to help Heroic development",
         "aureliaLinuxRuntime": {
-            "auto": "Auto, like Steam",
-            "autoNative": "Auto, like Steam ({{name}})",
+            "auto": "Auto",
+            "autoNative": "Auto ({{name}})",
             "host": "no container",
             "label": "Steam Linux Runtime",
             "none": "None (run on host)"

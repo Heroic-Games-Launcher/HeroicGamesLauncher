@@ -50,18 +50,13 @@ function AureliaLinuxRuntime() {
     return <></>
   }
 
+  const hostLabel = t('setting.aureliaLinuxRuntime.host', 'no container')
   const autoLabel =
     choice === 'auto'
-      ? t(
-          'setting.aureliaLinuxRuntime.autoNative',
-          'Auto, like Steam ({{name}})',
-          {
-            name:
-              RUNTIME_NAMES[effective] ??
-              t('setting.aureliaLinuxRuntime.host', 'no container')
-          }
-        )
-      : t('setting.aureliaLinuxRuntime.auto', 'Auto, like Steam')
+      ? t('setting.aureliaLinuxRuntime.autoNative', 'Auto ({{name}})', {
+          name: RUNTIME_NAMES[effective] ?? hostLabel
+        })
+      : t('setting.aureliaLinuxRuntime.auto', 'Auto')
 
   return (
     <SelectField
