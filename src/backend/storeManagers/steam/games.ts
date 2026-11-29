@@ -186,7 +186,7 @@ export default class SteamGame implements Game {
   private async macWindowsLaunchTargets(): Promise<AureliaLaunchTarget[]> {
     const runtime = await getSteamRuntimeStatus()
     const runtimeReady = runtime.installed
-    const loggedIn = runtimeReady && runtime.loggedIn
+    const loggedIn = runtimeReady && (runtime.loggedIn || runtime.savedLogin)
     return [
       {
         id: 'windows-runtime',

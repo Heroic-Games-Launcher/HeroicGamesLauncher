@@ -21,7 +21,14 @@ export default function WindowsSteamRuntime() {
   }, [platform, refresh])
 
   useEffect(() => {
-    if (platform !== 'darwin' || !status || status.loggedIn) return
+    if (
+      platform !== 'darwin' ||
+      !status ||
+      status.loggedIn ||
+      status.savedLogin
+    ) {
+      return
+    }
     const timer = setInterval(() => {
       void refresh()
     }, 3000)
@@ -108,7 +115,7 @@ export default function WindowsSteamRuntime() {
                   'setting.windowsSteamRuntime.notInstalled',
                   'Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.'
                 )
-              : !status.loggedIn
+              : !status.loggedIn && !status.savedLogin
                 ? status.running
                   ? t(
                       'setting.windowsSteamRuntime.running',
@@ -128,16 +135,22 @@ export default function WindowsSteamRuntime() {
           {t('setting.windowsSteamRuntime.install', 'Install Windows Steam')}
         </Button>
       )}
-      {status?.installed && !status.loggedIn && !status.running && (
-        <Button variant="secondary" disabled={busy} onClick={login}>
-          {busy
-            ? t('setting.windowsSteamRuntime.opening', 'Opening Windows Steam…')
-            : t(
-                'setting.windowsSteamRuntime.signIn',
-                'Sign in to Windows Steam'
-              )}
-        </Button>
-      )}
+      {status?.installed &&
+        !status.loggedIn &&
+        !status.savedLogin &&
+        !status.running && (
+          <Button variant="secondary" disabled={busy} onClick={login}>
+            {busy
+              ? t(
+                  'setting.windowsSteamRuntime.opening',
+                  'Opening Windows Steam…'
+                )
+              : t(
+                  'setting.windowsSteamRuntime.signIn',
+                  'Sign in to Windows Steam'
+                )}
+          </Button>
+        )}
       {message && <p>{message}</p>}
       {error && <p className="danger">{error}</p>}
     </div>

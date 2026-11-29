@@ -150,6 +150,7 @@ export interface AureliaSteamRuntimeStatus {
   steam_exe: string | null
   steam_exe_present: boolean
   logged_in: boolean
+  saved_login?: boolean
   running: boolean
   steam_runtime_runner: string | null
   steam_runtime_runner_configured: boolean

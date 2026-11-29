@@ -72,6 +72,7 @@ export interface SteamDrmInfo {
 export interface SteamWindowsRuntimeStatus {
   installed: boolean
   loggedIn: boolean
+  savedLogin: boolean
   running: boolean
   supported: boolean
   runnerConfigured: boolean

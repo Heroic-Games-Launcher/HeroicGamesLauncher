@@ -58,7 +58,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
       const runtime = await window.api.getSteamRuntimeStatus()
       if (cancelled) return
       setSteamRunning(runtime.running)
-      if (runtime.loggedIn) {
+      if (runtime.loggedIn || runtime.savedLogin) {
         await refresh()
       }
     }

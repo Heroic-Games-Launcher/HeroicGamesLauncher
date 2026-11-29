@@ -684,6 +684,7 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
     return {
       installed: status.steam_exe_present,
       loggedIn: status.logged_in,
+      savedLogin: status.saved_login ?? false,
       running: status.running,
       supported: status.supported,
       runnerConfigured: status.steam_runtime_runner_configured,
@@ -697,6 +698,7 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
     return {
       installed: false,
       loggedIn: false,
+      savedLogin: false,
       running: false,
       supported: false,
       runnerConfigured: false
