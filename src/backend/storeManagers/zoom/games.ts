@@ -5,7 +5,8 @@ import {
   parseSize,
   spawnAsync,
   sendGameStatusUpdate,
-  sendProgressUpdate
+  sendProgressUpdate,
+  shutdownWine
 } from '../../utils'
 import { join, relative, dirname, basename, isAbsolute } from 'node:path'
 import * as fs from 'fs'
@@ -53,6 +54,7 @@ import { ZoomInstallPlatform, ZoomDownloadFile } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
 import { linuxInstallerPath, resolveStartScript } from './install'
 import { missingInstallersError } from './errors'
+import { stoppedGameStatus, stopNeedsWineShutdown } from './stop'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
@@ -836,12 +838,18 @@ export default class ZoomGame implements Game {
   }
 
   async stop(): Promise<void> {
-    logWarning(
-      `Stop not fully implemented for Zoom: ${this.id}`,
-      LogPrefix.Zoom
-    )
-    // For now, we don't have a specific process to stop for Zoom games
-    // If wine is used, it will be handled by the launcher's wine cleanup.
+    logInfo(`Stopping ${this.id}`, LogPrefix.Zoom)
+
+    if (stopNeedsWineShutdown(this.isNative())) {
+      const gameSettings = await this.getSettings()
+      try {
+        await shutdownWine(gameSettings)
+      } catch (error) {
+        logError(['Error shutting down Wine:', error], LogPrefix.Zoom)
+      }
+    }
+
+    sendGameStatusUpdate(stoppedGameStatus(this.id))
   }
 
   async isGameAvailable(): Promise<boolean> {
