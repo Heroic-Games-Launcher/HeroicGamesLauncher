@@ -253,7 +253,8 @@ class GlobalState extends PureComponent<Props> {
     zoom: {
       library: this.loadZoomLibrary(),
       username: zoomConfigStore.get_nodefault('username'),
-      enabled: !!globalSettings?.experimentalFeatures?.zoomPlatform
+      // Zoom is a regular store now; the login card and filters key on username
+      enabled: true
     },
     itchio: {
       library: this.loadItchioLibrary(),

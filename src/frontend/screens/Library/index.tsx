@@ -10,7 +10,12 @@ import React, {
 } from 'react'
 
 import ArrowDropUp from '@mui/icons-material/ArrowDropUpOutlined'
-import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
+import {
+  DismissibleBanner,
+  SectionHeader,
+  Tooltip,
+  UpdateComponent
+} from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import Fuse from 'fuse.js'
 
@@ -40,6 +45,7 @@ import CategoriesManager from './components/CategoriesManager'
 import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
+import { showZoomLibraryBanner } from 'common/zoomBanner'
 
 const storage = window.localStorage
 
@@ -750,6 +756,19 @@ export default React.memo(function Library(): JSX.Element {
 
           {showAlphabetFilter && <AlphabetFilter />}
         </div>
+
+        {showZoomLibraryBanner(zoom.username, zoom.library.length) && (
+          <DismissibleBanner
+            className="libraryZoomBanner"
+            storageKey="zoom-no-longer-experimental"
+            variant="info"
+          >
+            {t(
+              'zoom.libraryBanner',
+              'Zoom Platform is no longer experimental. Its games now appear in your library. You can hide the store with the library filters.'
+            )}
+          </DismissibleBanner>
+        )}
 
         {showRecentGames && (
           <RecentlyPlayed

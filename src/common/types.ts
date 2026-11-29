@@ -110,6 +110,10 @@ export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
   umuSupport?: boolean
+  /**
+   * @deprecated Zoom Platform is no longer experimental. The stored value is
+   * only read once to show the library banner and is ignored otherwise.
+   */
   zoomPlatform?: boolean
 }
 

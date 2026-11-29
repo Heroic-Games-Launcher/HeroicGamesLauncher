@@ -101,6 +101,11 @@ body:has(.libraryStickyTop) {
   padding-block-end: calc(44px + 2 * var(--space-xl-fixed));
 }
 
+.libraryZoomBanner {
+  width: auto;
+  margin-inline: var(--space-md-fixed);
+}
+
 .librarySectionHeader {
   padding-inline: var(--space-md-fixed);
   margin-block: var(--space-2xl-fixed) var(--space-md-fixed);

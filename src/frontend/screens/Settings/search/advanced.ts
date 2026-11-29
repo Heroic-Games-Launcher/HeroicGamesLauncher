@@ -56,12 +56,6 @@ export const advancedSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.experimental_features.cometSupport'
   },
   {
-    id: 'zoomPlatform',
-    tab: 'advanced',
-    sectionKey: 'settings.section.experimental',
-    titleKey: 'setting.experimental_features.zoomPlatform'
-  },
-  {
     titleKey: 'settings.section.eosOverlay',
     tab: 'advanced',
     sectionKey: 'settings.section.eosOverlay'

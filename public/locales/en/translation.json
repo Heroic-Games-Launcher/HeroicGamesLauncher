@@ -1295,13 +1295,11 @@
         "experimental_features": {
             "cometSupport": "Comet support",
             "enableHelp": "Help component",
-            "enableNewDesign": "New design",
-            "zoomPlatform": "Zoom Platform support (only linux)"
+            "enableNewDesign": "New design"
         },
         "experimental_features_description": {
             "cometSupport": "Enable GOG Galaxy features such as achievements and multiplayer",
-            "enableHelp": "Show an in-app help panel explaining the setting you are hovering",
-            "zoomPlatform": "Add the Zoom Platform store to your library"
+            "enableHelp": "Show an in-app help panel explaining the setting you are hovering"
         },
         "frameless-window": {
             "confirmation": {
