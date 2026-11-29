@@ -72,6 +72,9 @@ export default function ZoomCollections({
             'This product has no files to install.'
           )}
         </p>
+        <Button variant="secondary" onClick={onBack}>
+          {t('zoom.collections.back', 'Back')}
+        </Button>
       </section>
     )
   }
