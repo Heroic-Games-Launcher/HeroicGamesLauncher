@@ -9,7 +9,3 @@
 .DownloadLimit__select .MuiSelect-select {
   white-space: nowrap;
 }
-
-[dir='rtl'] .DownloadLimit__select .MuiSelect-select {
-  text-align: right;
-}

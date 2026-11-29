@@ -46,8 +46,6 @@
   direction: ltr;
   unicode-bidi: isolate;
   white-space: nowrap;
-}
-
-[dir='rtl'] .DownloadStats__card .StatCard__value {
-  text-align: right;
+  overflow: visible;
+  text-overflow: clip;
 }
