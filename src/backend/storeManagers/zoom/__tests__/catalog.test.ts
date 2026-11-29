@@ -18,6 +18,16 @@ describe('zoom catalog', () => {
     expect((catalog.header as CatalogNode).zoom).toBeUndefined()
   })
 
+  it('keeps stores and uncategorized at the top level too', () => {
+    const header = catalog.header as CatalogNode
+
+    expect(header.zoom).toBeUndefined()
+    expect(header.stores).toBeUndefined()
+    expect(header.uncategorized).toBeUndefined()
+    expect(catalog.stores).toBe('Stores')
+    expect(catalog.uncategorized).toBe('Uncategorized')
+  })
+
   it('resolves the collection copy and its plural summary', () => {
     const zoom = catalog.zoom as CatalogNode
     const collections = zoom.collections as CatalogNode
