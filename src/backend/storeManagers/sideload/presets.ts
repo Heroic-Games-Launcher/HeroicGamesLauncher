@@ -1,0 +1,237 @@
+import { copyFileSync, existsSync, mkdirSync, statSync } from 'graceful-fs'
+import { dirname, extname, join } from 'path'
+import { pathToFileURL } from 'url'
+
+import {
+  getSideloadPreset,
+  getSideloadPresetAppName,
+  type SideloadPreset,
+  type SideloadPresetArtwork,
+  type SideloadPresetLauncher
+} from 'common/sideload_presets'
+import { GameConfig } from 'backend/game_config'
+import { runWineCommand } from 'backend/launcher'
+import {
+  createGameLogWriter,
+  logInfo,
+  logWarning,
+  LogPrefix
+} from 'backend/logger'
+import { sendFrontendMessage } from 'backend/ipc'
+import { downloadFile, spawnAsync } from 'backend/utils'
+import { isWindows } from 'backend/constants/environment'
+import { getPresetCandidatePaths } from './preset_paths'
+import { publicDir, toolsPath, userDataPath } from 'backend/constants/paths'
+
+import type { GameSettings } from 'common/types'
+
+const presetRedistFolder = join(toolsPath, 'redist', 'presets')
+const presetArtworkFolder = join(userDataPath, 'sideload_presets', 'art')
+
+// Vendor installers change over time. Re-download after a month so that a very
+// old cached installer does not break the preset.
+const installerCacheMaxAge = 30 * 24 * 60 * 60 * 1000
+
+function getPreset(presetId: string): SideloadPreset {
+  const preset = getSideloadPreset(presetId)
+  if (!preset) {
+    throw new Error(`Unknown SideLoad preset: ${presetId}`)
+  }
+  return preset
+}
+
+function getLauncherPreset(presetId: string): SideloadPreset & {
+  launcher: SideloadPresetLauncher
+} {
+  const preset = getPreset(presetId)
+  if (!preset.launcher) {
+    throw new Error(`SideLoad preset "${presetId}" is not a launcher preset`)
+  }
+  return preset as SideloadPreset & { launcher: SideloadPresetLauncher }
+}
+
+export function getPresetInstallerPath(preset: SideloadPreset): string {
+  return join(
+    presetRedistFolder,
+    preset.id,
+    preset.launcher?.installer.fileName ?? 'installer.exe'
+  )
+}
+
+/**
+ * Downloads the official installer for a launcher preset, if it is not cached
+ * yet. The download goes straight from the vendor's endpoint to Heroic's tools
+ * folder so that nothing third-party is bundled with the app.
+ */
+export async function downloadPresetInstaller(
+  presetId: string
+): Promise<{ installerPath: string }> {
+  const preset = getLauncherPreset(presetId)
+  const installerPath = getPresetInstallerPath(preset)
+
+  if (existsSync(installerPath)) {
+    const installerStat = statSync(installerPath)
+    const isFresh =
+      installerStat.size > 0 &&
+      Date.now() - installerStat.mtimeMs < installerCacheMaxAge
+    if (isFresh) {
+      return { installerPath }
+    }
+  }
+
+  mkdirSync(dirname(installerPath), { recursive: true })
+  logInfo(
+    `Downloading ${preset.title} installer from ${preset.launcher.installer.url}`,
+    LogPrefix.DownloadManager
+  )
+
+  await downloadFile({
+    url: preset.launcher.installer.url,
+    dest: installerPath,
+    progressCallback: (_downloadedBytes, _speed, progress) => {
+      sendFrontendMessage('presetDownloadProgress', {
+        presetId: preset.id,
+        progress: Math.max(0, Math.min(100, progress))
+      })
+    }
+  })
+
+  if (!existsSync(installerPath)) {
+    throw new Error(`Installer download failed for ${preset.title}`)
+  }
+
+  return { installerPath }
+}
+
+async function getPresetGameSettings(
+  preset: SideloadPreset
+): Promise<GameSettings> {
+  const appName = getSideloadPresetAppName(preset)
+  const gameConfig = GameConfig.get(appName)
+  return gameConfig.config ?? (await gameConfig.getSettings())
+}
+
+/**
+ * Runs the cached installer: natively on Windows, through Wine/Proton
+ * everywhere else. The installer is interactive by design, we never pass
+ * silent flags that the vendor does not document.
+ */
+export async function runPresetInstaller(presetId: string): Promise<{
+  status: 'done' | 'error'
+  error?: string
+}> {
+  const preset = getLauncherPreset(presetId)
+  const installerPath = getPresetInstallerPath(preset)
+  if (!existsSync(installerPath)) {
+    return { status: 'error', error: 'installer-missing' }
+  }
+
+  const appName = getSideloadPresetAppName(preset)
+  const args = preset.launcher.installer.args ?? []
+  const logWriter = await createGameLogWriter(appName, 'sideload', 'install')
+
+  try {
+    if (isWindows) {
+      const result = await spawnAsync(installerPath, args, {}, (data) =>
+        logWriter.writeString(data)
+      )
+      if (result.code !== null && result.code !== 0) {
+        return { status: 'error', error: `installer-exit-${result.code}` }
+      }
+      return { status: 'done' }
+    }
+
+    const gameSettings = await getPresetGameSettings(preset)
+    if (!gameSettings?.wineVersion?.bin) {
+      return { status: 'error', error: 'wine-not-configured' }
+    }
+
+    await runWineCommand({
+      gameSettings,
+      commandParts: [installerPath, ...args],
+      wait: true,
+      protonVerb: 'run',
+      options: { logWriters: [logWriter] }
+    })
+
+    return { status: 'done' }
+  } catch (error) {
+    logWarning(
+      `Failed to run ${preset.title} installer: ${String(error)}`,
+      LogPrefix.Sideload
+    )
+    return { status: 'error', error: `${String(error)}` }
+  }
+}
+
+/**
+ * Looks for the executable that the installer should have created. The
+ * installer may still be finishing in the background, so retry a few times
+ * before giving up.
+ */
+export async function detectPresetExecutable(
+  presetId: string,
+  attempts = 12,
+  intervalMs = 500
+): Promise<string | null> {
+  const preset = getLauncherPreset(presetId)
+  const gameSettings = await getPresetGameSettings(preset).catch(() => null)
+  const candidates = getPresetCandidatePaths(preset, {
+    isWindows,
+    winePrefix: gameSettings?.winePrefix,
+    programFiles: process.env.ProgramFiles,
+    programFilesX86: process.env['ProgramFiles(x86)']
+  })
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    for (const candidate of candidates) {
+      if (existsSync(candidate)) {
+        logInfo(
+          `Detected ${preset.title} executable at ${candidate}`,
+          LogPrefix.Sideload
+        )
+        return candidate
+      }
+    }
+    if (attempt < attempts - 1) {
+      await new Promise((resolve) => setTimeout(resolve, intervalMs))
+    }
+  }
+
+  return null
+}
+
+/**
+ * Copies the bundled preset artwork into the user data folder once and
+ * returns `file://` URLs, which stay valid across Heroic updates.
+ */
+export function getPresetArtwork(presetId: string): SideloadPresetArtwork {
+  const preset = getPreset(presetId)
+  const artwork: SideloadPresetArtwork = { square: '', hero: '' }
+
+  mkdirSync(presetArtworkFolder, { recursive: true })
+
+  for (const kind of ['square', 'hero'] as const) {
+    const fileName = preset.artwork[kind]
+    const source = join(publicDir, 'presets', fileName)
+    const destination = join(
+      presetArtworkFolder,
+      `${preset.id}-${kind}${extname(fileName)}`
+    )
+
+    if (!existsSync(destination)) {
+      if (!existsSync(source)) {
+        logWarning(
+          `Missing bundled artwork for preset ${preset.id}: ${source}`,
+          LogPrefix.Backend
+        )
+        continue
+      }
+      copyFileSync(source, destination)
+    }
+
+    artwork[kind] = pathToFileURL(destination).toString()
+  }
+
+  return artwork
+}

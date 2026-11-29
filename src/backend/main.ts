@@ -127,6 +127,12 @@ import {
   libraryManagerMap
 } from './storeManagers'
 import {
+  detectPresetExecutable,
+  downloadPresetInstaller,
+  getPresetArtwork,
+  runPresetInstaller
+} from './storeManagers/sideload/presets'
+import {
   setGameOverrides,
   getGameOverrides,
   getAllGameOverrides,
@@ -1566,6 +1572,22 @@ addListener('setTitleBarOverlay', (e, args) => {
 
 addListener('addNewApp', (e, args) =>
   libraryManagerMap['sideload'].addNewApp(args)
+)
+
+addHandler('getSideloadPresetArtwork', async (e, presetId) =>
+  getPresetArtwork(presetId)
+)
+
+addHandler('downloadSideloadPresetInstaller', async (e, presetId) =>
+  downloadPresetInstaller(presetId)
+)
+
+addHandler('runSideloadPresetInstaller', async (e, presetId) =>
+  runPresetInstaller(presetId)
+)
+
+addHandler('detectSideloadPresetExecutable', async (e, presetId) =>
+  detectPresetExecutable(presetId)
 )
 
 addListener('setGameMetadataOverride', (e, args) => {

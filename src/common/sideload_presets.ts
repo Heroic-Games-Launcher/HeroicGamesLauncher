@@ -1,0 +1,184 @@
+import type { InstallPlatform } from './types'
+
+/**
+ * Presets for the "Add Game" dialog.
+ *
+ * A preset is only metadata: the artwork that ships with Heroic, the official
+ * vendor installer URL and a list of places where the installed executable is
+ * usually found. Presets never bundle third-party installers, everything is
+ * downloaded from the vendor's own HTTPS endpoint at the user's request.
+ */
+export type SideloadPresetKind = 'web' | 'launcher'
+
+export type SideloadPresetPlatform = 'linux' | 'win32' | 'darwin'
+
+export interface SideloadPresetInstaller {
+  url: string
+  fileName: string
+  args?: string[]
+}
+
+export interface SideloadPresetWebApp {
+  url: string
+  userAgent?: string
+  launchFullScreen?: boolean
+}
+
+export interface SideloadPresetLauncher {
+  installer: SideloadPresetInstaller
+  /**
+   * Executable paths relative to the Windows drive root (`drive_c` in a Wine
+   * prefix), ordered by likelihood. The first existing file wins.
+   */
+  exeCandidates: string[]
+}
+
+export interface SideloadPresetArtwork {
+  square: string
+  hero: string
+}
+
+export interface SideloadPreset {
+  id: string
+  kind: SideloadPresetKind
+  title: string
+  descriptionKey: string
+  /** Optional note shown to the user, for example about DRM or platform support. */
+  noteKey?: string
+  platforms: SideloadPresetPlatform[]
+  artwork: SideloadPresetArtwork
+  web?: SideloadPresetWebApp
+  launcher?: SideloadPresetLauncher
+}
+
+const ALL_DESKTOP_PLATFORMS: SideloadPresetPlatform[] = [
+  'linux',
+  'win32',
+  'darwin'
+]
+
+const CHROME_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36'
+
+/**
+ * Order matters: it is the order the preset picker renders.
+ */
+export const SIDELOAD_PRESETS: SideloadPreset[] = [
+  {
+    id: 'battlenet',
+    kind: 'launcher',
+    title: 'Battle.net',
+    descriptionKey: 'sideload.presets.battlenet.description',
+    platforms: ALL_DESKTOP_PLATFORMS,
+    artwork: {
+      square: 'battlenet-square.jpg',
+      hero: 'battlenet-hero.jpg'
+    },
+    launcher: {
+      installer: {
+        url: 'https://www.battle.net/download/getInstallerForGame?os=win&version=LIVE&gameProgram=BATTLENET_APP',
+        fileName: 'Battle.net-Setup.exe'
+      },
+      exeCandidates: [
+        'Program Files (x86)/Battle.net/Battle.net Launcher.exe',
+        'Program Files (x86)/Battle.net/Battle.net.exe',
+        'Program Files/Battle.net/Battle.net Launcher.exe',
+        'Program Files/Battle.net/Battle.net.exe'
+      ]
+    }
+  },
+  {
+    id: 'ea-app',
+    kind: 'launcher',
+    title: 'EA app',
+    descriptionKey: 'sideload.presets.ea-app.description',
+    noteKey: 'sideload.presets.ea-app.note',
+    platforms: ALL_DESKTOP_PLATFORMS,
+    artwork: {
+      square: 'ea-square.jpg',
+      hero: 'ea-hero.jpg'
+    },
+    launcher: {
+      installer: {
+        url: 'https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe',
+        fileName: 'EAappInstaller.exe',
+        // Same flags used for the EA app that ships with Epic-managed games.
+        args: ['EAX_LAUNCH_CLIENT=0', 'IGNORE_INSTALLED=1']
+      },
+      exeCandidates: [
+        'Program Files/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe',
+        'Program Files/Electronic Arts/EA Desktop/EA Desktop/EADesktop.exe',
+        'Program Files (x86)/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe'
+      ]
+    }
+  },
+  {
+    id: 'ubisoft-connect',
+    kind: 'launcher',
+    title: 'Ubisoft Connect',
+    descriptionKey: 'sideload.presets.ubisoft-connect.description',
+    noteKey: 'sideload.presets.ubisoft-connect.note',
+    platforms: ALL_DESKTOP_PLATFORMS,
+    artwork: {
+      square: 'ubisoft-square.jpg',
+      hero: 'ubisoft-hero.jpg'
+    },
+    launcher: {
+      installer: {
+        url: 'https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe',
+        fileName: 'UbisoftConnectInstaller.exe'
+      },
+      exeCandidates: [
+        'Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe',
+        'Program Files/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe'
+      ]
+    }
+  },
+  {
+    id: 'xbox-cloud',
+    kind: 'web',
+    title: 'Xbox Cloud Gaming',
+    descriptionKey: 'sideload.presets.xbox-cloud.description',
+    noteKey: 'sideload.presets.xbox-cloud.note',
+    platforms: ALL_DESKTOP_PLATFORMS,
+    artwork: {
+      square: 'xbox-square.jpg',
+      hero: 'xbox-hero.jpg'
+    },
+    web: {
+      url: 'https://www.xbox.com/play',
+      userAgent: CHROME_USER_AGENT,
+      launchFullScreen: true
+    }
+  }
+]
+
+export function getSideloadPreset(
+  presetId: string | undefined
+): SideloadPreset | undefined {
+  if (!presetId) {
+    return undefined
+  }
+  return SIDELOAD_PRESETS.find((preset) => preset.id === presetId)
+}
+
+/**
+ * Stable app name so that re-applying a preset updates the existing entry
+ * (and reuses its Wine prefix) instead of adding a duplicate.
+ */
+export function getSideloadPresetAppName(preset: SideloadPreset): string {
+  return `preset-${preset.id}`
+}
+
+export function getSideloadPresetPlatform(
+  preset: SideloadPreset
+): InstallPlatform {
+  return preset.kind === 'web' ? 'Browser' : 'Windows'
+}
+
+export function isSideloadPresetAvailableOn(
+  preset: SideloadPreset,
+  platform: SideloadPresetPlatform
+): boolean {
+  return preset.platforms.includes(platform)
+}

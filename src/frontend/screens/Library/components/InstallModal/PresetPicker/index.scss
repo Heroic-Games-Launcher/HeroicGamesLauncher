@@ -1,0 +1,125 @@
+.presetPicker {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-lg) var(--modal-padding-inline) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.presetPicker__disclaimer {
+  margin: 0;
+}
+
+.presetPicker__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.presetPicker__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-md);
+}
+
+.presetCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-sm);
+  text-align: start;
+  color: var(--text-default);
+  background: var(--panel-background, var(--background-darker));
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.presetCard:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.presetCard:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.presetCard__artWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--background-darker);
+  border-radius: var(--radius-xs);
+}
+
+.presetCard__art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.presetCard__badge {
+  position: absolute;
+  inset-block-end: var(--space-xs);
+  inset-inline-start: var(--space-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: var(--text-xs);
+  color: #fff;
+  background: rgb(0 0 0 / 60%);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(6px);
+}
+
+.presetCard__title {
+  font-family: var(--primary-font-family);
+  font-size: var(--title-sm);
+  font-weight: var(--bold);
+  line-height: var(--leading-tight);
+}
+
+.presetCard__description {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--body-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.presetPickerFooter {
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--panel-divider);
+}
+
+.presetPickerFooter__hint {
+  font-size: var(--body-sm);
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presetCard {
+    transition: none;
+  }
+
+  .presetCard:hover {
+    transform: none;
+  }
+}

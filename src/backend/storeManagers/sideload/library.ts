@@ -28,7 +28,8 @@ export default class SideloadLibraryManager implements LibraryManager {
     is_installed = true,
     description,
     customUserAgent,
-    launchFullScreen
+    launchFullScreen,
+    presetId
   }: GameInfo): void {
     const game: GameInfo = {
       runner: 'sideload',
@@ -47,7 +48,8 @@ export default class SideloadLibraryManager implements LibraryManager {
       browserUrl,
       description,
       customUserAgent,
-      launchFullScreen
+      launchFullScreen,
+      ...(presetId ? { presetId } : {})
     }
 
     if (isMac && executable?.endsWith('.app')) {

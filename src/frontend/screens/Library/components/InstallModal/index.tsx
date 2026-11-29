@@ -10,12 +10,18 @@ import {
   Runner,
   WineInstallation
 } from 'common/types'
+import {
+  getSideloadPresetPlatform,
+  type SideloadPreset,
+  type SideloadPresetPlatform
+} from 'common/sideload_presets'
 import { Modal } from 'frontend/components/UI/Modal'
 
 import './index.scss'
 
 import DownloadDialog from './DownloadDialog'
 import ImportDialog from './ImportDialog'
+import PresetPicker from './PresetPicker'
 import SideloadDialog from './SideloadDialog'
 import WineSelector from './WineSelector'
 import { Alert, SelectField } from 'frontend/components/UI'
@@ -53,6 +59,8 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const [sideloadTitle, setSideloadTitle] = useState(
     t('sideload.field.title', 'Title')
   )
+  const [preset, setPreset] = useState<SideloadPreset>()
+  const [customFlow, setCustomFlow] = useState(false)
 
   const [steamPlatforms, setSteamPlatforms] = useState<
     InstallPlatform[] | null
@@ -228,6 +236,25 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
 
   const closeModal = () => closeInstallGameModal()
 
+  const showPresetPicker =
+    isSideload && !appName && !preset && !customFlow && !isImportMode
+
+  const handlePresetSelect = (selectedPreset: SideloadPreset) => {
+    setPreset(selectedPreset)
+    setSideloadTitle(selectedPreset.title)
+    setPlatformToInstall(getSideloadPresetPlatform(selectedPreset))
+  }
+
+  const handleBackToPresets = () => {
+    setPreset(undefined)
+    setCustomFlow(false)
+    setSideloadTitle(t('sideload.field.title', 'Title'))
+    setPlatformToInstall(getDefaultplatform())
+    setWineVersion(undefined)
+    setWinePrefix('...')
+    setCrossoverBottle('')
+  }
+
   return (
     <div className="InstallModal">
       <Modal
@@ -236,7 +263,13 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
         size="lg"
         className="InstallModal__dialog"
       >
-        {isThirdPartyManagedApp ? (
+        {showPresetPicker ? (
+          <PresetPicker
+            platform={platform as SideloadPresetPlatform}
+            onSelectPreset={handlePresetSelect}
+            onCustom={() => setCustomFlow(true)}
+          />
+        ) : isThirdPartyManagedApp ? (
           <ThirdPartyDialog
             appName={appName}
             runner={runner}
@@ -331,6 +364,8 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
             appName={appName}
             crossoverBottle={crossoverBottle}
             platformSelection={platformSelection()}
+            preset={preset}
+            onBackToPresets={preset ? handleBackToPresets : undefined}
             wineSelector={
               hasWine ? (
                 <WineSelector

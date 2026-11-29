@@ -259,6 +259,8 @@ export interface GameInfo {
   dlcList?: GameMetadataInner[]
   customUserAgent?: string
   launchFullScreen?: boolean
+  /** Id of the Add Game preset this entry was created from, if any. */
+  presetId?: string
   overrides?: {
     title?: string
     art_cover?: string

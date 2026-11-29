@@ -58,9 +58,48 @@ const openNewBrowserGameWindow = async ({
       fullscreen: launchFullScreen ?? false,
       autoHideMenuBar: true,
       webPreferences: {
-        partition: `persist:${hostname}`
+        partition: `persist:${hostname}`,
+        contextIsolation: true,
+        nodeIntegration: false,
+        sandbox: true,
+        spellcheck: false
       }
     })
+
+    // Remote web apps should never be able to open arbitrary native windows or
+    // request sensitive permissions. Login popups are kept inside Electron so
+    // that the session (and therefore the login) is shared with the app.
+    browserGame.webContents.setWindowOpenHandler(({ url }) => {
+      if (!/^https?:\/\//i.test(url)) {
+        return { action: 'deny' }
+      }
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          autoHideMenuBar: true,
+          webPreferences: {
+            partition: `persist:${hostname}`,
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+          }
+        }
+      }
+    })
+
+    const allowedPermissions = new Set([
+      'fullscreen',
+      'pointerLock',
+      'clipboard-sanitized-write'
+    ])
+    browserGame.webContents.session.setPermissionRequestHandler(
+      (_contents, permission, callback) => {
+        callback(allowedPermissions.has(permission))
+      }
+    )
+    browserGame.webContents.session.setPermissionCheckHandler(
+      (_contents, permission) => allowedPermissions.has(permission)
+    )
 
     browserGame.setMenu(
       Menu.buildFromTemplate([
@@ -137,12 +176,26 @@ export async function launchGame(
   }
 
   if (browserUrl) {
-    return openNewBrowserGameWindow({
-      browserUrl,
-      abortId: appName,
-      customUserAgent,
-      launchFullScreen
+    sendGameStatusUpdate({
+      appName,
+      runner: gameInfo.runner,
+      status: 'playing'
     })
+
+    try {
+      return await openNewBrowserGameWindow({
+        browserUrl,
+        abortId: appName,
+        customUserAgent,
+        launchFullScreen
+      })
+    } finally {
+      sendGameStatusUpdate({
+        appName,
+        runner: gameInfo.runner,
+        status: 'done'
+      })
+    }
   }
 
   const gameSettings = await getAppSettings(appName)

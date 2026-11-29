@@ -312,6 +312,62 @@
         "winecrossoverbottle": "CrossOver Bottle"
     },
     "sideload": {
+        "presets": {
+            "title": "Add a game or app",
+            "subtitle": "Start from a preset, or add your own executable or web URL.",
+            "disclaimer": "Presets download the official installer straight from the vendor and run it for you. Heroic bundles no third-party software, and some installers still need your input.",
+            "badge-launcher": "Launcher",
+            "badge-web": "Web app",
+            "custom": {
+                "title": "Custom",
+                "hint": "Need something else? Add any executable, script or web URL."
+            },
+            "battlenet": {
+                "description": "Blizzard's launcher for World of Warcraft, Diablo, Overwatch and more."
+            },
+            "ea-app": {
+                "description": "Electronic Arts' launcher for EA games.",
+                "note": "The EA app needs a recent Wine version. If the installer fails, try a different Wine or Proton version in the setup step."
+            },
+            "ubisoft-connect": {
+                "description": "Ubisoft's launcher for Assassin's Creed, Far Cry and more.",
+                "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, check Heroic's wiki page for Ubisoft Connect."
+            },
+            "xbox-cloud": {
+                "description": "Stream Xbox games from the cloud in a dedicated fullscreen window.",
+                "note": "Xbox Cloud Gaming is officially supported in Edge and Chrome on Windows and macOS. On Linux, Microsoft may block streaming, and gamepad support depends on your setup."
+            },
+            "step": {
+                "setup": "Setup",
+                "setup-desc": "Wine prefix and version",
+                "install": "Installation",
+                "install-desc": "Download and run the installer",
+                "options": "Options",
+                "options-desc": "Executable and launch options"
+            },
+            "downloading": "Downloading the installer…",
+            "downloading-hint": "Heroic downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.",
+            "preparing": "Preparing the installer…",
+            "running": {
+                "title": "Complete the {{title}} installation",
+                "description": "Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Heroic can continue. You can also continue now and pick the executable manually.",
+                "waiting-log": "Waiting for installer output…"
+            },
+            "detecting": "Looking for the installed application…",
+            "done": "Executable found, you can finish the setup.",
+            "continue": "Continue anyway",
+            "retry": "Try again",
+            "check-again": "Check again",
+            "select-manually": "Select executable manually",
+            "not-found": {
+                "title": "We couldn't find the installed app",
+                "description": "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually."
+            },
+            "error": {
+                "title": "Something went wrong",
+                "description": "Heroic could not finish setting up {{title}}. You can try again or select the executable manually."
+            }
+        },
         "field": {
             "title": "Title"
         },

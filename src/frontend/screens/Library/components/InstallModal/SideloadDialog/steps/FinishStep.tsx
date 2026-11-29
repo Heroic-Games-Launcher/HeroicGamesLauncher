@@ -151,7 +151,7 @@ function ProtonShorcutsSection({
         </h5>
       )}
       <div className="proton-shortcuts">
-        {!protonShortcuts.length && (
+        {!protonShortcuts.length && !selectedExe && (
           <EmptyState
             glyph={MonitorX}
             title={t(

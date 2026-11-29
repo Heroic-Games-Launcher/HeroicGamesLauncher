@@ -332,3 +332,72 @@
     flex-shrink: 0;
   }
 }
+
+.sideloadPresetNote {
+  margin: 0 0 var(--space-md);
+}
+
+.sideloadPresetInstall {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-md);
+
+  &--running {
+    height: 100%;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--text-lg);
+    font-weight: var(--semibold);
+    color: var(--text-default);
+
+    .spinner {
+      animation: sideloadSpin 1s linear infinite;
+    }
+  }
+
+  &__hint {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  &__errorDetail {
+    display: block;
+    margin-top: var(--space-2xs);
+    font-family: var(--monospace-font-family, monospace);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    word-break: break-word;
+  }
+
+  &__log {
+    width: 100%;
+    height: 180px;
+    display: flex;
+  }
+
+  &__logPlaceholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-sm);
+    background: #1e1e1e;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+}

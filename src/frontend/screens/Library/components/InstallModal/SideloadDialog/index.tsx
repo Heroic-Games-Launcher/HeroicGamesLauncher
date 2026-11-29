@@ -2,25 +2,33 @@ import './index.scss'
 import short from 'short-uuid'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { InstallPlatform, WineInstallation, GameInfo } from 'common/types'
+import {
+  getSideloadPresetAppName,
+  type SideloadPreset
+} from 'common/sideload_presets'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
+import { Alert, Stepper, StepperStep } from 'frontend/components/UI'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
 import React, {
   useCallback,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState
 } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AvailablePlatforms } from '..'
 import fallbackImage from 'frontend/assets/heroic_card.jpg'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { Stepper, StepperStep } from 'frontend/components/UI'
 import MetadataStep from './steps/MetadataStep'
 import InstallationStep from './steps/InstallationStep'
 import FinishStep from './steps/FinishStep'
 import ImagesStep from './steps/ImagesStep'
+import PresetInstallStep, {
+  type PresetInstallPhase
+} from './steps/PresetInstallStep'
 
 type Props = {
   availablePlatforms: AvailablePlatforms
@@ -34,6 +42,8 @@ type Props = {
   appName?: string
   title: string
   setTitle: (title: string) => void
+  preset?: SideloadPreset
+  onBackToPresets?: () => void
 }
 
 type SupportedSteps = 'meta' | 'images' | 'compat' | 'install' | 'finish'
@@ -49,7 +59,9 @@ export default function SideloadDialog({
   wineSelector,
   appName,
   title,
-  setTitle
+  setTitle,
+  preset,
+  onBackToPresets
 }: Props) {
   const { t } = useTranslation('gamepage')
   const [activeStep, setActiveStep] = useState(0)
@@ -59,19 +71,27 @@ export default function SideloadDialog({
   const [launchFullScreen, setLaunchFullScreen] = useState(false)
   const [imageUrl, setImageUrl] = useState('')
   const [heroUrl, setHeroUrl] = useState('')
-  const [app_name, setApp_name] = useState(appName ?? '')
+  const [app_name, setApp_name] = useState(
+    preset ? getSideloadPresetAppName(preset) : (appName ?? '')
+  )
   const [runningSetup, setRunningSetup] = useState(false)
   const [gameInfo, setGameInfo] = useState<Partial<GameInfo>>({})
   const [addingApp, setAddingApp] = useState(false)
   const [hasSgdbKey, setHasSgdbKey] = useState(false)
+  const [presetPhase, setPresetPhase] = useState<PresetInstallPhase>('idle')
+  const [presetDownloadProgress, setPresetDownloadProgress] = useState(0)
+  const [presetError, setPresetError] = useState('')
   const editMode = Boolean(appName)
+  const presetStarted = useRef(false)
+  const presetRunId = useRef(0)
 
   const { refreshLibrary, platform } = useContext(ContextProvider)
 
   const appPlatform = gameInfo.install?.platform || platformToInstall
+  const activePresetId = preset?.id
 
   useEffect(() => {
-    window.api.steamgriddb.hasApiKey().then(setHasSgdbKey)
+    void window.api.steamgriddb.hasApiKey().then(setHasSgdbKey)
 
     if (appName) {
       void getGameInfo(appName, 'sideload').then((info) => {
@@ -109,10 +129,57 @@ export default function SideloadDialog({
         setImageUrl(art_square || '')
         setHeroUrl(art_cover && art_cover !== art_square ? art_cover : '')
       })
-    } else {
-      setApp_name(short.generate().toString())
+      return
     }
+
+    if (preset) {
+      setApp_name(getSideloadPresetAppName(preset))
+      if (preset.web) {
+        setGameUrl(preset.web.url)
+        setCustomUserAgent(preset.web.userAgent ?? '')
+        setLaunchFullScreen(preset.web.launchFullScreen ?? false)
+      }
+      return
+    }
+
+    setApp_name(short.generate().toString())
+    // Only run on mount: the dialog is remounted for every new app/preset.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  useEffect(() => {
+    if (!activePresetId || appName) {
+      return
+    }
+
+    let active = true
+    window.api
+      .getSideloadPresetArtwork(activePresetId)
+      .then(({ square, hero }) => {
+        if (!active) {
+          return
+        }
+        setImageUrl(square)
+        setHeroUrl(hero)
+      })
+      .catch(() => {})
+
+    return () => {
+      active = false
+    }
+  }, [activePresetId, appName])
+
+  useEffect(() => {
+    if (!activePresetId) {
+      return
+    }
+
+    return window.api.onPresetDownloadProgress((_, { presetId, progress }) => {
+      if (presetId === activePresetId) {
+        setPresetDownloadProgress(progress)
+      }
+    })
+  }, [activePresetId])
 
   async function handleInstall(): Promise<void> {
     setAddingApp(true)
@@ -130,10 +197,11 @@ export default function SideloadDialog({
       canRunOffline: true,
       browserUrl: gameUrl,
       customUserAgent,
-      launchFullScreen
+      launchFullScreen,
+      presetId: preset?.id
     })
 
-    if (!editMode) {
+    if (!editMode && !preset) {
       await window.api.writeConfig({
         appName: app_name,
         config: {
@@ -225,6 +293,99 @@ export default function SideloadDialog({
     return
   }
 
+  async function detectAndContinue() {
+    if (!preset) {
+      return
+    }
+
+    setPresetPhase('detecting')
+    const executable = await window.api.detectSideloadPresetExecutable(
+      preset.id
+    )
+
+    if (executable) {
+      setSelectedExe(executable)
+      setPresetPhase('done')
+      goToStep('finish')
+      return
+    }
+
+    setPresetError('not-found')
+    setPresetPhase('error')
+  }
+
+  async function startPresetInstall() {
+    if (!preset?.launcher) {
+      return
+    }
+
+    const runId = ++presetRunId.current
+    const isStale = () => presetRunId.current !== runId
+
+    setPresetError('')
+    setPresetDownloadProgress(0)
+    setPresetPhase('downloading')
+
+    try {
+      await window.api.downloadSideloadPresetInstaller(preset.id)
+      if (isStale()) {
+        return
+      }
+
+      const gameSettings = await getGameSettings(app_name, 'sideload')
+      if (!gameSettings) {
+        throw new Error('Missing game settings')
+      }
+      // Windows installers run natively, so no Wine settings are needed there.
+      await writeConfig({
+        appName: app_name,
+        config:
+          platform === 'win32'
+            ? gameSettings
+            : {
+                ...gameSettings,
+                winePrefix,
+                wineVersion: wineVersion || gameSettings.wineVersion,
+                wineCrossoverBottle: crossoverBottle
+              }
+      })
+      if (isStale()) {
+        return
+      }
+
+      setPresetPhase('running')
+      const result = await window.api.runSideloadPresetInstaller(preset.id)
+      if (isStale()) {
+        return
+      }
+      if (result.status === 'error') {
+        throw new Error(result.error ?? 'installer-failed')
+      }
+
+      await detectAndContinue()
+    } catch (error) {
+      if (isStale()) {
+        return
+      }
+      setPresetError(String(error))
+      setPresetPhase('error')
+    }
+  }
+
+  function handlePresetContinue() {
+    presetRunId.current++
+    void detectAndContinue()
+  }
+
+  function handlePresetRetry() {
+    presetStarted.current = true
+    void startPresetInstall()
+  }
+
+  function handleSelectExecutableManually() {
+    goToStep('finish')
+  }
+
   function platformIcon() {
     const platformIcon = availablePlatforms.filter(
       (p) => p.name === appPlatform.replace('Mac', 'macOS')
@@ -263,17 +424,78 @@ export default function SideloadDialog({
     }
   }
 
+  const presetStepInfo: Record<SupportedSteps, StepperStep> = {
+    ...stepInfo,
+    compat: {
+      title: t('sideload.presets.step.setup', 'Setup'),
+      description: t(
+        'sideload.presets.step.setup-desc',
+        'Wine prefix and version'
+      )
+    },
+    install: {
+      title: t('sideload.presets.step.install', 'Installation'),
+      description: t(
+        'sideload.presets.step.install-desc',
+        'Download and run the installer'
+      )
+    },
+    finish: {
+      title: t('sideload.presets.step.options', 'Options'),
+      description: t(
+        'sideload.presets.step.options-desc',
+        'Executable and launch options'
+      )
+    }
+  }
+
   const flowSteps: SupportedSteps[] = useMemo(() => {
+    if (preset) {
+      const steps: SupportedSteps[] = []
+      if (preset.kind === 'launcher' && platform !== 'win32') {
+        steps.push('compat')
+      }
+      if (preset.kind === 'launcher') {
+        steps.push('install')
+      }
+      steps.push('finish')
+      return steps
+    }
+
     const steps: SupportedSteps[] = ['meta', 'images']
     if (!editMode && shouldShowRunExe) {
       steps.push('compat', 'install')
     }
     steps.push('finish')
     return steps
-  }, [shouldShowRunExe])
+  }, [preset, platform, editMode, shouldShowRunExe])
+
+  useEffect(() => {
+    if (!preset?.launcher) {
+      return
+    }
+    if (flowSteps[activeStep] !== 'install') {
+      return
+    }
+    if (presetStarted.current) {
+      return
+    }
+    presetStarted.current = true
+    void startPresetInstall()
+    // startPresetInstall reads the current prefix/Wine state. It is guarded by
+    // presetStarted, so re-running this effect does not restart the installer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeStep, flowSteps, preset])
 
   const numberOfSteps = flowSteps.length
   const lastStepIndex = numberOfSteps - 1
+
+  function goToStep(step: SupportedSteps) {
+    const index = flowSteps.indexOf(step)
+    if (index !== -1) {
+      setActiveStep(index)
+    }
+  }
 
   function handlePreviousStepClick() {
     setActiveStep(Math.max(activeStep - 1, 0))
@@ -281,7 +503,7 @@ export default function SideloadDialog({
 
   function handleNextStepClick() {
     if (activeStep === lastStepIndex) {
-      handleInstall()
+      void handleInstall()
       return
     }
     setActiveStep(Math.min(activeStep + 1, lastStepIndex))
@@ -312,6 +534,21 @@ export default function SideloadDialog({
       case 'compat':
         return <div className="sideloadCompatForm">{wineSelector}</div>
       case 'install':
+        if (preset?.launcher) {
+          return (
+            <PresetInstallStep
+              appName={app_name}
+              presetTitle={preset.title}
+              phase={presetPhase}
+              downloadProgress={presetDownloadProgress}
+              error={presetError}
+              onContinue={handlePresetContinue}
+              onRetry={handlePresetRetry}
+              onCheckAgain={() => void detectAndContinue()}
+              onSelectManually={handleSelectExecutableManually}
+            />
+          )
+        }
         return (
           <InstallationStep
             appName={app_name}
@@ -324,29 +561,39 @@ export default function SideloadDialog({
         )
       case 'finish':
         return (
-          <FinishStep
-            appPlatform={appPlatform}
-            gameUrl={gameUrl}
-            setGameUrl={setGameUrl}
-            customUserAgent={customUserAgent}
-            setCustomUserAgent={setCustomUserAgent}
-            launchFullScreen={launchFullScreen}
-            setLaunchFullScreen={setLaunchFullScreen}
-            winePrefix={winePrefix}
-            wineVersion={wineVersion}
-            selectedExe={selectedExe}
-            setSelectedExe={setSelectedExe}
-            fileFilters={fileFilters}
-          />
+          <>
+            {preset?.noteKey && (
+              <Alert variant="info" className="sideloadPresetNote">
+                {t(preset.noteKey, '')}
+              </Alert>
+            )}
+            <FinishStep
+              appPlatform={appPlatform}
+              gameUrl={gameUrl}
+              setGameUrl={setGameUrl}
+              customUserAgent={customUserAgent}
+              setCustomUserAgent={setCustomUserAgent}
+              launchFullScreen={launchFullScreen}
+              setLaunchFullScreen={setLaunchFullScreen}
+              winePrefix={winePrefix}
+              wineVersion={wineVersion}
+              selectedExe={selectedExe}
+              setSelectedExe={setSelectedExe}
+              fileFilters={fileFilters}
+            />
+          </>
         )
     }
   }
 
   const showNextButton = useMemo(() => {
     const step = flowSteps[activeStep]
-    if (step === 'install') return false
+    if (step === 'install') {
+      // When the executable was already detected, allow going back to Options.
+      return preset?.kind === 'launcher' && presetPhase === 'done'
+    }
     return true
-  }, [flowSteps, activeStep])
+  }, [flowSteps, activeStep, preset, presetPhase])
 
   const noAppEntryPoint =
     (appPlatform !== 'Browser' && !selectedExe) ||
@@ -354,14 +601,31 @@ export default function SideloadDialog({
 
   const lastStep = lastStepIndex === activeStep
 
+  const presetBusy =
+    preset?.kind === 'launcher' &&
+    (presetPhase === 'downloading' ||
+      presetPhase === 'running' ||
+      presetPhase === 'detecting')
+
+  const presetInstallStep =
+    preset?.kind === 'launcher' && flowSteps[activeStep] === 'install'
+
+  const canReturnToPresets = Boolean(
+    preset && onBackToPresets && activeStep === 0
+  )
+
   return (
     <>
       <ModalContent className="sideloadDialog">
-        <Stepper
-          className="sideloadStepper"
-          activeStep={activeStep}
-          steps={flowSteps.map((step) => stepInfo[step])}
-        />
+        {flowSteps.length > 1 && (
+          <Stepper
+            className="sideloadStepper"
+            activeStep={activeStep}
+            steps={flowSteps.map((step) =>
+              preset ? presetStepInfo[step] : stepInfo[step]
+            )}
+          />
+        )}
         <div className="stepContentRenderer">
           {renderDialogContent(flowSteps[activeStep])}
         </div>
@@ -374,8 +638,20 @@ export default function SideloadDialog({
         <div className="sideloadFooterButtons">
           <Button
             variant="ghost"
-            onClick={handlePreviousStepClick}
-            disabled={addingApp || runningSetup || activeStep === 0}
+            onClick={() => {
+              if (canReturnToPresets && onBackToPresets) {
+                onBackToPresets()
+                return
+              }
+              handlePreviousStepClick()
+            }}
+            disabled={
+              addingApp ||
+              runningSetup ||
+              presetBusy ||
+              presetInstallStep ||
+              (activeStep === 0 && !canReturnToPresets)
+            }
           >
             {t('button.back', 'Back')}
           </Button>
@@ -384,7 +660,10 @@ export default function SideloadDialog({
               variant="primary"
               onClick={handleNextStepClick}
               disabled={
-                (lastStep && noAppEntryPoint) || addingApp || runningSetup
+                (lastStep && noAppEntryPoint) ||
+                addingApp ||
+                runningSetup ||
+                presetBusy
               }
             >
               {lastStep
