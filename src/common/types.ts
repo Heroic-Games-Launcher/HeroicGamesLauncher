@@ -491,6 +491,7 @@ export interface InstallArgs {
   branch?: string
   build?: string
   dependencies?: string[]
+  zoomFileIds?: string[]
 }
 
 export interface InstallParams extends InstallArgs {

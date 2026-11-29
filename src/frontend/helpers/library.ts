@@ -30,6 +30,7 @@ type InstallArgs = {
   installLanguage?: string
   build?: string
   branch?: string
+  zoomFileIds?: string[]
 }
 
 async function install({
@@ -46,6 +47,7 @@ async function install({
   platformToInstall = 'Windows',
   build,
   branch,
+  zoomFileIds,
   showDialogModal
 }: InstallArgs) {
   if (!installPath) {
@@ -96,7 +98,8 @@ async function install({
     platformToInstall,
     gameInfo,
     build,
-    branch
+    branch,
+    zoomFileIds
   })
 }
 

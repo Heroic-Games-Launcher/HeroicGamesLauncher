@@ -2,7 +2,6 @@ import { GameConfig } from '../../game_config'
 import {
   errorHandler,
   getFileSize,
-  parseSize,
   spawnAsync,
   sendGameStatusUpdate,
   sendProgressUpdate,
@@ -51,10 +50,12 @@ import {
 } from '../../shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
-import { ZoomInstallPlatform, ZoomDownloadFile } from 'common/types/zoom'
+import { ZoomInstallPlatform } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
-import { linuxInstallerPath, resolveStartScript } from './install'
+import { findStartScript, linuxInstallerPath } from './install'
 import { missingInstallersError } from './errors'
+import { resolveZoomInstallSelection } from './selection'
+import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
 import { stoppedGameStatus, stopNeedsWineShutdown } from './stop'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
@@ -222,7 +223,8 @@ export default class ZoomGame implements Game {
   async install({
     path,
     platformToInstall,
-    installLanguage
+    installLanguage,
+    zoomFileIds
   }: InstallArgs): Promise<{
     status: 'done' | 'error' | 'abort'
     error?: string
@@ -243,61 +245,70 @@ export default class ZoomGame implements Game {
       platformToInstall.toLowerCase() as ZoomInstallPlatform
     let finalInstallPlatform = installPlatform
 
-    // Fetch installer URL
-    let installers: ZoomDownloadFile[]
+    let files: ZoomFileGroups
     try {
-      installers = await libraryManagerMap['zoom'].getInstallers(
-        installPlatform,
-        this.id
-      )
+      files = await libraryManagerMap['zoom'].getFiles(this.id, installPlatform)
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error)
-      logError(
-        [`Installer lookup failed for ${this.id}:`, message],
-        LogPrefix.Zoom
-      )
+      logError([`File lookup failed for ${this.id}:`, message], LogPrefix.Zoom)
       return { status: 'error', error: message }
     }
 
-    if (installers.length === 0 || !installers[0].url) {
+    if (!files.game.length && !files.extras.length) {
       const error = missingInstallersError(installPlatform)
       logError(`${error} (${this.id})`, LogPrefix.Zoom)
       return { status: 'error', error }
     }
 
+    const selectionResult = resolveZoomInstallSelection(
+      files,
+      zoomFileIds,
+      t(
+        'zoom.collections.selectOne',
+        'Select at least one game file to continue.'
+      )
+    )
+    if ('error' in selectionResult) {
+      logError(`${selectionResult.error} (${this.id})`, LogPrefix.Zoom)
+      return { status: 'error', error: selectionResult.error }
+    }
+
+    const { selection, ids: selectedFileIds } = selectionResult
+    const selectedFiles = [...selection.game, ...selection.extras]
+
     const installPath = join(path, gameInfo.folder_name)
     const downloadRoot = join(path, '.zoom-download')
     const infFilePath = join(downloadRoot, 'zoom_installer.inf')
 
-    const totalSize = installers
-      .map((file) => parseSize(file.size))
-      .reduce((acc, num) => acc + num, 0)
+    const totalSize = zoomFilesBytes(selectedFiles)
     let downloaded = 0
 
-    for (const file of installers) {
+    for (const file of selectedFiles) {
       const downloadPath = join(downloadRoot, file.filename)
       let fileDownloaded = 0
 
       // Create game directory
       fs.mkdirSync(downloadRoot, { recursive: true })
 
-      // Download the installer
-      logInfo(
-        `Downloading installer from ${file.url} to ${downloadPath}`,
-        LogPrefix.Zoom
-      )
+      // Download the file
+      logInfo(`Downloading ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
       if (!existsSync(downloadPath)) {
         try {
-          const response = await axios.get(file.url!, {
+          const url =
+            file.url ||
+            (await libraryManagerMap['zoom'].getDownloadUrl(file.id))
+          const response = await axios.get(url, {
             responseType: 'stream',
             onDownloadProgress: (progressEvent: AxiosProgressEvent) => {
               let percent: undefined | number
               if (progressEvent.bytes) {
                 fileDownloaded = fileDownloaded + progressEvent.bytes
-                percent = Math.round(
-                  ((downloaded + fileDownloaded) * 100) / totalSize
-                )
+                percent = totalSize
+                  ? Math.round(
+                      ((downloaded + fileDownloaded) * 100) / totalSize
+                    )
+                  : 0
               }
 
               this.onInstallOrUpdateOutput(
@@ -309,75 +320,65 @@ export default class ZoomGame implements Game {
           })
 
           await pipeline(response.data, createWriteStream(downloadPath)) // Use pipeline for robust stream handling
-          logInfo(`Installer downloaded to ${downloadPath}`, LogPrefix.Zoom)
+          logInfo(`Downloaded ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
-          downloaded = downloaded + parseSize(file.size)
+          downloaded = downloaded + file.total_size
         } catch (error) {
-          logError(['Failed to download installer:', error], LogPrefix.Zoom)
+          logError(['Failed to download file:', error], LogPrefix.Zoom)
           return {
             status: 'error',
-            error: `Failed to download installer: ${error}`
+            error: `Failed to download ${file.name}: ${error}`
           }
         }
       } else {
+        downloaded = downloaded + file.total_size
         logDebug(`File already exists ${downloadPath}, skipping`)
       }
     }
 
-    // Execute the installer
-    let installResult: ExecResult
+    // Execute the selected game files in the order the API lists them
+    let installResult: ExecResult = { stdout: '', stderr: '' }
     let confFilesBefore: string[] = []
     let executable: string = ''
 
     if (installPlatform === 'linux') {
-      const downloadPath = linuxInstallerPath(
-        downloadRoot,
-        installers[0].filename
-      )
+      for (const file of selection.game) {
+        const downloadPath = linuxInstallerPath(downloadRoot, file.filename)
 
-      if (downloadPath.endsWith('.tar.xz')) {
-        logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
-        installResult = await spawnAsync('tar', [
-          '-xf',
-          downloadPath,
-          '-C',
-          installPath
-        ])
-        let gamePath = installPath
-        const files = await fs.promises.readdir(installPath)
-        const gameDir = files.find((f) =>
-          fs.statSync(join(installPath, f)).isDirectory()
-        )
-        if (gameDir) {
-          gamePath = join(installPath, gameDir)
+        if (downloadPath.endsWith('.tar.xz')) {
+          logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
+          installResult = await spawnAsync('tar', [
+            '-xf',
+            downloadPath,
+            '-C',
+            installPath
+          ])
+          if (installResult.error) {
+            break
+          }
+
+          const exe = findStartScript(installPath)
+          if (!exe) {
+            const error = `Could not find start.sh after extracting ${downloadPath}`
+            logError(error, LogPrefix.Zoom)
+            return { status: 'error', error }
+          }
+
+          executable = exe
+          await fs.promises.chmod(executable, '755')
+        } else {
+          executable = downloadPath
+          await fs.promises.chmod(executable, '755')
+          installResult = await spawnAsync(executable, [], {
+            cwd: installPath
+          })
+          if (installResult.error) {
+            break
+          }
         }
-
-        const exe = resolveStartScript(gamePath)
-        if (!exe) {
-          const error = `Could not find start.sh after extracting ${downloadPath}`
-          logError(error, LogPrefix.Zoom)
-          return { status: 'error', error }
-        }
-
-        executable = exe
-        await fs.promises.chmod(executable, '755')
-      } else {
-        executable = downloadPath
-        await fs.promises.chmod(executable, '755')
-        installResult = await spawnAsync(executable, [], {
-          cwd: installPath
-        })
       }
     } else {
       // windows
-
-      // Determine executable based on platform (similar to zoom.py's AUTO_ELF_EXE, AUTO_WIN32_EXE)
-      // eslint-disable-next-line @typescript-eslint/no-non-null-asserted-optional-chain
-      executable = installers.find((file) =>
-        file.filename.endsWith('.exe')
-      )?.filename!
-
-      logInfo(`Executing installer: ${executable}`, LogPrefix.Zoom)
 
       const gameSettings = await this.getSettings()
       await writeFile(
@@ -392,25 +393,38 @@ export default class ZoomGame implements Game {
         fs.mkdirSync(installPath, { recursive: true })
       }
 
-      installResult = await runWineCommand({
-        commandParts: [
-          join(downloadRoot, executable),
-          '/NORESTART',
-          '/NOICONS',
-          '/SP-',
-          `/DIR=Z:${installPath.replaceAll('/', '\\')}`,
-          `/LOADINF=Z:${infFilePath.replaceAll('/', '\\')}`,
-          '/LOG=C:\\zoom_installer.log'
-        ],
-        gameSettings,
-        gameInstallPath: path,
-        wait: true,
-        options: {
-          logMessagePrefix: `Installing ${this.id}`,
-          logWriters: [await createGameLogWriter(this.id, 'zoom', 'install')],
-          abortId: this.id
+      for (const file of selection.game) {
+        if (!file.filename.endsWith('.exe')) {
+          continue
         }
-      })
+
+        const installerPath = join(downloadRoot, file.filename)
+        logInfo(`Executing installer: ${installerPath}`, LogPrefix.Zoom)
+
+        installResult = await runWineCommand({
+          commandParts: [
+            installerPath,
+            '/NORESTART',
+            '/NOICONS',
+            '/SP-',
+            `/DIR=Z:${installPath.replaceAll('/', '\\')}`,
+            `/LOADINF=Z:${infFilePath.replaceAll('/', '\\')}`,
+            '/LOG=C:\\zoom_installer.log'
+          ],
+          gameSettings,
+          gameInstallPath: path,
+          wait: true,
+          options: {
+            logMessagePrefix: `Installing ${this.id}`,
+            logWriters: [await createGameLogWriter(this.id, 'zoom', 'install')],
+            abortId: this.id
+          }
+        })
+
+        if (installResult.error) {
+          break
+        }
+      }
     }
 
     if (installResult.error) {
@@ -525,6 +539,26 @@ export default class ZoomGame implements Game {
     } else {
       finalExecutable = executable
     }
+
+    // Extras are not installers: keep them next to the game files
+    if (selection.extras.length) {
+      const extrasDir = join(installPath, 'extras')
+      await fs.promises.mkdir(extrasDir, { recursive: true })
+
+      for (const extra of selection.extras) {
+        const source = join(downloadRoot, extra.filename)
+        if (existsSync(source)) {
+          await fs.promises.copyFile(source, join(extrasDir, extra.filename))
+        }
+      }
+    }
+
+    libraryManagerMap['zoom'].saveInstalledFileIds(
+      this.id,
+      installPlatform,
+      selectedFileIds
+    )
+
     await rm(downloadRoot, { recursive: true, force: true })
     if (!finalExecutable) {
       logError(['Could not find executable for', this.id], LogPrefix.Zoom)

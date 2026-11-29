@@ -628,7 +628,23 @@
         "show_support_offline_only": "Show offline-supported only",
         "show_third_party_managed_only": "Show third-party managed only",
         "show_updates_only": "Show games with updates only",
-        "stores": "Stores",
+        "zoom": {
+        "collections": {
+            "description": "This product includes more than one file. Pick what you want to install.",
+            "extrasGroup": "Extras",
+            "extrasSummary": "{{count}} files · {{size}}",
+            "changePlatform": "Change platform",
+            "selectedTotal": "Selected: {{size}}",
+            "gameGroup": "Game files",
+            "noBuild": "No game files are available for this platform.",
+            "noBuildHint": "Choose another platform to see its files.",
+            "noFiles": "This product has no files to install.",
+            "selectOne": "Select at least one game file to continue.",
+            "title": "Select files to install"
+        },
+        "libraryBanner": "Zoom Platform is no longer experimental. Its games now appear in your library. You can hide the store with the library filters."
+    },
+    "stores": "Stores",
         "uncategorized": "Uncategorized"
     },
     "help": {

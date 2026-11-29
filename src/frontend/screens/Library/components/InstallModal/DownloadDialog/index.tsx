@@ -19,6 +19,13 @@ import {
   DLCInfo as LegendaryDLCInfo
 } from 'common/types/legendary'
 import { BuildItem, DLCInfo as GOGDLCInfo } from 'common/types/gog'
+import { ZoomInstallInfo } from 'common/types/zoom'
+import {
+  hasSelectedGameFile,
+  shouldShowZoomCollections,
+  ZoomFileGroups,
+  zoomSelectionDefaults
+} from 'common/zoomFiles'
 import { PathSelectionBox, ToggleSwitch } from 'frontend/components/UI'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import {
@@ -54,6 +61,7 @@ import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
 import BranchSelector from './BranchSelector'
+import ZoomCollections from './ZoomCollections'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Props {
@@ -155,6 +163,29 @@ export default function DownloadDialog({
     {}
   )
   const [gettingInstallInfo, setGettingInstallInfo] = useState(false)
+
+  const isZoom = runner === 'zoom'
+  const [zoomFiles, setZoomFiles] = useState<ZoomFileGroups>({
+    game: [],
+    extras: []
+  })
+  const [selectedZoomFiles, setSelectedZoomFiles] = useState<string[]>([])
+
+  function focusPlatformPicker() {
+    const picker = document.getElementById('platformPick')
+    if (!picker) return
+
+    picker.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    picker.focus()
+  }
+
+  const handleZoomFileToggle = useCallback((fileId: string) => {
+    setSelectedZoomFiles((current) =>
+      current.includes(fileId)
+        ? current.filter((id) => id !== fileId)
+        : [...current, fileId]
+    )
+  }, [])
 
   const installFolder = gameStatus?.folder || installPath
 
@@ -271,6 +302,10 @@ export default function DownloadDialog({
   async function handleInstall(path?: string, ignoreAnticheat = false) {
     if (!wineSelectionValid) return
 
+    if (isZoom && !hasSelectedGameFile(zoomFiles, selectedZoomFiles)) {
+      return
+    }
+
     if (
       anticheatInfo &&
       ['Denied', 'Broken', 'Unknown'].includes(anticheatInfo.status)
@@ -313,6 +348,7 @@ export default function DownloadDialog({
       platformToInstall,
       build: selectedBuild,
       branch,
+      zoomFileIds: selectedZoomFiles,
       showDialogModal: () => backdropClick()
     })
   }
@@ -359,7 +395,7 @@ export default function DownloadDialog({
           return
         }
 
-        if (noContent) {
+        if (noContent && !isZoom) {
           showDialogModal({
             showDialog: true,
             title: t(
@@ -379,6 +415,15 @@ export default function DownloadDialog({
           })
           backdropClick()
           return
+        }
+
+        if (isZoom) {
+          const zoomInfo = gameInstallInfo as ZoomInstallInfo | null
+          const files = zoomInfo?.files ?? { game: [], extras: [] }
+          setZoomFiles(files)
+          setSelectedZoomFiles(
+            zoomSelectionDefaults(files, zoomInfo?.installedFileIds)
+          )
         }
 
         setGameInstallInfo(gameInstallInfo)
@@ -478,6 +523,7 @@ export default function DownloadDialog({
   }, [
     appName,
     i18n.languages,
+    isZoom,
     platformToInstall,
     selectedBuild,
     branch,
@@ -648,12 +694,18 @@ export default function DownloadDialog({
     return t('button.no-path-selected', 'No path selected')
   }
 
-  const readyToInstall =
-    installPath &&
-    !!diskSize &&
-    !gettingInstallInfo &&
-    validFlatpakPath &&
-    wineSelectionValid
+  const zoomGameSelected = hasSelectedGameFile(zoomFiles, selectedZoomFiles)
+  const readyToInstall = isZoom
+    ? !!installPath &&
+      !gettingInstallInfo &&
+      validFlatpakPath &&
+      zoomGameSelected &&
+      wineSelectionValid
+    : installPath &&
+      !!diskSize &&
+      !gettingInstallInfo &&
+      validFlatpakPath &&
+      wineSelectionValid
 
   const showDlcSelector =
     ['legendary', 'gog'].includes(runner) && DLCList && DLCList?.length > 0
@@ -830,6 +882,16 @@ export default function DownloadDialog({
               setSelectedBuild={setSelectedBuild}
             />
           </div>
+        )}
+        {isZoom && shouldShowZoomCollections(zoomFiles) && (
+          <ZoomCollections
+            files={zoomFiles}
+            selectedIds={selectedZoomFiles}
+            onToggle={handleZoomFileToggle}
+            onChangePlatform={
+              availablePlatforms.length > 1 ? focusPlatformPicker : undefined
+            }
+          />
         )}
         {(haveDLCs || haveSDL) && (
           <div className="InstallModal__sectionHeader">

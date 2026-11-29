@@ -23,7 +23,8 @@ import CacheStore from '../../cache'
 import {
   libraryStore,
   installedGamesStore,
-  installInfoStore
+  installInfoStore,
+  configStore
 } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { apiUrl, tokenPath, zoomConfigPath } from './constants'
@@ -223,23 +224,26 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
 
     try {
-      const filesRequest = await ZoomUser.makeRequest<ZoomFilesResponse>(
-        `${apiUrl}/li/game/${appName}/files`
-      )
-      const files =
-        filesRequest[installPlatform as keyof ZoomFilesResponse] || []
+      const files = await this.getFiles(appName, installPlatform)
 
-      if (files.length === 0) {
+      if (!files.game.length) {
         logWarning(
-          `No installer files found for ${appName} on platform ${installPlatform}`,
+          `No game files found for ${appName} on platform ${installPlatform}`,
           LogPrefix.Zoom
         )
-        return
       }
 
-      const sizeInBytes = files
-        .map((file) => parseSize(file.size))
+      // Only game files count towards the size of the installation, extras
+      // are optional bonus content.
+      const sizeInBytes = files.game
+        .map((file) => file.total_size)
         .reduce((acc, num) => acc + num, 0)
+
+      const knownIds = new Set(
+        [...files.game, ...files.extras].map((file) => file.id)
+      )
+      const storedIds = this.getInstalledFileIds(appName, installPlatform)
+
       const info: ZoomInstallInfo = {
         game: {
           app_name: appName,
@@ -260,7 +264,9 @@ export default class ZoomLibraryManager implements LibraryManager {
           perLangSize: {
             '*': { download_size: sizeInBytes, disk_size: sizeInBytes }
           }
-        }
+        },
+        files,
+        installedFileIds: storedIds?.filter((id) => knownIds.has(id))
       }
       installInfoStore.set(appName, info)
       return info
@@ -268,6 +274,19 @@ export default class ZoomLibraryManager implements LibraryManager {
       logError(['Error fetching Zoom install info:', error], LogPrefix.Zoom)
       return
     }
+  }
+
+  getInstalledFileIds(appName: string, platform: string): string[] | undefined {
+    return configStore.get('installedFileIds', {})[appName]?.[platform]
+  }
+
+  saveInstalledFileIds(appName: string, platform: string, ids: string[]) {
+    const stored = configStore.get('installedFileIds', {})
+
+    configStore.set('installedFileIds', {
+      ...stored,
+      [appName]: { ...stored[appName], [platform]: ids }
+    })
   }
 
   refreshInstalled() {
@@ -319,62 +338,67 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
   }
 
-  async getInstallers(
-    platform: string,
-    appName: string
-  ): Promise<ZoomDownloadFile[]> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform) {
-      logWarning(
-        `Zoom platform is disabled, not fetching installers for ${appName}`,
-        LogPrefix.Zoom
-      )
-      return []
-    }
-
+  // Game files for the platform plus every optional extra
+  async getFiles(
+    appName: string,
+    platform: string
+  ): Promise<{ game: ZoomDownloadFile[]; extras: ZoomDownloadFile[] }> {
     const endpoint = `${apiUrl}/li/game/${appName}/files`
 
     logDebug(
-      `Fetching installers for ${appName} on platform ${platform}`,
+      `Fetching files for ${appName} on platform ${platform}`,
       LogPrefix.Zoom
     )
     try {
       const filesRequest: ZoomFilesResponse =
         await ZoomUser.makeRequest(endpoint)
-      const files = filesRequest[platform as keyof ZoomFilesResponse] || []
 
-      if (files.length === 0) {
-        logWarning(
-          `No installer files found for ${appName} on platform ${platform} (${endpoint})`,
-          LogPrefix.Zoom
-        )
-        return []
+      const toDownloadFile = (file: ZoomDownloadFile): ZoomDownloadFile => ({
+        url: file.url,
+        filename: file.name,
+        total_size: parseSize(file.size),
+        id: file.id,
+        name: file.name,
+        size: file.size
+      })
+
+      return {
+        game: (filesRequest[platform as keyof ZoomFilesResponse] || []).map(
+          toDownloadFile
+        ),
+        extras: [
+          ...(filesRequest.manual || []),
+          ...(filesRequest.misc || []),
+          ...(filesRequest.soundtrack || [])
+        ].map(toDownloadFile)
       }
-
-      const returnValue = []
-      for (const file of files) {
-        const downloadRequest = await ZoomUser.makeRequest<{ url: string }>(
-          `${apiUrl}/li/download/${file.id}`
-        )
-
-        returnValue.push({
-          url: downloadRequest.url,
-          filename: file.name,
-          total_size: parseSize(file.size),
-          id: file.id,
-          name: file.name,
-          size: file.size
-        })
-      }
-      return returnValue
     } catch (error) {
       const status = isAxiosError(error) ? error.response?.status : undefined
       logError(
         [
-          `Zoom installer lookup failed for ${appName} on ${platform}`,
+          `Zoom file lookup failed for ${appName} on ${platform}`,
           endpoint,
           `status=${status ?? 'unknown'}`,
           error
         ],
+        LogPrefix.Zoom
+      )
+      throw new Error(installerLookupError(status))
+    }
+  }
+
+  async getDownloadUrl(fileId: string): Promise<string> {
+    const endpoint = `${apiUrl}/li/download/${fileId}`
+
+    try {
+      const downloadRequest = await ZoomUser.makeRequest<{ url: string }>(
+        endpoint
+      )
+      return downloadRequest.url
+    } catch (error) {
+      const status = isAxiosError(error) ? error.response?.status : undefined
+      logError(
+        [`Zoom download link failed for ${fileId}`, endpoint, status, error],
         LogPrefix.Zoom
       )
       throw new Error(installerLookupError(status))
