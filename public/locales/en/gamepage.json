@@ -371,7 +371,6 @@
         "recommended": "Recommended"
     },
     "status": {
-        "beta": "Beta",
         "delisted": "Delisted",
         "downloading": "Downloading",
         "extracting": "Extracting",

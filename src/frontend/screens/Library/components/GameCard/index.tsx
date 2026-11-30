@@ -520,16 +520,12 @@ const GameCard = ({
             >
               {label}
             </Badge>
-          ) : gameInfo.storeStatus ? (
-            <Badge variant="warning" onOverlay className="gameCardStatus">
-              {gameInfo.storeStatus === 'removed'
-                ? t('status.removed', 'Removed')
-                : t('status.delisted', 'Delisted')}
-            </Badge>
           ) : (
-            gameInfo.isBeta && (
-              <Badge variant="info" onOverlay className="gameCardStatus">
-                {t('status.beta', 'Beta')}
+            gameInfo.storeStatus && (
+              <Badge variant="warning" onOverlay className="gameCardStatus">
+                {gameInfo.storeStatus === 'removed'
+                  ? t('status.removed', 'Removed')
+                  : t('status.delisted', 'Delisted')}
               </Badge>
             )
           )}
