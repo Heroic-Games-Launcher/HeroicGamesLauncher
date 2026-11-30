@@ -158,6 +158,7 @@ export function AppErrorScreen({
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
 
   const [heroicVersion, setHeroicVersion] = useState('')
+  const [versionSettled, setVersionSettled] = useState(false)
   const [busy, setBusy] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -183,6 +184,9 @@ export function AppErrorScreen({
       })
       .catch(() => {
         // The version is a nice-to-have, never block the screen on it
+      })
+      .finally(() => {
+        if (!cancelled) setVersionSettled(true)
       })
 
     return () => {
@@ -223,7 +227,7 @@ export function AppErrorScreen({
   // so guard against logging once per version update.
   const hasLoggedCrash = useRef(false)
   useEffect(() => {
-    if (hasLoggedCrash.current) return
+    if (!versionSettled || hasLoggedCrash.current) return
     hasLoggedCrash.current = true
 
     try {
@@ -241,7 +245,7 @@ export function AppErrorScreen({
     } catch {
       // The error boundary must never throw while reporting an error
     }
-  }, [route, heroicVersion, errorInfo])
+  }, [route, heroicVersion, errorInfo, versionSettled])
 
   const platform = useMemo(
     () =>
@@ -504,8 +508,10 @@ export function AppErrorScreen({
           <Button
             variant="secondary"
             icon={<Icon glyph={Copy} size="sm" />}
-            onClick={handleCopyReport}
-            disabled={busy}
+            onClick={() => {
+              if (!busy) void handleCopyReport()
+            }}
+            aria-disabled={busy}
           >
             {busy
               ? t('error.preparing-report', 'Preparing…')

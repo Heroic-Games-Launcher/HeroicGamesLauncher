@@ -10,6 +10,7 @@
   flex: 1;
   min-height: 100%;
   padding: var(--space-xl-fixed);
+  overflow-y: auto;
   container-type: inline-size;
 }
 
@@ -166,6 +167,11 @@
 
 .AppError__actions .Button {
   max-width: 100%;
+}
+
+.AppError__actions .Button[aria-disabled='true'] {
+  opacity: 0.65;
+  cursor: progress;
 }
 
 .AppError__actions .Button__label {
