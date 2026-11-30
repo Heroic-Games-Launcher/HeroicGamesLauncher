@@ -417,7 +417,7 @@
     "store_status_warning": {
         "agree": "I Agree",
         "cancel": "Cancel",
-        "delisted": "{{title}} is no longer sold on Steam.\n\nIt should still run, but it may not get updates anymore.",
+        "delisted": "{{title}} has been delisted from Steam.\n\nIt should still run, but it may not get updates anymore.",
         "removed": "{{title}} has been removed from Steam.\n\nOnline features may not work, and the game itself may not run.",
         "title": "Attention"
     },

@@ -30,7 +30,7 @@ export default function StoreStatusWarning() {
         )
       : t(
           'store_status_warning.delisted',
-          '{{title}} is no longer sold on Steam.\n\nIt should still run, but it may not get updates anymore.',
+          '{{title}} has been delisted from Steam.\n\nIt should still run, but it may not get updates anymore.',
           { title: gameInfo.title }
         )
 
