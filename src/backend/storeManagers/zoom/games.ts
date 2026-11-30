@@ -495,11 +495,16 @@ export default class ZoomGame implements Game {
         // DOS/ScummVM packages ship .bat launchers (often with the game id as
         // an argument). Running the raw scummvm.exe opens the launcher instead
         // of the game, so prefer a top-level batch launcher when present.
+        // Native Windows spawns the stored executable directly, so a .bat
+        // there would only break the launch. The launcher preference is for
+        // games running through Wine.
         let launcher: string | undefined
-        try {
-          launcher = findBatchLauncher(installPath)
-        } catch (error) {
-          logError(`Error reading install dir: ${error}`, LogPrefix.Zoom)
+        if (!this.isNative()) {
+          try {
+            launcher = findBatchLauncher(installPath)
+          } catch (error) {
+            logError(`Error reading install dir: ${error}`, LogPrefix.Zoom)
+          }
         }
 
         if (launcher) {
@@ -792,6 +797,7 @@ export default class ZoomGame implements Game {
 
       let executable = gameSettings.targetExe || gameInfo.install.executable
       let batchArgs: string[] = []
+      let batchFolder: string | undefined
 
       // Installs made before the launcher preference stored scummvm.exe
       // directly; prefer the packaged .bat launcher when one exists.
@@ -810,13 +816,16 @@ export default class ZoomGame implements Game {
       }
 
       // Batch launchers contain spaces and quote their own arguments, so
-      // parse them and run the real target instead of going through cmd.
+      // parse them and run the real target instead of going through cmd. The
+      // batch folder stays the working directory, matching cmd semantics for
+      // relative paths passed by the launcher.
       if (executable.toLowerCase().endsWith('.bat')) {
+        const launcherPath = isAbsolute(executable)
+          ? executable
+          : join(gameInfo.install.install_path, executable)
+        batchFolder = dirname(launcherPath)
         try {
-          const content = await fs.promises.readFile(
-            join(gameInfo.install.install_path, executable),
-            'utf8'
-          )
+          const content = await fs.promises.readFile(launcherPath, 'utf8')
           const parsed = parseBatchLauncher(content)
           if (parsed) {
             executable = parsed.executable
@@ -826,9 +835,12 @@ export default class ZoomGame implements Game {
           logWarning(`Could not read launcher: ${error}`, LogPrefix.Zoom)
         }
       }
-      const startFolder = isAbsolute(executable)
-        ? dirname(executable)
-        : dirname(join(gameInfo.install.install_path, executable))
+      const isBatch = executable.toLowerCase().endsWith('.bat')
+      const startFolder =
+        batchFolder ??
+        (isAbsolute(executable)
+          ? dirname(executable)
+          : dirname(join(gameInfo.install.install_path, executable)))
 
       if (await isUmuSupported(gameSettings)) {
         const gameId =
@@ -839,8 +851,16 @@ export default class ZoomGame implements Game {
         }
       }
 
+      // A parsed launcher keeps its relative path so subfolders resolve; an
+      // unparsed one still has to go through cmd.
+      const executableParts = batchFolder
+        ? isBatch
+          ? ['cmd', '/c', basename(executable), ...commandParts]
+          : [executable, ...batchArgs, ...commandParts]
+        : [basename(executable), ...commandParts]
+
       const result = await runWineCommand({
-        commandParts: [basename(executable), ...batchArgs, ...commandParts],
+        commandParts: executableParts,
         gameSettings,
         gameInstallPath: gameInfo.install.install_path,
         installFolderName: gameInfo.folder_name,

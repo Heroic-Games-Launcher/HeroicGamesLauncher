@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { findBatchLauncher, parseBatchLauncher } from '../install'
@@ -30,8 +30,22 @@ describe('findBatchLauncher', () => {
     expect(findBatchLauncher(dir)).toBe('Play Game.bat')
   })
 
+  it('ignores setup and uninstall batches', () => {
+    writeFileSync(join(dir, 'setup.bat'), '')
+    writeFileSync(join(dir, 'unins000.bat'), '')
+
+    expect(findBatchLauncher(dir)).toBeUndefined()
+  })
+
   it('returns undefined when there is no batch file', () => {
     writeFileSync(join(dir, 'game.exe'), '')
+
+    expect(findBatchLauncher(dir)).toBeUndefined()
+  })
+
+  it('ignores batch files inside subfolders', () => {
+    mkdirSync(join(dir, 'ScummVM'))
+    writeFileSync(join(dir, 'ScummVM', 'Launch Game.bat'), '')
 
     expect(findBatchLauncher(dir)).toBeUndefined()
   })
@@ -65,5 +79,34 @@ describe('parseBatchLauncher', () => {
 
   it('returns undefined when there is no executable', () => {
     expect(parseBatchLauncher('echo hello')).toBeUndefined()
+  })
+
+  it('skips checks and only parses the launch line', () => {
+    const script = [
+      '@echo off',
+      'if not exist "ScummVM\\scummvm.exe" goto missing',
+      'cd /d "%~dp0"',
+      'start "" "ScummVM\\scummvm.exe" -c "game.ini" gameid',
+      'exit',
+      ':missing'
+    ].join('\r\n')
+
+    expect(parseBatchLauncher(script)).toEqual({
+      executable: 'ScummVM/scummvm.exe',
+      args: ['-c', 'game.ini', 'gameid']
+    })
+  })
+
+  it('refuses arguments with unresolved variables so cmd can run the batch', () => {
+    expect(
+      parseBatchLauncher('scummvm.exe -c "%GAME%.ini" gameid')
+    ).toBeUndefined()
+  })
+
+  it('parses a quoted executable without a start prefix', () => {
+    expect(parseBatchLauncher('"ScummVM\\scummvm.exe" --no-console')).toEqual({
+      executable: 'ScummVM/scummvm.exe',
+      args: ['--no-console']
+    })
   })
 })

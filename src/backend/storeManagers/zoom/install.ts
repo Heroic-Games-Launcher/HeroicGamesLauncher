@@ -40,38 +40,61 @@ export function findBatchLauncher(installPath: string): string | undefined {
       (entry) =>
         entry.isFile() &&
         entry.name.toLowerCase().endsWith('.bat') &&
-        !/unins/i.test(entry.name)
+        !/unins|setup|install/i.test(entry.name)
     )
     .map((entry) => entry.name)
 
   return bats.find((name) => /launch/i.test(name)) ?? bats[0]
 }
 
-export interface BatchLauncher {
+interface BatchLauncher {
   executable: string
   args: string[]
 }
 
-// Parses the simple launchers Zoom ships for DOS/ScummVM games, e.g.
-//   start .\\ScummVM\\scummvm.exe --zoom-splash=black -c "game.ini" gameid
-export function parseBatchLauncher(content: string): BatchLauncher | undefined {
-  const line = content
-    .split(/\r?\n/)
-    .find((l) => /\.exe/i.test(l) && !/^\s*(rem|::)/i.test(l))
+// Lines that inspect files or control the script, not launch the game
+const SCRIPT_CONTROL =
+  /^\s*@?(rem\b|::|echo\b|set\b|if\b|goto\b|call\b|cd\b|pushd\b|popd\b|title\b|pause\b|exit\b|copy\b|del\b|ren\b|move\b|mkdir\b|md\b)/i
 
-  if (!line) return undefined
-
-  const tokens = [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(
+function tokensOf(line: string): string[] {
+  return [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(
     (match) => match[1] ?? match[2]
   )
+}
 
-  const exeIndex = tokens.findIndex(
-    (token) => token && token.toLowerCase().endsWith('.exe')
-  )
-  if (exeIndex === -1) return undefined
+// Parses the simple launchers Zoom ships for DOS/ScummVM games, e.g.
+//   start .\\ScummVM\\scummvm.exe --zoom-splash=black -c "game.ini" gameid
+// Control-flow lines and unresolved %VARIABLES% are refused so the caller can
+// fall back to running the batch through cmd.
+export function parseBatchLauncher(content: string): BatchLauncher | undefined {
+  const lines = content.split(/\r?\n/)
 
-  const executable = tokens[exeIndex].replaceAll('\\', '/').replace(/^\.\//, '')
-  const args = tokens.slice(exeIndex + 1).filter(Boolean)
+  for (const line of lines) {
+    if (!/\.exe/i.test(line) || SCRIPT_CONTROL.test(line)) {
+      continue
+    }
 
-  return { executable, args }
+    const spawned = line
+      .replace(/^\s*@/, '')
+      .replace(/^\s*start\s+(\/wait\s+)?/i, '')
+      .replace(/^\s*""\s+/, '')
+      .replace(/^\s*"[^"]*"\s+(?=")/, '')
+
+    const tokens = tokensOf(spawned).filter(Boolean)
+    if (!tokens.length) continue
+
+    const executable = tokens[0]
+    if (!executable.toLowerCase().endsWith('.exe')) continue
+    if (/%[^%]+%/.test(executable)) continue
+
+    const args = tokens.slice(1)
+    if (args.some((arg) => /%[^%]+%/.test(arg))) continue
+
+    return {
+      executable: executable.replaceAll('\\', '/').replace(/^\.\//, ''),
+      args
+    }
+  }
+
+  return undefined
 }
