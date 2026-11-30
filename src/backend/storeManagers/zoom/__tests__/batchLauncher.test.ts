@@ -27,11 +27,22 @@ describe('findBatchLauncher', () => {
     expect(findBatchLauncher(dir)).toBe('Launch The Colony (DOS).bat')
   })
 
-  it('returns any non-uninstall batch when none is named launch', () => {
+  it('accepts play and start batches', () => {
     writeFileSync(join(dir, 'Play Game.bat'), '')
-    writeFileSync(join(dir, 'unins000.bat'), '')
 
     expect(findBatchLauncher(dir)).toBe('Play Game.bat')
+
+    rmSync(join(dir, 'Play Game.bat'))
+    writeFileSync(join(dir, 'Start Game.bat'), '')
+
+    expect(findBatchLauncher(dir)).toBe('Start Game.bat')
+  })
+
+  it('ignores batches that only configure or register the game', () => {
+    writeFileSync(join(dir, 'config.bat'), '')
+    writeFileSync(join(dir, 'register.bat'), '')
+
+    expect(findBatchLauncher(dir)).toBeUndefined()
   })
 
   it('ignores setup and uninstall batches', () => {
@@ -112,6 +123,12 @@ describe('parseBatchLauncher', () => {
       executable: 'ScummVM/scummvm.exe',
       args: ['--no-console']
     })
+  })
+
+  it('refuses drive-absolute and UNC targets so Wine runs the batch', () => {
+    expect(parseBatchLauncher('start C:\\Game\\game.exe -x')).toBeUndefined()
+    expect(parseBatchLauncher('"D:/Games/game.exe" -x')).toBeUndefined()
+    expect(parseBatchLauncher('\\\\server\\share\\game.exe -x')).toBeUndefined()
   })
 })
 

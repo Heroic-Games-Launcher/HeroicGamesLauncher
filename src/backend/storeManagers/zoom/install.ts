@@ -32,10 +32,12 @@ export function findStartScript(installPath: string): string | undefined {
 
 // DOS/ScummVM packages ship .bat launchers (often with the game id as an
 // argument). Running the raw scummvm.exe opens the launcher instead of the
-// game, so prefer a top-level batch launcher when present.
+// game, so prefer a top-level batch launcher when present. Batches that only
+// configure or register the game are not launchers and must not be picked.
 export function findBatchLauncher(installPath: string): string | undefined {
   const entries = readdirSync(installPath, { withFileTypes: true })
-  const bats = entries
+
+  return entries
     .filter(
       (entry) =>
         entry.isFile() &&
@@ -43,8 +45,7 @@ export function findBatchLauncher(installPath: string): string | undefined {
         !/unins|setup|install/i.test(entry.name)
     )
     .map((entry) => entry.name)
-
-  return bats.find((name) => /launch/i.test(name)) ?? bats[0]
+    .find((name) => /launch|play|start/i.test(name))
 }
 
 interface BatchLauncher {
@@ -86,6 +87,11 @@ export function parseBatchLauncher(content: string): BatchLauncher | undefined {
     const executable = tokens[0]
     if (!executable.toLowerCase().endsWith('.exe')) continue
     if (/%[^%]+%/.test(executable)) continue
+    // Drive-absolute and UNC targets cannot be resolved against the install
+    // folder; leave the batch to Wine instead of launching a wrong path.
+    if (/^[a-z]:[\\/]/i.test(executable) || executable.startsWith('\\\\')) {
+      return undefined
+    }
 
     const args = tokens.slice(1)
     if (args.some((arg) => /%[^%]+%/.test(arg))) continue
