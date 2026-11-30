@@ -20,6 +20,7 @@ import {
   LibraryTopSection,
   MaxRecentGames,
   MaxWorkers,
+  DownloadUnits,
   MinimizeOnGameLaunch,
   Shortcuts,
   StartInConsoleMode,
@@ -71,6 +72,7 @@ export default function GeneralSettings() {
         <CheckUpdatesOnStartup />
         <MaxWorkers />
         <SteamPlatformSwitchInstall />
+        <DownloadUnits />
       </SettingsCard>
 
       <SettingsCard

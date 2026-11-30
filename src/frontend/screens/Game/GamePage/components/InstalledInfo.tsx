@@ -1,5 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import {
   FolderOpen,
   HardDrive,
@@ -56,7 +58,12 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   }
 
   const install_path = isSideloaded ? undefined : gameInfo.install.install_path
-  const install_size = isSideloaded ? undefined : gameInfo.install.install_size
+  const units = useDisplayUnits((state) => state.units)
+  const install_size = isSideloaded
+    ? undefined
+    : gameInfo.install.install_size_bytes !== undefined
+      ? formatSize(gameInfo.install.install_size_bytes, units)
+      : gameInfo.install.install_size
   const version = isSideloaded ? undefined : gameInfo.install.version
   const appLocation = install_path || folder_name
 
