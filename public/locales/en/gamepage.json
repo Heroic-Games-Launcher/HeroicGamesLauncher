@@ -47,7 +47,7 @@
             "stopDeleteFiles": "Stop and delete files",
             "stopKeepFiles": "Stop and keep files",
             "title": "Stop installing?",
-        "titleQueued": "Remove from queue"
+            "titleQueued": "Remove from queue"
         },
         "sync": {
             "force_download_warning": "Local saves will be erased. Do you want to proceed?",
