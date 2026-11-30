@@ -103,6 +103,7 @@ export default class NileLibraryManager implements LibraryManager {
               // For some time size was undefined in installed.json, that's why we
               // need to keep this fallback to 0
               install_size: getFileSize(info.size ?? 0),
+              install_size_bytes: info.size ?? 0,
               version: info.version,
               platform: 'Windows' // Amazon Games only supports Windows
             }

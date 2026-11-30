@@ -4,10 +4,13 @@ import { SelectField, ToggleSwitch } from 'frontend/components/UI'
 import { MenuItem } from '@mui/material'
 import useSetting from 'frontend/hooks/useSetting'
 import SettingsContext from '../SettingsContext'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import { backupSizeLabel } from './backupSizeLabel'
 
 const BackupSaves = () => {
   const { t } = useTranslation()
   const { isDefault } = useContext(SettingsContext)
+  const units = useDisplayUnits((state) => state.units)
   const [backupSaves, setBackupSaves] = useSetting('backupSaves', true)
   const [maxSaveBackupSize, setMaxSaveBackupSize] = useSetting(
     'maxSaveBackupSize',
@@ -44,7 +47,7 @@ const BackupSaves = () => {
         >
           {[1, 2, 5, 10].map((size) => (
             <MenuItem key={size} value={size}>
-              {t('setting.backupSize', '{{size}} GB', { size })}
+              {backupSizeLabel(size, units)}
             </MenuItem>
           ))}
         </SelectField>
