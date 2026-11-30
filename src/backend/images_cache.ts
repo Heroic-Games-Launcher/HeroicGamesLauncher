@@ -7,12 +7,24 @@ import {
   rmSync
 } from 'graceful-fs'
 import { createHash } from 'crypto'
-import { join } from 'path'
+import { readFile } from 'fs/promises'
+import { extname, join } from 'path'
+import { fileURLToPath } from 'url'
 import axios from 'axios'
 import { net, protocol } from 'electron'
 import { appFolder } from './constants/paths'
 
 const imagesCachePath = join(appFolder, 'images-cache')
+
+const localImageMimeTypes: Record<string, string> = {
+  '.avif': 'image/avif',
+  '.gif': 'image/gif',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.webp': 'image/webp'
+}
 
 const FAILED_MARKER_TTL_MS = 24 * 60 * 60 * 1000
 const MAX_CONCURRENT_DOWNLOADS = 6
@@ -122,7 +134,16 @@ const getImageFromCache = async (url: string): Promise<Response> => {
   // from the dev server (http origin), so proxy them through this protocol too.
   if (realUrl.startsWith('file://')) {
     try {
-      return await net.fetch(new URL(realUrl).toString())
+      const filePath = fileURLToPath(realUrl)
+      const data = await readFile(filePath)
+      return new Response(data, {
+        status: 200,
+        headers: {
+          'Content-Type':
+            localImageMimeTypes[extname(filePath).toLowerCase()] ??
+            'application/octet-stream'
+        }
+      })
     } catch {
       return new Response(null, { status: 404 })
     }

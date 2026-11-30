@@ -1,4 +1,4 @@
-import { expect, fn } from 'storybook/test'
+import { expect, fn, userEvent } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import PresetInstallStep from './PresetInstallStep'
@@ -14,7 +14,9 @@ const meta = {
     onContinue: fn(),
     onRetry: fn(),
     onCheckAgain: fn(),
-    onSelectManually: fn()
+    onSelectManually: fn(),
+    canRetryInteractive: true,
+    onRetryInteractive: fn()
   },
   render: (args) => (
     <div style={{ width: 720, maxWidth: '95vw' }}>
@@ -57,4 +59,14 @@ export const NotFound: Story = {
 
 export const InstallerError: Story = {
   args: { phase: 'error', error: 'installer-exit-1' }
+}
+
+export const RetriesInteractively: Story = {
+  args: { phase: 'error', error: 'not-found' },
+  play: async ({ canvas, args }) => {
+    await userEvent.click(
+      canvas.getByRole('button', { name: /Run installer interactively/i })
+    )
+    await expect(args.onRetryInteractive).toHaveBeenCalled()
+  }
 }

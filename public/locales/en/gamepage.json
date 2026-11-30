@@ -353,12 +353,17 @@
                 "description": "Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Heroic can continue. You can also continue now and pick the executable manually.",
                 "waiting-log": "Waiting for installer output…"
             },
+            "silent-install": {
+                "title": "Silent installation",
+                "description": "Run the installer without showing its window. Turn this off if the silent install fails."
+            },
             "detecting": "Looking for the installed application…",
             "done": "Executable found, you can finish the setup.",
             "continue": "Continue anyway",
             "retry": "Try again",
             "check-again": "Check again",
             "select-manually": "Select executable manually",
+            "retry-interactive": "Run installer interactively",
             "not-found": {
                 "title": "We couldn't find the installed app",
                 "description": "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually."

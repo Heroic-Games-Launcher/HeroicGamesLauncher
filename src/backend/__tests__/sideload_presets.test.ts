@@ -7,7 +7,10 @@ import {
   getSideloadPresetAppName,
   getSideloadPresetPlatform
 } from 'common/sideload_presets'
-import { getPresetCandidatePaths } from 'backend/storeManagers/sideload/preset_paths'
+import {
+  getPresetCandidatePaths,
+  getPresetSearchRoots
+} from 'backend/storeManagers/sideload/preset_paths'
 
 const publicPresetsFolder = resolve(__dirname, '../../..', 'public', 'presets')
 
@@ -53,6 +56,19 @@ describe('sideload preset catalog', () => {
         expect(preset.web).toBeUndefined()
       }
     }
+  })
+
+  it('only advertises silent installs where the vendor supports them', () => {
+    const ea = getSideloadPreset('ea-app')
+    const ubisoft = getSideloadPreset('ubisoft-connect')
+    const battlenet = getSideloadPreset('battlenet')
+
+    expect(ea?.launcher?.installer.silentArgs).toEqual(['/S'])
+    expect(ubisoft?.launcher?.installer.silentArgs).toEqual(['/S'])
+    expect(battlenet?.launcher?.installer.silentArgs).toBeUndefined()
+    expect(battlenet?.launcher?.installer.env?.WINE_SIMULATE_WRITECOPY).toBe(
+      '1'
+    )
   })
 
   it('uses stable app names and the right install platform', () => {
@@ -104,6 +120,19 @@ describe('getPresetCandidatePaths', () => {
         winePrefix: '/prefixes/xbox'
       })
     ).toEqual([])
+  })
+
+  it('resolves versioned install roots for the EA app', () => {
+    const preset = getSideloadPreset('ea-app')!
+    const roots = getPresetSearchRoots(preset, {
+      isWindows: false,
+      winePrefix: '/prefixes/ea'
+    })
+
+    expect(roots.map(normalize)).toEqual([
+      '/prefixes/ea/pfx/drive_c/Program Files/Electronic Arts/EA Desktop',
+      '/prefixes/ea/drive_c/Program Files/Electronic Arts/EA Desktop'
+    ])
   })
 
   it('returns no candidates without a prefix', () => {

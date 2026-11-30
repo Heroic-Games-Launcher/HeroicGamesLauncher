@@ -1,4 +1,10 @@
-import { copyFileSync, existsSync, mkdirSync, statSync } from 'graceful-fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  statSync
+} from 'graceful-fs'
 import { dirname, extname, join } from 'path'
 import { pathToFileURL } from 'url'
 
@@ -20,7 +26,7 @@ import {
 import { sendFrontendMessage } from 'backend/ipc'
 import { downloadFile, spawnAsync } from 'backend/utils'
 import { isWindows } from 'backend/constants/environment'
-import { getPresetCandidatePaths } from './preset_paths'
+import { getPresetCandidatePaths, getPresetSearchRoots } from './preset_paths'
 import { publicDir, toolsPath, userDataPath } from 'backend/constants/paths'
 
 import type { GameSettings } from 'common/types'
@@ -113,10 +119,13 @@ async function getPresetGameSettings(
 
 /**
  * Runs the cached installer: natively on Windows, through Wine/Proton
- * everywhere else. The installer is interactive by design, we never pass
- * silent flags that the vendor does not document.
+ * everywhere else. Installers run silently when the vendor documents the
+ * flags; otherwise the regular interactive installer is used.
  */
-export async function runPresetInstaller(presetId: string): Promise<{
+export async function runPresetInstaller(
+  presetId: string,
+  silent = true
+): Promise<{
   status: 'done' | 'error'
   error?: string
 }> {
@@ -127,13 +136,26 @@ export async function runPresetInstaller(presetId: string): Promise<{
   }
 
   const appName = getSideloadPresetAppName(preset)
-  const args = preset.launcher.installer.args ?? []
+  const {
+    args: interactiveArgs,
+    silentArgs,
+    env = {}
+  } = preset.launcher.installer
+  const canInstallSilently = Boolean(silentArgs?.length)
+  const args =
+    silent && canInstallSilently
+      ? (silentArgs as string[])
+      : (interactiveArgs ?? [])
+  const installerEnv = { ...process.env, ...env }
   const logWriter = await createGameLogWriter(appName, 'sideload', 'install')
 
   try {
     if (isWindows) {
-      const result = await spawnAsync(installerPath, args, {}, (data) =>
-        logWriter.writeString(data)
+      const result = await spawnAsync(
+        installerPath,
+        args,
+        { env: installerEnv },
+        (data) => logWriter.writeString(data)
       )
       if (result.code !== null && result.code !== 0) {
         return { status: 'error', error: `installer-exit-${result.code}` }
@@ -151,7 +173,7 @@ export async function runPresetInstaller(presetId: string): Promise<{
       commandParts: [installerPath, ...args],
       wait: true,
       protonVerb: 'run',
-      options: { logWriters: [logWriter] }
+      options: { logWriters: [logWriter], env }
     })
 
     return { status: 'done' }
@@ -162,6 +184,55 @@ export async function runPresetInstaller(presetId: string): Promise<{
     )
     return { status: 'error', error: `${String(error)}` }
   }
+}
+
+function findExecutableInSearchRoots(
+  preset: SideloadPreset,
+  winePrefix: string | undefined
+): string | null {
+  const search = preset.launcher?.exeSearch
+  if (!search) {
+    return null
+  }
+
+  const roots = getPresetSearchRoots(preset, {
+    isWindows,
+    winePrefix,
+    programFiles: process.env.ProgramFiles,
+    programFilesX86: process.env['ProgramFiles(x86)']
+  })
+
+  for (const root of roots) {
+    if (!existsSync(root)) {
+      continue
+    }
+
+    const dirs = [root]
+    try {
+      for (const entry of readdirSync(root, { withFileTypes: true })) {
+        if (entry.isDirectory()) {
+          dirs.push(join(root, entry.name))
+        }
+      }
+    } catch {
+      // Root may be temporarily unreadable while the installer is writing.
+    }
+
+    for (const dir of dirs) {
+      for (const name of search.names) {
+        for (const candidate of [
+          join(dir, name),
+          join(dir, 'EA Desktop', name)
+        ]) {
+          if (existsSync(candidate)) {
+            return candidate
+          }
+        }
+      }
+    }
+  }
+
+  return null
 }
 
 /**
@@ -184,6 +255,18 @@ export async function detectPresetExecutable(
   })
 
   for (let attempt = 0; attempt < attempts; attempt++) {
+    const searched = findExecutableInSearchRoots(
+      preset,
+      gameSettings?.winePrefix
+    )
+    if (searched) {
+      logInfo(
+        `Detected ${preset.title} executable at ${searched}`,
+        LogPrefix.Sideload
+      )
+      return searched
+    }
+
     for (const candidate of candidates) {
       if (existsSync(candidate)) {
         logInfo(

@@ -2,7 +2,7 @@ import { ExecResult, GameInfo } from 'common/types'
 import { readFileSync, readdirSync } from 'graceful-fs'
 import { dirname, join } from 'path'
 import { libraryStore } from './electronStores'
-import { logWarning } from 'backend/logger'
+import { logWarning, LogPrefix } from 'backend/logger'
 import { addShortcuts } from 'backend/shortcuts/shortcuts/shortcuts'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isMac } from 'backend/constants/environment'
@@ -73,10 +73,17 @@ export default class SideloadLibraryManager implements LibraryManager {
       current[gameIndex] = { ...current[gameIndex], ...game }
     } else {
       current.push(game)
-      addShortcuts(new SideloadGame(app_name))
     }
 
+    // Persist before creating shortcuts: addShortcuts reads the game info back
+    // from the store, so it has to exist first.
     libraryStore.set('games', current)
+
+    if (gameIndex === -1) {
+      void addShortcuts(new SideloadGame(app_name)).catch((error) => {
+        logWarning(['Failed to add shortcuts:', error], LogPrefix.Sideload)
+      })
+    }
 
     sendFrontendMessage('refreshLibrary', 'sideload')
 

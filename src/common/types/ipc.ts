@@ -512,7 +512,8 @@ interface AsyncIPCFunctions {
     presetId: string
   ) => Promise<{ installerPath: string }>
   runSideloadPresetInstaller: (
-    presetId: string
+    presetId: string,
+    silent?: boolean
   ) => Promise<{ status: 'done' | 'error'; error?: string }>
   detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
 }

@@ -31,6 +31,16 @@ electronTest('Add game presets', async (app, page) => {
     await expect(page.locator('.presetPicker')).toBeVisible()
   })
 
+  await test.step('offers a silent install for Ubisoft Connect', async () => {
+    await page.getByTestId('preset-ubisoft-connect').click()
+    await expect(page.locator('.sideloadCompatForm')).toBeVisible()
+    await expect(
+      page.getByText('Silent installation', { exact: true })
+    ).toBeVisible()
+    await page.getByRole('button', { name: /^back$/i }).click()
+    await expect(page.locator('.presetPicker')).toBeVisible()
+  })
+
   await test.step('adds a web app preset in one click', async () => {
     await page.getByTestId('preset-xbox-cloud').click()
     await expect(page.locator('#sideload-game-url')).toHaveValue(

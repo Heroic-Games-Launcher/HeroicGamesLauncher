@@ -13,7 +13,12 @@ import {
 } from 'common/sideload_presets'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
-import { Alert, Stepper, StepperStep } from 'frontend/components/UI'
+import {
+  Alert,
+  Stepper,
+  StepperStep,
+  ToggleSwitch
+} from 'frontend/components/UI'
 import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
 import React, {
   useCallback,
@@ -91,6 +96,7 @@ export default function SideloadDialog({
   const [umuGameId, setUmuGameId] = useState('')
   const [winetricksOpen, setWinetricksOpen] = useState(false)
   const [presetPhase, setPresetPhase] = useState<PresetInstallPhase>('idle')
+  const [installSilently, setInstallSilently] = useState(true)
   const [presetDownloadProgress, setPresetDownloadProgress] = useState(0)
   const [presetError, setPresetError] = useState('')
   const editMode = Boolean(appName)
@@ -332,7 +338,7 @@ export default function SideloadDialog({
     setPresetPhase('error')
   }
 
-  async function startPresetInstall() {
+  async function startPresetInstall(silentOverride?: boolean) {
     if (!preset?.launcher) {
       return
     }
@@ -374,7 +380,10 @@ export default function SideloadDialog({
       }
 
       setPresetPhase('running')
-      const result = await window.api.runSideloadPresetInstaller(preset.id)
+      const result = await window.api.runSideloadPresetInstaller(
+        preset.id,
+        silentOverride ?? installSilently
+      )
       if (isStale()) {
         return
       }
@@ -400,6 +409,12 @@ export default function SideloadDialog({
   function handlePresetRetry() {
     presetStarted.current = true
     void startPresetInstall()
+  }
+
+  function handlePresetRetryInteractive() {
+    presetStarted.current = true
+    setInstallSilently(false)
+    void startPresetInstall(false)
   }
 
   function handleSelectExecutableManually() {
@@ -578,6 +593,21 @@ export default function SideloadDialog({
       case 'compat':
         return (
           <div className="sideloadCompatForm">
+            {preset?.launcher?.installer.silentArgs && (
+              <ToggleSwitch
+                htmlId="sideload-silent-install"
+                title={t(
+                  'sideload.presets.silent-install.title',
+                  'Silent installation'
+                )}
+                description={t(
+                  'sideload.presets.silent-install.description',
+                  'Run the installer without showing its window. Turn this off if the silent install fails.'
+                )}
+                value={installSilently}
+                handleChange={() => setInstallSilently(!installSilently)}
+              />
+            )}
             {wineSelector}
             <SideloadAdvanced
               canRunWinetricks={Boolean(
@@ -607,6 +637,10 @@ export default function SideloadDialog({
               onRetry={handlePresetRetry}
               onCheckAgain={() => void detectAndContinue()}
               onSelectManually={handleSelectExecutableManually}
+              canRetryInteractive={Boolean(
+                preset?.launcher?.installer.silentArgs
+              )}
+              onRetryInteractive={handlePresetRetryInteractive}
             />
           )
         }

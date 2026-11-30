@@ -15,7 +15,15 @@ export type SideloadPresetPlatform = 'linux' | 'win32' | 'darwin'
 export interface SideloadPresetInstaller {
   url: string
   fileName: string
+  /** Arguments for the regular, interactive installer. */
   args?: string[]
+  /**
+   * Arguments for a silent/unattended install, when the vendor supports it.
+   * The UI offers a toggle and falls back to the interactive install.
+   */
+  silentArgs?: string[]
+  /** Environment variables applied only while the installer runs. */
+  env?: Record<string, string>
 }
 
 export interface SideloadPresetWebApp {
@@ -31,6 +39,14 @@ export interface SideloadPresetLauncher {
    * prefix), ordered by likelihood. The first existing file wins.
    */
   exeCandidates: string[]
+  /**
+   * Some installers use versioned folders (the EA app does). The launcher can
+   * look for these names directly below the root and one folder deeper.
+   */
+  exeSearch?: {
+    root: string
+    names: string[]
+  }
 }
 
 export interface SideloadPresetArtwork {
@@ -77,7 +93,17 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     launcher: {
       installer: {
         url: 'https://www.battle.net/download/getInstallerForGame?os=win&version=LIVE&gameProgram=BATTLENET_APP',
-        fileName: 'Battle.net-Setup.exe'
+        fileName: 'Battle.net-Setup.exe',
+        // Keep Battle.net's install location predictable and avoid the
+        // installer creating a second prefix entry.
+        args: [
+          '--installpath=C:\\Program Files (x86)\\Battle.net',
+          '--lang=enUS'
+        ],
+        env: {
+          PROTON_ENABLE_WAYLAND: '0',
+          WINE_SIMULATE_WRITECOPY: '1'
+        }
       },
       exeCandidates: [
         'Program Files (x86)/Battle.net/Battle.net Launcher.exe',
@@ -103,13 +129,22 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
         url: 'https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe',
         fileName: 'EAappInstaller.exe',
         // Same flags used for the EA app that ships with Epic-managed games.
-        args: ['EAX_LAUNCH_CLIENT=0', 'IGNORE_INSTALLED=1']
+        args: ['EAX_LAUNCH_CLIENT=0', 'IGNORE_INSTALLED=1'],
+        // EA's installer runs unattended with /S (same as Faugus and Lutris).
+        silentArgs: ['/S'],
+        env: {
+          PROTON_ENABLE_WAYLAND: '0'
+        }
       },
       exeCandidates: [
         'Program Files/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe',
         'Program Files/Electronic Arts/EA Desktop/EA Desktop/EADesktop.exe',
         'Program Files (x86)/Electronic Arts/EA Desktop/EA Desktop/EALauncher.exe'
-      ]
+      ],
+      exeSearch: {
+        root: 'Program Files/Electronic Arts/EA Desktop',
+        names: ['EALauncher.exe', 'EADesktop.exe']
+      }
     }
   },
   {
@@ -126,7 +161,11 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     launcher: {
       installer: {
         url: 'https://static3.cdn.ubi.com/orbit/launcher_installer/UbisoftConnectInstaller.exe',
-        fileName: 'UbisoftConnectInstaller.exe'
+        fileName: 'UbisoftConnectInstaller.exe',
+        silentArgs: ['/S'],
+        env: {
+          PROTON_ENABLE_WAYLAND: '0'
+        }
       },
       exeCandidates: [
         'Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe',

@@ -30,6 +30,8 @@ type Props = {
   onRetry: () => void
   onCheckAgain: () => void
   onSelectManually: () => void
+  canRetryInteractive: boolean
+  onRetryInteractive: () => void
 }
 
 export default function PresetInstallStep({
@@ -41,7 +43,9 @@ export default function PresetInstallStep({
   onContinue,
   onRetry,
   onCheckAgain,
-  onSelectManually
+  onSelectManually,
+  canRetryInteractive,
+  onRetryInteractive
 }: Props) {
   const { t } = useTranslation('gamepage')
   const logContent = useInstallerLog(appName, phase === 'running')
@@ -111,6 +115,14 @@ export default function PresetInstallStep({
               'Select executable manually'
             )}
           </Button>
+          {canRetryInteractive && (
+            <Button variant="ghost" onClick={onRetryInteractive}>
+              {t(
+                'sideload.presets.retry-interactive',
+                'Run installer interactively'
+              )}
+            </Button>
+          )}
         </div>
       </div>
     )
