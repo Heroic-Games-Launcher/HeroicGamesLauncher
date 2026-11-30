@@ -22,7 +22,7 @@ jobs:
       actions: read
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
       - uses: ./.github/actions/install-deps
       - name: Build app
         run: pnpm electron-vite build
@@ -30,7 +30,7 @@ jobs:
         run: pnpm exec electron-builder --win --x64 --arm64 --dir
       - name: Upload unsigned binaries
         id: upload-unsigned-binaries
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: unsigned-binaries
           path: |
@@ -38,7 +38,7 @@ jobs:
             dist/win-arm64-unpacked/Heroic.exe
           retention-days: 1
       - name: Sign binaries
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
@@ -63,13 +63,13 @@ jobs:
         run: Move-Item dist/latest.yml dist/latest-arm64.yml
       - name: Upload unsigned installers
         id: upload-unsigned-installers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: unsigned-installers
           path: dist/*.exe
           retention-days: 1
       - name: Sign installers
-        uses: signpath/github-action-submit-signing-request@v3
+        uses: signpath/github-action-submit-signing-request@a2c5b60d9c75f073142b653c354b632eedce097b # v3.2
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
           organization-id: ${{ env.SIGNPATH_ORGANIZATION_ID }}
@@ -87,7 +87,7 @@ jobs:
       - name: Update release metadata
         run: node .github/scripts/fixWindowsUpdateInfo.js dist/latest-x64.yml dist/latest-arm64.yml dist
       - name: Upload release files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Heroic-Windows
           path: |
