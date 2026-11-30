@@ -1779,14 +1779,17 @@ async function callRunner(
       .map((part) => part.replaceAll('\\', '\\\\'))
       .map((part) => `"\`"${part}\`""`)
       .join(',')
-    commandParts = [
-      '-NoProfile',
+    const startProcessParts = [
       'Start-Process',
       `"\`"${fullRunnerPath}\`""`,
       '-Wait',
-      '-NoNewWindow'
+      '-NoNewWindow',
+      '-PassThru'
     ]
-    if (argsAsString) commandParts.push('-ArgumentList', argsAsString)
+    let script = `$process = ${startProcessParts.join(' ')}`
+    if (argsAsString) script += ` -ArgumentList ${argsAsString}`
+    script += '; exit $process.ExitCode'
+    commandParts = ['-NoProfile', '-Command', script]
 
     bin = fullRunnerPath = 'powershell'
   }
@@ -1878,7 +1881,8 @@ async function callRunner(
 
       res({
         stdout: stdout.join(),
-        stderr: stderr.join('\n')
+        stderr: stderr.join('\n'),
+        exitCode: code ?? undefined
       })
     })
 
@@ -1888,8 +1892,8 @@ async function callRunner(
   })
 
   promise = promise
-    .then(({ stdout, stderr }) => {
-      return { stdout, stderr, fullCommand: safeCommand }
+    .then(({ stdout, stderr, exitCode }) => {
+      return { stdout, stderr, fullCommand: safeCommand, exitCode }
     })
     .catch((error) => {
       if (abortController.signal.aborted) {

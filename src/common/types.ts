@@ -190,6 +190,7 @@ export type ExecResult = {
   fullCommand?: string
   error?: string
   abort?: boolean
+  exitCode?: number
 }
 
 export interface ExtraInfo {
