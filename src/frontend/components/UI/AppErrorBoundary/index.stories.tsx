@@ -80,5 +80,8 @@ export const Page: Story = {
     await expect(
       await canvas.findByRole('menuitem', { name: /Try this page again/i })
     ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('menuitem', { name: /Reload/i })
+    ).not.toBeInTheDocument()
   }
 }
