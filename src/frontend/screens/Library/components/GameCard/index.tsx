@@ -515,14 +515,19 @@ const GameCard = ({
               variant="success"
               onOverlay
               className={classNames('gameCardStatus', {
-                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status!),
+                'gameCardStatus--store': status === 'notAvailable'
               })}
             >
               {label}
             </Badge>
           ) : (
             gameInfo.storeStatus && (
-              <Badge variant="warning" onOverlay className="gameCardStatus">
+              <Badge
+                variant="warning"
+                onOverlay
+                className="gameCardStatus gameCardStatus--store"
+              >
                 {gameInfo.storeStatus === 'removed'
                   ? t('status.removed', 'Removed')
                   : t('status.delisted', 'Delisted')}
