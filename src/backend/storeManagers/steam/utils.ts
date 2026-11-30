@@ -9,9 +9,7 @@ import { t } from 'i18next'
 import { AureliaError } from './aurelia'
 
 /** Returned by every unsupported command. */
-export const STEAM_UNSUPPORTED = isFlatpak
-  ? 'Steam is not supported in the Flatpak'
-  : 'Steam is not supported on macOS'
+export const STEAM_UNSUPPORTED = 'Steam support is not available'
 
 // No macOS binaries, Flatpak unsupported
 export function isSteamSupported(): boolean {

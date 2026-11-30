@@ -72,7 +72,6 @@ describe('isSteamSupported', () => {
   it('is disabled in the Flatpak', async () => {
     const utils = await load({ isMac: false, isFlatpak: true })
     expect(utils.isSteamSupported()).toBe(false)
-    expect(utils.STEAM_UNSUPPORTED).toContain('Flatpak')
   })
 
   it('is disabled on macOS', async () => {
