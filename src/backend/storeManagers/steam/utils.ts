@@ -142,5 +142,7 @@ export async function steamCall<T>(
 /** Apps shown in the library and search. */
 export function isLibraryApp(game: Pick<AureliaLibraryGame, 'type'>): boolean {
   // Soundtracks aren't games
-  return game.type !== 'Soundtrack'
+  if (game.type === 'Soundtrack') return false
+  // Betas may be unowned
+  return game.type !== 'Beta'
 }

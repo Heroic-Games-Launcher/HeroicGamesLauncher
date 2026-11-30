@@ -56,6 +56,10 @@ describe('isLibraryApp', () => {
     expect(isLibraryApp({ type: 'Soundtrack' })).toBe(false)
   })
 
+  it('hides betas and playtests', () => {
+    expect(isLibraryApp({ type: 'Beta' })).toBe(false)
+  })
+
   it('keeps removed and delisted games', () => {
     expect(isLibraryApp({ type: 'Removed' })).toBe(true)
     expect(isLibraryApp({ type: 'Delisted' })).toBe(true)
