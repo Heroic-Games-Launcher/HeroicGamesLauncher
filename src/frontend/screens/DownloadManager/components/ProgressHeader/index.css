@@ -5,7 +5,7 @@
   width: 100%;
   cursor: default;
   background: var(--panel-surface);
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   padding: var(--space-md-fixed);
 }
 
@@ -18,6 +18,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-sm-fixed);
+}
+
+.DownloadStats__cards--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .DownloadStats__card {
@@ -36,4 +40,12 @@
 
 .DownloadStats__card--disk svg {
   color: var(--secondary, var(--accent));
+}
+
+.DownloadStats__card .StatCard__value {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
 }

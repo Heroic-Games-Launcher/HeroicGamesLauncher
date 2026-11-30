@@ -6,7 +6,6 @@ import { DMQueueElement, DownloadManagerState } from 'common/types'
 import {
   CircleCheck,
   CircleX,
-  Download,
   Gamepad2,
   Loader,
   Pause,
@@ -22,12 +21,16 @@ import {
   Icon,
   ProgressBar,
   StoreBadge,
+  PlatformIcon,
   Tooltip
 } from 'frontend/components/UI'
 import { handleStopInstallation } from 'frontend/helpers/library'
 import { getGameInfo, getIntlLocale, getStoreName } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import { hasProgress } from 'frontend/hooks/hasProgress'
+import { getProgressSummary, rowAmountUnits } from './getProgressSummary'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useNavigate } from 'react-router-dom'
@@ -106,6 +109,7 @@ const DownloadManagerItem = ({
     path,
     gameInfo: DmGameInfo,
     size,
+    sizeBytes,
     platformToInstall
   } = params
 
@@ -257,11 +261,7 @@ const DownloadManagerItem = ({
         <Badge variant="warning" glyph={Pause}>
           {t2('queue.label.paused', 'Paused')}
         </Badge>
-      ) : (
-        <Badge variant="success" glyph={Download}>
-          {t2('queue.label.downloading', 'Downloading')}
-        </Badge>
-      )
+      ) : null
     }
 
     if (finished) {
@@ -323,19 +323,24 @@ const DownloadManagerItem = ({
   const { fullDate, hour, date } = getTime()
   const platform = platformToInstall === 'osx' ? 'Mac' : platformToInstall
   const storeName = getStoreName(runner, t2('Other'))
+  const units = useDisplayUnits((state) => state.units)
+  const hasNumericSize = sizeBytes !== undefined
+  const sizeText = hasNumericSize
+    ? formatSize(sizeBytes, units)
+    : size || formatSize(undefined, units)
+  // Legacy rows keep the old preformatted total, so their amount must stay in
+  // the same (binary) family instead of following the setting.
+  const amountUnits = rowAmountUnits(hasNumericSize, units)
   const details = isHero
     ? `${date} ${hour}`
-    : [size, platform].filter(Boolean).join(' · ')
+    : [sizeText, platform].filter(Boolean).join(' · ')
 
   const hasStarted =
     Boolean(liveProgress?.downSpeed) || Boolean(liveProgress?.percent)
   const isPreparing =
     current && !isPaused && !finished && !canceled && !hasStarted
 
-  const progressSummary = [
-    size,
-    `(${progress.bytes} · ${Math.round(progress.percent ?? 0)}%)`
-  ]
+  const progressSummary = [sizeText, getProgressSummary(progress, amountUnits)]
     .filter(Boolean)
     .join(' ')
 
@@ -406,6 +411,13 @@ const DownloadManagerItem = ({
           ) : (
             <Icon glyph={Gamepad2} size="lg" />
           )}
+          {isHero && (
+            <StoreBadge
+              runner={runner}
+              title={storeName}
+              className="DownloadItem__coverStore"
+            />
+          )}
         </span>
         <div className="DownloadItem__text">
           <div className="DownloadItem__titleRow">
@@ -424,13 +436,15 @@ const DownloadManagerItem = ({
             >
               {title}
             </span>
-            {!showStatusColumn && statusBadge()}
-            {isHero && <Badge variant="info">{storeName}</Badge>}
-            {isHero && platform && <Badge variant="accent">{platform}</Badge>}
+            {isHero && platformToInstall && (
+              <PlatformIcon platform={platformToInstall} />
+            )}
+            {!isHero && !showStatusColumn && statusBadge()}
           </div>
           <span className="DownloadItem__details" title={path}>
             {details}
           </span>
+          {isHero && statusBadge()}
           {isHero && (
             <div className="DownloadItem__progress">
               <span className="DownloadItem__progressSummary">
@@ -456,9 +470,7 @@ const DownloadManagerItem = ({
 
       {!isHero && (
         <span className="DownloadItem__type">
-          <Badge variant={type === 'update' ? 'info' : 'neutral'}>
-            {translatedTypes[type]}
-          </Badge>
+          <Badge variant="neutral">{translatedTypes[type]}</Badge>
         </span>
       )}
 

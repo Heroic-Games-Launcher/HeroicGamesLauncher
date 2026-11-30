@@ -5,6 +5,7 @@ files:
   - node_modules/**/*
   - '!build/bin/*'
   - build/bin/legendary.LICENSE
+  - '!build/icons/*'
 
 asarUnpack:
   - build/icon.png
@@ -16,6 +17,10 @@ asarUnpack:
   - build/bin/**/*
   - '!build/bin/legendary.LICENSE'
   - build/preload/webviewPreload.js
+
+toolsets:
+  # Static AppImage toolset: fuse3 runtime, no libfuse2 dependency.
+  appimage: '1.0.3'
 
 protocols:
   - name: heroic
@@ -66,7 +71,7 @@ dmg:
 linux:
   artifactName: ${productName}-${version}-linux-${arch}.${ext}
   category: Game
-  icon: build/icon.png
+  icon: build/icons
   desktop:
     entry:
       Name: Heroic Games Launcher
@@ -75,6 +80,7 @@ linux:
       Comment[fr]: Un lanceur de jeux open source pour GOG, Epic Games et Amazon Games
       Comment[es]: Un lanzador de juegos de código abierto para GOG, Epic Games
       Comment[it]: Un launcher open source per GOG, Epic Games e Amazon Games
+      Comment[hu]: Nyílt forráskódú játékindító GOG-, Epic Games- és Amazon Games-játékokhoz
       Comment[ru]: Открытый игровой лаунчер для GOG, Epic Games и Amazon Games
       Comment[zh_CN]: 一个用于GOG、Epic Games和Amazon Games的开源游戏启动器
       Comment[pt]: Um lançador de jogos de código aberto para GOG, Epic Games e Amazon Games

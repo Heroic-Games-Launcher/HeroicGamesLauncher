@@ -74,6 +74,7 @@ import { Path } from 'backend/schemas'
 import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
 import { epicRedistPath, legendaryInstalled } from './constants'
+import { formatEpicTags } from './tags'
 import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
@@ -190,6 +191,7 @@ export default class LegendaryGame implements Game {
           about: about.data.about,
           reqs: about.data.requirements.systems[0].details,
           releaseDate: about.data.meta.releaseDate?.substring(0, 19),
+          genres: formatEpicTags(about.data.meta?.tags),
           storeUrl: `https://www.epicgames.com/store/product/${slug}`
         }
       } else {
@@ -391,7 +393,7 @@ export default class LegendaryGame implements Game {
   }
 
   private defaultTmpProgres = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -425,10 +427,10 @@ export default class LegendaryGame implements Game {
     }
 
     // parse log for game download progress
-    if (progress.bytes === '') {
+    if (progress.bytes === undefined) {
       const bytesMatch = data.match(/Downloaded: (\S+.) MiB/m)
-      progress.bytes =
-        bytesMatch && bytesMatch?.length >= 2 ? `${bytesMatch[1]}MB` : ''
+      const bytes = Number(bytesMatch?.at(1))
+      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
     }
 
     // parse log for download speed
@@ -452,8 +454,8 @@ export default class LegendaryGame implements Game {
       Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100
 
     // calculate percentage
-    if (progress.bytes !== '') {
-      const downloaded = parseFloat(progress.bytes)
+    if (progress.bytes !== undefined) {
+      const downloaded = progress.bytes
       const downloadCache = totalDownloadSize - (this.currentDownloadSize ?? 0)
       const totalDownloaded = downloaded + downloadCache
       const newPercent =

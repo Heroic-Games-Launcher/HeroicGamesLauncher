@@ -14,6 +14,7 @@ import {
   ItchioGameStatus,
   ItchioInstallInfo
 } from './types/itchio'
+import type { DisplayUnits } from './format'
 import {
   ZoomInstallPlatform,
   ZoomInstalledInfo,
@@ -50,6 +51,7 @@ export type ButtonVariant =
   | 'success'
   | 'info'
   | 'link'
+  | 'tertiary'
 
 export interface ButtonOptions {
   text: string
@@ -167,6 +169,7 @@ export interface AppSettings extends GameSettings {
   libraryTopSection: LibraryTopSectionOptions
   maxRecentGames: number
   maxWorkers: number
+  downloadUnits: DisplayUnits
   minimizeOnLaunch: boolean
   startInConsoleMode: boolean
   enableControllerInConsoleMode: boolean
@@ -365,7 +368,7 @@ export interface GameStatus {
 
 export type GlobalConfigVersion = 'auto' | 'v0'
 export interface InstallProgress {
-  bytes: string
+  bytes?: number
   eta: string
   folder?: string
   percent?: number
@@ -391,6 +394,7 @@ export interface InstalledInfo {
   executable: string
   install_path: string
   install_size: string
+  install_size_bytes?: number
   is_dlc: boolean
   isDosbox?: boolean
   dosboxConf?: string[]
@@ -500,6 +504,7 @@ export interface InstallParams extends InstallArgs {
   gameInfo: GameInfo
   runner: Runner
   size?: string
+  sizeBytes?: number
 }
 
 export interface UpdateParams {
@@ -566,6 +571,8 @@ export interface CallRunnerOptions {
   abortId?: string
   cwd?: string
   waitForChildProcesses?: boolean
+  // Keep all of stdout, untrimmed
+  fullOutput?: boolean
 }
 
 export interface EnviromentVariable {
