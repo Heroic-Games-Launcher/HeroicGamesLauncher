@@ -54,6 +54,7 @@ import { ZoomInstallPlatform } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
 import { linuxInstallerPath } from './install'
 import { applyLinuxGameFiles } from './linuxInstall'
+import { findBatchLauncher } from './install'
 import { missingInstallersError } from './errors'
 import { resolveZoomInstallSelection } from './selection'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
@@ -352,6 +353,7 @@ export default class ZoomGame implements Game {
     let executable: string = ''
 
     if (installPlatform === 'linux') {
+      fs.mkdirSync(installPath, { recursive: true })
       const linuxResult = await applyLinuxGameFiles(
         selection.game,
         installPath,
@@ -490,55 +492,72 @@ export default class ZoomGame implements Game {
       }
 
       if (!isDosbox) {
-        const findExes = async (dir: string): Promise<string[]> => {
-          let exes: string[] = []
-          try {
-            const list = await fs.promises.readdir(dir, { withFileTypes: true })
-            for (const file of list) {
-              const fullPath = join(dir, file.name)
-              if (file.isDirectory()) {
-                exes = exes.concat(await findExes(fullPath))
-              } else if (file.name.toLowerCase().endsWith('.exe')) {
-                exes.push(fullPath)
-              }
-            }
-          } catch (error) {
-            logError(
-              `Error finding .exe files in ${dir}: ${error}`,
-              LogPrefix.Zoom
-            )
-          }
-          return exes
+        // DOS/ScummVM packages ship .bat launchers (often with the game id as
+        // an argument). Running the raw scummvm.exe opens the launcher instead
+        // of the game, so prefer a top-level batch launcher when present.
+        let launcher: string | undefined
+        try {
+          launcher = findBatchLauncher(installPath)
+        } catch (error) {
+          logError(`Error reading install dir: ${error}`, LogPrefix.Zoom)
         }
-        const exes = (await findExes(installPath))
-          .map((f) => relative(installPath, f))
-          .filter((name) => !/setup|unins|redist/i.test(name))
 
-        if (exes.length === 1) {
-          finalExecutable = exes[0]
-        } else if (exes.length > 1) {
-          // Try to find an exe with the game's name in it
-          const gameInfo = this.getGameInfo()
-          const gameName = gameInfo.title
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, '')
-          const bestMatch = exes.find((exe) =>
-            exe
+        if (launcher) {
+          finalExecutable = launcher
+          logInfo(`Using launcher: ${launcher}`, LogPrefix.Zoom)
+        } else {
+          const findExes = async (dir: string): Promise<string[]> => {
+            let exes: string[] = []
+            try {
+              const list = await fs.promises.readdir(dir, {
+                withFileTypes: true
+              })
+              for (const file of list) {
+                const fullPath = join(dir, file.name)
+                if (file.isDirectory()) {
+                  exes = exes.concat(await findExes(fullPath))
+                } else if (file.name.toLowerCase().endsWith('.exe')) {
+                  exes.push(fullPath)
+                }
+              }
+            } catch (error) {
+              logError(
+                `Error finding .exe files in ${dir}: ${error}`,
+                LogPrefix.Zoom
+              )
+            }
+            return exes
+          }
+          const exes = (await findExes(installPath))
+            .map((f) => relative(installPath, f))
+            .filter((name) => !/setup|unins|redist/i.test(name))
+
+          if (exes.length === 1) {
+            finalExecutable = exes[0]
+          } else if (exes.length > 1) {
+            // Try to find an exe with the game's name in it
+            const gameInfo = this.getGameInfo()
+            const gameName = gameInfo.title
               .toLowerCase()
               .replace(/[^a-z0-9]/g, '')
-              .includes(gameName)
-          )
-          if (bestMatch) {
-            finalExecutable = bestMatch
-          } else {
-            // As a fallback, pick the largest exe
-            let largestSize = 0
-            for (const exe of exes) {
-              const exePath = join(installPath, exe)
-              const stats = fs.statSync(exePath)
-              if (stats.size > largestSize) {
-                largestSize = stats.size
-                finalExecutable = exe
+            const bestMatch = exes.find((exe) =>
+              exe
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '')
+                .includes(gameName)
+            )
+            if (bestMatch) {
+              finalExecutable = bestMatch
+            } else {
+              // As a fallback, pick the largest exe
+              let largestSize = 0
+              for (const exe of exes) {
+                const exePath = join(installPath, exe)
+                const stats = fs.statSync(exePath)
+                if (stats.size > largestSize) {
+                  largestSize = stats.size
+                  finalExecutable = exe
+                }
               }
             }
           }
@@ -771,7 +790,22 @@ export default class ZoomGame implements Game {
         return false
       }
 
-      const executable = gameSettings.targetExe || gameInfo.install.executable
+      let executable = gameSettings.targetExe || gameInfo.install.executable
+      // Installs made before the launcher preference stored scummvm.exe
+      // directly; prefer the packaged .bat launcher when one exists.
+      if (
+        !gameSettings.targetExe &&
+        /scummvm(\.exe)?$/i.test(basename(executable))
+      ) {
+        try {
+          const launcher = findBatchLauncher(gameInfo.install.install_path)
+          if (launcher) {
+            executable = launcher
+          }
+        } catch (error) {
+          logWarning(`Could not read launchers: ${error}`, LogPrefix.Zoom)
+        }
+      }
       const startFolder = isAbsolute(executable)
         ? dirname(executable)
         : dirname(join(gameInfo.install.install_path, executable))
@@ -785,8 +819,11 @@ export default class ZoomGame implements Game {
         }
       }
 
+      const isBatch = executable.toLowerCase().endsWith('.bat')
       const result = await runWineCommand({
-        commandParts: [basename(executable), ...commandParts],
+        commandParts: isBatch
+          ? ['cmd', '/c', basename(executable), ...commandParts]
+          : [basename(executable), ...commandParts],
         gameSettings,
         gameInstallPath: gameInfo.install.install_path,
         installFolderName: gameInfo.folder_name,

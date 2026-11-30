@@ -1949,7 +1949,6 @@
             "selectedTotal": "Selected: {{size}}",
             "selectOne": "Select at least one game file to continue.",
             "title": "Select files to install"
-        },
-        "libraryBanner": "Zoom Platform is no longer experimental. Its games now appear in your library. You can hide the store with the library filters."
+        }
     }
 }

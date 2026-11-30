@@ -29,3 +29,20 @@ export function findStartScript(installPath: string): string | undefined {
 
   return resolveStartScript(join(installPath, directories[0]))
 }
+
+// DOS/ScummVM packages ship .bat launchers (often with the game id as an
+// argument). Running the raw scummvm.exe opens the launcher instead of the
+// game, so prefer a top-level batch launcher when present.
+export function findBatchLauncher(installPath: string): string | undefined {
+  const entries = readdirSync(installPath, { withFileTypes: true })
+  const bats = entries
+    .filter(
+      (entry) =>
+        entry.isFile() &&
+        entry.name.toLowerCase().endsWith('.bat') &&
+        !/unins/i.test(entry.name)
+    )
+    .map((entry) => entry.name)
+
+  return bats.find((name) => /launch/i.test(name)) ?? bats[0]
+}
