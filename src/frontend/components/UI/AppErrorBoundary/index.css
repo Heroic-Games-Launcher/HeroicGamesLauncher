@@ -7,6 +7,7 @@
 
 /* Page variant lives inside main.content: fill it, but never the viewport. */
 .AppError--page {
+  flex: 1;
   min-height: 100%;
   padding: var(--space-xl-fixed);
   container-type: inline-size;
@@ -135,7 +136,7 @@
 .AppError__details {
   padding: var(--space-sm-fixed) var(--space-md-fixed);
   border: 1px solid color-mix(in oklab, var(--text-default) 16%, transparent);
-  border-radius: var(--space-sm-fixed);
+  border-radius: var(--radius-sm);
   background: color-mix(in oklab, var(--text-default) 4%, transparent);
 }
 
@@ -182,8 +183,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
@@ -192,8 +193,13 @@
   cursor: pointer;
 }
 
-.AppError__menuTrigger:hover {
+.AppError__menuTrigger:hover:not(:disabled) {
   background: color-mix(in oklab, var(--text-default) 8%, transparent);
+}
+
+.AppError__menuTrigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .AppError__menuTrigger:focus-visible {
@@ -204,7 +210,7 @@
 .AppError__menuPanel {
   position: absolute;
   inset-block-start: calc(100% + var(--space-2xs-fixed));
-  inset-inline-start: 0;
+  inset-inline-end: 0;
   z-index: 20;
   display: flex;
   flex-direction: column;
@@ -224,7 +230,7 @@
   width: 100%;
   padding: var(--space-xs-fixed) var(--space-sm-fixed);
   border: none;
-  border-radius: var(--space-2xs-fixed);
+  border-radius: var(--radius-xs);
   background: none;
   color: var(--text-default);
   cursor: pointer;
