@@ -1,4 +1,4 @@
-import { expect } from 'storybook/test'
+import { expect, userEvent } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { AppErrorScreen } from '.'
@@ -76,9 +76,9 @@ export const Page: Story = {
 
     const trigger = canvas.getByRole('button', { name: /More actions/i })
     await expect(trigger).toHaveAttribute('aria-haspopup', 'menu')
-    trigger.click()
+    await userEvent.click(trigger)
     await expect(
-      canvas.getByRole('menuitem', { name: /Try this page again/i })
+      await canvas.findByRole('menuitem', { name: /Try this page again/i })
     ).toBeInTheDocument()
   }
 }
