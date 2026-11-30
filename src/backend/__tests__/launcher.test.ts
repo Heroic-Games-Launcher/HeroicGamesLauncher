@@ -48,12 +48,14 @@ describe('buildPowerShellCommand', () => {
 
   it('keeps credentials in the command that is executed', () => {
     const command = buildPowerShellCommand(
-      ['auth', '--code', 'secret-code'],
+      ['auth', '--code', 'secret-code', '--password', 'secret-branch-password'],
       'gogdl.exe'
     )
 
     expect(command[2]).toContain('--code')
     expect(command[2]).toContain('secret-code')
+    expect(command[2]).toContain('--password')
+    expect(command[2]).toContain('secret-branch-password')
   })
 })
 
@@ -62,6 +64,7 @@ describe('getRunnerCallWithoutCredentials', () => {
     const commands = [
       ['--auth-config-path', 'auth.json', 'auth', '--code', 'secret-code'],
       ['auth', '--token', 'secret-token'],
+      ['update', '1207664643', '--password', 'secret-branch-password'],
       ['-p', 'secret-password'],
       ['--guard', 'secret-guard']
     ]
