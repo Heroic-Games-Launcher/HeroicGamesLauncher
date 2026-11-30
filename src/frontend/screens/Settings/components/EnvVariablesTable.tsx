@@ -9,19 +9,36 @@ import {
 import useSetting from 'frontend/hooks/useSetting'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { Eraser, ListChecks, Plus } from 'lucide-react'
+import type { EnviromentVariable } from 'common/types'
 import { Modal, ModalHeader } from 'frontend/components/UI/Modal'
 import './EnvVariablesTable.css'
 
 import BulkEditModal from './BulkEditModal'
 import EnvVariableRow, { validateEnvKey } from './EnvVariableRow'
 
-const EnvVariablesTable = () => {
+interface Props {
+  /** Controlled list. Useful outside the Settings screen, e.g. the Add Game modal. */
+  environmentOptions?: EnviromentVariable[]
+  onEnvironmentOptionsChange?: (
+    environmentOptions: EnviromentVariable[]
+  ) => void
+}
+
+const EnvVariablesTable = ({
+  environmentOptions: controlledEnvironmentOptions,
+  onEnvironmentOptionsChange
+}: Props = {}) => {
   const { t } = useTranslation()
   const { showDialogModal } = useContext(ContextProvider)
-  const [environmentOptions, setEnvironmentOptions] = useSetting(
+  const [settingEnvironmentOptions, setSettingEnvironmentOptions] = useSetting(
     'enviromentOptions',
     []
   )
+
+  const environmentOptions =
+    controlledEnvironmentOptions ?? settingEnvironmentOptions
+  const setEnvironmentOptions =
+    onEnvironmentOptionsChange ?? setSettingEnvironmentOptions
 
   const [newKey, setNewKey] = useState('')
   const [newValue, setNewValue] = useState('')

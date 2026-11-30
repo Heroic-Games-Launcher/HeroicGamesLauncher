@@ -19,6 +19,14 @@ electronTest('Add game presets', async (app, page) => {
       'Battle.net'
     )
 
+    await page.getByText('Advanced', { exact: true }).click()
+    await expect(
+      page.getByRole('button', { name: /run winetricks/i })
+    ).toBeVisible()
+    await expect(
+      page.getByText('Environment variables', { exact: true })
+    ).toBeVisible()
+
     await page.getByRole('button', { name: /^back$/i }).click()
     await expect(page.locator('.presetPicker')).toBeVisible()
   })

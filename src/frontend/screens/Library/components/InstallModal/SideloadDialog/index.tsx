@@ -1,7 +1,12 @@
 import './index.scss'
 import short from 'short-uuid'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { InstallPlatform, WineInstallation, GameInfo } from 'common/types'
+import {
+  InstallPlatform,
+  WineInstallation,
+  GameInfo,
+  EnviromentVariable
+} from 'common/types'
 import {
   getSideloadPresetAppName,
   type SideloadPreset
@@ -29,6 +34,8 @@ import ImagesStep from './steps/ImagesStep'
 import PresetInstallStep, {
   type PresetInstallPhase
 } from './steps/PresetInstallStep'
+import SideloadAdvanced from '../SideloadAdvanced'
+import Winetricks from 'frontend/components/UI/Winetricks'
 
 type Props = {
   availablePlatforms: AvailablePlatforms
@@ -78,6 +85,11 @@ export default function SideloadDialog({
   const [gameInfo, setGameInfo] = useState<Partial<GameInfo>>({})
   const [addingApp, setAddingApp] = useState(false)
   const [hasSgdbKey, setHasSgdbKey] = useState(false)
+  const [environmentOptions, setEnvironmentOptions] = useState<
+    EnviromentVariable[]
+  >([])
+  const [umuGameId, setUmuGameId] = useState('')
+  const [winetricksOpen, setWinetricksOpen] = useState(false)
   const [presetPhase, setPresetPhase] = useState<PresetInstallPhase>('idle')
   const [presetDownloadProgress, setPresetDownloadProgress] = useState(0)
   const [presetError, setPresetError] = useState('')
@@ -207,7 +219,9 @@ export default function SideloadDialog({
         config: {
           winePrefix,
           wineVersion,
-          wineCrossoverBottle: crossoverBottle
+          wineCrossoverBottle: crossoverBottle,
+          enviromentOptions: environmentOptions,
+          umuGameId
         }
       })
     }
@@ -268,19 +282,23 @@ export default function SideloadDialog({
         if (!gameSettings) {
           return
         }
+        const settingsWithAdvanced = {
+          ...gameSettings,
+          winePrefix,
+          wineVersion: wineVersion || gameSettings.wineVersion,
+          wineCrossoverBottle: crossoverBottle,
+          enviromentOptions: environmentOptions,
+          umuGameId
+        }
         await writeConfig({
           appName: app_name,
-          config: { ...gameSettings, winePrefix, wineVersion }
+          config: settingsWithAdvanced
         })
         await window.api.runWineCommand({
           commandParts: [exeToRun],
           wait: true,
           protonVerb: 'run',
-          gameSettings: {
-            ...gameSettings,
-            winePrefix,
-            wineVersion: wineVersion || gameSettings.wineVersion
-          },
+          gameSettings: settingsWithAdvanced,
           logToApp: { appName: app_name, runner: 'sideload' }
         })
         setRunningSetup(false)
@@ -346,7 +364,9 @@ export default function SideloadDialog({
                 ...gameSettings,
                 winePrefix,
                 wineVersion: wineVersion || gameSettings.wineVersion,
-                wineCrossoverBottle: crossoverBottle
+                wineCrossoverBottle: crossoverBottle,
+                enviromentOptions: environmentOptions,
+                umuGameId
               }
       })
       if (isStale()) {
@@ -384,6 +404,30 @@ export default function SideloadDialog({
 
   function handleSelectExecutableManually() {
     goToStep('finish')
+  }
+
+  async function handleOpenWinetricks() {
+    if (!app_name) {
+      return
+    }
+
+    const gameSettings = await getGameSettings(app_name, 'sideload')
+    if (!gameSettings) {
+      return
+    }
+
+    await writeConfig({
+      appName: app_name,
+      config: {
+        ...gameSettings,
+        winePrefix,
+        wineVersion: wineVersion || gameSettings.wineVersion,
+        wineCrossoverBottle: crossoverBottle,
+        enviromentOptions: environmentOptions,
+        umuGameId
+      }
+    })
+    setWinetricksOpen(true)
   }
 
   function platformIcon() {
@@ -532,7 +576,24 @@ export default function SideloadDialog({
           />
         )
       case 'compat':
-        return <div className="sideloadCompatForm">{wineSelector}</div>
+        return (
+          <div className="sideloadCompatForm">
+            {wineSelector}
+            <SideloadAdvanced
+              canRunWinetricks={Boolean(
+                wineVersion && winePrefix && winePrefix !== '...'
+              )}
+              onOpenWinetricks={() => void handleOpenWinetricks()}
+              environmentOptions={environmentOptions}
+              onEnvironmentOptionsChange={setEnvironmentOptions}
+              umuGameId={umuGameId}
+              onUmuGameIdChange={setUmuGameId}
+              showUmuOptions={
+                platform === 'linux' && wineVersion?.type === 'proton'
+              }
+            />
+          </div>
+        )
       case 'install':
         if (preset?.launcher) {
           return (
@@ -673,6 +734,13 @@ export default function SideloadDialog({
           )}
         </div>
       </ModalFooter>
+      {winetricksOpen && (
+        <Winetricks
+          appName={app_name}
+          runner="sideload"
+          onClose={() => setWinetricksOpen(false)}
+        />
+      )}
     </>
   )
 }

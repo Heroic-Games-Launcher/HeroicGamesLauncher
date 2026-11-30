@@ -1602,6 +1602,12 @@ async function runWineCommand({
     PROTON_VERB: protonVerb
   }
 
+  // UMU uses GAMEID to pick Proton fixes and store metadata. Sideloaded apps
+  // (and installers) have no store-provided id, so allow overriding it.
+  if (settings.umuGameId?.trim()) {
+    env_vars.GAMEID = settings.umuGameId.trim()
+  }
+
   if (ignoreLogging) {
     delete env_vars['PROTON_LOG']
   }

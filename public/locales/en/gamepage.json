@@ -368,6 +368,15 @@
                 "description": "Heroic could not finish setting up {{title}}. You can try again or select the executable manually."
             }
         },
+        "advanced": {
+            "title": "Advanced",
+            "hint": "Optional. Configure Wine dependencies, the UMU GAMEID and environment variables before installing.",
+            "winetricks": "Run winetricks",
+            "winetricks-description": "Install Wine dependencies in the selected prefix. They are used by the installer and by the app after it is added.",
+            "umu-id": "UMU GAMEID",
+            "umu-placeholder": "Leave blank to use the default",
+            "umu-info": "UMU uses GAMEID to apply Proton fixes and store metadata. Set it when the game or launcher is missing from the UMU database."
+        },
         "field": {
             "title": "Title"
         },
