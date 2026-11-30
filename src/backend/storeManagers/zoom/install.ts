@@ -30,14 +30,40 @@ export function findStartScript(installPath: string): string | undefined {
   return resolveStartScript(join(installPath, directories[0]))
 }
 
+// ScummVM packages keep the engine either at the install root or one folder
+// down (ScummVM/scummvm.exe), and launch it through a batch file.
+function hasScummvmExecutable(installPath: string): boolean {
+  let entries: string[] = []
+  try {
+    entries = readdirSync(installPath)
+  } catch {
+    return false
+  }
+
+  if (entries.some((entry) => entry.toLowerCase() === 'scummvm.exe')) {
+    return true
+  }
+
+  return entries.some((entry) => {
+    try {
+      return readdirSync(join(installPath, entry)).some(
+        (child) => child.toLowerCase() === 'scummvm.exe'
+      )
+    } catch {
+      return false
+    }
+  })
+}
+
 // DOS/ScummVM packages ship .bat launchers (often with the game id as an
 // argument). Running the raw scummvm.exe opens the launcher instead of the
 // game, so prefer a top-level batch launcher when present. Batches that only
-// configure or register the game are not launchers and must not be picked.
+// configure or register the game are not launchers and must not be picked,
+// except inside ScummVM packages where any non-installer batch is a launcher.
 export function findBatchLauncher(installPath: string): string | undefined {
   const entries = readdirSync(installPath, { withFileTypes: true })
 
-  return entries
+  const batches = entries
     .filter(
       (entry) =>
         entry.isFile() &&
@@ -45,7 +71,11 @@ export function findBatchLauncher(installPath: string): string | undefined {
         !/unins|setup|install/i.test(entry.name)
     )
     .map((entry) => entry.name)
-    .find((name) => /launch|play|start/i.test(name))
+
+  const named = batches.find((name) => /launch|play|start/i.test(name))
+  if (named) return named
+
+  return hasScummvmExecutable(installPath) ? batches[0] : undefined
 }
 
 interface BatchLauncher {

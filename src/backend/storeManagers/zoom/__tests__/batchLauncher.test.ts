@@ -45,6 +45,27 @@ describe('findBatchLauncher', () => {
     expect(findBatchLauncher(dir)).toBeUndefined()
   })
 
+  it('accepts any batch name when the package bundles scummvm.exe', () => {
+    writeFileSync(join(dir, 'The Colony (DOS).bat'), '')
+    writeFileSync(join(dir, 'scummvm.exe'), '')
+
+    expect(findBatchLauncher(dir)).toBe('The Colony (DOS).bat')
+  })
+
+  it('detects scummvm.exe inside a subfolder', () => {
+    mkdirSync(join(dir, 'scummvm'))
+    writeFileSync(join(dir, 'scummvm', 'scummvm.exe'), '')
+    writeFileSync(join(dir, 'Run Game.bat'), '')
+
+    expect(findBatchLauncher(dir)).toBe('Run Game.bat')
+  })
+
+  it('still refuses an unnamed batch when scummvm.exe is absent', () => {
+    writeFileSync(join(dir, 'Game.bat'), '')
+
+    expect(findBatchLauncher(dir)).toBeUndefined()
+  })
+
   it('ignores setup and uninstall batches', () => {
     writeFileSync(join(dir, 'setup.bat'), '')
     writeFileSync(join(dir, 'unins000.bat'), '')
