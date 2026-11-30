@@ -1,5 +1,3 @@
-.storeStatusWarning__buttons {
-  display: flex;
-  justify-content: center;
-  gap: var(--space-sm);
+.storeStatusWarning__text {
+  white-space: pre-line;
 }
