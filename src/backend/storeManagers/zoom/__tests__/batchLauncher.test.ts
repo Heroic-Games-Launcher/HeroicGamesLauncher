@@ -1,7 +1,11 @@
 import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { findBatchLauncher, parseBatchLauncher } from '../install'
+import {
+  findBatchLauncher,
+  parseBatchLauncher,
+  resolveCaseInsensitivePath
+} from '../install'
 
 describe('findBatchLauncher', () => {
   let dir: string
@@ -108,5 +112,43 @@ describe('parseBatchLauncher', () => {
       executable: 'ScummVM/scummvm.exe',
       args: ['--no-console']
     })
+  })
+})
+
+describe('resolveCaseInsensitivePath', () => {
+  let dir: string
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'zoom-case-'))
+    mkdirSync(join(dir, 'scummvm'))
+    writeFileSync(join(dir, 'scummvm', 'scummvm.exe'), '')
+    writeFileSync(join(dir, 'thecolony.ini'), '')
+  })
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true })
+  })
+
+  it('resolves a launcher path whose case differs from the archive', () => {
+    expect(resolveCaseInsensitivePath(dir, 'ScummVM/scummvm.exe')).toBe(
+      'scummvm/scummvm.exe'
+    )
+  })
+
+  it('resolves backslash-separated Windows paths', () => {
+    expect(resolveCaseInsensitivePath(dir, 'ScummVM\\scummvm.exe')).toBe(
+      'scummvm/scummvm.exe'
+    )
+  })
+
+  it('returns undefined when a segment is missing', () => {
+    expect(
+      resolveCaseInsensitivePath(dir, 'ScummVM/missing.exe')
+    ).toBeUndefined()
+    expect(resolveCaseInsensitivePath(dir, 'Nope/scummvm.exe')).toBeUndefined()
+  })
+
+  it('returns undefined for an empty path', () => {
+    expect(resolveCaseInsensitivePath(dir, '')).toBeUndefined()
   })
 })

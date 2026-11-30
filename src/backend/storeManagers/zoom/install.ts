@@ -98,3 +98,37 @@ export function parseBatchLauncher(content: string): BatchLauncher | undefined {
 
   return undefined
 }
+
+// Zoom archives can differ from their launchers in case (ScummVM/ vs
+// scummvm/). Linux cwd lookups are case-sensitive, so resolve each segment
+// against the real directory entries before spawning.
+export function resolveCaseInsensitivePath(
+  baseDir: string,
+  relativePath: string
+): string | undefined {
+  const segments = relativePath.replaceAll('\\', '/').split('/').filter(Boolean)
+
+  if (!segments.length) return undefined
+
+  const resolved: string[] = []
+  let current = baseDir
+
+  for (const segment of segments) {
+    let entries: string[]
+    try {
+      entries = readdirSync(current)
+    } catch {
+      return undefined
+    }
+
+    const match = entries.find(
+      (entry) => entry.toLowerCase() === segment.toLowerCase()
+    )
+    if (!match) return undefined
+
+    resolved.push(match)
+    current = join(current, match)
+  }
+
+  return resolved.join('/')
+}

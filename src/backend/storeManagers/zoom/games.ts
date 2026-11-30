@@ -52,7 +52,7 @@ import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
-import { linuxInstallerPath } from './install'
+import { linuxInstallerPath, resolveCaseInsensitivePath } from './install'
 import { applyLinuxGameFiles } from './linuxInstall'
 import { findBatchLauncher, parseBatchLauncher } from './install'
 import { missingInstallersError } from './errors'
@@ -815,6 +815,17 @@ export default class ZoomGame implements Game {
         }
       }
 
+      // Archives sometimes ship a launcher whose case does not match the
+      // extracted folders (ScummVM/ vs scummvm/). Resolve it before any path
+      // is used as cwd; Linux lookups are case-sensitive.
+      if (!isAbsolute(executable)) {
+        executable =
+          resolveCaseInsensitivePath(
+            gameInfo.install.install_path,
+            executable
+          ) ?? executable
+      }
+
       // Batch launchers contain spaces and quote their own arguments, so
       // parse them and run the real target instead of going through cmd. The
       // batch folder stays the working directory, matching cmd semantics for
@@ -828,14 +839,23 @@ export default class ZoomGame implements Game {
           const content = await fs.promises.readFile(launcherPath, 'utf8')
           const parsed = parseBatchLauncher(content)
           if (parsed) {
-            executable = parsed.executable
+            executable = isAbsolute(parsed.executable)
+              ? parsed.executable
+              : (resolveCaseInsensitivePath(
+                  gameInfo.install.install_path,
+                  parsed.executable
+                ) ?? parsed.executable)
             batchArgs = parsed.args
+          } else {
+            logWarning(
+              'Could not parse the batch launcher, running it directly',
+              LogPrefix.Zoom
+            )
           }
         } catch (error) {
           logWarning(`Could not read launcher: ${error}`, LogPrefix.Zoom)
         }
       }
-      const isBatch = executable.toLowerCase().endsWith('.bat')
       const startFolder =
         batchFolder ??
         (isAbsolute(executable)
@@ -851,12 +871,10 @@ export default class ZoomGame implements Game {
         }
       }
 
-      // A parsed launcher keeps its relative path so subfolders resolve; an
-      // unparsed one still has to go through cmd.
+      // A parsed launcher keeps its relative path so subfolders resolve. An
+      // unparsed batch is handed to Wine as-is, never through cmd.
       const executableParts = batchFolder
-        ? isBatch
-          ? ['cmd', '/c', basename(executable), ...commandParts]
-          : [executable, ...batchArgs, ...commandParts]
+        ? [executable, ...batchArgs, ...commandParts]
         : [basename(executable), ...commandParts]
 
       const result = await runWineCommand({
