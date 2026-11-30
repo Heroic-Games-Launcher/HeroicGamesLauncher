@@ -1746,6 +1746,27 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
   return appNameIndex > -1 ? commandParts[appNameIndex] : ''
 }
 
+function buildPowerShellCommand(
+  commandParts: string[],
+  fullRunnerPath: string
+): string[] {
+  const argsAsString = commandParts
+    .map((part) => part.replaceAll('\\', '\\\\'))
+    .map((part) => `"\`"${part}\`""`)
+    .join(',')
+  const startProcessParts = [
+    'Start-Process',
+    `"\`"${fullRunnerPath}\`""`,
+    '-Wait',
+    '-NoNewWindow',
+    '-PassThru'
+  ]
+  let script = `$process = ${startProcessParts.join(' ')}`
+  if (argsAsString) script += ` -ArgumentList ${argsAsString}`
+  script += '; if ($null -eq $process) { exit 1 }; exit $process.ExitCode'
+  return ['-NoProfile', '-Command', script]
+}
+
 async function callRunner(
   commandParts: string[],
   runner: RunnerProps,
@@ -1768,6 +1789,14 @@ async function callRunner(
   // requires a "./"
   if (!isWindows && !isAbsolute(bin) && runner.dir) bin = './' + bin
 
+  // Build the redacted command before any PowerShell rewriting: the
+  // sensitive flags are part of the original arguments, not the wrapper.
+  const safeCommand = getRunnerCallWithoutCredentials(
+    [...commandParts],
+    options?.env,
+    fullRunnerPath
+  )
+
   // On Windows: Use PowerShell's `Start-Process` to wait for the process and
   // its children to exit, provided PowerShell is available
   if (shouldUsePowerShell === null)
@@ -1775,30 +1804,9 @@ async function callRunner(
       isWindows && !!(await searchForExecutableOnPath('powershell'))
 
   if (shouldUsePowerShell && options?.waitForChildProcesses !== false) {
-    const argsAsString = commandParts
-      .map((part) => part.replaceAll('\\', '\\\\'))
-      .map((part) => `"\`"${part}\`""`)
-      .join(',')
-    const startProcessParts = [
-      'Start-Process',
-      `"\`"${fullRunnerPath}\`""`,
-      '-Wait',
-      '-NoNewWindow',
-      '-PassThru'
-    ]
-    let script = `$process = ${startProcessParts.join(' ')}`
-    if (argsAsString) script += ` -ArgumentList ${argsAsString}`
-    script += '; exit $process.ExitCode'
-    commandParts = ['-NoProfile', '-Command', script]
-
+    commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
     bin = fullRunnerPath = 'powershell'
   }
-
-  const safeCommand = getRunnerCallWithoutCredentials(
-    [...commandParts],
-    options?.env,
-    fullRunnerPath
-  )
 
   const prefix = `${options.logMessagePrefix ?? 'Running command'}:`
   logInfo([prefix, safeCommand], runner.logPrefix)
@@ -2147,6 +2155,8 @@ export {
   setupWrappers,
   runWineCommand,
   callRunner,
+  buildPowerShellCommand,
+  getRunnerCallWithoutCredentials,
   getWinePath,
   launchEventCallback,
   getKnownFixesEnvVariables

@@ -1,4 +1,8 @@
-import { callRunner } from '../launcher'
+import {
+  buildPowerShellCommand,
+  callRunner,
+  getRunnerCallWithoutCredentials
+} from '../launcher'
 import { LogPrefix } from '../logger'
 
 jest.mock('../logger', () => ({
@@ -16,5 +20,57 @@ describe('callRunner', () => {
 
     expect((await callRunner(['-c', 'exit 3'], runner, {})).exitCode).toBe(3)
     expect((await callRunner(['-c', 'exit 0'], runner, {})).exitCode).toBe(0)
+  })
+})
+
+describe('buildPowerShellCommand', () => {
+  const backtick = '`'
+  const quote = (value: string) => `"${backtick}"${value}${backtick}""`
+
+  it('builds the exact Start-Process invocation with quoting and ExitCode handling', () => {
+    const runnerPath = 'C:\\Program Files & Games\\gogdl.exe'
+    const args = [
+      quote('download'),
+      quote('1207664643'),
+      quote('C:\\\\Games & Stuff')
+    ].join(',')
+    const expectedScript =
+      `$process = Start-Process ${quote(runnerPath)} -Wait -NoNewWindow -PassThru ` +
+      `-ArgumentList ${args}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
+
+    expect(
+      buildPowerShellCommand(
+        ['download', '1207664643', 'C:\\Games & Stuff'],
+        runnerPath
+      )
+    ).toEqual(['-NoProfile', '-Command', expectedScript])
+  })
+
+  it('keeps credentials in the command that is executed', () => {
+    const command = buildPowerShellCommand(
+      ['auth', '--code', 'secret-code'],
+      'gogdl.exe'
+    )
+
+    expect(command[2]).toContain('--code')
+    expect(command[2]).toContain('secret-code')
+  })
+})
+
+describe('getRunnerCallWithoutCredentials', () => {
+  it('redacts GOG and Legendary auth credentials', () => {
+    const commands = [
+      ['--auth-config-path', 'auth.json', 'auth', '--code', 'secret-code'],
+      ['auth', '--token', 'secret-token'],
+      ['-p', 'secret-password'],
+      ['--guard', 'secret-guard']
+    ]
+
+    for (const command of commands) {
+      const safeCommand = getRunnerCallWithoutCredentials(command, {}, 'gogdl')
+
+      expect(safeCommand).not.toContain(command.at(-1))
+      expect(safeCommand).toContain('<redacted>')
+    }
   })
 })

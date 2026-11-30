@@ -11,7 +11,11 @@ jest.mock('backend/utils', () => ({
 jest.mock('../../index', () => ({ libraryManagerMap: {} }))
 
 describe('GOGLibraryManager.runRunnerCommand', () => {
-  const run = async (command: string, exitCode: number, abort?: boolean) => {
+  const run = async (
+    command: string,
+    exitCode: number | undefined,
+    abort?: boolean
+  ) => {
     jest
       .mocked(callRunner)
       .mockResolvedValueOnce({ stdout: '', stderr: '', exitCode, abort })
@@ -26,7 +30,7 @@ describe('GOGLibraryManager.runRunnerCommand', () => {
 
   it('leaves successful and aborted downloads alone', async () => {
     expect((await run('update', 0)).error).toBeUndefined()
-    expect((await run('update', 241, true)).error).toBeUndefined()
+    expect((await run('update', undefined, true)).error).toBeUndefined()
   })
 
   it('ignores non-download commands', async () => {
