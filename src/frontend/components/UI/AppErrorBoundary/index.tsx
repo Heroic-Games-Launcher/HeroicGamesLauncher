@@ -97,7 +97,15 @@ async function writeToClipboard(text: string) {
     // permission prompt and works even when the document is not focused.
   }
 
-  window.api?.clipboardWriteText?.(text)
+  const electronClipboard = window.api?.clipboardWriteText as
+    | ((value: string) => void | Promise<void>)
+    | undefined
+
+  if (!electronClipboard) {
+    throw new Error('Clipboard is unavailable')
+  }
+
+  await Promise.resolve(electronClipboard(text))
 }
 
 async function readHeroicLog(): Promise<string> {
@@ -211,8 +219,13 @@ export function AppErrorScreen({
   }, [menuOpen])
 
   // Make sure the crash also ends up in the log, even if the user never
-  // copies anything before closing Heroic.
+  // copies anything before closing Heroic. The version arrives asynchronously,
+  // so guard against logging once per version update.
+  const hasLoggedCrash = useRef(false)
   useEffect(() => {
+    if (hasLoggedCrash.current) return
+    hasLoggedCrash.current = true
+
     try {
       window.api?.logError?.(
         [
@@ -499,7 +512,17 @@ export function AppErrorScreen({
               : t('error.copy-report', 'Copy error report')}
           </Button>
 
-          <div className="AppError__menu" ref={menuRef}>
+          <div
+            className="AppError__menu"
+            ref={menuRef}
+            onBlur={(event) => {
+              if (
+                !menuRef.current?.contains(event.relatedTarget as Node | null)
+              ) {
+                setMenuOpen(false)
+              }
+            }}
+          >
             <button
               type="button"
               ref={menuTriggerRef}
@@ -531,7 +554,9 @@ export function AppErrorScreen({
                       'is-separated': action.separated
                     })}
                     onClick={() => {
-                      closeMenu(false)
+                      // Retry navigates away; every other action leaves the
+                      // page in place, so keep the keyboard user on the trigger.
+                      closeMenu(action.id !== 'retry')
                       action.onSelect()
                     }}
                   >
