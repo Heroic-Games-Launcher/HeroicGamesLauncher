@@ -15,6 +15,7 @@
 
 /* Shell variant is the whole window: the app shell could not render. */
 .AppError--shell {
+  height: 100vh;
   min-height: 100vh;
   padding: var(--space-xl-fixed);
   overflow-y: auto;
@@ -66,10 +67,8 @@
   font-size: var(--title-lg);
 }
 
-.AppError__title:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: var(--radius-sm);
+.AppError__title:focus {
+  outline: none;
 }
 
 .AppError__subtitle {
@@ -270,6 +269,11 @@
   color: var(--danger);
 }
 
+body.high-contrast .AppError__icon {
+  background: transparent;
+  border: 1px solid var(--danger);
+}
+
 /* Narrow content area: stack the header and let actions wrap cleanly. */
 @container (max-width: 38rem) {
   .AppError--page .AppError__header {
@@ -326,6 +330,6 @@
 }
 
 /* Directional icons point the other way in RTL. */
-.AppError:dir(rtl) .AppError__mirror {
+.isRTL .AppError__mirror {
   transform: scaleX(-1);
 }
