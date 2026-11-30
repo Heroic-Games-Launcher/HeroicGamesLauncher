@@ -472,17 +472,24 @@ export default class SteamGame implements Game {
       `Applying ${pending.length} pending Steam DLC change(s) with a Steam restart`,
       LogPrefix.Steam
     )
-    for (const change of pending) {
+    // One Steam restart per direction.
+    for (const enable of [false, true]) {
+      const ids = pending
+        .filter((change) => change.enable === enable)
+        .map((change) => change.appId)
+      if (!ids.length) {
+        continue
+      }
       try {
         await runAurelia([
-          change.enable ? 'enable' : 'disable',
-          change.appId,
+          enable ? 'enable' : 'disable',
+          ...ids,
           '--restart-steam'
         ])
       } catch (error) {
         logWarning(
           [
-            `Unable to apply pending DLC change for ${change.appId}`,
+            `Unable to apply pending DLC change for ${ids.join(', ')}`,
             describeError(error)
           ],
           LogPrefix.Steam
