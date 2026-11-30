@@ -16,16 +16,17 @@ const meta = {
   title: 'Feedback/AppErrorBoundary',
   component: AppErrorScreen,
   args: {
+    variant: 'shell',
     error: sampleError,
-    route: '/',
-    onGoToLibrary: () => undefined
+    route: '/gamepage/legendary/TestGame',
+    onReload: () => undefined
   },
   parameters: {
     layout: 'fullscreen',
     docs: {
       description: {
         component:
-          'Crash screen used as the router error element. It shows the error, the route and version it happened on, and offers one-click access to the Heroic log for bug reports.'
+          'Shared crash screen. The shell variant takes over the window; the page variant replaces only the page content and keeps the sidebar usable.'
       }
     }
   }
@@ -35,32 +36,49 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
-
-export const OffersReportActions: Story = {
+export const Shell: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole('heading', { name: /Unexpected application error/i })
+      canvas.getByRole('heading', { name: /Something went wrong/i })
     ).toBeInTheDocument()
-    await expect(canvas.getByRole('alert')).toHaveTextContent(
-      /reading 'toUpperCase'/
-    )
+    await expect(
+      canvas.getByRole('button', { name: /Reload Heroic/i })
+    ).toBeInTheDocument()
     await expect(
       canvas.getByRole('button', { name: /Copy error report/i })
     ).toBeInTheDocument()
     await expect(
-      canvas.getByRole('button', { name: /Copy Heroic log/i })
-    ).toBeInTheDocument()
-    await expect(
-      canvas.getByRole('button', { name: /Open log folder/i })
-    ).toBeInTheDocument()
+      canvas.queryByRole('button', { name: /Back to library/i })
+    ).not.toBeInTheDocument()
   }
 }
 
-export const WithoutRouteActions: Story = {
+export const Page: Story = {
   args: {
-    error: 'The application could not be loaded.',
-    route: undefined,
-    onGoToLibrary: undefined
+    variant: 'page',
+    onBackToLibrary: () => undefined,
+    onRetry: () => undefined,
+    onReload: undefined
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('heading', { name: /This page couldn't load/i })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: /Back to library/i })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: /Copy error report/i })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('button', { name: /Reload Heroic/i })
+    ).not.toBeInTheDocument()
+
+    const trigger = canvas.getByRole('button', { name: /More actions/i })
+    await expect(trigger).toHaveAttribute('aria-haspopup', 'menu')
+    trigger.click()
+    await expect(
+      canvas.getByRole('menuitem', { name: /Try this page again/i })
+    ).toBeInTheDocument()
   }
 }

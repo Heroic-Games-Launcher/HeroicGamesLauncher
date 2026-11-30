@@ -1,21 +1,40 @@
 .AppError {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  color: var(--text-default);
+  text-align: start;
+}
+
+/* Page variant lives inside main.content: fill it, but never the viewport. */
+.AppError--page {
+  min-height: 100%;
+  padding: var(--space-xl-fixed);
+  container-type: inline-size;
+}
+
+/* Shell variant is the whole window: the app shell could not render. */
+.AppError--shell {
   min-height: 100vh;
   padding: var(--space-xl-fixed);
-  background: var(--gradient-body-background, var(--body-background));
-  color: var(--text-default);
   overflow-y: auto;
-  text-align: start;
+  background: var(--gradient-body-background, var(--body-background));
+  container-type: inline-size;
 }
 
 .AppError__panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-lg-fixed);
-  width: min(100%, 56rem);
-  height: fit-content;
   margin-block: auto;
+  height: fit-content;
+}
+
+.AppError--page .AppError__panel {
+  width: min(100%, 44rem);
+}
+
+.AppError--shell .AppError__panel {
+  width: min(100%, 56rem);
 }
 
 .AppError__header {
@@ -30,7 +49,7 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-sm-fixed);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   color: var(--danger);
   background: color-mix(in oklab, var(--danger) 14%, transparent);
 }
@@ -41,18 +60,15 @@
   min-width: 0;
 }
 
-.AppError__eyebrow {
-  margin: 0 0 var(--space-2xs-fixed);
-  color: var(--text-secondary);
-  font-size: var(--eyebrow);
-  font-weight: var(--medium);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .AppError__title {
   margin: 0;
   font-size: var(--title-lg);
+}
+
+.AppError__title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .AppError__subtitle {
@@ -62,56 +78,58 @@
   line-height: var(--leading-normal);
 }
 
-.AppError__message {
-  padding: var(--space-md-fixed);
-  border-inline-start: 3px solid var(--danger);
-  border-radius: var(--space-xs-fixed);
-  background: color-mix(in oklab, var(--danger) 8%, transparent);
-}
-
-.AppError__error-name {
-  display: block;
-  color: var(--danger);
-  font-size: var(--eyebrow);
-  font-weight: var(--semibold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.AppError__error-message {
-  margin: var(--space-2xs-fixed) 0 0;
-  font-family: monospace;
-  font-size: var(--body-md);
-  overflow-wrap: anywhere;
-  user-select: text;
-}
-
-.AppError__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-md-fixed) var(--space-xl-fixed);
-  margin: 0;
-}
-
-.AppError__meta div {
+.AppError__error {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs-fixed);
   min-width: 0;
 }
 
-.AppError__meta dt {
-  color: var(--text-secondary);
-  font-size: var(--eyebrow);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.AppError__error .Badge {
+  max-width: 100%;
 }
 
-.AppError__meta dd {
+.AppError__message {
+  display: -webkit-box;
   margin: 0;
+  overflow: hidden;
   font-family: monospace;
-  font-size: var(--body-sm);
+  font-size: var(--body-md);
+  line-height: var(--leading-normal);
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
   user-select: text;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.AppError__message.is-expanded {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+}
+
+.AppError__show-full {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--body-sm);
+  text-decoration: underline;
+}
+
+.AppError__show-full:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.AppError__caption {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--body-sm);
 }
 
 .AppError__details {
@@ -140,9 +158,93 @@
 }
 
 .AppError__actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-xs-fixed);
+}
+
+.AppError__actions .Button {
+  max-width: 100%;
+}
+
+.AppError__actions .Button__label {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.AppError__menu {
+  position: relative;
+  margin-inline-start: auto;
+}
+
+.AppError__menuTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-default);
+  cursor: pointer;
+}
+
+.AppError__menuTrigger:hover {
+  background: color-mix(in oklab, var(--text-default) 8%, transparent);
+}
+
+.AppError__menuTrigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.AppError__menuPanel {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2xs-fixed));
+  inset-inline-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 13rem;
+  padding: var(--space-2xs-fixed);
+  border: 1px solid
+    var(--divider, color-mix(in oklab, var(--text-default) 16%, transparent));
+  border-radius: var(--radius-sm);
+  background: var(--panel-background, var(--modal-background));
+  box-shadow: var(--shadow-lg, 0 10px 30px rgba(0, 0, 0, 0.35));
+}
+
+.AppError__menuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs-fixed);
+  width: 100%;
+  padding: var(--space-xs-fixed) var(--space-sm-fixed);
+  border: none;
+  border-radius: var(--space-2xs-fixed);
+  background: none;
+  color: var(--text-default);
+  cursor: pointer;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+}
+
+.AppError__menuItem:hover,
+.AppError__menuItem:focus-visible {
+  background: color-mix(in oklab, var(--text-default) 10%, transparent);
+  outline: none;
+}
+
+.AppError__menuItem.is-separated {
+  margin-block-start: var(--space-2xs-fixed);
+  border-block-start: 1px solid
+    var(--divider, color-mix(in oklab, var(--text-default) 16%, transparent));
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
 }
 
 .AppError__feedback {
@@ -162,11 +264,30 @@
   color: var(--danger);
 }
 
-.AppError__hint {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--body-sm);
-  line-height: var(--leading-normal);
+/* Narrow content area: stack the header and let actions wrap cleanly. */
+@container (max-width: 38rem) {
+  .AppError--page .AppError__header {
+    flex-direction: column;
+  }
+
+  .AppError--page .AppError__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .AppError--page .AppError__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .AppError--page .AppError__actions .Button {
+    width: 100%;
+  }
+
+  .AppError--page .AppError__menu {
+    align-self: flex-end;
+    margin-inline-start: 0;
+  }
 }
 
 @media (max-width: 640px) {
@@ -177,4 +298,28 @@
   .AppError__header {
     flex-direction: column;
   }
+
+  .AppError__icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .AppError__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .AppError__actions .Button {
+    width: 100%;
+  }
+
+  .AppError__menu {
+    align-self: flex-end;
+    margin-inline-start: 0;
+  }
+}
+
+/* Directional icons point the other way in RTL. */
+.AppError:dir(rtl) .AppError__mirror {
+  transform: scaleX(-1);
 }

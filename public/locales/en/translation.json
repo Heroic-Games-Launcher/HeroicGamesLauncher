@@ -580,28 +580,29 @@
         "offline-notification-title": "offline"
     },
     "error": {
+        "back-to-library": "Back to library",
         "boundary": {
-            "copy-failed": "Could not copy. Please try again.",
-            "copy-log": "Copy Heroic log",
-            "copy-report": "Copy error report",
-            "go-to-library": "Back to library",
-            "hint": "The error report includes the stack trace, your system information and the Heroic log. Attach it when opening an issue.",
-            "log-copied": "Heroic log copied to clipboard.",
-            "no-log": "No Heroic log file was found.",
-            "open-log-folder": "Open log folder",
-            "preparing-report": "Preparing report…",
-            "reload": "Reload Heroic",
-            "report-copied": "Error report copied to clipboard, including the Heroic log.",
-            "report-issue": "Report on GitHub",
-            "route": "Route",
-            "subtitle": "Heroic ran into a problem it could not recover from. The details below help the developers find and fix it.",
-            "technical-details": "Technical details for developers",
-            "time": "Time",
-            "title": "Unexpected application error",
-            "unknown": "Unknown",
-            "version": "Version"
+            "subtitle": "Heroic couldn't finish loading this screen. Reloading usually fixes it.",
+            "title": "Something went wrong"
         },
-        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not."
+        "copy-failed": "Could not copy. Try again, or open the log folder.",
+        "copy-report": "Copy error report",
+        "more-actions": "More actions",
+        "open-log-folder": "Open log folder",
+        "page": {
+            "subtitle": "The rest of Heroic is still working. Go back to your library, or try this page again.",
+            "title": "This page couldn't load"
+        },
+        "preparing-report": "Preparing…",
+        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not.",
+        "reload": "Reload Heroic",
+        "report-copied": "Error report copied. Paste it into your issue on GitHub.",
+        "report-copied-no-log": "Error report copied, without the Heroic log (none was found).",
+        "report-issue": "Report on GitHub",
+        "retry-page": "Try this page again",
+        "show-full-message": "Show full message",
+        "technical-details": "Technical details",
+        "version-caption": "Heroic {{version}}"
     },
     "externalLink": {
         "dontAskAgain": "Don't ask again",

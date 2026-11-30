@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   isRouteErrorResponse,
@@ -6,16 +6,19 @@ import {
   useNavigate,
   useRouteError
 } from 'react-router-dom'
+import classNames from 'classnames'
 import {
+  ArrowLeft,
   Copy,
+  EllipsisVertical,
   ExternalLink,
-  FileText,
   FolderOpen,
   RefreshCw,
   RotateCcw,
   TriangleAlert
 } from 'lucide-react'
 
+import Badge from '../Badge'
 import Button from '../Button'
 import Icon from '../Icon'
 import Panel from '../Panel'
@@ -24,17 +27,25 @@ import './index.css'
 const GITHUB_NEW_ISSUE_URL =
   'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/issues/new?template=bug_report.yaml'
 
+type ErrorVariant = 'page' | 'shell'
+
 type ErrorInfo = {
   name: string
   message: string
   stack: string
 }
 
-type CopyTarget = 'report' | 'log'
-
 type Feedback = {
   tone: 'success' | 'error'
   message: string
+}
+
+type MenuAction = {
+  id: string
+  label: string
+  icon: typeof FolderOpen
+  onSelect: () => void
+  separated?: boolean
 }
 
 function safeStringify(value: unknown): string {
@@ -107,31 +118,51 @@ async function readSystemInfo(): Promise<string> {
 }
 
 interface AppErrorScreenProps {
+  variant: ErrorVariant
   error: unknown
   route?: string
-  onGoToLibrary?: () => void
+  onBackToLibrary?: () => void
+  onRetry?: () => void
+  onReload?: () => void
 }
 
 /**
- * Full-screen crash screen shown when a route throws during render. It exposes
- * everything needed to file a usable bug report: the error itself, the route
- * and version it happened on, and one-click access to Heroic's log.
+ * Shared crash screen. `page` renders inside the app shell and replaces the
+ * page content only; `shell` renders full screen when the shell itself could
+ * not load.
  */
 // Used by the Storybook stories, which ts-prune does not scan.
 // ts-prune-ignore-next
 export function AppErrorScreen({
+  variant,
   error,
   route,
-  onGoToLibrary
+  onBackToLibrary,
+  onRetry,
+  onReload
 }: AppErrorScreenProps) {
   const { t } = useTranslation()
+  const isPage = variant === 'page'
+
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const messageRef = useRef<HTMLParagraphElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const menuTriggerRef = useRef<HTMLButtonElement>(null)
+
   const [heroicVersion, setHeroicVersion] = useState('')
-  const [busy, setBusy] = useState<CopyTarget | null>(null)
+  const [busy, setBusy] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [messageExpanded, setMessageExpanded] = useState(false)
+  const [messageOverflows, setMessageOverflows] = useState(false)
 
   const [occurredAt] = useState(() => new Date().toISOString())
 
   const errorInfo = useMemo(() => normalizeError(error), [error])
+
+  useEffect(() => {
+    titleRef.current?.focus()
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -150,6 +181,34 @@ export function AppErrorScreen({
       cancelled = true
     }
   }, [])
+
+  useEffect(() => {
+    const element = messageRef.current
+    if (!element || messageExpanded) return
+
+    const measure = () => {
+      setMessageOverflows(element.scrollHeight > element.clientHeight + 1)
+    }
+
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+
+    return () => observer.disconnect()
+  }, [errorInfo.message, messageExpanded])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) {
+        setMenuOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handlePointerDown)
+    return () => document.removeEventListener('mousedown', handlePointerDown)
+  }, [menuOpen])
 
   // Make sure the crash also ends up in the log, even if the user never
   // copies anything before closing Heroic.
@@ -202,7 +261,7 @@ export function AppErrorScreen({
   )
 
   const handleCopyReport = async () => {
-    setBusy('report')
+    setBusy(true)
     setFeedback(null)
 
     try {
@@ -220,63 +279,32 @@ export function AppErrorScreen({
         systemInfo || '(unavailable)',
         '',
         '=== Heroic log ===',
-        log || '(no log file found)'
+        log.trim() || '(no log file found)'
       ].join('\n')
 
       await writeToClipboard(report)
       setFeedback({
         tone: 'success',
-        message: t(
-          'error.boundary.report-copied',
-          'Error report copied to clipboard, including the Heroic log.'
-        )
+        message: log.trim()
+          ? t(
+              'error.report-copied',
+              'Error report copied. Paste it into your issue on GitHub.'
+            )
+          : t(
+              'error.report-copied-no-log',
+              'Error report copied, without the Heroic log (none was found).'
+            )
       })
     } catch {
       setFeedback({
         tone: 'error',
         message: t(
-          'error.boundary.copy-failed',
-          'Could not copy. Please try again.'
+          'error.copy-failed',
+          'Could not copy. Try again, or open the log folder.'
         )
       })
     } finally {
-      setBusy(null)
-    }
-  }
-
-  const handleCopyLog = async () => {
-    setBusy('log')
-    setFeedback(null)
-
-    try {
-      const log = await readHeroicLog()
-
-      if (!log.trim()) {
-        setFeedback({
-          tone: 'error',
-          message: t('error.boundary.no-log', 'No Heroic log file was found.')
-        })
-        return
-      }
-
-      await writeToClipboard(log)
-      setFeedback({
-        tone: 'success',
-        message: t(
-          'error.boundary.log-copied',
-          'Heroic log copied to clipboard.'
-        )
-      })
-    } catch {
-      setFeedback({
-        tone: 'error',
-        message: t(
-          'error.boundary.copy-failed',
-          'Could not copy. Please try again.'
-        )
-      })
-    } finally {
-      setBusy(null)
+      setBusy(false)
     }
   }
 
@@ -296,134 +324,257 @@ export function AppErrorScreen({
     }
   }
 
-  const handleReload = () => {
-    window.location.reload()
+  const closeMenu = useCallback((returnFocus = true) => {
+    setMenuOpen(false)
+    if (returnFocus) {
+      menuTriggerRef.current?.focus()
+    }
+  }, [])
+
+  const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      menuRef.current?.querySelectorAll<HTMLButtonElement>(
+        '[role="menuitem"]:not([disabled])'
+      ) ?? []
+    )
+    const current = items.indexOf(document.activeElement as HTMLButtonElement)
+
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeMenu()
+      return
+    }
+
+    if (!items.length) return
+
+    let next = -1
+    if (event.key === 'ArrowDown') next = (current + 1) % items.length
+    if (event.key === 'ArrowUp')
+      next = (current - 1 + items.length) % items.length
+    if (event.key === 'Home') next = 0
+    if (event.key === 'End') next = items.length - 1
+
+    if (next >= 0) {
+      event.preventDefault()
+      items[next].focus()
+    }
   }
 
+  const handleMenuToggle = () => {
+    if (menuOpen) {
+      closeMenu()
+      return
+    }
+
+    setMenuOpen(true)
+    // Move focus to the first action once the menu is mounted
+    requestAnimationFrame(() => {
+      menuRef.current
+        ?.querySelector<HTMLButtonElement>('[role="menuitem"]')
+        ?.focus()
+    })
+  }
+
+  const menuActions: MenuAction[] = [
+    ...(isPage && onRetry
+      ? [
+          {
+            id: 'retry',
+            label: t('error.retry-page', 'Try this page again'),
+            icon: RotateCcw,
+            onSelect: onRetry
+          }
+        ]
+      : []),
+    {
+      id: 'open-log-folder',
+      label: t('error.open-log-folder', 'Open log folder'),
+      icon: FolderOpen,
+      onSelect: handleOpenLogFolder
+    },
+    {
+      id: 'report-issue',
+      label: t('error.report-issue', 'Report on GitHub'),
+      icon: ExternalLink,
+      onSelect: handleOpenIssue,
+      separated: true
+    }
+  ]
+
   return (
-    <div className="AppError">
+    <div
+      className={classNames('AppError', `AppError--${variant}`)}
+      data-variant={variant}
+    >
       <Panel className="AppError__panel" padding="lg" tone="solid">
         <header className="AppError__header">
-          <span className="AppError__icon">
-            <Icon glyph={TriangleAlert} size="xl" />
+          <span className="AppError__icon" aria-hidden="true">
+            <Icon glyph={TriangleAlert} size="lg" />
           </span>
           <div className="AppError__heading">
-            <p className="AppError__eyebrow">Heroic Games Launcher</p>
-            <h1 className="AppError__title">
-              {t('error.boundary.title', 'Unexpected application error')}
+            <h1 className="AppError__title" ref={titleRef} tabIndex={-1}>
+              {isPage
+                ? t('error.page.title', "This page couldn't load")
+                : t('error.boundary.title', 'Something went wrong')}
             </h1>
             <p className="AppError__subtitle">
-              {t(
-                'error.boundary.subtitle',
-                'Heroic ran into a problem it could not recover from. The details below help the developers find and fix it.'
-              )}
+              {isPage
+                ? t(
+                    'error.page.subtitle',
+                    'The rest of Heroic is still working. Go back to your library, or try this page again.'
+                  )
+                : t(
+                    'error.boundary.subtitle',
+                    "Heroic couldn't finish loading this screen. Reloading usually fixes it."
+                  )}
             </p>
           </div>
         </header>
 
-        <div className="AppError__message" role="alert">
-          <span className="AppError__error-name">{errorInfo.name}</span>
-          <p className="AppError__error-message">{errorInfo.message}</p>
+        <div className="AppError__error">
+          <Badge variant="error">{errorInfo.name}</Badge>
+          <p
+            className={classNames('AppError__message', {
+              'is-expanded': messageExpanded
+            })}
+            ref={messageRef}
+          >
+            {errorInfo.message}
+          </p>
+          {messageOverflows && !messageExpanded && (
+            <button
+              type="button"
+              className="AppError__show-full"
+              onClick={() => setMessageExpanded(true)}
+            >
+              {t('error.show-full-message', 'Show full message')}
+            </button>
+          )}
         </div>
 
-        <dl className="AppError__meta">
-          <div>
-            <dt>{t('error.boundary.route', 'Route')}</dt>
-            <dd>{route || t('error.boundary.unknown', 'Unknown')}</dd>
-          </div>
-          <div>
-            <dt>{t('error.boundary.version', 'Version')}</dt>
-            <dd>{heroicVersion || t('error.boundary.unknown', 'Unknown')}</dd>
-          </div>
-          <div>
-            <dt>{t('error.boundary.time', 'Time')}</dt>
-            <dd>{occurredAt}</dd>
-          </div>
-        </dl>
+        {isPage && heroicVersion && (
+          <p className="AppError__caption">
+            {t('error.version-caption', 'Heroic {{version}}', {
+              version: heroicVersion
+            })}
+          </p>
+        )}
 
         <details className="AppError__details">
-          <summary>
-            {t(
-              'error.boundary.technical-details',
-              'Technical details for developers'
-            )}
-          </summary>
+          <summary>{t('error.technical-details', 'Technical details')}</summary>
           <pre className="AppError__stack">{technicalDetails}</pre>
         </details>
 
         <div className="AppError__actions">
-          <Button
-            icon={<Icon glyph={Copy} size="sm" />}
-            onClick={handleCopyReport}
-            disabled={busy !== null}
-          >
-            {busy === 'report'
-              ? t('error.boundary.preparing-report', 'Preparing report…')
-              : t('error.boundary.copy-report', 'Copy error report')}
-          </Button>
-          <Button
-            variant="secondary"
-            icon={<Icon glyph={FileText} size="sm" />}
-            onClick={handleCopyLog}
-            disabled={busy !== null}
-          >
-            {t('error.boundary.copy-log', 'Copy Heroic log')}
-          </Button>
-          <Button
-            variant="ghost"
-            icon={<Icon glyph={FolderOpen} size="sm" />}
-            onClick={handleOpenLogFolder}
-          >
-            {t('error.boundary.open-log-folder', 'Open log folder')}
-          </Button>
-          <Button
-            variant="ghost"
-            icon={<Icon glyph={RefreshCw} size="sm" />}
-            onClick={handleReload}
-          >
-            {t('error.boundary.reload', 'Reload Heroic')}
-          </Button>
-          {onGoToLibrary && (
+          {isPage ? (
             <Button
-              variant="ghost"
-              icon={<Icon glyph={RotateCcw} size="sm" />}
-              onClick={onGoToLibrary}
+              icon={
+                <Icon
+                  glyph={ArrowLeft}
+                  size="sm"
+                  className="AppError__mirror"
+                />
+              }
+              onClick={onBackToLibrary}
             >
-              {t('error.boundary.go-to-library', 'Back to library')}
+              {t('error.back-to-library', 'Back to library')}
+            </Button>
+          ) : (
+            <Button
+              icon={<Icon glyph={RefreshCw} size="sm" />}
+              onClick={onReload}
+            >
+              {t('error.reload', 'Reload Heroic')}
             </Button>
           )}
+
           <Button
-            variant="ghost"
-            icon={<Icon glyph={ExternalLink} size="sm" />}
-            onClick={handleOpenIssue}
+            variant="secondary"
+            icon={<Icon glyph={Copy} size="sm" />}
+            onClick={handleCopyReport}
+            disabled={busy}
           >
-            {t('error.boundary.report-issue', 'Report on GitHub')}
+            {busy
+              ? t('error.preparing-report', 'Preparing…')
+              : t('error.copy-report', 'Copy error report')}
           </Button>
+
+          <div className="AppError__menu" ref={menuRef}>
+            <button
+              type="button"
+              ref={menuTriggerRef}
+              className="AppError__menuTrigger"
+              aria-label={t('error.more-actions', 'More actions')}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              onClick={handleMenuToggle}
+              onKeyDown={(event) => {
+                if (event.key === 'Escape') closeMenu()
+              }}
+            >
+              <Icon glyph={EllipsisVertical} size="lg" />
+            </button>
+
+            {menuOpen && (
+              <div
+                className="AppError__menuPanel"
+                role="menu"
+                aria-label={t('error.more-actions', 'More actions')}
+                onKeyDown={handleMenuKeyDown}
+              >
+                {menuActions.map((action) => (
+                  <button
+                    key={action.id}
+                    type="button"
+                    role="menuitem"
+                    className={classNames('AppError__menuItem', {
+                      'is-separated': action.separated
+                    })}
+                    onClick={() => {
+                      closeMenu(false)
+                      action.onSelect()
+                    }}
+                  >
+                    <Icon glyph={action.icon} size="sm" />
+                    <span>{action.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="AppError__feedback" aria-live="polite">
           {feedback && (
-            <p
-              className={`AppError__feedback-message is-${feedback.tone}`}
-              role="status"
-            >
+            <p className={`AppError__feedback-message is-${feedback.tone}`}>
               {feedback.message}
             </p>
           )}
         </div>
-
-        <p className="AppError__hint">
-          {t(
-            'error.boundary.hint',
-            'The error report includes the stack trace, your system information and the Heroic log. Attach it when opening an issue.'
-          )}
-        </p>
       </Panel>
     </div>
   )
 }
 
+/** Full-screen boundary for errors thrown by the app shell itself. */
 export default function AppErrorBoundary() {
+  const error = useRouteError()
+  const location = useLocation()
+
+  const route = `${location.pathname}${location.search}${location.hash}`
+
+  return (
+    <AppErrorScreen
+      variant="shell"
+      error={error}
+      route={route}
+      onReload={() => window.location.reload()}
+    />
+  )
+}
+
+/** Boundary for the pathless route that wraps the pages inside the shell. */
+export function PageErrorBoundary() {
   const error = useRouteError()
   const location = useLocation()
   const navigate = useNavigate()
@@ -432,9 +583,11 @@ export default function AppErrorBoundary() {
 
   return (
     <AppErrorScreen
+      variant="page"
       error={error}
       route={route}
-      onGoToLibrary={() => navigate('/')}
+      onBackToLibrary={() => navigate('/')}
+      onRetry={() => navigate(route, { replace: true })}
     />
   )
 }
