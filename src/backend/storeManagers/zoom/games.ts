@@ -54,7 +54,7 @@ import { ZoomInstallPlatform } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
 import { linuxInstallerPath } from './install'
 import { applyLinuxGameFiles } from './linuxInstall'
-import { findBatchLauncher } from './install'
+import { findBatchLauncher, parseBatchLauncher } from './install'
 import { missingInstallersError } from './errors'
 import { resolveZoomInstallSelection } from './selection'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
@@ -791,6 +791,8 @@ export default class ZoomGame implements Game {
       }
 
       let executable = gameSettings.targetExe || gameInfo.install.executable
+      let batchArgs: string[] = []
+
       // Installs made before the launcher preference stored scummvm.exe
       // directly; prefer the packaged .bat launcher when one exists.
       if (
@@ -806,6 +808,24 @@ export default class ZoomGame implements Game {
           logWarning(`Could not read launchers: ${error}`, LogPrefix.Zoom)
         }
       }
+
+      // Batch launchers contain spaces and quote their own arguments, so
+      // parse them and run the real target instead of going through cmd.
+      if (executable.toLowerCase().endsWith('.bat')) {
+        try {
+          const content = await fs.promises.readFile(
+            join(gameInfo.install.install_path, executable),
+            'utf8'
+          )
+          const parsed = parseBatchLauncher(content)
+          if (parsed) {
+            executable = parsed.executable
+            batchArgs = parsed.args
+          }
+        } catch (error) {
+          logWarning(`Could not read launcher: ${error}`, LogPrefix.Zoom)
+        }
+      }
       const startFolder = isAbsolute(executable)
         ? dirname(executable)
         : dirname(join(gameInfo.install.install_path, executable))
@@ -819,11 +839,8 @@ export default class ZoomGame implements Game {
         }
       }
 
-      const isBatch = executable.toLowerCase().endsWith('.bat')
       const result = await runWineCommand({
-        commandParts: isBatch
-          ? ['cmd', '/c', basename(executable), ...commandParts]
-          : [basename(executable), ...commandParts],
+        commandParts: [basename(executable), ...batchArgs, ...commandParts],
         gameSettings,
         gameInstallPath: gameInfo.install.install_path,
         installFolderName: gameInfo.folder_name,

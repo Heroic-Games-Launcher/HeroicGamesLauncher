@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { findBatchLauncher } from '../install'
+import { findBatchLauncher, parseBatchLauncher } from '../install'
 
 describe('findBatchLauncher', () => {
   let dir: string
@@ -34,5 +34,36 @@ describe('findBatchLauncher', () => {
     writeFileSync(join(dir, 'game.exe'), '')
 
     expect(findBatchLauncher(dir)).toBeUndefined()
+  })
+})
+
+describe('parseBatchLauncher', () => {
+  it('extracts the target and arguments from a Zoom launcher', () => {
+    const line =
+      'start .\\ScummVM\\scummvm.exe --zoom-splash=black --no-console -c "thecolony.ini" colony'
+
+    expect(parseBatchLauncher(line)).toEqual({
+      executable: 'ScummVM/scummvm.exe',
+      args: [
+        '--zoom-splash=black',
+        '--no-console',
+        '-c',
+        'thecolony.ini',
+        'colony'
+      ]
+    })
+  })
+
+  it('handles a quoted executable with spaces', () => {
+    const line = 'start "" ".\\Game Files\\My Game.exe" -windowed'
+
+    expect(parseBatchLauncher(line)).toEqual({
+      executable: 'Game Files/My Game.exe',
+      args: ['-windowed']
+    })
+  })
+
+  it('returns undefined when there is no executable', () => {
+    expect(parseBatchLauncher('echo hello')).toBeUndefined()
   })
 })

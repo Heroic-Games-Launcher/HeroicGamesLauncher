@@ -46,3 +46,32 @@ export function findBatchLauncher(installPath: string): string | undefined {
 
   return bats.find((name) => /launch/i.test(name)) ?? bats[0]
 }
+
+export interface BatchLauncher {
+  executable: string
+  args: string[]
+}
+
+// Parses the simple launchers Zoom ships for DOS/ScummVM games, e.g.
+//   start .\\ScummVM\\scummvm.exe --zoom-splash=black -c "game.ini" gameid
+export function parseBatchLauncher(content: string): BatchLauncher | undefined {
+  const line = content
+    .split(/\r?\n/)
+    .find((l) => /\.exe/i.test(l) && !/^\s*(rem|::)/i.test(l))
+
+  if (!line) return undefined
+
+  const tokens = [...line.matchAll(/"([^"]*)"|(\S+)/g)].map(
+    (match) => match[1] ?? match[2]
+  )
+
+  const exeIndex = tokens.findIndex(
+    (token) => token && token.toLowerCase().endsWith('.exe')
+  )
+  if (exeIndex === -1) return undefined
+
+  const executable = tokens[exeIndex].replaceAll('\\', '/').replace(/^\.\//, '')
+  const args = tokens.slice(exeIndex + 1).filter(Boolean)
+
+  return { executable, args }
+}
