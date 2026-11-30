@@ -162,6 +162,8 @@ export default class SteamLibraryManager implements LibraryManager {
         info.storeStatus = 'removed'
       } else if (game.type === 'Delisted') {
         info.storeStatus = 'delisted'
+      } else if (game.type === 'Beta') {
+        info.isBeta = true
       }
 
       if (game.is_installed && game.install_path) {

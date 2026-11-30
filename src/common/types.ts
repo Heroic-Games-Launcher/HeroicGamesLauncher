@@ -256,6 +256,8 @@ export interface GameInfo {
   isFamilyShare?: boolean
   // Steam game pulled from the store
   storeStatus?: 'removed' | 'delisted'
+  // Steam beta or playtest app
+  isBeta?: boolean
   browserUrl?: string
   description?: string
   //used for store release versions. if remote !== local, then update
