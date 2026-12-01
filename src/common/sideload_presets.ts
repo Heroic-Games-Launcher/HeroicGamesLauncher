@@ -132,8 +132,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
         fileName: 'EAappInstaller.exe',
         // Same flags used for the EA app that ships with Epic-managed games.
         args: ['EAX_LAUNCH_CLIENT=0', 'IGNORE_INSTALLED=1'],
-        // EA's installer runs unattended with /S (same as Faugus and Lutris).
-        silentArgs: ['/S'],
         env: {
           PROTON_ENABLE_WAYLAND: '0'
         }

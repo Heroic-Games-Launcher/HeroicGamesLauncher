@@ -57,4 +57,5 @@ export const getSideloadPresetArtwork = makeHandlerInvoker('getSideloadPresetArt
 export const downloadSideloadPresetInstaller = makeHandlerInvoker('downloadSideloadPresetInstaller')
 export const runSideloadPresetInstaller = makeHandlerInvoker('runSideloadPresetInstaller')
 export const detectSideloadPresetExecutable = makeHandlerInvoker('detectSideloadPresetExecutable')
+export const getSideloadPresetStatuses = makeHandlerInvoker('getSideloadPresetStatuses')
 export const onPresetDownloadProgress = frontendListenerSlot('presetDownloadProgress')

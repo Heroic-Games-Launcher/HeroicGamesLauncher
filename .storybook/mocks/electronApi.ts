@@ -53,6 +53,7 @@ const defaults: Record<string, unknown> = {
   readFile: () => Promise.resolve(''),
   winetricksListInstalled: () => Promise.resolve([]),
   winetricksListAvailable: () => Promise.resolve([]),
+  getSideloadPresetStatuses: () => Promise.resolve({}),
   getSideloadPresetArtwork: (presetId: string) => {
     const artwork: Record<string, string> = {
       battlenet: 'battlenet',

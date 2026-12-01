@@ -315,9 +315,12 @@
         "presets": {
             "title": "Add a game or app",
             "subtitle": "Start from a preset, or add your own executable or web URL.",
-            "disclaimer": "Presets download the official installer straight from the vendor and run it for you. Heroic bundles no third-party software, and some installers still need your input.",
+            "disclaimer-short": "Presets download the official installer directly from the vendor. No third-party software is bundled.",
             "badge-launcher": "Launcher",
             "badge-web": "Web app",
+            "installed": "Installed",
+            "add": "Add",
+            "add-again": "Add again",
             "custom": {
                 "title": "Custom",
                 "hint": "Need something else? Add any executable, script or web URL."

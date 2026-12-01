@@ -130,6 +130,7 @@ import {
   detectPresetExecutable,
   downloadPresetInstaller,
   getPresetArtwork,
+  getPresetStatuses,
   runPresetInstaller
 } from './storeManagers/sideload/presets'
 import {
@@ -1589,6 +1590,8 @@ addHandler('runSideloadPresetInstaller', async (e, presetId) =>
 addHandler('detectSideloadPresetExecutable', async (e, presetId) =>
   detectPresetExecutable(presetId)
 )
+
+addHandler('getSideloadPresetStatuses', async () => getPresetStatuses())
 
 addListener('setGameMetadataOverride', (e, args) => {
   const { appName, title, art_cover, art_square } = args

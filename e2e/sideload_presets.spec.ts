@@ -54,4 +54,18 @@ electronTest('Add game presets', async (app, page) => {
       page.getByText('Xbox Cloud Gaming', { exact: true }).first()
     ).toBeVisible()
   })
+
+  await test.step('marks installed presets and warns before reuse', async () => {
+    await page
+      .getByRole('button', { name: /add game/i })
+      .first()
+      .click()
+    const xboxCard = page.getByTestId('preset-xbox-cloud')
+    await expect(xboxCard).toHaveClass(/presetCard--installed/)
+
+    await xboxCard.click()
+    await expect(page.getByText(/is already installed/i)).toBeVisible()
+    await page.getByRole('button', { name: /^continue anyway$/i }).click()
+    await expect(page.locator('#sideload-game-url')).toBeVisible()
+  })
 })

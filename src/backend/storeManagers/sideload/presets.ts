@@ -11,6 +11,7 @@ import { dirname, extname, join } from 'path'
 import { pathToFileURL } from 'url'
 
 import {
+  SIDELOAD_PRESETS,
   getSideloadPreset,
   getSideloadPresetAppName,
   type SideloadPreset,
@@ -30,6 +31,8 @@ import { downloadFile, spawnAsync } from 'backend/utils'
 import { isWindows } from 'backend/constants/environment'
 import { getPresetCandidatePaths, getPresetSearchRoots } from './preset_paths'
 import { publicDir, toolsPath, userDataPath } from 'backend/constants/paths'
+
+import { libraryStore } from './electronStores'
 
 import type { GameSettings } from 'common/types'
 
@@ -56,6 +59,41 @@ function getLauncherPreset(presetId: string): SideloadPreset & {
     throw new Error(`SideLoad preset "${presetId}" is not a launcher preset`)
   }
   return preset as SideloadPreset & { launcher: SideloadPresetLauncher }
+}
+
+export interface SideloadPresetStatus {
+  installed: boolean
+  prefixExists: boolean
+  prefix?: string
+}
+
+/**
+ * Whether a preset is already in the library and whether its prefix still
+ * exists on disk. Used by the preset picker to show the "Installed" badge and
+ * warn before reusing a prefix.
+ */
+export function getPresetStatuses(): Record<string, SideloadPresetStatus> {
+  const games = libraryStore.get('games', [])
+  const statuses: Record<string, SideloadPresetStatus> = {}
+
+  for (const preset of SIDELOAD_PRESETS) {
+    const appName = getSideloadPresetAppName(preset)
+    const installed = games.some(
+      (game) => game.presetId === preset.id || game.app_name === appName
+    )
+    const prefix = GameConfig.get(appName).config?.winePrefix
+    const prefixExists = Boolean(
+      prefix && prefix !== '...' && existsSync(prefix)
+    )
+
+    statuses[preset.id] = {
+      installed,
+      prefixExists,
+      prefix: prefixExists ? prefix : undefined
+    }
+  }
+
+  return statuses
 }
 
 export function getPresetInstallerPath(preset: SideloadPreset): string {

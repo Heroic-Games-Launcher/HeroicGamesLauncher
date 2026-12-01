@@ -2,104 +2,97 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--space-lg) var(--modal-padding-inline) var(--space-xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.presetPicker__disclaimer {
-  margin: 0;
-}
-
-.presetPicker__group {
+  padding: var(--space-md) var(--modal-padding-inline) var(--space-md);
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
 }
 
+.presetPicker__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0;
+  font-size: var(--body-sm);
+  color: var(--text-secondary);
+}
+
 .presetPicker__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-sm-fixed);
 }
 
 .presetCard {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2xs);
-  padding: var(--space-sm);
-  text-align: start;
-  color: var(--text-default);
-  background: var(--panel-background, var(--background-darker));
-  border: 1px solid var(--panel-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition:
-    transform 120ms ease,
-    border-color 120ms ease,
-    background 120ms ease;
-}
-
-.presetCard:hover {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-.presetCard:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-}
-
-.presetCard__artWrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 1;
+  height: 100%;
   overflow: hidden;
-  background: var(--background-darker);
-  border-radius: var(--radius-xs);
+  cursor: pointer;
+  background: var(--panel-surface, var(--background-darker));
+  border: none;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition:
+    box-shadow 0.2s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.presetCard:hover,
+.presetCard:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px var(--navbar-accent, var(--accent)),
+    0 8px 24px -12px var(--navbar-accent, var(--accent));
+}
+
+.presetCard--installed {
+  opacity: 0.55;
+}
+
+.presetCard--installed:hover,
+.presetCard--installed:focus-visible {
+  opacity: 0.8;
+}
+
+.presetCard .presetCard__card.Panel {
+  flex: 1;
+  gap: var(--space-xs-fixed);
+  padding: var(--space-sm-fixed);
+  background: transparent;
+  border-radius: 0;
+}
+
+.presetCard .FeatureCard__footer {
+  margin-top: auto;
+}
+
+.presetCard .FeatureCard__description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .presetCard__art {
-  display: block;
-  width: 100%;
-  height: 100%;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
   object-fit: cover;
+  border-radius: var(--radius-sm);
 }
 
-.presetCard__badge {
-  position: absolute;
-  inset-block-end: var(--space-xs);
-  inset-inline-start: var(--space-xs);
-  display: inline-flex;
+.presetCard__art--custom {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  font-size: var(--text-xs);
-  color: #fff;
-  background: rgb(0 0 0 / 60%);
-  border-radius: var(--radius-pill);
-  backdrop-filter: blur(6px);
+  justify-content: center;
+  color: var(--primary);
+  background: var(--background-darker);
 }
 
-.presetCard__title {
-  font-family: var(--primary-font-family);
-  font-size: var(--title-sm);
-  font-weight: var(--bold);
-  line-height: var(--leading-tight);
-}
-
-.presetCard__description {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: var(--body-sm);
-  line-height: var(--leading-normal);
-  color: var(--text-secondary);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+.presetCard__actions {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
 }
 
 .presetPickerFooter {
@@ -114,12 +107,13 @@
   color: var(--text-secondary);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .presetCard {
-    transition: none;
+@media (max-width: 700px) {
+  .presetPicker__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .presetCard:hover {
-    transform: none;
+  .presetPickerFooter {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

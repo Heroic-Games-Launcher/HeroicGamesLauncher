@@ -516,6 +516,12 @@ interface AsyncIPCFunctions {
     silent?: boolean
   ) => Promise<{ status: 'done' | 'error'; error?: string }>
   detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
+  getSideloadPresetStatuses: () => Promise<
+    Record<
+      string,
+      { installed: boolean; prefixExists: boolean; prefix?: string }
+    >
+  >
 }
 
 interface FrontendMessages {

@@ -63,7 +63,7 @@ describe('sideload preset catalog', () => {
     const ubisoft = getSideloadPreset('ubisoft-connect')
     const battlenet = getSideloadPreset('battlenet')
 
-    expect(ea?.launcher?.installer.silentArgs).toEqual(['/S'])
+    expect(ea?.launcher?.installer.silentArgs).toBeUndefined()
     expect(ubisoft?.launcher?.installer.silentArgs).toEqual(['/S'])
     expect(battlenet?.launcher?.installer.silentArgs).toBeUndefined()
     expect(battlenet?.launcher?.installer.env?.WINE_SIMULATE_WRITECOPY).toBe(

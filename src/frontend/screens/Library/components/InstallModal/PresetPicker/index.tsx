@@ -1,7 +1,8 @@
 import './index.scss'
-import { useEffect, useMemo, useState } from 'react'
+import { KeyboardEvent, useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Globe, Layers } from 'lucide-react'
+import classNames from 'classnames'
+import { CircleCheck, Globe, Info, Layers } from 'lucide-react'
 
 import {
   SIDELOAD_PRESETS,
@@ -9,9 +10,11 @@ import {
   type SideloadPresetPlatform,
   isSideloadPresetAvailableOn
 } from 'common/sideload_presets'
-import { Alert, CachedImage, Icon, SectionHeader } from 'frontend/components/UI'
-import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
+import { Badge, CachedImage, Icon, SectionHeader } from 'frontend/components/UI'
+import FeatureCard from 'frontend/components/UI/FeatureCard'
 import Button from 'frontend/components/UI/Button'
+import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
+import ContextProvider from 'frontend/state/ContextProvider'
 import fallbackImage from 'frontend/assets/heroic_card.jpg'
 
 type Props = {
@@ -20,44 +23,99 @@ type Props = {
   onCustom: () => void
 }
 
+type PresetStatus = {
+  installed: boolean
+  prefixExists: boolean
+  prefix?: string
+}
+
+function handleCardKeyDown(
+  event: KeyboardEvent<HTMLDivElement>,
+  onSelect: () => void
+) {
+  if (event.target !== event.currentTarget) return
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault()
+    onSelect()
+  }
+}
+
 function PresetCard({
   preset,
   artwork,
-  badgeIcon,
-  badgeLabel,
+  installed,
   onSelect
 }: {
   preset: SideloadPreset
   artwork?: string
-  badgeIcon: typeof Globe
-  badgeLabel: string
+  installed: boolean
   onSelect: () => void
 }) {
   const { t } = useTranslation('gamepage')
+  const isLauncher = preset.kind === 'launcher'
 
   return (
-    <button
-      type="button"
-      className="presetCard"
+    <div
+      className={classNames('presetCard', {
+        'presetCard--installed': installed
+      })}
+      role="button"
+      tabIndex={0}
       onClick={onSelect}
+      onKeyDown={(event) => handleCardKeyDown(event, onSelect)}
       data-testid={`preset-${preset.id}`}
     >
-      <span className="presetCard__artWrap">
-        <CachedImage
-          className="presetCard__art"
-          src={artwork || fallbackImage}
-          fallback={fallbackImage}
-        />
-        <span className="presetCard__badge">
-          <Icon glyph={badgeIcon} size="sm" />
-          {badgeLabel}
-        </span>
-      </span>
-      <span className="presetCard__title">{preset.title}</span>
-      <span className="presetCard__description">
-        {t(preset.descriptionKey, preset.title)}
-      </span>
-    </button>
+      <FeatureCard
+        className="presetCard__card"
+        layout="inline"
+        icon={
+          <CachedImage
+            className="presetCard__art"
+            src={artwork || fallbackImage}
+            fallback={fallbackImage}
+            alt={preset.title}
+          />
+        }
+        title={preset.title}
+        description={t(preset.descriptionKey, preset.title)}
+        meta={
+          <>
+            <Badge
+              variant="neutral"
+              glyph={isLauncher ? Layers : Globe}
+              className="presetCard__typeBadge"
+            >
+              {isLauncher
+                ? t('sideload.presets.badge-launcher', 'Launcher')
+                : t('sideload.presets.badge-web', 'Web app')}
+            </Badge>
+            {installed && (
+              <Badge variant="success" glyph={CircleCheck}>
+                {t('sideload.presets.installed', 'Installed')}
+              </Badge>
+            )}
+          </>
+        }
+        action={
+          <div className="presetCard__actions">
+            <Button
+              variant={installed ? 'ghost' : 'secondary'}
+              size="md"
+              fullWidth
+              onClick={(event) => {
+                event.stopPropagation()
+                onSelect()
+              }}
+              onKeyDown={(event) => event.stopPropagation()}
+            >
+              {installed
+                ? t('sideload.presets.add-again', 'Add again')
+                : t('sideload.presets.add', 'Add')}
+            </Button>
+          </div>
+        }
+      />
+    </div>
   )
 }
 
@@ -67,7 +125,9 @@ export default function PresetPicker({
   onCustom
 }: Props) {
   const { t } = useTranslation('gamepage')
+  const { showDialogModal } = useContext(ContextProvider)
   const [artwork, setArtwork] = useState<Record<string, string>>({})
+  const [statuses, setStatuses] = useState<Record<string, PresetStatus>>({})
 
   const availablePresets = useMemo(
     () =>
@@ -102,6 +162,71 @@ export default function PresetPicker({
     }
   }, [availablePresets])
 
+  useEffect(() => {
+    let cancelled = false
+
+    window.api
+      .getSideloadPresetStatuses()
+      .then((result) => {
+        if (!cancelled) {
+          setStatuses(result)
+        }
+      })
+      .catch(() => {})
+
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const selectPreset = (preset: SideloadPreset) => {
+    const status = statuses[preset.id]
+
+    if (status?.installed || status?.prefixExists) {
+      const prefix = status.prefix ?? ''
+      showDialogModal({
+        title: status.installed
+          ? t(
+              'sideload.presets.installed-warning.title',
+              '{{title}} is already installed',
+              { title: preset.title }
+            )
+          : t(
+              'sideload.presets.prefix-warning.title',
+              'A Wine prefix already exists'
+            ),
+        message: status.installed
+          ? prefix
+            ? t(
+                'sideload.presets.installed-warning.message',
+                'Continuing will run the preset again and may reinstall or overwrite files in {{prefix}}. You can change the prefix in the next step.',
+                { prefix }
+              )
+            : t(
+                'sideload.presets.installed-warning.no-prefix-message',
+                'Continuing will run the preset again. You can adjust the setup in the next step.'
+              )
+          : t(
+              'sideload.presets.prefix-warning.message',
+              'Heroic found an existing prefix at {{prefix}}. Continuing will reuse it. You can change it in the next step.',
+              { prefix }
+            ),
+        buttons: [
+          {
+            text: t('sideload.presets.warning.continue', 'Continue anyway'),
+            variant: 'primary',
+            onClick: () => onSelectPreset(preset)
+          },
+          { text: t('sideload.presets.warning.cancel', 'Cancel') }
+        ],
+        type: 'MESSAGE'
+      })
+      return
+    }
+
+    onSelectPreset(preset)
+  }
+
   return (
     <>
       <ModalContent className="presetPicker">
@@ -112,34 +237,25 @@ export default function PresetPicker({
             'Start from a preset, or add your own executable or web URL.'
           )}
         />
-        <Alert variant="info" className="presetPicker__disclaimer">
+        <p className="presetPicker__note">
+          <Icon glyph={Info} size="sm" />
           {t(
-            'sideload.presets.disclaimer',
-            'Presets download the official installer straight from the vendor and run it for you. Heroic bundles no third-party software, and some installers still need your input.'
+            'sideload.presets.disclaimer-short',
+            'Presets download the official installer directly from the vendor. No third-party software is bundled.'
           )}
-        </Alert>
+        </p>
 
-        <section className="presetPicker__group">
-          <div className="presetPicker__grid">
-            {availablePresets.map((preset) => {
-              const isLauncher = preset.kind === 'launcher'
-              return (
-                <PresetCard
-                  key={preset.id}
-                  preset={preset}
-                  artwork={artwork[preset.id]}
-                  badgeIcon={isLauncher ? Layers : Globe}
-                  badgeLabel={
-                    isLauncher
-                      ? t('sideload.presets.badge-launcher', 'Launcher')
-                      : t('sideload.presets.badge-web', 'Web app')
-                  }
-                  onSelect={() => onSelectPreset(preset)}
-                />
-              )
-            })}
-          </div>
-        </section>
+        <div className="presetPicker__grid">
+          {availablePresets.map((preset) => (
+            <PresetCard
+              key={preset.id}
+              preset={preset}
+              artwork={artwork[preset.id]}
+              installed={Boolean(statuses[preset.id]?.installed)}
+              onSelect={() => selectPreset(preset)}
+            />
+          ))}
+        </div>
       </ModalContent>
       <ModalFooter className="presetPickerFooter">
         <span className="presetPickerFooter__hint">
@@ -153,7 +269,7 @@ export default function PresetPicker({
           onClick={onCustom}
           data-testid="preset-custom"
         >
-          {t('sideload.presets.custom.title', 'Custom')}
+          {t('sideload.presets.custom.action', 'Add manually')}
         </Button>
       </ModalFooter>
     </>
