@@ -5,6 +5,7 @@ import axios from 'axios'
 import {
   getSideloadPreset,
   getSideloadPresetAppName,
+  type MissingSideloadGame,
   type ScannedSideloadGame,
   type SideloadPreset
 } from 'common/sideload_presets'
@@ -21,6 +22,7 @@ import type { GameInfo } from 'common/types'
 
 interface SideloadScanResult {
   games: ScannedSideloadGame[]
+  missing: MissingSideloadGame[]
   prefix?: string
   error?: string
 }
@@ -427,15 +429,47 @@ function markAlreadyAdded(
   })
 }
 
+function getMissingGames(
+  preset: SideloadPreset,
+  games: ScannedSideloadGame[]
+): MissingSideloadGame[] {
+  const detected = new Set(games.map((game) => game.id))
+
+  return libraryStore
+    .get('games', [])
+    .filter((entry) => {
+      if (entry.sourcePresetId !== preset.id || !entry.storeGameId) {
+        return false
+      }
+      if (detected.has(entry.storeGameId)) {
+        return false
+      }
+      // Some stores leave an empty install folder behind after uninstalling.
+      // Treat the entry as missing when either its executable or its folder
+      // is gone.
+      const executableMissing = Boolean(
+        entry.install?.executable && !existsSync(entry.install.executable)
+      )
+      const folderMissing = !entry.folder_name || !existsSync(entry.folder_name)
+      return executableMissing || folderMissing
+    })
+    .map((entry) => ({
+      appName: entry.app_name,
+      title: entry.title,
+      storeGameId: entry.storeGameId
+    }))
+    .sort((a, b) => a.title.localeCompare(b.title))
+}
+
 export async function scanPresetGames(
   presetId: string
 ): Promise<SideloadScanResult> {
   const preset = getSideloadPreset(presetId)
   if (!preset?.launcher) {
-    return { games: [], error: 'not-a-launcher-preset' }
+    return { games: [], missing: [], error: 'not-a-launcher-preset' }
   }
   if (isWindows) {
-    return { games: [], error: 'unsupported-platform' }
+    return { games: [], missing: [], error: 'unsupported-platform' }
   }
 
   const appName = getSideloadPresetAppName(preset)
@@ -443,12 +477,12 @@ export async function scanPresetGames(
   const settings = gameConfig.config ?? (await gameConfig.getSettings())
   const prefix = settings?.winePrefix
   if (!prefix || prefix === '...' || !existsSync(prefix)) {
-    return { games: [], error: 'prefix-not-found' }
+    return { games: [], missing: [], error: 'prefix-not-found' }
   }
 
   const registryRoot = getRegistryRoot(prefix)
   if (!registryRoot) {
-    return { games: [], error: 'registry-not-found', prefix }
+    return { games: [], missing: [], error: 'registry-not-found', prefix }
   }
 
   const games = markAlreadyAdded(
@@ -456,11 +490,14 @@ export async function scanPresetGames(
     scanGamesForPreset(preset, registryRoot, readRegistrySections(registryRoot))
   ).sort((a, b) => a.title.localeCompare(b.title))
 
+  const missing = getMissingGames(preset, games)
+
   logInfo(
-    `Scanned ${games.length} game(s) in ${preset.title} prefix`,
+    `Scanned ${games.length} game(s) in ${preset.title} prefix` +
+      (missing.length ? `, ${missing.length} missing` : ''),
     LogPrefix.Sideload
   )
-  return { games, prefix }
+  return { games, missing, prefix }
 }
 
 async function getBottlesArtwork(title: string): Promise<string | undefined> {

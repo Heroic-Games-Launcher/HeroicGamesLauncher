@@ -525,6 +525,15 @@
         "launch-via": "Launches via {{launcher}}",
         "launch-direct": "Direct executable",
         "select": "Select {{title}}",
+        "missing": {
+            "title": "Games no longer installed",
+            "banner": "Still in your Heroic library, but no longer installed by {{launcher}}:",
+            "confirm-title": "Remove from Heroic?",
+            "confirm-message": "These games were removed from {{launcher}} but are still in your Heroic library:",
+            "remove": "Remove from Heroic",
+            "removing": "Removing…",
+            "failed": "Could not remove the games from Heroic: {{error}}"
+        },
         "success": {
             "title": "Added to your library",
             "message_one": "The game was added to your library.",

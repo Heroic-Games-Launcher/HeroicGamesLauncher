@@ -8,6 +8,63 @@
   font-size: var(--body-md);
 }
 
+.scanGamesDialog__missing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--background-darker);
+  border: 1px solid var(--status-warning, var(--accent));
+  border-radius: var(--radius-sm);
+}
+
+.scanGamesDialog__missing strong {
+  display: block;
+  color: var(--text-default);
+}
+
+.scanGamesDialog__missing p {
+  margin: var(--space-xs) 0;
+  color: var(--text-secondary);
+  font-size: var(--body-sm);
+}
+
+.scanGamesDialog__missing ul {
+  margin: 0;
+  padding-inline-start: var(--space-lg);
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.scanGamesDialog__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding: var(--space-md);
+  background: var(--background-darker);
+  border: 1px solid var(--status-warning, var(--accent));
+  border-radius: var(--radius-sm);
+}
+
+.scanGamesDialog__confirm p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--body-sm);
+}
+
+.scanGamesDialog__confirm ul {
+  margin: 0;
+  padding-inline-start: var(--space-lg);
+}
+
+.scanGamesDialog__confirmActions {
+  display: flex;
+  gap: var(--space-sm);
+}
+
 .scanGamesDialog__status {
   display: flex;
   align-items: center;

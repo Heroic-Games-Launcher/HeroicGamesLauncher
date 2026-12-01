@@ -3,7 +3,10 @@ import { useCallback, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LoaderCircle, ScanSearch } from 'lucide-react'
 
-import type { ScannedSideloadGame } from 'common/sideload_presets'
+import type {
+  MissingSideloadGame,
+  ScannedSideloadGame
+} from 'common/sideload_presets'
 import { Alert, Badge, Button, Icon, Tooltip } from 'frontend/components/UI'
 import Checkbox from 'frontend/components/UI/Checkbox'
 import {
@@ -55,9 +58,13 @@ function ScanGamesDialog({
   const { t } = useTranslation('gamepage')
   const { showDialogModal } = useContext(ContextProvider)
   const [games, setGames] = useState<ScannedSideloadGame[]>([])
+  const [missing, setMissing] = useState<MissingSideloadGame[]>([])
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [loading, setLoading] = useState(true)
   const [adding, setAdding] = useState(false)
+  const [removing, setRemoving] = useState(false)
+  const [confirmingRemoval, setConfirmingRemoval] = useState(false)
+  const [removeError, setRemoveError] = useState('')
   const [error, setError] = useState('')
 
   const scan = useCallback(async () => {
@@ -68,8 +75,10 @@ function ScanGamesDialog({
       if (result.error) {
         setError(result.error)
         setGames([])
+        setMissing([])
       } else {
         setGames(result.games)
+        setMissing(result.missing ?? [])
         setSelected((current) => {
           const next = new Set<string>()
           for (const game of result.games) {
@@ -83,6 +92,7 @@ function ScanGamesDialog({
     } catch (scanError) {
       setError(String(scanError))
       setGames([])
+      setMissing([])
     } finally {
       setLoading(false)
     }
@@ -177,6 +187,36 @@ function ScanGamesDialog({
     }
   }
 
+  const removeMissing = async () => {
+    setRemoving(true)
+    setRemoveError('')
+    try {
+      for (const game of missing) {
+        await window.api.uninstall(game.appName, 'sideload', false, false)
+      }
+      setConfirmingRemoval(false)
+      await scan()
+    } catch (error) {
+      setRemoveError(
+        t(
+          'scan-games.missing.failed',
+          'Could not remove the games from Heroic: {{error}}',
+          { error: String(error) }
+        )
+      )
+    } finally {
+      setRemoving(false)
+    }
+  }
+
+  const askRemoveMissing = () => {
+    if (!missing.length) {
+      return
+    }
+    setRemoveError('')
+    setConfirmingRemoval(true)
+  }
+
   const errorMessage = () => {
     switch (error) {
       case 'prefix-not-found':
@@ -225,15 +265,87 @@ function ScanGamesDialog({
 
         {!loading && error && <Alert variant="error">{errorMessage()}</Alert>}
 
-        {!loading && !error && games.length === 0 && (
-          <Alert variant="neutral">
-            {t(
-              'scan-games.empty',
-              'No installed games were found. Install a game through {{launcher}}, then use Rescan.',
-              { launcher: launcherTitle }
-            )}
-          </Alert>
+        {!loading && !error && missing.length > 0 && !confirmingRemoval && (
+          <div className="scanGamesDialog__missing">
+            <div>
+              <strong>
+                {t('scan-games.missing.title', 'Games no longer installed')}
+              </strong>
+              <p>
+                {t(
+                  'scan-games.missing.banner',
+                  'Still in your Heroic library, but no longer installed by {{launcher}}:',
+                  { launcher: launcherTitle }
+                )}
+              </p>
+              <ul>
+                {missing.map((game) => (
+                  <li key={game.appName}>{game.title}</li>
+                ))}
+              </ul>
+            </div>
+            <Button
+              variant="dangerSubtle"
+              onClick={askRemoveMissing}
+              disabled={loading}
+            >
+              {t('scan-games.missing.remove', 'Remove from Heroic')}
+            </Button>
+          </div>
         )}
+
+        {!loading && !error && confirmingRemoval && (
+          <div className="scanGamesDialog__confirm">
+            <strong>
+              {t('scan-games.missing.confirm-title', 'Remove from Heroic?')}
+            </strong>
+            <p>
+              {t(
+                'scan-games.missing.confirm-message',
+                'These games were removed from {{launcher}} but are still in your Heroic library:',
+                { launcher: launcherTitle }
+              )}
+            </p>
+            <ul>
+              {missing.map((game) => (
+                <li key={game.appName}>{game.title}</li>
+              ))}
+            </ul>
+            {removeError && <Alert variant="error">{removeError}</Alert>}
+            <div className="scanGamesDialog__confirmActions">
+              <Button
+                variant="danger"
+                onClick={() => void removeMissing()}
+                disabled={removing}
+              >
+                {removing
+                  ? t('scan-games.missing.removing', 'Removing…')
+                  : t('scan-games.missing.remove', 'Remove from Heroic')}
+              </Button>
+              <Button
+                variant="secondary"
+                onClick={() => setConfirmingRemoval(false)}
+                disabled={removing}
+              >
+                {t('box.cancel', 'Cancel')}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {!loading &&
+          !error &&
+          games.length === 0 &&
+          missing.length === 0 &&
+          !confirmingRemoval && (
+            <Alert variant="neutral">
+              {t(
+                'scan-games.empty',
+                'No installed games were found. Install a game through {{launcher}}, then use Rescan.',
+                { launcher: launcherTitle }
+              )}
+            </Alert>
+          )}
 
         {!loading && !error && games.length > 0 && (
           <div className="scanGamesDialog__list">

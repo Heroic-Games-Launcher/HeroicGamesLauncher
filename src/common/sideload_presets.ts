@@ -51,6 +51,12 @@ export interface SideloadPresetLauncher {
 
 type SideloadScanSource = 'ubisoft' | 'ea' | 'battlenet'
 
+export interface MissingSideloadGame {
+  appName: string
+  title: string
+  storeGameId?: string
+}
+
 export interface ScannedSideloadGame {
   /** Stable id used to deduplicate and re-add scanned games. */
   id: string

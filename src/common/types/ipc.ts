@@ -49,7 +49,10 @@ import type {
   WineManagerStatus,
   WineVersionInfo
 } from '../types'
-import type { ScannedSideloadGame } from '../sideload_presets'
+import type {
+  MissingSideloadGame,
+  ScannedSideloadGame
+} from '../sideload_presets'
 import type {
   CatalogLocaleSettings,
   CatalogProduct,
@@ -528,6 +531,7 @@ interface AsyncIPCFunctions {
   >
   scanSideloadPresetGames: (presetId: string) => Promise<{
     games: ScannedSideloadGame[]
+    missing: MissingSideloadGame[]
     prefix?: string
     error?: string
   }>
