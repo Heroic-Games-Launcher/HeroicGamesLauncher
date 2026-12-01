@@ -5,7 +5,8 @@ import {
   GameSettings,
   InstallArgs,
   InstallProgress,
-  LaunchOption
+  LaunchOption,
+  CloudSyncResult
 } from 'common/types'
 import { Game, InstallResult } from 'common/types/game_manager'
 import { libraryManagerMap } from '..'
@@ -102,7 +103,8 @@ export default class NileGameManager implements Game {
             shortDescription: info.description
           }
         : undefined,
-      releaseDate: info?.extra?.releaseDate
+      releaseDate: info?.extra?.releaseDate,
+      genres: info?.extra?.genres
     }
   }
 
@@ -149,7 +151,7 @@ export default class NileGameManager implements Game {
   }
 
   private defaultTmpProgress = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -179,10 +181,10 @@ export default class NileGameManager implements Game {
     }
 
     // parse log for game download progress
-    if (progress.bytes === '') {
+    if (progress.bytes === undefined) {
       const bytesMatch = data.match(/Downloaded: (\S+) MiB/m)
-      progress.bytes =
-        bytesMatch && bytesMatch?.length >= 2 ? `${bytesMatch[1]}MB` : ''
+      const bytes = Number(bytesMatch?.at(1))
+      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
     }
 
     // parse log for download speed
@@ -377,9 +379,11 @@ export default class NileGameManager implements Game {
       }
 
       if (await isUmuSupported(gameSettings)) {
-        const umuId = await getUmuId(gameInfo.app_name, gameInfo.runner)
-        if (umuId) {
-          commandEnv['GAMEID'] = umuId
+        const gameId =
+          gameSettings.umuGameId?.trim() ||
+          (await getUmuId(gameInfo.app_name, gameInfo.runner))
+        if (gameId) {
+          commandEnv['GAMEID'] = gameId
         }
       }
 
@@ -487,9 +491,15 @@ export default class NileGameManager implements Game {
     return res
   }
 
-  async syncSaves(): Promise<string> {
+  async syncSaves(): Promise<CloudSyncResult> {
     // Amazon Games doesn't support cloud saves
-    return ''
+    return {
+      appName: this.id,
+      runner: 'nile',
+      state: 'failed',
+      reason: 'not-supported',
+      output: ''
+    }
   }
 
   // FIXME: This doesn't respect the `RemoveArgs` passed to it

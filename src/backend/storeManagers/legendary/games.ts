@@ -8,7 +8,8 @@ import {
   InstallArgs,
   InstallPlatform,
   InstallProgress,
-  LaunchOption
+  LaunchOption,
+  CloudSyncResult
 } from 'common/types'
 import { GameConfig } from '../../game_config'
 import { GlobalConfig } from '../../config'
@@ -53,6 +54,8 @@ import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { Catalog, Product } from 'common/types/epic-graphql'
 import { sendFrontendMessage } from '../../ipc'
 import { Game } from 'common/types/game_manager'
+import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
+import { backupSaves } from 'backend/cloud_saves/backup'
 import {
   AllowedWineFlags,
   getWineFlags,
@@ -71,6 +74,7 @@ import { Path } from 'backend/schemas'
 import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
 import { epicRedistPath, legendaryInstalled } from './constants'
+import { formatEpicTags } from './tags'
 import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
@@ -187,6 +191,7 @@ export default class LegendaryGame implements Game {
           about: about.data.about,
           reqs: about.data.requirements.systems[0].details,
           releaseDate: about.data.meta.releaseDate?.substring(0, 19),
+          genres: formatEpicTags(about.data.meta?.tags),
           storeUrl: `https://www.epicgames.com/store/product/${slug}`
         }
       } else {
@@ -388,7 +393,7 @@ export default class LegendaryGame implements Game {
   }
 
   private defaultTmpProgres = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -422,10 +427,10 @@ export default class LegendaryGame implements Game {
     }
 
     // parse log for game download progress
-    if (progress.bytes === '') {
+    if (progress.bytes === undefined) {
       const bytesMatch = data.match(/Downloaded: (\S+.) MiB/m)
-      progress.bytes =
-        bytesMatch && bytesMatch?.length >= 2 ? `${bytesMatch[1]}MB` : ''
+      const bytes = Number(bytesMatch?.at(1))
+      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
     }
 
     // parse log for download speed
@@ -449,8 +454,8 @@ export default class LegendaryGame implements Game {
       Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100
 
     // calculate percentage
-    if (progress.bytes !== '') {
-      const downloaded = parseFloat(progress.bytes)
+    if (progress.bytes !== undefined) {
+      const downloaded = progress.bytes
       const downloadCache = totalDownloadSize - (this.currentDownloadSize ?? 0)
       const totalDownloaded = downloaded + downloadCache
       const newPercent =
@@ -654,6 +659,8 @@ export default class LegendaryGame implements Game {
     }
     this.addShortcuts()
 
+    libraryManagerMap['legendary'].refreshInstalled()
+
     return { status: 'done' }
   }
 
@@ -843,13 +850,38 @@ export default class LegendaryGame implements Game {
    * Sync saves.
    * Does NOT check for online connectivity.
    */
-  async syncSaves(arg: string, path: string): Promise<string> {
+  async syncSaves(arg: string, path: string): Promise<CloudSyncResult> {
+    const result: CloudSyncResult = {
+      appName: this.appName,
+      runner: 'legendary',
+      state: 'failed',
+      output: ''
+    }
+
     if (!path) {
       logError(
         'No path provided for SavesSync, check your settings!',
         LogPrefix.Legendary
       )
-      return 'No path provided.'
+      return { ...result, reason: 'no-path', output: 'No path provided.' }
+    }
+
+    if (arg === '--skip-upload' || arg === '--force-download') {
+      const backedUp = backupSaves({
+        appName: this.appName,
+        runner: 'legendary',
+        title: this.getGameInfo().title,
+        locations: [path],
+        force: true
+      })
+      if (!backedUp) {
+        return {
+          ...result,
+          reason: 'provider-error',
+          output:
+            'Could not back up the current saves, aborting the download to protect them'
+        }
+      }
     }
 
     const command: LegendaryCommand = {
@@ -864,7 +896,8 @@ export default class LegendaryGame implements Game {
     const res = await libraryManagerMap['legendary'].runRunnerCommand(command, {
       abortId: this.appName,
       logMessagePrefix: `Syncing saves for ${this.getGameInfo().title}`,
-      onOutput: (output) => (fullOutput += output)
+      onOutput: (output) => (fullOutput += output),
+      waitForChildProcesses: false
     })
 
     if (res.error) {
@@ -873,7 +906,31 @@ export default class LegendaryGame implements Game {
         LogPrefix.Legendary
       )
     }
-    return fullOutput
+
+    const parsed = parseLegendaryOutput(res.stdout, res.stderr)
+    if (res.error || res.abort) {
+      parsed.state = 'failed'
+      parsed.reason = 'provider-error'
+    }
+
+    if (parsed.state !== 'failed') {
+      backupSaves({
+        appName: this.appName,
+        runner: 'legendary',
+        title: this.getGameInfo().title,
+        locations: [path]
+      })
+    }
+
+    return {
+      ...result,
+      state: parsed.state,
+      action: parsed.action,
+      reason: parsed.reason,
+      remoteDate: parsed.remoteDate,
+      localDate: parsed.localDate,
+      output: fullOutput
+    }
   }
 
   async launch(
@@ -976,9 +1033,11 @@ export default class LegendaryGame implements Game {
       }
 
       if (await isUmuSupported(gameSettings)) {
-        const umuId = await getUmuId(gameInfo.app_name, gameInfo.runner)
-        if (umuId) {
-          commandEnv['GAMEID'] = umuId
+        const gameId =
+          gameSettings.umuGameId?.trim() ||
+          (await getUmuId(gameInfo.app_name, gameInfo.runner))
+        if (gameId) {
+          commandEnv['GAMEID'] = gameId
         }
       }
 
@@ -1004,7 +1063,8 @@ export default class LegendaryGame implements Game {
         .join(' '),
       ...wineFlags
     }
-    if (skipVersionCheck) command['--skip-version-check'] = true
+    if (skipVersionCheck || gameSettings.ignoreGameUpdates)
+      command['--skip-version-check'] = true
     if (languageCode) command['--language'] = NonEmptyString.parse(languageCode)
     if (launchArguments?.type === 'altExe')
       command['--override-exe'] = launchArguments.executable

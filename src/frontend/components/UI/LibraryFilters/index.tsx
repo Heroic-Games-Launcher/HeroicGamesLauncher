@@ -1,23 +1,27 @@
 import { useContext } from 'react'
-import ToggleSwitch from '../ToggleSwitch'
 import { useTranslation } from 'react-i18next'
 import LibraryContext from 'frontend/screens/Library/LibraryContext'
-import { Category, PlatformsFilters } from 'frontend/types'
+import { PlatformsFilters } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
-import type { Runner } from 'common/types'
 import Dropdown from '../Dropdown'
+import FilterOption, { FilterOptionList } from '../FilterOption'
+import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
+import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import './index.css'
 
-const RunnerToStore = {
-  legendary: 'Epic Games',
-  gog: 'GOG',
-  nile: 'Amazon Games',
-  sideload: 'Other',
-  zoom: 'ZOOM Platform'
-}
+type StoreKey =
+  | 'legendary'
+  | 'gog'
+  | 'nile'
+  | 'zoom'
+  | 'sideload'
+  | 'itchio'
+  | 'steam'
 
 export default function LibraryFilters() {
   const { t } = useTranslation()
-  const { platform, epic, gog, amazon, zoom } = useContext(ContextProvider)
+  const { platform, epic, gog, amazon, zoom, itchio, steam } =
+    useContext(ContextProvider)
   const {
     setShowFavourites,
     setShowHidden,
@@ -36,118 +40,172 @@ export default function LibraryFilters() {
     showThirdPartyManagedOnly,
     setShowThirdPartyManagedOnly,
     showUpdatesOnly,
-    setShowUpdatesOnly
+    setShowUpdatesOnly,
+    showSteamOwnedOnly,
+    setShowSteamOwnedOnly
   } = useContext(LibraryContext)
 
-  const toggleShowHidden = () => {
-    setShowHidden(!showHidden)
+  const toggleStore = (store: StoreKey) => {
+    setStoresFilters({ ...storesFilters, [store]: !storesFilters[store] })
   }
 
-  const toggleShowNonAvailable = () => {
-    setShowNonAvailable(!showNonAvailable)
+  const togglePlatform = (plat: keyof PlatformsFilters) => {
+    setPlatformsFilters({
+      ...platformsFilters,
+      [plat]: !platformsFilters[plat]
+    })
   }
 
-  const toggleOnlyFavorites = () => {
-    setShowFavourites(!showFavourites)
-  }
-
-  const toggleOnlyInstalled = () => {
-    setShowInstalledOnly(!showInstalledOnly)
-  }
-
-  const toggleOnlySupportOffline = () => {
-    setShowSupportOfflineOnly(!showSupportOfflineOnly)
-  }
-
-  const toggleThirdParty = () => {
-    setShowThirdPartyManagedOnly(!showThirdPartyManagedOnly)
-  }
-
-  const toggleUpdatesOnly = () => {
-    setShowUpdatesOnly(!showUpdatesOnly)
-  }
-
-  const toggleStoreFilter = (store: Runner) => {
-    const currentValue = storesFilters[store]
-    const newFilters = { ...storesFilters, [store]: !currentValue }
-    setStoresFilters(newFilters)
-  }
-
-  const togglePlatformFilter = (plat: keyof PlatformsFilters) => {
-    const currentValue = platformsFilters[plat]
-    const newFilters = { ...platformsFilters, [plat]: !currentValue }
-    setPlatformsFilters(newFilters)
-  }
-
-  const setPlatformOnly = (plat: string) => {
-    let newFilters = { win: false, linux: false, mac: false, browser: false }
-    newFilters = { ...newFilters, [plat]: true }
-    setPlatformsFilters(newFilters)
-  }
-  const setStoreOnly = (store: Category) => {
-    let newFilters = {
-      legendary: false,
-      gog: false,
-      nile: false,
-      sideload: false,
-      zoom: false
+  const onlyStore = (store: StoreKey) => {
+    const next = { ...storesFilters }
+    for (const key of Object.keys(next) as StoreKey[]) {
+      next[key] = key === store
     }
-    newFilters = { ...newFilters, [store]: true }
-    setStoresFilters(newFilters)
+    setStoresFilters(next)
   }
 
-  const toggleWithOnly = (toggle: JSX.Element, onOnlyClicked: () => void) => {
-    return (
-      <div className="toggleWithOnly">
-        {toggle}
-        <button className="only" onClick={() => onOnlyClicked()}>
-          {t('header.only', 'only')}
-        </button>
-      </div>
-    )
-  }
-
-  // t('platforms.browser', 'Browser')
-  // t('platforms.linux', 'Linux')
-  // t('platforms.mac', 'Mac')
-  // t('platforms.win', 'Windows')
-  const platformToggle = (plat: keyof PlatformsFilters) => {
-    const toggle = (
-      <ToggleSwitch
-        key={plat}
-        htmlId={plat}
-        handleChange={() => togglePlatformFilter(plat)}
-        value={platformsFilters[plat]}
-        title={t(`platforms.${plat}`)}
-      />
-    )
-
-    const onOnlyClick = () => {
-      setPlatformOnly(plat)
+  const onlyPlatform = (plat: keyof PlatformsFilters) => {
+    const next = { ...platformsFilters }
+    for (const key of Object.keys(next) as (keyof PlatformsFilters)[]) {
+      next[key] = key === plat
     }
-
-    return toggleWithOnly(toggle, onOnlyClick)
+    setPlatformsFilters(next)
   }
 
-  // t('Epic Games', 'Epic Games')
-  // t('GOG', 'GOG')
-  // t('Amazon Games', 'Amazon Games')
-  // t('Other', 'Other')
-  const storeToggle = (store: Runner) => {
-    const toggle = (
-      <ToggleSwitch
-        key={store}
-        htmlId={store}
-        handleChange={() => toggleStoreFilter(store)}
-        value={storesFilters[store]}
-        title={t(RunnerToStore[store])}
-      />
-    )
-    const onOnlyClick = () => {
-      setStoreOnly(store)
+  const capitalize = (text: string) =>
+    text.charAt(0).toLocaleUpperCase() + text.slice(1)
+
+  const onlyLabel = t('header.only', 'only')
+
+  type StoreDef = {
+    key: StoreKey
+    label: string
+    show: boolean
+  }
+  const stores: StoreDef[] = [
+    {
+      key: 'legendary',
+      label: 'Epic Games',
+      show: !!epic.username
+    },
+    { key: 'gog', label: 'GOG', show: !!gog.username },
+    {
+      key: 'steam',
+      label: 'Steam',
+      show: steam.enabled
+    },
+    {
+      key: 'nile',
+      label: 'Amazon Games',
+      show: !!amazon.user_id
+    },
+    {
+      key: 'zoom',
+      label: 'ZOOM',
+      show: !!(zoom.enabled && zoom.username)
+    },
+    {
+      key: 'itchio',
+      label: 'itch.io',
+      show: !!itchio.username
+    },
+    {
+      key: 'sideload',
+      label: t('Other', 'Other'),
+      show: true
     }
-    return toggleWithOnly(toggle, onOnlyClick)
+  ]
+
+  type PlatformDef = {
+    key: keyof PlatformsFilters
+    label: string
+    show: boolean
   }
+  const platforms: PlatformDef[] = [
+    { key: 'win', label: t('platforms.win', 'windows'), show: true },
+    {
+      key: 'linux',
+      label: t('platforms.linux', 'linux'),
+      show: platform === 'linux'
+    },
+    {
+      key: 'mac',
+      label: t('platforms.mac', 'mac'),
+      show: platform === 'darwin'
+    },
+    {
+      key: 'browser',
+      label: t('platforms.browser', 'browser'),
+      show: true
+    }
+  ]
+
+  const displayOptions = [
+    {
+      key: 'favourites',
+      label: t('header.show_favourites_only', 'Favorites only'),
+      checked: showFavourites,
+      set: setShowFavourites,
+      defaultChecked: false,
+      show: true
+    },
+    {
+      key: 'installed',
+      label: t('header.show_installed_only', 'Installed only'),
+      checked: showInstalledOnly,
+      set: setShowInstalledOnly,
+      defaultChecked: false,
+      show: true
+    },
+    {
+      key: 'updates',
+      label: t('header.show_updates_only', 'With updates'),
+      checked: showUpdatesOnly,
+      set: setShowUpdatesOnly,
+      defaultChecked: false,
+      show: true
+    },
+    {
+      key: 'steamOwned',
+      label: t('header.show_steam_owned_only', 'Steam owned only'),
+      checked: showSteamOwnedOnly,
+      set: setShowSteamOwnedOnly,
+      defaultChecked: false,
+      show: steam.enabled
+    },
+    {
+      key: 'offline',
+      label: t('header.show_support_offline_only', 'Offline-supported'),
+      checked: showSupportOfflineOnly,
+      set: setShowSupportOfflineOnly,
+      defaultChecked: false,
+      show: true
+    },
+    {
+      key: 'thirdParty',
+      label: t('header.show_third_party_managed_only', 'Third-party only'),
+      checked: showThirdPartyManagedOnly,
+      set: setShowThirdPartyManagedOnly,
+      defaultChecked: false,
+      show: true
+    },
+    {
+      key: 'hidden',
+      label: t('header.hidden', 'Hidden'),
+      checked: showHidden,
+      set: setShowHidden,
+      defaultChecked: false,
+      show: true
+    },
+    {
+      key: 'nonAvailable',
+      label: t('header.non_available', 'Non-available'),
+      checked: showNonAvailable,
+      set: setShowNonAvailable,
+      defaultChecked: true,
+      show: true
+    }
+  ]
 
   const resetFilters = () => {
     setStoresFilters({
@@ -155,105 +213,98 @@ export default function LibraryFilters() {
       gog: true,
       nile: true,
       sideload: true,
-      zoom: true
+      zoom: true,
+      itchio: true,
+      steam: true
     })
-    setPlatformsFilters({
-      win: true,
-      linux: true,
-      mac: true,
-      browser: true
-    })
-    setShowHidden(true)
-    setShowNonAvailable(true)
-    setShowFavourites(false)
-    setShowInstalledOnly(false)
-    setShowSupportOfflineOnly(false)
-    setShowThirdPartyManagedOnly(false)
-    setShowUpdatesOnly(false)
+    setPlatformsFilters({ win: true, linux: true, mac: true, browser: true })
+    displayOptions.forEach((option) => option.set(option.defaultChecked))
   }
+
+  const activeFilterCount =
+    stores.filter((s) => s.show && !storesFilters[s.key]).length +
+    platforms.filter((p) => p.show && !platformsFilters[p.key]).length +
+    displayOptions.filter(
+      (option) => option.show && option.checked !== option.defaultChecked
+    ).length
 
   return (
     <Dropdown
-      buttonClass="selectStyle"
-      title={t('header.filters', 'Filters')}
+      buttonClass="pill"
+      title={
+        <>
+          <Icon glyph={SlidersHorizontal} size="md" />
+          <span className="dropdownButton__label">
+            {t('header.filters', 'Filters')}
+          </span>
+          <CountBadge
+            count={activeFilterCount}
+            label={t('header.filters_applied', {
+              count: activeFilterCount,
+              defaultValue_one: '{{count}} filter applied',
+              defaultValue_other: '{{count}} filters applied'
+            })}
+          />
+          <Icon glyph={ChevronDown} size="sm" />
+        </>
+      }
       className="libraryFilters"
-      data-tour="library-filters"
-      popUpOnHover
+      dataTour="library-filters"
     >
-      {epic.username && storeToggle('legendary')}
-      {gog.username && storeToggle('gog')}
-      {amazon.user_id && storeToggle('nile')}
-      {zoom.enabled && zoom.username && storeToggle('zoom')} {}
-      {storeToggle('sideload')}
-      <hr />
-      {platformToggle('win')}
-      {platform === 'linux' && platformToggle('linux')}
-      {platform === 'darwin' && platformToggle('mac')}
-      {platformToggle('browser')}
-      <hr />
-      <ToggleSwitch
-        key="show-hidden"
-        htmlId="show-hidden"
-        handleChange={() => toggleShowHidden()}
-        value={showHidden}
-        title={t('header.show_hidden', 'Show Hidden')}
-      />
-      <ToggleSwitch
-        key="show-non-available"
-        htmlId="show-non-available"
-        handleChange={() => toggleShowNonAvailable()}
-        value={showNonAvailable}
-        title={t('header.show_available_games', 'Show non-Available games')}
-      />
-      <ToggleSwitch
-        key="only-favorites"
-        htmlId="only-favorites"
-        handleChange={() => toggleOnlyFavorites()}
-        value={showFavourites}
-        title={t('header.show_favourites_only', 'Show Favourites only')}
-      />
-      <ToggleSwitch
-        key="only-installed"
-        htmlId="only-installed"
-        handleChange={() => toggleOnlyInstalled()}
-        value={showInstalledOnly}
-        title={t('header.show_installed_only', 'Show Installed only')}
-      />
-      <ToggleSwitch
-        key="only-support-offline"
-        htmlId="only-support-offline"
-        handleChange={() => toggleOnlySupportOffline()}
-        value={showSupportOfflineOnly}
-        title={t(
-          'header.show_support_offline_only',
-          'Show offline-supported only'
-        )}
-      />
-      <ToggleSwitch
-        key="only-third-party-managed"
-        htmlId="only-third-party-managed"
-        handleChange={() => toggleThirdParty()}
-        value={showThirdPartyManagedOnly}
-        title={t(
-          'header.show_third_party_managed_only',
-          'Show third-party managed only'
-        )}
-      />
-      <ToggleSwitch
-        key="only-updates-available"
-        htmlId="only-updates-available"
-        handleChange={() => toggleUpdatesOnly()}
-        value={showUpdatesOnly}
-        title={t('header.show_updates_only', 'Show games with updates only')}
-      />
-      <hr />
-      <button
-        type="reset"
-        className="button is-primary"
-        onClick={() => resetFilters()}
-      >
-        {t('header.reset', 'Reset')}
-      </button>
+      <FilterSection label={t('header.stores', 'Stores')}>
+        <FilterOptionList>
+          {stores
+            .filter((s) => s.show)
+            .map((s) => (
+              <FilterOption
+                key={s.key}
+                label={s.label}
+                checked={storesFilters[s.key]}
+                onChange={() => toggleStore(s.key)}
+                onOnly={() => onlyStore(s.key)}
+                onlyLabel={onlyLabel}
+              />
+            ))}
+        </FilterOptionList>
+      </FilterSection>
+
+      <FilterSection label={t('header.platforms', 'Platforms')}>
+        <FilterOptionList>
+          {platforms
+            .filter((p) => p.show)
+            .map((p) => (
+              <FilterOption
+                key={p.key}
+                label={capitalize(p.label)}
+                checked={platformsFilters[p.key]}
+                onChange={() => togglePlatform(p.key)}
+                onOnly={() => onlyPlatform(p.key)}
+                onlyLabel={onlyLabel}
+              />
+            ))}
+        </FilterOptionList>
+      </FilterSection>
+
+      <FilterSection label={t('header.display', 'Display')}>
+        <FilterOptionList>
+          {displayOptions
+            .filter((option) => option.show)
+            .map((option) => (
+              <FilterOption
+                key={option.key}
+                label={option.label}
+                checked={option.checked}
+                onChange={() => option.set(!option.checked)}
+              />
+            ))}
+        </FilterOptionList>
+      </FilterSection>
+
+      <div className="FilterActions">
+        <Button variant="ghost" size="sm" onClick={() => resetFilters()}>
+          {t('header.reset', 'Reset all')}
+        </Button>
+      </div>
     </Dropdown>
   )
 }

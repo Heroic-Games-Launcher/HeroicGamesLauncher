@@ -22,6 +22,7 @@ import { TourProvider } from './state/TourContext'
 import { InstallGameWrapper } from './screens/Library/components/InstallModal'
 import { SettingsModalWrapper } from './screens/Settings/components/SettingsModal'
 import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
+import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboListener'
 
 function Root() {
   const {
@@ -55,11 +56,11 @@ function Root() {
       MuiTooltip: {
         styleOverrides: {
           tooltip: {
-            fontSize: 'var(--text-md)',
+            fontSize: 'var(--body-md)',
             backgroundColor: 'var(--background-darker)',
-            color: 'var(--text-primary)',
+            color: 'var(--text-default)',
             padding: 'var(--space-md)',
-            borderRadius: 'var(--space-sm)',
+            borderRadius: 'var(--radius-sm)',
             maxWidth: '350px'
           }
         }
@@ -70,6 +71,8 @@ function Root() {
   return (
     <div
       id="app"
+      // focus target used by the gamepad handler when nothing else is focused
+      tabIndex={-1}
       className={classNames('App', {
         isRTL,
         frameless: isFrameless,
@@ -83,10 +86,23 @@ function Root() {
       <ThemeProvider theme={theme}>
         {isConsoleMode ? (
           <main className="content consoleContent">
+            {/* dialogs and the on-screen keyboard must be reachable from the
+                console UI too, e.g. launch-option pickers and errors */}
+            <DialogHandler />
+            <InstallGameWrapper />
+            <SettingsModalWrapper />
+            <ExternalLinkDialog />
+            <LogFileUploadDialog />
+            <UploadedLogFilesList />
             <Outlet />
+            <AnalyticsDialog />
+            <dialog className="simple-keyboard-wrapper">
+              <div className="simple-keyboard"></div>
+            </dialog>
           </main>
         ) : (
           <TourProvider>
+            <ConsoleComboListener />
             <OfflineMessage />
             <Sidebar />
             <main className="content">
@@ -175,6 +191,10 @@ const router = createHashRouter([
       {
         path: 'accessibility',
         lazy: makeLazyFunc(import('./screens/Accessibility'))
+      },
+      {
+        path: 'support',
+        lazy: makeLazyFunc(import('./screens/Support'))
       },
       {
         path: 'console',

@@ -1,0 +1,11 @@
+.DownloadLimit {
+  display: flex;
+}
+
+.DownloadLimit__select {
+  min-width: 220px;
+}
+
+.DownloadLimit__select .MuiSelect-select {
+  white-space: nowrap;
+}

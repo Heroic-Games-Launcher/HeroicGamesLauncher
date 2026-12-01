@@ -20,7 +20,8 @@ import {
   InstallArgs,
   InstalledInfo,
   LaunchOption,
-  InstallProgress
+  InstallProgress,
+  CloudSyncResult
 } from 'common/types'
 import { existsSync, rmSync } from 'graceful-fs'
 import { installedGamesStore, libraryStore } from './electronStores'
@@ -170,7 +171,7 @@ export default class ZoomGame implements Game {
   }
 
   private defaultTmpProgress = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -199,7 +200,7 @@ export default class ZoomGame implements Game {
     if (this.tmpProgress.percent > 100) {
       this.tmpProgress.percent = 100
     }
-    this.tmpProgress.bytes = 'N/A'
+    this.tmpProgress.bytes = undefined
     this.tmpProgress.eta = 'N/A'
     this.tmpProgress.downSpeed = 0
     this.tmpProgress.diskSpeed = 0
@@ -520,6 +521,7 @@ export default class ZoomGame implements Game {
       isDosbox,
       dosboxConf,
       install_size: getFileSize(totalSize), // This might need to be the actual installed size, not just installer size
+      install_size_bytes: totalSize,
       is_dlc: false,
       version: '1.0', // Placeholder, ideally extracted from installer or API
       appName: this.id,
@@ -709,9 +711,11 @@ export default class ZoomGame implements Game {
         : dirname(join(gameInfo.install.install_path, executable))
 
       if (await isUmuSupported(gameSettings)) {
-        const umuId = await getUmuId(gameInfo.app_name, gameInfo.runner)
-        if (umuId) {
-          commandEnv['GAMEID'] = umuId
+        const gameId =
+          gameSettings.umuGameId?.trim() ||
+          (await getUmuId(gameInfo.app_name, gameInfo.runner))
+        if (gameId) {
+          commandEnv['GAMEID'] = gameId
         }
       }
 
@@ -756,12 +760,18 @@ export default class ZoomGame implements Game {
     return { stdout: '', stderr: 'Repair not implemented' }
   }
 
-  async syncSaves(): Promise<string> {
+  async syncSaves(): Promise<CloudSyncResult> {
     logWarning(
       `Sync saves not implemented for Zoom: ${this.id}`,
       LogPrefix.Zoom
     )
-    return 'Sync saves not implemented'
+    return {
+      appName: this.id,
+      runner: 'zoom',
+      state: 'failed',
+      reason: 'not-supported',
+      output: 'Sync saves not implemented'
+    }
   }
 
   async uninstall(): Promise<ExecResult> {
