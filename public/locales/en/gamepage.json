@@ -322,9 +322,11 @@
             "add": "Add",
             "add-again": "Add again",
             "custom": {
-                "title": "Custom",
-                "hint": "Need something else? Add any executable, script or web URL."
+                "title": "Add a custom app, game or script",
+                "description": "Use any executable, script or web URL.",
+                "action": "Custom"
             },
+            "or-use-presets": "Or use one of our presets",
             "battlenet": {
                 "description": "Blizzard's launcher for World of Warcraft, Diablo, Overwatch and more."
             },
