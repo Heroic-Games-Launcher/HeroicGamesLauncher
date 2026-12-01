@@ -111,6 +111,7 @@ function ScanGamesDialog({
     if (!selected.size) {
       return
     }
+    const selectedGames = games.filter((game) => selected.has(game.id))
     setAdding(true)
     try {
       const result = await window.api.addScannedSideloadGames(presetId, [
@@ -119,13 +120,51 @@ function ScanGamesDialog({
       if (result.error) {
         showDialogModal({
           title: t('scan-games.error.title', 'Could not add games'),
-          message: result.error,
+          message: t(
+            'scan-games.error.add',
+            'Could not add the selected games: {{error}}',
+            { error: result.error }
+          ),
           type: 'ERROR',
           buttons: [{ text: t('box.ok', 'OK') }]
         })
         return
       }
+
       onClose()
+
+      if (!result.added.length) {
+        showDialogModal({
+          title: t('scan-games.success.title', 'Added to your library'),
+          message: t(
+            'scan-games.success.none',
+            'No new games were added; they are already in your library.'
+          ),
+          type: 'MESSAGE',
+          buttons: [{ text: t('box.ok', 'OK') }]
+        })
+        return
+      }
+
+      showDialogModal({
+        title: t('scan-games.success.title', 'Added to your library'),
+        message: (
+          <div>
+            <p>
+              {t('scan-games.success.message', {
+                count: result.added.length
+              })}
+            </p>
+            <ul className="scanGamesDialog__addedList">
+              {selectedGames.map((game) => (
+                <li key={game.id}>{game.title}</li>
+              ))}
+            </ul>
+          </div>
+        ),
+        type: 'MESSAGE',
+        buttons: [{ text: t('box.ok', 'OK') }]
+      })
     } catch (addError) {
       showDialogModal({
         title: t('scan-games.error.title', 'Could not add games'),
@@ -272,7 +311,9 @@ function ScanGamesDialog({
             onClick={() => void addSelected()}
             disabled={!selected.size || adding}
           >
-            {t('scan-games.add-selected', 'Add selected')}
+            {adding
+              ? t('scan-games.adding', 'Adding…')
+              : t('scan-games.add-selected', 'Add selected')}
           </Button>
         </div>
       </ModalFooter>

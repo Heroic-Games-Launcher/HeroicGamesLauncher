@@ -514,6 +514,7 @@
         "subtitle": "Games installed by {{launcher}} in this prefix:",
         "loading": "Scanning the prefix…",
         "rescan": "Rescan",
+        "adding": "Adding…",
         "add-selected": "Add selected",
         "cancel": "Cancel",
         "empty": "No installed games were found. Install a game through {{launcher}}, then use Rescan.",
@@ -521,12 +522,19 @@
         "launch-via": "Launches via {{launcher}}",
         "launch-direct": "Direct executable",
         "select": "Select {{title}}",
+        "success": {
+            "title": "Added to your library",
+            "message_one": "The game was added to your library.",
+            "message_other": "{{count}} games were added to your library.",
+            "none": "No new games were added; they are already in your library."
+        },
         "error": {
             "title": "Could not add games",
             "prefix-not-found": "The Wine prefix used by {{launcher}} was not found.",
             "registry-not-found": "Could not read the Wine registry for this prefix.",
             "unsupported-platform": "Scanning installed games is only available for Wine/Proton prefixes.",
-            "generic": "Could not scan the launcher prefix: {{error}}"
+            "generic": "Could not scan the launcher prefix: {{error}}",
+            "add": "Could not add the selected games: {{error}}"
         }
     }
 }
