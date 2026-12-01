@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 
+import CircularProgress from '@mui/material/CircularProgress'
+
 import { Skeleton, SpecCard } from 'frontend/components/UI'
 import { useAwaited } from 'frontend/hooks/useAwaited'
 
@@ -64,7 +66,7 @@ function SpecCardSkeleton() {
   return (
     <div className="SpecCard SpecCard--loading Panel Panel--translucent Panel--padding-md">
       <Skeleton width="30%" height="12px" />
-      <Skeleton width="48px" height="48px" radius="12px" />
+      <Skeleton width="48px" height="48px" radius="var(--radius-sm)" />
       <Skeleton width="60%" height="18px" />
       <Skeleton width="38%" height="14px" />
     </div>
@@ -72,9 +74,8 @@ function SpecCardSkeleton() {
 }
 
 export default function SystemInfo() {
-  const systemInformation = useAwaited(async () =>
-    window.api.systemInfo.get(false)
-  )
+  const systemInformation = useAwaited(window.api.systemInfo.get, false)
+  if (!systemInformation) return <CircularProgress />
 
   if (!systemInformation) {
     return (

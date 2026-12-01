@@ -58,6 +58,8 @@ import { getCardStatus, getImageFormatting } from './constants'
 import { hasStatus } from 'frontend/hooks/hasStatus'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
@@ -73,6 +75,8 @@ interface Card {
 }
 
 const storage: Storage = window.localStorage
+
+const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
 
 const GameCard = ({
   hasUpdate,
@@ -167,9 +171,12 @@ const GameCard = ({
     gameInfo.installable === undefined || gameInfo.installable // If it's undefined we assume it's installable
 
   const [progress, previousProgress] = hasProgress(appName, runner)
-  const { install_size: size = '0' } = {
-    ...gameInstallInfo
-  }
+  const units = useDisplayUnits((state) => state.units)
+  const installSizeBytes = gameInstallInfo?.install_size_bytes
+  const size =
+    installSizeBytes !== undefined
+      ? formatSize(installSizeBytes, units)
+      : (gameInstallInfo?.install_size ?? '0')
 
   const { status, folder, label } = hasStatus(gameInfo, size)
 
@@ -216,6 +223,7 @@ const GameCard = ({
     if (!isInstallable) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="unavailable"
           label={t(
             'label.game.not-installable-game',
@@ -228,6 +236,7 @@ const GameCard = ({
     if (notSupportedGame) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="unavailable"
           label={t(
             'label.game.third-party-game',
@@ -237,11 +246,18 @@ const GameCard = ({
       )
     }
     if (isUninstalling) {
-      return <GameActionButton action="busy" label={t('status.uninstalling')} />
+      return (
+        <GameActionButton
+          action="busy"
+          iconOnly={grid}
+          label={t('status.uninstalling')}
+        />
+      )
     }
     if (isQueued) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="queue"
           label={t('button.queue.remove', 'Remove from Queue')}
           onClick={() => handleRemoveFromQueue()}
@@ -251,6 +267,7 @@ const GameCard = ({
     if (isPlaying) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="stop"
           label={t('label.playing.stop')}
           title={`${t('label.playing.stop')} (${title})`}
@@ -261,6 +278,7 @@ const GameCard = ({
     if (isInstalling || isQueued) {
       return (
         <GameActionButton
+          iconOnly={grid}
           action="cancel"
           label={t('button.cancel')}
           title={`${t('button.cancel')} (${title})`}
@@ -274,6 +292,7 @@ const GameCard = ({
         ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status!)
       return (
         <GameActionButton
+          iconOnly={grid}
           action={notAvailable ? 'unavailable' : 'play'}
           label={t('button.play', 'Play')}
           title={`${t('label.playing.start')} (${title})`}
@@ -284,7 +303,9 @@ const GameCard = ({
     }
     return (
       <GameActionButton
+        iconOnly={grid}
         action="install"
+        variant={grid ? undefined : 'ghost'}
         label={t('button.install')}
         title={`${t('button.install')} (${title})`}
         onClick={() => buttonClick()}
@@ -443,7 +464,8 @@ const GameCard = ({
       label: t('button.uninstall'),
       onclick: onUninstallClick,
       show: isInstalled && !isUpdating && !isPlaying,
-      icon: <Icon glyph={Trash2} size="md" />
+      icon: <Icon glyph={Trash2} size="md" />,
+      tone: 'danger'
     }
   ]
 
@@ -489,7 +511,13 @@ const GameCard = ({
           data-tour={dataTour}
         >
           {haveStatus && (
-            <Badge variant="success" onOverlay className="gameCardStatus">
+            <Badge
+              variant="success"
+              onOverlay
+              className={classNames('gameCardStatus', {
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+              })}
+            >
               {label}
             </Badge>
           )}
@@ -519,16 +547,20 @@ const GameCard = ({
               />
             ) : (
               <CachedImage
-                src={steamCover || getImageFormatting(cover, runner)}
+                src={
+                  grid
+                    ? steamCover || getImageFormatting(cover, runner)
+                    : art_cover || getImageFormatting(cover, runner)
+                }
                 fallback={art_cover}
                 className={imgClasses}
-                alt="cover"
+                alt={title}
                 onError={handleCoverError}
               />
             )}
             {(justPlayed || runner !== 'nile') && logo && (
               <CachedImage
-                alt="logo"
+                alt=""
                 src={`${logo}?h=400&resize=1&w=300`}
                 className={logoClasses}
               />
@@ -570,7 +602,7 @@ const GameCard = ({
                   action="update"
                   label={t('button.update')}
                   title={`${t('button.update')} (${title})`}
-                  iconOnly={!grid}
+                  iconOnly
                   onClick={() => handleUpdate()}
                 />
               )}
