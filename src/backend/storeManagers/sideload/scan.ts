@@ -327,6 +327,9 @@ function scanBattleNet(
 ): ScannedSideloadGame[] {
   const games: ScannedSideloadGame[] = []
   const seen = new Set<string>()
+  const hasBattlenetProtocol = sections.some((section) =>
+    /^Software\\Classes\\battlenet$/i.test(section.name)
+  )
 
   for (const section of sections) {
     const isUninstallSection =
@@ -371,6 +374,7 @@ function scanBattleNet(
       title: stripTrademarks(section.values['DisplayName'] ?? uid),
       installDir,
       executable,
+      launchUrl: hasBattlenetProtocol ? `battlenet://${uid}` : undefined,
       added: false
     })
   }

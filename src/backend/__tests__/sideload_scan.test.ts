@@ -120,7 +120,9 @@ describe('sideload registry adapters', () => {
     mkdirSync(gameDir, { recursive: true })
     writeFileSync(join(gameDir, 'StarCraft.exe'), '')
     const sections = parseWineRegistry(
-      `[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\StarCraft] 1
+      `[Software\\Classes\\battlenet] 1
+"URL Protocol"=hex(1):
+[Software\\Wow6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\StarCraft] 1
 "DisplayName"="StarCraft"
 "InstallLocation"="C:\\Program Files (x86)\\StarCraft"
 "UninstallString"="\\"C:\\ProgramData\\Battle.net\\Agent\\Blizzard Uninstaller.exe\\" --lang=enUS --uid=s1 --displayname=\\"StarCraft\\""`
@@ -135,5 +137,6 @@ describe('sideload registry adapters', () => {
     expect(games).toHaveLength(1)
     expect(games[0].title).toBe('StarCraft')
     expect(games[0].executable?.endsWith('StarCraft.exe')).toBe(true)
+    expect(games[0].launchUrl).toBe('battlenet://s1')
   })
 })
