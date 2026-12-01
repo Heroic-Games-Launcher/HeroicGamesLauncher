@@ -137,8 +137,3 @@ dialog .logs-wrapper {
   inset-inline-end: var(--space-md-fixed);
   opacity: 1;
 }
-
-.log-jump:hover,
-.log-jump:focus-visible {
-  opacity: 1;
-}

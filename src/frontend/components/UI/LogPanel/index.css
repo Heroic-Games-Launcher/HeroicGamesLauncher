@@ -57,8 +57,3 @@
   inset-inline-end: var(--space-md-fixed);
   opacity: 1;
 }
-
-.LogPanel__jump:hover,
-.LogPanel__jump:focus-visible {
-  opacity: 1;
-}
