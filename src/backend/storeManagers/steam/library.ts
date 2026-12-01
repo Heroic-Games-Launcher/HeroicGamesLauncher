@@ -208,6 +208,7 @@ export default class SteamLibraryManager implements LibraryManager {
       executable: '',
       install_path: game.install_path ?? '',
       install_size: getFileSize(game.size_on_disk ?? 0),
+      install_size_bytes: game.size_on_disk ?? 0,
       is_dlc: false,
       version: '',
       platform: installedPlatformFor(game.platform),
@@ -264,11 +265,16 @@ export default class SteamLibraryManager implements LibraryManager {
   /**
    * Lists a Steam game's DLC with whether the user owns each one and whether its
    * files are installed, via `aurelia dlc <id>`.
+   * `noCache` makes Aurelia skip its DLC cache (fresh ownership).
    */
-  async getDLCInfo(appId: string): Promise<SteamDLCInfo[]> {
+  async getDLCInfo(appId: string, noCache = false): Promise<SteamDLCInfo[]> {
     return steamCall(
       async () => {
-        const response = await runAurelia<AureliaDlcResponse>(['dlc', appId])
+        const response = await runAurelia<AureliaDlcResponse>([
+          'dlc',
+          appId,
+          ...(noCache ? ['--no-cache'] : [])
+        ])
         const dlcs: SteamDLCInfo[] = (response.dlc ?? []).map((dlc) => ({
           appId: String(dlc.app_id),
           title: dlc.name || `DLC ${dlc.app_id}`,
@@ -475,6 +481,7 @@ export default class SteamLibraryManager implements LibraryManager {
       executable: '',
       install_path: marked.installPath,
       install_size: getFileSize(marked.size),
+      install_size_bytes: marked.size,
       is_dlc: false,
       version: '',
       platform: marked.platform,

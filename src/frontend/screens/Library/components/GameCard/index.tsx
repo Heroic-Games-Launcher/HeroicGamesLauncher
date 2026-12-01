@@ -58,6 +58,8 @@ import { getCardStatus, getImageFormatting } from './constants'
 import { hasStatus } from 'frontend/hooks/hasStatus'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
@@ -169,9 +171,12 @@ const GameCard = ({
     gameInfo.installable === undefined || gameInfo.installable // If it's undefined we assume it's installable
 
   const [progress, previousProgress] = hasProgress(appName, runner)
-  const { install_size: size = '0' } = {
-    ...gameInstallInfo
-  }
+  const units = useDisplayUnits((state) => state.units)
+  const installSizeBytes = gameInstallInfo?.install_size_bytes
+  const size =
+    installSizeBytes !== undefined
+      ? formatSize(installSizeBytes, units)
+      : (gameInstallInfo?.install_size ?? '0')
 
   const { status, folder, label } = hasStatus(gameInfo, size)
 

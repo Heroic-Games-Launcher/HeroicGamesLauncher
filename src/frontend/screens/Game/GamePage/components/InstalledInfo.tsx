@@ -1,5 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import {
   FolderOpen,
   HardDrive,
@@ -15,7 +17,6 @@ import type { DetailItem } from 'frontend/components/UI/DetailList'
 import GameContext from '../../GameContext'
 import { steamCompatdataPrefix } from 'frontend/helpers/steamPrefix'
 import { useCloudSaveDetail } from './CloudSavesSync'
-import SteamDlcList from './SteamDlcList'
 
 interface Props {
   gameInfo: GameInfo
@@ -57,7 +58,12 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   }
 
   const install_path = isSideloaded ? undefined : gameInfo.install.install_path
-  const install_size = isSideloaded ? undefined : gameInfo.install.install_size
+  const units = useDisplayUnits((state) => state.units)
+  const install_size = isSideloaded
+    ? undefined
+    : gameInfo.install.install_size_bytes !== undefined
+      ? formatSize(gameInfo.install.install_size_bytes, units)
+      : gameInfo.install.install_size
   const version = isSideloaded ? undefined : gameInfo.install.version
   const appLocation = install_path || folder_name
 
@@ -146,7 +152,6 @@ const InstalledInfo = ({ gameInfo }: Props) => {
   return (
     <div className="installationInfo">
       <DetailList items={items} columns={2} />
-      {runner === 'steam' && <SteamDlcList appName={gameInfo.app_name} />}
       {cloudSave.menu}
     </div>
   )
