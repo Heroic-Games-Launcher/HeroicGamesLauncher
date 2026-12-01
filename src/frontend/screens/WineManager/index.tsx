@@ -12,6 +12,7 @@ import {
   Tooltip
 } from 'frontend/components/UI'
 import type { TableColumn } from 'frontend/components/UI'
+import { formatReleaseDate } from './formatReleaseDate'
 
 import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -24,22 +25,6 @@ import WineVersionActions from './components/WineVersionActions'
 import WineVersionSize from './components/WineVersionSize'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-
-function formatReleaseDate(date: string, locale: string) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
-  if (!match) return date
-
-  const [, year, month, day] = match
-  return new Date(
-    Number(year),
-    Number(month) - 1,
-    Number(day)
-  ).toLocaleDateString(locale, {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  })
-}
 
 export default function WineManager(): JSX.Element | null {
   const { t, i18n } = useTranslation()
