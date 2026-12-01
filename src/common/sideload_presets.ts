@@ -92,7 +92,9 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     },
     launcher: {
       installer: {
-        url: 'https://www.battle.net/download/getInstallerForGame?os=win&version=LIVE&gameProgram=BATTLENET_APP',
+        // Use the direct downloader endpoint: the account/download page URL
+        // redirects and returns 403 to the downloader used by Heroic.
+        url: 'https://downloader.battle.net/download/getInstaller?os=win&installer=Battle.net-Setup.exe',
         fileName: 'Battle.net-Setup.exe',
         // Keep Battle.net's install location predictable and avoid the
         // installer creating a second prefix entry.

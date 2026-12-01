@@ -3,6 +3,8 @@ import {
   existsSync,
   mkdirSync,
   readdirSync,
+  renameSync,
+  rmSync,
   statSync
 } from 'graceful-fs'
 import { dirname, extname, join } from 'path'
@@ -91,19 +93,32 @@ export async function downloadPresetInstaller(
     LogPrefix.DownloadManager
   )
 
-  await downloadFile({
-    url: preset.launcher.installer.url,
-    dest: installerPath,
-    progressCallback: (_downloadedBytes, _speed, progress) => {
-      sendFrontendMessage('presetDownloadProgress', {
-        presetId: preset.id,
-        progress: Math.max(0, Math.min(100, progress))
-      })
-    }
-  })
+  // Download to a temporary file first so that an interrupted download never
+  // leaves a partially written installer in the cache.
+  const downloadPath = `${installerPath}.partial`
+  rmSync(downloadPath, { force: true })
 
-  if (!existsSync(installerPath)) {
-    throw new Error(`Installer download failed for ${preset.title}`)
+  try {
+    await downloadFile({
+      url: preset.launcher.installer.url,
+      dest: downloadPath,
+      progressCallback: (_downloadedBytes, _speed, progress) => {
+        sendFrontendMessage('presetDownloadProgress', {
+          presetId: preset.id,
+          progress: Math.max(0, Math.min(100, progress))
+        })
+      }
+    })
+
+    if (!existsSync(downloadPath) || statSync(downloadPath).size === 0) {
+      throw new Error(`Installer download failed for ${preset.title}`)
+    }
+
+    rmSync(installerPath, { force: true })
+    renameSync(downloadPath, installerPath)
+  } catch (error) {
+    rmSync(downloadPath, { force: true })
+    throw error
   }
 
   return { installerPath }
