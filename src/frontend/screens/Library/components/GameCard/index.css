@@ -156,11 +156,6 @@
   display: none;
 }
 
-.gameCard.notAvailable > .gameCardStatus {
-  color: var(--text-log);
-  text-align: end;
-}
-
 .gameCard > a {
   overflow: hidden;
 }

@@ -294,8 +294,16 @@ const GameCard = ({
         <GameActionButton
           iconOnly={grid}
           action={notAvailable ? 'unavailable' : 'play'}
-          label={t('button.play', 'Play')}
-          title={`${t('label.playing.start')} (${title})`}
+          label={
+            notAvailable
+              ? t('status.notAvailable', 'Not available')
+              : t('button.play', 'Play')
+          }
+          title={
+            notAvailable
+              ? t('status.notAvailable', 'Not available')
+              : `${t('label.playing.start')} (${title})`
+          }
           disabled={disabled}
           onClick={() => handlePlay(runner)}
         />
@@ -510,13 +518,12 @@ const GameCard = ({
           data-app-name={appName}
           data-tour={dataTour}
         >
-          {haveStatus ? (
+          {haveStatus && !notAvailable ? (
             <Badge
               variant="success"
               onOverlay
               className={classNames('gameCardStatus', {
-                'gameCardStatus--pending': PENDING_STATUSES.includes(status!),
-                'gameCardStatus--store': status === 'notAvailable'
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
               })}
             >
               {label}
