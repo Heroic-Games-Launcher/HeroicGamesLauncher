@@ -1,3 +1,4 @@
+import { getIntlLocale } from './intlLocale'
 import type {
   GameInfo,
   InstallProgress,
@@ -154,18 +155,6 @@ function getPreferredInstallLanguage(
     }
   }
   return availableLanguages[0]
-}
-
-function getIntlLocale(language: string | undefined) {
-  const tag = language?.replace('_', '-')
-  if (!tag) {
-    return 'en'
-  }
-  try {
-    return Intl.getCanonicalLocales(tag)[0] ?? 'en'
-  } catch {
-    return 'en'
-  }
 }
 
 export {
