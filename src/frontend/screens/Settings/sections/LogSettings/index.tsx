@@ -246,7 +246,7 @@ export default function LogSettings() {
       baseFiles.push({ title: 'itch.io', args: { runner: 'itchio' } })
     }
     if (steam.enabled) {
-      baseFiles.push({ title: 'Aurelia', args: { runner: 'steam' } })
+      baseFiles.push({ title: 'Steam/Aurelia', args: { runner: 'steam' } })
     }
     const logsForInstalledGames = installedGames.map((game) => ({
       title: game.overrides?.title || game.title,
