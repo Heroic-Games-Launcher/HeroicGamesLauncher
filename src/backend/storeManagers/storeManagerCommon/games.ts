@@ -22,9 +22,9 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
-import { BrowserWindow, dialog, Menu } from 'electron'
+import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate } from 'backend/utils'
-import { isLinux, isMac } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
@@ -165,7 +165,7 @@ export async function launchGame(
     install: { executable }
   } = gameInfo
 
-  const { browserUrl, customUserAgent, launchFullScreen } = gameInfo
+  const { browserUrl, customUserAgent, launchFullScreen, launchUrl } = gameInfo
 
   const gameSettingsOverrides = await GameConfig.get(appName).getSettings()
   if (
@@ -196,6 +196,29 @@ export async function launchGame(
         status: 'done'
       })
     }
+  }
+
+  // Scanned store games are launched through the store client via its URL
+  // protocol. This keeps updates, DRM and the store session working, at the
+  // cost of Heroic not tracking the game process (playtime/stop).
+  if (launchUrl) {
+    logInfo(
+      `launching ${appName} through protocol: ${launchUrl}`,
+      LogPrefix.Backend
+    )
+    if (isWindows) {
+      await shell.openExternal(launchUrl)
+      return true
+    }
+
+    const gameSettings = await getAppSettings(appName)
+    await runWineCommand({
+      gameSettings,
+      commandParts: ['start', launchUrl],
+      wait: false,
+      protonVerb: 'run'
+    })
+    return true
   }
 
   const gameSettings = await getAppSettings(appName)

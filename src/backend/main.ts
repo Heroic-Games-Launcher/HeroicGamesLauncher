@@ -133,6 +133,7 @@ import {
   getPresetStatuses,
   runPresetInstaller
 } from './storeManagers/sideload/presets'
+import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
 import {
   setGameOverrides,
   getGameOverrides,
@@ -1592,6 +1593,14 @@ addHandler('detectSideloadPresetExecutable', async (e, presetId) =>
 )
 
 addHandler('getSideloadPresetStatuses', async () => getPresetStatuses())
+
+addHandler('scanSideloadPresetGames', async (e, presetId) =>
+  scanPresetGames(presetId)
+)
+
+addHandler('addScannedSideloadGames', async (e, presetId, gameIds) =>
+  addScannedGames(presetId, gameIds)
+)
 
 addListener('setGameMetadataOverride', (e, args) => {
   const { appName, title, art_cover, art_square } = args

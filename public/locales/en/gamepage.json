@@ -506,5 +506,27 @@
         "notice1": "This game is managed by a third-party application: \"{{application_name}}\"",
         "notice2": "After clicking Install, Heroic will run the application in order to complete the installation process"
     },
-    "wikiLink": "Important information about this game, read this:&nbsp;<1>Open page</1>"
+    "wikiLink": "Important information about this game, read this:&nbsp;<1>Open page</1>",
+    "scan-games": {
+        "button": "Scan installed games",
+        "button-short": "Scan games",
+        "title": "Scan installed games",
+        "subtitle": "Games installed by {{launcher}} in this prefix:",
+        "loading": "Scanning the prefix…",
+        "rescan": "Rescan",
+        "add-selected": "Add selected",
+        "cancel": "Cancel",
+        "empty": "No installed games were found. Install a game through {{launcher}}, then use Rescan.",
+        "added": "Added",
+        "launch-via": "Launches via {{launcher}}",
+        "launch-direct": "Direct executable",
+        "select": "Select {{title}}",
+        "error": {
+            "title": "Could not add games",
+            "prefix-not-found": "The Wine prefix used by {{launcher}} was not found.",
+            "registry-not-found": "Could not read the Wine registry for this prefix.",
+            "unsupported-platform": "Scanning installed games is only available for Wine/Proton prefixes.",
+            "generic": "Could not scan the launcher prefix: {{error}}"
+        }
+    }
 }

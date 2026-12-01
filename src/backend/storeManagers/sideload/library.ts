@@ -21,15 +21,20 @@ export default class SideloadLibraryManager implements LibraryManager {
   addNewApp({
     app_name,
     title,
-    install: { executable, platform },
+    install: { executable, platform, install_path },
     art_cover,
     art_square,
     browserUrl,
     is_installed = true,
+    canRunOffline: providedCanRunOffline,
     description,
     customUserAgent,
     launchFullScreen,
-    presetId
+    presetId,
+    sourcePresetId,
+    storeGameId,
+    launchUrl,
+    folder_name: providedFolderName
   }: GameInfo): void {
     const game: GameInfo = {
       runner: 'sideload',
@@ -38,18 +43,24 @@ export default class SideloadLibraryManager implements LibraryManager {
       install: {
         executable,
         platform,
-        is_dlc: false
+        is_dlc: false,
+        install_path
       },
-      folder_name: executable !== undefined ? dirname(executable) : undefined,
+      folder_name:
+        providedFolderName ??
+        (executable !== undefined ? dirname(executable) : undefined),
       art_cover,
       is_installed: is_installed !== undefined ? is_installed : true,
       art_square,
-      canRunOffline: !browserUrl,
+      canRunOffline: providedCanRunOffline ?? !browserUrl,
       browserUrl,
       description,
       customUserAgent,
       launchFullScreen,
-      ...(presetId ? { presetId } : {})
+      ...(presetId ? { presetId } : {}),
+      ...(sourcePresetId ? { sourcePresetId } : {}),
+      ...(storeGameId ? { storeGameId } : {}),
+      ...(launchUrl ? { launchUrl } : {})
     }
 
     if (isMac && executable?.endsWith('.app')) {

@@ -1,0 +1,88 @@
+.scanGamesDialog .Modal__content {
+  min-height: 240px;
+}
+
+.scanGamesDialog__subtitle {
+  margin: 0 0 var(--space-md);
+  color: var(--text-secondary);
+  font-size: var(--body-md);
+}
+
+.scanGamesDialog__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-secondary);
+}
+
+.scanGamesDialog__status .spinner {
+  animation: scanGamesSpin 1s linear infinite;
+}
+
+@keyframes scanGamesSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.scanGamesDialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.scanGamesDialog__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background: var(--background-darker);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.scanGamesDialog__row:has(input:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.scanGamesDialog__game {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.scanGamesDialog__gameTitle {
+  font-weight: var(--semibold);
+  color: var(--text-default);
+}
+
+.scanGamesDialog__path {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  word-break: break-all;
+}
+
+.scanGamesDialog__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
+
+.scanGamesDialog__footer {
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.scanGamesDialog__footerRight {
+  display: flex;
+  gap: var(--space-sm);
+}

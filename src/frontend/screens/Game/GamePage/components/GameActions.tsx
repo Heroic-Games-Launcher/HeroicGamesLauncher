@@ -2,6 +2,11 @@ import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Heart, RefreshCw } from 'lucide-react'
 import { GameInfo } from 'common/types'
+import {
+  SIDELOAD_PRESETS,
+  getSideloadPreset,
+  getSideloadPresetAppName
+} from 'common/sideload_presets'
 import { Button, Icon, Tooltip } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 import GameContext from '../../GameContext'
@@ -9,6 +14,7 @@ import DotsMenu from './DotsMenu'
 import MainButton from './MainButton'
 import SettingsButton from './SettingsButton'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
+import ScanGamesButton from './ScanGames'
 
 interface Props {
   gameInfo: GameInfo
@@ -28,7 +34,7 @@ const GameActions = ({
   hasUpdate
 }: Props) => {
   const { t } = useTranslation('gamepage')
-  const { favouriteGames } = useContext(ContextProvider)
+  const { favouriteGames, platform } = useContext(ContextProvider)
   const { appName } = useContext(GameContext)
 
   const title = gameInfo.overrides?.title || gameInfo.title
@@ -39,6 +45,17 @@ const GameActions = ({
   )
 
   const isBrowserGame = gameInfo.install.platform === 'Browser'
+  const preset =
+    (gameInfo.presetId ? getSideloadPreset(gameInfo.presetId) : undefined) ??
+    SIDELOAD_PRESETS.find(
+      (candidate) =>
+        candidate.kind === 'launcher' &&
+        getSideloadPresetAppName(candidate) === gameInfo.app_name
+    )
+  const showScanGames =
+    gameInfo.runner === 'sideload' &&
+    preset?.kind === 'launcher' &&
+    platform !== 'win32'
 
   return (
     <div className="gameActions">
@@ -49,6 +66,10 @@ const GameActions = ({
       />
 
       <DotsMenu gameInfo={gameInfo} handleUpdate={handleUpdate} />
+
+      {showScanGames && preset && (
+        <ScanGamesButton presetId={preset.id} launcherTitle={preset.title} />
+      )}
 
       {!isBrowserGame && <SettingsButton gameInfo={gameInfo} />}
 

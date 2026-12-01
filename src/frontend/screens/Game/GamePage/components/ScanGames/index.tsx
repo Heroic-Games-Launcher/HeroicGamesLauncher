@@ -1,0 +1,283 @@
+import './index.css'
+import { useCallback, useContext, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { LoaderCircle, ScanSearch } from 'lucide-react'
+
+import type { ScannedSideloadGame } from 'common/sideload_presets'
+import { Alert, Badge, Button, Icon, Tooltip } from 'frontend/components/UI'
+import Checkbox from 'frontend/components/UI/Checkbox'
+import {
+  Modal,
+  ModalContent,
+  ModalFooter,
+  ModalHeader
+} from 'frontend/components/UI/Modal'
+import ContextProvider from 'frontend/state/ContextProvider'
+
+type Props = {
+  presetId: string
+  launcherTitle: string
+}
+
+function ScanGamesButton({ presetId, launcherTitle }: Props) {
+  const { t } = useTranslation('gamepage')
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <Tooltip content={t('scan-games.button', 'Scan installed games')} asChild>
+        <Button
+          variant="secondary"
+          className="gameActions__scan"
+          aria-label={t('scan-games.button', 'Scan installed games')}
+          onClick={() => setOpen(true)}
+          icon={<Icon glyph={ScanSearch} size="md" />}
+        >
+          {t('scan-games.button-short', 'Scan games')}
+        </Button>
+      </Tooltip>
+      {open && (
+        <ScanGamesDialog
+          presetId={presetId}
+          launcherTitle={launcherTitle}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
+  )
+}
+
+function ScanGamesDialog({
+  presetId,
+  launcherTitle,
+  onClose
+}: Props & { onClose: () => void }) {
+  const { t } = useTranslation('gamepage')
+  const { showDialogModal } = useContext(ContextProvider)
+  const [games, setGames] = useState<ScannedSideloadGame[]>([])
+  const [selected, setSelected] = useState<Set<string>>(new Set())
+  const [loading, setLoading] = useState(true)
+  const [adding, setAdding] = useState(false)
+  const [error, setError] = useState('')
+
+  const scan = useCallback(async () => {
+    setLoading(true)
+    setError('')
+    try {
+      const result = await window.api.scanSideloadPresetGames(presetId)
+      if (result.error) {
+        setError(result.error)
+        setGames([])
+      } else {
+        setGames(result.games)
+        setSelected((current) => {
+          const next = new Set<string>()
+          for (const game of result.games) {
+            if (!game.added && current.has(game.id)) {
+              next.add(game.id)
+            }
+          }
+          return next
+        })
+      }
+    } catch (scanError) {
+      setError(String(scanError))
+      setGames([])
+    } finally {
+      setLoading(false)
+    }
+  }, [presetId])
+
+  useEffect(() => {
+    void scan()
+  }, [scan])
+
+  const toggle = (game: ScannedSideloadGame) => {
+    if (game.added) {
+      return
+    }
+    setSelected((current) => {
+      const next = new Set(current)
+      if (next.has(game.id)) {
+        next.delete(game.id)
+      } else {
+        next.add(game.id)
+      }
+      return next
+    })
+  }
+
+  const addSelected = async () => {
+    if (!selected.size) {
+      return
+    }
+    setAdding(true)
+    try {
+      const result = await window.api.addScannedSideloadGames(presetId, [
+        ...selected
+      ])
+      if (result.error) {
+        showDialogModal({
+          title: t('scan-games.error.title', 'Could not add games'),
+          message: result.error,
+          type: 'ERROR',
+          buttons: [{ text: t('box.ok', 'OK') }]
+        })
+        return
+      }
+      onClose()
+    } catch (addError) {
+      showDialogModal({
+        title: t('scan-games.error.title', 'Could not add games'),
+        message: String(addError),
+        type: 'ERROR',
+        buttons: [{ text: t('box.ok', 'OK') }]
+      })
+    } finally {
+      setAdding(false)
+    }
+  }
+
+  const errorMessage = () => {
+    switch (error) {
+      case 'prefix-not-found':
+        return t(
+          'scan-games.error.prefix-not-found',
+          'The Wine prefix used by {{launcher}} was not found.',
+          { launcher: launcherTitle }
+        )
+      case 'registry-not-found':
+        return t(
+          'scan-games.error.registry-not-found',
+          'Could not read the Wine registry for this prefix.'
+        )
+      case 'unsupported-platform':
+        return t(
+          'scan-games.error.unsupported-platform',
+          'Scanning installed games is only available for Wine/Proton prefixes.'
+        )
+      default:
+        return t(
+          'scan-games.error.generic',
+          'Could not scan the launcher prefix: {{error}}',
+          { error }
+        )
+    }
+  }
+
+  return (
+    <Modal showCloseButton onClose={onClose} className="scanGamesDialog">
+      <ModalHeader>{t('scan-games.title', 'Scan installed games')}</ModalHeader>
+      <ModalContent>
+        <p className="scanGamesDialog__subtitle">
+          {t(
+            'scan-games.subtitle',
+            'Games installed by {{launcher}} in this prefix:',
+            { launcher: launcherTitle }
+          )}
+        </p>
+
+        {loading && (
+          <div className="scanGamesDialog__status">
+            <Icon glyph={LoaderCircle} size="lg" className="spinner" />
+            {t('scan-games.loading', 'Scanning the prefix…')}
+          </div>
+        )}
+
+        {!loading && error && <Alert variant="error">{errorMessage()}</Alert>}
+
+        {!loading && !error && games.length === 0 && (
+          <Alert variant="neutral">
+            {t(
+              'scan-games.empty',
+              'No installed games were found. Install a game through {{launcher}}, then use Rescan.',
+              { launcher: launcherTitle }
+            )}
+          </Alert>
+        )}
+
+        {!loading && !error && games.length > 0 && (
+          <div className="scanGamesDialog__list">
+            {games.map((game) => (
+              <label
+                key={game.id}
+                className="scanGamesDialog__row"
+                data-testid={`scan-game-${game.id}`}
+              >
+                <Checkbox
+                  checked={selected.has(game.id)}
+                  disabled={game.added}
+                  onChange={() => toggle(game)}
+                  inputProps={{
+                    'aria-label': t('scan-games.select', 'Select {{title}}', {
+                      title: game.title
+                    })
+                  }}
+                />
+                <span className="scanGamesDialog__game">
+                  <span className="scanGamesDialog__gameTitle">
+                    {game.title}
+                  </span>
+                  {game.installDir && (
+                    <span className="scanGamesDialog__path">
+                      {game.installDir}
+                    </span>
+                  )}
+                  <span className="scanGamesDialog__badges">
+                    <Badge variant="neutral">
+                      {game.source === 'ubisoft'
+                        ? 'Ubisoft Connect'
+                        : game.source === 'ea'
+                          ? 'EA app'
+                          : 'Battle.net'}
+                    </Badge>
+                    <Badge variant={game.launchUrl ? 'info' : 'neutral'}>
+                      {game.launchUrl
+                        ? t(
+                            'scan-games.launch-via',
+                            'Launches via {{launcher}}',
+                            {
+                              launcher: launcherTitle
+                            }
+                          )
+                        : t('scan-games.launch-direct', 'Direct executable')}
+                    </Badge>
+                    {game.added && (
+                      <Badge variant="success">
+                        {t('scan-games.added', 'Added')}
+                      </Badge>
+                    )}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        )}
+      </ModalContent>
+      <ModalFooter className="scanGamesDialog__footer">
+        <Button
+          variant="secondary"
+          onClick={() => void scan()}
+          disabled={loading || adding}
+          icon={<Icon glyph={ScanSearch} size="md" />}
+        >
+          {t('scan-games.rescan', 'Rescan')}
+        </Button>
+        <div className="scanGamesDialog__footerRight">
+          <Button variant="ghost" onClick={onClose} disabled={adding}>
+            {t('scan-games.cancel', 'Cancel')}
+          </Button>
+          <Button
+            variant="primary"
+            onClick={() => void addSelected()}
+            disabled={!selected.size || adding}
+          >
+            {t('scan-games.add-selected', 'Add selected')}
+          </Button>
+        </div>
+      </ModalFooter>
+    </Modal>
+  )
+}
+
+export default ScanGamesButton

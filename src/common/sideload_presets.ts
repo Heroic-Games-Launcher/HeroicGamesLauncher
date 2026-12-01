@@ -49,6 +49,21 @@ export interface SideloadPresetLauncher {
   }
 }
 
+export type SideloadScanSource = 'ubisoft' | 'ea' | 'battlenet'
+
+export interface ScannedSideloadGame {
+  /** Stable id used to deduplicate and re-add scanned games. */
+  id: string
+  source: SideloadScanSource
+  title: string
+  installDir?: string
+  executable?: string
+  /** Protocol URL used to launch through the store client. */
+  launchUrl?: string
+  /** Already present in the Heroic library (scanned from this preset). */
+  added: boolean
+}
+
 export interface SideloadPresetArtwork {
   square: string
   hero: string

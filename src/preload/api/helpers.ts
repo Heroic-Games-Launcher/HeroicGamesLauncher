@@ -58,4 +58,6 @@ export const downloadSideloadPresetInstaller = makeHandlerInvoker('downloadSidel
 export const runSideloadPresetInstaller = makeHandlerInvoker('runSideloadPresetInstaller')
 export const detectSideloadPresetExecutable = makeHandlerInvoker('detectSideloadPresetExecutable')
 export const getSideloadPresetStatuses = makeHandlerInvoker('getSideloadPresetStatuses')
+export const scanSideloadPresetGames = makeHandlerInvoker('scanSideloadPresetGames')
+export const addScannedSideloadGames = makeHandlerInvoker('addScannedSideloadGames')
 export const onPresetDownloadProgress = frontendListenerSlot('presetDownloadProgress')

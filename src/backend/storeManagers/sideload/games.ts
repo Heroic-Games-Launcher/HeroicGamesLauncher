@@ -61,15 +61,24 @@ export default class SideloadGame implements Game {
 
   async isGameAvailable(): Promise<boolean> {
     return new Promise((resolve) => {
-      const { install } = this.getGameInfo()
+      const { install, launchUrl } = this.getGameInfo()
+
+      if (launchUrl) {
+        resolve(true)
+        return
+      }
 
       if (install && install.platform === 'Browser') {
         resolve(true)
+        return
       }
 
       if (install && install.executable) {
         resolve(existsSync(install.executable))
+        return
       }
+
+      resolve(false)
     })
   }
 
