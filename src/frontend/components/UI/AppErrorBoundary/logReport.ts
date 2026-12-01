@@ -1,5 +1,5 @@
-export const MAX_LOG_LINES = 500
-export const MAX_LOG_CHARACTERS = 1_000_000
+const MAX_LOG_LINES = 500
+const MAX_LOG_CHARACTERS = 1_000_000
 
 /**
  * Reports are pasted into GitHub issues, so long logs should be downloaded
