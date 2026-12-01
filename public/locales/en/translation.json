@@ -587,6 +587,7 @@
         },
         "copy-failed": "Could not copy. Try again, or open the log folder.",
         "copy-report": "Copy error report",
+        "download-report": "Download error report",
         "more-actions": "More actions",
         "open-log-folder": "Open log folder",
         "page": {
@@ -598,6 +599,8 @@
         "reload": "Reload Heroic",
         "report-copied": "Error report copied. Paste it into your issue on GitHub.",
         "report-copied-no-log": "Error report copied, without the Heroic log (none was found).",
+        "report-download-failed": "Could not download the report. Try again.",
+        "report-downloaded": "Error report downloaded. Attach it to your issue on GitHub.",
         "report-issue": "Report on GitHub",
         "retry-page": "Try this page again",
         "show-full-message": "Show full message",

@@ -10,6 +10,7 @@ import classNames from 'classnames'
 import {
   ArrowLeft,
   Copy,
+  Download,
   EllipsisVertical,
   ExternalLink,
   FolderOpen,
@@ -22,6 +23,7 @@ import Badge from '../Badge'
 import Button from '../Button'
 import Icon from '../Icon'
 import Panel from '../Panel'
+import { isLogTooLarge } from './logReport'
 import './index.css'
 
 const GITHUB_NEW_ISSUE_URL =
@@ -125,6 +127,34 @@ async function readSystemInfo(): Promise<string> {
   }
 }
 
+function reportFileName(date = new Date()): string {
+  const pad = (value: number) => String(value).padStart(2, '0')
+
+  return `heroic-error-report-${date.getFullYear()}${pad(
+    date.getMonth() + 1
+  )}${pad(date.getDate())}-${pad(date.getHours())}${pad(
+    date.getMinutes()
+  )}${pad(date.getSeconds())}.txt`
+}
+
+function downloadTextFile(text: string, filename: string) {
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+
+  anchor.href = url
+  anchor.download = filename
+  anchor.style.display = 'none'
+  document.body.append(anchor)
+
+  try {
+    anchor.click()
+  } finally {
+    anchor.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+  }
+}
+
 interface AppErrorScreenProps {
   variant: ErrorVariant
   error: unknown
@@ -166,8 +196,39 @@ export function AppErrorScreen({
   const [messageOverflows, setMessageOverflows] = useState(false)
 
   const [occurredAt] = useState(() => new Date().toISOString())
+  const [reportMode, setReportMode] = useState<'copy' | 'download'>('copy')
 
   const errorInfo = useMemo(() => normalizeError(error), [error])
+
+  const logRef = useRef<string | null>(null)
+  const logRequestRef = useRef<Promise<string> | null>(null)
+
+  const loadLog = useCallback(() => {
+    if (logRef.current !== null) return Promise.resolve(logRef.current)
+
+    if (!logRequestRef.current) {
+      logRequestRef.current = readHeroicLog().then((log) => {
+        logRef.current = log
+        return log
+      })
+    }
+
+    return logRequestRef.current
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+
+    void loadLog().then((log) => {
+      if (!cancelled) {
+        setReportMode(isLogTooLarge(log) ? 'download' : 'copy')
+      }
+    })
+
+    return () => {
+      cancelled = true
+    }
+  }, [loadLog])
 
   useEffect(() => {
     titleRef.current?.focus()
@@ -277,17 +338,9 @@ export function AppErrorScreen({
     ]
   )
 
-  const handleCopyReport = async () => {
-    setBusy(true)
-    setFeedback(null)
-
-    try {
-      const [log, systemInfo] = await Promise.all([
-        readHeroicLog(),
-        readSystemInfo()
-      ])
-
-      const report = [
+  const buildReport = useCallback(
+    (log: string, systemInfo: string) =>
+      [
         '=== Heroic Games Launcher error report ===',
         '',
         technicalDetails,
@@ -297,7 +350,17 @@ export function AppErrorScreen({
         '',
         '=== Heroic log ===',
         log.trim() || '(no log file found)'
-      ].join('\n')
+      ].join('\n'),
+    [technicalDetails]
+  )
+
+  const handleCopyReport = async () => {
+    setBusy(true)
+    setFeedback(null)
+
+    try {
+      const [log, systemInfo] = await Promise.all([loadLog(), readSystemInfo()])
+      const report = buildReport(log, systemInfo)
 
       await writeToClipboard(report)
       setFeedback({
@@ -318,6 +381,34 @@ export function AppErrorScreen({
         message: t(
           'error.copy-failed',
           'Could not copy. Try again, or open the log folder.'
+        )
+      })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const handleDownloadReport = async () => {
+    setBusy(true)
+    setFeedback(null)
+
+    try {
+      const [log, systemInfo] = await Promise.all([loadLog(), readSystemInfo()])
+
+      downloadTextFile(buildReport(log, systemInfo), reportFileName())
+      setFeedback({
+        tone: 'success',
+        message: t(
+          'error.report-downloaded',
+          'Error report downloaded. Attach it to your issue on GitHub.'
+        )
+      })
+    } catch {
+      setFeedback({
+        tone: 'error',
+        message: t(
+          'error.report-download-failed',
+          'Could not download the report. Try again.'
         )
       })
     } finally {
@@ -408,6 +499,12 @@ export function AppErrorScreen({
       label: t('error.open-log-folder', 'Open log folder'),
       icon: FolderOpen,
       onSelect: handleOpenLogFolder
+    },
+    {
+      id: 'download-report',
+      label: t('error.download-report', 'Download error report'),
+      icon: Download,
+      onSelect: handleDownloadReport
     },
     {
       id: 'report-issue',
@@ -507,15 +604,26 @@ export function AppErrorScreen({
 
           <Button
             variant="secondary"
-            icon={<Icon glyph={Copy} size="sm" />}
+            icon={
+              <Icon
+                glyph={reportMode === 'download' ? Download : Copy}
+                size="sm"
+              />
+            }
             onClick={() => {
-              if (!busy) void handleCopyReport()
+              if (!busy) {
+                void (reportMode === 'download'
+                  ? handleDownloadReport()
+                  : handleCopyReport())
+              }
             }}
             aria-disabled={busy}
           >
             {busy
               ? t('error.preparing-report', 'Preparing…')
-              : t('error.copy-report', 'Copy error report')}
+              : reportMode === 'download'
+                ? t('error.download-report', 'Download error report')
+                : t('error.copy-report', 'Copy error report')}
           </Button>
 
           <div
