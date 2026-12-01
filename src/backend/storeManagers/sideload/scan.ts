@@ -19,7 +19,7 @@ import { libraryManagerMap } from '..'
 
 import type { GameInfo } from 'common/types'
 
-export interface SideloadScanResult {
+interface SideloadScanResult {
   games: ScannedSideloadGame[]
   prefix?: string
   error?: string

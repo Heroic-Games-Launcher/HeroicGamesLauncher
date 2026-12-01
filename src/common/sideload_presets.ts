@@ -8,11 +8,11 @@ import type { InstallPlatform } from './types'
  * usually found. Presets never bundle third-party installers, everything is
  * downloaded from the vendor's own HTTPS endpoint at the user's request.
  */
-export type SideloadPresetKind = 'web' | 'launcher'
+type SideloadPresetKind = 'web' | 'launcher'
 
 export type SideloadPresetPlatform = 'linux' | 'win32' | 'darwin'
 
-export interface SideloadPresetInstaller {
+interface SideloadPresetInstaller {
   url: string
   fileName: string
   /** Arguments for the regular, interactive installer. */
@@ -26,7 +26,7 @@ export interface SideloadPresetInstaller {
   env?: Record<string, string>
 }
 
-export interface SideloadPresetWebApp {
+interface SideloadPresetWebApp {
   url: string
   userAgent?: string
   launchFullScreen?: boolean
@@ -49,7 +49,7 @@ export interface SideloadPresetLauncher {
   }
 }
 
-export type SideloadScanSource = 'ubisoft' | 'ea' | 'battlenet'
+type SideloadScanSource = 'ubisoft' | 'ea' | 'battlenet'
 
 export interface ScannedSideloadGame {
   /** Stable id used to deduplicate and re-add scanned games. */

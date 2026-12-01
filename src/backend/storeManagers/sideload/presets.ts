@@ -61,7 +61,7 @@ function getLauncherPreset(presetId: string): SideloadPreset & {
   return preset as SideloadPreset & { launcher: SideloadPresetLauncher }
 }
 
-export interface SideloadPresetStatus {
+interface SideloadPresetStatus {
   installed: boolean
   prefixExists: boolean
   prefix?: string
@@ -96,7 +96,7 @@ export function getPresetStatuses(): Record<string, SideloadPresetStatus> {
   return statuses
 }
 
-export function getPresetInstallerPath(preset: SideloadPreset): string {
+function getPresetInstallerPath(preset: SideloadPreset): string {
   return join(
     presetRedistFolder,
     preset.id,
