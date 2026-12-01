@@ -464,4 +464,20 @@ export default class ZoomLibraryManager implements LibraryManager {
       ]
     }
   }
+
+  getPartialDownloadCapabilities(): { move: boolean; delete: boolean } {
+    return { move: false, delete: false }
+  }
+
+  async movePartialDownload(): Promise<
+    { status: 'success' } | { status: 'error'; error: string }
+  > {
+    return { status: 'error', error: 'Not implemented' }
+  }
+
+  async deletePartialDownload(): Promise<
+    { status: 'success' } | { status: 'error'; error: string }
+  > {
+    return { status: 'error', error: 'Not implemented' }
+  }
 }

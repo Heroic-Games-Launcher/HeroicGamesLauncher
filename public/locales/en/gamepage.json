@@ -82,6 +82,7 @@
         "cancel": "Pause/Cancel",
         "changelog": "Show changelog",
         "continue": "Continue Downloading",
+        "delete_and_install": "Delete and Install",
         "details": "Details",
         "edit-game": "Edit game",
         "favourite": "Add to Favourites",
@@ -91,6 +92,7 @@
         "hide_game": "Hide Game",
         "import": "Import Game",
         "install": "Install",
+        "move_and_continue": "Move and Continue Download",
         "next": "Next",
         "no-path-selected": "No path selected",
         "play": "Play",
@@ -238,6 +240,11 @@
         "not-enough-disk-space": "Not enough disk space",
         "path": "Select Install Path",
         "path-not-writtable": "Warning: path might not be writable.",
+        "previous_progress_strategy_options": {
+            "delete": "Delete and download from scratch",
+            "move": "Move to new path and continue"
+        },
+        "previous_progress_strategy_prompt": "What to do with previous partial download?",
         "space-after-install": "After Install",
         "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
         "steam-path": "Install Path (Steam library)",

@@ -111,4 +111,15 @@ export interface LibraryManager {
   getLaunchOptions: (
     appName: string
   ) => LaunchOption[] | Promise<LaunchOption[]>
+  getPartialDownloadCapabilities: () => { move: boolean; delete: boolean }
+  // folders are the parent of the game install folder
+  movePartialDownload: (
+    oldFolder: string,
+    newFolder: string,
+    gameInfo: GameInfo
+  ) => Promise<{ status: 'success' } | { status: 'error'; error: string }>
+  deletePartialDownload: (
+    oldFolder: string,
+    gameInfo: GameInfo
+  ) => Promise<{ status: 'success' } | { status: 'error'; error: string }>
 }

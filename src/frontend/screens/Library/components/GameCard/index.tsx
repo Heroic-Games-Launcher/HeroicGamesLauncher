@@ -76,7 +76,12 @@ interface Card {
 
 const storage: Storage = window.localStorage
 
-const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
+const PENDING_STATUSES = [
+  'launching',
+  'syncing-saves',
+  'uninstalling',
+  'moving'
+]
 
 const GameCard = ({
   hasUpdate,
@@ -306,6 +311,11 @@ const GameCard = ({
           disabled={disabled}
           onClick={() => handlePlay(runner)}
         />
+      )
+    }
+    if (status === 'moving') {
+      return (
+        <GameActionButton iconOnly={grid} action="unavailable" label={label} />
       )
     }
     return (
