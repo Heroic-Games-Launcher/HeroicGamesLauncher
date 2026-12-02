@@ -236,7 +236,10 @@ describe('SteamLibraryManager.refresh', () => {
     ])
     await new SteamLibraryManager().refresh()
     const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
-    expect(games[0].install).toMatchObject({ install_size: '1024 B' })
+    expect(games[0].install).toMatchObject({
+      install_size: '1024 B',
+      install_size_bytes: 1024
+    })
   })
 })
 

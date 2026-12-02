@@ -77,7 +77,7 @@
 }
 
 .selectFieldWrapper.isRTL .MuiSelect-select.MuiSelect-select.MuiSelect-select {
-  padding-inline: 44px var(--space-md-fixed);
+  padding-inline: var(--space-md-fixed) 44px;
 }
 
 .selectFieldWrapper.isRTL .MuiSelect-icon {
