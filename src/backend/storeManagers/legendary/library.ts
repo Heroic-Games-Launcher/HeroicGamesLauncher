@@ -599,6 +599,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
     const is_dlc = Boolean(metadata.mainGameItem)
 
     const convertedSize = install_size ? getFileSize(Number(install_size)) : '0'
+    const installSizeBytes = install_size ? Number(install_size) : 0
 
     if (releaseInfo && !releaseInfo[0].platform) {
       logWarning(['No platforms info for', app_name], LogPrefix.Legendary)
@@ -634,6 +635,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
         executable,
         install_path,
         install_size: convertedSize,
+        install_size_bytes: installSizeBytes,
         is_dlc,
         version,
         platform

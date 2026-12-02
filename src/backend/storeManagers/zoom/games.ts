@@ -171,7 +171,7 @@ export default class ZoomGame implements Game {
   }
 
   private defaultTmpProgress = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -200,7 +200,7 @@ export default class ZoomGame implements Game {
     if (this.tmpProgress.percent > 100) {
       this.tmpProgress.percent = 100
     }
-    this.tmpProgress.bytes = 'N/A'
+    this.tmpProgress.bytes = undefined
     this.tmpProgress.eta = 'N/A'
     this.tmpProgress.downSpeed = 0
     this.tmpProgress.diskSpeed = 0
@@ -521,6 +521,7 @@ export default class ZoomGame implements Game {
       isDosbox,
       dosboxConf,
       install_size: getFileSize(totalSize), // This might need to be the actual installed size, not just installer size
+      install_size_bytes: totalSize,
       is_dlc: false,
       version: '1.0', // Placeholder, ideally extracted from installer or API
       appName: this.id,

@@ -283,7 +283,7 @@ export default class GOGGame implements Game {
   }
 
   private defaultTmpProgress = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -318,10 +318,10 @@ export default class GOGGame implements Game {
     }
 
     // parse log for game download progress
-    if (progress.bytes === '') {
+    if (progress.bytes === undefined) {
       const bytesMatch = data.match(/Downloaded: (\S+) MiB/m)
-      progress.bytes =
-        bytesMatch && bytesMatch?.length >= 2 ? `${bytesMatch[1]}MB` : ''
+      const bytes = Number(bytesMatch?.at(1))
+      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
     }
 
     // parse log for download speed
@@ -488,6 +488,7 @@ export default class GOGGame implements Game {
       executable: '',
       install_path,
       install_size: getFileSize(sizeOnDisk),
+      install_size_bytes: sizeOnDisk,
       is_dlc: false,
       version: additionalInfo
         ? additionalInfo.version
@@ -1381,6 +1382,7 @@ export default class GOGGame implements Game {
     }
     const sizeOnDisk = await getPathDiskSize(join(gameObject.install_path))
     gameObject.install_size = getFileSize(sizeOnDisk)
+    gameObject.install_size_bytes = sizeOnDisk
     installedGamesStore.set('installed', installedArray)
     libraryManagerMap['gog'].refreshInstalled()
     const gameSettings = await this.getSettings()

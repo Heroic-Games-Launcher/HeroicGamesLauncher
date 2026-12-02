@@ -557,12 +557,13 @@
             "update": "Update"
         },
         "label": {
-            "disk": "Disk",
-            "speed": "Download",
-            "unit": "MB/s"
+            "disk-write": "Disk write",
+            "speed": "Download"
         },
         "limit": {
             "label": "Download limit",
+            "short": "Limit {{value}}",
+            "tooltip": "Download limit: {{limit}} (≈ {{speed}})",
             "unlimited": "Unlimited"
         },
         "link": "Downloads",
@@ -1498,6 +1499,11 @@
             "selectExe": "Select EXE"
         },
         "umuGameId": "UMU GAMEID override",
+        "units": "Size and speed units",
+        "units-description": "How sizes and speeds are shown.",
+        "units-info": "1 {{mib}} = 1,048,576 bytes; 1 {{mb}} = 1,000,000 bytes, so the same size or speed shows about 5% higher in {{mb}}.",
+        "units-option-mb": "{{unit}} (decimal)",
+        "units-option-mib": "{{unit}} (binary)",
         "useOptiScaler": "Enable OptiScaler",
         "useOptiScaler-description": "Inject OptiScaler to remap DLSS, FSR and XeSS upscalers",
         "verboseLogs": {
