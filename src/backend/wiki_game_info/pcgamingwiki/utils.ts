@@ -11,7 +11,25 @@ import {
 } from './constants'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
-import { axiosClient } from 'backend/utils'
+import { pcgwGet } from './client'
+
+type CargoQueryResponse = {
+  cargoquery: Array<{ title?: { pageID?: string } }>
+}
+
+type SearchResponse = {
+  query: { search: Array<{ pageid: string; title?: string }> }
+}
+
+type ImageInfoResponse = {
+  query?: {
+    pages?: Record<string, { imageinfo?: Array<{ url?: string }> }>
+  }
+}
+
+type ParseResponse = {
+  parse: { wikitext?: { '*'?: string } }
+}
 
 type PCGamingWikiResult =
   | { status: 'found'; info: PCGamingWikiInfo }
@@ -94,7 +112,7 @@ function getReleaseDates(wikitext: string) {
 
 async function getPageID(title: string, id?: string): Promise<string | null> {
   if (id) {
-    const { data } = await axiosClient.get(
+    const { data } = await pcgwGet<CargoQueryResponse>(
       `https://www.pcgamingwiki.com/w/api.php?action=cargoquery&tables=Infobox_game&fields=Infobox_game._pageID%3DpageID%2C&where=Infobox_game.GOGcom_ID%20HOLDS%20${id}&format=json`
     )
 
@@ -105,7 +123,7 @@ async function getPageID(title: string, id?: string): Promise<string | null> {
     }
   }
 
-  const { data } = await axiosClient.get(
+  const { data } = await pcgwGet<SearchResponse>(
     `https://www.pcgamingwiki.com/w/api.php?action=query&list=search&srsearch=${title.replaceAll(
       ' ',
       '%20'
@@ -122,7 +140,7 @@ async function getPageID(title: string, id?: string): Promise<string | null> {
 
 async function getImageUrl(fileName: string): Promise<string | undefined> {
   try {
-    const { data } = await axiosClient.get(
+    const { data } = await pcgwGet<ImageInfoResponse>(
       `https://www.pcgamingwiki.com/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(
         `File:${fileName}`
       )}`
@@ -137,7 +155,7 @@ async function getImageUrl(fileName: string): Promise<string | undefined> {
 }
 
 async function getWikiText(id: string): Promise<string | null> {
-  const { data } = await axiosClient.get(
+  const { data } = await pcgwGet<ParseResponse>(
     `https://www.pcgamingwiki.com/w/api.php?action=parse&format=json&pageid=${id}&redirects=true&prop=wikitext`
   )
 

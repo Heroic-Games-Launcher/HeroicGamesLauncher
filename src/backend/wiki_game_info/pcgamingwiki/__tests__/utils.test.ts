@@ -78,7 +78,8 @@ describe('getInfoFromPCGamingWiki', () => {
     expect(result?.steamID).toBe('100')
     expect(mockAxios).toHaveBeenNthCalledWith(
       2,
-      expect.stringContaining('pageid=1')
+      expect.stringContaining('pageid=1'),
+      expect.anything()
     )
   })
 
