@@ -5,6 +5,7 @@ files:
   - node_modules/**/*
   - '!build/bin/*'
   - build/bin/legendary.LICENSE
+  - '!build/icons/*'
 
 asarUnpack:
   - build/icon.png
@@ -15,6 +16,11 @@ asarUnpack:
   - build/icon-light.png
   - build/bin/**/*
   - '!build/bin/legendary.LICENSE'
+  - build/preload/webviewPreload.js
+
+toolsets:
+  # Static AppImage toolset: fuse3 runtime, no libfuse2 dependency.
+  appimage: '1.0.3'
 
 protocols:
   - name: heroic
@@ -26,7 +32,11 @@ win:
   icon: build/win_icon.ico
   target:
     - nsis
-  files: build/bin/${arch}/win32/*
+  files:
+    - build/bin/${arch}/win32/*
+    - build/bin/x64/win32/nile.exe
+    - build/bin/x64/win32/GalaxyCommunication.exe
+    - build/bin/x64/win32/EpicGamesLauncher.exe
 
 portable:
   artifactName: ${productName}-${version}-Portable-${arch}.${ext}
@@ -61,7 +71,7 @@ dmg:
 linux:
   artifactName: ${productName}-${version}-linux-${arch}.${ext}
   category: Game
-  icon: build/icon.icns
+  icon: build/icons
   desktop:
     entry:
       Name: Heroic Games Launcher
@@ -70,7 +80,8 @@ linux:
       Comment[fr]: Un lanceur de jeux open source pour GOG, Epic Games et Amazon Games
       Comment[es]: Un lanzador de juegos de código abierto para GOG, Epic Games
       Comment[it]: Un launcher open source per GOG, Epic Games e Amazon Games
-      Comment[ru]: Открытый лаунчер для GOG, Epic Games и Amazon
+      Comment[hu]: Nyílt forráskódú játékindító GOG-, Epic Games- és Amazon Games-játékokhoz
+      Comment[ru]: Открытый игровой лаунчер для GOG, Epic Games и Amazon Games
       Comment[zh_CN]: 一个用于GOG、Epic Games和Amazon Games的开源游戏启动器
       Comment[pt]: Um lançador de jogos de código aberto para GOG, Epic Games e Amazon Games
       Comment[pt_BR]: Um lançador de jogos de código aberto para GOG, Epic Games e Amazon Games
@@ -83,28 +94,6 @@ linux:
 
 rpm:
   fpm: ['--rpm-rpmbuild-define', '_build_id_links none']
-
-snap:
-  base: core22
-  confinement: strict
-  grade: stable
-  category: Games
-  synopsis: An Open Source Launcher for GOG, Epic Games and Amazon Games
-  description: Heroic is an Open Source Games Launcher. It supports launching games from the Epic Games, Amazon Games and GOG.
-  plugs:
-    - default
-    - network-bind
-    - screen-inhibit-control
-    - removable-media
-    - mount-observe
-    - joystick
-    - bluez
-    - udisks2
-  publish:
-    provider: snapStore
-    channels:
-      - edge
-    repo: heroic
 
 nsis:
   oneClick: false

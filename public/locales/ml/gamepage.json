@@ -10,7 +10,8 @@
         "move": {
             "message": "ഇതിനിത്തിരി നേരമെടുക്കും, കുഴപ്പമില്ലല്ലോ?",
             "path": "എങ്ങോട്ടു മാറ്റണമെന്ന് പറയൂ",
-            "title": "കളിയുടെ നടീല് മാറ്റിക്കോളൂ"
+            "title": "കളിയുടെ നടീല് മാറ്റിക്കോളൂ",
+            "steamMessage": ""
         },
         "no": "വേണ്ട",
         "repair": {
@@ -21,7 +22,8 @@
             "title": "ഓടിക്കുവാനുള്ള EXE തിരഞ്ഞെടുക്കൂ"
         },
         "select": {
-            "button": "തിരഞ്ഞെടുക്കൂ"
+            "button": "തിരഞ്ഞെടുക്കൂ",
+            "image": ""
         },
         "sideload": {
             "exe": "എക്സക്യൂട്ടബിള്‍ തിരഞ്ഞെടുക്കൂ"
@@ -37,7 +39,9 @@
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
             "title": "എടുത്തു നീക്കൂ",
             "prefix_warning": "ഈ ഗെയിമിന്റെ വൈൻ പ്രിഫിക്‌സ് ഡിഫോൾട്ട് പ്രിഫിക്‌സാണ്. നിങ്ങൾക്ക് ഇത് ശരിക്കും ഇല്ലാതാക്കണമെങ്കിൽ, നിങ്ങൾ അത് സ്വമേധയാ ചെയ്യേണ്ടതുണ്ട്.",
-            "dlc": "നിങ്ങൾക്ക് ഈ DLC അൺഇൻസ്റ്റാൾ ചെയ്യണോ?"
+            "dlc": "നിങ്ങൾക്ക് ഈ DLC അൺഇൻസ്റ്റാൾ ചെയ്യണോ?",
+            "cannotUninstallEpic": "",
+            "gameIsRunning": ""
         },
         "update": {
             "message": "ഈ ഗെയിമിന് ഒരു അപ്ഡേറ്റ് ഉണ്ട്, ഇപ്പോൾ അപ്ഡേറ്റ് ചെയ്യട്ടെ?",
@@ -45,7 +49,24 @@
         },
         "wineprefix": "വൈൻ പ്രിഫിക്സ് ഫോൾഡർ തിരഞ്ഞെടുക്കൂ",
         "yes": "ശരി",
-        "close": "അടയ്ക്കുക"
+        "close": "അടയ്ക്കുക",
+        "warning": {
+            "title": "Warning"
+        },
+        "ok": "ശരി",
+        "offline_warning": {
+            "message": "",
+            "playAnyway": "",
+            "title": ""
+        },
+        "selectLaunchOption": {
+            "title": "",
+            "body": ""
+        },
+        "sync": {
+            "force_download_warning": "",
+            "force_upload_warning": ""
+        }
     },
     "button": {
         "add_to_favourites": "Add To Favourites",
@@ -71,7 +92,17 @@
         "unhide_game": "Unhide Game",
         "uninstall": "എടുത്തുനീക്കൂ",
         "update": "പുതുക്കൂ",
-        "details": "വിശദാംശങ്ങൾ"
+        "details": "വിശദാംശങ്ങൾ",
+        "changelog": "",
+        "browse_wine_prefix": "",
+        "play": "",
+        "browse_files": "",
+        "edit-game": "Edit App/Game",
+        "favourite": "Add To Favourites",
+        "unfavourite": "Remove From Favourites",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "പുറകോട്ട്"
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "പ്രവര്ത്തനരഹിതം",
@@ -93,11 +124,26 @@
         "totalPlayed": "കളിച്ച നേരം",
         "dlcs": "DLCs",
         "branch": {
-            "disabled": "Disabled"
+            "disabled": "Disabled",
+            "select": "",
+            "password": "",
+            "setPrivateBranchPassword": ""
         },
         "builds": {
-            "version": "പതിപ്പ്"
-        }
+            "version": "പതിപ്പ്",
+            "buildsSelector": "",
+            "toggle": ""
+        },
+        "changelogFor": "",
+        "modify": "",
+        "install_info": "Installing",
+        "extra_info": "",
+        "achievements": "",
+        "details": "Game details",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "ഇതിനെക്കിറിച്ച്"
     },
     "gamecard": {
         "moving": "മാറ്റുന്നു",
@@ -126,7 +172,22 @@
         "game-scores": "ഗെയിം സ്കോറുകൾ",
         "installedInfo": "ഇൻസ്റ്റാൾ ചെയ്ത വിവരങ്ങൾ",
         "protondb-compatibility-info": "പ്രോട്ടോൺ കോംപാറ്റിബിലിറ്റി ടയർ",
-        "steamdeck-compatibility-info": "SteamDeck അനുയോജ്യത"
+        "steamdeck-compatibility-info": "SteamDeck അനുയോജ്യത",
+        "third-party-app": "",
+        "steamdeck": {
+            "unsupported": "Unsupported",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Space Available",
@@ -137,8 +198,17 @@
         "wineprefix": "വൈൻ പ്രിഫിക്സ്",
         "wineversion": "Wine Version",
         "anticheat-warning": {
-            "ok": "ശരി"
-        }
+            "ok": "ശരി",
+            "cancel": "",
+            "disabled_installation": "",
+            "install_anyway": "",
+            "multiplayer_message": "",
+            "title": ""
+        },
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -147,7 +217,9 @@
         },
         "playing": {
             "start": "കളിക്കാം",
-            "stop": "നടക്കുന്നു(നിര്ത്തൂ)"
+            "stop": "നടക്കുന്നു(നിര്ത്തൂ)",
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "സൂക്ഷിപ്പുകള് ഒന്നിപ്പിക്കുന്നു"
@@ -158,10 +230,15 @@
             "installing": "Installing",
             "pleaseWait": "Please wait...",
             "installation": "നടീല് നിര്ത്തൂ"
-        }
+        },
+        "winetricks": "",
+        "redist": "",
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "വിക്ഷേപണ ബദലുകൾ..."
+        "options": "വിക്ഷേപണ ബദലുകൾ...",
+        "default": ""
     },
     "not_logged_in": {
         "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
@@ -176,7 +253,10 @@
         "title": "നടുവാനുള്ള ഘടകങ്ങള് തിരഞ്ഞെടുക്കൂ"
     },
     "setting": {
-        "winecrossoverbottle": "ക്രോസ്സോവര് കുപ്പി"
+        "winecrossoverbottle": "ക്രോസ്സോവര് കുപ്പി",
+        "warn-use-shared-wine-config": "",
+        "show-wine-settings": "",
+        "use-shared-wine-config": ""
     },
     "sideload": {
         "field": {
@@ -186,17 +266,36 @@
             "exe": "Select Executable",
             "image": "App Image",
             "title": "Game/App Title",
-            "broser": "ബ്രൗസർURL"
+            "broser": "ബ്രൗസർURL",
+            "useragent": "",
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Paste an Image URL here",
             "title": "Add a title to your Game/App",
-            "url": "ഗെയിം URL ഇവിടെ ഒട്ടിക്കുക"
+            "url": "ഗെയിം URL ഇവിടെ ഒട്ടിക്കുക",
+            "useragent": ""
+        },
+        "import-hint": {
+            "content": "",
+            "title": ""
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "പറ്റുമോന്നു നോക്കൂ",
+            "finish": "Finish",
+            "install": "നടീല് നിര്ത്തൂ"
         }
     },
     "specs": {
         "minimum": "കുറഞ്ഞത്",
-        "recommended": "വേണ്ടുന്നത്"
+        "recommended": "വേണ്ടുന്നത്",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "പുതുക്കാന് അമര്ത്തൂ",
@@ -223,7 +322,10 @@
         "downloading": "ഇറക്കുന്നു",
         "extracting": "വേർതിരിച്ചെടുക്കുന്നു",
         "goodie": "ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല",
-        "gog-goodie": "ഈ ഗെയിം ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയുന്നതായി തോന്നുന്നില്ല. https://gog.com/account എന്നതിൽ ഡൗൺലോഡ് ചെയ്യാവുന്ന ഉള്ളടക്കം പരിശോധിക്കുക"
+        "gog-goodie": "ഈ ഗെയിം ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയുന്നതായി തോന്നുന്നില്ല. https://gog.com/account എന്നതിൽ ഡൗൺലോഡ് ചെയ്യാവുന്ന ഉള്ളടക്കം പരിശോധിക്കുക",
+        "redist": "",
+        "winetricks": "",
+        "importing": "ഇറക്കുമതി ചെയ്യൂ."
     },
     "submenu": {
         "addShortcut": "കുറുക്കുവഴി ചേര്ക്കൂ",
@@ -237,22 +339,82 @@
         "removeShortcut": "Remove shortcuts",
         "settings": "ക്രമീകരണങ്ങള്",
         "store": "കടത്താള്",
-        "verify": "കണ്ടെത്തി നന്നാക്കൂ",
+        "verify": "ഉറപ്പുവരുത്തി നന്നാക്കൂ",
         "extraInfo": "അധിക വിവരങ്ങൾ",
         "logs": "രേഖകൾ",
-        "categories": "വിഭാഗങ്ങൾ"
+        "categories": "വിഭാഗങ്ങൾ",
+        "more": "",
+        "options": "Options"
     },
     "help": {
-        "cloud_save_unsupported": "ഈ ഗെയിം ക്ലൗഡ് സേവുകളെ പിന്തുണയ്ക്കുന്നില്ല. ഗെയിം ഡെവലപ്പർമാരാണ് ഈ വിവരങ്ങൾ നൽകിയിരിക്കുന്നത്. ചില ഗെയിമുകൾ അവരുടെ സ്വന്തം ക്ലൗഡ് സേവ് സിസ്റ്റം നടപ്പിലാക്കുന്നു"
+        "cloud_save_unsupported": "ഈ ഗെയിം ക്ലൗഡ് സേവുകളെ പിന്തുണയ്ക്കുന്നില്ല. ഗെയിം ഡെവലപ്പർമാരാണ് ഈ വിവരങ്ങൾ നൽകിയിരിക്കുന്നത്. ചില ഗെയിമുകൾ അവരുടെ സ്വന്തം ക്ലൗഡ് സേവ് സിസ്റ്റം നടപ്പിലാക്കുന്നു",
+        "content": {
+            "gamePage": ""
+        },
+        "title": {
+            "gamePage": ""
+        }
     },
     "Open": "തുറക്കൂ",
     "queue": {
         "label": {
             "canceled": "Canceled",
-            "remove": "Remove from Downloads"
+            "remove": "Remove from Downloads",
+            "resume": "",
+            "pause": ""
         }
     },
     "modifyInstall": {
-        "dlcsCollapsible": "DLCs"
+        "dlcsCollapsible": "DLCs",
+        "redMod": {
+            "collapsible": "",
+            "enable": ""
+        },
+        "nodlcs": "",
+        "versionCollapsable": ""
+    },
+    "third-party-managed": {
+        "header": "",
+        "notice2": "",
+        "notice1": ""
+    },
+    "open-saves-folder": "",
+    "wikiLink": "",
+    "edit-game": {
+        "advanced": "Advanced",
+        "placeholder": {
+            "image": "Paste an Image URL here"
+        },
+        "title": "Edit App/Game",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLCs",
+            "installInfo": "ഇറക്കിയെടുപ്പിന്റെ വലുപ്പം",
+            "launchOptions": "വിക്ഷേപണ ബദലുകൾ...",
+            "storeInfo": "സിസ്റ്റം വിവരങ്ങൾ",
+            "achievements": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
     }
 }

@@ -1,44 +1,42 @@
 import './index.scss'
 import short from 'short-uuid'
-import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { InstallPlatform, WineInstallation, GameInfo } from 'common/types'
-import {
-  CachedImage,
-  TextInputField,
-  PathSelectionBox,
-  ToggleSwitch,
-  InfoBox
-} from 'frontend/components/UI'
-import { DialogContent, DialogFooter } from 'frontend/components/UI/Dialog'
-import {
-  getGameInfo,
-  getGameSettings,
-  removeSpecialcharacters,
-  writeConfig
-} from 'frontend/helpers'
-import React, { useCallback, useContext, useEffect, useState } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
+import Button from 'frontend/components/UI/Button'
+import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState
+} from 'react'
+import { useTranslation } from 'react-i18next'
 import { AvailablePlatforms } from '..'
 import fallbackImage from 'frontend/assets/heroic_card.jpg'
 import ContextProvider from 'frontend/state/ContextProvider'
-import classNames from 'classnames'
-import axios from 'axios'
-import { NavLink } from 'react-router-dom'
-import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
-import Folder from '@mui/icons-material/Folder'
+import { Stepper, StepperStep } from 'frontend/components/UI'
+import MetadataStep from './steps/MetadataStep'
+import InstallationStep from './steps/InstallationStep'
+import FinishStep from './steps/FinishStep'
+import ImagesStep from './steps/ImagesStep'
 
 type Props = {
   availablePlatforms: AvailablePlatforms
   winePrefix: string
   crossoverBottle: string
   wineVersion: WineInstallation | undefined
-  setWinePrefix: React.Dispatch<React.SetStateAction<string>>
-  children: React.ReactNode
   platformToInstall: InstallPlatform
+  platformSelection: React.ReactNode
+  wineSelector?: React.ReactNode
   backdropClick: () => void
   appName?: string
+  title: string
+  setTitle: (title: string) => void
 }
+
+type SupportedSteps = 'meta' | 'images' | 'compat' | 'install' | 'finish'
 
 export default function SideloadDialog({
   availablePlatforms,
@@ -47,36 +45,36 @@ export default function SideloadDialog({
   crossoverBottle,
   wineVersion,
   platformToInstall,
-  setWinePrefix,
-  children,
-  appName
+  platformSelection,
+  wineSelector,
+  appName,
+  title,
+  setTitle
 }: Props) {
-  const { t, i18n } = useTranslation('gamepage')
-  const [title, setTitle] = useState<string>(t('sideload.field.title', 'Title'))
+  const { t } = useTranslation('gamepage')
+  const [activeStep, setActiveStep] = useState(0)
   const [selectedExe, setSelectedExe] = useState('')
   const [gameUrl, setGameUrl] = useState('')
   const [customUserAgent, setCustomUserAgent] = useState('')
   const [launchFullScreen, setLaunchFullScreen] = useState(false)
   const [imageUrl, setImageUrl] = useState('')
-  const [searching, setSearching] = useState(false)
+  const [heroUrl, setHeroUrl] = useState('')
   const [app_name, setApp_name] = useState(appName ?? '')
   const [runningSetup, setRunningSetup] = useState(false)
   const [gameInfo, setGameInfo] = useState<Partial<GameInfo>>({})
   const [addingApp, setAddingApp] = useState(false)
+  const [hasSgdbKey, setHasSgdbKey] = useState(false)
   const editMode = Boolean(appName)
 
   const { refreshLibrary, platform } = useContext(ContextProvider)
 
-  function handleTitle(value: string) {
-    value = removeSpecialcharacters(value)
-    setTitle(value)
-  }
-
   const appPlatform = gameInfo.install?.platform || platformToInstall
 
   useEffect(() => {
+    window.api.steamgriddb.hasApiKey().then(setHasSgdbKey)
+
     if (appName) {
-      getGameInfo(appName, 'sideload').then((info) => {
+      void getGameInfo(appName, 'sideload').then((info) => {
         if (!info || info.runner !== 'sideload') {
           return
         }
@@ -103,68 +101,18 @@ export default function SideloadDialog({
           setCustomUserAgent(customUserAgent)
         }
 
-        console.log(launchFullScreen)
         if (launchFullScreen !== undefined) {
           setLaunchFullScreen(launchFullScreen)
         }
 
         setTitle(title)
-        setImageUrl(art_cover ? art_cover : art_square)
+        setImageUrl(art_square || '')
+        setHeroUrl(art_cover && art_cover !== art_square ? art_cover : '')
       })
     } else {
       setApp_name(short.generate().toString())
     }
   }, [])
-
-  // Suggest default Wine prefix if we're adding a new app
-  useEffect(() => {
-    if (editMode) return
-    window.api.requestAppSettings().then(({ defaultWinePrefix }) => {
-      const suggestedWinePrefix = `${defaultWinePrefix}/${title}`
-      setWinePrefix(suggestedWinePrefix)
-    })
-  }, [title, editMode])
-
-  async function searchImage() {
-    setSearching(true)
-
-    try {
-      const response = await axios.get(
-        `https://steamgrid.usebottles.com/api/search/${title}`,
-        { timeout: 3500 }
-      )
-
-      if (response.status === 200) {
-        const steamGridImage = response.data as string
-
-        if (steamGridImage && steamGridImage.startsWith('http')) {
-          setImageUrl(steamGridImage)
-        }
-      } else {
-        throw new Error('Fetch failed')
-      }
-    } catch (error) {
-      window.api.logError(`${error}`)
-    } finally {
-      setSearching(false)
-    }
-  }
-
-  async function handleSelectLocalImage() {
-    const path = await window.api.openDialog({
-      buttonLabel: t('box.select.button', 'Select'),
-      properties: ['openFile'],
-      title: t('box.select.image', 'Select Image'),
-      filters: [
-        { name: 'Images', extensions: ['jpg', 'jpeg', 'png', 'webp', 'gif'] },
-        { name: 'All', extensions: ['*'] }
-      ]
-    })
-
-    if (path) {
-      setImageUrl(`file://${path}`)
-    }
-  }
 
   async function handleInstall(): Promise<void> {
     setAddingApp(true)
@@ -176,28 +124,25 @@ export default function SideloadDialog({
         executable: selectedExe,
         platform: gameInfo.install?.platform ?? platformToInstall
       },
-      art_cover: imageUrl ? imageUrl : fallbackImage,
+      art_cover: heroUrl || imageUrl || fallbackImage,
       is_installed: true,
-      art_square: imageUrl ? imageUrl : fallbackImage,
+      art_square: imageUrl || heroUrl || fallbackImage,
       canRunOffline: true,
       browserUrl: gameUrl,
       customUserAgent,
       launchFullScreen
     })
-    const gameSettings = await getGameSettings(app_name, 'sideload')
-    if (!gameSettings) {
-      return
-    }
-    if (!editMode)
-      window.api.writeConfig({
+
+    if (!editMode) {
+      await window.api.writeConfig({
         appName: app_name,
         config: {
-          ...gameSettings,
           winePrefix,
           wineVersion,
           wineCrossoverBottle: crossoverBottle
         }
       })
+    }
 
     await refreshLibrary({
       library: 'sideload',
@@ -262,28 +207,22 @@ export default function SideloadDialog({
         await window.api.runWineCommand({
           commandParts: [exeToRun],
           wait: true,
-          protonVerb: 'runinprefix',
+          protonVerb: 'run',
           gameSettings: {
             ...gameSettings,
             winePrefix,
             wineVersion: wineVersion || gameSettings.wineVersion
-          }
+          },
+          logToApp: { appName: app_name, runner: 'sideload' }
         })
         setRunningSetup(false)
+        handleNextStepClick()
       } catch (error) {
         console.log('finished with error', error)
         setRunningSetup(false)
       }
     }
     return
-  }
-
-  function handleGameUrl(url: string) {
-    if (!url.startsWith('https://')) {
-      return setGameUrl(`https://${url}`)
-    }
-
-    setGameUrl(url)
   }
 
   function platformIcon() {
@@ -299,141 +238,162 @@ export default function SideloadDialog({
     )
   }
 
-  const showSideloadExe = appPlatform !== 'Browser'
+  const shouldShowRunExe = platform !== 'win32' && appPlatform === 'Windows'
 
-  const shouldShowRunExe =
-    platform !== 'win32' &&
-    appPlatform !== 'Mac' &&
-    appPlatform !== 'linux' &&
-    appPlatform !== 'Browser'
+  const stepInfo: Record<SupportedSteps, StepperStep> = {
+    meta: {
+      title: t('sideload.step.meta', 'Metadata'),
+      description: t('sideload.step.meta-desc', 'Name and platform')
+    },
+    images: {
+      title: t('sideload.step.images', 'Images'),
+      description: t('sideload.step.images-desc', 'Cover and hero art')
+    },
+    compat: {
+      title: t('sideload.step.compat', 'Compatibility'),
+      description: t('sideload.step.compat-desc', 'Wine / Proton setup')
+    },
+    install: {
+      title: t('sideload.step.install', 'Installation'),
+      description: t('sideload.step.install-desc', 'Run the installer')
+    },
+    finish: {
+      title: t('sideload.step.finish', 'Finish'),
+      description: t('sideload.step.finish-desc', 'Executable and options')
+    }
+  }
+
+  const flowSteps: SupportedSteps[] = useMemo(() => {
+    const steps: SupportedSteps[] = ['meta', 'images']
+    if (!editMode && shouldShowRunExe) {
+      steps.push('compat', 'install')
+    }
+    steps.push('finish')
+    return steps
+  }, [shouldShowRunExe])
+
+  const numberOfSteps = flowSteps.length
+  const lastStepIndex = numberOfSteps - 1
+
+  function handlePreviousStepClick() {
+    setActiveStep(Math.max(activeStep - 1, 0))
+  }
+
+  function handleNextStepClick() {
+    if (activeStep === lastStepIndex) {
+      handleInstall()
+      return
+    }
+    setActiveStep(Math.min(activeStep + 1, lastStepIndex))
+  }
+
+  function renderDialogContent(step: SupportedSteps) {
+    switch (step) {
+      case 'meta':
+        return (
+          <MetadataStep
+            title={title}
+            setTitle={setTitle}
+            platformSelection={platformSelection}
+          />
+        )
+      case 'images':
+        return (
+          <ImagesStep
+            title={title}
+            backdropClick={backdropClick}
+            imageUrl={imageUrl}
+            setImageUrl={setImageUrl}
+            heroUrl={heroUrl}
+            setHeroUrl={setHeroUrl}
+            hasSgdbKey={hasSgdbKey}
+          />
+        )
+      case 'compat':
+        return <div className="sideloadCompatForm">{wineSelector}</div>
+      case 'install':
+        return (
+          <InstallationStep
+            appName={app_name}
+            title={title}
+            runningSetup={runningSetup}
+            handleRunExe={handleRunExe}
+            onSkip={handleNextStepClick}
+            onFinish={handleInstall}
+          />
+        )
+      case 'finish':
+        return (
+          <FinishStep
+            appPlatform={appPlatform}
+            gameUrl={gameUrl}
+            setGameUrl={setGameUrl}
+            customUserAgent={customUserAgent}
+            setCustomUserAgent={setCustomUserAgent}
+            launchFullScreen={launchFullScreen}
+            setLaunchFullScreen={setLaunchFullScreen}
+            winePrefix={winePrefix}
+            wineVersion={wineVersion}
+            selectedExe={selectedExe}
+            setSelectedExe={setSelectedExe}
+            fileFilters={fileFilters}
+          />
+        )
+    }
+  }
+
+  const showNextButton = useMemo(() => {
+    const step = flowSteps[activeStep]
+    if (step === 'install') return false
+    return true
+  }, [flowSteps, activeStep])
+
+  const noAppEntryPoint =
+    (appPlatform !== 'Browser' && !selectedExe) ||
+    (appPlatform === 'Browser' && !gameUrl)
+
+  const lastStep = lastStepIndex === activeStep
 
   return (
     <>
-      <DialogContent>
-        <div className="sideloadGrid">
-          <div className="imageIcons">
-            <CachedImage
-              className={classNames('appImage', { blackWhiteImage: searching })}
-              src={imageUrl ? imageUrl : fallbackImage}
-            />
-            <span className="titleIcon">
-              {title}
-              {platformIcon()}
-            </span>
-          </div>
-          <div className="sideloadForm">
-            <InfoBox
-              text={t(
-                'sideload.import-hint.title',
-                'Important! Are you adding a game from Epic/GOG/Amazon? Click here!'
-              )}
-            >
-              <div className="sideloadImportHint">
-                <Trans i18n={i18n} key="sideload.import-hint.content">
-                  Do NOT use this feature for that.
-                  <br />
-                  Instead, <NavLink to={'/login'}>log into</NavLink> the store,
-                  look for the game in your library, open the installation
-                  dialog, and click the &quot;Import Game&quot; button
-                </Trans>
-              </div>
-            </InfoBox>
-            <TextInputField
-              label={t('sideload.info.title', 'Game/App Title')}
-              placeholder={t(
-                'sideload.placeholder.title',
-                'Add a title to your Game/App'
-              )}
-              onChange={(newValue) => handleTitle(newValue)}
-              onBlur={async () => searchImage()}
-              htmlId="sideload-title"
-              value={title}
-              maxLength={40}
-            />
-            <TextInputWithIconField
-              label={t('sideload.info.image', 'App Image')}
-              placeholder={t(
-                'sideload.placeholder.image',
-                'Paste an URL of an Image or select one from your computer'
-              )}
-              onChange={(newValue) => setImageUrl(newValue)}
-              htmlId="sideload-image"
-              value={imageUrl}
-              icon={<Folder />}
-              onIconClick={handleSelectLocalImage}
-            />
-            {!editMode && children}
-            {showSideloadExe && (
-              <PathSelectionBox
-                type="file"
-                onPathChange={setSelectedExe}
-                path={selectedExe}
-                placeholder={t('sideload.info.exe', 'Select Executable')}
-                pathDialogTitle={t('box.sideload.exe', 'Select Executable')}
-                pathDialogDefaultPath={winePrefix}
-                pathDialogFilters={fileFilters(platformToInstall)}
-                htmlId="sideload-exe"
-                label={t('sideload.info.exe', 'Select Executable')}
-                noDeleteButton
-              />
-            )}
-            {!showSideloadExe && (
-              <>
-                <TextInputField
-                  label={t('sideload.info.broser', 'BrowserURL')}
-                  placeholder={t(
-                    'sideload.placeholder.url',
-                    'Paste the Game URL here'
-                  )}
-                  onChange={(newValue) => handleGameUrl(newValue)}
-                  htmlId="sideload-game-url"
-                  value={gameUrl}
-                />
-                <TextInputField
-                  label={t('sideload.info.useragent', 'Custom User Agent')}
-                  placeholder={t(
-                    'sideload.placeholder.useragent',
-                    'Write a custom user agent here to be used on this browser app/game'
-                  )}
-                  onChange={(newValue) => setCustomUserAgent(newValue)}
-                  htmlId="sideload-user-agent"
-                  value={customUserAgent}
-                />
-                <ToggleSwitch
-                  htmlId="launch-fullscreen"
-                  value={launchFullScreen}
-                  handleChange={() => setLaunchFullScreen(!launchFullScreen)}
-                  title={t(
-                    'sideload.info.fullscreen',
-                    'Launch Fullscreen (F11 to exit)'
-                  )}
-                />
-              </>
-            )}
-          </div>
+      <ModalContent className="sideloadDialog">
+        <Stepper
+          className="sideloadStepper"
+          activeStep={activeStep}
+          steps={flowSteps.map((step) => stepInfo[step])}
+        />
+        <div className="stepContentRenderer">
+          {renderDialogContent(flowSteps[activeStep])}
         </div>
-      </DialogContent>
-      <DialogFooter>
-        {shouldShowRunExe && (
-          <button
-            onClick={async () => handleRunExe()}
-            className={`button is-secondary`}
-            disabled={runningSetup || !title.length}
+      </ModalContent>
+      <ModalFooter className="sideload">
+        <div className="sideloadFooterMetadata">
+          {title}
+          {platformIcon()}
+        </div>
+        <div className="sideloadFooterButtons">
+          <Button
+            variant="ghost"
+            onClick={handlePreviousStepClick}
+            disabled={addingApp || runningSetup || activeStep === 0}
           >
-            {runningSetup
-              ? t('button.running-setup', 'Running Setup')
-              : t('button.run-exe-first', 'Run Installer First')}
-          </button>
-        )}
-        <button
-          onClick={async () => handleInstall()}
-          className={`button is-success`}
-          disabled={(!selectedExe.length && !gameUrl) || addingApp || searching}
-        >
-          {addingApp && <FontAwesomeIcon icon={faSpinner} spin />}
-          {!addingApp && t('button.finish', 'Finish')}
-        </button>
-      </DialogFooter>
+            {t('button.back', 'Back')}
+          </Button>
+          {showNextButton && (
+            <Button
+              variant="primary"
+              onClick={handleNextStepClick}
+              disabled={
+                (lastStep && noAppEntryPoint) || addingApp || runningSetup
+              }
+            >
+              {lastStep
+                ? t('button.finish', 'Finish')
+                : t('button.next', 'Next')}
+            </Button>
+          )}
+        </div>
+      </ModalFooter>
     </>
   )
 }

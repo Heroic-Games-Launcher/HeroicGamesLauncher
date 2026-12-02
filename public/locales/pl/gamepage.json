@@ -10,7 +10,8 @@
         "move": {
             "message": "To może zająć dłuższą chwilę, jesteś pewien?",
             "path": "Wybierz gdzie chcesz przenieść",
-            "title": "Przenieś pliki gry"
+            "title": "Przenieś pliki gry",
+            "steamMessage": "Aby przenieść tę grę na inny dysk, uruchomimy Menedżer pamięci Steama. Heroic odświeży dane, gdy proces się zakończy."
         },
         "no": "NIE",
         "repair": {
@@ -35,7 +36,7 @@
         "uninstall": {
             "checkbox": "Usuń prefiks: {{prefix}}{{newLine}}Uwaga: Ta operacja nie może zostać cofnięta, zostaną usunięte również zapisy gry.",
             "message": "Czy chcesz odinstalować \"{{title}}\"?",
-            "settingcheckbox": "Wyczyść ustawienia i usuń dziennik zdarzeń{{newLine}}Uwaga: Ta operacja nie może zostać cofnięta. Wszystkie zmodyfikowane ustawienia zostaną zapomniane, a dziennik zdarzeń zostanie usunięty.",
+            "settingcheckbox": "Wyczyść ustawienia i usuń log{{newLine}}Uwaga: Ta operacja nie może zostać cofnięta. Wszystkie zmodyfikowane ustawienia zostaną zapomniane, a log zostanie usunięty.",
             "title": "Odinstaluj",
             "prefix_warning": "Prefiks Wine dla tej gry jest prefiksem domyślnym. Jeśli na pewno chcesz go usunąć, musisz to zrobić ręcznie.",
             "dlc": "Czy chcesz odinstalować DLC \"{{title}}\"?",
@@ -43,7 +44,7 @@
             "gameIsRunning": "{{title}} jest uruchomiony. Zamknij grę, aby ją odinstalować."
         },
         "update": {
-            "message": "Ta gra ma dostępną aktualizację, czy chcesz ją zaktualizować teraz?",
+            "message": "Ta gra ma dostępną aktualizację, czy chcesz ją teraz zaktualizować ?",
             "title": "Gra wymaga aktualizacji"
         },
         "wineprefix": "Wybierz folder z prefiksem Wine",
@@ -51,8 +52,21 @@
         "close": "Zamknij",
         "select-install-path": "Wybierz ścieżkę instalacji Steam",
         "selectLaunchOption": {
-            "body": "Proszę wybrać opcję uruchomienia tej gry (można to później zmienić w ustawieniach gry):",
+            "body": "Wybierz opcję uruchomienia tej gry (można to później zmienić w ustawieniach gry):",
             "title": "Wybierz opcję uruchomienia ({{seconds}}s)"
+        },
+        "warning": {
+            "title": "Uwaga"
+        },
+        "sync": {
+            "force_download_warning": "Lokalne zapisy zostaną usunięte. Chcesz kontynuować?",
+            "force_upload_warning": "Zapisy w chmurze będą nadpisane. Chcesz kontynuować?"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "Ta gra może nie działać poprawnie bez dostępu do internetu. Czy chcesz zagrać pomimo tego?",
+            "playAnyway": "Zagraj mimo to",
+            "title": "Ostrzeżenie o braku dostępu do sieci"
         }
     },
     "button": {
@@ -71,8 +85,8 @@
         },
         "remove_from_favourites": "Usuń z ulubionych",
         "remove_from_recent": "Usuń z ostatnio uruchamianych",
-        "run-exe-first": "Uruchom najpierw instalator",
-        "running-setup": "Rozpoczynanie instalacji",
+        "run-exe-first": "Najpierw uruchom instalator",
+        "running-setup": "Uruchamianie instalatora...",
         "sideload": {
             "edit": "Edytuj aplikację/grę"
         },
@@ -80,10 +94,26 @@
         "uninstall": "Odinstaluj",
         "update": "Aktualizuj",
         "details": "Szczegóły",
-        "changelog": "Pokaż dziennik zmian",
+        "changelog": "Pokaż listę zmian",
         "browse_files": "Przeglądaj pliki",
         "browse_wine_prefix": "Przeglądaj prefiks Wine",
-        "play": "GRAJ"
+        "play": "Graj",
+        "edit-game": "Edytuj grę",
+        "favourite": "Dodaj do ulubionych",
+        "unfavourite": "Usuń z ulubionych",
+        "backToLibrary": "Wróć do biblioteki",
+        "steamStore": "Otwórz stronę na Steamie",
+        "back": "Wróć",
+        "next": "Dalej",
+        "skip-installer": {
+            "title": "Pomiń",
+            "subtitle": "Już mam plik wykonywalny gry, który mogę uruchomić, aby w nią zagrać"
+        },
+        "run-installer": {
+            "subtitle": "Gra ma instalator, który muszę uruchomić przed zagraniem w nią",
+            "title": "Uruchom instalator"
+        },
+        "skip-waiting": "Pomiń oczekiwanie"
     },
     "cloud_save_unsupported": "Niewspierana",
     "disabled": "Wyłączono",
@@ -93,7 +123,7 @@
     "enabled": "Włączono",
     "game": {
         "downloadSize": "Rozmiar pobierania",
-        "firstPlayed": "Pierwsze uruchomienie",
+        "firstPlayed": "Pierwsze Uruchomienie",
         "getting-download-size": "Sprawdzanie rozmiaru pliku do pobrania",
         "getting-install-size": "Sprawdzanie rozmiaru instalacji",
         "installSize": "Rozmiar instalacji",
@@ -105,7 +135,7 @@
         "totalPlayed": "Czas gry",
         "dlcs": "DLC",
         "branch": {
-            "disabled": "Wyłączone",
+            "disabled": "Wyłączono",
             "password": "Ustaw hasło prywatnego kanału",
             "select": "Wybierz kanał beta",
             "setPrivateBranchPassword": "Ustaw hasło prywatnego kanału"
@@ -115,10 +145,16 @@
             "buildsSelector": "Wybierz wersję gry",
             "toggle": "Utrzymuj grę na konkretnej wersji"
         },
-        "changelogFor": "Dziennik zmian dla {{gameTitle}}",
+        "changelogFor": "Lista zmian dla {{gameTitle}}",
         "modify": "Modyfikuj instalację",
-        "extra_info": "Dodatkowe Informacje",
-        "install_info": "Informacje o instalacji"
+        "extra_info": "Dodatkowe dane",
+        "install_info": "Informacje o instalacji",
+        "achievements": "Osiągnięcia",
+        "details": "Szczegóły gry",
+        "about": "O grze",
+        "hoursPlayedShort": "{{hours}} godz.",
+        "overview": "Przegląd",
+        "tabs": "Informacje dot. gry"
     },
     "gamecard": {
         "moving": "Przenoszenie",
@@ -131,7 +167,7 @@
     "hours": "Godzin",
     "how-long-to-beat": {
         "completionist": "Kolekcjoner",
-        "main-plus-extras": "Podstawowa + Dodatki",
+        "main-plus-extras": "Główny wątek + Dodatkowe zadania",
         "main-story": "Główny wątek"
     },
     "howLongToBeat": "Czas na ukończenie",
@@ -140,7 +176,7 @@
         "installedPlatform": "Zainstalowana platforma",
         "path": "Ścieżka instalacji",
         "size": "Rozmiar",
-        "syncsaves": "Synchronizuj zapisy gier",
+        "syncsaves": "Synchronizacja zapisów gry",
         "version": "Wersja",
         "apple-gaming-wiki": "Ocena AppleGamingWiki",
         "clickToOpen": "Kliknij, aby otworzyć",
@@ -148,13 +184,27 @@
         "installedInfo": "Zainstalowane informacje",
         "protondb-compatibility-info": "Poziom zgodności Proton",
         "steamdeck-compatibility-info": "Zgodność ze SteamDeck",
-        "third-party-app": "Menedżer zewnętrzny"
+        "third-party-app": "Menedżer zewnętrzny",
+        "genres": "Gatunki",
+        "steamdeck": {
+            "unsupported": "Niewspierana",
+            "playable": "Grywalna",
+            "unknown": "Nieznana",
+            "verified": "Zweryfikowana"
+        },
+        "developer": "Producent",
+        "dlcs": "DLC",
+        "dlc": {
+            "disabled": "Wyłączone — kliknij, aby włączyć",
+            "enabled": "Aktywne — kliknij, aby wyłączyć",
+            "notBought": "Nie posiadasz"
+        }
     },
     "install": {
         "disk-space-left": "Dostępne miejsce",
         "not-enough-disk-space": "Zbyt mało miejsca na dysku",
         "path": "Wybierz ścieżkę instalacji",
-        "path-not-writtable": "Ostrzeżenie: ścieżka może nie być nadpisywalna.",
+        "path-not-writtable": "Ostrzeżenie: Zapis na ścieżce może nie być możliwy.",
         "space-after-install": "Po instalacji",
         "wineprefix": "Prefiks Wine",
         "wineversion": "Wersja Wine",
@@ -162,13 +212,16 @@
             "cancel": "Nie",
             "message": "Wsparcie dla systemów Anticheat nie działa poprawnie lub nie istnieje. Gra nie będzie działać. Czy chcesz zainstalować ją mimo wszystko?",
             "install": "Tak (Rozumiem, że to nie zadziała)",
-            "title": "Niewspierany Anticheat",
-            "ok": "OK",
+            "title": "Niewspierany/Zepsuty antycheat",
+            "ok": "Ok",
             "install_anyway": "Tak (rozumiem, że funkcje wieloosobowe nie będą działać)",
-            "disabled_installation": "Wsparcie antycheata dla tej gry nie jest kompatybilne z twoim systemem operacyjnym lub twórcy gry nie włączyli wsparcia dla niego. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Heroic) jest w stanie cokolwiek z tym zrobić.<br /><br />Aby mimo tego zainstalować grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalaowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
+            "disabled_installation": "Ta gra używa systemu antycheat, który jest niekompatybilny z twoim systemem operacyjnym, lub twórcy nie włączyli dla niego wsparcia. Oznacza to, że funkcje wieloosobowe nie będą działać i nikt (ani ty, ani zespół Heroic) nie jest w stanie nic z tym zrobić.<br /><br />Aby mimo tego zainstalować tę grę, przejdź do Ustawienia, Zaawansowane i zaznacz opcję zezwalania na instalowanie gier z uszkodzonym lub niedostępnym antycheatem.<br /><br />Uwaga: nie ma na to żadnego rozwiązania i będziesz ryzykować otrzymaniem bana w grze.",
             "multiplayer_message": "Wsparcie antycheata nie działa lub jest zablokowane. Gra może się uruchomić ale funkcje wieloosobowe mogą nie działać. Czy chcesz zainstalować?"
         },
-        "flatpak-path-not-writtable": "Błąd: Brak dostępu do tej ścieżki, spowoduje to utratę danych."
+        "flatpak-path-not-writtable": "Błąd: Brak dostępu do tej ścieżki, spowoduje to utratę danych.",
+        "free": "darmowe",
+        "steam-no-libraries": "Nie znaleziono folderów biblioteki Steama — najpierw dodaj dysk na Steamie.",
+        "steam-path": "Ścieżka instalacji (biblioteka Steam)"
     },
     "label": {
         "game": {
@@ -178,7 +231,8 @@
         "playing": {
             "start": "Graj",
             "stop": "Gra uruchomiona (zatrzymaj)",
-            "start_with_logs": "Graj Teraz (z logami)"
+            "start_with_logs": "Graj (z logami)",
+            "start_with_logs_hint": "Uruchamia grę i tworzy szczegółowy log, przydatny wtedy, gdy trzeba zgłosić problem"
         },
         "saves": {
             "syncing": "Synchronizowanie zapisów"
@@ -213,16 +267,19 @@
             "select-path": "Wybierz katalog instalacji dla Steam",
             "specificVersion-pt2": "archive.org",
             "specificVersion-pt3": "zoptymalizowanej do działania poprzez program Heroic, ponieważ nowe wersje Steam nie będą działać na macOS."
-        }
+        },
+        "releaseDate": "Data wydania",
+        "steam-family-share": "Udostępnianie rodzinne Steama"
     },
     "launch": {
-        "options": "Opcje uruchamiania..."
+        "options": "Opcje uruchamiania...",
+        "default": "Domyślne"
     },
     "not_logged_in": {
         "epic": "Nie jesteś zalogowany kontem Epic w Heroic. Nie używaj strony sklepu do zalogowania, zamiast tego kliknij ten przycisk:",
         "gog": "Nie jesteś zalogowany kontem GOG w Heroic. Nie używaj strony sklepu do logowania, zamiast tego kliknij ten przycisk:",
         "login": "Zaloguj się",
-        "title": "Jesteś niezalogowany",
+        "title": "NIE jesteś zalogowany",
         "amazon": "Nie jesteś zalogowany za pomocą konta Amazon w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
         "zoom": "Nie jesteś zalogowany za pomocą konta Zoom w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
     },
@@ -233,7 +290,7 @@
     "setting": {
         "winecrossoverbottle": "Butelka CrossOver",
         "show-wine-settings": "Pokaż ustawienia Wine",
-        "warn-use-shared-wine-config": "Używaj tylko, jeżeli wiesz co robisz.<br/>Współdzielenie tego samego prefiksu przez wiele gier może powodować problemy, jeżeli ich zależności nie są kompatybilne.",
+        "warn-use-shared-wine-config": "Używaj tylko, jeżeli wiesz co robisz.<br />Współdzielenie tego samego prefiksu przez wiele gier może powodować problemy, jeżeli ich zależności nie są kompatybilne.",
         "use-shared-wine-config": "Używaj dzielonego prefiksu Wine"
     },
     "sideload": {
@@ -244,30 +301,61 @@
             "exe": "Wybierz plik wykonywalny",
             "image": "Obraz aplikacji",
             "title": "Tytuł gry/aplikacji",
-            "broser": "URL przeglądarki",
+            "broser": "Adres URL",
             "useragent": "Niestandardowy User Agent",
-            "fullscreen": "Otwórz w trybie pełnoekranowym (F11 aby wyjsć)"
+            "fullscreen": "Otwórz w trybie pełnoekranowym (F11 aby wyjść)",
+            "cover-hint": "Okładka/Ikona (kliknij obraz, aby szukać na SteamGridDB)",
+            "image-hint": "Ikona (kliknij obraz, aby szukać na SteamGridDB)",
+            "no-proton-shortcuts": {
+                "subtitle": "Heroic nie wykrył zainstalowanego oprogramowania. Wybierz plik wykonywalny ręcznie.",
+                "title": "Nie znaleziono skrótów"
+            },
+            "proton-shortcuts": "Wykryte oprogramowanie"
         },
         "placeholder": {
             "image": "Wklej adres URL obrazu lub wybierz jeden z komputera",
             "title": "Dodaj tytuł do swojej gry/aplikacji",
-            "url": "Wklej tutaj adres URL gry",
+            "url": "Wklej adres URL gry",
             "useragent": "Wpisz niestandardowy User Agent, który będzie używany w przeglądarkowej aplikacji/grze"
         },
         "import-hint": {
-            "title": "Uwaga! Czy dodajesz grę od Epic/GOG/Amazon? Kliknij tutaj!",
+            "title": "Uwaga! Czy dodajesz grę z Epic/GOG/Amazon?",
             "content": "NIE używaj do tego tej funkcjonalności.<br />. Zamiast tego <3>zaloguj się</3> do sklepu, poszukaj gry w swojej bibliotece, otwórz okno dialogowe instalacji i kliknij przycisk &quot;Import Game&quot;"
+        },
+        "images": {
+            "summary": "Obrazy",
+            "heading": "Wybierz okładkę gry",
+            "preview": "Podgląd",
+            "subheading": "Wybierz kwadratową okładkę i hero banner bądź poszukaj ich w SteamGridDB"
+        },
+        "step": {
+            "compat": "Kompatybilność",
+            "finish": "Zakończenie",
+            "images": "Obrazy",
+            "install": "Instalacja",
+            "compat-desc": "Konfiguracja Wine / Proton",
+            "finish-desc": "Plik wykonywalny i opcje",
+            "images-desc": "Okładka i banner",
+            "install-desc": "Uruchom instalator",
+            "meta": "Metadane",
+            "meta-desc": "Nazwa i platforma"
+        },
+        "install": {
+            "installing": "Instalowanie {{title}}…",
+            "waiting-log": "Oczekiwanie na wyjście instalatora…"
         }
     },
     "specs": {
         "minimum": "Minimalne",
-        "recommended": "Zalecane"
+        "recommended": "Zalecane",
+        "notes": "Notatki",
+        "other": "Inne"
     },
     "status": {
-        "clickToUpdate": "Kliknij by zaktualizować",
+        "clickToUpdate": "Kliknij, by zaktualizować",
         "gameNotAvailable": "Gra nie jest dostępna",
         "hasUpdates": "Nowa wersja dostępna!",
-        "installed": "Zainstalowane",
+        "installed": "Zainstalowano",
         "installing": "Instalowanie",
         "moving": "Przenoszenie plików gry, proszę czekać",
         "notinstalled": "Ta gra nie jest zainstalowana",
@@ -276,7 +364,7 @@
         "processing": "Przetwarzanie plików, proszę czekać",
         "queued": "W kolejce",
         "reparing": "Naprawianie gry, proszę czekać",
-        "this-game-uses-third-party": "Ta gra używa programu uruchamiającego strony trzeciej i nie jest jeszcze wspierana",
+        "this-game-uses-third-party": "Ta gra używa zewnętrznego programu uruchamiającego i nie jest jeszcze wspierana",
         "totalDownloaded": "Łącznie pobrane",
         "uninstalling": "Odinstalowywanie",
         "updating": "Aktualizowanie gry",
@@ -301,18 +389,20 @@
         "disableEosOverlay": "Wyłącz nakładkę EOS",
         "enableEosOverlay": "Włącz nakładkę EOS",
         "move": "Przenieś grę",
-        "protondb": "Sprawdź kompatybilność",
+        "protondb": "Sprawdź spójność",
         "removeFromSteam": "Usuń ze Steama",
         "removeShortcut": "Usuń skróty",
         "settings": "Ustawienia",
-        "store": "Strona sklepu",
-        "verify": "Sprawdź i napraw",
+        "store": "Strona w sklepie",
+        "verify": "Sprawdź spójność plików gry i napraw",
         "extraInfo": "Informacje dodatkowe",
         "logs": "Logi",
-        "categories": "Kategorie"
+        "categories": "Kategorie",
+        "more": "Więcej",
+        "options": "Opcje"
     },
     "help": {
-        "cloud_save_unsupported": "Ta gra nie obsługuje zapisów w chmurze. Informacje te są dostarczane przez twórców gry. Niektóre gry mają własny system zapisywania w chmurze",
+        "cloud_save_unsupported": "Ta gra nie obsługuje zapisów w chmurze. Informacje te są dostarczane przez twórców gry. Niektóre gry mają własny system zapisywania w chmurze.",
         "title": {
             "gamePage": "Strona gry"
         },
@@ -332,7 +422,7 @@
     "third-party-managed": {
         "header": "Ta gra jest zarządzana poprzez zewnętrzną aplikację",
         "notice1": "Ta gra jest zarządzana poprzez aplikację zewnętrzną: \"{{application_name}}\"",
-        "notice2": "Po naciśnięciu Instaluj Heroic uruchomi aplikację w celu zakończenia procesu instalacji"
+        "notice2": "Po naciśnięciu Instaluj, Heroic uruchomi aplikację w celu zakończenia procesu instalacji"
     },
     "wikiLink": "Ważne informacje o tej grze można przeczytać tutaj:&nbsp;<1>Otwórz stronę</1>",
     "queue": {
@@ -343,5 +433,43 @@
             "resume": "Wznów pobieranie"
         }
     },
-    "Open": "Otwórz"
+    "Open": "Otwórz",
+    "open-saves-folder": "Otwórz folder zapisów",
+    "edit-game": {
+        "advanced": "Zaawansowane",
+        "placeholder": {
+            "image": "Wklej URL obrazka"
+        },
+        "reset": "Zresetuj do ustawień domyślnych",
+        "sgdb": {
+            "no-key-link": "Ustawienia → Zaawansowane",
+            "no-key-prefix": "Aby szukać okładek na SteamGridDB, dodaj klucz API w"
+        },
+        "title": "Edytuj grę",
+        "cover": "Okładka",
+        "info": {
+            "cover": "Obraz okładki",
+            "square": "Obraz ikony"
+        },
+        "square": "Ikona"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Foldery instalowane przez aplikację itch.io są importowane w całości (włącznie z aktualizacjami). W innych przypadkach Heroic nie może sprawdzać dostępności aktualizacji i odinstalowanie nie spowoduje usunięcia plików gry."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "osiągnięcia",
+            "dlc": "DLC",
+            "installInfo": "rozmiar pobierania",
+            "launchOptions": "opcje uruchamiania",
+            "storeInfo": "informacje ze sklepu"
+        },
+        "loggedOut": {
+            "failed": "Nie udało się odnaleźć danych {{data}}.",
+            "message": "Funkcje online mogą nie działać.",
+            "title": "Nie zalogowano się kontem Steam do Heroic"
+        }
+    }
 }

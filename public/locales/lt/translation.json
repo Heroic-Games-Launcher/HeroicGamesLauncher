@@ -48,7 +48,24 @@
             "uncaught-exception": {
                 "message": "Įvyko nepagauta išimtis:{{newLine}}{{error}}{{newLine}}{{newLine}} Pranešti apie šią išimtį mūsų „Github“ saugykloje.",
                 "title": "Įvyko nepagauta išimtis!"
-            }
+            },
+            "executableNotFound": "Vykdomasis nerastas",
+            "dxmt": {
+                "message": "Klaida atsisiunčiant „DXMT“! Patikrinkite savo ryšį!",
+                "title": "„DXMT“ atsisiuntimo klaida"
+            },
+            "executableNotFoundMessage": "„Heroic“ nepavyko rasti šio žaidimo vykdomąjį. Prašome jį nustatyti rankiniu būdu žaidimo nustatymuose.",
+            "remove": {
+                "steam": {
+                    "body": "Pridedant „{{game}}“ į/prie „Steam“ nepavyko su: {{newLine}} {{error}}",
+                    "title": "Įvyko klaida, bandant pašalinti žaidimą iš „Steam“"
+                }
+            },
+            "steam": {
+                "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad „Heroic“ galėtų valdyti nuorodas, kol jis veikia.",
+                "running-gamemode": ""
+            },
+            "steam-running": ""
         },
         "no": "NE",
         "runexe": {
@@ -81,11 +98,6 @@
         },
         "warning": {
             "title": "Įspėjimas",
-            "snap": {
-                "checkbox": "Daugiau neberodyti šios žinutes",
-                "title": "„Heroic“ veikia kaip – „Snap“",
-                "message": "Kai kurios funkcijos nėra pasiekiamos „Snap“ versijoje (kol kas) ir stengiamės ta sutvarkyti.{{newLine}}Dabartiniai ribojimai yra:{{newLine}}„Heroic“ negalės surasti „Proton“ iš „Steam“ ar „Wine“ iš „Lutris“.{{newLine}}{{newLine}}„Gamescope“, žaidimų veiksena ir „MangoHud“ tai pat neveiks, nes „Heroic“ neturi prieigos prie jų.{{newLine}}{{newLine}}Norint gauti prieigą prie šių funkcijų, prašome įdiegti „Heroic“ kaip „Flatpack“, „DEB“ ar „AppImage“."
-            },
             "wine-change": {
                 "title": "„Wine“ nebuvo rastas!",
                 "message": "Mes negalėjome surasti pasirinktos „Wine“ versijos, kad paleistumėme šį titulą („{{selectedWine}}“). {{newline}} Užtat mes radome kitą, ar norite tęsti paleidimą naudojant – „{{foundWine}}“?"
@@ -100,6 +112,16 @@
                 "import": "„Epic“ serveriai šiuo metu turi įtakingą prastovą, žaidimas negali būti importuotas!",
                 "install": "„Epic“ serveriai šiuo metu turi įtakingą prastovą, žaidimas negali būti įdiegtas!",
                 "update": "„Epic“ serveriai šiuo metu turi įtakingą prastovą, žaidimas negali būti atnaujintas!"
+            },
+            "rosetta": {
+                "title": "„Rotsetta“ nerasta",
+                "message": "„Heroic“ reikalauja „Rosetta“, kad veiktų teisingai ant „macOS“ su „Apple Silicon“ lustais. Prašome jį įdiegti iš „macOS“ terminalo su šia komanda: „softwareupdate --install-rosetta“ ir paleiskite iš naujo „Heroic“. "
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
             }
         },
         "downloadNow": "Atsisiųsti dabar",
@@ -109,7 +131,8 @@
                 "detail": "Ar Jūs norite atsisiųsti atnaujinimą fone?",
                 "message": "Yra nauja pasiekiama versija!",
                 "message-finished": "Ar norite perleisti „Heroic“ dabar?",
-                "title": "„Heroic“ žaidimų paleidiklis/-ė"
+                "title": "„Heroic“ žaidimų paleidiklis/-ė",
+                "detailNoAutoupdate": "Automatiniai atnaujinimai nėra palaikomi Jūsų pakavimo formatui. Prašome naudoti paketų tvarkytuvą, kad atnaujintumėte."
             }
         },
         "dontShowAgain": "Neberodyti daugiau",
@@ -143,6 +166,23 @@
                 "title": "Atstatyti „Heroic“",
                 "message": "Ar Jūs tikrai norite atstatyti „Heroic“? Šis pašalins visus/-as nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar Jūsų „Epic“ kredencialų. Perkeliamos „Heroic“ versijos („AppImage“, „WinPortable“ ir t.t.) turi būti paleidžiamos iš naujo rankiniu būdu po vėliau."
             }
+        },
+        "cancel": "Atšaukti",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "",
+        "saveConflict": {
+            "cancel": "Atšaukti"
         }
     },
     "notify": {
@@ -152,14 +192,16 @@
                 "steam": {
                     "title": "Pridėti prie „Steam“",
                     "success": "„{{game}}“ buvo sėkmingai pridėtas prie „Steam“. „Steam“ paleidimas iš naujo yra reikalingas, norint, kad pokyčiai būtų įtvirtinti.",
-                    "corrupt": "„{{game}}“ negalėjo būt pridėtas prie visų rastų „Steam“ vartotojų/naudotojų. Peržiūrėkite žurnalą, norint sužinoti daugiau. „Steam“ paleidimas iš naujo yra reikalingas, norint, kad pokyčiai būtų įtvirtinti."
+                    "corrupt": "„{{game}}“ negalėjo būt pridėtas prie visų rastų „Steam“ vartotojų/naudotojų. Peržiūrėkite žurnalą, norint sužinoti daugiau. „Steam“ paleidimas iš naujo yra reikalingas, norint, kad pokyčiai būtų įtvirtinti.",
+                    "success-no-restart": ""
                 }
             },
             "remove": {
                 "steam": {
                     "title": "Pašalinti iš „Steam“",
                     "corrupt": "„{{game}}“ negalėjo būt pašalintas iš visų rastų „Steam“ vartotojų/naudotojų. Peržiūrėkite žurnalą, norint sužinoti daugiau. „Steam“ paleidimas iš naujo yra reikalingas, norint, kad pokyčiai būtų įtvirtinti.",
-                    "success": "„{{game}}“ buvo sėkmingai pašalintas iš „Steam“. „Steam“ paleidimas iš naujo yra reikalingas, norint, kad pokyčiai būtų įtvirtinti."
+                    "success": "„{{game}}“ buvo sėkmingai pašalintas iš „Steam“. „Steam“ paleidimas iš naujo yra reikalingas, norint, kad pokyčiai būtų įtvirtinti.",
+                    "success-no-restart": ""
                 }
             },
             "reparing": "Baigta taisyti"
@@ -189,13 +231,18 @@
         "new-heroic-version": "Nauja „Heroic“ versija buvo išleista!",
         "refresh": {
             "error": "Nepavyko gauti leidinių iš išsiunčiamo srauto, galbūt dėl „Github API“ ribojimų! Pabandykite dar kartą vėlesniu laiku."
+        },
+        "import": {
+            "failed": "Importavimas nepavyko"
         }
     },
     "button": {
         "login": "Prisijungti",
         "continue": "Tęsti",
         "cancel": "Atšaukti",
-        "go_to_library": "Eiti į biblioteką"
+        "go_to_library": "Eiti į biblioteką",
+        "close": "Uždaryti",
+        "backToLibrary": ""
     },
     "controller": {
         "hints": {
@@ -214,7 +261,13 @@
             "close_keyboard": "Uždaryti klaviatūrą",
             "close_options": "Uždaryti parinktis",
             "close_dialog": "Uždaryti dialogo langą",
-            "backspace": "Grįžties klavišas"
+            "backspace": "Grįžties klavišas",
+            "exit": "Išeiti",
+            "move_focus": "Perkelti fokusavimą",
+            "next_page": "Kitas puslapis",
+            "previous_page": "Praeitas puslapis",
+            "search": "(Pa-)Ieška",
+            "url_bar": "„URL“ – saito juosta"
         }
     },
     "dlc": {
@@ -231,23 +284,38 @@
         },
         "label": {
             "disk": "Diskas",
-            "speed": "Atsisiųsti"
+            "speed": "Atsisiųsti",
+            "unit": ""
         },
         "link": "Atsisiuntimai",
         "queue": {
             "type": "Tipas",
             "end-time": "Baigta –",
             "queue-time": "Pridėta –",
-            "start-time": "Pradėta –"
+            "start-time": "Pradėta –",
+            "status": "Būsena/Būklė"
         },
         "ETA": "Numatytas laikas",
-        "title": "Atsisiuntimai"
+        "title": "Atsisiuntimai",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": ""
+        }
     },
     "game": {
         "modify": "Redaguoti įdiegimą",
         "store": "Parduotuvė",
         "status": "Būsena/Būklė",
-        "title": "Žaidimo titulas/pavadinimas"
+        "title": "Žaidimo titulas/pavadinimas",
+        "settings": "Žaidimo nustatymai"
     },
     "header": {
         "categories": "Kategorijos",
@@ -262,7 +330,14 @@
         "show_support_offline_only": "Rodyti tik palaikančius veikti neprisijungus",
         "show_favourites_only": "Rodyti tik mėgstamiausius",
         "show_third_party_managed_only": "Rodyti tik valdomus trečios partijos",
-        "select_all": "Pažymėti visus"
+        "select_all": "Pažymėti visus",
+        "show_updates_only": "Rodyti tik žaidimus su atnaujinimais",
+        "platforms": "Platforma",
+        "stores": "Parduotuvės",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": ""
     },
     "help": {
         "title": {
@@ -318,7 +393,8 @@
             "upscaleHeight": "Aukščio skiriamoji geba, kuri yra naudojama „Gamescope“. Numatoma 16:9 proporcija.",
             "upscaleWidth": "Pločio skiriamoji geba, kuri yra naudojama „Gamescope“. Numatoma 16:9 proporcija.",
             "upscaleMethod": "Išplėstai padidintos gebos būdas, kurį „gamescope“ turėtų naudoti.",
-            "additionalOptions": "Papildomos komandinės eilutės „vėliavos“, kurias pravesti į „gamescope“."
+            "additionalOptions": "Papildomos komandinės eilutės „vėliavos“, kurias pravesti į „gamescope“.",
+            "forceGrabCursor": "Visada naudoti santykinį pelės veikseną, vietoj jį išversti priklausomai nuo žymeklio matomumo. (Naudinga, kai programos/programėlės prarandą pirmenybę)"
         },
         "dxvk": "„DXVK“ yra „Vulkan“ pagrindo vertimo sluoksnis „DirectX 9/10/11“ žaidimams. Įjungus/Įgalinant gali pagerinti palaikomumą. Gali sukelti problemų, ypatingai senesniems „DirectX“ žaidimams.",
         "sync": {
@@ -340,7 +416,18 @@
         "gamemode": "„Feral“ žaidimo veiksena pritaiko automatinius ir laikinus pakoregavimus sistemai, kai veikia žaidimai. Įjungiant/Įgalinant gali pagerinti našumą.",
         "primerun": "Naudoti paskirtąją vaizdo plokštę, kad apdorotų žaidimus daugia-„GPU“ sistemose. Reikalinga žaidimų nešiojamiesiems kompiuteriams arba stacionariems, kurie naudoja be išvestinį „GPU“, skirtus apdorojimui („NVIDIA Optimus“, „AMD CrossFire“)",
         "amdfsr": "„AMD FSR“ padeda pagerinti kadrų dažnį išplečiant mažesnes skiriamąsias gebas, pilno ekrano veiksenoje. Vaizdo kokybė pasitobulina nuo 5-ių iki 1-erių, tačiau našumas sumažėja. Įjungiant/Įgalinant gali pagerinti našumą.",
-        "dxfpslimit": "Nustato kadrų dažnio ribą „DXVK“ žaidimams"
+        "dxfpslimit": "Nustato kadrų dažnio ribą „DirectX“ (9-12) žaidimams",
+        "download_proton_steam": "Kai įjungta/įgalinta (-as/-i), „GE-Proton“ bus atsisiųstas tiesiai į „Steam“ palaikymo įrankių katalogą, vietoj numatytojo „Heroic“ kelio. Jis naudos „Steam“ nustatytą kelią – „numatytame „Steam“ kelyje“ nustatyme, randančio viršuje.",
+        "wine-hdr": "„HDR“ išryškina spalvas, pateikiant skaistesnį išryškimą ir gilesnį kontrastą. Kad „HDR“ veiktų, ir ekranas, ir žaidimas, turi jį palaikyti.",
+        "WoW64": "„Wine WoW64“ veiksena leidžia 32-bitų „Windows“ žaidimams veikti 64-bitų „Wine“. Įjungiant šią veikseną, gali padėti patobulinti našumą, tačiau gali veikti nesandariai su senesniais 32-bitų žaidimais.",
+        "wine-wayland": "„Wine-Wayland“ eksperimentinė tvarkyklė leidžia žaidimams veikti sustatytai po „Wayland“ rodymo protokolo. Įgalinant jį, gali sukelti tam tikrų problemų kai kuriuose žaidimuose.",
+        "advertiseAvxForRosetta": "Įgalina „AVX“ instrukcijų palaikymą, kai paleidžiami „Windows“ žaidimas per „Rosetta“ „Apple Silicon Mac (dgs.) kompiuteriuose“. Šis gali būti reikalingas kai kuriems žaidimams kaip – „Death Stranding“, kurie reikalauja „AVX“ palaikymo.",
+        "analytics": "Įgalina „Heroic“, kad rinktų 100% proc. ananomiška naudojimo duomenis, siekiant patobulinti programą. Reikalauja paleidimo iš naujo, kad įsigalintų.",
+        "nvidiaprime": {
+            "details": "Naudoti paskirtąją vaizdo plokštę, kad apdorotų žaidimus daugia-„GPU“ sistemose. Reikalinga žaidimų nešiojamiesiems kompiuteriams arba stacionariems, kurie naudoja be išvestinį „GPU“, skirtus apdorojimui („NVIDIA Optimus“, „AMD CrossFire“)",
+            "link": "Peržiūrėkite daugiau išsamumo mūsų aiškinamajame puslapyje"
+        },
+        "hide-window-on-protocol-launch": "Laiko „Heroic“ langą paslėpta, kai žaidimas yra paleistas iš kitos išorinės nuorodos, tokios kaip – „pridėti prie „Steam““ funkcijos."
     },
     "info": {
         "version": "„Wine“ versija",
@@ -388,7 +475,8 @@
             "finished": "Baigta",
             "pause": "Sustabdyti atsisiuntimą",
             "remove": "Pašalinti iš atsisiuntimų",
-            "resume": "Pratęsti atsisiuntimą"
+            "resume": "Pratęsti atsisiuntimą",
+            "paused": ""
         }
     },
     "setting": {
@@ -410,7 +498,8 @@
             "notInstalledTitle": "Perdanga nėra įdiegta",
             "removeConfirm": "Ar Jūs tikrai norite išdiegti „EOS“ perdangą?",
             "removeConfirmTitle": "Patvirtinti perdangos pašalinimą",
-            "notInstalled": "„EOS“ perdanga nėra įdiegta"
+            "notInstalled": "„EOS“ perdanga nėra įdiegta",
+            "description": ""
         },
         "library_top_option": {
             "disabled": "Išjungta/Neįgalinta (-as/-i)",
@@ -442,7 +531,8 @@
             "enableHelp": "Pagalbos komponentas",
             "automaticWinetricksFixes": "Automatiškai pritaikyti žinomus sutaisymus",
             "cometSupport": "„Comet“ palaikymas",
-            "umuSupport": "Naudoti „umu“ kaip „Pronton“ vykdantįjį"
+            "umuSupport": "Naudoti „umu“ kaip „Pronton“ vykdantįjį",
+            "zoomPlatform": "„Zoom“ platformos palaikymas (tik „Linux“)"
         },
         "crossover-version": "„Crossover“/„Wine“ versija",
         "default-install-path": "Numatytas įdiegimo kelias",
@@ -470,7 +560,8 @@
                 },
                 "error": {
                     "content": "Nepavyko įkelti žurnalo failo. Patikrinkite bendrąjį „Heroic“ žurnalą dėl išsamumo",
-                    "title": "Įkėlimas nepavyko"
+                    "title": "Įkėlimas nepavyko",
+                    "manual_upload": "Spustelėkite ant – „RODYTI ŽURNALO FAILĄ APLANKALE“ mygtuko ir įkelkite – „launch.log“ failą rankiniu būdu į „Discord“ ar į bet kokį failų bendrinimo puslapį."
                 },
                 "header": "Įkelti žurnalo failai",
                 "hours-ago": "Įkelta {{hoursAgo, relativetime(hours)}}",
@@ -490,14 +581,20 @@
                 "gog": "„GOG“ žurnalas",
                 "heroic": "Bendras „Heroic“ žurnalas",
                 "legendary": "„Epic Games“ / „Legendary“ žurnalas",
-                "nile": "„Amazon“ / „Nile“ žurnalas"
+                "nile": "„Amazon“ / „Nile“ žurnalas",
+                "zoom": "„Zoom“ žurnalas",
+                "itchio": "",
+                "steam": ""
             },
             "join-heroic-discord": "Prisijunkite prie mūsų „Discord“",
             "show-in-folder": "Rodyti žurnalo failą aplanke/-ale",
             "show-uploads": "Rodyti įkeltus žurnalo failus",
             "instructions_title": "Kaip pranešti apie problemą?",
             "no-file": "Joks žurnalo failas nebuvo rastas",
-            "instructions": "Prisijunkite prie mūsų „Discord“ ir paieškokite – „#-support“ skyriaus. Peržiūrėkite prisegta – „Read Me First | Frequently Asked Questions“ giją ir sekite instrukcijas kaip bendrinti šiuos žurnalus ir visą susijusią informaciją apie Jūsų problemą."
+            "instructions": "Prisijunkite prie mūsų „Discord“ ir paieškokite – „#-support“ skyriaus. Peržiūrėkite prisegta – „Read Me First | Frequently Asked Questions“ giją ir sekite instrukcijas kaip bendrinti šiuos žurnalus ir visą susijusią informaciją apie Jūsų problemą.",
+            "error": "",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "after-launch-script-path": "Pasirinkti skriptą, kurį vykdyti po žaidimo išjungimo",
         "before-launch-script-path": "Pasirinkti skriptą, kurį vykdyti prieš paleidžiant žaidimą",
@@ -508,7 +605,9 @@
         "savefolder": {
             "not-found": "Išsaugojimo aplankas/-las nebuvo rastas, prašome jį pasirinkti rankiniu būdu (spauskite, norint bandyti dar kartą)",
             "warning": "Prašome patikrinti dar kartą ar šis kelias yra teisingas (spausti, norint bandyti iš naujo)",
-            "placeholder": "Pažymėkite tikslų žaidimų išsaugojimų aplanką/-alą"
+            "placeholder": "Pažymėkite tikslų žaidimų išsaugojimų aplanką/-alą",
+            "retry": "",
+            "title": ""
         },
         "showfps": "Rodyti kdr./sek. („DX9/10/11“)",
         "steamruntime": "Naudoti „Steam“ vykdantįjį",
@@ -522,17 +621,13 @@
         "darktray": "Naudoti tamsią juostos piktogramą",
         "dxvkfpslimit": "Riboti kadrus per sekundę („DX9/10/11“)",
         "minimize-on-launch": "Nuleisti „Heroic“ po žaidimo paleidimo",
-        "primerun": {
-            "confirmation": {
-                "title": "Tik – 1 „GPU“ aptiktas",
-                "message": "Tik viena vaizdo plokštė buvo aptikti šioje sistemoje. Atkreipkite dėmesį, kad ši parinktis yra skirta tik daugelio „GPU“ sistemoms su paskirtim (kaip nešiojamiesiems kompiuteriams). Vieno „GPU“ sistemose, tik jis ir yra naudojamas; įjungus/įgalinus šią parinktį, gali sukelti problemų. Ar Jūs tikrai norite įjungti/įgalinti šią parinktį?"
-            },
-            "description": "Naudoti paskirtąją vaizdo plokštę"
-        },
         "gamescope": {
             "missingMsg": "Mes negalėjome surasti „Gamescope“ kelio vietoje. Įdiekite jį arba pridėkite prie kelio.",
             "enableLimiter": "Įjungti/Įgalinti kadrų per sekundę ribotuvą/-ę",
-            "enableUpscaling": "Įjungia/Įgalina išplečiama gebą"
+            "enableUpscaling": "Įjungia/Įgalina išplečiama gebą",
+            "enableForceGrabCursor": "Įjungti/Įgalinti priverstinį griebimo žymeklį",
+            "warningFlatpak": "Negalėjome rasti palaikomos „Gamescope“ versijos. Įdiekite „Gamescope“ „flatpak“ paketą su vykdomuoju – {{runtimeVersion}} ir perleiskite „Heroic“.",
+            "enableHDR": "Įjungti „HDR“"
         },
         "hideChangelogsOnStartup": "Nerodyti keitinių žurnalo paleidime",
         "maxRecentGames": "Rodyti neseniai žaistus",
@@ -545,7 +640,8 @@
         "egs-sync": "Sinchronizuoti su įdiegtu „Epic Games“",
         "runexe": {
             "title": "Vykdyti „*.EXE“ ant prielinksnio/priešdėlio",
-            "message": "Vilkti ir nutempti failus čia"
+            "message": "Vilkti ir nutempti failus čia",
+            "description": ""
         },
         "alt-gogdl-bin": "Pasirinkite kurią pakaitinę „GOGDL“ dvejetainę naudoti",
         "alt-legendary-bin": "Pasirinkite kurią pakaitinę „Legendary“ dvejetainę naudoti",
@@ -577,10 +673,140 @@
         },
         "show_valve_proton": {
             "confirmation": {
-                "title": "Ar Jūs esate tikra/-s?"
-            }
+                "title": "Ar Jūs esate tikra/-s?",
+                "show": "Aš suprantu, rodyti juos",
+                "dont_show": "Nerodyti jiems",
+                "message": "Mes rekomenduojame naudoti bendruomenės „Proton“ atšakas (tokias kaip: „GE-Proton“, „Proton-CachyOS“ ir t.t.) su „Heroic“, nes „Valve Proton“ neturi „winetricks“ ar „protofixes“ paketų. Jūs galite juos naudoti, jeigu norite."
+            },
+            "wine_selector_warning": "Numatytai, „Valve Proton“ versijos yra nepaisomos ir ignoruojamos. Jas galite įgalinti pažangiuose visuotiniuose nustatymuose",
+            "label": "Leisti naudoti „Valve Proton“ leidinius, kad paleistumėte žaidimus",
+            "info_label": "„Valve Proton“ versijos, kurių nepaisyti"
         },
-        "scripts": "&scenarijai"
+        "scripts": "Skriptai:",
+        "WoW64": "Įjungti/Įgalinti „WoW64 (eksperimentinis)“",
+        "download-proton-steam": "Atsisiųsti „GE-Proton“ į „Steam“ katalogą",
+        "wineWayland": "Įjungti/Įgalinti „Wine-Wayland eksperimentinis“ („Wine“ versija turi jį palaikyti)",
+        "hdr": "Įjungti „HDR“",
+        "dxfpslimit": "Riboti „DirectX“ žaidimų kadr./sek.",
+        "enable-quick-sync-menu": "Įjungti/Įgalinti greitąjį sinchronizuojantį išsaugojimą, jo meniu žaidimo puslapyje",
+        "no-tray-icon": "Slėpti sistemos juostelėje randančią piktogramą (reikalauja paleidimo iš naujo)",
+        "analyticsOptIn": "Siųsti ananomiškus duomenis, siekiant padėti „Heroic“ kūrimą",
+        "verboseLogs": {
+            "description": "Įjungti derinimo veikseną",
+            "hint": ""
+        },
+        "advertiseAvxForRosetta": "Pranešti „AVX“ „Rosetta“ palaikymui",
+        "custom_css": {
+            "warning": "Įspėjimas: šis pritaikomas su visa vidine atvirąją sąsają. Tai reiškia, kad netinkamas stilius gali padaryti „Heroic“ neveiksnų. Jeigu reikia, šis nustatymas gali būti pakeistas rankiniu būdu – „`~/.config/heroic/config.json`“. Nekopijuokite stilių iš šaltinių, kurių nepasitikite."
+        },
+        "start-in-console-mode": "Paleisti konsolės veiksenoje",
+        "disable_gog_presence": "Išjungti/Išgalinti „GOG“ matomumo (būsenos) atnaujinimus",
+        "hide-window-on-protocol-launch": "Slėpti „Heroic“ langą, kai paleidžiami žaidimai iš – „heroic://“ nuorodų",
+        "nvidiaprime": {
+            "description": "Priverstinai naudoti „NVIDIA Optimus“ ar „AMD DSG dGPU“. Naudoti šį tik „OpenGL“ ir „Vulkan“ žaidimuose."
+        },
+        "gamepad-initial-repeat-delay": "Valdiklio įvesties atkartojimo pradinė delsa",
+        "gamepad-repeat-frequency": "Valdiklio įvesties atkartojimo dažnis",
+        "steamRuntime": {
+            "label": "Naudoti „Steam“ vykdantįjį",
+            "noRuntimeOption": ""
+        },
+        "tools": {
+            "open": "Atidaryti",
+            "selectExe": "Pasirinkti „.*EXE“",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "fsync-description": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "alt-aurelia-bin": "Pasirinkite kurią pakaitinę „Aurelia“ dvejetainę naudoti",
+        "steamLaunchTarget": {
+            "downloadBuild": "Atsisiųsti",
+            "missingBuild": "Iš viso atsisiųsta",
+            "missingRuntime": "„VCRuntime“ nėra įdiegtas",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": ""
+        },
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": ""
     },
     "settings": {
         "advanced": {
@@ -595,14 +821,20 @@
                 "help5": "„Amazon“ bibliotekos informacija (žaidimų sąrašas, įdiegimo lentelės ir pan. informacija)",
                 "help6": "Šis NEIŠTRINS:",
                 "help1": "Šis veiksmas išvalys šias/-uos talpyklas/podėlius:",
-                "help2": "Trečių šalių informacija apie žaidimus (įvertinimai, „Steam“ palaikymas, laikas įveikti, „pcgamingwiki“, „applegamingwiki“)"
+                "help2": "Trečių šalių informacija apie žaidimus (įvertinimai, „Steam“ palaikymas, laikas įveikti, „pcgamingwiki“, „applegamingwiki“)",
+                "description": ""
             },
             "title": {
                 "clearCache": "Išvalyti talpyklą/podėlį",
-                "resetHeroic": "Atstatyti „Heroic“"
+                "resetHeroic": "Atstatyti „Heroic“",
+                "clearImagesCache": ""
             },
             "resetHeroic": {
-                "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų. Perkeliamos „Heroic“ versijos („AppImage“, „WinPortable“ ir t.t.) reikalauja, kad būtų perleisto rankiniu būdo po šio."
+                "help": "Šis pašalins visus nustatymus ir talpyklas/podėlius, bet nepašalins Jūsų įdiegtų žaidimų ar „Epic“ kredencialų. Perkeliamos „Heroic“ versijos („AppImage“, „WinPortable“ ir t.t.) reikalauja, kad būtų perleisto rankiniu būdo po šio.",
+                "description": ""
+            },
+            "clearImagesCache": {
+                "description": ""
             }
         },
         "navbar": {
@@ -613,7 +845,10 @@
             "systemInformation": "Sistemos informacija",
             "sync": "Sinchronizavimas debesijos išsaugojimų",
             "advanced": "Pažangūs",
-            "general": "Bendri"
+            "general": "Bendri",
+            "legacy": "Pasenusio standarto",
+            "categories": "Kategorijos",
+            "tabs": ""
         },
         "systemInformation": {
             "cpuDescription": "{{numOfCores}}x {{modelName}}",
@@ -622,7 +857,7 @@
             "gogdlVersion": "„Gogdl“: {{gogdlVersion}}",
             "legendaryVersion": "„Legendary“: {{legendaryVersion}}",
             "nileVersion": "„Nile“: {{nileVersion}}",
-            "os": "Operacinė sistema:",
+            "os": "Operacinė sistema",
             "osVersion": "Versija – {{versionNumber}}",
             "systemModel": "Sistemos modelis:",
             "gpu": "„GPU“:",
@@ -636,7 +871,10 @@
             "memoryStats": "{{percentUsed}}% naudojama ({{usedGib}} / {{totalGib}}",
             "osNameFlatpak": "{{osName}} („Flatpak“ viduje)",
             "showDetailed": "Rodyti išsamias sistemos specifikacijas",
-            "steamDeck": "„Steam Deck {{model}}“"
+            "steamDeck": "„Steam Deck {{model}}“",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
         },
         "experimental_features": {
             "title": "Eksperimentinės funkcijos"
@@ -650,7 +888,8 @@
             "gameModeRequired": {
                 "title": "Reikalinga žaidimo veiksena",
                 "message": "Žaidimo veiksena reikalauja „EAC“ vykdančiojo, kad veiktų ant „Flatpak“. Ar Jūs norite jį įjungti/įgalinti dabar?"
-            }
+            },
+            "hint": ""
         },
         "open-config-file": "Atidaryti konfigūracijos failą",
         "clear-cache": "Išvalyti „Heroic“ talpyklą/podėlį",
@@ -662,14 +901,17 @@
         },
         "battlEyeRuntime": {
             "installing": "Įdiagiamas „BattlEye“ vykdantysis...",
-            "name": "„BattlEye AntiCheat“ vykdantysis"
+            "name": "„BattlEye AntiCheat“ vykdantysis",
+            "hint": ""
         },
         "offline": {
             "warning": "Šis žaidimas nurodomai nepalaiko neprisijungusią veikseną, įjunkite šį savo nuožiūrą. Žaidimas gali neveikti."
         },
         "reset-heroic": "Atstatyti „Heroic“",
         "saves": {
-            "warning": "Debesijos išsaugojimo funkcija yra „Beta“ stadijoje, prašome atlikti atsargines kopijas savo išsaugojimų prieš sinchronizuojant (tuo atveju, jeigu įvyktu kažkas blogai)"
+            "warning": "Debesijos išsaugojimo funkcija yra „Beta“ stadijoje, prašome atlikti atsargines kopijas savo išsaugojimų prieš sinchronizuojant (tuo atveju, jeigu įvyktu kažkas blogai)",
+            "not_supported": "Šis žaidimas nepalaiko debesijos išsaugojimų.",
+            "gog_linux_native_warning": "„Linux“ sistemai sukurti žaidimai nepalaiko „GOG“ debesijos išsaugojimų funkcijos. Naudokite „Windows“ versiją tam."
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -677,14 +919,77 @@
                 "title": "Įjungtas/Įgalintas „EAC“ vykdantysis"
             }
         },
-        "launchOptions": "Paleidimo parinktys..."
+        "launchOptions": "Paleidimo parinktys",
+        "legacy_warning": "Įspėjimas: Nustatymai šiame skirtuke yra daugiausiai nebegaliojantys ir gali visiškai neveikti.",
+        "custom_css": {
+            "title": "Pasirinktinis „CSS“ stilius"
+        },
+        "steamgriddb": {
+            "apikey": {
+                "title": "„SteamGridDB“ „API“ raktas",
+                "placeholder": "Įveskite savo „SteamGridDB“ „API“ raktą čia",
+                "placeholder_saved": "Raktas išsaugotas; rašykite, kad pakeistumėte; išvalykite, kad pašalintumėte"
+            },
+            "help": {
+                "description": "Pateikite savo „SteamGridDB“ „API“ raktą, kad gautumėte žaidimų viršelių paiešką. Raktas yra laikomas užšifruotas, jei Jūsų sistema palaiko jį. Jūs galite gauti jį – {{url}}"
+            }
+        },
+        "section": {
+            "downloads": "Atsisiuntimai",
+            "experimental": "Eksperimentinės funkcijos",
+            "launch": "Paleidimo parinktys",
+            "wineVersion": "„Wine“",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "binaries": "",
+            "graphics": "",
+            "wineTools": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "amazon": "„Amazon“ žaidimai",
+            "epic": "„Epic Games“",
+            "gog": "„GOG“",
+            "gamescopeAdditionalOptions": "Papildomos parinktys"
+        },
+        "open-game-settings-file-hint": "",
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": ""
+        },
+        "clear-images-cache": "",
+        "copySettings": {
+            "button": "Kopijuoti"
+        },
+        "gamepad": {
+            "button": {
+                "back": "Atgal",
+                "guide": "Konsolės veiksena",
+                "reset": "Atstatyti į numatytuosius"
+            }
+        }
     },
     "Settings": "Nustatymai",
     "status": {
         "installing": "Įdiegiama",
         "processing": "Apdorojami failai, prašome palaukti",
         "preparing_login": "Paruošiamas prisijungimas... ",
-        "logging": "Prisijungiama..."
+        "logging": "Prisijungiama...",
+        "installed": "Įdiegta",
+        "preparing": ""
     },
     "window": {
         "close": "Uždaryti",
@@ -699,7 +1004,14 @@
             "link": "„Wine“ tvarkytuvė/-as",
             "title": "„Wine“ tvarkytuvė/-as",
             "not-found": "Nerasta jokia „Wine“ versija. Prašome paspausti ant atnaujinimo piktogramos, norint bandyti dar kartą.",
-            "unzipping": "Išarchyvuojama/Išskleidžiama"
+            "unzipping": "Išarchyvuojama/Išskleidžiama",
+            "settings": "Nustatymai",
+            "update": "Atnaujinti",
+            "search": "Ieškoti versijų...",
+            "loading": "Kraunamos „Wine“ versijos...",
+            "open_folder": "Atidaryti aplankalą",
+            "no-results": "Nėra „Wine“ versijų, atitinkančių Jūsų paiešką.",
+            "subtitle": ""
         },
         "release": "Išleidimo data",
         "notes": "Lapeliai"
@@ -724,9 +1036,16 @@
         "content_font_family_no_default": "Turinio šrifto „šeima“ (numatyta/-s): ",
         "zoom": "Priartinimas ir atitolinimas",
         "disable_dialog_backdrop_close": "Neleisti dialogų langų uždarymą spaustėlius ne jo lange",
-        "actions_font_family_default": "Veiksmšų šrifto „šeima“ (Numatyta: {{fontFamily}})",
+        "actions_font_family_default": "Veiksmų šrifto „šeima“ (Numatyta: {{fontFamily}})",
         "content_font_family_default": "Turinio šrifto „šeima“ (Numatyta: {{fontFamily}})",
-        "disable_smooth_scrolling": "Išjungti švelnų slinkimą (reikalauja paleidimo iš naujo)"
+        "disable_smooth_scrolling": "Išjungti švelnų slinkimą (reikalauja paleidimo iš naujo)",
+        "disable_animations": "Išjungti grafinės sąsajos animacijas",
+        "section": {
+            "library": "Biblioteka",
+            "motion": "",
+            "appearance": ""
+        },
+        "subtitle": ""
     },
     "add_game": "Pridėti žaidimą",
     "anticheat": {
@@ -735,7 +1054,8 @@
         "status": "Būsena/Būklė",
         "title": "Šis žaidimas įtraukia anti-sukčiavimo taikomąją programą",
         "reference": "Išnaša/Pamatinis",
-        "multiplayer_may_not_work": "Daugiažaidėjė̄škos funkcijos gali neveikti, dėl sugedusio ar atmesto anti-sukčiavimo palaikymo."
+        "multiplayer_may_not_work": "Daugiažaidėjė̄škos funkcijos gali neveikti, dėl sugedusio ar atmesto anti-sukčiavimo palaikymo.",
+        "removed": ""
     },
     "Amazon Games": "„Amazon“ žaidimai",
     "categories-manager": {
@@ -772,14 +1092,45 @@
         "alternative_method": "Alternatyvus prisijungimo būdas",
         "epic": "„Epic Games“ prisijungimas",
         "message": "Prisijunkite su savo platforma. Jūs galite prisijungti prie daugiau nei vieną platformą vienu metu.",
-        "old-mac": "Jūsų „macOS“ versija yra – {{version}}. „macOS 12“ ar naujesnė yra reikalinga, norint prisijungti."
+        "old-mac": "Jūsų „macOS“ versija yra – {{version}}. „macOS 12“ ar naujesnė yra reikalinga, norint prisijungti.",
+        "zoom": "„Zoom“ prisijungimas",
+        "itchio": "",
+        "button": "Prisijungti",
+        "logout_confirm": {
+            "message": "Ar Jūs tikrai norite atsijungti?",
+            "title": "Atsijungti"
+        },
+        "title_amazon": "„Amazon“ žaidimai",
+        "title_epic": "„Epic Games“",
+        "title_gog": "„GOG“",
+        "logged_in": "Prisijungti",
+        "title_steam": "",
+        "gog_affiliate": {
+            "confirm": {
+                "title": "",
+                "message": ""
+            },
+            "activate": ""
+        },
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": ""
     },
     "offline-message": {
         "ignore": "Ignoruoti",
         "offline": "Atsijungęs/-usi",
         "retrying": "Bandoma dar kartą",
         "offline-retry-in": "Atsijungęs/-usi. Bandoma po {{seconds}} sek.",
-        "hint": "Mes tikriname prisijungimą priešais:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com ir{{newline}}cloudflare-dns.com"
+        "hint": "Mes tikriname prisijungimą priešais:{{newline}}github.com,{{newline}}gog.com,{{newline}}store.epicgames.com ir{{newline}}cloudflare-dns.com",
+        "hint-label": ""
     },
     "options": {
         "wrapper": {
@@ -810,16 +1161,22 @@
             "placeHolderKey": "PAVADINIMAS",
             "placeHolderValue": "Pvz.: Kelias/Į/Papildomi failai",
             "key": "Kintamas vardas/pavadinimas",
-            "title": "Aplinkos kintamieji"
+            "title": "Aplinkos kintamieji",
+            "placeHolderV": ""
         },
         "env_variables": {
             "example": "Neįtraukite „=“ rašmens, pvz.: nustatymui kaip – „MY_FLAG=123“, nustatykite „MY_FLAG“ pavadinime ir „123“ reikšmėje.",
             "error": {
                 "empty_key": "Kintamieji vardai/pavadinimai negali būt tušti",
                 "equal_sign_in_key": "Kintamieji vardai/pavadinimai negali turėti „=“ rašmens",
-                "space_in_key": "Kintamieji vardai/pavadinimai negali būt su tarpais"
+                "space_in_key": "Kintamieji vardai/pavadinimai negali būt su tarpais",
+                "duplicate_key": ""
             },
-            "info": "Nustatyti aplinkos kintamuosius, kad papildytu komandai."
+            "info": "Nustatyti aplinkos kintamuosius, kad papildytu komandai.",
+            "clear_all_confirm": "",
+            "add_new": "",
+            "bulk_edit": "",
+            "bulk_edit_error": ""
         },
         "gameargs": {
             "placeholder": "Įveskite paleidiklio argumentus čia",
@@ -827,7 +1184,7 @@
                 "command": "„%command%“ sintaksė iš „Steam“ nėra galimas kaip žaidimo argumentas.",
                 "env": "Aplinkos kintamieji turi būti sukonfigūruoti lentelėje, randama apačioje."
             },
-            "title": "Žaidimo argumentai (vykdyti po komandos):"
+            "title": "Žaidimo argumentai (vykdyti-priskirti po komandos prie žaidimo paleisties)"
         },
         "quote-args-with-spaces": "Įspėjimas: Atminkite argumentus rašyti angliškomis kabutėmis su tarpais! Pvz.: „\"kelias/su tarpais\"“"
     },
@@ -835,7 +1192,8 @@
         "gogdl-version": "„GOGDL“ versija: ",
         "nile-version": "„Nile“ versija: ",
         "legendary-version": "„Legendary“ versija: ",
-        "weblate": "Padėkite išversti „Heroic“."
+        "weblate": "Padėkite išversti „Heroic“.",
+        "aurelia-version": ""
     },
     "platforms": {
         "browser": "Naršyklė",
@@ -863,9 +1221,12 @@
         "logout_confirmation": "Ar Jūs tikrai norite atsijungti?",
         "manageaccounts": "Tvarkyti paskyras",
         "quit": "Išeiti",
-        "quitMessage": "Ar Jūs tikrai norite išeiti?"
+        "quitMessage": "Ar Jūs tikrai norite išeiti?",
+        "manage": ""
     },
-    "error": "Klaida",
+    "error": {
+        "recovery": ""
+    },
     "favourites": "Mėgstamiausi",
     "GOG": "„GOG“",
     "Other": "Kita/-s/-i",
@@ -883,12 +1244,13 @@
     "globalSettings": "Visuotiniai nustatymai",
     "placeholder": {
         "custom_themes_path": "Pasirinkite kelią, kuriame ieškoti pasirinktinių „CSS“ failų",
-        "prefered_language": "2-iejų rašmenų kodas (t.y.: „en“ ar „fr“)",
+        "prefered_language": "2-iejų arba 4-ių rašmenų kodas (t.y.: „lt“ ar „pt-BR“)",
         "alt-gogdl-bin": "Naudojama įterpta „GOGDL“ dvejetaine...",
         "alt-legendary-bin": "Naudojama įterpta „Legendary“ dvejetaine...",
         "alt-nile-bin": "Naudojama įterpta „Nile“ dvejetaine...",
         "dxvkfpsvalue": "Natūralioji (t.y. teigiamieji) sveikoji reikšmė (pvz.: 30, 60, ...)",
-        "egs-prefix": "Prielinksnis/Priešdėlis kuriame „EGS“ yra įdiegtas"
+        "egs-prefix": "Prielinksnis/Priešdėlis kuriame „EGS“ yra įdiegtas",
+        "alt-aurelia-bin": "Naudojama įterpta „Aurelia“ dvejetaine..."
     },
     "progress": "Pažanga",
     "search": "Ieškoti žaidimų",
@@ -897,7 +1259,10 @@
         "removepath": "Pašalinti kelią"
     },
     "two_col_table": {
-        "save_hint": "Pakeitimai šioje lentelėje nėra automatiškai išsaugomi. Spauskite – „+“ mygtuką"
+        "save_hint": "Pakeitimai šioje lentelėje nėra automatiškai išsaugomi. Spauskite – „+“ mygtuką",
+        "add": "Pridėti",
+        "edit": "",
+        "remove": ""
     },
     "Update Available!": "Pasiekiamas atnaujinimas!",
     "webview": {
@@ -905,12 +1270,19 @@
             "back": "Eiti atgal",
             "openInBrowser": "Atidaryti naršyklėje",
             "forward": "Eiti tolyn",
-            "reload": "Perkrauti puslapį"
+            "reload": "Perkrauti puslapį",
+            "home": "Eiti į parduotuvės pagrindinį puslapį",
+            "enableGameInput": "",
+            "disableGameInput": ""
         }
     },
     "Recent": "Neseniai žaista",
     "emptyLibrary": {
-        "noResults": "Dabartiniai filtrai nedavė jokių rezultatų."
+        "noResults": "Dabartiniai filtrai nedavė jokių rezultatų.",
+        "noGames": "Jūsų biblioteka yra tuščia.<br /><br />Spustelėkite <4>čia</4>, norint prisijungti su savo „Epic“, „GOG.com“ ar „Amazon“ paskyromis. Tada Jūsų žaidimai atras šitoje bibliotekoje.<br /><br />Norint žaisti/naudotis žaidimais ar programėlėmis iš kitų šaltinių, spustelėkite <br />, kad pridėtumėte juos rankiniu būdu.",
+        "noResultsTitle": "Nerasta žaidimų.",
+        "description": "",
+        "title": ""
     },
     "generic": {
         "error": {
@@ -918,7 +1290,10 @@
         },
         "library": {
             "refresh": "Atnaujinti biblioteką"
-        }
+        },
+        "install": "Įdiegti",
+        "uninstall": "Išdiegti",
+        "abort": "Nutraukti"
     },
     "library": {
         "sortAscending": "Rikiuoti didėjančia tvarka",
@@ -928,11 +1303,18 @@
             "grid": "Perjungti į tinklelinį išdėstymą",
             "list": "Perjungti į sąrašo išdėstymą"
         },
-        "refresh": "Įkelti iš naujo"
+        "refresh": "Įkelti iš naujo",
+        "hideAlphabetFilter": "Slėpti abėcėlės filtrą",
+        "showAlphabetFilter": "Rodyti abėcėlės filtrą",
+        "gamesCount_one": "",
+        "gamesCount_other": ""
     },
     "wineExplanation": {
-        "wine-ge": "„Wine-GE-Proton“ yra „Wine“ variantas sukurtas „Glorious Eggroll“. Yra rekomenduojamas „Wine“, nenaudojant „Steam“. Jis pateikia reikšmingus žurnalus derinimui.",
-        "proton-ge": "„GE-Proton“ yra „Proton“ variantas sukurtas „Glorious Eggroll“. Jis yra skirtas, naudojant „Steam“, bet kai kurie žaidimai, neveikiantys „Steam“ gali veikti geriau su šiuo variantu. Jis pateikia daugmaž nereikšmingus žurnalus derinimui."
+        "proton-ge": "„GE-Proton“ yra „Proton“ variantas sukurtas „Glorious Eggroll“. Jis yra skirtas, naudojant „Steam“, bet kai kurie žaidimai, neveikiantys „Steam“ gali veikti geriau su šiuo variantu. Jis pateikia daugmaž nereikšmingus žurnalus derinimui.",
+        "gpt": "Žaidimų perkėlimo įrankių dėžė yra sukurtas „Apple“ ir yra rekomenduojamas „Apple Silicon Mac (dgs.)“ su „M1+“ lustais ir veikia geriausiai su naujausiais žaidimais, kurie naudoja „DX12“.",
+        "wine-crossover": "„Wine-Crossover“ yra paremtas ant „Crossover OpenSource Wine projektas“ ir yra rekomenduojamas su „Intel Mac“, bei „DX11“ ir senesniems žaidimams.",
+        "wine-staging-macos": "„Wine-Staging-macOS“ yra paremtas pagrindiniu „Wine“ projektu ir yra rekomenduojamas „Intel Mac“ kompiuteriais „DX11“ ar senesniems žaidimams, ypač kai suporuoti su „DXMT“ įrankiu.",
+        "proton-cachyos": "„Proton-CachyOS“ yra „Proton“ leidinys, kurį prižiūri „CachyOS“ komanda. Jis įtraukia papildomus įrankius kaip „DXVK-Sarek“ ir „D7VK“."
     },
     "message": {
         "sync": "Sinchronizavimas baigtas",
@@ -945,19 +1327,435 @@
     },
     "tour": {
         "back": "Atgal",
-        "next": "S_ekantis"
+        "next": "S_ekantis",
+        "sidebar": {
+            "welcome": {
+                "title": "Šoninės juostos navigacija",
+                "intro": "Sveiki į – „Heroic“! Ši šoninė juosta sudaro visas naršymo parinktis, siekiant naršyti programą."
+            },
+            "quit": "Išeikite iš programos saugiai.",
+            "docs": "Persiskaitykite dokumentaciją dėl „Heroic“ naudojimo.",
+            "library": "Pasiekite savo žaidimų biblioteką iš skirtingų parduotuvių vienoje vietoje.",
+            "community": "Prisijunkite prie mūsų bendruomenės „Discord“ ir palaikykite „Heroic“ kūrimą.",
+            "accessibility": "Pasiekite pasiekiamumo funkcijas, siekiant tinkinti savo patirtį.",
+            "wine": "Tvarkykite arba atsisiųskite naują „Wine“/„Proton“/„GPTK“ versiją, skirtą „Windows“ žaidimų veikimui ant „Linux“ ar „macOS“.",
+            "login": "Prisijunkite prie savo žaidimų parduotuvės/-ių paskyros/-ų, kad pasiektumėte savo biblioteką.",
+            "settings": "Sukonfigūruokite „Heroic“ nustatymus, žaidimo numatytuosius parametrus, tikrinkite žurnalus ir t.t.",
+            "downloads": "Sekite ir valdykite savo žaidimų atnaujinimus ir įdiegimus.",
+            "accounts": "Valdykite savo sujungtų parduotuvių paskyras („Epic“, „GOG“, „Amazon“); jų atsijungimą ir prisijungimą.",
+            "stores": "Naršykite ir pirkite žaidimus skirtinguose parduotuvėse, įskaitant – „Epic“, „GOG“ ir „Amazon“.",
+            "version": "Patikrinkite savo dabartinę „Heroic“ versiją, spustelėkite čia, norint peržiūrėti naujausią keitinių žurnalą ir pasiekite šį gidą iš pagalbos piktogramos."
+        },
+        "library": {
+            "gameCard": "Spustelėkite kairiuoju pelės mygtuku ant žaidimo kortelės, kad pereitumėte į žaidimo puslapį ir pamatytumėte jo išsamumą bei pakeistumėte nustatymus. Tai pat, galite spustelėti dešiniuoju pelės mygtuku, norint atidaryti parankinį meniu.",
+            "welcome": {
+                "title": "Sveiki atvykę į „Heroic“!",
+                "intro2": "Jei biblioteka yra tuščia, įsitikinkite, kad esate prisijungę su paskyromis, kuriose turite žaidimus. Šoninėje juostoje rasite šią parinktį. Tai pat, galite pridėti savo žaidimus spustelėjus – „Pridėti žaidimą“ mygtuką viršuje.",
+                "intro": "Sveiki atvykę į „Heroic“ biblioteką! Štai čia galite matyti visus savo žaidimus iš įvairių parduotuvių.",
+                "title2": "Bibliotekos tvarkymas!"
+            },
+            "filters": "Filtruoti žaidimus pagal parduotuvę, platformą, mėgstamumą ir daugiau, naudojant šias parinktis.",
+            "search": "Naudokite paieškos juosta, norint ieškoti savo žaidimų.",
+            "refresh": "Iš naujo įkelkite savo biblioteką, norint patikrinti ar atsirado nauji žaidimai ar jų atnaujinimai.",
+            "end": {
+                "intro": "Visks! Mėgaukitės žaisdami!",
+                "title": "Mėgaukitės žaisdami!"
+            },
+            "viewToggle": "Pasikeiskite žiūrėsena tarp tinklelio ir sąrašo peržiūros žaidimų.",
+            "categories": "Surikiuokite/Surūšiuokite savo žaidimus į kategorijas, siekiant viską laikyti tvarkingai.",
+            "sortInstalled": "Rikiuoti/Rūšiuoti žaidimus pagal įdiegsenos būseną.",
+            "sortOptions": "Spustelėkite čia, norint surikiuoti žaidimus pagal abėcėlę.",
+            "addGame": "Pridėkite savo žaidimus ar programas/programėles į biblioteką spustelėjus čia. Jie gali būti bet kas, net naršyklės „URL“ – saitai."
+        },
+        "startTour": "Pradėti apžiūrą",
+        "skip": "Praleisti",
+        "done": "Atlikta"
     },
     "analyticsModal": {
         "disable": "Išjungta/Neįgalinta (-as/-i)",
         "enable": "Įjungta/Įgalinta (-as/-i)",
         "info": {
             "pt1": "Siekiant patobulinti šią programą, „Heroic“ renką 100% proc. anonimiškus duomenis.",
-            "pt2": "„Heroic“ naudoja atviro kodo „Plausible Analytics“ platformą, kad surinktų šiuos duomenis: programos versiją, operacinę sistemą, prijungtas parduotuves/platformas ir šalį.",
+            "pt2": "„Heroic“ naudoja atviro kodo „Plausible Analytics“ platformą, savarankiškai skleidžiamą „Heroic“ komandos, kad surinktų šiuos duomenis: programos versiją, operacinę sistemą, sistemos architektūrą, „Linux“ leidinį, prijungtas parduotuves/platformas ir šalį.",
             "pt3": "Jis niekada nerinks jokių asmeninių duomenų, įskaitant Jūsų naudotojo/vartotojo vardą (t.y. slapyvardį), IP adresą ar el. paštą.",
             "pt5": "„Plausible Analytics“ yra pilnai paklusnus su BDAR, „CCPA“ ir PERR.",
             "pt4": "Šie duomenys yra naudojami suteiktiant įžvalgas į tolimesnius dėmesio sutelkimus dėl mūsų ribotų resursų ir vartotojų atsiliepimų.",
-            "pt7": "Šį nustatymą galite pakeisti bet kada Programos Nustatymuose."
+            "pt7": "Šį nustatymą galite pakeisti bet kada Programos Nustatymuose.",
+            "pt6": "Skaidrumo sumetimais, Jūs galite peržvelgti visus duomenis kuriuos renkame „Heroic“ programos žurnale."
         },
         "title": "Siūsti Anoniminę Analitiką"
+    },
+    "launch": {
+        "options": "Paleidimo parinktys..."
+    },
+    "amazon-luna": "„Amazon Luna“",
+    "zoom-store": "„Zoom“ parduotuvė",
+    "discounts": {
+        "filters": {
+            "os": "Operacinė sistema",
+            "moreFilters": "Daugiau filtrų",
+            "ageRating": "Amžiaus cenzas",
+            "price": "Kaina",
+            "activeCount_other": "{{count}} aktyvi/-us/-ios/-ūs",
+            "hideDlcs": "Slėpti plėtotes",
+            "ageRatingOption": "Rodyti visus žaidimus įvertintus „PEGI“ {{age}} ar žemiau",
+            "genres": "Žanrai",
+            "activeCount_one": "{{count}} aktyvi/-us/-ios/-ūs",
+            "lessFilters": "Mažiau filtrų",
+            "rating": "Įvertinimas",
+            "sort": "Rikiuoti/Rūšiuoti pagal",
+            "genresPlaceholder": "Bet koks žanras",
+            "features": "Funkcijos",
+            "featuresPlaceholder": "Bet kokia funkcija",
+            "ageRatingAll": "Visi/-as/-os/-us",
+            "pageSize": "Puslapiui",
+            "releaseYear": "Išleidimo metai",
+            "hideOwned": "Slėpti turimus",
+            "wishlistOnly": "Tik norimus",
+            "platform": "Platforma",
+            "platformAny": ""
+        },
+        "region": {
+            "countries": {
+                "IT": "Italija",
+                "ES": "Ispanija",
+                "FI": "Suomija",
+                "GR": "Graikija",
+                "RO": "Rumunija",
+                "NO": "Norvegija",
+                "KR": "P. Korėja",
+                "US": "JAV",
+                "HU": "Vengrija",
+                "PT": "Portugalija",
+                "NL": "Nyderlandai",
+                "AU": "Australija",
+                "TW": "Taivanas",
+                "IL": "Izraelis",
+                "JP": "Japonija",
+                "DK": "Danija",
+                "DE": "Vokietija",
+                "CZ": "Čekija",
+                "FR": "Prancūzija",
+                "UA": "Ukraina",
+                "GB": "Jungtinė karalystė",
+                "SE": "Švedija",
+                "CN": "K. Kinija",
+                "RU": "Rusija",
+                "CA": "Kanada",
+                "PL": "Lenkija",
+                "BR": "Brazilija",
+                "CH": "Šveicarija",
+                "TR": "Turkija",
+                "ZA": "Pietų Afrika"
+            },
+            "auto": "Automatinis/-ė/-iškai ({{code}})",
+            "label": "Parduotuvės regionas"
+        },
+        "sidebar": "Išsamumas",
+        "sort": {
+            "priceDesc": "Kaina: nuo aukščiausios iki žemiausios",
+            "trending": "Populiarus pagal tendenciją",
+            "priceAsc": "Kaina: nuo žemiausios iki aukščiausios",
+            "releaseDesc": "Išleidimo data: nuo naujausios iki seniausios",
+            "ratingAsc": "Įvertinimas: nuo žemiausios iki aukščiausios",
+            "releaseAsc": "Išleidimo data: nuo seniausios iki naujausios",
+            "ratingDesc": "Įvertinimas: nuo aukščiausios iki žemiausios",
+            "discount": "Didžiausia nuolaida"
+        },
+        "noMatches": "Nėra žaidimų, atitinkančių dabartinius filtrus.",
+        "aria": {
+            "pagination": "Puslapiãvimas",
+            "rating": "Įvertinimas – {{rating}} iš 10-imt"
+        },
+        "error": "Nepavyko įkelti nuolaidas. Prašome pabandyti dar kartą vėliau.",
+        "empty": "Nėra nukainuotų žaidimų šiuo momentu.",
+        "loading": "Kraunami nukainuoti žaidimai...",
+        "title": "",
+        "pagination": {
+            "prev": "Praeita/-s"
+        },
+        "tabs": {
+            "label": "Parduotuvė",
+            "all": "Visos parduotuvės"
+        },
+        "titleMulti": "Išsamumas",
+        "currency": {
+            "label": "Valiuta"
+        },
+        "storeBadge": {
+            "gmgDrmHint": "„Green Man Gaming“ – {{drm}} raktas, atsiimamas už „Heroic“ ribų",
+            "gmgHint": "„Green Man Gaming“ – raktas išoriniai parduotuvei, neįdiegiamas per „Heroic“-",
+            "humbleHint": "„Humble Bundle“ – raktas išorinei parduotuvei, neįdiegiamas per „Heroic“"
+        },
+        "view": {
+            "grid": "Tinklelis",
+            "label": "Peržiūra/Žiūrėsena",
+            "list": "Sąrašas"
+        },
+        "affiliateBanner": ""
+    },
+    "console": {
+        "filter": {
+            "sideload": "Kita/-s/-i",
+            "all": "Visi/-as/-os/-us"
+        },
+        "games": "Įdiegti žaidimai",
+        "hints": {
+            "quit": "Išeiti",
+            "launch": "Paleisti",
+            "sort": "Rikiuoti/Rūšiuoti",
+            "navigate": "Vèsti",
+            "change_store": "Pakeisti parduotuvę"
+        },
+        "launching": "Paleidžiama",
+        "update": {
+            "hintPrefix": "",
+            "body": "",
+            "title": "",
+            "hintSuffix": ""
+        },
+        "sort": {
+            "label": "Rikiuoti/Rūšiuoti",
+            "last_played": "Paskutinį kartą žaista",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
+        "cancel": {
+            "hintSuffix": "3sek., kad atšauktumėte",
+            "hintPrefix": "Laikyti"
+        },
+        "quit": "Išeiti iš konsolės",
+        "card": {
+            "needsUpdate": "Reikalauja atnaujinimo"
+        },
+        "empty": "Nėra įdiegtų žaidimų. Įdiekite kažką pirmiausiai.",
+        "quitApp": "Išeiti iš programos",
+        "loading": "Kraunama Jūsų biblioteka…",
+        "install": {
+            "title": "Įdiegti žaidimą",
+            "wineLoading": "Kraunama…",
+            "path": "Įdiegti į",
+            "platform": "Platforma",
+            "wine": "„Wine“",
+            "wineMissing": "Nepasirinkta"
+        },
+        "cancelInstall": {
+            "message": "Šis žaidimas yra įdiegiamas. Atšaukti įdiegimą?",
+            "title": "Atšaukti įdiegimą?"
+        },
+        "cancelUpdate": {
+            "message": "Šis žaidimas siunčiamas. Atšaukti tebesitęsiantį naujinimą?",
+            "title": "Atšaukti naujinimą?"
+        },
+        "removeFromQueue": {
+            "message": "Šis žaidimas yra eilėje, kad būtų atsisiųstas. Pašalinti jį iš eilės?"
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": ""
+    },
+    "steamgriddb": {
+        "error": {
+            "no-games": "Nerasta žaidimų.",
+            "no-grids": "Nerasta viršelių šiam žaidimui.",
+            "search": "Nepavyko ieškoti žaidimų, prašome patikrinti savo „SteamGridDB“ „API“ raktą ir pabandykite dar kartą",
+            "grids": "Nepavyko ištraukti „grids“"
+        },
+        "picker": {
+            "search": "Ieškoti žaidimo",
+            "title": "„SteamGridDB“ viršeliai",
+            "select-game": "Pasirinkti žaidimą:"
+        }
+    },
+    "next": "Sekantis",
+    "sidebar": {
+        "console": "Konsolės veiksena",
+        "storesLogin": "Parduotuvės prisijungimas"
+    },
+    "common": {
+        "add": "Pridėti",
+        "cancel": "Atšaukti",
+        "warning": "Įspėjimas",
+        "edit": "",
+        "save": "",
+        "clear_all": "",
+        "duplicate": "",
+        "confirm": "",
+        "remove": ""
+    },
+    "General": "Bendri",
+    "Community": "",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "",
+            "toggle": "",
+            "description": ""
+        }
+    },
+    "Accounts": "",
+    "itchio-store": "",
+    "Update available!": "Pasiekiamas atnaujinimas!",
+    "support": {
+        "actions": {
+            "open": "Atidaryti",
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": ""
+        },
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": ""
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": ""
+        },
+        "title": "",
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "",
+            "membership": "",
+            "drmFree": "",
+            "donation": ""
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "cloudSync": {
+        "back": "Atgal",
+        "button": {
+            "download": "Atsisiųsti",
+            "sync": "Sinchronizuoti",
+            "upload": "Įkelti",
+            "view": "",
+            "keep": ""
+        },
+        "column": {
+            "size": "Dydis",
+            "modified": "",
+            "file": ""
+        },
+        "never": "Niekada",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "",
+            "cloudEmpty": "",
+            "fileCount_other": ""
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "browse": "Naršyklė",
+            "download": "Atsisiunčiama"
+        },
+        "back": "Atgal",
+        "close": "Uždaryti",
+        "installed-games": "Įdiegti žaidimai",
+        "next": "Sekantis",
+        "per-game": "Žaidimo nustatymai",
+        "platform": "Platforma",
+        "stage": {
+            "credentials": "Parduotuvės prisijungimas",
+            "globalSettings": "Visuotiniai nustatymai",
+            "perGameSettings": "Žaidimo nustatymai"
+        },
+        "step3": {
+            "title": "Visuotiniai nustatymai"
+        },
+        "step4": {
+            "none": "Nėra žaidimų, atitinkančių dabartinius filtrus.",
+            "selectAll": "Pažymėti visus"
+        },
+        "step5": {
+            "title": "Parduotuvės prisijungimas"
+        },
+        "step6": {
+            "prefixPath": "„Wine“ prielinksnis/priešdėlis",
+            "wine-downloadable": "Atsisiųsti",
+            "wine-unavailable": "Nėra pasiekiamų „DLC“"
+        },
+        "steps": {
+            "credentials": "Parduotuvės prisijungimas",
+            "done": "Atlikta",
+            "global-settings": "Visuotiniai nustatymai",
+            "per-game": "Žaidimo nustatymai"
+        },
+        "summaryValue": "Reikšmė",
+        "version": "„Heroic“ versija",
+        "wine-versions": "„Wine“ versija"
     }
 }

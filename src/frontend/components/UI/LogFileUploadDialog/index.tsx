@@ -1,8 +1,10 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CircularProgress } from '@mui/material'
+import { LoaderCircle } from 'lucide-react'
 
-import { Dialog, DialogContent, DialogFooter, DialogHeader } from '../Dialog'
+import { Modal, ModalContent, ModalFooter, ModalHeader } from '../Modal'
+import Button from '../Button'
+import Icon from '../Icon'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 
 export default function LogUploadDialog() {
@@ -55,19 +57,17 @@ export default function LogUploadDialog() {
           { name: uploadLogFileProps.name }
         ),
         <>
-          <button onClick={doUpload} className={'button is-primary'}>
-            {t('box.yes')}
-          </button>
-          <button onClick={onClose} className={'button is-danger'}>
+          <Button onClick={doUpload}>{t('box.yes')}</Button>
+          <Button variant="secondary" onClick={onClose}>
             {t('box.no')}
-          </button>
+          </Button>
         </>
       ]
     if (uploading)
       return [
         t('setting.log.upload.uploading.title', 'Uploading'),
         <>
-          <CircularProgress />
+          <Icon glyph={LoaderCircle} size="xl" className="lucide-spin" />
           <br />
           {t('setting.log.upload.uploading.content', 'Uploading log file...')}
         </>,
@@ -76,14 +76,22 @@ export default function LogUploadDialog() {
     if (error)
       return [
         t('setting.log.upload.error.title', 'Upload failed'),
-        t(
-          'setting.log.upload.error.content',
-          "Failed to upload log file. Check Heroic's general log for details"
-        ),
         <>
-          <button onClick={onClose} className={'button is-secondary'}>
+          {t(
+            'setting.log.upload.error.content',
+            "Failed to upload log file. Check Heroic's general log for details"
+          )}
+          <br />
+          <br />
+          {t(
+            'setting.log.upload.error.manual_upload',
+            'Click the "SHOW LOG FILE IN FOLDER" button and upload the "launch.log" file manually to Discord or any online file sharing service.'
+          )}
+        </>,
+        <>
+          <Button variant="secondary" onClick={onClose}>
             {t('box.ok')}
-          </button>
+          </Button>
         </>
       ]
     return [
@@ -96,9 +104,7 @@ export default function LogUploadDialog() {
         }
       ),
       <>
-        <button onClick={onClose} className={'button is-secondary'}>
-          {t('box.ok')}
-        </button>
+        <Button onClick={onClose}>{t('box.ok')}</Button>
       </>
     ]
   }, [uploadLogFileProps, confirmed, uploading, error, uploadUrl])
@@ -106,10 +112,15 @@ export default function LogUploadDialog() {
   if (!uploadLogFileProps) return <></>
 
   return (
-    <Dialog onClose={onClose} showCloseButton={false}>
-      <DialogHeader>{dialogTitle}</DialogHeader>
-      <DialogContent>{dialogContent}</DialogContent>
-      <DialogFooter>{dialogFooter}</DialogFooter>
-    </Dialog>
+    <Modal
+      onClose={onClose}
+      size="sm"
+      tone={error ? 'error' : 'default'}
+      className="log-upload-result"
+    >
+      <ModalHeader>{dialogTitle}</ModalHeader>
+      <ModalContent>{dialogContent}</ModalContent>
+      <ModalFooter>{dialogFooter}</ModalFooter>
+    </Modal>
   )
 }

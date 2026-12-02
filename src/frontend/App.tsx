@@ -5,7 +5,8 @@ import {
   createHashRouter,
   Navigate,
   Outlet,
-  RouterProvider
+  RouterProvider,
+  useLocation
 } from 'react-router-dom'
 import Sidebar from './components/UI/Sidebar'
 import ContextProvider from './state/ContextProvider'
@@ -21,6 +22,7 @@ import { TourProvider } from './state/TourContext'
 import { InstallGameWrapper } from './screens/Library/components/InstallModal'
 import { SettingsModalWrapper } from './screens/Settings/components/SettingsModal'
 import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
+import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboListener'
 
 function Root() {
   const {
@@ -34,6 +36,8 @@ function Root() {
 
   const hasNativeOverlayControls = navigator['windowControlsOverlay']?.visible
   const showOverlayControls = isFrameless && !hasNativeOverlayControls
+
+  const isConsoleMode = useLocation().pathname.startsWith('/console')
 
   const theme = createTheme({
     direction: isRTL ? 'rtl' : 'ltr',
@@ -52,11 +56,11 @@ function Root() {
       MuiTooltip: {
         styleOverrides: {
           tooltip: {
-            fontSize: 'var(--text-md)',
+            fontSize: 'var(--body-md)',
             backgroundColor: 'var(--background-darker)',
-            color: 'var(--text-primary)',
+            color: 'var(--text-default)',
             padding: 'var(--space-md)',
-            borderRadius: 'var(--space-sm)',
+            borderRadius: 'var(--radius-sm)',
             maxWidth: '350px'
           }
         }
@@ -67,20 +71,23 @@ function Root() {
   return (
     <div
       id="app"
+      // focus target used by the gamepad handler when nothing else is focused
+      tabIndex={-1}
       className={classNames('App', {
         isRTL,
         frameless: isFrameless,
         fullscreen: isFullscreen,
-        disableAnimations
+        disableAnimations,
+        consoleMode: isConsoleMode
       })}
       // disable dragging for all elements by default
       onDragStart={(e) => e.preventDefault()}
     >
       <ThemeProvider theme={theme}>
-        <TourProvider>
-          <OfflineMessage />
-          <Sidebar />
-          <main className="content">
+        {isConsoleMode ? (
+          <main className="content consoleContent">
+            {/* dialogs and the on-screen keyboard must be reachable from the
+                console UI too, e.g. launch-option pickers and errors */}
             <DialogHandler />
             <InstallGameWrapper />
             <SettingsModalWrapper />
@@ -89,16 +96,35 @@ function Root() {
             <UploadedLogFilesList />
             <Outlet />
             <AnalyticsDialog />
-          </main>
-          <div className="controller">
-            <ControllerHints />
             <dialog className="simple-keyboard-wrapper">
               <div className="simple-keyboard"></div>
             </dialog>
-          </div>
-          {showOverlayControls && <WindowControls />}
-          {experimentalFeatures.enableHelp && <Help items={help.items} />}
-        </TourProvider>
+          </main>
+        ) : (
+          <TourProvider>
+            <ConsoleComboListener />
+            <OfflineMessage />
+            <Sidebar />
+            <main className="content">
+              <DialogHandler />
+              <InstallGameWrapper />
+              <SettingsModalWrapper />
+              <ExternalLinkDialog />
+              <LogFileUploadDialog />
+              <UploadedLogFilesList />
+              <Outlet />
+              <AnalyticsDialog />
+            </main>
+            <div className="controller">
+              <ControllerHints />
+              <dialog className="simple-keyboard-wrapper">
+                <div className="simple-keyboard"></div>
+              </dialog>
+            </div>
+            {showOverlayControls && <WindowControls />}
+            {experimentalFeatures.enableHelp && <Help items={help.items} />}
+          </TourProvider>
+        )}
       </ThemeProvider>
     </div>
   )
@@ -143,6 +169,10 @@ const router = createHashRouter([
         lazy: makeLazyFunc(import('./screens/WebView'))
       },
       {
+        path: 'discounts',
+        lazy: makeLazyFunc(import('./screens/Discounts'))
+      },
+      {
         path: 'loginweb/:runner',
         lazy: makeLazyFunc(import('./screens/WebView'))
       },
@@ -161,6 +191,14 @@ const router = createHashRouter([
       {
         path: 'accessibility',
         lazy: makeLazyFunc(import('./screens/Accessibility'))
+      },
+      {
+        path: 'support',
+        lazy: makeLazyFunc(import('./screens/Support'))
+      },
+      {
+        path: 'console',
+        lazy: makeLazyFunc(import('./screens/ConsoleMode'))
       },
       {
         path: '*',

@@ -10,7 +10,8 @@
         "move": {
             "message": "これには長い時間がかかる場合があります。よろしいですか?",
             "path": "移動先を選択してください",
-            "title": "ゲームのインストール場所を移動"
+            "title": "ゲームのインストール場所を移動",
+            "steamMessage": ""
         },
         "no": "いいえ",
         "repair": {
@@ -21,7 +22,8 @@
             "title": "実行するEXEを選択してください"
         },
         "select": {
-            "button": "選択"
+            "button": "選択",
+            "image": "画像を選択"
         },
         "sideload": {
             "exe": "実行可能ファイルを選択"
@@ -45,9 +47,26 @@
             "message": "このゲームにはアップデートがありますが、今すぐアップデートしますか？",
             "title": "ゲームのアップデート"
         },
-        "wineprefix": "Wine環境フォルダを選択",
+        "wineprefix": "WinePrefixフォルダを選択",
         "yes": "はい",
-        "close": "閉じる"
+        "close": "閉じる",
+        "warning": {
+            "title": "警告"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "このゲームはオフラインでは正常に動作しない可能性があります。それでもプレイしますか？",
+            "playAnyway": "とにかくプレイする",
+            "title": "オフラインに関する警告"
+        },
+        "selectLaunchOption": {
+            "title": "起動オプションを選択してください ({{seconds}}s)",
+            "body": "このゲームの起動オプションを選択してください（後からゲーム設定で変更可能です）："
+        },
+        "sync": {
+            "force_download_warning": "ローカルの保存データが消去されます。続行しますか？",
+            "force_upload_warning": "クラウドの保存データが上書きされます。続行しますか？"
+        }
     },
     "button": {
         "add_to_favourites": "お気に入りに追加",
@@ -74,7 +93,20 @@
         "uninstall": "アンインストール",
         "update": "アップデート",
         "details": "詳細",
-        "changelog": "変更履歴を確認"
+        "changelog": "変更履歴を確認",
+        "browse_wine_prefix": "Wine Prefixを閲覧",
+        "play": "プレイ",
+        "browse_files": "ファイルを閲覧",
+        "edit-game": "App/ゲームを編集",
+        "favourite": "お気に入りに追加",
+        "unfavourite": "お気に入りから削除",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "戻る",
+        "next": "進む",
+        "skip-installer": {
+            "title": "スキップ"
+        }
     },
     "cloud_save_unsupported": "非対応",
     "disabled": "無効",
@@ -109,7 +141,13 @@
         "changelogFor": "{{gameTitle}}の変更履歴",
         "modify": "インストールの変更",
         "extra_info": "追加情報",
-        "install_info": "インストール情報"
+        "install_info": "インストール情報",
+        "achievements": "実績",
+        "details": "ゲームの詳細",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Heroicについて"
     },
     "gamecard": {
         "moving": "移動中",
@@ -139,7 +177,21 @@
         "installedInfo": "インストール情報",
         "protondb-compatibility-info": "Proton互換性レベル",
         "steamdeck-compatibility-info": "SteamDeck の互換性",
-        "third-party-app": "サードパーティマネージャー"
+        "third-party-app": "サードパーティマネージャー",
+        "genres": "ジャンル",
+        "steamdeck": {
+            "unsupported": "非対応",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "dlcs": "DLC一覧",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "空き領域",
@@ -155,11 +207,14 @@
             "install": "はい（正しく機能しないことは理解しています）",
             "title": "アンチチート 破損/拒否",
             "ok": "Ok",
-            "disabled_installation": "アンチチートのサポートが壊れているか拒否されており、マルチプレイ機能が動作しません。 ゲームをインストールできません。 このゲームをインストールする場合は、詳細設定でこのチェックを無効にしてください。",
+            "disabled_installation": "このゲームは、お使いのOSと互換性のないアンチチートソフトウェアを使用しているか、ゲーム開発者によってそのサポートが有効化されていないようです。そのため、マルチプレイヤー機能は動作せず、これについてあなた（またはHeroicチーム）にできることは何もありません。<br /><br />それでもこのゲームをインストールして試してみたい場合は、[設定] > [詳細設定] へ進み、アンチチート機能が破損しているか無効化されているゲームのインストールを許可するオプションにチェックを入れてください。<br /><br />なお、この問題に対する解決策はなく、ゲーム内でアカウント停止処分を受けるリスクがあることにご注意ください。",
             "install_anyway": "OK（マルチプレイ機能が使えないことを理解しました）",
             "multiplayer_message": "アンチチートのサポートが壊れているか拒否されています。 マルチプレイ機能は動作しませんが、インストールしますか？"
         },
-        "flatpak-path-not-writtable": "エラー：このパスにサンドボックスへのアクセスが許可されていないため、データの損失が発生します。"
+        "flatpak-path-not-writtable": "エラー：このパスにサンドボックスへのアクセスが許可されていないため、データの損失が発生します。",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -168,7 +223,9 @@
         },
         "playing": {
             "start": "今すぐプレイ",
-            "stop": "プレイ中（中止）"
+            "stop": "プレイ中（中止）",
+            "start_with_logs": "今すぐプレイ (ログを出力する)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "セーブデータを同期中"
@@ -182,10 +239,13 @@
             "installing": "Installing",
             "pleaseWait": "Please wait...",
             "installation": "インストールを停止する"
-        }
+        },
+        "releaseDate": "リリース日",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "起動オプション…"
+        "options": "起動オプション…",
+        "default": "既定"
     },
     "not_logged_in": {
         "epic": "HeroicにEpicアカウントでログインしていません。ストアページを使用してログインせず、代わりに次のボタンをクリックしてください:",
@@ -193,7 +253,7 @@
         "login": "ログイン",
         "title": "ログインしていません",
         "amazon": "HeroicのAmazonアカウントでログインしていません。 ストアページを使用してログインしないでください。代わりに次のボタンをクリックしてください:",
-        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+        "zoom": "Heroicでは、Zoomアカウントでログインしていません。ストアページからログインせず、代わりに以下のボタンをクリックしてください："
     },
     "report_problem": "このゲームの実行に関する問題を報告",
     "sdl": {
@@ -202,7 +262,8 @@
     "setting": {
         "winecrossoverbottle": "CrossOverボトル",
         "show-wine-settings": "Wineの設定を表示する",
-        "warn-use-shared-wine-config": "このオプションは、自分で理解できる場合のみ使用してください。<br/>複数のゲームで同じprefixフォルダを共用すると、依存関係に互換性がない場合に問題が発生する可能性があります。"
+        "warn-use-shared-wine-config": "このオプションは、自分で理解できる場合のみ使用してください。<br/>複数のゲームで同じprefixフォルダを共用すると、依存関係に互換性がない場合に問題が発生する可能性があります。",
+        "use-shared-wine-config": "共有Wine prefixを使用する"
     },
     "sideload": {
         "field": {
@@ -214,10 +275,12 @@
             "title": "ゲーム/Appタイトル",
             "broser": "ブラウザURL",
             "useragent": "カスタムユーザーエージェント",
-            "fullscreen": "フルスクリーンで起動（F11で終了）"
+            "fullscreen": "フルスクリーンで起動（F11で終了）",
+            "cover-hint": "カバー／ヒーローアート (画像をクリックすると SteamGridDB で検索できます)",
+            "image-hint": "正方形アート (画像をクリックすると SteamGridDB で検索できます)"
         },
         "placeholder": {
-            "image": "ここにイメージURLをペーストしてください",
+            "image": "画像のURLを貼り付けるか、お使いのコンピュータから画像を選択してください",
             "title": "ゲーム/Appにタイトルを追加してください",
             "url": "ゲームのURLをここに貼り付けます",
             "useragent": "このブラウザゲーム/Appで使用するカスタムユーザーエージェントを入力します"
@@ -225,11 +288,22 @@
         "import-hint": {
             "content": "そのためにこの機能を使用しないでください。<br />代わりに、ストアに<3>ログイン</3>し、ライブラリでゲームを探し、インストールダイアログを開いて「ゲームのインポート」ボタンをクリックします。",
             "title": "重要! Epic/GOG/Amazonからゲームを追加しますか? ここをクリックしてください!"
+        },
+        "images": {
+            "summary": "画像"
+        },
+        "step": {
+            "compat": "互換性を確認",
+            "finish": "終了",
+            "images": "画像",
+            "install": "インストールを中止"
         }
     },
     "specs": {
         "minimum": "最低",
-        "recommended": "推奨"
+        "recommended": "推奨",
+        "notes": "注記",
+        "other": "その他"
     },
     "status": {
         "clickToUpdate": "クリックしてアップデート",
@@ -259,7 +333,8 @@
         "goodie": "インストール不可",
         "prerequisites": "前提条件のインストール",
         "winetricks": "Winetricksの修正を適用する",
-        "redist": "再頒布可能ファイルのインストール ({{redist}})"
+        "redist": "再頒布可能ファイルのインストール ({{redist}})",
+        "importing": "インポート中"
     },
     "submenu": {
         "addShortcut": "ショートカットを追加",
@@ -276,10 +351,12 @@
         "verify": "検証と修復",
         "extraInfo": "追加情報",
         "logs": "ログ",
-        "categories": "カテゴリー"
+        "categories": "カテゴリー",
+        "more": "",
+        "options": "オプション"
     },
     "help": {
-        "cloud_save_unsupported": "このゲームはクラウドセーブに対応していません。この情報はゲーム開発者によって提供されたものです。一部のゲームでは、独自のクラウドセーブシステムを実装しているものもあります",
+        "cloud_save_unsupported": "このゲームはクラウドセーブに対応していません。この情報はゲーム開発者によって提供されたものです。一部のゲームでは、独自のクラウドセーブ機能を実装しているものもあります。",
         "content": {
             "gamePage": "すべてのゲームの詳細とアクションを表示します。より多くのオプションを表示するには、3つのドットメニューを使用します。"
         },
@@ -304,11 +381,49 @@
     "Open": "開く",
     "queue": {
         "label": {
-            "canceled": "Canceled",
-            "remove": "Remove from Downloads",
+            "canceled": "キャンセルされました",
+            "remove": "ダウンロードキューから削除",
             "pause": "ダウンロードを一時停止",
             "resume": "ダウンロードを再開"
         }
     },
-    "wikiLink": "このゲームに関する重要な情報については、こちらをご確認ください:&nbsp;<1>ページを開く</1>"
+    "wikiLink": "このゲームに関する重要な情報については、こちらをご確認ください:&nbsp;<1>ページを開く</1>",
+    "open-saves-folder": "保存フォルダを開く",
+    "edit-game": {
+        "advanced": "詳細",
+        "placeholder": {
+            "image": "ここにイメージURLをペーストしてください"
+        },
+        "title": "App/ゲームを編集",
+        "cover": "カバーアート",
+        "info": {
+            "cover": "カバー画像",
+            "square": "正方形画像"
+        },
+        "reset": "デフォルト設定に戻す",
+        "sgdb": {
+            "no-key-prefix": "SteamGridDBでカバーアートを検索するには、APIキーを追加してください",
+            "no-key-link": "[設定] → [詳細]"
+        },
+        "square": "正方形アート"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "実績",
+            "dlc": "DLC",
+            "installInfo": "ダウンロードサイズ",
+            "storeInfo": "システム情報",
+            "launchOptions": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

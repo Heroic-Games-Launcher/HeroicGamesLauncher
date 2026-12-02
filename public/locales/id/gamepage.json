@@ -10,7 +10,8 @@
         "move": {
             "message": "Ini bisa memakan waktu yang lama, apakah Anda yakin?",
             "path": "Pilih di mana Anda ingin pindahkan",
-            "title": "Pindahkan Pemasangan Gim"
+            "title": "Pindahkan Pemasangan Gim",
+            "steamMessage": ""
         },
         "no": "TIDAK",
         "repair": {
@@ -48,7 +49,24 @@
         },
         "wineprefix": "Pilih Folder Prefiks Wine",
         "yes": "YA",
-        "close": "Tutup"
+        "close": "Tutup",
+        "warning": {
+            "title": "Peringatan"
+        },
+        "selectLaunchOption": {
+            "title": "Pilih Opsi Peluncuran ({{seconds}}d)",
+            "body": "Silakan pilih opsi peluncuran untuk game ini (dapat diubah nanti di pengaturan game):"
+        },
+        "sync": {
+            "force_download_warning": "Penyimpanan lokal akan dihapus. Apakah Anda ingin melanjutkan?",
+            "force_upload_warning": "Penyimpanan cloud akan ditimpa. Apakah Anda ingin melanjutkan?"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "Game ini mungkin tidak berfungsi dengan baik saat offline. Apakah Anda tetap ingin bermain?",
+            "playAnyway": "Tetap Mainkan",
+            "title": "Peringatan Offline"
+        }
     },
     "button": {
         "add_to_favourites": "Tambahkan Ke Favorit",
@@ -78,7 +96,17 @@
         "changelog": "Tampilkan Log Perubahan",
         "browse_files": "Jelajahi File",
         "browse_wine_prefix": "Jelajahi Wine Prefix",
-        "play": "MAIN"
+        "play": "MAIN",
+        "edit-game": "Edit Game",
+        "favourite": "Tambahkan Ke Favorit",
+        "unfavourite": "Hapus Dari Favorit",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Kembali",
+        "next": "Berikutnya",
+        "skip-installer": {
+            "title": "Lewati"
+        }
     },
     "cloud_save_unsupported": "Tak Didukung",
     "disabled": "Dinonaktifkan",
@@ -113,7 +141,13 @@
         "changelogFor": "Log perubahan untuk {{gameTitle}}",
         "modify": "Ubah Pemasangan",
         "extra_info": "Info tambahan",
-        "install_info": "Info instalasi"
+        "install_info": "Info instalasi",
+        "achievements": "Pencapaian",
+        "details": "Detail gim",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Tentang"
     },
     "gamecard": {
         "moving": "Memindahkan",
@@ -143,7 +177,21 @@
         "installedInfo": "Informasi Instalasi",
         "protondb-compatibility-info": "Tingkat Kompatibilitas Proton",
         "steamdeck-compatibility-info": "Kompatibilitas SteamDeck",
-        "third-party-app": "Manajer Pihak Ketiga"
+        "third-party-app": "Manajer Pihak Ketiga",
+        "genres": "Genre",
+        "steamdeck": {
+            "unsupported": "Tak Didukung",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Ruang Penyimpanan yang Tersedia",
@@ -163,7 +211,10 @@
             "disabled_installation": "Game ini menggunakan perangkat lunak anticheat yang tidak kompatibel dengan sistem operasi Anda atau dukungan untuk perangkat lunak tersebut tidak diaktifkan oleh pengembang game. Hal ini berarti fitur multiplayer tidak akan berfungsi, dan tidak ada yang dapat Anda (atau tim Heroic) lakukan untuk mengatasinya. <br /><br />Untuk menginstal game ini dan mencobanya meskipun demikian, pergi ke Pengaturan, Lanjutan, dan centang opsi untuk mengizinkan instalasi game dengan anticheat yang rusak atau ditolak.<br /><br />Perlu diingat bahwa tidak ada solusi untuk ini dan Anda berisiko diblokir dalam game.",
             "multiplayer_message": "Dukungan anticheat rusak atau ditolak. Gim mungkin bisa dibuka namun fitur multipemain tidak akan bekerja. Apakah Anda ingin menginstalnya?"
         },
-        "flatpak-path-not-writtable": "Kesalahan: Akses sandbox tidak diberikan ke lokasi ini, kehilangan data mungkin bisa terjadi."
+        "flatpak-path-not-writtable": "Kesalahan: Akses sandbox tidak diberikan ke lokasi ini, kehilangan data mungkin bisa terjadi.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -173,7 +224,8 @@
         "playing": {
             "start": "Mainkan sekarang",
             "stop": "Memainkan (Berhenti)",
-            "start_with_logs": "Main Sekarang (dengan log)"
+            "start_with_logs": "Main Sekarang (dengan log)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Menyinkronkan Penyimpanan"
@@ -186,10 +238,13 @@
             "installing": "Memasang",
             "pleaseWait": "Mohon tunggu...",
             "installation": "Hentikan Pemasangan"
-        }
+        },
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Opsi Peluncuran…"
+        "options": "Opsi Peluncuran…",
+        "default": "Bawaan"
     },
     "not_logged_in": {
         "epic": "Anda tidak masuk dengan akun Epic di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
@@ -219,7 +274,9 @@
             "title": "Gim/Judul App",
             "broser": "URL browser",
             "useragent": "Kustomisasi User Agent",
-            "fullscreen": "Luncurkan Layar Penuh (F11 untuk keluar)"
+            "fullscreen": "Luncurkan Layar Penuh (F11 untuk keluar)",
+            "cover-hint": "Gambar Sampul/Hero (klik pada gambar untuk mencari di SteamGridDB)",
+            "image-hint": "Gambar Persegi (klik pada gambar untuk mencari di SteamGridDB)"
         },
         "placeholder": {
             "image": "Tempel URL gambar atau pilih salah satu dari komputer Anda",
@@ -230,11 +287,22 @@
         "import-hint": {
             "content": "JANGAN gunakan fitur ini untuk tujuan tersebut.<br />Sebagai gantinya, <3>masuk ke</3> toko, cari game di pustaka Anda, buka dialog instalasi, lalu klik tombol &quot;Impor Game&quot;",
             "title": "Penting! Apakah Anda menambahkan game dari Epic/GOG/Amazon? Klik di sini!"
+        },
+        "images": {
+            "summary": "Gambar"
+        },
+        "step": {
+            "compat": "Periksa Kompatibilitas",
+            "finish": "Selesai",
+            "images": "Gambar",
+            "install": "Hentikan Pemasangan"
         }
     },
     "specs": {
         "minimum": "Minimum",
-        "recommended": "Direkomendasikan"
+        "recommended": "Direkomendasikan",
+        "notes": "Catatan",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Klik untuk Memperbarui",
@@ -281,7 +349,9 @@
         "verify": "Verifikasi dan Perbaiki",
         "extraInfo": "Informasi tambahan",
         "logs": "Log",
-        "categories": "Kategori"
+        "categories": "Kategori",
+        "more": "",
+        "options": "Pilihan"
     },
     "help": {
         "cloud_save_unsupported": "Gim ini tidak mendukung penyimpanan cloud. Informasi ini disediakan oleh pengembang gim. Beberapa gim menerapkan sistem penyimpanan cloud mereka sendiri",
@@ -315,5 +385,43 @@
             "resume": "Lanjutkan unduhan"
         }
     },
-    "wikiLink": "Informasi penting tentang game ini, baca di sini:&nbsp;<1>Buka halaman</1>"
+    "wikiLink": "Informasi penting tentang game ini, baca di sini:&nbsp;<1>Buka halaman</1>",
+    "open-saves-folder": "Buka Folder Penyimpanan",
+    "edit-game": {
+        "advanced": "Tambahan",
+        "title": "Edit Game",
+        "cover": "Gambar Sampul",
+        "info": {
+            "cover": "Gambar Sampul",
+            "square": "Gambar Persegi"
+        },
+        "placeholder": {
+            "image": "Tempel URL gambar"
+        },
+        "reset": "Atur ulang ke default",
+        "sgdb": {
+            "no-key-link": "Pengaturan → Lanjutan",
+            "no-key-prefix": "Untuk mencari gambar sampul di SteamGridDB, tambahkan API key di"
+        },
+        "square": "Gambar Persegi"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Pencapaian",
+            "dlc": "DLC",
+            "installInfo": "Ukuran Unduhan",
+            "launchOptions": "Opsi Peluncuran",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

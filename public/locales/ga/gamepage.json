@@ -14,11 +14,11 @@
         },
         "changelogFor": "Log athruithe do {{gameTitle}}",
         "downloadSize": "Méid Íoslódála",
-        "extra_info": "Eolas breise",
+        "extra_info": "Breise",
         "firstPlayed": "Imríodh ar dtús",
         "getting-download-size": "Méid íoslódála á fháil",
         "getting-install-size": "Méid suiteála á fháil",
-        "install_info": "Eolas suiteála",
+        "install_info": "Eolas faoi Shuiteáil",
         "installSize": "Méid Suiteála",
         "language": "Teanga",
         "lastPlayed": "Imríodh go deireanach",
@@ -26,7 +26,13 @@
         "neverPlayed": "Choíche",
         "platform": "Roghnaigh Leagan Ardáin le Suiteáil",
         "requirements": "Riachtanais an Chórais",
-        "totalPlayed": "Am Imeartha"
+        "totalPlayed": "Am Imeartha",
+        "achievements": "Éachtaí",
+        "details": "Sonraí an chluiche",
+        "about": "Maidir",
+        "hoursPlayedShort": "{{hours}} uair an chloig",
+        "overview": "Forléargas",
+        "tabs": "Eolas faoin gcluiche"
     },
     "box": {
         "change": {
@@ -40,7 +46,8 @@
         "move": {
             "message": "D’fhéadfadh sé seo tamall fada a thógáil, an bhfuil tú cinnte?",
             "path": "Roghnaigh cá háit ar mhaith leat bogadh",
-            "title": "Suiteáil Cluiche Bog"
+            "title": "Suiteáil Cluiche Bog",
+            "steamMessage": "Osclófar Bainisteoir Stórála Steam chun an cluiche seo a aistriú chuig tiomántán eile. Déanann Heroic athnuachan nuair a bhíonn sé críochnaithe."
         },
         "no": "NÍL",
         "repair": {
@@ -82,6 +89,19 @@
         "selectLaunchOption": {
             "body": "Roghnaigh rogha lainseála don chluiche seo le do thoil (is féidir é a athrú níos déanaí i socruithe an chluiche):",
             "title": "Roghnaigh Rogha Seolta ({{seconds}})"
+        },
+        "sync": {
+            "force_download_warning": "Scriosfar na sábhálacha áitiúla. Ar mhaith leat dul ar aghaidh?",
+            "force_upload_warning": "Déanfar na sábhálacha scamall a athscríobh. Ar mhaith leat dul ar aghaidh?"
+        },
+        "warning": {
+            "title": "Rabhadh"
+        },
+        "ok": "Ceart go leor",
+        "offline_warning": {
+            "message": "B’fhéidir nach n-oibreoidh an cluiche seo i gceart as líne. Ar mhaith leat imirt ar aon nós?",
+            "title": "Rabhadh As Líne",
+            "playAnyway": "Seinn ar aon nós"
         }
     },
     "button": {
@@ -105,14 +125,30 @@
         "remove_from_favourites": "Bain De Cheanáin",
         "remove_from_recent": "Bain as Le Déanaí",
         "run-exe-first": "Rith an Suiteálaí Ar dtús",
-        "running-setup": "Socrú Rith",
+        "running-setup": "Ag rith an suiteálaí...",
         "sideload": {
             "edit": "Cuir Aip/Cluiche in Eagar"
         },
         "unhide_game": "Nocht Cluiche",
         "uninstall": "Díshuiteáil",
         "update": "Nuashonrú",
-        "play": "IMIR"
+        "play": "Imir",
+        "edit-game": "Cuir Cluiche in Eagar",
+        "favourite": "Cuir le Rogha",
+        "unfavourite": "Bain De Cheanáin",
+        "backToLibrary": "Ar ais chuig an Leabharlann",
+        "steamStore": "Oscail an Leathanach Steam",
+        "back": "Ar ais",
+        "next": "Ar Aghaidh",
+        "skip-installer": {
+            "title": "Scipeáil",
+            "subtitle": "Tá comhad inrite cluiche agam cheana féin ar féidir liom a rith chun an cluiche a imirt"
+        },
+        "run-installer": {
+            "subtitle": "Tagann an cluiche le suiteálaí a chaithfidh mé a rith sular féidir liom é a imirt",
+            "title": "Rith an suiteálaí"
+        },
+        "skip-waiting": "Seachain fanacht"
     },
     "cloud_save_unsupported": "Gan tacaíocht",
     "enabled": "Cumasaithe",
@@ -125,7 +161,7 @@
         "noDescription": "Níl aon chur síos ar fáil"
     },
     "help": {
-        "cloud_save_unsupported": "Ní thacaíonn an cluiche seo le sábhálacha scamall. Cuireann forbróirí an chluiche an fhaisnéis seo ar fáil. Cuireann roinnt cluichí a gcóras sábhála scamall féin i bhfeidhm",
+        "cloud_save_unsupported": "Ní thacaíonn an cluiche seo le sábhálacha scamall. Cuireann forbróirí an chluiche an fhaisnéis seo ar fáil. Cuireann roinnt cluichí a gcóras sábhála scamall féin i bhfeidhm.",
         "content": {
             "gamePage": "Taispeáin sonraí agus gníomhartha an chluiche go léir. Úsáid an roghchlár 3 phonc le haghaidh tuilleadh roghanna."
         },
@@ -153,7 +189,21 @@
         "steamdeck-compatibility-info": "Comhoiriúnacht SteamDeck",
         "syncsaves": "Sioncrónaigh Sábhálacha",
         "third-party-app": "Bainisteoir Tríú Páirtí",
-        "version": "Leagan"
+        "version": "Leagan",
+        "genres": "Seánraí",
+        "steamdeck": {
+            "unsupported": "Gan tacaíocht",
+            "playable": "In-imeartha",
+            "unknown": "Anaithnid",
+            "verified": "Fíoraithe"
+        },
+        "developer": "Forbróir",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "Cumasaithe — cliceáil chun díchumasú",
+            "notBought": "Gan úinéir",
+            "disabled": "Díchumasaithe — cliceáil chun a chumasú"
+        }
     },
     "install": {
         "anticheat-warning": {
@@ -171,7 +221,10 @@
         "path-not-writtable": "Rabhadh: b'fhéidir nach féidir an cosán a scríobh.",
         "space-after-install": "Tar éis Suiteála",
         "wineprefix": "WinePrefix",
-        "wineversion": "Leagan Wine"
+        "wineversion": "Leagan Wine",
+        "free": "saor in aisce",
+        "steam-no-libraries": "Níor aimsíodh aon fhillteáin leabharlainne Steam — cuir tiomántán leis i Steam ar dtús.",
+        "steam-path": "Conair Suiteála (leabharlann Steam)"
     },
     "label": {
         "game": {
@@ -180,9 +233,10 @@
         },
         "launching": "Ag lainseáil",
         "playing": {
-            "start": "Imir Anois",
-            "start_with_logs": "Imir Anois (le logaí)",
-            "stop": "Ag imirt (Stop)"
+            "start": "Imir",
+            "start_with_logs": "Imir le logaí",
+            "stop": "Ag imirt (Stop)",
+            "start_with_logs_hint": "Seolann sé an cluiche agus é ag cruthú loga mionsonraithe; bíonn sé seo úsáideach nuair is gá duit fadhb a thuairisciú"
         },
         "redist": "Suiteáil In-athdháilte",
         "saves": {
@@ -214,10 +268,13 @@
             "specificVersion-pt3": "déanta chun oibriú trí Heroic ós rud é nach n-oibreoidh leaganacha nua de Steam ar macOS.",
             "compatibility-layer-not-available": "Níl an ciseal comhoiriúnachta ar fáil. Suiteáil ceann ó \"Socruithe > Bainisteoir Fíona\" ar dtús."
         },
-        "winetricks": "Ag Suiteáil Pacáistí Winetricks"
+        "winetricks": "Ag Suiteáil Pacáistí Winetricks",
+        "releaseDate": "Dáta Eisiúna",
+        "steam-family-share": "Comhroinnt Teaghlaigh Steam"
     },
     "launch": {
-        "options": "Roghanna Seolta..."
+        "options": "Roghanna Seolta...",
+        "default": "Réamhshocrú"
     },
     "modifyInstall": {
         "dlcsCollapsible": "DLC",
@@ -269,18 +326,49 @@
             "fullscreen": "Seoladh Lánscáileáin (F11 le scoir)",
             "image": "Íomhá na hAipe",
             "title": "Teideal Cluiche/Aipe",
-            "useragent": "Gníomhaire Úsáideora Saincheaptha"
+            "useragent": "Gníomhaire Úsáideora Saincheaptha",
+            "cover-hint": "Ealaín Chlúdaigh/Laoch (cliceáil ar an íomhá le cuardach a dhéanamh ar SteamGridDB)",
+            "image-hint": "Ealaín Chearnógach (cliceáil ar an íomhá le cuardach a dhéanamh ar SteamGridDB)",
+            "no-proton-shortcuts": {
+                "subtitle": "Níor aimsigh Heroic aon bhogearraí suiteáilte. Roghnaigh an comhad inrite de láimh ina áit sin, le do thoil.",
+                "title": "Níor aimsíodh aon aicearraí"
+            },
+            "proton-shortcuts": "Bogearraí braite"
         },
         "placeholder": {
             "image": "Greamaigh URL Íomhá nó roghnaigh ceann ó do ríomhaire",
             "title": "Cuir teideal le do Chluiche/Aip",
             "url": "Greamaigh URL an Chluiche anseo",
             "useragent": "Scríobh gníomhaire úsáideora saincheaptha anseo le húsáid ar an aip/cluiche brabhsálaí seo"
+        },
+        "images": {
+            "summary": "Íomhánna",
+            "heading": "Roghnaigh ealaín chlúdaigh an chluiche",
+            "preview": "Réamhamharc",
+            "subheading": "Roghnaigh clúdach cearnach agus meirgí laochra, nó déan cuardach ar SteamGridDB"
+        },
+        "step": {
+            "finish": "Críochnaigh",
+            "images": "Íomhánna",
+            "compat": "Comhoiriúnacht",
+            "compat-desc": "Cumraíocht Wine / Proton",
+            "finish-desc": "Comhad inrite agus roghanna",
+            "images-desc": "Clúdach agus ealaín laochra",
+            "install": "Suiteáil",
+            "install-desc": "Rith an suiteálaí",
+            "meta": "Meiteashonraí",
+            "meta-desc": "Ainm agus ardán"
+        },
+        "install": {
+            "installing": "Ag suiteáil {{title}}…",
+            "waiting-log": "Ag fanacht le haschur ón suiteálaí…"
         }
     },
     "specs": {
         "minimum": "Íosmhéid",
-        "recommended": "Molta"
+        "recommended": "Molta",
+        "notes": "Nótaí",
+        "other": "Eile"
     },
     "status": {
         "clickToUpdate": "Cliceáil chun Nuashonrú",
@@ -325,12 +413,52 @@
         "removeShortcut": "Bain na haicearraí",
         "settings": "Socruithe",
         "store": "Leathanach Siopa",
-        "verify": "Fíoraigh agus Deisigh"
+        "verify": "Fíoraigh agus Deisigh",
+        "more": "Tuilleadh",
+        "options": "Roghanna"
     },
     "third-party-managed": {
         "header": "Tá an cluiche seo á bhainistiú ag feidhmchlár tríú páirtí",
         "notice1": "Tá an cluiche seo á bhainistiú ag feidhmchlár tríú páirtí: \"{{application_name}}\"",
         "notice2": "Tar éis cliceáil ar Suiteáil, rithfidh Heroic an feidhmchlár chun an próiseas suiteála a chríochnú"
     },
-    "wikiLink": "Eolas tábhachtach faoin gcluiche seo, léigh seo:<1>Oscail an leathanach</1>"
+    "wikiLink": "Eolas tábhachtach faoin gcluiche seo, léigh seo:<1>Oscail an leathanach</1>",
+    "open-saves-folder": "Oscail Fillteán Sábhálann",
+    "edit-game": {
+        "advanced": "Ardleibhéil",
+        "cover": "Ealaín Chlúdaigh",
+        "info": {
+            "cover": "Íomhá Chlúdaigh",
+            "square": "Íomhá Chearnógach"
+        },
+        "placeholder": {
+            "image": "Greamaigh URL íomhá"
+        },
+        "reset": "Athshocraigh go réamhshocraithe",
+        "sgdb": {
+            "no-key-link": "Socruithe → Ardleibhéil",
+            "no-key-prefix": "Chun cuardach a dhéanamh ar SteamGridDB le haghaidh ealaín chlúdaigh, cuir eochair API leis"
+        },
+        "square": "Ealaín Chearnógach",
+        "title": "Cuir Cluiche in Eagar"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Déantar fillteáin a shuiteáiltear tríd an aip itch.io a iompórtáil go hiomlán, nuashonruithe san áireamh. I gcás aon fhillteáin eile, ní féidir le Heroic seiceáil an bhfuil nuashonruithe ar fáil, agus ní scriosfar comhaid an chluiche má dhéantar an clár a dhíshuiteáil."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Éachtaí",
+            "dlc": "DLC",
+            "installInfo": "Méid Íoslódála",
+            "launchOptions": "Roghanna Seolta",
+            "storeInfo": "eolas faoin siopa"
+        },
+        "loggedOut": {
+            "failed": "Theip ar aisghabháil {{data}}.",
+            "message": "D’fhéadfadh sé nach n-oibreoidh gnéithe ar líne.",
+            "title": "Níl cuntas Steam logáilte isteach i Heroic"
+        }
+    }
 }

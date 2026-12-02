@@ -1,16 +1,17 @@
 {
     "box": {
         "change": {
-            "message": "Detta kommer ändra installationssökvägen, är du säker?",
-            "path": "Ange ny installationssökväg",
+            "message": "Spelets installationssökväg ändras. Vill du fortsätta?",
+            "path": "Välj en ny installationssökväg",
             "title": "Ändra spelets installationssökväg"
         },
         "choose": "Välj",
-        "importpath": "Ange spelmapp att importera",
+        "importpath": "Välj spelmappen som ska importeras",
         "move": {
-            "message": "Detta kan ta lång tid, är du säker?",
-            "path": "Ange var du vill flytta spelet",
-            "title": "Flytta spel"
+            "message": "Detta kan ta lång tid. Vill du fortsätta?",
+            "path": "Välj vart spelet ska flyttas",
+            "title": "Flytta spelinstallationen",
+            "steamMessage": "Steams lagringshanterare öppnas så att du kan flytta spelet till en annan enhet. När flytten är klar uppdateras vyn i Heroic."
         },
         "no": "Nej",
         "repair": {
@@ -18,106 +19,135 @@
             "title": "Verifiera och reparera"
         },
         "runexe": {
-            "title": "Välj körbart program"
+            "title": "Välj EXE-fil att köra"
         },
         "select": {
-            "button": "Ange val",
+            "button": "Välj",
             "image": "Välj bild"
         },
         "sideload": {
-            "exe": "Ange spelets körbara fil"
+            "exe": "Välj spelets körbara fil"
         },
         "stopInstall": {
             "keepInstalling": "Fortsätt installationen",
-            "message": "Vill du behålla nedladdade filer?",
+            "message": "Vill du behålla filerna som redan har hämtats?",
             "title": "Avbryt installationen"
         },
         "uninstall": {
-            "checkbox": "Radera prefix: {{prefix}}{{newLine}}OBS: Denna åtgärd kan ej ångras och kommer även radera sparfiler.",
-            "message": "Vill du avinstallera \"{{title}}\"?",
-            "settingcheckbox": "Radera inställningar och ta bort logg{{newLine}}OBS: Denna åtgärd kan ej ångras. Alla ändrade inställningar kommer att glömmas bort och loggen kommer att raderas.",
+            "checkbox": "Ta bort prefixet: {{prefix}}{{newLine}}Även sparfiler som inte har säkerhetskopierats tas bort. Detta går inte att ångra.",
+            "message": "Vill du avinstallera ”{{title}}”?",
+            "settingcheckbox": "Radera inställningarna och loggen{{newLine}}Alla ändrade inställningar och loggen tas bort. Detta går inte att ångra.",
             "title": "Avinstallera",
-            "prefix_warning": "Vinprefixet för det här spelet är standardprefixet. Om du verkligen vill ta bort det måste du göra det manuellt.",
-            "dlc": "Vill du avinstallera \"{{title}}\" (DLC)?",
-            "cannotUninstallEpic": "Epic spel kan inte avinstalleras samtidigt som ett annat Epic spel installeras.",
+            "prefix_warning": "Wine-prefixet för det här spelet är standardprefixet. Om du verkligen vill ta bort det måste du göra det manuellt.",
+            "dlc": "Vill du avinstallera speltillägget ”{{title}}”?",
+            "cannotUninstallEpic": "Epic-spel kan inte avinstalleras medan ett annat Epic-spel installeras.",
             "gameIsRunning": "{{title}} körs. Stäng spelet för att avinstallera det."
         },
         "update": {
-            "message": "Det finns en speluppdatering, uppdatera nu?",
+            "message": "Det finns en uppdatering för spelet. Vill du uppdatera nu?",
             "title": "Spelet behöver uppdateras"
         },
-        "wineprefix": "Ange Wine-prefix mapp",
+        "wineprefix": "Välj mapp för Wine-prefix",
         "yes": "Ja",
         "close": "Stäng",
         "selectLaunchOption": {
-            "body": "Välj ett uppstartsalternativ för det här spelet (det kan ändras senare i spelinställningarna):",
-            "title": "Välj uppstartsalternativ {{seconds}})"
-        }
+            "body": "Välj hur spelet ska startas. Du kan ändra valet senare i spelinställningarna:",
+            "title": "Välj startalternativ ({{seconds}} s)"
+        },
+        "warning": {
+            "title": "Varning"
+        },
+        "sync": {
+            "force_download_warning": "De lokala sparfilerna raderas. Vill du fortsätta?",
+            "force_upload_warning": "Sparfilerna i molnet skrivs över. Vill du fortsätta?"
+        },
+        "offline_warning": {
+            "message": "Det här spelet kanske inte fungerar korrekt offline. Vill du spela ändå?",
+            "playAnyway": "Spela ändå",
+            "title": "Varning för offlineläge"
+        },
+        "ok": "OK"
     },
     "button": {
-        "add_to_favourites": "Lägg till i Favoriter",
-        "cancel": "Paus/Avbryt",
-        "continue": "Fortsätt nedladdningen",
-        "finish": "Klar",
-        "force_update": "Om tillgängligt, tvinga uppdatering",
-        "force-innstall": "Tvinga installation",
+        "add_to_favourites": "Lägg till i favoriter",
+        "cancel": "Pausa eller avbryt",
+        "continue": "Fortsätt hämta",
+        "finish": "Slutför",
+        "force_update": "Tvinga fram en uppdatering om en finns",
+        "force-innstall": "Tvinga fram installation",
         "hide_game": "Dölj spel",
         "import": "Importera spel",
         "install": "Installera",
-        "no-path-selected": "Ingen sökväg har angetts",
+        "no-path-selected": "Ingen sökväg har valts",
         "queue": {
-            "remove": "Ta bort från kö"
+            "remove": "Ta bort från kön"
         },
-        "remove_from_favourites": "Ta bort från Favoriter",
-        "remove_from_recent": "Ta bort från Senast spelat",
-        "run-exe-first": "Kör installation först",
-        "running-setup": "Setup körs",
+        "remove_from_favourites": "Ta bort från favoriter",
+        "remove_from_recent": "Ta bort från nyligen spelade",
+        "run-exe-first": "Kör installationsprogrammet först",
+        "running-setup": "Installationsprogrammet körs …",
         "sideload": {
-            "edit": "Editera Applikation/Spel"
+            "edit": "Redigera program/spel"
         },
-        "unhide_game": "Visa dolt spel igen",
+        "unhide_game": "Visa spelet igen",
         "uninstall": "Avinstallera",
         "update": "Uppdatera",
         "details": "Detaljer",
         "changelog": "Visa ändringslogg",
         "browse_files": "Bläddra bland filer",
-        "browse_wine_prefix": "Bläddra i Wine Prefix",
-        "play": "SPELA"
+        "browse_wine_prefix": "Bläddra i Wine-prefixet",
+        "play": "Spela",
+        "edit-game": "Redigera spelet",
+        "favourite": "Lägg till i favoriter",
+        "unfavourite": "Ta bort från favoriter",
+        "backToLibrary": "Tillbaka till biblioteket",
+        "steamStore": "Öppna Steam-sidan",
+        "back": "Bakåt",
+        "next": "Nästa",
+        "skip-installer": {
+            "title": "Hoppa över"
+        }
     },
-    "cloud_save_unsupported": "Stöds ej",
+    "cloud_save_unsupported": "Stöds inte",
     "disabled": "Inaktiverad",
     "dlc": {
         "installDlcs": "Installera alla DLC"
     },
     "enabled": "Aktiverad",
     "game": {
-        "downloadSize": "Nedladdningsstorlek",
-        "firstPlayed": "Först spelat",
-        "getting-download-size": "Beräknar storlek på nerladdning",
-        "getting-install-size": "Beräknar storlek på installation",
+        "downloadSize": "Storlek att hämta",
+        "firstPlayed": "Spelades första gången",
+        "getting-download-size": "Kontrollerar hur mycket som ska hämtas",
+        "getting-install-size": "Kontrollerar hur mycket utrymme installationen kräver",
         "installSize": "Installationsstorlek",
         "language": "Språk",
-        "lastPlayed": "Senast spelat",
-        "neverPlayed": "Aldrig",
-        "platform": "Välj plattform för installation",
+        "lastPlayed": "Spelades senast",
+        "neverPlayed": "Aldrig spelat",
+        "platform": "Välj vilken plattformsversion som ska installeras",
         "requirements": "Systemkrav",
         "totalPlayed": "Speltid",
         "dlcs": "DLC",
         "branch": {
-            "disabled": "Deaktiverad",
-            "password": "Ställ in lösenord för privat kanal",
-            "select": "Välj beta kanal",
-            "setPrivateBranchPassword": "Ställ in lösenord för privat kanal"
+            "disabled": "Inaktiverad",
+            "password": "Ange lösenordet för den privata kanalen",
+            "select": "Välj betakanal",
+            "setPrivateBranchPassword": "Ange lösenordet för den privata kanalen"
         },
         "builds": {
             "version": "Version",
             "buildsSelector": "Välj spelversion",
-            "toggle": "Behåll spelet i en viss version"
+            "toggle": "Behåll en viss version av spelet"
         },
         "changelogFor": "Ändringslogg för {{gameTitle}}",
-        "modify": "Modifiera installation",
-        "extra_info": "Extra information",
-        "install_info": "Installationsinformation"
+        "modify": "Ändra installation",
+        "extra_info": "Ytterligare information",
+        "install_info": "Installationsinformation",
+        "achievements": "Prestationer",
+        "details": "Information om spelet",
+        "tabs": "Spelinformation",
+        "overview": "Översikt",
+        "hoursPlayedShort": "{{hours}} timmar",
+        "about": "Om"
     },
     "gamecard": {
         "moving": "Flyttar",
@@ -129,13 +159,13 @@
     },
     "hours": "Timmar",
     "how-long-to-beat": {
-        "completionist": "Hundraprocentaren",
-        "main-plus-extras": "Primär story + extra",
-        "main-story": "Primär story"
+        "completionist": "100 %",
+        "main-plus-extras": "Huvudberättelse + extrainnehåll",
+        "main-story": "Huvudberättelse"
     },
-    "howLongToBeat": "Tidsåtgång för att klara spelet",
+    "howLongToBeat": "Tid för att klara spelet",
     "info": {
-        "canRunOffline": "Kräver uppkoppling",
+        "canRunOffline": "Internetanslutning krävs",
         "installedPlatform": "Installerad plattform",
         "path": "Installationssökväg",
         "size": "Storlek",
@@ -143,17 +173,31 @@
         "version": "Version",
         "apple-gaming-wiki": "AppleGamingWiki-betyg",
         "clickToOpen": "Klicka för att öppna",
-        "game-scores": "Spelresultat",
-        "installedInfo": "Installerad information",
-        "protondb-compatibility-info": "Protonkompatibilitetsnivå",
-        "steamdeck-compatibility-info": "SteamDeck-kompatibilitet",
-        "third-party-app": "Tredjeparts hanterare"
+        "game-scores": "Spelbetyg",
+        "installedInfo": "Information om installationen",
+        "protondb-compatibility-info": "Kompatibilitetsnivå för Proton",
+        "steamdeck-compatibility-info": "Kompatibilitet med Steam Deck",
+        "third-party-app": "Tredjepartshanterare",
+        "genres": "Genrer",
+        "steamdeck": {
+            "unsupported": "Stöds inte",
+            "verified": "Verifierat",
+            "unknown": "Okänt",
+            "playable": "Spelbart"
+        },
+        "developer": "Utvecklare",
+        "dlcs": "Speltillägg",
+        "dlc": {
+            "disabled": "Inaktiverat – klicka för att aktivera",
+            "enabled": "Aktiverat – klicka för att inaktivera",
+            "notBought": "Ägs inte"
+        }
     },
     "install": {
-        "disk-space-left": "Utrymme tillgängligt",
-        "not-enough-disk-space": "Otillräckligt diskutrymme",
-        "path": "Ange installationssökväg",
-        "path-not-writtable": "Varning: sökvägen kan vara skrivskyddad.",
+        "disk-space-left": "Tillgängligt utrymme",
+        "not-enough-disk-space": "För lite diskutrymme",
+        "path": "Välj installationssökväg",
+        "path-not-writtable": "Varning: sökvägen kanske inte är skrivbar.",
         "space-after-install": "Efter installation",
         "wineprefix": "Wine-prefix",
         "wineversion": "Wine-version",
@@ -161,127 +205,147 @@
             "cancel": "Nej",
             "message": "Antifusk stödet är trasigt eller nekat. Spelet kommer inte att fungera. Vill du installera det ändå?",
             "install": "Ja (jag förstår att det inte kommer att fungera)",
-            "title": "Antifusk trasigt/nekat",
-            "install_anyway": "Ja (Jag förstår att flerspelarfunktioner inte kommer att fungera)",
-            "multiplayer_message": "Antifuskstödet är trasigt eller nekat. Spelet kan öppnas men flerspelarfunktionerna kommer inte att fungera. Vill du installera det ändå?",
-            "ok": "Ok",
-            "disabled_installation": "Det här spelet använder antifusk-programvara som inte är kompatibelt med ditt operativsystem, eller så har stödet inte aktiverats av spelutvecklarna. Det betyder att flerspelarfunktionerna inte kommer att fungera, och det finns inget du (eller Heroic-teamet) kan göra åt det.<br /><br />För att installera det här spelet och prova det ändå, gå till Inställningar, Avancerat och markera alternativet för att tillåta installation av spel med trasiga eller nekade antifusk-funktioner.<br /><br />Observera att det inte finns någon lösning för detta och du riskerar att bli avstängd i spelet."
+            "title": "Fuskskyddet fungerar inte eller saknar stöd för plattformen",
+            "install_anyway": "Ja, jag förstår att flerspelarläget inte kommer att fungera",
+            "multiplayer_message": "Fuskskyddet fungerar inte eller så har stöd för plattformen nekats. Spelet kan gå att starta, men flerspelarläget kommer inte att fungera. Vill du installera det ändå?",
+            "ok": "OK",
+            "disabled_installation": "Spelets fuskskydd är inte kompatibelt med ditt operativsystem, eller så har spelutvecklarna inte aktiverat stödet. Flerspelarläget kommer därför inte att fungera. Varken du eller Heroic-teamet kan åtgärda det.<br /><br />Om du ändå vill installera och prova spelet går du till Inställningar → Avancerat och tillåter installation av spel där fuskskyddet inte fungerar eller stöd har nekats.<br /><br />Det finns ingen lösning på problemet och du riskerar att bli avstängd från spelet."
         },
-        "flatpak-path-not-writtable": "Fel: Sandlådeåtkomst har inte beviljats till den här sökvägen, dataförlust kommer att inträffa."
+        "flatpak-path-not-writtable": "Fel: Flatpak saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
+        "free": "ledigt",
+        "steam-no-libraries": "Inga Steam-biblioteksmappar hittades – lägg först till en enhet i Steam.",
+        "steam-path": "Installationssökväg (Steam-bibliotek)"
     },
     "label": {
         "game": {
-            "third-party-game": "Tredjeparts-spel stöds ej",
-            "not-installable-game": "Spelet kan INTE installeras"
+            "third-party-game": "Tredjepartsspel stöds inte",
+            "not-installable-game": "Spelet kan inte installeras"
         },
         "playing": {
-            "start": "Starta spelet",
-            "stop": "Avsluta spel",
-            "start_with_logs": "Spela nu (med loggar)"
+            "start": "Spela",
+            "stop": "Spelet körs (stoppa)",
+            "start_with_logs": "Spela med loggning",
+            "start_with_logs_hint": "Startar spelet och sparar en detaljerad logg som du kan använda för att rapportera problem"
         },
         "saves": {
             "syncing": "Synkroniserar sparfiler"
         },
         "launching": "Startar",
         "ubisoft": "Installera Ubisoft Connect",
-        "winetricks": "Installerar Winetricks paket",
+        "winetricks": "Installerar Winetricks-paket",
         "prerequisites": "Installerar krav",
-        "redist": "Installerar Redistributables",
+        "redist": "Installerar redistribuerbara komponenter",
         "steam": {
             "installing": "Installing",
             "pleaseWait": "Var god dröj...",
             "compatibility": "Var medveten om att alla spel inte fungerar, även om de fungerar kanske de inte fungerar som förväntat.",
             "abort": "Avbryt installation",
             "installation": "Avbryt installationen"
-        }
+        },
+        "releaseDate": "Utgivningsdatum",
+        "steam-family-share": "Steam Family Sharing"
     },
     "launch": {
-        "options": "Startalternativ..."
+        "options": "Startalternativ...",
+        "default": "Standard"
     },
     "not_logged_in": {
-        "epic": "Du är ej inloggad med Epic-konto i Heroic. Använd inte Butiksidan för att logga in, klicka denna knapp istället:",
-        "gog": "Du är ej inloggad med GOG-konto i Heroic. Använd inte Butiksidan för att logga in, klicka denna knapp istället:",
+        "epic": "Du är inte inloggad med ett Epic-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
+        "gog": "Du är inte inloggad med ett GOG-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
         "login": "Logga in",
-        "title": "Du är ej inloggad!",
-        "amazon": "Du är ej inloggad med Epic-konto i Heroic. Använd inte Butiksidan för att logga in, klicka denna knapp istället:",
-        "zoom": "Du är ej inloggad med GOG-konto i Heroic. Använd inte Butiksidan för att logga in, klicka denna knapp istället:"
+        "title": "Du är inte inloggad",
+        "amazon": "Du är inte inloggad med ett Amazon-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
+        "zoom": "Du är inte inloggad med ett Zoom-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:"
     },
-    "report_problem": "Rapportera problem med spelet",
+    "report_problem": "Rapportera ett problem med att köra spelet",
     "sdl": {
-        "title": "Ange komponenter att installera"
+        "title": "Välj vilka komponenter som ska installeras"
     },
     "setting": {
-        "winecrossoverbottle": "CrossOver prefix",
-        "show-wine-settings": "Visa Wine inställningar",
-        "warn-use-shared-wine-config": "Använd bara det här alternativet om du vet vad du gör.<br/>Att dela samma prefix för flera spel kan skapa problem om deras beroenden är inkompatibla.",
-        "use-shared-wine-config": "Använd delat Wine prefix"
+        "winecrossoverbottle": "CrossOver-flaska",
+        "show-wine-settings": "Visa Wine-inställningar",
+        "warn-use-shared-wine-config": "Använd bara det här alternativet om du vet vad du gör.<br />Om flera spel delar Wine-prefix kan det uppstå problem när spelen kräver komponenter som inte är kompatibla med varandra.",
+        "use-shared-wine-config": "Använd delat Wine-prefix"
     },
     "sideload": {
         "field": {
             "title": "Titel"
         },
         "info": {
-            "exe": "Välj EXE-fil",
+            "exe": "Välj körbar fil",
             "image": "Applikationens bild",
-            "title": "Spel/Applikation titel",
-            "broser": "Webbläsar-URL",
-            "useragent": "Anpassad User Agent",
-            "fullscreen": "Starta helskärm (F11 för att avsluta)"
+            "title": "Spel-/programtitel",
+            "broser": "Webbadress",
+            "useragent": "Anpassad användaragent",
+            "fullscreen": "Starta i helskärmsläge (tryck på F11 för att lämna helskärmsläget)",
+            "image-hint": "Kvadratisk bild (klicka på bilden för att söka på SteamGridDB)",
+            "cover-hint": "Omslagsbild eller bannerbild (klicka på bilden för att söka på SteamGridDB)"
         },
         "placeholder": {
-            "image": "Klistra in en URL till en bild eller välj en från din dator",
-            "title": "Lägg till Spel/Applikation titel",
+            "image": "Klistra in en bildadress eller välj en bild från datorn",
+            "title": "Ange en titel för spelet/programmet",
             "url": "Klistra in spelets URL här",
-            "useragent": "Skriv en anpassad user agent här som ska användas i den här webbläsarappen/spelet"
+            "useragent": "Ange vilken användaragent som ska användas för det här webbaserade programmet eller spelet"
         },
         "import-hint": {
-            "title": "Viktigt! Vill du lägga till ett spel från Epic/GOG/Amazon? Klicka här!",
-            "content": "Använd INTE den här funktionen för detta.<br />Istället <3>loggar du in på</3> butiken, letar efter spelet i ditt bibliotek, öppnar installationsdialogrutan och klickar på &quot;Importera spel&quot; knappen"
+            "title": "Viktigt! Lägger du till ett spel från Epic, GOG eller Amazon?",
+            "content": "Använd inte den här funktionen för det.<br /><3>Logga in</3> i butiken, leta upp spelet i ditt bibliotek, öppna installationsdialogen och klicka på &quot;Importera spel&quot;."
+        },
+        "images": {
+            "summary": "Bilder"
+        },
+        "step": {
+            "compat": "Kompatibilitet",
+            "finish": "Klar",
+            "images": "Bilder",
+            "install": "Installation"
         }
     },
     "specs": {
-        "minimum": "Minimum",
-        "recommended": "Rekommenderade"
+        "minimum": "Minimikrav",
+        "recommended": "Rekommenderade krav",
+        "notes": "Anteckningar",
+        "other": "Övrigt"
     },
     "status": {
         "clickToUpdate": "Klicka för att uppdatera",
-        "gameNotAvailable": "Spel ej tillgängligt",
+        "gameNotAvailable": "Spelet är inte tillgängligt",
         "hasUpdates": "Ny version tillgänglig!",
         "installed": "Installerad",
         "installing": "Installerar",
-        "moving": "Flyttar installationen, vänligen vänta",
-        "notinstalled": "Detta spelet är inte installerat",
-        "notSupported": "Stöds ej",
-        "notSupportedGame": "Stöds ej",
-        "processing": "Hanterar filer, vänligen vänta",
-        "queued": "Väntar i kö",
-        "reparing": "Reparerar spelet, vänligen vänta",
-        "this-game-uses-third-party": "Spelet använder tredjeparts-launcher och stöds ej i nuläget",
-        "totalDownloaded": "Totalt Nerladdat",
+        "moving": "Flyttar installationen. Vänta …",
+        "notinstalled": "Spelet är inte installerat",
+        "notSupported": "Stöds inte",
+        "notSupportedGame": "Stöds inte",
+        "processing": "Bearbetar filer. Vänta …",
+        "queued": "I kö",
+        "reparing": "Reparerar spelet. Vänta …",
+        "this-game-uses-third-party": "Spelet använder ett tredjepartsstartprogram och stöds inte ännu",
+        "totalDownloaded": "Totalt hämtat",
         "uninstalling": "Avinstallerar",
-        "updating": "Updaterar spelet",
+        "updating": "Uppdaterar spelet",
         "playing": "Spelar",
-        "moving-files": "Flyttar fil '{{file}}': {{percent}}%",
+        "moving-files": "Flyttar filen ”{{file}}”: {{percent}} %",
         "syncingSaves": "Synkroniserar sparfiler",
         "launching": "Startar",
         "ubisoft": "Installerar Ubisoft",
-        "downloading": "Nerladdning",
-        "extracting": "Extrahera",
-        "gog-goodie": "Det här spelet verkar inte gå att installera. Kontrollera nedladdningsbart innehåll på https://gog.com/account",
-        "goodie": "Ej installationsbar",
+        "downloading": "Hämtar",
+        "extracting": "Packar upp",
+        "gog-goodie": "Det här spelet verkar inte gå att installera. Se vilket innehåll du kan hämta på https://gog.com/account",
+        "goodie": "Kan inte installeras",
         "prerequisites": "Installerar krav",
-        "winetricks": "Verkställer Winetricks fixar",
-        "redist": "Installerar Redistributables ({{redist}})",
+        "winetricks": "Tillämpar Winetricks-korrigeringar",
+        "redist": "Installerar redistribuerbara komponenter ({{redist}})",
         "importing": "Importerar"
     },
     "submenu": {
         "addShortcut": "Skapa genväg",
         "addToSteam": "Lägg till i Steam",
         "change": "Ändra installationssökväg",
-        "disableEosOverlay": "Deaktivera EOS Overlay",
-        "enableEosOverlay": "Aktivera EOS Overlay",
+        "disableEosOverlay": "Inaktivera EOS-överlägget",
+        "enableEosOverlay": "Aktivera EOS-överlägget",
         "move": "Flytta spelet",
-        "protondb": "Kontrollera kompatibilitet",
+        "protondb": "Kontrollera kompatibiliteten",
         "removeFromSteam": "Ta bort från Steam",
         "removeShortcut": "Ta bort genvägar",
         "settings": "Inställningar",
@@ -289,12 +353,14 @@
         "verify": "Verifiera och reparera",
         "extraInfo": "Ytterligare information",
         "logs": "Loggar",
-        "categories": "Kategorier"
+        "categories": "Kategorier",
+        "more": "Mer",
+        "options": "Alternativ"
     },
     "help": {
-        "cloud_save_unsupported": "Spelet stöder inte sparfiler i molnlagring. Denna information tillhandahålls av spelutvecklarna. Vissa spel implementerar sitt eget molnsparsystem",
+        "cloud_save_unsupported": "Spelet stöder inte sparfiler i molnet enligt spelutvecklarna. Vissa spel har ett eget system för att spara i molnet.",
         "content": {
-            "gamePage": "Visa alla speldetaljer och åtgärder. Använd menyn med tre punkter för fler alternativ."
+            "gamePage": "Här visas information om spelet och vad du kan göra med det. Öppna menyn med tre punkter för fler alternativ."
         },
         "title": {
             "gamePage": "Spelsida"
@@ -302,26 +368,64 @@
     },
     "modifyInstall": {
         "redMod": {
-            "collapsible": "REDmod Integration",
+            "collapsible": "REDmod-integrering",
             "enable": "Aktivera moddar"
         },
-        "dlcsCollapsible": "DLC",
+        "dlcsCollapsible": "Speltillägg",
         "versionCollapsable": "Spelversion",
-        "nodlcs": "Ingen DLC tillgänglig"
+        "nodlcs": "Inga speltillägg är tillgängliga"
     },
     "third-party-managed": {
-        "header": "Detta spel hanteras av ett tredjeparts program",
-        "notice1": "Detta spel hanteras av tredjeparts programmet: \"{{application_name}}\"",
-        "notice2": "Efter att ha klickat på Installera kommer Heroic att köra programmet för att slutföra installationsprocessen"
+        "header": "Det här spelet hanteras av ett tredjepartsprogram",
+        "notice1": "Det här spelet hanteras av tredjepartsprogrammet ”{{application_name}}”",
+        "notice2": "När du klickar på Installera startar Heroic programmet för att slutföra installationen"
     },
     "Open": "Öppna",
     "queue": {
         "label": {
             "canceled": "Avbruten",
-            "remove": "Ta bort från nedladdningar",
-            "resume": "Återuppta nedladdning",
-            "pause": "Pausa nedladdning"
+            "remove": "Ta bort från hämtningar",
+            "resume": "Återuppta hämtningen",
+            "pause": "Pausa hämtningen"
         }
     },
-    "wikiLink": "Viktig information om det här spelet, läs detta:<1>Öppna sida</1>"
+    "wikiLink": "Viktig information om spelet:&nbsp;<1>Öppna sidan</1>",
+    "open-saves-folder": "Öppna mappen med sparfiler",
+    "edit-game": {
+        "advanced": "Avancerat",
+        "placeholder": {
+            "image": "Klistra in en bildadress"
+        },
+        "title": "Redigera spelet",
+        "sgdb": {
+            "no-key-link": "Inställningar → Avancerat",
+            "no-key-prefix": "För att kunna söka efter omslagsbilder på SteamGridDB behöver du lägga till en API-nyckel under"
+        },
+        "square": "Kvadratisk bild",
+        "info": {
+            "cover": "Omslagsbild",
+            "square": "Kvadratisk bild"
+        },
+        "reset": "Återställ till standard",
+        "cover": "Omslagsbild"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Om mappen har installerats med itch.io-appen importeras hela spelet med stöd för uppdateringar. För andra mappar kan Heroic inte söka efter uppdateringar. Spelfilerna finns då kvar om du avinstallerar spelet."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "prestationer",
+            "dlc": "speltillägg",
+            "installInfo": "information om hämtningens storlek",
+            "launchOptions": "startalternativ",
+            "storeInfo": "butiksinformation"
+        },
+        "loggedOut": {
+            "failed": "Det gick inte att hämta {{data}}.",
+            "message": "Onlinefunktioner kanske inte fungerar.",
+            "title": "Steam-kontot är inte inloggat i Heroic"
+        }
+    }
 }

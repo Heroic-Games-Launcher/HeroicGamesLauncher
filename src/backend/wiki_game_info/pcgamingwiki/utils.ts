@@ -1,4 +1,5 @@
 import {
+  coverRegEx,
   direct3DVersionsRegEx,
   genresRegEx,
   howLongToBeatIDRegEx,
@@ -12,10 +13,23 @@ import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
 import { axiosClient } from 'backend/utils'
 
+type PCGamingWikiResult =
+  | { status: 'found'; info: PCGamingWikiInfo }
+  | { status: 'notFound' }
+  | { status: 'failed' }
+
 export async function getInfoFromPCGamingWiki(
   title: string,
   gogID?: string
 ): Promise<PCGamingWikiInfo | null> {
+  const result = await fetchPCGamingWikiInfo(title, gogID)
+  return result.status === 'found' ? result.info : null
+}
+
+export async function fetchPCGamingWikiInfo(
+  title: string,
+  gogID?: string
+): Promise<PCGamingWikiResult> {
   try {
     // pcgamingwiki does not like "-" and mostly replaces it with ":"
     title = title.replace(' -', ':')
@@ -25,13 +39,13 @@ export async function getInfoFromPCGamingWiki(
     const id = await getPageID(title, gogID)
 
     if (!id) {
-      return null
+      return { status: 'notFound' }
     }
 
     const wikitext = await getWikiText(id)
 
     if (!wikitext) {
-      return null
+      return { status: 'notFound' }
     }
     const metacritic = getGameScore(wikitext, metacriticRegEx)
     const opencritic = getGameScore(wikitext, opencriticRegEx)
@@ -43,22 +57,29 @@ export async function getInfoFromPCGamingWiki(
 
     const releaseDates = getReleaseDates(wikitext)
 
+    const coverFile = wikitext.match(coverRegEx)?.[1]?.trim()
+    const cover = coverFile ? await getImageUrl(coverFile) : undefined
+
     return {
-      steamID,
-      howLongToBeatID,
-      metacritic,
-      opencritic,
-      igdb,
-      direct3DVersions: direct3DVersions.replaceAll(' ', '').split(','),
-      genres: genres.replaceAll(' ', '').split(','),
-      releaseDate: releaseDates
+      status: 'found',
+      info: {
+        steamID,
+        howLongToBeatID,
+        metacritic,
+        opencritic,
+        igdb,
+        direct3DVersions: direct3DVersions.replaceAll(' ', '').split(','),
+        genres: genres.replaceAll(' ', '').split(','),
+        releaseDate: releaseDates,
+        cover
+      }
     }
   } catch (error) {
     logError(
       [`Was not able to get PCGamingWiki data for ${title}`, error],
       LogPrefix.ExtraGameInfo
     )
-    return null
+    return { status: 'failed' }
   }
 }
 
@@ -91,7 +112,28 @@ async function getPageID(title: string, id?: string): Promise<string | null> {
     )}&format=json`
   )
 
-  return data.query.search[0]?.pageid
+  const results: Array<{ pageid: string; title?: string }> = data.query.search
+  const exactMatch = results.find(
+    (result) => result.title?.toLowerCase() === title.toLowerCase()
+  )
+
+  return (exactMatch ?? results[0])?.pageid
+}
+
+async function getImageUrl(fileName: string): Promise<string | undefined> {
+  try {
+    const { data } = await axiosClient.get(
+      `https://www.pcgamingwiki.com/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(
+        `File:${fileName}`
+      )}`
+    )
+    const pages = data?.query?.pages
+    if (!pages) return undefined
+    const page = pages[Object.keys(pages)[0]]
+    return page?.imageinfo?.[0]?.url ?? undefined
+  } catch {
+    return undefined
+  }
 }
 
 async function getWikiText(id: string): Promise<string | null> {

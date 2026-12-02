@@ -10,7 +10,8 @@
         "move": {
             "message": "Môže to trvať dlho, ste si istý?",
             "path": "Vyberte si, kam sa chcete presunúť",
-            "title": "Presunúť Inštaláciu Hry"
+            "title": "Presunúť Inštaláciu Hry",
+            "steamMessage": ""
         },
         "no": "NIE",
         "repair": {
@@ -21,7 +22,8 @@
             "title": "Vybrať EXE na Spustenie"
         },
         "select": {
-            "button": "Vybrať"
+            "button": "Vybrať",
+            "image": "Vyberte obrázok"
         },
         "sideload": {
             "exe": "Vyberte Spustiteľný Súbor"
@@ -47,7 +49,24 @@
         },
         "wineprefix": "Vyberte Priečinok WinePrefix",
         "yes": "ÁNO",
-        "close": "Zatvoriť"
+        "close": "Zatvoriť",
+        "warning": {
+            "title": "Warning"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "Táto hra nemusí fungovať správne bez internetového pripojenia. Prajete si pokračovať?",
+            "playAnyway": "Aj tak hrať",
+            "title": "Pozor, ste offline"
+        },
+        "selectLaunchOption": {
+            "title": "",
+            "body": ""
+        },
+        "sync": {
+            "force_download_warning": "",
+            "force_upload_warning": ""
+        }
     },
     "button": {
         "add_to_favourites": "Pridať do obľúbených",
@@ -74,7 +93,16 @@
         "uninstall": "Odinštalovať",
         "update": "Aktualizovať",
         "details": "Podrobnosti",
-        "changelog": "Zobraziť Changelog"
+        "changelog": "Zobraziť Changelog",
+        "browse_wine_prefix": "",
+        "play": "",
+        "browse_files": "",
+        "edit-game": "Upraviť nastavenie App/Game",
+        "favourite": "Pridať do obľúbených",
+        "unfavourite": "Odstrániť z obľúbených",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Back"
     },
     "cloud_save_unsupported": "Nepodporované",
     "disabled": "Zakázané",
@@ -109,7 +137,13 @@
         "changelogFor": "Zoznam zmien pre {{gameTitle}}",
         "modify": "Zmeniť Inštaláciu",
         "extra_info": "Extra Informácie",
-        "install_info": "Informácie o inštalácii"
+        "install_info": "Informácie o inštalácii",
+        "achievements": "",
+        "details": "Game details",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "About"
     },
     "gamecard": {
         "moving": "Presúvanie",
@@ -139,7 +173,21 @@
         "installedInfo": "Informácie o Inštalácii",
         "protondb-compatibility-info": "Úroveň kompatibility Proton",
         "steamdeck-compatibility-info": "Kompatibilita so Steam Deck",
-        "third-party-app": "Správca z Tretej Strany"
+        "third-party-app": "Správca z Tretej Strany",
+        "steamdeck": {
+            "unsupported": "Nepodporované",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Uložisko k dispozícii",
@@ -157,7 +205,10 @@
             "cancel": "Nie",
             "title": "Anticheat Nefunguje/Nepovolený"
         },
-        "flatpak-path-not-writtable": "Chyba: Tejto ceste nebol udelený prístup do Sandboxu, dôjde k strate údajov."
+        "flatpak-path-not-writtable": "Chyba: Tejto ceste nebol udelený prístup do Sandboxu, dôjde k strate údajov.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -166,7 +217,9 @@
         },
         "playing": {
             "start": "Hrať teraz",
-            "stop": "Hráš (Stop)"
+            "stop": "Hráš (Stop)",
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Synchronizácia uloženia"
@@ -179,10 +232,13 @@
             "installing": "Inštaluje sa",
             "pleaseWait": "Please wait...",
             "installation": "Zastaviť inštaláciu"
-        }
+        },
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Možnosti spustenia..."
+        "options": "Možnosti spustenia...",
+        "default": ""
     },
     "not_logged_in": {
         "epic": "Nie ste prihlásený s účtom Epic v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
@@ -199,7 +255,8 @@
     "setting": {
         "winecrossoverbottle": "Fľaša CrossOver",
         "show-wine-settings": "Zobraziť nastavenia Winu",
-        "warn-use-shared-wine-config": "Túto možnosť použite iba vtedy, ak viete, čo robíte.<br/>Zdieľanie rovnakého prefixu pre viacero hier môže spôsobiť problémy, ak sú ich závislosti nekompatibilné."
+        "warn-use-shared-wine-config": "Túto možnosť použite iba vtedy, ak viete, čo robíte.<br/>Zdieľanie rovnakého prefixu pre viacero hier môže spôsobiť problémy, ak sú ich závislosti nekompatibilné.",
+        "use-shared-wine-config": ""
     },
     "sideload": {
         "field": {
@@ -211,7 +268,9 @@
             "title": "Game/App Názov",
             "broser": "Adresa URL prehliadača",
             "fullscreen": "Spustiť na celú obrazovku (ukončiť z F11)",
-            "useragent": "Vlastný Useragent"
+            "useragent": "Vlastný Useragent",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Sem prilepte adresu URL obrázka",
@@ -222,11 +281,21 @@
         "import-hint": {
             "title": "Dôležité! Pridáte hru z Epic/GOG/Amazon? Kliknite tu!",
             "content": "Nepoužívajte túto funkciu.<br />Namiesto, <3>log do</3> obchod, hľadať hru vo vašej knižnici, otvorte inštalačný dialóg a kliknite na \"Import Game \" tlačidlo"
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "Skontrolujte kompatibilitu",
+            "finish": "Dokončiť",
+            "install": "Zastaviť inštaláciu"
         }
     },
     "specs": {
         "minimum": "Minimum",
-        "recommended": "Odporúčané"
+        "recommended": "Odporúčané",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "Kliknutím aktualizujte",
@@ -255,7 +324,8 @@
         "gog-goodie": "Zdá sa, že túto hru nie je možné nainštalovať. Skontrolujte obsah na stiahnutie na https://gog.com/account",
         "goodie": "Nedá sa nainštalovať",
         "redist": "Inštalujem Redistributables ({{redist}})",
-        "winetricks": "Aplikujem opravy Winetricks"
+        "winetricks": "Aplikujem opravy Winetricks",
+        "importing": ""
     },
     "submenu": {
         "addShortcut": "Pridať skratku",
@@ -269,10 +339,12 @@
         "removeShortcut": "Odstrániť skratky",
         "settings": "Nastavenia",
         "store": "Stránka Obchodu",
-        "verify": "Overiť a opraviť",
+        "verify": "Overiť a opraviť súbory",
         "extraInfo": "Ďalšie informácie",
         "logs": "Denníky",
-        "categories": "Kategórie"
+        "categories": "Kategórie",
+        "more": "",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "Táto hra nepodporuje ukladanie do cloudu. Tieto informácie poskytujú vývojári hry. Niektoré hry implementujú svoj vlastný systém ukladania do cloudu",
@@ -300,7 +372,49 @@
     "queue": {
         "label": {
             "canceled": "Canceled",
-            "remove": "Remove from Downloads"
+            "remove": "Remove from Downloads",
+            "resume": "",
+            "pause": ""
+        }
+    },
+    "open-saves-folder": "",
+    "Open": "",
+    "wikiLink": "",
+    "edit-game": {
+        "advanced": "Advanced",
+        "placeholder": {
+            "image": "Sem prilepte adresu URL obrázka"
+        },
+        "title": "Upraviť nastavenie App/Game",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLC",
+            "installInfo": "Veľkosť na stiahnutie",
+            "launchOptions": "Možnosti spustenia...",
+            "storeInfo": "Informácie o Systéme",
+            "achievements": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
         }
     }
 }

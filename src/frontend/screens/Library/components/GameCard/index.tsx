@@ -1,57 +1,68 @@
 import './index.css'
 
-import { useContext, CSSProperties, useMemo, useState, useEffect } from 'react'
+import {
+  useContext,
+  CSSProperties,
+  useMemo,
+  useRef,
+  useState,
+  useEffect
+} from 'react'
 
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faRepeat, faBan } from '@fortawesome/free-solid-svg-icons'
-
-import DownIcon from 'frontend/assets/down-icon.svg?react'
 import { FavouriteGame, GameInfo, HiddenGame, Runner } from 'common/types'
 import { Link, useNavigate } from 'react-router-dom'
-import PlayIcon from 'frontend/assets/play-icon.svg?react'
-import SettingsIcon from 'frontend/assets/settings_icon_alt.svg?react'
-import StopIcon from 'frontend/assets/stop-icon.svg?react'
-import StopIconAlt from 'frontend/assets/stop-icon-alt.svg?react'
+import {
+  ArrowUpCircle,
+  Download,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  FileText,
+  Heart,
+  HeartOff,
+  List,
+  ListX,
+  MoreVertical,
+  Pencil,
+  Play,
+  Settings,
+  Trash2,
+  Users,
+  X
+} from 'lucide-react'
 import {
   getGameInfo,
   getProgress,
   getStoreName,
-  install,
-  launch,
   sendKill
 } from 'frontend/helpers'
+import { install, launch, updateGame } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { updateGame } from 'frontend/helpers/library'
-import { CachedImage, SvgButton } from 'frontend/components/UI'
+import {
+  Badge,
+  CachedImage,
+  GameActionButton,
+  Icon,
+  StoreBadge,
+  SvgButton,
+  Tooltip
+} from 'frontend/components/UI'
 import ContextMenu, { Item } from '../ContextMenu'
 import { hasProgress } from 'frontend/hooks/hasProgress'
-import RemoveCircleIcon from '@mui/icons-material/RemoveCircle'
 
 import classNames from 'classnames'
-import StoreLogos from 'frontend/components/UI/StoreLogos'
+import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { getCardStatus, getImageFormatting } from './constants'
 import { hasStatus } from 'frontend/hooks/hasStatus'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import {
-  Cancel,
-  DeleteForever,
-  Description,
-  Download,
-  Favorite,
-  FavoriteBorder,
-  List,
-  OpenInNew,
-  PlayArrow,
-  PlaylistRemove,
-  Settings,
-  Upgrade,
-  Visibility,
-  VisibilityOff
-} from '@mui/icons-material'
+import EditGameDialog from 'frontend/components/UI/EditGameDialog'
+import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Card {
   buttonClick: () => void
@@ -64,6 +75,8 @@ interface Card {
 }
 
 const storage: Storage = window.localStorage
+
+const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
 
 const GameCard = ({
   hasUpdate,
@@ -95,6 +108,11 @@ const GameCard = ({
   const [gameInfo, setGameInfo] = useState<GameInfo>(gameInfoFromProps)
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [isLaunching, setIsLaunching] = useState(false)
+  // A cover fetched from the store API to replace a missing/unreachable Steam
+  // library image (see handleCoverError).
+  const [steamCover, setSteamCover] = useState<string>()
+  const triedSteamCover = useRef(false)
+  const coverErrorCount = useRef(0)
 
   const { t } = useTranslation('gamepage')
   const { t: t2 } = useTranslation()
@@ -118,23 +136,54 @@ const GameCard = ({
   const { layout } = useContext(LibraryContext)
 
   const {
-    title,
-    art_cover,
-    art_square: cover,
     art_logo: logo = undefined,
     app_name: appName,
     runner,
     is_installed: isInstalled,
     install: gameInstallInfo
   } = { ...gameInfoFromProps }
+  const title = gameInfoFromProps.overrides?.title || gameInfoFromProps.title
+  const art_cover =
+    gameInfoFromProps.overrides?.art_cover || gameInfoFromProps.art_cover
+  const cover =
+    gameInfoFromProps.overrides?.art_square || gameInfoFromProps.art_square
+
+  // Steam's library_600x900 portrait is often missing
+  // only after its real CDN URL fails fetch a wiki portrait.
+  const handleCoverError = (): void => {
+    if (runner !== 'steam' || triedSteamCover.current) return
+    coverErrorCount.current += 1
+    if (coverErrorCount.current < 2) return
+    triedSteamCover.current = true
+    if (cover?.startsWith('http')) {
+      void window.api.removeImageFromCache(cover)
+    }
+    window.api
+      .getWikiGameInfo(gameInfo.title, appName, runner)
+      .then((info) => {
+        // No art anywhere: Heroic's card
+        setSteamCover(info?.pcgamingwiki?.cover || fallBackImage)
+      })
+      .catch(() => setSteamCover(fallBackImage))
+  }
+
+  // No art anywhere: Heroic's card
+  const handleCoverGone = (): void => {
+    if (runner === 'steam' && steamCover !== fallBackImage) {
+      setSteamCover(fallBackImage)
+    }
+  }
 
   const isInstallable =
     gameInfo.installable === undefined || gameInfo.installable // If it's undefined we assume it's installable
 
   const [progress, previousProgress] = hasProgress(appName, runner)
-  const { install_size: size = '0' } = {
-    ...gameInstallInfo
-  }
+  const units = useDisplayUnits((state) => state.units)
+  const installSizeBytes = gameInstallInfo?.install_size_bytes
+  const size =
+    installSizeBytes !== undefined
+      ? formatSize(installSizeBytes, units)
+      : (gameInstallInfo?.install_size ?? '0')
 
   const { status, folder, label } = hasStatus(gameInfo, size)
 
@@ -167,7 +216,7 @@ const GameCard = ({
     notAvailable,
     isUpdating,
     haveStatus
-  } = getCardStatus(status, isInstalled, layout)
+  } = getCardStatus(status)
 
   const installingGrayscale = isInstalling
     ? `${125 - getProgress(progress)}%`
@@ -180,67 +229,68 @@ const GameCard = ({
   const renderIcon = () => {
     if (!isInstallable) {
       return (
-        <FontAwesomeIcon
-          title={t(
+        <GameActionButton
+          iconOnly={grid}
+          action="unavailable"
+          label={t(
             'label.game.not-installable-game',
             'Game is NOT Installable'
           )}
-          className="downIcon"
-          icon={faBan}
         />
       )
     }
 
     if (notSupportedGame) {
       return (
-        <FontAwesomeIcon
-          title={t(
+        <GameActionButton
+          iconOnly={grid}
+          action="unavailable"
+          label={t(
             'label.game.third-party-game',
             'Third-Party Game NOT Supported'
           )}
-          className="downIcon"
-          icon={faBan}
         />
       )
     }
     if (isUninstalling) {
       return (
-        <button className="svg-button iconDisabled">
-          <svg />
-        </button>
+        <GameActionButton
+          action="busy"
+          iconOnly={grid}
+          label={t('status.uninstalling')}
+        />
       )
     }
     if (isQueued) {
       return (
-        <SvgButton
-          title={t('button.queue.remove', 'Remove from Queue')}
-          className="queueIcon"
+        <GameActionButton
+          iconOnly={grid}
+          action="queue"
+          label={t('button.queue.remove', 'Remove from Queue')}
           onClick={() => handleRemoveFromQueue()}
-        >
-          <RemoveCircleIcon />
-        </SvgButton>
+        />
       )
     }
     if (isPlaying) {
       return (
-        <SvgButton
-          className="cancelIcon"
-          onClick={async () => handlePlay(runner)}
+        <GameActionButton
+          iconOnly={grid}
+          action="stop"
+          label={t('label.playing.stop')}
           title={`${t('label.playing.stop')} (${title})`}
-        >
-          <StopIconAlt />
-        </SvgButton>
+          onClick={() => handlePlay(runner)}
+        />
       )
     }
     if (isInstalling || isQueued) {
       return (
-        <SvgButton
-          className="cancelIcon"
-          onClick={async () => handlePlay(runner)}
+        <GameActionButton
+          iconOnly={grid}
+          action="cancel"
+          label={t('button.cancel')}
           title={`${t('button.cancel')} (${title})`}
-        >
-          <StopIcon />
-        </SvgButton>
+          onClick={() => handlePlay(runner)}
+        />
       )
     }
     if (isInstalled) {
@@ -248,26 +298,26 @@ const GameCard = ({
         isLaunching ||
         ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status!)
       return (
-        <SvgButton
-          className={!notAvailable ? 'playIcon' : 'notAvailableIcon'}
-          onClick={async () => handlePlay(runner)}
+        <GameActionButton
+          iconOnly={grid}
+          action={notAvailable ? 'unavailable' : 'play'}
+          label={t('button.play', 'Play')}
           title={`${t('label.playing.start')} (${title})`}
           disabled={disabled}
-        >
-          {justPlayed ? <span>{t('button.play', 'PLAY')}</span> : <PlayIcon />}
-        </SvgButton>
-      )
-    } else {
-      return (
-        <SvgButton
-          className="downIcon"
-          onClick={() => buttonClick()}
-          title={`${t('button.install')} (${title})`}
-        >
-          <DownIcon />
-        </SvgButton>
+          onClick={() => handlePlay(runner)}
+        />
       )
     }
+    return (
+      <GameActionButton
+        iconOnly={grid}
+        action="install"
+        variant={grid ? undefined : 'ghost'}
+        label={t('button.install')}
+        title={`${t('button.install')} (${title})`}
+        onClick={() => buttonClick()}
+      />
+    )
   }
 
   const isHiddenGame = useMemo(() => {
@@ -286,48 +336,68 @@ const GameCard = ({
     setShowUninstallModal(true)
   }
 
+  const isSideloaded = runner === 'sideload'
+
+  const handleEdit = () => {
+    if (isSideloaded) {
+      openInstallGameModal({ appName, runner, gameInfo })
+      return
+    }
+
+    showDialogModal({
+      showDialog: true,
+      title: t('edit-game.title', 'Edit Game'),
+      message: (
+        <EditGameDialog
+          gameInfo={gameInfo}
+          backdropClick={() => showDialogModal({ showDialog: false })}
+        />
+      )
+    })
+  }
+
   const items: Item[] = [
     {
       // remove from install queue
       label: t('button.queue.remove'),
       onclick: () => handleRemoveFromQueue(),
       show: isQueued && !isInstalling,
-      icon: <Cancel />
+      icon: <Icon glyph={X} size="md" />
     },
     {
       // stop if running
       label: t('label.playing.stop'),
       onclick: async () => handlePlay(runner),
       show: isPlaying,
-      icon: <Cancel />
+      icon: <Icon glyph={X} size="md" />
     },
     {
       // launch game
       label: t('label.playing.start'),
       onclick: async () => handlePlay(runner),
       show: isInstalled && !isPlaying && !isUpdating && !isQueued,
-      icon: <PlayArrow />
+      icon: <Icon glyph={Play} size="md" />
     },
     {
       // update
       label: t('button.update', 'Update'),
       onclick: async () => handleUpdate(),
       show: hasUpdate && !isUpdating && !isQueued,
-      icon: <Upgrade />
+      icon: <Icon glyph={ArrowUpCircle} size="md" />
     },
     {
       // install
       label: t('button.install'),
       onclick: () => buttonClick(),
       show: !isInstalled && !isQueued && isInstallable,
-      icon: <Download />
+      icon: <Icon glyph={Download} size="md" />
     },
     {
       // cancel installation/update
       label: t('button.cancel'),
       onclick: async () => handlePlay(runner),
       show: isInstalling || isUpdating,
-      icon: <Cancel />
+      icon: <Icon glyph={X} size="md" />
     },
     {
       // open the game page
@@ -335,65 +405,74 @@ const GameCard = ({
       onclick: () =>
         navigate(`/gamepage/${runner}/${appName}`, { state: { gameInfo } }),
       show: true,
-      icon: <OpenInNew />
+      icon: <Icon glyph={ExternalLink} size="md" />
     },
     {
       // settings
       label: t('submenu.settings', 'Settings'),
       onclick: () => openGameSettingsModal(gameInfo),
       show: isInstalled && !isUninstalling && !isBrowserGame,
-      icon: <Settings />
+      icon: <Icon glyph={Settings} size="md" />
     },
     {
       label: t('submenu.logs', 'Logs'),
       onclick: () => openGameLogsModal(gameInfo),
       show: isInstalled && !isUninstalling && !isBrowserGame,
-      icon: <Description />
+      icon: <Icon glyph={FileText} size="md" />
+    },
+    {
+      label: isSideloaded
+        ? t('button.sideload.edit', 'Edit App/Game')
+        : t('edit-game.title', 'Edit Game'),
+      onclick: handleEdit,
+      show: true,
+      icon: <Icon glyph={Pencil} size="md" />
     },
     {
       // hide
       label: t('button.hide_game', 'Hide Game'),
       onclick: () => hiddenGames.add(appName, title),
       show: !isHiddenGame,
-      icon: <VisibilityOff />
+      icon: <Icon glyph={EyeOff} size="md" />
     },
     {
       // unhide
       label: t('button.unhide_game', 'Unhide Game'),
       onclick: () => hiddenGames.remove(appName),
       show: isHiddenGame,
-      icon: <Visibility />
+      icon: <Icon glyph={Eye} size="md" />
     },
     {
       label: t('button.add_to_favourites', 'Add To Favourites'),
       onclick: () => favouriteGames.add(appName, title),
       show: !isFavouriteGame,
-      icon: <Favorite />
+      icon: <Icon glyph={Heart} size="md" />
     },
     {
       label: t('submenu.categories', 'Categories'),
       onclick: () => openGameCategoriesModal(gameInfo),
       show: true,
-      icon: <List />
+      icon: <Icon glyph={List} size="md" />
     },
     {
       label: t('button.remove_from_favourites', 'Remove From Favourites'),
       onclick: () => favouriteGames.remove(appName),
       show: isFavouriteGame,
-      icon: <FavoriteBorder />
+      icon: <Icon glyph={HeartOff} size="md" />
     },
     {
       label: t('button.remove_from_recent', 'Remove From Recent'),
       onclick: async () => window.api.removeRecentGame(appName),
       show: isRecent,
-      icon: <PlaylistRemove />
+      icon: <Icon glyph={ListX} size="md" />
     },
     {
       // uninstall
       label: t('button.uninstall'),
       onclick: onUninstallClick,
       show: isInstalled && !isUpdating && !isPlaying,
-      icon: <DeleteForever />
+      icon: <Icon glyph={Trash2} size="md" />,
+      tone: 'danger'
     }
   ]
 
@@ -422,10 +501,8 @@ const GameCard = ({
     )
   }
 
-  const showSettingsButton = isInstalled && !isUninstalling && !isBrowserGame
-
   return (
-    <div>
+    <div className="gameCardWrapper">
       {showUninstallModal && (
         <UninstallModal
           appName={appName}
@@ -434,13 +511,23 @@ const GameCard = ({
           onClose={() => setShowUninstallModal(false)}
         />
       )}
-      <ContextMenu items={items}>
+      <ContextMenu items={items} className="gameCardMenu">
         <div
           className={wrapperClasses}
           data-app-name={appName}
           data-tour={dataTour}
         >
-          {haveStatus && <span className="gameCardStatus">{label}</span>}
+          {haveStatus && (
+            <Badge
+              variant="success"
+              onOverlay
+              className={classNames('gameCardStatus', {
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+              })}
+            >
+              {label}
+            </Badge>
+          )}
           <Link
             to={`/gamepage/${runner}/${appName}`}
             state={{ gameInfo }}
@@ -448,7 +535,17 @@ const GameCard = ({
               { '--installing-effect': installingGrayscale } as CSSProperties
             }
           >
-            <StoreLogos runner={runner} />
+            <StoreBadge runner={runner} />
+            {gameInfo.isFamilyShare && (
+              <Tooltip
+                content={t('label.steam-family-share', 'Steam Family Sharing')}
+                asChild
+              >
+                <span className="family-share-icon">
+                  <Users />
+                </span>
+              </Tooltip>
+            )}
             {justPlayed ? (
               <CachedImage
                 src={art_cover || fallBackImage}
@@ -457,14 +554,21 @@ const GameCard = ({
               />
             ) : (
               <CachedImage
-                src={getImageFormatting(cover, runner)}
+                src={
+                  grid
+                    ? steamCover || getImageFormatting(cover, runner)
+                    : art_cover || getImageFormatting(cover, runner)
+                }
+                fallback={art_cover}
                 className={imgClasses}
-                alt="cover"
+                alt={title}
+                onError={handleCoverError}
+                onFinalError={handleCoverGone}
               />
             )}
             {(justPlayed || runner !== 'nile') && logo && (
               <CachedImage
-                alt="logo"
+                alt=""
                 src={`${logo}?h=400&resize=1&w=300`}
                 className={logoClasses}
               />
@@ -479,6 +583,8 @@ const GameCard = ({
                 {label}
               </span>
             )}
+          </Link>
+          <div className="gameCardCaption">
             <span
               className={classNames('gameTitle', {
                 active: haveStatus,
@@ -495,29 +601,34 @@ const GameCard = ({
             >
               {getStoreName(runner, t2('Other'))}
             </span>
-          </Link>
+          </div>
+          <CloudSyncStatus gameInfo={gameInfo} className="cloud-sync-icon" />
           <>
             <span className="icons">
               {showUpdateButton && (
-                <SvgButton
-                  className="updateIcon"
+                <GameActionButton
+                  action="update"
+                  label={t('button.update')}
                   title={`${t('button.update')} (${title})`}
-                  onClick={async () => handleUpdate()}
-                >
-                  <FontAwesomeIcon size={'2x'} icon={faRepeat} />
-                </SvgButton>
+                  iconOnly
+                  onClick={() => handleUpdate()}
+                />
               )}
-              {showSettingsButton && (
-                <>
-                  <SvgButton
-                    title={`${t('submenu.settings')} (${title})`}
-                    className="settingsIcon"
-                    onClick={() => openGameSettingsModal(gameInfo)}
-                  >
-                    <SettingsIcon />
-                  </SvgButton>
-                </>
-              )}
+              <SvgButton
+                title={`${t('submenu.settings')} (${title})`}
+                className="settingsIcon"
+                onClick={(event) =>
+                  event.currentTarget.dispatchEvent(
+                    new MouseEvent('contextmenu', {
+                      bubbles: true,
+                      clientX: event.clientX,
+                      clientY: event.clientY
+                    })
+                  )
+                }
+              >
+                <Icon glyph={MoreVertical} strokeWidth={2} />
+              </SvgButton>
               {renderIcon()}
             </span>
           </>

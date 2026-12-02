@@ -10,7 +10,8 @@
         "move": {
             "message": "Isto pode levar bastante tempo, tem a certeza?",
             "path": "Escolher para onde quer mover",
-            "title": "Mover a Instalação do Jogo"
+            "title": "Mover a Instalação do Jogo",
+            "steamMessage": ""
         },
         "no": "NÃO",
         "repair": {
@@ -49,14 +50,31 @@
         "wineprefix": "Selecione a pasta com o prefixo Wine",
         "yes": "SIM",
         "close": "Fechar",
-        "select-install-path": "Selecione o Caminho de Instalação da Steam"
+        "select-install-path": "Selecione o Caminho de Instalação da Steam",
+        "warning": {
+            "title": "Aviso"
+        },
+        "selectLaunchOption": {
+            "body": "Selecione uma opção de execução para este jogo, por favor (pode alterar mais tarde nas definições do jogo):",
+            "title": "Selecione opção de execução ({{seconds}}s)"
+        },
+        "sync": {
+            "force_download_warning": "Os jogos guardados localmente 'saves' vão ser eliminados. Pretende continuar?",
+            "force_upload_warning": "Os jogos guardados na núvem 'saves' vão ser substituídos. Pretende continuar?"
+        },
+        "ok": "Aceitar",
+        "offline_warning": {
+            "message": "Este jogo pode não funcionar corretamente em modo offline. Pretende jogar mesmo assim?",
+            "playAnyway": "Jogar mesmo assim",
+            "title": "Aviso offline"
+        }
     },
     "button": {
         "add_to_favourites": "Adicionar aos Favoritos",
         "cancel": "Pausar/Cancelar",
         "continue": "Continuar a Transferência",
         "finish": "Terminar",
-        "force_update": "Forçar Atualização se Disponível",
+        "force_update": "Forçar a Atualização se Disponível",
         "force-innstall": "Forçar Instalação",
         "hide_game": "Ocultar Jogo",
         "import": "Importar Jogo",
@@ -79,7 +97,17 @@
         "changelog": "Mostrar Registo de Alterações",
         "browse_files": "Pesquisar Ficheiros",
         "browse_wine_prefix": "Pesquisar o Prefixo Wine",
-        "play": "JOGAR"
+        "play": "JOGAR",
+        "edit-game": "Editar Jogo",
+        "favourite": "Adicionar aos Favoritos",
+        "unfavourite": "Remover dos Favoritos",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Atrás",
+        "next": "Próximo",
+        "skip-installer": {
+            "title": "Pular"
+        }
     },
     "cloud_save_unsupported": "Não é suportado",
     "disabled": "Desativado",
@@ -94,7 +122,7 @@
         "getting-install-size": "A receber o tamanho da instalação",
         "installSize": "Tamanho da Instalação",
         "language": "Idioma",
-        "lastPlayed": "Jogado pela Última vez",
+        "lastPlayed": "Jogado pela Última Vez",
         "neverPlayed": "Nunca",
         "platform": "Selecione a Versão da Plataforma para Instalar",
         "requirements": "Requisitos do Sistema",
@@ -114,7 +142,13 @@
         "changelogFor": "Registo de Alterações do {{gameTitle}}",
         "modify": "Modificar a Instalação",
         "extra_info": "Informação extra",
-        "install_info": "Informação da instalação"
+        "install_info": "Informação da instalação",
+        "achievements": "Conquistas",
+        "details": "Detalhes do Jogo",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Sobre"
     },
     "gamecard": {
         "moving": "A mover",
@@ -144,7 +178,21 @@
         "installedInfo": "Informação Instalada",
         "protondb-compatibility-info": "Níveis de Compatibilidade com o Proton",
         "steamdeck-compatibility-info": "Compatibilidade com a SteamDeck",
-        "third-party-app": "Gestor de Terceiros"
+        "third-party-app": "Gestor de Terceiros",
+        "genres": "Géneros",
+        "steamdeck": {
+            "unsupported": "Não é suportado",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Espaço Disponível",
@@ -164,7 +212,10 @@
             "ok": "Ok",
             "disabled_installation": "Este jogo usa um sistema de anti-batota que não é compatível com o seu sistema operativo ou não está ativado para o suportar, pelos criadores do jogo. Isso significa que as funcionalidades de multi-jogador não vão funcionar e não há nada que você (ou a equipa do Heroic) possa fazer em relação a isto. <br /><br />Mesmo assim, se quiser instalar o jogo e verificar se funciona, vá a 'Definições', depois 'Avançado' e selecione a opção para permitir a instalação de jogos com anti-batota danificada ou recusada. <br /><br />Lembre-se que não existe solução para isto, pode correr o risco de ser banido no jogo."
         },
-        "flatpak-path-not-writtable": "Erro: O acesso ao contentor não foi fornecido a este caminho, irá ocorrer a perda de dados."
+        "flatpak-path-not-writtable": "Erro: O acesso ao contentor não foi fornecido a este caminho, irá ocorrer a perda de dados.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -174,7 +225,8 @@
         "playing": {
             "start": "Jogar Agora",
             "stop": "A jogar (Parar)",
-            "start_with_logs": "Jogar Agora (com registo de eventos)"
+            "start_with_logs": "Jogar Agora (com registo de eventos)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Sincronizar Progressos Guardados"
@@ -208,10 +260,13 @@
             "launch": "Iniciar o Steam usando Camada de Compatibilidade do Heroic",
             "specificVersion-pt1": "Isso vai fazer o download de uma versão especifica do Steam",
             "specificVersion-pt2": "archive.org"
-        }
+        },
+        "releaseDate": "Data de Lançamento",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Opções de Arranque..."
+        "options": "Opções de Arranque...",
+        "default": "Padrão"
     },
     "not_logged_in": {
         "epic": "Não tem a sessão iniciada com uma conta da Epic no Heroic. Não use a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:",
@@ -241,7 +296,9 @@
             "title": "Titulo do Jogo/Aplicação",
             "broser": "URL do Browser",
             "useragent": "Agente de Utilizador Personalizado",
-            "fullscreen": "Iniciar em Ecrã Inteiro (F11 para sair)"
+            "fullscreen": "Iniciar em Ecrã Inteiro (F11 para sair)",
+            "cover-hint": "Arte de Capa/Herói (clique na imagem para pesquisar em SteamGridDB)",
+            "image-hint": "Arte quadrada (clique na imagem para pesquisar em SteamGridDB)"
         },
         "placeholder": {
             "image": "Cole um URL de uma Imagem aqui ou selecione a partir do seu computador",
@@ -252,11 +309,22 @@
         "import-hint": {
             "content": "NÃO utilize esta funcionalidade para isso.<br />Em vez disso, <3>inicie sessão</3> na loja, procure o jogo na sua biblioteca, abra a janela de instalação e clique no botão &quot;Importar Jogo&quot;",
             "title": "Importante! Está a adicionar um jogo da Epic/GOG/Amazon? Clique aqui!"
+        },
+        "images": {
+            "summary": "Imagens"
+        },
+        "step": {
+            "compat": "Verificar Compatibilidade",
+            "finish": "Terminar",
+            "images": "Imagens",
+            "install": "Cancelar a Instalação"
         }
     },
     "specs": {
         "minimum": "Mínimo",
-        "recommended": "Recomendado"
+        "recommended": "Recomendado",
+        "notes": "Notas",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Clique para Atualizar",
@@ -303,7 +371,9 @@
         "verify": "Verificar e Reparar",
         "extraInfo": "Informação extra",
         "logs": "Registos de Eventos",
-        "categories": "Categorias"
+        "categories": "Categorias",
+        "more": "",
+        "options": "Opções"
     },
     "help": {
         "cloud_save_unsupported": "Este jogo não suporta a cópia de progressos guardados na nuvem. Esta informação é fornecida pelos programadores do jogo. Alguns jogos implementam o seu próprio sistema de cópia de progressos guardados na nuvem",
@@ -337,5 +407,43 @@
             "pause": "Pausar transferência"
         }
     },
-    "wikiLink": "Informação importante sobre este jogo, leia isto:&nbsp;<1>Abrir pagina</1>"
+    "wikiLink": "Informação importante sobre este jogo, leia isto:&nbsp;<1>Abrir pagina</1>",
+    "open-saves-folder": "Abrir pasta de jogos guardados",
+    "edit-game": {
+        "advanced": "Avançado",
+        "placeholder": {
+            "image": "Colar link para imagem"
+        },
+        "reset": "Restaurar predefinições",
+        "sgdb": {
+            "no-key-link": "Definições → Avançadas",
+            "no-key-prefix": "Para procurar capas em SteamGridDB, adicione uma chave API em"
+        },
+        "title": "Editar Jogo",
+        "cover": "Arte da Capa",
+        "info": {
+            "cover": "Imagen da Capa",
+            "square": "Imagem quadrada"
+        },
+        "square": "Arte quadrada"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Conquistas",
+            "dlc": "DLC (Conteúdos Descarregáveis)",
+            "installInfo": "Tamanho do Descarregamento",
+            "launchOptions": "Opções de execução",
+            "storeInfo": "Informações do Sistema"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

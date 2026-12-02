@@ -1,19 +1,6 @@
-.errorDialog {
-  max-width: min(700px, 85vw);
-  width: 100%;
-}
-
-.errorDialog .Dialog__content {
-  width: 100%;
-}
-
-.errorDialog .Dialog__headerTitle {
-  color: red;
-}
-
 .errorDialog.error-box {
   background-color: #1e1e1e;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   padding-block: 4px;
   padding-inline: 6px;
   height: 25em;
@@ -23,5 +10,5 @@
 
 .errorDialog.contentHeader {
   margin-bottom: 10px;
-  color: red;
+  color: var(--status-danger);
 }

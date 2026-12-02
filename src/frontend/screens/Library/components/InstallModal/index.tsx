@@ -1,7 +1,7 @@
 import { faApple, faLinux, faWindows } from '@fortawesome/free-brands-svg-icons'
 import { IconDefinition, faGlobe } from '@fortawesome/free-solid-svg-icons'
 
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -10,14 +10,15 @@ import {
   Runner,
   WineInstallation
 } from 'common/types'
-import { Dialog } from 'frontend/components/UI/Dialog'
+import { Modal } from 'frontend/components/UI/Modal'
 
 import './index.scss'
 
 import DownloadDialog from './DownloadDialog'
+import ImportDialog from './ImportDialog'
 import SideloadDialog from './SideloadDialog'
 import WineSelector from './WineSelector'
-import { SelectField } from 'frontend/components/UI'
+import { Alert, SelectField } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import ThirdPartyDialog from './ThirdPartyDialog'
 import { Box, MenuItem, SvgIcon } from '@mui/material'
@@ -41,16 +42,50 @@ export type AvailablePlatforms = {
 }[]
 
 function InstallModal({ appName, runner, gameInfo = null }: Props) {
-  const { platform } = useContext(ContextProvider)
-  const { t } = useTranslation('gamepage')
+  const { platform, isLinuxArm } = useContext(ContextProvider)
+  const { t, i18n } = useTranslation('gamepage')
+  const { action = 'install' } = useInstallGameModal()
 
   const [winePrefix, setWinePrefix] = useState('...')
   const [wineVersion, setWineVersion] = useState<WineInstallation>()
   const [wineVersionList, setWineVersionList] = useState<WineInstallation[]>([])
   const [crossoverBottle, setCrossoverBottle] = useState('')
+  const [sideloadTitle, setSideloadTitle] = useState(
+    t('sideload.field.title', 'Title')
+  )
 
-  const isLinuxNative = Boolean(gameInfo?.is_linux_native)
-  const isMacNative = Boolean(gameInfo?.is_mac_native)
+  const [steamPlatforms, setSteamPlatforms] = useState<
+    InstallPlatform[] | null
+  >(null)
+
+  useEffect(() => {
+    if (runner !== 'steam') {
+      return
+    }
+    let active = true
+    window.api
+      .getExtraInfo(appName, runner, i18n.language)
+      .then((info) => {
+        if (active && info?.platforms) {
+          setSteamPlatforms(info.platforms)
+        }
+      })
+      .catch(() => {
+        // Falls back to Windows for Proton
+      })
+    return () => {
+      active = false
+    }
+  }, [appName, runner, i18n.language])
+
+  const isLinuxNative =
+    runner === 'steam'
+      ? Boolean(steamPlatforms?.includes('linux'))
+      : Boolean(gameInfo?.is_linux_native)
+  const isMacNative =
+    runner === 'steam'
+      ? Boolean(steamPlatforms?.includes('Mac'))
+      : Boolean(gameInfo?.is_mac_native)
 
   const isMac = platform === 'darwin'
   const isWin = platform === 'win32'
@@ -89,6 +124,19 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   )
 
   const getDefaultplatform = (): InstallPlatform => {
+    if (runner === 'steam') {
+      // Prefer the current OS's platform
+      const currentPlatform: InstallPlatform = isMac
+        ? 'Mac'
+        : isLinux && !isLinuxArm
+          ? 'linux'
+          : 'Windows'
+
+      return availablePlatforms.some((p) => p.value === currentPlatform)
+        ? currentPlatform
+        : 'Windows'
+    }
+
     if (isMac && gameInfo?.is_mac_native) {
       return 'Mac'
     }
@@ -99,7 +147,16 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const [platformToInstall, setPlatformToInstall] =
     useState<InstallPlatform>(getDefaultplatform())
 
-  const hasWine = platformToInstall === 'Windows' && !isWin
+  const userPickedPlatform = useRef(false)
+  useEffect(() => {
+    if (runner === 'steam' && steamPlatforms && !userPickedPlatform.current) {
+      setPlatformToInstall(getDefaultplatform())
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [steamPlatforms, runner])
+
+  const hasWine =
+    platformToInstall === 'Windows' && !isWin && runner !== 'steam'
 
   useEffect(() => {
     if (hasWine) {
@@ -128,40 +185,55 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
       return null
     }
     const disabledPlatformSelection = Boolean(runner === 'sideload' && appName)
+    const showArmWarning =
+      isLinuxArm && !isSideload && platformToInstall === 'linux'
     return (
-      <SelectField
-        label={`${t('game.platform', 'Select Platform Version to Install')}:`}
-        htmlId="platformPick"
-        value={platformToInstall}
-        disabled={disabledPlatformSelection}
-        onChange={(e) =>
-          setPlatformToInstall(e.target.value as InstallPlatform)
-        }
-      >
-        {availablePlatforms.map((p, i) => (
-          <MenuItem value={p.value} key={i}>
-            <Box sx={{ display: 'flex', placeItems: 'center' }}>
-              <SvgIcon sx={{ marginInlineEnd: 1 }}>
-                <FontAwesomeIcon icon={p.icon} />
-              </SvgIcon>
-              {p.name}
-            </Box>
-          </MenuItem>
-        ))}
-      </SelectField>
+      <>
+        <SelectField
+          label={`${t('game.platform', 'Select Platform Version to Install')}:`}
+          htmlId="platformPick"
+          value={platformToInstall}
+          disabled={disabledPlatformSelection}
+          onChange={(e) => {
+            userPickedPlatform.current = true
+            setPlatformToInstall(e.target.value as InstallPlatform)
+          }}
+        >
+          {availablePlatforms.map((p, i) => (
+            <MenuItem value={p.value} key={i}>
+              <Box sx={{ display: 'flex', placeItems: 'center' }}>
+                <SvgIcon sx={{ marginInlineEnd: 1 }}>
+                  <FontAwesomeIcon icon={p.icon} />
+                </SvgIcon>
+                {p.name}
+              </Box>
+            </MenuItem>
+          ))}
+        </SelectField>
+        {showArmWarning && (
+          <Alert variant="warning">
+            {t(
+              'install.linux-arm-native-warning',
+              'Native Linux games are built for x86_64 and need an emulator like FEX to run on ARM. Installing the Windows version is recommended.'
+            )}
+          </Alert>
+        )}
+      </>
     )
   }
 
   const showDownloadDialog = !isSideload && gameInfo
   const isThirdPartyManagedApp = gameInfo && !!gameInfo.thirdPartyManagedApp
+  const isImportMode = action === 'import'
 
   const closeModal = () => closeInstallGameModal()
 
   return (
     <div className="InstallModal">
-      <Dialog
+      <Modal
         onClose={closeModal}
         showCloseButton
+        size="lg"
         className="InstallModal__dialog"
       >
         {isThirdPartyManagedApp ? (
@@ -192,8 +264,8 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
               />
             ) : null}
           </ThirdPartyDialog>
-        ) : showDownloadDialog ? (
-          <DownloadDialog
+        ) : isImportMode && showDownloadDialog ? (
+          <ImportDialog
             appName={appName}
             runner={runner}
             winePrefix={winePrefix}
@@ -218,16 +290,18 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
                 setCrossoverBottle={setCrossoverBottle}
               />
             ) : null}
-          </DownloadDialog>
-        ) : (
-          <SideloadDialog
-            setWinePrefix={setWinePrefix}
+          </ImportDialog>
+        ) : showDownloadDialog ? (
+          <DownloadDialog
+            appName={appName}
+            runner={runner}
             winePrefix={winePrefix}
             wineVersion={wineVersion}
             availablePlatforms={availablePlatforms}
             backdropClick={closeModal}
             platformToInstall={platformToInstall}
-            appName={appName}
+            setPlatformToInstall={setPlatformToInstall}
+            gameInfo={gameInfo}
             crossoverBottle={crossoverBottle}
           >
             {platformSelection()}
@@ -237,15 +311,46 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
                 winePrefix={winePrefix}
                 wineVersion={wineVersion}
                 wineVersionList={wineVersionList}
+                title={gameInfo?.title}
                 setWinePrefix={setWinePrefix}
                 setWineVersion={setWineVersion}
                 crossoverBottle={crossoverBottle}
                 setCrossoverBottle={setCrossoverBottle}
               />
             ) : null}
-          </SideloadDialog>
+          </DownloadDialog>
+        ) : (
+          <SideloadDialog
+            title={sideloadTitle}
+            setTitle={setSideloadTitle}
+            winePrefix={winePrefix}
+            wineVersion={wineVersion}
+            availablePlatforms={availablePlatforms}
+            backdropClick={closeModal}
+            platformToInstall={platformToInstall}
+            appName={appName}
+            crossoverBottle={crossoverBottle}
+            platformSelection={platformSelection()}
+            wineSelector={
+              hasWine ? (
+                <WineSelector
+                  appName={appName}
+                  winePrefix={winePrefix}
+                  wineVersion={wineVersion}
+                  wineVersionList={wineVersionList}
+                  setWinePrefix={setWinePrefix}
+                  setWineVersion={setWineVersion}
+                  crossoverBottle={crossoverBottle}
+                  setCrossoverBottle={setCrossoverBottle}
+                  title={sideloadTitle}
+                  initiallyOpen
+                  noDetails
+                />
+              ) : null
+            }
+          />
         )}
-      </Dialog>
+      </Modal>
     </div>
   )
 }

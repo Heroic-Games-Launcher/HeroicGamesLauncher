@@ -2,8 +2,27 @@ import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import ContextProvider from 'frontend/state/ContextProvider'
+import {
+  GAMEPAD_MAPPING_CHANGED_EVENT,
+  getMappedButton
+} from 'frontend/helpers/gamepad'
 
 import './index.css'
+
+// glyphs exist for buttons 0-11 only
+const readBoundButtons = () => ({
+  main: getMappedButton('mainAction'),
+  back: getMappedButton('back'),
+  context: getMappedButton('rightClick'),
+  alt: getMappedButton('altAction'),
+  prev: getMappedButton('prevPage'),
+  next: getMappedButton('nextPage')
+})
+
+function ButtonGlyph({ index }: { index: number | null }) {
+  if (index === null || index > 11) return null
+  return <i className="buttonImage" data-button={index} />
+}
 
 export default function ControllerHints() {
   const { activeController } = useContext(ContextProvider)
@@ -13,9 +32,27 @@ export default function ControllerHints() {
   const [altActionHint2, setAltActionHint2] = useState('') // Y / Triangle
   const [backActionHint, setBackActionHint] = useState('') // B / Circle
   const [backActionFallback, setBackActionFallback] = useState('')
+  const [prevPageHint, setPrevPageHint] = useState('') // L1 / LB
+  const [nextPageHint, setNextPageHint] = useState('') // R1 / RB
+  const [moveHint, setMoveHint] = useState('')
+  const [scrollHint, setScrollHint] = useState('')
 
   const location = useLocation()
   const { t } = useTranslation()
+  const [boundButtons, setBoundButtons] = useState(readBoundButtons)
+
+  useEffect(() => {
+    const refresh = () => setBoundButtons(readBoundButtons())
+    window.addEventListener(GAMEPAD_MAPPING_CHANGED_EVENT, refresh)
+    return () => {
+      window.removeEventListener(GAMEPAD_MAPPING_CHANGED_EVENT, refresh)
+    }
+  }, [])
+  const inWebview =
+    location.pathname.startsWith('/store/') ||
+    location.pathname.startsWith('/loginweb/') ||
+    location.pathname === '/wiki' ||
+    location.pathname.startsWith('/store-page')
 
   // set hints for an element
   const setHintsFor = (target: HTMLElement) => {
@@ -81,6 +118,20 @@ export default function ControllerHints() {
     setBackActionHint(back)
   }
 
+  // Hints shown when the user is inside a store webview. The bottom bar lives
+  // in the host; the actions are forwarded to the webview preload
+  // (`src/webviewPreload/index.ts`) by the gamepad helper.
+  const applyWebviewHints = () => {
+    setMainActionHint(t('controller.hints.select', 'Select'))
+    setBackActionHint(t('controller.hints.exit', 'Exit'))
+    setAltActionHint(t('controller.hints.url_bar', 'URL bar'))
+    setAltActionHint2(t('controller.hints.search', 'Search'))
+    setPrevPageHint(t('controller.hints.previous_page', 'Previous page'))
+    setNextPageHint(t('controller.hints.next_page', 'Next page'))
+    setMoveHint(t('controller.hints.move_focus', 'Move focus'))
+    setScrollHint(t('controller.hints.scroll', 'Scroll'))
+  }
+
   // proxy method to set hints depending on what's focused
   const setHints = (target: HTMLElement | null | typeof globalThis) => {
     // sometimes focus can be null or the window object
@@ -99,6 +150,9 @@ export default function ControllerHints() {
   // listen to `focus` events to detect the current focused element
   useEffect(() => {
     const onFocusChanged = (e: FocusEvent) => {
+      // Inside a store webview the hints are driven by `applyWebviewHints` and
+      // must not be overridden by host focus changes (URL bar, sidebar, ...).
+      if (inWebview) return
       const tgt = !e.target ? null : (e.target as HTMLElement)
       setHints(tgt)
     }
@@ -108,7 +162,7 @@ export default function ControllerHints() {
     return () => {
       window.removeEventListener('focus', onFocusChanged)
     }
-  }, [])
+  }, [inWebview])
 
   useEffect(() => {
     // check if there's any page to go back
@@ -118,14 +172,26 @@ export default function ControllerHints() {
       setBackActionFallback(t('controller.hints.back', 'Back'))
     }
 
-    // check focused element after a page change
-    setHints(document.querySelector<HTMLElement>(':focus'))
-  }, [location])
+    if (inWebview) {
+      applyWebviewHints()
+    } else {
+      setPrevPageHint('')
+      setNextPageHint('')
+      setMoveHint('')
+      setScrollHint('')
+      // check focused element after a page change
+      setHints(document.querySelector<HTMLElement>(':focus'))
+    }
+  }, [location, inWebview])
 
   useEffect(() => {
     // set the brand for the images to use
-    if (activeController.match(/sony|054c|PS3|PLAYSTATION|0268|'2563.*0523/i)) {
-      setLayout('ps')
+    if (activeController.match(/054c.*0ce6/i)) {
+      setLayout('ps5')
+    } else if (
+      activeController.match(/054c|PS3|054c.*09cc|0268|'2563.*0523/i)
+    ) {
+      setLayout('ps4')
     } else if (activeController.match(/28de.*11ff/)) {
       setLayout('steam-deck')
     } else if (activeController.match(/microsoft|xbox/i)) {
@@ -141,31 +207,59 @@ export default function ControllerHints() {
   }
 
   return (
-    <div className={`controller-hints ${layout}`}>
-      <div className="hint">
-        <i className="buttonImage main-action" />
-        {mainActionHint || '–'}
-      </div>
-      <div className="hint">
-        <i className="buttonImage back" />
-        {backActionHint || backActionFallback || '–'}
-      </div>
-      <div className="hint">
-        <i className="buttonImage alt-action" />
-        {altActionHint || '–'}
-      </div>
-      <div className="hint">
-        <i className="buttonImage alt-action2" />
-        {altActionHint2 || '–'}
-      </div>
+    <div
+      className={`controller-hints ${layout}${inWebview ? ' in-webview' : ''}`}
+    >
+      {boundButtons.main !== null && (
+        <div className="hint">
+          <ButtonGlyph index={boundButtons.main} />
+          {mainActionHint || '–'}
+        </div>
+      )}
+      {boundButtons.back !== null && (
+        <div className="hint">
+          <ButtonGlyph index={boundButtons.back} />
+          {backActionHint || backActionFallback || '–'}
+        </div>
+      )}
+      {boundButtons.context !== null && (
+        <div className="hint">
+          <ButtonGlyph index={boundButtons.context} />
+          {altActionHint || '–'}
+        </div>
+      )}
+      {boundButtons.alt !== null && (
+        <div className="hint">
+          <ButtonGlyph index={boundButtons.alt} />
+          {altActionHint2 || '–'}
+        </div>
+      )}
+      {inWebview && (
+        <>
+          {boundButtons.prev !== null && (
+            <div className="hint">
+              <ButtonGlyph index={boundButtons.prev} />
+              {prevPageHint || '–'}
+            </div>
+          )}
+          {boundButtons.next !== null && (
+            <div className="hint">
+              <ButtonGlyph index={boundButtons.next} />
+              {nextPageHint || '–'}
+            </div>
+          )}
+        </>
+      )}
       <div className="hint">
         <i className="buttonImage d-pad" />
         <i className="buttonImage left-stick" />
-        {t('controller.hints.move_cursor', 'Move cursor')}
+        {inWebview
+          ? moveHint || t('controller.hints.move_focus', 'Move focus')
+          : t('controller.hints.move_cursor', 'Move cursor')}
       </div>
       <div className="hint">
         <i className="buttonImage right-stick" />
-        {t('controller.hints.scroll', 'Scroll')}
+        {scrollHint || t('controller.hints.scroll', 'Scroll')}
       </div>
     </div>
   )

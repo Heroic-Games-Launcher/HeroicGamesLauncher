@@ -4,6 +4,11 @@ import { useShallow } from 'zustand/react/shallow'
 import type { GetLogFileArgs } from 'backend/logger/paths'
 import type { GameInfo } from 'common/types'
 import type { GameSettingsModalType } from '../screens/Settings/components/SettingsModal'
+import { notify } from 'frontend/helpers'
+import { gameOverridesStore } from 'frontend/helpers/electronStores'
+import { t } from 'i18next'
+
+type GameOverride = NonNullable<GameInfo['overrides']>
 
 interface GlobalStateV2 {
   uploadLogFileProps:
@@ -20,13 +25,21 @@ interface GlobalStateV2 {
         isOpen: true
         type: GameSettingsModalType
         gameInfo: GameInfo
+        // Tab to open on
+        tab?: string
       }
-  openGameSettingsModal: (gameInfo: GameInfo) => void
+  openGameSettingsModal: (gameInfo: GameInfo, tab?: string) => void
   openGameLogsModal: (gameInfo: GameInfo) => void
   openGameCategoriesModal: (gameInfo: GameInfo) => void
   closeSettingsModal: () => void
 
   showUploadedLogFileList: boolean
+
+  refreshingWineVersions: boolean
+  refreshWineVersions: (fetch: boolean) => void
+
+  gameOverrides: Record<string, GameOverride>
+  setGameOverrides: (overrides: Record<string, GameOverride>) => void
 }
 
 const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
@@ -36,12 +49,13 @@ const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
   },
 
   settingsModalProps: { isOpen: false },
-  openGameSettingsModal: (gameInfo) => {
+  openGameSettingsModal: (gameInfo, tab) => {
     set({
       settingsModalProps: {
         isOpen: true,
         type: 'settings',
-        gameInfo
+        gameInfo,
+        tab
       }
     })
   },
@@ -67,7 +81,30 @@ const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
     set({ settingsModalProps: { isOpen: false } })
   },
 
-  showUploadedLogFileList: false
+  showUploadedLogFileList: false,
+
+  gameOverrides: gameOverridesStore.get('overrides', {}),
+  setGameOverrides: (gameOverrides) => set({ gameOverrides }),
+
+  refreshingWineVersions: false,
+  refreshWineVersions: (fetch) => {
+    window.api.logInfo('Refreshing wine downloader releases')
+    set({ refreshingWineVersions: true })
+    window.api
+      .refreshWineVersionInfo(fetch)
+      .catch(() => {
+        window.api.logError('Sync with upstream releases failed')
+
+        notify({
+          title: 'Wine-Manager',
+          body: t(
+            'notify.refresh.error',
+            "Couldn't fetch releases from upstream, maybe because of Github API restrictions! Try again later."
+          )
+        })
+      })
+      .finally(() => set({ refreshingWineVersions: false }))
+  }
 }))
 
 /**
@@ -106,5 +143,6 @@ const useGlobalStateKeys = <Keys extends (keyof GlobalStateV2)[]>(
 export default {
   ...useGlobalState,
   keys: useGlobalStateKeys,
-  setState: useGlobalStateRaw.setState
+  setState: useGlobalStateRaw.setState,
+  getState: useGlobalStateRaw.getState
 }

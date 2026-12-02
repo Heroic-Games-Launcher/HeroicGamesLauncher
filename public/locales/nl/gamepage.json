@@ -10,7 +10,8 @@
         "move": {
             "message": "Dit kan lang duren, weet u het zeker?",
             "path": "Selecteer de locatie waarnaar u het wilt verplaatsen",
-            "title": "Spel installatie verplaatsen"
+            "title": "Spel installatie verplaatsen",
+            "steamMessage": ""
         },
         "no": "NEE",
         "repair": {
@@ -21,7 +22,8 @@
             "title": "Selecteer EXE om uit te voeren"
         },
         "select": {
-            "button": "Selecteer"
+            "button": "Selecteer",
+            "image": "Selecteer prent"
         },
         "sideload": {
             "exe": "Selecteer uitvoerbaar bestand"
@@ -47,12 +49,29 @@
         },
         "wineprefix": "Selecteer WinePrefix Map",
         "yes": "JA",
-        "close": "sluit"
+        "close": "Sluit",
+        "warning": {
+            "title": "Warning"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "Dit spel zal waarschijnlijk niet werken zonder internetverbinding. Wil je toch proberen te spelen ?",
+            "playAnyway": "Toch Spelen ?",
+            "title": "Geen Internetverbinding"
+        },
+        "selectLaunchOption": {
+            "title": "",
+            "body": ""
+        },
+        "sync": {
+            "force_download_warning": "",
+            "force_upload_warning": ""
+        }
     },
     "button": {
         "add_to_favourites": "Voeg toe aan favorieten",
         "cancel": "Pauzeren/Annuleren",
-        "continue": "Doorgaan met Download",
+        "continue": "Hervat downloaden",
         "finish": "Gereed",
         "force_update": "Forceer update indien beschikbaar",
         "force-innstall": "Forceer installeren",
@@ -76,7 +95,18 @@
         "details": "Details",
         "changelog": "Toon Changelog",
         "browse_files": "Blader door Bestanden",
-        "browse_wine_prefix": "Blader Wineprefix"
+        "browse_wine_prefix": "Blader Wineprefix",
+        "play": "",
+        "edit-game": "Bewerk App/Game",
+        "favourite": "Voeg toe aan favorieten",
+        "unfavourite": "Verwijder uit favorieten",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "Back",
+        "next": "Volgende",
+        "skip-installer": {
+            "title": "Overslaan"
+        }
     },
     "cloud_save_unsupported": "Niet ondersteund",
     "disabled": "Uitgeschakeld",
@@ -111,7 +141,13 @@
         "modify": "Pas installatie aan",
         "changelogFor": "Changelog van {{gameTitle}}",
         "extra_info": "Extra info",
-        "install_info": "Installatie-info"
+        "install_info": "Installatie-info",
+        "achievements": "",
+        "details": "Game details",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Over"
     },
     "gamecard": {
         "moving": "Aan het verplaatsen",
@@ -141,7 +177,21 @@
         "installedInfo": "Geïnstalleerde informatie",
         "protondb-compatibility-info": "Proton-compatibiliteitslaag",
         "steamdeck-compatibility-info": "SteamDeck-compatibiliteit",
-        "third-party-app": "Beheerder van derden"
+        "third-party-app": "Beheerder van derden",
+        "steamdeck": {
+            "unsupported": "Niet ondersteund",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Beschikbare ruimte",
@@ -161,7 +211,10 @@
             "multiplayer_message": "De anticheatondersteuning is kapot of verworpen. Het spel opent mogelijks wel, maal multiplayeronderdelen werken niet. Toch installeren?",
             "disabled_installation": "De anticheatondersteuning is kapot of verworpen en multiplayeronderdelen werken niet. Het spel kan niet geïnstalleerd worden. Om het spel toch te installeren, zet de check in de geavanceerde instellingen uit."
         },
-        "flatpak-path-not-writtable": "Fout: Sandboxtoegang werd niet toegestaan naar dit pad, er zal data verloren gaan."
+        "flatpak-path-not-writtable": "Fout: Sandboxtoegang werd niet toegestaan naar dit pad, er zal data verloren gaan.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -170,7 +223,9 @@
         },
         "playing": {
             "start": "Nu spelen",
-            "stop": "Aan het spelen (Stoppen)"
+            "stop": "Aan het spelen (Stoppen)",
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Saves synchroniseren"
@@ -183,10 +238,13 @@
             "installing": "Installing",
             "pleaseWait": "Please wait...",
             "installation": "Installatie stoppen"
-        }
+        },
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Opstartopties..."
+        "options": "Opstartopties...",
+        "default": ""
     },
     "not_logged_in": {
         "epic": "Je bent niet ingelogd met een Epic account in Heroic. Gebruik de winkel pagina NIET om in te loggen,  Klik in plaats op de volgende knop:",
@@ -203,7 +261,8 @@
     "setting": {
         "winecrossoverbottle": "CrossOver Bottle",
         "warn-use-shared-wine-config": "Gebruik deze optie alleen als je weet wat je doet.<br/>Dezelfde prefix gebruiken voor meerdere games kan problemen veroorzaken als afhankelijkheden niet compatibel zijn.",
-        "show-wine-settings": "Bekijk Wine instellingen"
+        "show-wine-settings": "Bekijk Wine instellingen",
+        "use-shared-wine-config": ""
     },
     "sideload": {
         "field": {
@@ -215,7 +274,9 @@
             "title": "Game/App Titel",
             "broser": "BrowserURL",
             "fullscreen": "Start volledig scherm (F11 om af te sluiten)",
-            "useragent": "Aangepaste User Agent"
+            "useragent": "Aangepaste User Agent",
+            "image-hint": "",
+            "cover-hint": ""
         },
         "placeholder": {
             "image": "Plak een foto URL hier",
@@ -226,11 +287,21 @@
         "import-hint": {
             "content": "Gebruik deze functie daar NIET voor.<br />In plaats daarvan, <3>Log in</3>zoek het spel in jouw bibliotheek in de winkel, open het installatiedialoogvenster en klik op de &quot;Import Game&quot; knop",
             "title": "Belangrijk! Voeg je een spel toe vanaf Epic/GOG/Amazon? Klik hier!"
+        },
+        "images": {
+            "summary": ""
+        },
+        "step": {
+            "compat": "Compatibiliteit controleren",
+            "finish": "Gereed",
+            "install": "Installatie stoppen"
         }
     },
     "specs": {
         "minimum": "Minimum",
-        "recommended": "Aanbevolen"
+        "recommended": "Aanbevolen",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "Klik om te Updaten",
@@ -259,7 +330,8 @@
         "gog-goodie": "Deze game lijkt niet te kunnen worden geïnstalleerd. Controleer downloadbare inhoud op https://gog.com/account",
         "goodie": "Niet installeerbaar",
         "redist": "Herverdelers installeren {{redist}}",
-        "winetricks": "Winetricks verbeteringen toepassen"
+        "winetricks": "Winetricks verbeteringen toepassen",
+        "importing": "Importeren"
     },
     "submenu": {
         "addShortcut": "Snelkoppeling toevoegen",
@@ -276,7 +348,9 @@
         "verify": "Verifiëren en repareren",
         "extraInfo": "Extra info",
         "logs": "Logboeken",
-        "categories": "Categorieën"
+        "categories": "Categorieën",
+        "more": "",
+        "options": "Options"
     },
     "help": {
         "cloud_save_unsupported": "Deze game ondersteunt geen opslag in de cloud. Deze informatie wordt verstrekt door de game-ontwikkelaars. Sommige games implementeren hun eigen cloudopslagsysteem",
@@ -310,5 +384,43 @@
             "resume": "Downloaden hervatten"
         }
     },
-    "wikiLink": "Belangrijke informatie over dit spel, lees dit:&nbsp;<1>Open pagina</1>"
+    "wikiLink": "Belangrijke informatie over dit spel, lees dit:&nbsp;<1>Open pagina</1>",
+    "open-saves-folder": "",
+    "edit-game": {
+        "advanced": "Advanced",
+        "placeholder": {
+            "image": "Plak een foto URL hier"
+        },
+        "title": "Bewerk App/Game",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLC",
+            "installInfo": "Downloadgrootte",
+            "launchOptions": "Opstartopties",
+            "storeInfo": "Systeeminformatie",
+            "achievements": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

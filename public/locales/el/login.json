@@ -2,24 +2,64 @@
     "button": {
         "login": "Σύνδεση",
         "open": "Ανοίξτε σύνδεσμο",
-        "copy": "αντίγραφο",
+        "copy": "Αντιγραφή",
         "copied": "Αντιγράφηκε!",
         "error": "Σφάλμα, δοκιμάστε έναν διαφορετικό κωδικό",
-        "loading": "Φόρτωση"
+        "loading": "Φόρτωση",
+        "close": "Kλείσιμο",
+        "itchio_error": ""
     },
     "message": {
         "part1": "Για να συνδεθείτε και να εγκαταστήσετε τα παιχνίδια σας, πρέπει πρώτα να ακολουθήσετε τα παρακάτω βήματα:",
         "part2": "Ανοίξτε το",
-        "part3": "Epic Store πατώντας εδώ",
+        "part3": "Epic Store εδώ",
         "part4": ", συνδεθείτε στον λογαριασμό σας και αντιγράψτε τον",
-        "part5": "αριθμό authorization code σας",
+        "part5": "αριθμό κωδικού επαλήθευσής σας",
         "part6": "Επικολλήστε τον",
-        "part7": "Αριθμός authorization code",
+        "part7": "Αριθμός κωδικού επαλήθευσης",
         "part8": "στο παρακάτω πλαίσιο εισαγωγής και κάντε κλικ στο κουμπί εισόδου."
     },
     "status": {
         "error": "Σφάλμα",
         "loading": "Φόρτωση λίστας παιχνιδιών, παρακαλώ περιμένετε"
     },
-    "welcome": "Καλώς ορίσατε!"
+    "welcome": "Καλώς ορίσατε!",
+    "itchio": {
+        "paste_and_login": "",
+        "api_key_placeholder": "",
+        "instructions": ""
+    },
+    "sid": {
+        "paste_and_login": "",
+        "placeholder": ""
+    },
+    "steam": {
+        "notice": {
+            "text": "",
+            "title": "",
+            "agree": ""
+        },
+        "qr": {
+            "denied": "",
+            "scanned": "",
+            "offline": "",
+            "expired": "",
+            "caption": "",
+            "title": "",
+            "error": ""
+        },
+        "error": "",
+        "username": "",
+        "guard": {
+            "email": "",
+            "device": "",
+            "placeholder": "",
+            "deviceConfirmation": ""
+        },
+        "submitCode": "",
+        "accountName": "",
+        "signingIn": "",
+        "password": "",
+        "welcome": ""
+    }
 }

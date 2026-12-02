@@ -2,15 +2,16 @@
     "box": {
         "change": {
             "message": "Ez megváltoztatja a játék telepítési helyét, biztos vagy benne?",
-            "path": "Válasszon egy új telepítési útvonalat",
+            "path": "Válassz egy új telepítési útvonalat",
             "title": "Játékok telepítési útvonalának megváltoztatása"
         },
-        "choose": "Válassz",
+        "choose": "Kiválasztás",
         "importpath": "Importálandó játékmappa kiválasztása",
         "move": {
             "message": "Ez eltarthat egy ideig, biztos vagy benne?",
             "path": "Válaszd ki az áthelyezés célját",
-            "title": "Játéktelepítés áthelyezése"
+            "title": "Játéktelepítés áthelyezése",
+            "steamMessage": ""
         },
         "no": "NEM",
         "repair": {
@@ -60,6 +61,12 @@
         "sync": {
             "force_download_warning": "A helyi mentések törlődnek. Folytatod?",
             "force_upload_warning": "A felhőmentések felülíródnak. Folytatod?"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "Ez a játék offline módban nem biztos, hogy megfelelően működik. Szeretnéd így is elindítani?",
+            "playAnyway": "Indítás így is",
+            "title": "Offline figyelmeztetés"
         }
     },
     "button": {
@@ -90,7 +97,17 @@
         "changelog": "Változásnapló megjelenítése",
         "browse_files": "Fájlok tallózása",
         "browse_wine_prefix": "Wine-környezet tallózása",
-        "play": "INDÍTÁS"
+        "play": "Játék",
+        "edit-game": "Játék szerkesztése",
+        "favourite": "Hozzáadás a kedvencekhez",
+        "unfavourite": "Eltávolítás a kedvencek közül",
+        "backToLibrary": "Vissza a könyvtárhoz",
+        "steamStore": "",
+        "back": "Vissza",
+        "next": "Következő",
+        "skip-installer": {
+            "title": "Kihagyás"
+        }
     },
     "cloud_save_unsupported": "Nem támogatott",
     "disabled": "Letiltva",
@@ -105,7 +122,7 @@
         "getting-install-size": "Telepítendő adatmennyiség lekérése",
         "installSize": "Telepítési méret",
         "language": "Nyelv",
-        "lastPlayed": "Legutóbb játsztva",
+        "lastPlayed": "Legutóbb játszva",
         "neverPlayed": "Soha",
         "platform": "Telepítendő platformverzió kiválasztása",
         "requirements": "Rendszerkövetelmények",
@@ -125,7 +142,13 @@
         "changelogFor": "Változásnapló a(z) {{gameTitle}} játékhoz",
         "modify": "Telepítés módosítása",
         "extra_info": "További információk",
-        "install_info": "Telepítési információk"
+        "install_info": "Telepítési információk",
+        "achievements": "Eredmények",
+        "details": "Játék adatai",
+        "hoursPlayedShort": "{{hours}} óra",
+        "overview": "Áttekintés",
+        "tabs": "Játékinformációk",
+        "about": "Névjegy"
     },
     "gamecard": {
         "moving": "Áthelyezés",
@@ -155,7 +178,21 @@
         "installedInfo": "Telepített információk",
         "protondb-compatibility-info": "Proton kompatibilitási szint",
         "steamdeck-compatibility-info": "SteamDeck kompatibilitás",
-        "third-party-app": "Külső kezelő"
+        "third-party-app": "Külső kezelő",
+        "genres": "Műfajok",
+        "steamdeck": {
+            "unsupported": "Nem támogatott",
+            "playable": "Játszható",
+            "unknown": "Ismeretlen",
+            "verified": "Ellenőrizve"
+        },
+        "developer": "Fejlesztő",
+        "dlcs": "DLC-k",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        }
     },
     "install": {
         "disk-space-left": "Elérhető tárhely",
@@ -175,7 +212,10 @@
             "multiplayer_message": "A csalás elleni szoftver támogatása hibás vagy tiltásra került. A játékot lehet, hogy meg lehet nyitni, de a többjátékos funkciók nem fognak működni. Mindenképp telepíted?",
             "disabled_installation": "A játék olyan csalás elleni szoftvert használ, amely nem kompatibilis az operációs rendszereddel, vagy a támogatást a játék fejlesztői nem engedélyezték. Ez azt jelenti, hogy a többjátékos funkciók nem fognak működni, és ez ellen semmit sem tehetsz (ahogy a Heroic csapata sem).<br /><br />A játék telepítéséhez, és hogy mégis megpróbáld, kattints a Beállítások, Speciális menüpontra, és kapcsold be a hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok telepítésének engedélyezését.<br /><br />Vedd figyelembe, hogy erre nincs megoldás, és azt kockáztatod, hogy kitiltsanak a játékból."
         },
-        "flatpak-path-not-writtable": "Hiba: nem lett hozzáférés adva a homokozóhoz ennél az elérési útnál, adatvesztés fog történni."
+        "flatpak-path-not-writtable": "Hiba: nem lett hozzáférés adva a homokozóhoz ennél az elérési útnál, adatvesztés fog történni.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": ""
     },
     "label": {
         "game": {
@@ -183,9 +223,10 @@
             "not-installable-game": "A játék NEM telepíthető"
         },
         "playing": {
-            "start": "Indítás most",
+            "start": "Játék",
             "stop": "Játékban (leállítás)",
-            "start_with_logs": "Indítás most (naplóval)"
+            "start_with_logs": "Játék naplóval",
+            "start_with_logs_hint": "Elindítja a játékot részletes napló készítése mellett, ami hasznos lehet a problémák bejelentésekor"
         },
         "saves": {
             "syncing": "Mentések szinkronizálása"
@@ -219,16 +260,19 @@
             "recommended": "A jobb élmény érdekében javasolt specifikációk",
             "select-path": "A Steam telepítési mappájának kiválasztása",
             "specificVersion-pt1": "Ez letölti a Steam egy olyan verzióját az"
-        }
+        },
+        "releaseDate": "Kiadás dátuma",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Indítási kapcsolók…"
+        "options": "Indítási kapcsolók…",
+        "default": "Alapértelmezett"
     },
     "not_logged_in": {
         "epic": "Nem vagy Epic-fiókkal bejelentkezve a Heroicba. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
         "gog": "Nem vagy GOG-fiókkal bejelentkezve a Heroicba. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
         "login": "Bejelentkezés",
-        "title": "NEM VAGY bejelentkezve",
+        "title": "Nem vagy bejelentkezve",
         "amazon": "Nem vagy Amazon-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
         "zoom": "Nem vagy Zoom-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:"
     },
@@ -252,7 +296,9 @@
             "title": "Játék/alkalmazás címe",
             "broser": "Webcím",
             "fullscreen": "Indítás teljes képernyőben (F11 a kilépéshez)",
-            "useragent": "Egyéni felhasználói ügynök"
+            "useragent": "Egyéni felhasználói ügynök",
+            "cover-hint": "Borítógrafika/Kiemelt kép (kattints a képre a SteamGridDB-n való kereséshez)",
+            "image-hint": "Négyzetes grafika (kattints a képre a SteamGridDB-n való kereséshez)"
         },
         "placeholder": {
             "image": "Ide illeszd be a kép webcímét, vagy válassz egyet a számítógépedről",
@@ -263,11 +309,22 @@
         "import-hint": {
             "title": "Fontos! Épp egy játékot adsz hozzá az Epicről/GOG-ról/Amazonról? Kattints ide!",
             "content": "NE használd erre ezt a funkciót.<br />Helyette <3>jelentkezz be</3> az áruházba, keresd meg a játékot a könyvtárodban, nyisd meg a telepítési párbeszédablakot, és kattints a „Játék importálása” gombra."
+        },
+        "images": {
+            "summary": "Képek"
+        },
+        "step": {
+            "compat": "Kompatibilitás ellenőrzése",
+            "finish": "Befejezés",
+            "images": "Képek",
+            "install": "Telepítés megállítása"
         }
     },
     "specs": {
         "minimum": "Minimum",
-        "recommended": "Ajánlott"
+        "recommended": "Ajánlott",
+        "notes": "Megjegyzések",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Kattints a frissítéshez",
@@ -296,7 +353,7 @@
         "gog-goodie": "Úgy tűnik, hogy ez a játék nem telepíthető. Ellenőrizd a letölthető tartalmat a https://gog.com/account oldalon.",
         "goodie": "Nem telepíthető",
         "winetricks": "Winetricks javítások alkalmazása",
-        "redist": "Terjeszhető csomagok telepítése ({{redist}})",
+        "redist": "Terjeszthető csomagok telepítése ({{redist}})",
         "importing": "Importálás"
     },
     "submenu": {
@@ -314,10 +371,12 @@
         "verify": "Ellenőrzés és javítás",
         "extraInfo": "Extra Info",
         "logs": "Naplók",
-        "categories": "Kategóriák"
+        "categories": "Kategóriák",
+        "more": "Továbbiak",
+        "options": "Beállítások"
     },
     "help": {
-        "cloud_save_unsupported": "Ez a játék nem támogatja a felhőalapú mentést. Ezt az információt a játékfejlesztők biztosítják. Egyes játékok saját felhőalapú mentési rendszert alkalmaznak",
+        "cloud_save_unsupported": "Ez a játék nem támogatja a felhőalapú mentést. Ezt az információt a játékfejlesztők biztosítják. Egyes játékok saját felhőalapú mentési rendszert alkalmaznak.",
         "title": {
             "gamePage": "Játékoldal"
         },
@@ -349,5 +408,42 @@
         }
     },
     "wikiLink": "Fontos információ erről a játékról, olvasd el ezt:&nbsp;<1>Oldal megnyitása</1>",
-    "open-saves-folder": "Mentések mappa megnyitása"
+    "open-saves-folder": "Mentések mappa megnyitása",
+    "edit-game": {
+        "advanced": "Speciális",
+        "cover": "Borítógrafika",
+        "info": {
+            "cover": "Borítókép",
+            "square": "Négyzetes kép"
+        },
+        "placeholder": {
+            "image": "Illeszd be egy kép webcímét"
+        },
+        "reset": "Visszaállítás alapértelmezettre",
+        "sgdb": {
+            "no-key-link": "Beállítások → Speciális",
+            "no-key-prefix": "A SteamGridDB borítóképek kereséséhez adj meg egy API-kulcsot itt:"
+        },
+        "square": "Négyzetes grafika",
+        "title": "Játék szerkesztése"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Az itch.io alkalmazással telepített mappák teljes egészükben importálásra kerülnek, a frissítésekkel együtt. Más mappák esetében a Heroic nem tudja ellenőrizni az elérhető frissítéseket, és eltávolításkor a játékfájlok sem törlődnek."
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Eredmények",
+            "dlc": "DLC",
+            "installInfo": "Letöltési méret",
+            "launchOptions": "Indítási kapcsolók",
+            "storeInfo": "Rendszerinformációk"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    }
 }

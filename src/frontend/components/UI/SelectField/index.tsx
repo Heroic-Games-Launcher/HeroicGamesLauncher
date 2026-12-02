@@ -1,7 +1,13 @@
 import { ReactNode, useContext } from 'react'
 import classnames from 'classnames'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { Select, MenuItem, SelectChangeEvent } from '@mui/material'
+import {
+  InputAdornment,
+  Select,
+  MenuItem,
+  SelectChangeEvent
+} from '@mui/material'
+import InfoTooltip from '../InfoTooltip'
 import './index.css'
 
 interface SelectFieldProps {
@@ -10,10 +16,16 @@ interface SelectFieldProps {
   onChange: (event: SelectChangeEvent) => void
   children: ReactNode
   afterSelect?: ReactNode
+  ariaLabel?: string
   label?: string
+  description?: ReactNode
+  info?: ReactNode
   prompt?: string
   disabled?: boolean
   extraClass?: string
+  displayEmpty?: boolean
+  /** Icon shown inside, before value. */
+  startIcon?: ReactNode
 }
 
 export default function SelectField({
@@ -21,10 +33,15 @@ export default function SelectField({
   value,
   onChange,
   label,
+  description,
+  info,
   prompt,
   disabled = false,
   extraClass = '',
+  displayEmpty = false,
   afterSelect,
+  startIcon,
+  ariaLabel,
   children
 }: SelectFieldProps) {
   const { isRTL } = useContext(ContextProvider)
@@ -32,16 +49,32 @@ export default function SelectField({
   return (
     <div
       className={classnames(`selectFieldWrapper Field ${extraClass}`, {
-        isRTL
+        isRTL,
+        hasStartIcon: !!startIcon
       })}
     >
-      {label && <label htmlFor={htmlId}>{label}</label>}
+      {label && (
+        <label htmlFor={htmlId}>
+          {label}
+          {info && <InfoTooltip content={info} label={label} />}
+        </label>
+      )}
+      {description && (
+        <span className="selectFieldWrapper__description">{description}</span>
+      )}
       <Select
         id={htmlId}
         value={value}
         tabIndex={-1}
         onChange={onChange}
         disabled={disabled}
+        displayEmpty={displayEmpty}
+        inputProps={ariaLabel ? { 'aria-label': ariaLabel } : undefined}
+        startAdornment={
+          startIcon ? (
+            <InputAdornment position="start">{startIcon}</InputAdornment>
+          ) : undefined
+        }
         sx={{
           '& .MuiSelect-icon': { display: 'none' },
           '& .MuiOutlinedInput-notchedOutline legend': { width: 0 },
