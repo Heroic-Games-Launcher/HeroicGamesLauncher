@@ -129,6 +129,5 @@ describe('anticheat confirmation gating', () => {
         runner: 'legendary'
       })
     ).toBe('generic')
-    expect(anticheatConfirmationFor(denied, 'linux', fortnite, true)).toBeNull()
   })
 })

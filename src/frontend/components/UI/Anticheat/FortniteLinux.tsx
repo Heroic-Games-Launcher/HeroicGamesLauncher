@@ -53,7 +53,7 @@ export default function FortniteLinuxNotice() {
 
   return (
     <Alert
-      className="anticheatInfo anticheatInfo--fortnite"
+      className="anticheatInfo"
       variant="info"
       title={t('anticheat.fortnite_linux.title', TITLE)}
     >

@@ -22,13 +22,8 @@ export function isFortniteOnLinux(
 export function anticheatConfirmationFor(
   anticheatInfo: AntiCheatInfo | null,
   platform: NodeJS.Platform | 'unknown' | undefined,
-  target: Target,
-  alreadyConfirmed = false
+  target: Target
 ): 'fortnite' | 'generic' | null {
-  if (alreadyConfirmed) {
-    return null
-  }
-
   if (isFortniteOnLinux(platform, target)) {
     return 'fortnite'
   }

@@ -270,25 +270,18 @@ export default function DownloadDialog({
     }
   }
 
-  function confirmFortniteLinuxInstall(path?: string) {
-    showDialogModal(getFortniteLinuxConfirmOptions(tr, handleInstall, path))
-  }
-
   async function handleInstall(path?: string, ignoreAnticheat = false) {
     if (!wineSelectionValid) return
 
-    const confirmation = anticheatConfirmationFor(
-      anticheatInfo,
-      platform,
-      {
-        appName: gameInfo.app_name,
-        runner: gameInfo.runner
-      },
-      ignoreAnticheat
-    )
+    const confirmation = ignoreAnticheat
+      ? null
+      : anticheatConfirmationFor(anticheatInfo, platform, {
+          appName: gameInfo.app_name,
+          runner: gameInfo.runner
+        })
 
     if (confirmation === 'fortnite') {
-      confirmFortniteLinuxInstall(path)
+      showDialogModal(getFortniteLinuxConfirmOptions(tr, handleInstall, path))
       return
     }
 
