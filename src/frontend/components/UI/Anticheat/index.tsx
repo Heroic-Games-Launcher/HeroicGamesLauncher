@@ -7,7 +7,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import './index.scss'
 import Alert from '../Alert'
 import DetailList from '../DetailList'
-import FortniteLinuxNotice from './FortniteLinuxNotice'
+import FortniteLinuxNotice from './FortniteLinux'
 
 type Props = {
   anticheatInfo: AntiCheatInfo | null

@@ -1,23 +1,19 @@
 import { MouseEvent } from 'react'
+import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import Link from 'frontend/components/UI/Link'
 import { createNewWindow } from 'frontend/helpers'
+import Alert from '../Alert'
 
-export const LINUX_SETUP_GUIDE =
-  'https://www.easy.ac/support/articles#linux-setup'
+const TITLE = 'Fortnite on Linux (beta)'
+const GUIDE = 'https://www.easy.ac/support/articles#linux-setup'
 
-export const FORTNITE_LINUX_TITLE = 'Fortnite on Linux (beta)'
-
-/**
- * Canonical Fortnite on Linux copy, shared by the game page, the install
- * dialog notice and the install confirmation.
- */
-export default function FortniteLinuxCopy() {
+function FortniteLinuxCopy() {
   const { t } = useTranslation()
 
   const onGuideClick = (event: MouseEvent) => {
     event.preventDefault()
-    createNewWindow(LINUX_SETUP_GUIDE)
+    createNewWindow(GUIDE)
   }
 
   return (
@@ -42,7 +38,7 @@ export default function FortniteLinuxCopy() {
       </span>
       <Link
         external
-        href={LINUX_SETUP_GUIDE}
+        href={GUIDE}
         className="fortniteLinuxCopy__guide"
         onClick={onGuideClick}
       >
@@ -51,3 +47,41 @@ export default function FortniteLinuxCopy() {
     </>
   )
 }
+
+export default function FortniteLinuxNotice() {
+  const { t } = useTranslation()
+
+  return (
+    <Alert
+      className="anticheatInfo anticheatInfo--fortnite"
+      variant="info"
+      title={t('anticheat.fortnite_linux.title', TITLE)}
+    >
+      <FortniteLinuxCopy />
+    </Alert>
+  )
+}
+
+export const getFortniteLinuxConfirmOptions = (
+  t: TFunction,
+  handleInstall: (path?: string, ignoreAnticheat?: boolean) => unknown,
+  path?: string
+) => ({
+  title: t('anticheat.fortnite_linux.title', TITLE),
+  message: <FortniteLinuxCopy />,
+  buttons: [
+    {
+      text: t(
+        'anticheat.fortnite_linux.continue_installation',
+        'Continue installation'
+      ),
+      onClick: () => {
+        void handleInstall(path, true)
+      }
+    },
+    {
+      text: t('button.cancel', 'Cancel'),
+      onClick: () => null
+    }
+  ]
+})

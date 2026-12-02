@@ -21,7 +21,7 @@ import {
 import { BuildItem, DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import { PathSelectionBox, ToggleSwitch } from 'frontend/components/UI'
 import Anticheat from 'frontend/components/UI/Anticheat'
-import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinuxConfirm'
+import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
 import {
   ModalHeader,
   ModalFooter,
@@ -54,10 +54,7 @@ import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
-import {
-  anticheatConfirmationFor,
-  runAnticheatConfirmation
-} from 'frontend/helpers/anticheat'
+import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
@@ -290,14 +287,13 @@ export default function DownloadDialog({
       ignoreAnticheat
     )
 
-    if (
-      runAnticheatConfirmation(confirmation, {
-        fortnite: () => confirmFortniteLinuxInstall(path),
-        generic: () => {
-          void confirmInstallBrokenAnticheat(path)
-        }
-      })
-    ) {
+    if (confirmation === 'fortnite') {
+      confirmFortniteLinuxInstall(path)
+      return
+    }
+
+    if (confirmation === 'generic') {
+      void confirmInstallBrokenAnticheat(path)
       return
     }
 
