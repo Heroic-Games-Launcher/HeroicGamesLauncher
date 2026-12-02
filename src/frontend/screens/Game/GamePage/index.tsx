@@ -8,12 +8,10 @@ import React, {
   useState
 } from 'react'
 
-import { Info } from 'lucide-react'
-
 import { getGameInfo, getInstallInfo, sendKill } from 'frontend/helpers'
 import { launch, updateGame, install } from 'frontend/helpers/library'
-import { Link, useLocation, useParams } from 'react-router-dom'
-import { Trans, useTranslation } from 'react-i18next'
+import { useLocation, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
   BackButton,
@@ -58,7 +56,8 @@ import {
   DlcList,
   ReportIssue,
   Requirements,
-  Scores
+  Scores,
+  WikiLink
 } from './components'
 import SteamLoginBanner, {
   useSteamDataFailures
@@ -461,17 +460,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
     let wikiLink = <></>
     if (knownFixes && knownFixes.wikiLink) {
-      wikiLink = (
-        <p className="wikiLink">
-          <Info />
-          <span>
-            <Trans key="wikiLink" i18n={i18n}>
-              Important information about this game, read this:&nbsp;
-              <Link to={knownFixes.wikiLink}>Open page</Link>
-            </Trans>
-          </span>
-        </p>
-      )
+      wikiLink = <WikiLink wikiLink={knownFixes.wikiLink} />
     }
 
     if (!title) {

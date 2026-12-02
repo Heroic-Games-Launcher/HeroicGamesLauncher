@@ -240,7 +240,8 @@ export default function DownloadDialog({
         title,
         message: (
           <Trans
-            key="install.anticheat-warning.disabled_installation"
+            i18nKey="install.anticheat-warning.disabled_installation"
+            ns="gamepage"
             i18n={i18n}
           >
             This game uses anticheat software that is not compatible with your

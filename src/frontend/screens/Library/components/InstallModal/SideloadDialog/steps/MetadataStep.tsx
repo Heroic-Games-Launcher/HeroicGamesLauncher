@@ -31,7 +31,11 @@ export default function MetadataStep({
         )}
       >
         <span className="sideloadImportHint">
-          <Trans i18n={i18n} key="sideload.import-hint.content">
+          <Trans
+            i18n={i18n}
+            i18nKey="sideload.import-hint.content"
+            ns="gamepage"
+          >
             Do NOT use this feature for that.
             <br />
             Instead, <NavLink to={'/login'}>log into</NavLink> the store, look
