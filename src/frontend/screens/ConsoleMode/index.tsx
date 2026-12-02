@@ -14,7 +14,8 @@ import classNames from 'classnames'
 
 import ContextProvider from 'frontend/state/ContextProvider'
 import { sendKill } from 'frontend/helpers'
-import { compareGameTitles, updateGame } from 'frontend/helpers/library'
+import { updateGame } from 'frontend/helpers/library'
+import { compareGameTitles } from 'frontend/helpers/gameSort'
 import { useControllerBattery } from 'frontend/hooks/useControllerBattery'
 import { Icon } from 'frontend/components/UI'
 import {

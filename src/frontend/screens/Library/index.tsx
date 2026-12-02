@@ -29,9 +29,9 @@ import {
   itchioCategories,
   steamCategories,
   normalizeTitle,
-  compareGameTitles,
   countGames
 } from 'frontend/helpers/library'
+import { compareGameTitles } from 'frontend/helpers/gameSort'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
 import { Category, PlatformsFilters, StoresFilters } from 'frontend/types'
