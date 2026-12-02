@@ -5,10 +5,12 @@ import {
   InstallPlatform,
   WineInstallation,
   GameInfo,
+  GameSettings,
   EnviromentVariable
 } from 'common/types'
 import {
   getSideloadPresetAppName,
+  getSideloadPresetText,
   type SideloadPreset
 } from 'common/sideload_presets'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
@@ -56,6 +58,7 @@ type Props = {
   setTitle: (title: string) => void
   preset?: SideloadPreset
   onBackToPresets?: () => void
+  onPresetBusyChange?: (busy: boolean) => void
 }
 
 type SupportedSteps = 'meta' | 'images' | 'compat' | 'install' | 'finish'
@@ -73,7 +76,8 @@ export default function SideloadDialog({
   title,
   setTitle,
   preset,
-  onBackToPresets
+  onBackToPresets,
+  onPresetBusyChange
 }: Props) {
   const { t } = useTranslation('gamepage')
   const [activeStep, setActiveStep] = useState(0)
@@ -103,10 +107,60 @@ export default function SideloadDialog({
   const presetStarted = useRef(false)
   const presetRunId = useRef(0)
 
-  const { refreshLibrary, platform } = useContext(ContextProvider)
+  const { refreshLibrary, platform, showDialogModal } =
+    useContext(ContextProvider)
 
   const appPlatform = gameInfo.install?.platform || platformToInstall
   const activePresetId = preset?.id
+  const presetText = preset ? getSideloadPresetText(t, preset) : undefined
+
+  const withAdvancedSettings = useCallback(
+    (settings: GameSettings): GameSettings => ({
+      ...settings,
+      winePrefix,
+      wineVersion: wineVersion || settings.wineVersion,
+      wineCrossoverBottle: crossoverBottle,
+      ...(environmentOptions.length
+        ? { enviromentOptions: environmentOptions }
+        : {}),
+      ...(umuGameId.trim() ? { umuGameId } : {})
+    }),
+    [winePrefix, wineVersion, crossoverBottle, environmentOptions, umuGameId]
+  )
+
+  const getConfigOverride = useCallback(
+    (settings: GameSettings): Partial<GameSettings> => {
+      // Only write per-game values the user explicitly set. Empty values must
+      // inherit the global configuration instead of freezing it.
+      const advanced = Object.fromEntries(
+        Object.entries(settings).filter(
+          ([key]) => key !== 'enviromentOptions' && key !== 'umuGameId'
+        )
+      ) as Partial<GameSettings>
+
+      return {
+        ...advanced,
+        ...(environmentOptions.length
+          ? { enviromentOptions: environmentOptions }
+          : {}),
+        ...(umuGameId.trim() ? { umuGameId } : {})
+      }
+    },
+    [environmentOptions, umuGameId]
+  )
+
+  const perGameSettings = useMemo(
+    () => ({
+      winePrefix,
+      wineVersion,
+      wineCrossoverBottle: crossoverBottle,
+      ...(environmentOptions.length
+        ? { enviromentOptions: environmentOptions }
+        : {}),
+      ...(umuGameId.trim() ? { umuGameId } : {})
+    }),
+    [winePrefix, wineVersion, crossoverBottle, environmentOptions, umuGameId]
+  )
 
   useEffect(() => {
     void window.api.steamgriddb.hasApiKey().then(setHasSgdbKey)
@@ -199,6 +253,15 @@ export default function SideloadDialog({
     })
   }, [activePresetId])
 
+  useEffect(
+    () => () => {
+      // Invalidate any download/install chain that is still in flight when
+      // the dialog closes.
+      presetRunId.current++
+    },
+    []
+  )
+
   async function handleInstall(): Promise<void> {
     setAddingApp(true)
     window.api.addNewApp({
@@ -219,16 +282,10 @@ export default function SideloadDialog({
       presetId: preset?.id
     })
 
-    if (!editMode && !preset) {
+    if (!editMode) {
       await window.api.writeConfig({
         appName: app_name,
-        config: {
-          winePrefix,
-          wineVersion,
-          wineCrossoverBottle: crossoverBottle,
-          enviromentOptions: environmentOptions,
-          umuGameId
-        }
+        config: perGameSettings
       })
     }
 
@@ -288,17 +345,10 @@ export default function SideloadDialog({
         if (!gameSettings) {
           return
         }
-        const settingsWithAdvanced = {
-          ...gameSettings,
-          winePrefix,
-          wineVersion: wineVersion || gameSettings.wineVersion,
-          wineCrossoverBottle: crossoverBottle,
-          enviromentOptions: environmentOptions,
-          umuGameId
-        }
+        const settingsWithAdvanced = withAdvancedSettings(gameSettings)
         await writeConfig({
           appName: app_name,
-          config: settingsWithAdvanced
+          config: getConfigOverride(settingsWithAdvanced)
         })
         await window.api.runWineCommand({
           commandParts: [exeToRun],
@@ -361,20 +411,12 @@ export default function SideloadDialog({
         throw new Error('Missing game settings')
       }
       // Windows installers run natively, so no Wine settings are needed there.
-      await writeConfig({
-        appName: app_name,
-        config:
-          platform === 'win32'
-            ? gameSettings
-            : {
-                ...gameSettings,
-                winePrefix,
-                wineVersion: wineVersion || gameSettings.wineVersion,
-                wineCrossoverBottle: crossoverBottle,
-                enviromentOptions: environmentOptions,
-                umuGameId
-              }
-      })
+      if (platform !== 'win32') {
+        await writeConfig({
+          appName: app_name,
+          config: getConfigOverride(withAdvancedSettings(gameSettings))
+        })
+      }
       if (isStale()) {
         return
       }
@@ -433,14 +475,7 @@ export default function SideloadDialog({
 
     await writeConfig({
       appName: app_name,
-      config: {
-        ...gameSettings,
-        winePrefix,
-        wineVersion: wineVersion || gameSettings.wineVersion,
-        wineCrossoverBottle: crossoverBottle,
-        enviromentOptions: environmentOptions,
-        umuGameId
-      }
+      config: getConfigOverride(withAdvancedSettings(gameSettings))
     })
     setWinetricksOpen(true)
   }
@@ -486,11 +521,17 @@ export default function SideloadDialog({
   const presetStepInfo: Record<SupportedSteps, StepperStep> = {
     ...stepInfo,
     compat: {
-      title: t('sideload.presets.step.setup', 'Setup'),
-      description: t(
-        'sideload.presets.step.setup-desc',
-        'Wine prefix and version'
-      )
+      title:
+        platform === 'win32'
+          ? t('sideload.presets.step.install-options', 'Installation options')
+          : t('sideload.presets.step.setup', 'Setup'),
+      description:
+        platform === 'win32'
+          ? t(
+              'sideload.presets.step.install-options-desc',
+              'Silent installation'
+            )
+          : t('sideload.presets.step.setup-desc', 'Wine prefix and version')
     },
     install: {
       title: t('sideload.presets.step.install', 'Installation'),
@@ -511,7 +552,10 @@ export default function SideloadDialog({
   const flowSteps: SupportedSteps[] = useMemo(() => {
     if (preset) {
       const steps: SupportedSteps[] = []
-      if (preset.kind === 'launcher' && platform !== 'win32') {
+      if (
+        preset.kind === 'launcher' &&
+        (platform !== 'win32' || preset.launcher?.installer.silentArgs)
+      ) {
         steps.push('compat')
       }
       if (preset.kind === 'launcher') {
@@ -608,20 +652,24 @@ export default function SideloadDialog({
                 handleChange={() => setInstallSilently(!installSilently)}
               />
             )}
-            {wineSelector}
-            <SideloadAdvanced
-              canRunWinetricks={Boolean(
-                wineVersion && winePrefix && winePrefix !== '...'
-              )}
-              onOpenWinetricks={() => void handleOpenWinetricks()}
-              environmentOptions={environmentOptions}
-              onEnvironmentOptionsChange={setEnvironmentOptions}
-              umuGameId={umuGameId}
-              onUmuGameIdChange={setUmuGameId}
-              showUmuOptions={
-                platform === 'linux' && wineVersion?.type === 'proton'
-              }
-            />
+            {platform !== 'win32' && (
+              <>
+                {wineSelector}
+                <SideloadAdvanced
+                  canRunWinetricks={Boolean(
+                    wineVersion && winePrefix && winePrefix !== '...'
+                  )}
+                  onOpenWinetricks={() => void handleOpenWinetricks()}
+                  environmentOptions={environmentOptions}
+                  onEnvironmentOptionsChange={setEnvironmentOptions}
+                  umuGameId={umuGameId}
+                  onUmuGameIdChange={setUmuGameId}
+                  showUmuOptions={
+                    platform === 'linux' && wineVersion?.type === 'proton'
+                  }
+                />
+              </>
+            )}
           </div>
         )
       case 'install':
@@ -637,6 +685,7 @@ export default function SideloadDialog({
               onRetry={handlePresetRetry}
               onCheckAgain={() => void detectAndContinue()}
               onSelectManually={handleSelectExecutableManually}
+              onCancel={handleCancelPreset}
               canRetryInteractive={Boolean(
                 preset?.launcher?.installer.silentArgs
               )}
@@ -657,9 +706,26 @@ export default function SideloadDialog({
       case 'finish':
         return (
           <>
-            {preset?.noteKey && (
+            {presetText?.note && (
               <Alert variant="info" className="sideloadPresetNote">
-                {t(preset.noteKey, '')}
+                {presetText.note}
+              </Alert>
+            )}
+            {preset?.kind === 'launcher' && (
+              <Alert variant="info" className="sideloadPresetNote">
+                {t(
+                  'sideload.presets.next-steps',
+                  'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Heroic.',
+                  { title: preset.title }
+                )}
+              </Alert>
+            )}
+            {preset?.kind === 'launcher' && platform === 'win32' && (
+              <Alert variant="warning" className="sideloadPresetNote">
+                {t(
+                  'sideload.presets.scan-platform-note',
+                  'Scanning installed games is currently available on Linux and macOS only. On Windows, add games with the custom flow for now.'
+                )}
               </Alert>
             )}
             <FinishStep
@@ -702,6 +768,55 @@ export default function SideloadDialog({
       presetPhase === 'running' ||
       presetPhase === 'detecting')
 
+  useEffect(() => {
+    onPresetBusyChange?.(presetBusy)
+  }, [presetBusy, onPresetBusyChange])
+
+  const cancelPresetRun = () => {
+    presetRunId.current++
+    presetStarted.current = false
+    setPresetPhase('idle')
+    setPresetError('')
+    setPresetDownloadProgress(0)
+
+    if (activeStep > 0) {
+      setActiveStep(activeStep - 1)
+    } else if (onBackToPresets) {
+      onBackToPresets()
+    } else {
+      backdropClick()
+    }
+  }
+
+  const handleCancelPreset = () => {
+    if (!presetBusy) {
+      cancelPresetRun()
+      return
+    }
+
+    showDialogModal({
+      title: t(
+        'sideload.presets.closing.title',
+        'Installation is still running'
+      ),
+      message: t(
+        'sideload.presets.closing.message',
+        'The installer is still running. Close the window anyway? The installer may keep running in the background.'
+      ),
+      type: 'MESSAGE',
+      buttons: [
+        {
+          text: t('sideload.presets.closing.continue', 'Close anyway'),
+          variant: 'primary',
+          onClick: cancelPresetRun
+        },
+        {
+          text: t('sideload.presets.closing.cancel', 'Keep installing')
+        }
+      ]
+    })
+  }
+
   const presetInstallStep =
     preset?.kind === 'launcher' && flowSteps[activeStep] === 'install'
 
@@ -734,6 +849,10 @@ export default function SideloadDialog({
           <Button
             variant="ghost"
             onClick={() => {
+              if (presetInstallStep) {
+                handleCancelPreset()
+                return
+              }
               if (canReturnToPresets && onBackToPresets) {
                 onBackToPresets()
                 return
@@ -743,8 +862,6 @@ export default function SideloadDialog({
             disabled={
               addingApp ||
               runningSetup ||
-              presetBusy ||
-              presetInstallStep ||
               (activeStep === 0 && !canReturnToPresets)
             }
           >

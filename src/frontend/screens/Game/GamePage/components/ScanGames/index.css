@@ -134,7 +134,7 @@
   margin-top: var(--space-xs);
 }
 
-.scanGamesDialog__footer {
+.Modal__footer.scanGamesDialog__footer {
   justify-content: space-between;
   gap: var(--space-md);
 }

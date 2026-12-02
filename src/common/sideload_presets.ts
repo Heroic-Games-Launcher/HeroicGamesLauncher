@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next'
+
 import type { InstallPlatform } from './types'
 
 /**
@@ -79,9 +81,6 @@ export interface SideloadPreset {
   id: string
   kind: SideloadPresetKind
   title: string
-  descriptionKey: string
-  /** Optional note shown to the user, for example about DRM or platform support. */
-  noteKey?: string
   platforms: SideloadPresetPlatform[]
   artwork: SideloadPresetArtwork
   web?: SideloadPresetWebApp
@@ -105,7 +104,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'battlenet',
     kind: 'launcher',
     title: 'Battle.net',
-    descriptionKey: 'sideload.presets.battlenet.description',
     platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'battlenet-square.jpg',
@@ -140,8 +138,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'ea-app',
     kind: 'launcher',
     title: 'EA app',
-    descriptionKey: 'sideload.presets.ea-app.description',
-    noteKey: 'sideload.presets.ea-app.note',
     platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'ea-square.jpg',
@@ -172,8 +168,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'ubisoft-connect',
     kind: 'launcher',
     title: 'Ubisoft Connect',
-    descriptionKey: 'sideload.presets.ubisoft-connect.description',
-    noteKey: 'sideload.presets.ubisoft-connect.note',
     platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'ubisoft-square.jpg',
@@ -198,8 +192,6 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'xbox-cloud',
     kind: 'web',
     title: 'Xbox Cloud Gaming',
-    descriptionKey: 'sideload.presets.xbox-cloud.description',
-    noteKey: 'sideload.presets.xbox-cloud.note',
     platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'xbox-square.jpg',
@@ -236,9 +228,54 @@ export function getSideloadPresetPlatform(
   return preset.kind === 'web' ? 'Browser' : 'Windows'
 }
 
+export function getPresetInstallerArgs(
+  preset: SideloadPreset,
+  silent = true
+): string[] {
+  if (!preset.launcher) {
+    return []
+  }
+
+  const { args = [], silentArgs } = preset.launcher.installer
+  return silent && silentArgs?.length ? silentArgs : args
+}
+
 export function isSideloadPresetAvailableOn(
   preset: SideloadPreset,
   platform: SideloadPresetPlatform
 ): boolean {
   return preset.platforms.includes(platform)
+}
+
+/**
+ * Static t() calls keep the preset catalog discoverable by i18next-parser.
+ * Do not turn these keys into dynamically built strings.
+ */
+export function getSideloadPresetText(
+  t: TFunction<'gamepage'>,
+  preset: SideloadPreset
+): { description: string; note?: string } {
+  switch (preset.id) {
+    case 'battlenet':
+      return {
+        description: t('sideload.presets.battlenet.description')
+      }
+    case 'ea-app':
+      return {
+        description: t('sideload.presets.ea-app.description'),
+        note: t('sideload.presets.ea-app.note')
+      }
+    case 'ubisoft-connect':
+      return {
+        description: t('sideload.presets.ubisoft-connect.description'),
+        note: t('sideload.presets.ubisoft-connect.note')
+      }
+    case 'xbox-cloud':
+      return {
+        description: t('sideload.presets.xbox-cloud.description'),
+        note: t('sideload.presets.xbox-cloud.note')
+      }
+    default:
+      return { description: preset.title }
+  }
 }

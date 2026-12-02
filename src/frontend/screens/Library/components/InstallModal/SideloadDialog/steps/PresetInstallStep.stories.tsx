@@ -15,6 +15,7 @@ const meta = {
     onRetry: fn(),
     onCheckAgain: fn(),
     onSelectManually: fn(),
+    onCancel: fn(),
     canRetryInteractive: true,
     onRetryInteractive: fn()
   },

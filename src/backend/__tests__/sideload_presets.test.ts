@@ -3,6 +3,7 @@ import { join, resolve } from 'path'
 
 import {
   SIDELOAD_PRESETS,
+  getPresetInstallerArgs,
   getSideloadPreset,
   getSideloadPresetAppName,
   getSideloadPresetPlatform
@@ -11,6 +12,7 @@ import {
   getPresetCandidatePaths,
   getPresetSearchRoots
 } from 'backend/storeManagers/sideload/preset_paths'
+import { getPresetWinePrefix } from 'backend/storeManagers/sideload/presets'
 
 const publicPresetsFolder = resolve(__dirname, '../../..', 'public', 'presets')
 
@@ -69,6 +71,18 @@ describe('sideload preset catalog', () => {
     expect(battlenet?.launcher?.installer.env?.WINE_SIMULATE_WRITECOPY).toBe(
       '1'
     )
+  })
+
+  it('uses silent args only when the preset supports them', () => {
+    const ubisoft = getSideloadPreset('ubisoft-connect')!
+    const ea = getSideloadPreset('ea-app')!
+
+    expect(getPresetInstallerArgs(ubisoft, true)).toEqual(['/S'])
+    expect(getPresetInstallerArgs(ubisoft, false)).toEqual([])
+    expect(getPresetInstallerArgs(ea, true)).toEqual([
+      'EAX_LAUNCH_CLIENT=0',
+      'IGNORE_INSTALLED=1'
+    ])
   })
 
   it('uses stable app names and the right install platform', () => {
@@ -140,5 +154,48 @@ describe('getPresetCandidatePaths', () => {
     expect(
       getPresetCandidatePaths(preset, { isWindows: false, winePrefix: '' })
     ).toEqual([])
+  })
+
+  it('normalizes Windows separators before joining', () => {
+    const preset = getSideloadPreset('battlenet')!
+    const windowsStyle = {
+      ...preset,
+      launcher: {
+        ...preset.launcher!,
+        exeCandidates: ['Program Files\\Battle.net\\Battle.net.exe']
+      }
+    }
+
+    expect(
+      getPresetCandidatePaths(windowsStyle, {
+        isWindows: false,
+        winePrefix: '/prefixes/battlenet'
+      }).map(normalize)
+    ).toContain(
+      '/prefixes/battlenet/drive_c/Program Files/Battle.net/Battle.net.exe'
+    )
+  })
+})
+
+describe('getPresetWinePrefix', () => {
+  it('does not fall back to the shared default prefix', () => {
+    expect(getPresetWinePrefix({ version: 'v0.1' }, 'preset-ea-app')).toBe(
+      undefined
+    )
+    expect(
+      getPresetWinePrefix(
+        { version: 'v0.1', 'preset-ea-app': {} },
+        'preset-ea-app'
+      )
+    ).toBe(undefined)
+  })
+
+  it('reads the prefix stored in the preset config', () => {
+    expect(
+      getPresetWinePrefix(
+        { 'preset-ea-app': { winePrefix: '/prefixes/ea' } },
+        'preset-ea-app'
+      )
+    ).toBe('/prefixes/ea')
   })
 })

@@ -2,6 +2,7 @@ import {
   copyFileSync,
   existsSync,
   mkdirSync,
+  readFileSync,
   readdirSync,
   renameSync,
   rmSync,
@@ -12,6 +13,7 @@ import { pathToFileURL } from 'url'
 
 import {
   SIDELOAD_PRESETS,
+  getPresetInstallerArgs,
   getSideloadPreset,
   getSideloadPresetAppName,
   type SideloadPreset,
@@ -30,7 +32,12 @@ import { sendFrontendMessage } from 'backend/ipc'
 import { downloadFile, spawnAsync } from 'backend/utils'
 import { isWindows } from 'backend/constants/environment'
 import { getPresetCandidatePaths, getPresetSearchRoots } from './preset_paths'
-import { publicDir, toolsPath, userDataPath } from 'backend/constants/paths'
+import {
+  gamesConfigPath,
+  publicDir,
+  toolsPath,
+  userDataPath
+} from 'backend/constants/paths'
 
 import { libraryStore } from './electronStores'
 
@@ -68,6 +75,45 @@ interface SideloadPresetStatus {
 }
 
 /**
+ * Reads the prefix stored in the preset's own config file without creating a
+ * config or falling back to the shared default prefix. GameConfig.get() starts
+ * an asynchronous load, so reading `config` immediately could report the
+ * shared prefix as if it belonged to the preset.
+ */
+function getConfiguredPresetPrefix(appName: string): string | undefined {
+  const configPath = join(gamesConfigPath, `${appName}.json`)
+  if (!existsSync(configPath)) {
+    return undefined
+  }
+
+  try {
+    return getPresetWinePrefix(
+      JSON.parse(readFileSync(configPath, 'utf-8')),
+      appName
+    )
+  } catch {
+    return undefined
+  }
+}
+
+export function getPresetWinePrefix(
+  config: unknown,
+  appName: string
+): string | undefined {
+  if (!config || typeof config !== 'object') {
+    return undefined
+  }
+
+  const gameConfig = (config as Record<string, unknown>)[appName]
+  if (!gameConfig || typeof gameConfig !== 'object') {
+    return undefined
+  }
+
+  const prefix = (gameConfig as Record<string, unknown>).winePrefix
+  return typeof prefix === 'string' ? prefix : undefined
+}
+
+/**
  * Whether a preset is already in the library and whether its prefix still
  * exists on disk. Used by the preset picker to show the "Installed" badge and
  * warn before reusing a prefix.
@@ -81,7 +127,7 @@ export function getPresetStatuses(): Record<string, SideloadPresetStatus> {
     const installed = games.some(
       (game) => game.presetId === preset.id || game.app_name === appName
     )
-    const prefix = GameConfig.get(appName).config?.winePrefix
+    const prefix = getConfiguredPresetPrefix(appName)
     const prefixExists = Boolean(
       prefix && prefix !== '...' && existsSync(prefix)
     )
@@ -189,16 +235,9 @@ export async function runPresetInstaller(
   }
 
   const appName = getSideloadPresetAppName(preset)
-  const {
-    args: interactiveArgs,
-    silentArgs,
-    env = {}
-  } = preset.launcher.installer
+  const { silentArgs, env = {} } = preset.launcher.installer
   const canInstallSilently = Boolean(silentArgs?.length)
-  const args =
-    silent && canInstallSilently
-      ? (silentArgs as string[])
-      : (interactiveArgs ?? [])
+  const args = getPresetInstallerArgs(preset, silent && canInstallSilently)
   const installerEnv = { ...process.env, ...env }
   const logWriter = await createGameLogWriter(appName, 'sideload', 'install')
 

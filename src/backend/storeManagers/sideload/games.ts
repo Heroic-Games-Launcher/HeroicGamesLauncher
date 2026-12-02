@@ -9,6 +9,7 @@ import {
 import { libraryStore } from './electronStores'
 import { GameConfig } from '../../game_config'
 import { killPattern, sendGameStatusUpdate, shutdownWine } from '../../utils'
+import { sendFrontendMessage } from '../../ipc'
 import { logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { dirname } from 'path'
 import { existsSync, rmSync } from 'graceful-fs'
@@ -92,18 +93,19 @@ export default class SideloadGame implements Game {
 
   async stop(): Promise<void> {
     const {
-      install: { executable = undefined }
+      install: { executable = undefined },
+      launchUrl
     } = this.getGameInfo()
 
     if (executable) {
       const split = executable.split('/')
       const exe = split[split.length - 1]
       killPattern(exe)
+    }
 
-      if (!this.isNative()) {
-        const gameSettings = await this.getSettings()
-        shutdownWine(gameSettings)
-      }
+    if ((executable || launchUrl) && !this.isNative()) {
+      const gameSettings = await this.getSettings()
+      shutdownWine(gameSettings)
     }
   }
 
@@ -130,6 +132,7 @@ export default class SideloadGame implements Game {
       removePrefix(this.id, 'sideload')
     }
     libraryStore.set('games', current)
+    sendFrontendMessage('refreshLibrary', 'sideload')
 
     if (deleteFiles && executable !== undefined) {
       rmSync(dirname(executable), { recursive: true })

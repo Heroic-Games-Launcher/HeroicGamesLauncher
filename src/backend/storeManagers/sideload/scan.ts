@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, readdirSync, statSync } from 'graceful-fs'
+import { readFile, readdir, realpath, stat } from 'node:fs/promises'
+import { existsSync } from 'graceful-fs'
 import { basename, join } from 'path'
 import axios from 'axios'
 
@@ -36,15 +37,59 @@ const executableExcludePattern =
   /(unins|uninstall|setup|installer|helper|cleanup|touchup|crash|report|update|patch|launcher|dxsetup|redist|vc_|eula|readme|autorun|touchup)/i
 
 export function decodeRegistryString(value: string): string {
-  return value
-    .replace(/\\x([0-9a-fA-F]{2,4})/g, (_match, hex: string) =>
-      String.fromCharCode(parseInt(hex, 16))
-    )
-    .replace(/\\n/g, '\n')
-    .replace(/\\r/g, '\r')
-    .replace(/\\t/g, '\t')
-    .replace(/\\"/g, '"')
-    .replace(/\\\\/g, '\\')
+  let decoded = ''
+
+  for (let index = 0; index < value.length; index++) {
+    const character = value[index]
+    if (character !== '\\') {
+      decoded += character
+      continue
+    }
+
+    const next = value[index + 1]
+    if (next === undefined) {
+      decoded += '\\'
+      continue
+    }
+
+    switch (next) {
+      case 'n':
+        decoded += '\n'
+        index++
+        break
+      case 'r':
+        decoded += '\r'
+        index++
+        break
+      case 't':
+        decoded += '\t'
+        index++
+        break
+      case '"':
+        decoded += '"'
+        index++
+        break
+      case '\\':
+        decoded += '\\'
+        index++
+        break
+      case 'x': {
+        const hex = /^[0-9a-fA-F]{1,4}/.exec(value.slice(index + 2))?.[0]
+        if (hex) {
+          decoded += String.fromCharCode(parseInt(hex, 16))
+          index += 1 + hex.length
+        } else {
+          decoded += '\\'
+        }
+        break
+      }
+      default:
+        // Unknown escapes keep the backslash and the following character.
+        decoded += character
+    }
+  }
+
+  return decoded
 }
 
 /**
@@ -92,7 +137,9 @@ export function parseWineRegistry(text: string): RegistrySection[] {
   return sections
 }
 
-function readRegistrySections(prefixRoot: string): RegistrySection[] {
+async function readRegistrySections(
+  prefixRoot: string
+): Promise<RegistrySection[]> {
   const sections = new Map<string, RegistrySection>()
 
   for (const file of ['system.reg', 'user.reg']) {
@@ -101,7 +148,7 @@ function readRegistrySections(prefixRoot: string): RegistrySection[] {
       continue
     }
     try {
-      const parsed = parseWineRegistry(readFileSync(filePath, 'utf-8'))
+      const parsed = parseWineRegistry(await readFile(filePath, 'utf-8'))
       for (const section of parsed) {
         const existing = sections.get(section.name)
         if (existing) {
@@ -141,11 +188,22 @@ function registryPathToLocal(
   }
   const normalized = windowsPath.replaceAll('\\', '/')
   const match = /^([a-zA-Z]):\/(.*)$/.exec(normalized)
-  if (!match || match[1].toLowerCase() !== 'c') {
+  if (!match) {
     return undefined
   }
   const parts = match[2].split('/').filter(Boolean)
-  return join(prefixRoot, 'drive_c', ...parts)
+  const drive = match[1].toLowerCase()
+
+  if (drive === 'c') {
+    return join(prefixRoot, 'drive_c', ...parts)
+  }
+
+  // Other drives are exposed by Wine as dosdevices/<letter>: symlinks.
+  const driveRoot = join(prefixRoot, 'dosdevices', `${drive}:`)
+  if (!existsSync(driveRoot)) {
+    return undefined
+  }
+  return join(driveRoot, ...parts)
 }
 
 function stripTrademarks(value: string): string {
@@ -156,25 +214,46 @@ function stripTrademarks(value: string): string {
     .trim()
 }
 
-function findExecutableInDirectory(
+async function findExecutableInDirectory(
   directory: string,
   depth = 4
-): string | undefined {
+): Promise<string | undefined> {
   let best: { path: string; size: number } | undefined
+  const visited = new Set<string>()
 
-  const walk = (current: string, remaining: number) => {
+  const walk = async (current: string, remaining: number) => {
+    let realPath: string
+    try {
+      realPath = await realpath(current)
+    } catch {
+      return
+    }
+    if (visited.has(realPath)) {
+      return
+    }
+    visited.add(realPath)
+
     let entries
     try {
-      entries = readdirSync(current, { withFileTypes: true })
+      entries = await readdir(current, { withFileTypes: true })
     } catch {
       return
     }
 
     for (const entry of entries) {
       const entryPath = join(current, entry.name)
-      if (entry.isDirectory()) {
+      let isDirectory = entry.isDirectory()
+      if (!isDirectory && entry.isSymbolicLink()) {
+        try {
+          isDirectory = (await stat(entryPath)).isDirectory()
+        } catch {
+          isDirectory = false
+        }
+      }
+
+      if (isDirectory) {
         if (remaining > 0 && entry.name !== '__Installer') {
-          walk(entryPath, remaining - 1)
+          await walk(entryPath, remaining - 1)
         }
         continue
       }
@@ -185,7 +264,7 @@ function findExecutableInDirectory(
         continue
       }
       try {
-        const size = statSync(entryPath).size
+        const size = (await stat(entryPath)).size
         if (!best || size > best.size) {
           best = { path: entryPath, size }
         }
@@ -195,7 +274,7 @@ function findExecutableInDirectory(
     }
   }
 
-  walk(directory, depth)
+  await walk(directory, depth)
   return best?.path
 }
 
@@ -261,10 +340,10 @@ function scanUbisoft(
   return games
 }
 
-function scanEA(
+async function scanEA(
   prefixRoot: string,
   sections: RegistrySection[]
-): ScannedSideloadGame[] {
+): Promise<ScannedSideloadGame[]> {
   const games: ScannedSideloadGame[] = []
   const seen = new Set<string>()
 
@@ -298,7 +377,7 @@ function scanEA(
     }
 
     const executable =
-      findExecutableInDirectory(installDir) ??
+      (await findExecutableInDirectory(installDir)) ??
       getDisplayIconExecutable(prefixRoot, section.values['DisplayIcon'])
     if (!executable) {
       continue
@@ -323,10 +402,10 @@ function scanEA(
   return games
 }
 
-function scanBattleNet(
+async function scanBattleNet(
   prefixRoot: string,
   sections: RegistrySection[]
-): ScannedSideloadGame[] {
+): Promise<ScannedSideloadGame[]> {
   const games: ScannedSideloadGame[] = []
   const seen = new Set<string>()
   const hasBattlenetProtocol = sections.some((section) =>
@@ -364,7 +443,7 @@ function scanBattleNet(
 
     const executable =
       getDisplayIconExecutable(prefixRoot, section.values['DisplayIcon']) ??
-      findExecutableInDirectory(installDir)
+      (await findExecutableInDirectory(installDir))
     if (!executable) {
       continue
     }
@@ -384,11 +463,11 @@ function scanBattleNet(
   return games
 }
 
-export function scanGamesForPreset(
+export async function scanGamesForPreset(
   preset: SideloadPreset,
   prefixRoot: string,
   sections: RegistrySection[]
-): ScannedSideloadGame[] {
+): Promise<ScannedSideloadGame[]> {
   switch (preset.id) {
     case 'ubisoft-connect':
       return scanUbisoft(prefixRoot, sections)
@@ -487,7 +566,11 @@ export async function scanPresetGames(
 
   const games = markAlreadyAdded(
     preset,
-    scanGamesForPreset(preset, registryRoot, readRegistrySections(registryRoot))
+    await scanGamesForPreset(
+      preset,
+      registryRoot,
+      await readRegistrySections(registryRoot)
+    )
   ).sort((a, b) => a.title.localeCompare(b.title))
 
   const missing = getMissingGames(preset, games)
@@ -581,11 +664,9 @@ export async function addScannedGames(
     libraryManagerMap['sideload'].addNewApp(gameInfo)
 
     await writeConfig(appName, {
-      ...launcherSettings,
-      launcherArgs: '',
-      targetExe: '',
-      // The UMU id is per game, not inherited from the launcher.
-      umuGameId: ''
+      winePrefix: launcherSettings.winePrefix,
+      wineVersion: launcherSettings.wineVersion,
+      wineCrossoverBottle: launcherSettings.wineCrossoverBottle
     })
 
     added.push(appName)

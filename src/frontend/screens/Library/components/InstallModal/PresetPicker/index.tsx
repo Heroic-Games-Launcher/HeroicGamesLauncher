@@ -1,11 +1,12 @@
 import './index.scss'
-import { KeyboardEvent, useContext, useEffect, useMemo, useState } from 'react'
+import { useContext, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { CircleCheck, Globe, Layers, Plus } from 'lucide-react'
 
 import {
   SIDELOAD_PRESETS,
+  getSideloadPresetText,
   type SideloadPreset,
   type SideloadPresetPlatform,
   isSideloadPresetAvailableOn
@@ -35,17 +36,6 @@ type PresetStatus = {
   prefix?: string
 }
 
-function handleCardKeyDown(
-  event: KeyboardEvent<HTMLDivElement>,
-  onSelect: () => void
-) {
-  if (event.target !== event.currentTarget) return
-  if (event.key === 'Enter' || event.key === ' ') {
-    event.preventDefault()
-    onSelect()
-  }
-}
-
 function PresetCard({
   preset,
   artwork,
@@ -59,16 +49,14 @@ function PresetCard({
 }) {
   const { t } = useTranslation('gamepage')
   const isLauncher = preset.kind === 'launcher'
+  const { description } = getSideloadPresetText(t, preset)
 
   return (
     <div
       className={classNames('presetCard', {
         'presetCard--installed': installed
       })}
-      role="button"
-      tabIndex={0}
       onClick={onSelect}
-      onKeyDown={(event) => handleCardKeyDown(event, onSelect)}
       data-testid={`preset-${preset.id}`}
     >
       <FeatureCard
@@ -83,7 +71,7 @@ function PresetCard({
           />
         }
         title={preset.title}
-        description={t(preset.descriptionKey, preset.title)}
+        description={description}
         meta={
           <>
             <Badge
@@ -112,7 +100,6 @@ function PresetCard({
                 event.stopPropagation()
                 onSelect()
               }}
-              onKeyDown={(event) => event.stopPropagation()}
             >
               {installed
                 ? t('sideload.presets.add-again', 'Add again')
@@ -131,10 +118,7 @@ function CustomEntry({ onSelect }: { onSelect: () => void }) {
   return (
     <div
       className="presetCustomEntry"
-      role="button"
-      tabIndex={0}
       onClick={onSelect}
-      onKeyDown={(event) => handleCardKeyDown(event, onSelect)}
       data-testid="preset-custom"
     >
       <span className="presetCustomEntry__icon">
@@ -153,6 +137,12 @@ function CustomEntry({ onSelect }: { onSelect: () => void }) {
             'Use any executable, script or web URL.'
           )}
         </span>
+        <span className="presetCustomEntry__hint">
+          {t(
+            'sideload.presets.custom.store-hint',
+            'Epic, GOG and Amazon games should be imported from your library after logging in, not added here.'
+          )}
+        </span>
       </span>
       <Button
         variant="secondary"
@@ -160,7 +150,6 @@ function CustomEntry({ onSelect }: { onSelect: () => void }) {
           event.stopPropagation()
           onSelect()
         }}
-        onKeyDown={(event) => event.stopPropagation()}
       >
         {t('sideload.presets.custom.action', 'Custom')}
       </Button>

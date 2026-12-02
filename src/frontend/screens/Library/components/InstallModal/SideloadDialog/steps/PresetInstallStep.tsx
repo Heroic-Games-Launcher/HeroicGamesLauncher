@@ -30,6 +30,7 @@ type Props = {
   onRetry: () => void
   onCheckAgain: () => void
   onSelectManually: () => void
+  onCancel: () => void
   canRetryInteractive: boolean
   onRetryInteractive: () => void
 }
@@ -44,11 +45,17 @@ export default function PresetInstallStep({
   onRetry,
   onCheckAgain,
   onSelectManually,
+  onCancel,
   canRetryInteractive,
   onRetryInteractive
 }: Props) {
   const { t } = useTranslation('gamepage')
   const logContent = useInstallerLog(appName, phase === 'running')
+  const cancelButton = (
+    <Button variant="ghost" onClick={onCancel}>
+      {t('sideload.presets.cancel', 'Cancel')}
+    </Button>
+  )
 
   if (phase === 'done') {
     return (
@@ -62,6 +69,13 @@ export default function PresetInstallStep({
             )}
           </span>
         </div>
+        <p className="sideloadPresetInstall__hint">
+          {t(
+            'sideload.presets.next-steps',
+            'Open {{title}}, sign in, install a game there, then return to this page and use "Scan games" to add it to Heroic.',
+            { title: presetTitle }
+          )}
+        </p>
       </div>
     )
   }
@@ -123,6 +137,7 @@ export default function PresetInstallStep({
               )}
             </Button>
           )}
+          {cancelButton}
         </div>
       </div>
     )
@@ -153,6 +168,7 @@ export default function PresetInstallStep({
             { title: presetTitle }
           )}
         </p>
+        <div className="sideloadPresetInstall__actions">{cancelButton}</div>
       </div>
     )
   }
@@ -169,6 +185,7 @@ export default function PresetInstallStep({
             )}
           </span>
         </div>
+        <div className="sideloadPresetInstall__actions">{cancelButton}</div>
       </div>
     )
   }
@@ -197,6 +214,7 @@ export default function PresetInstallStep({
           <Button variant="secondary" onClick={onContinue}>
             {t('sideload.presets.continue', 'Continue anyway')}
           </Button>
+          {cancelButton}
         </div>
         <div className="sideloadPresetInstall__log">
           {logContent ? (
@@ -222,6 +240,7 @@ export default function PresetInstallStep({
           {t('sideload.presets.preparing', 'Preparing the installer…')}
         </span>
       </div>
+      <div className="sideloadPresetInstall__actions">{cancelButton}</div>
     </div>
   )
 }

@@ -1584,8 +1584,8 @@ addHandler('downloadSideloadPresetInstaller', async (e, presetId) =>
   downloadPresetInstaller(presetId)
 )
 
-addHandler('runSideloadPresetInstaller', async (e, presetId) =>
-  runPresetInstaller(presetId)
+addHandler('runSideloadPresetInstaller', async (e, presetId, silent) =>
+  runPresetInstaller(presetId, silent)
 )
 
 addHandler('detectSideloadPresetExecutable', async (e, presetId) =>

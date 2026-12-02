@@ -62,6 +62,7 @@
             "message": "Do you want to uninstall \"{{title}}\"?",
             "prefix_warning": "The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
+            "shared_prefix_warning": "This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.",
             "title": "Uninstall"
         },
         "update": {
@@ -405,11 +406,22 @@
             "add-again": "Add again",
             "badge-launcher": "Launcher",
             "badge-web": "Web app",
+            "battlenet": {
+                "description": "Blizzard's launcher for World of Warcraft, Diablo, Overwatch and more."
+            },
+            "cancel": "Cancel",
             "check-again": "Check again",
+            "closing": {
+                "cancel": "Keep installing",
+                "continue": "Close anyway",
+                "message": "The installer is still running. Close the window anyway? The installer may keep running in the background.",
+                "title": "Installation is still running"
+            },
             "continue": "Continue anyway",
             "custom": {
                 "action": "Custom",
                 "description": "Use any executable, script or web URL.",
+                "store-hint": "Epic, GOG and Amazon games should be imported from your library after logging in, not added here.",
                 "title": "Add a custom app, game or script"
             },
             "detecting": "Looking for the installed application…",
@@ -417,6 +429,10 @@
             "done": "Executable found, you can finish the setup.",
             "downloading": "Downloading the installer…",
             "downloading-hint": "Heroic downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.",
+            "ea-app": {
+                "description": "Electronic Arts' launcher for EA games.",
+                "note": "The EA app needs a recent Wine version. If the installer fails, try a different Wine or Proton version in the setup step."
+            },
             "error": {
                 "description": "Heroic could not finish setting up {{title}}. You can try again or select the executable manually.",
                 "title": "Something went wrong"
@@ -427,6 +443,7 @@
                 "no-prefix-message": "Continuing will run the preset again. You can adjust the setup in the next step.",
                 "title": "{{title}} is already installed"
             },
+            "next-steps": "Open {{title}}, sign in, install a game there, then return to this page and use \"Scan games\" to add it to Heroic.",
             "not-found": {
                 "description": "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",
                 "title": "We couldn't find the installed app"
@@ -444,6 +461,7 @@
                 "title": "Complete the {{title}} installation",
                 "waiting-log": "Waiting for installer output…"
             },
+            "scan-platform-note": "Scanning installed games is currently available on Linux and macOS only. On Windows, add games with the custom flow for now.",
             "select-manually": "Select executable manually",
             "silent-install": {
                 "description": "Run the installer without showing its window. Turn this off if the silent install fails.",
@@ -452,6 +470,8 @@
             "step": {
                 "install": "Installation",
                 "install-desc": "Download and run the installer",
+                "install-options": "Installation options",
+                "install-options-desc": "Silent installation",
                 "options": "Options",
                 "options-desc": "Executable and launch options",
                 "setup": "Setup",
@@ -459,9 +479,17 @@
             },
             "subtitle": "Start from a preset, or add your own executable or web URL.",
             "title": "Add a game or app",
+            "ubisoft-connect": {
+                "description": "Ubisoft's launcher for Assassin's Creed, Far Cry and more.",
+                "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, check Heroic's wiki page for Ubisoft Connect."
+            },
             "warning": {
                 "cancel": "Cancel",
                 "continue": "Continue anyway"
+            },
+            "xbox-cloud": {
+                "description": "Stream Xbox games from the cloud in a dedicated fullscreen window.",
+                "note": "Xbox Cloud Gaming is officially supported in Edge and Chrome on Windows and macOS. On Linux, Microsoft may block streaming, and gamepad support depends on your setup."
             }
         },
         "step": {

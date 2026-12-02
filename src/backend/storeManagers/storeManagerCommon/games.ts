@@ -198,10 +198,10 @@ export async function launchGame(
     }
   }
 
-  // Scanned store games are launched through the store client via its URL
-  // protocol. This keeps updates, DRM and the store session working, at the
-  // cost of Heroic not tracking the game process (playtime/stop).
-  if (launchUrl) {
+  // Scanned store games can be launched through the store client via its URL
+  // protocol, but an executable (including one chosen while editing the game)
+  // takes precedence so edits are respected.
+  if (launchUrl && !executable) {
     logInfo(
       `launching ${appName} through protocol: ${launchUrl}`,
       LogPrefix.Backend

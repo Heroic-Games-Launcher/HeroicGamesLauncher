@@ -19,9 +19,8 @@ function resolveWindowsRelativePath(
   programFiles?: string,
   programFilesX86?: string
 ): string | undefined {
-  const match = /^(Program Files \(x86\)|Program Files)[/\\](.+)$/.exec(
-    relativePath
-  )
+  const normalized = relativePath.replaceAll('\\', '/')
+  const match = /^(Program Files \(x86\)|Program Files)\/(.+)$/.exec(normalized)
   if (!match) {
     return undefined
   }
@@ -29,7 +28,7 @@ function resolveWindowsRelativePath(
     match[1] === 'Program Files (x86)'
       ? (programFilesX86 ?? 'C:\\Program Files (x86)')
       : (programFiles ?? 'C:\\Program Files')
-  return join(base, match[2])
+  return join(base, match[2].replaceAll('/', '\\'))
 }
 
 /**
@@ -72,7 +71,9 @@ export function getPresetCandidatePaths(
   return [
     join(winePrefix, 'pfx', 'drive_c'),
     join(winePrefix, 'drive_c')
-  ].flatMap((root) => candidates.map((candidate) => join(root, candidate)))
+  ].flatMap((root) =>
+    candidates.map((candidate) => join(root, candidate.replaceAll('\\', '/')))
+  )
 }
 
 /**
@@ -107,7 +108,7 @@ export function getPresetSearchRoots(
   }
 
   return [
-    join(winePrefix, 'pfx', 'drive_c', root),
-    join(winePrefix, 'drive_c', root)
+    join(winePrefix, 'pfx', 'drive_c', root.replaceAll('\\', '/')),
+    join(winePrefix, 'drive_c', root.replaceAll('\\', '/'))
   ]
 }

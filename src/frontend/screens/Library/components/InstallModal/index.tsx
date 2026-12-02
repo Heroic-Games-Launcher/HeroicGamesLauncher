@@ -48,7 +48,7 @@ export type AvailablePlatforms = {
 }[]
 
 function InstallModal({ appName, runner, gameInfo = null }: Props) {
-  const { platform, isLinuxArm } = useContext(ContextProvider)
+  const { platform, isLinuxArm, showDialogModal } = useContext(ContextProvider)
   const { t, i18n } = useTranslation('gamepage')
   const { action = 'install' } = useInstallGameModal()
 
@@ -61,6 +61,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   )
   const [preset, setPreset] = useState<SideloadPreset>()
   const [customFlow, setCustomFlow] = useState(false)
+  const [presetBusy, setPresetBusy] = useState(false)
 
   const [steamPlatforms, setSteamPlatforms] = useState<
     InstallPlatform[] | null
@@ -234,18 +235,47 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const isThirdPartyManagedApp = gameInfo && !!gameInfo.thirdPartyManagedApp
   const isImportMode = action === 'import'
 
-  const closeModal = () => closeInstallGameModal()
+  const closeModal = () => {
+    if (presetBusy) {
+      showDialogModal({
+        title: t(
+          'sideload.presets.closing.title',
+          'Installation is still running'
+        ),
+        message: t(
+          'sideload.presets.closing.message',
+          'The installer is still running. Close the window anyway? The installer may keep running in the background.'
+        ),
+        type: 'MESSAGE',
+        buttons: [
+          {
+            text: t('sideload.presets.closing.continue', 'Close anyway'),
+            variant: 'primary',
+            onClick: () => closeInstallGameModal()
+          },
+          {
+            text: t('sideload.presets.closing.cancel', 'Keep installing')
+          }
+        ]
+      })
+      return
+    }
+
+    closeInstallGameModal()
+  }
 
   const showPresetPicker =
     isSideload && !appName && !preset && !customFlow && !isImportMode
 
   const handlePresetSelect = (selectedPreset: SideloadPreset) => {
+    setPresetBusy(false)
     setPreset(selectedPreset)
     setSideloadTitle(selectedPreset.title)
     setPlatformToInstall(getSideloadPresetPlatform(selectedPreset))
   }
 
   const handleBackToPresets = () => {
+    setPresetBusy(false)
     setPreset(undefined)
     setCustomFlow(false)
     setSideloadTitle(t('sideload.field.title', 'Title'))
@@ -366,6 +396,7 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
             platformSelection={platformSelection()}
             preset={preset}
             onBackToPresets={preset ? handleBackToPresets : undefined}
+            onPresetBusyChange={setPresetBusy}
             wineSelector={
               hasWine ? (
                 <WineSelector
