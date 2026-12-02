@@ -2,8 +2,8 @@ import { app } from 'electron'
 import { isAxiosError, type AxiosResponse } from 'axios'
 import { axiosClient } from 'backend/utils'
 
-const REPOSITORY_URL =
-  'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher'
+const WEBSITE_URL = 'https://heroicgameslauncher.com'
+const CONTACT_EMAIL = 'contact@heroicgameslauncher.com'
 const REQUESTS_PER_WINDOW = 30
 const WINDOW_MS = 60_000
 const DEFAULT_RETRY_AFTER_MS = WINDOW_MS
@@ -92,8 +92,11 @@ export function parseRetryAfter(
   return Number.isNaN(date) ? null : Math.max(date, now)
 }
 
-export function pcgamingWikiUserAgent(version = app.getVersion()) {
-  return `HeroicGamesLauncher/${version} (${REPOSITORY_URL})`
+export function pcgamingWikiUserAgent(
+  version = app.getVersion(),
+  electronVersion = process.versions.electron
+) {
+  return `HeroicGamesLauncher/${version} (${WEBSITE_URL}; ${CONTACT_EMAIL}) Electron/${electronVersion}`
 }
 
 const limiter = new RequestLimiter()

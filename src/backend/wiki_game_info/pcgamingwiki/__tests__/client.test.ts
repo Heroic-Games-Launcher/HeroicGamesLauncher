@@ -116,9 +116,9 @@ describe('parseRetryAfter', () => {
 })
 
 describe('pcgamingWikiUserAgent', () => {
-  it('names Heroic, its version and the repository', () => {
-    expect(pcgamingWikiUserAgent('2.20.0')).toBe(
-      'HeroicGamesLauncher/2.20.0 (https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher)'
+  it('names Heroic, its website, a contact and the Electron version', () => {
+    expect(pcgamingWikiUserAgent('3.0.0', '45.1.0')).toBe(
+      'HeroicGamesLauncher/3.0.0 (https://heroicgameslauncher.com; contact@heroicgameslauncher.com) Electron/45.1.0'
     )
   })
 })
@@ -156,7 +156,7 @@ describe('pcgwGet', () => {
     const [url, config] = get.mock.calls[0]
     expect(url).toBe('https://www.pcgamingwiki.com/w/api.php?action=query')
     expect(config?.headers?.['User-Agent']).toMatch(
-      /^HeroicGamesLauncher\/\S+ \(https:\/\/github\.com\/Heroic-Games-Launcher\/HeroicGamesLauncher\)$/
+      /^HeroicGamesLauncher\/\S+ \(https:\/\/heroicgameslauncher\.com; contact@heroicgameslauncher\.com\) Electron\/\S+$/
     )
   })
 
