@@ -1,10 +1,45 @@
-import { createMainWindow } from '../main_window'
+import { buildTextContextMenuTemplate, createMainWindow } from '../main_window'
 import { sendFrontendMessage } from '../ipc'
 import { BrowserWindow, Display, screen } from 'electron'
 import { overrideProcessPlatform } from './constants.test'
 import { configStore } from 'backend/constants/key_value_stores'
 
 jest.mock('../logger')
+
+describe('buildTextContextMenuTemplate', () => {
+  it('offers editing actions for editable fields', () => {
+    expect(
+      buildTextContextMenuTemplate({
+        isEditable: true,
+        selectionText: 'selected'
+      })
+    ).toEqual([
+      { role: 'cut' },
+      { role: 'copy' },
+      { role: 'paste' },
+      { type: 'separator' },
+      { role: 'selectAll' }
+    ])
+  })
+
+  it('offers copy actions for a text selection', () => {
+    expect(
+      buildTextContextMenuTemplate({
+        isEditable: false,
+        selectionText: 'log line'
+      })
+    ).toEqual([{ role: 'copy' }, { role: 'selectAll' }])
+  })
+
+  it('does not open a menu without a selection', () => {
+    expect(
+      buildTextContextMenuTemplate({
+        isEditable: false,
+        selectionText: ' \n '
+      })
+    ).toEqual([])
+  })
+})
 
 describe('main_window', () => {
   describe('sendFrontendMessage', () => {
