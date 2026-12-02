@@ -53,6 +53,7 @@ import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
+import { needsAnticheatConfirmation } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
@@ -272,13 +273,14 @@ export default function DownloadDialog({
     if (!wineSelectionValid) return
 
     if (
-      anticheatInfo &&
-      ['Denied', 'Broken', 'Unknown'].includes(anticheatInfo.status)
+      !ignoreAnticheat &&
+      needsAnticheatConfirmation(anticheatInfo, platform, {
+        appName: gameInfo.app_name,
+        runner: gameInfo.runner
+      })
     ) {
-      if (!ignoreAnticheat) {
-        confirmInstallBrokenAnticheat(path)
-        return
-      }
+      confirmInstallBrokenAnticheat(path)
+      return
     }
 
     backdropClick()
@@ -670,7 +672,11 @@ export default function DownloadDialog({
           />
         ))}
       </ModalHeader>
-      <Anticheat anticheatInfo={anticheatInfo} />
+      <Anticheat
+        anticheatInfo={anticheatInfo}
+        appName={gameInfo.app_name}
+        runner={gameInfo.runner}
+      />
       <ModalContent>
         <div className="InstallModal__sizes">
           <div className="InstallModal__size">

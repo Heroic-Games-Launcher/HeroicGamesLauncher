@@ -1,14 +1,20 @@
 import { MouseEvent, useContext } from 'react'
-import { AntiCheatInfo } from 'common/types'
+import { AntiCheatInfo, Runner } from 'common/types'
 import { createNewWindow } from 'frontend/helpers'
+import { isFortniteOnLinux } from 'frontend/helpers/anticheat'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import './index.scss'
 import Alert from '../Alert'
 import DetailList from '../DetailList'
+import FortniteLinuxNotice from './FortniteLinuxNotice'
 
 type Props = {
   anticheatInfo: AntiCheatInfo | null
+  appName?: string
+  runner?: Runner
+  // Lets stories and tests pick the platform without the app context.
+  platform?: NodeJS.Platform | 'unknown'
 }
 
 const awacyUrl = 'https://areweanticheatyet.com/'
@@ -21,9 +27,21 @@ const VARIANTS = {
   Denied: 'error'
 } as const
 
-export default function Anticheat({ anticheatInfo }: Props) {
+export default function Anticheat({
+  anticheatInfo,
+  appName,
+  runner,
+  platform: platformOverride
+}: Props) {
   const { t } = useTranslation()
-  const { platform } = useContext(ContextProvider)
+  const { platform: contextPlatform } = useContext(ContextProvider)
+  const platform = platformOverride ?? contextPlatform
+
+  // Fortnite on Linux has its own notice, shown even when AreWeAntiCheatYet
+  // has no data for it.
+  if (isFortniteOnLinux(platform, { appName, runner })) {
+    return <FortniteLinuxNotice />
+  }
 
   if (!anticheatInfo) {
     return null
