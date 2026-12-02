@@ -6,10 +6,11 @@ import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 
 import Anticheat from 'frontend/components/UI/Anticheat'
+import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinuxConfirm'
 import { createNewWindow } from 'frontend/helpers'
 import {
-  isFortniteOnLinux,
-  needsAnticheatConfirmation
+  anticheatConfirmationFor,
+  isFortniteOnLinux
 } from 'frontend/helpers/anticheat'
 import { AntiCheatInfo } from 'common/types'
 import translation from '../../../public/locales/en/translation.json'
@@ -21,6 +22,10 @@ jest.mock('frontend/components/UI/DetailList/index.css', () => ({}))
 jest.mock('frontend/helpers', () => ({ createNewWindow: jest.fn() }))
 
 const LINUX_GUIDE = 'https://www.easy.ac/support/articles#linux-setup'
+
+const CAVEAT = 'Steam Deck and SteamOS are not supported for Fortnite yet.'
+
+const TRACKER_NOTE = 'AreWeAntiCheatYet may still list Fortnite as unsupported.'
 
 const base: AntiCheatInfo = {
   status: 'Denied',
@@ -49,6 +54,9 @@ beforeAll(async () => {
   })
 })
 
+const withI18n = (ui: React.ReactElement) =>
+  render(<I18nextProvider i18n={i18n}>{ui}</I18nextProvider>)
+
 const renderAnticheat = (
   anticheatInfo: AntiCheatInfo | null,
   overrides: {
@@ -57,16 +65,14 @@ const renderAnticheat = (
     platform?: NodeJS.Platform | 'unknown'
   } = {}
 ) =>
-  render(
-    <I18nextProvider i18n={i18n}>
-      <Anticheat
-        anticheatInfo={anticheatInfo}
-        appName="Some Game"
-        runner="legendary"
-        platform="linux"
-        {...overrides}
-      />
-    </I18nextProvider>
+  withI18n(
+    <Anticheat
+      anticheatInfo={anticheatInfo}
+      appName="Some Game"
+      runner="legendary"
+      platform="linux"
+      {...overrides}
+    />
   )
 
 describe('Fortnite on Linux notice', () => {
@@ -78,12 +84,11 @@ describe('Fortnite on Linux notice', () => {
       })
 
       expect(screen.getByText('Fortnite on Linux (beta)')).toBeTruthy()
-      expect(screen.getByText(/Epic has enabled Easy Anti-Cheat/)).toBeTruthy()
       expect(
-        screen.getByText(
-          'AreWeAntiCheatYet may still list Fortnite as unsupported.'
-        )
+        screen.getByText(/Fortnite runs in Heroic through Proton/)
       ).toBeTruthy()
+      expect(screen.getByText(CAVEAT)).toBeTruthy()
+      expect(screen.getByText(TRACKER_NOTE)).toBeTruthy()
       expect(container.querySelector('.Alert--info')).not.toBeNull()
       expect(container.querySelector('.Alert--error')).toBeNull()
 
@@ -102,6 +107,7 @@ describe('Fortnite on Linux notice', () => {
     renderAnticheat(null, { appName: 'Fortnite' })
 
     expect(screen.getByText('Fortnite on Linux (beta)')).toBeTruthy()
+    expect(screen.getByText(CAVEAT)).toBeTruthy()
   })
 
   it('matches the app name case-insensitively', () => {
@@ -111,12 +117,59 @@ describe('Fortnite on Linux notice', () => {
     expect(screen.queryByText('Denied')).toBeNull()
   })
 
+  it('renders the caveat in its own block', () => {
+    renderAnticheat(null, { appName: 'Fortnite' })
+
+    const caveat = screen.getByText(CAVEAT)
+    expect(caveat.tagName).toBe('SPAN')
+    expect(caveat.className).toContain('fortniteLinuxCopy__caveat')
+  })
+
   it('opens the Epic guide in a new window', () => {
     renderAnticheat(null, { appName: 'Fortnite' })
 
     fireEvent.click(screen.getByText("Read Epic's Linux setup guide"))
 
     expect(createNewWindow).toHaveBeenCalledWith(LINUX_GUIDE)
+  })
+})
+
+describe('Fortnite on Linux install confirmation', () => {
+  const confirm = (onContinue = jest.fn()) =>
+    getFortniteLinuxConfirmOptions(
+      i18n.getFixedT(null, 'translation'),
+      onContinue
+    )
+
+  it('uses the canonical copy without the tracker note', () => {
+    const options = confirm()
+
+    expect(options.title).toBe('Fortnite on Linux (beta)')
+
+    const { container } = withI18n(<>{options.message}</>)
+
+    expect(
+      screen.getByText(/Fortnite runs in Heroic through Proton/)
+    ).toBeTruthy()
+    expect(screen.getByText(CAVEAT)).toBeTruthy()
+    expect(screen.queryByText(TRACKER_NOTE)).toBeNull()
+    expect(screen.getByText("Read Epic's Linux setup guide")).toBeTruthy()
+    expect(container.textContent).not.toContain(
+      'there is nothing you (or the Heroic team) can do about it'
+    )
+  })
+
+  it('offers Continue installation and Cancel', () => {
+    const onContinue = jest.fn()
+    const options = confirm(onContinue)
+
+    expect(options.buttons.map((button) => button.text)).toEqual([
+      'Continue installation',
+      'Cancel'
+    ])
+
+    options.buttons[0].onClick()
+    expect(onContinue).toHaveBeenCalledTimes(1)
   })
 })
 
@@ -158,40 +211,49 @@ describe('anticheat gating', () => {
     expect(isFortniteOnLinux('darwin', fortnite)).toBe(false)
   })
 
-  it.each(['Denied', 'Broken', 'Unknown'])(
-    'skips the install confirmation for Fortnite on Linux with %s',
+  it.each(['Denied', 'Broken', 'Unknown', 'Supported'])(
+    'asks for the Fortnite confirmation on Linux with %s',
     (status) => {
       expect(
-        needsAnticheatConfirmation(withStatus(status), 'linux', fortnite)
-      ).toBe(false)
+        anticheatConfirmationFor(withStatus(status), 'linux', fortnite)
+      ).toBe('fortnite')
     }
   )
 
-  it('skips the install confirmation when there is no anticheat data', () => {
-    expect(needsAnticheatConfirmation(null, 'linux', fortnite)).toBe(false)
+  it('asks for the Fortnite confirmation without anticheat data', () => {
+    expect(anticheatConfirmationFor(null, 'linux', fortnite)).toBe('fortnite')
   })
 
-  it('keeps the install confirmation for other games', () => {
+  it('keeps the generic confirmation for other games', () => {
     expect(
-      needsAnticheatConfirmation(withStatus('Denied'), 'linux', {
+      anticheatConfirmationFor(withStatus('Denied'), 'linux', {
         appName: 'Apex Legends',
         runner: 'legendary'
       })
-    ).toBe(true)
+    ).toBe('generic')
   })
 
-  it('keeps the install confirmation for Fortnite on Windows', () => {
+  it('keeps the generic confirmation for Fortnite on Windows', () => {
     expect(
-      needsAnticheatConfirmation(withStatus('Denied'), 'win32', fortnite)
-    ).toBe(true)
+      anticheatConfirmationFor(withStatus('Denied'), 'win32', fortnite)
+    ).toBe('generic')
   })
 
-  it('does not confirm supported anticheat', () => {
+  it('has no confirmation for supported anticheat on other games', () => {
     expect(
-      needsAnticheatConfirmation(withStatus('Supported'), 'linux', {
+      anticheatConfirmationFor(withStatus('Supported'), 'linux', {
         appName: 'Apex Legends',
         runner: 'legendary'
       })
-    ).toBe(false)
+    ).toBeNull()
+  })
+
+  it('has no confirmation without anticheat data on other games', () => {
+    expect(
+      anticheatConfirmationFor(null, 'linux', {
+        appName: 'Apex Legends',
+        runner: 'legendary'
+      })
+    ).toBeNull()
   })
 })

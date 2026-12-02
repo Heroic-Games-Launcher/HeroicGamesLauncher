@@ -11,17 +11,20 @@
   margin-top: var(--space-2xs);
 }
 
-.anticheatInfo .anticheatInfo__fortniteBody,
-.anticheatInfo .anticheatInfo__fortniteNote {
+.fortniteLinuxCopy__body,
+.fortniteLinuxCopy__caveat,
+.fortniteLinuxCopy__trackerNote {
   display: block;
   max-width: 72ch;
 }
 
-.anticheatInfo .anticheatInfo__fortniteNote {
+.fortniteLinuxCopy__caveat,
+.fortniteLinuxCopy__trackerNote {
   margin-top: var(--space-xs);
 }
 
-.anticheatInfo .anticheatInfo__fortniteGuide {
+.fortniteLinuxCopy__guide {
   display: inline-block;
   margin-top: var(--space-xs);
+  max-width: 72ch;
 }

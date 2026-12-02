@@ -5,6 +5,8 @@ export const FORTNITE_APP_NAME = 'fortnite'
 
 export const UNSAFE_ANTICHEAT_STATUSES = ['Denied', 'Broken', 'Unknown']
 
+export type AnticheatConfirmation = 'fortnite' | 'generic' | null
+
 type Platform = NodeJS.Platform | 'unknown'
 
 type AnticheatTarget = {
@@ -28,20 +30,23 @@ export function isFortniteOnLinux(
 }
 
 /**
- * Whether installing this game has to go through the broken anticheat
- * confirmation first. Fortnite on Linux skips it: the notice is the
- * disclosure and installation is allowed without the settings toggle.
+ * Which confirmation, if any, installing this game needs first.
+ *
+ * Fortnite on Linux always gets its own confirmation: the anticheat notice is
+ * the disclosure and the generic broken-anticheat flow, with the Advanced
+ * toggle, does not apply to it.
  */
-export function needsAnticheatConfirmation(
+export function anticheatConfirmationFor(
   anticheatInfo: AntiCheatInfo | null,
   platform: Platform | undefined,
   target: AnticheatTarget
-): boolean {
+): AnticheatConfirmation {
   if (isFortniteOnLinux(platform, target)) {
-    return false
+    return 'fortnite'
   }
 
-  return (
+  const isUnsafe =
     !!anticheatInfo && UNSAFE_ANTICHEAT_STATUSES.includes(anticheatInfo.status)
-  )
+
+  return isUnsafe ? 'generic' : null
 }

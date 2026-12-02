@@ -79,6 +79,10 @@ export const FortniteOnLinux: Story = {
   play: async ({ canvasElement }) => {
     const text = canvasElement.textContent ?? ''
     await expect(text).toContain('Fortnite on Linux (beta)')
+    await expect(text).toContain('Fortnite runs in Heroic through Proton')
+    await expect(text).toContain(
+      'Steam Deck and SteamOS are not supported for Fortnite yet.'
+    )
     await expect(text).toContain("Read Epic's Linux setup guide")
     await expect(text).not.toContain('Denied')
     await expect(text).not.toContain('This game includes anticheat software')
@@ -96,6 +100,9 @@ export const FortniteOnLinuxWithoutData: Story = {
     await expect(canvasElement.querySelector('.anticheatInfo')).not.toBeNull()
     await expect(canvasElement.textContent).toContain(
       'Fortnite on Linux (beta)'
+    )
+    await expect(canvasElement.textContent).toContain(
+      'Steam Deck and SteamOS are not supported for Fortnite yet.'
     )
   }
 }

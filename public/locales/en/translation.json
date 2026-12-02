@@ -47,7 +47,9 @@
     "anticheat": {
         "anticheats": "Anticheats",
         "fortnite_linux": {
-            "body": "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled. Steam Deck and SteamOS are not supported for Fortnite yet.",
+            "body": "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs in Heroic through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled.",
+            "caveat": "Steam Deck and SteamOS are not supported for Fortnite yet.",
+            "continue_installation": "Continue installation",
             "guide": "Read Epic's Linux setup guide",
             "title": "Fortnite on Linux (beta)",
             "tracker_note": "AreWeAntiCheatYet may still list Fortnite as unsupported."

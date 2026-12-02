@@ -21,6 +21,7 @@ import {
 import { BuildItem, DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import { PathSelectionBox, ToggleSwitch } from 'frontend/components/UI'
 import Anticheat from 'frontend/components/UI/Anticheat'
+import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinuxConfirm'
 import {
   ModalHeader,
   ModalFooter,
@@ -53,7 +54,7 @@ import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
-import { needsAnticheatConfirmation } from 'frontend/helpers/anticheat'
+import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
@@ -269,16 +270,30 @@ export default function DownloadDialog({
     }
   }
 
+  function confirmFortniteLinuxInstall(path?: string) {
+    showDialogModal(
+      getFortniteLinuxConfirmOptions(tr, () => {
+        void handleInstall(path, true)
+      })
+    )
+  }
+
   async function handleInstall(path?: string, ignoreAnticheat = false) {
     if (!wineSelectionValid) return
 
-    if (
-      !ignoreAnticheat &&
-      needsAnticheatConfirmation(anticheatInfo, platform, {
-        appName: gameInfo.app_name,
-        runner: gameInfo.runner
-      })
-    ) {
+    const confirmation = ignoreAnticheat
+      ? null
+      : anticheatConfirmationFor(anticheatInfo, platform, {
+          appName: gameInfo.app_name,
+          runner: gameInfo.runner
+        })
+
+    if (confirmation === 'fortnite') {
+      confirmFortniteLinuxInstall(path)
+      return
+    }
+
+    if (confirmation === 'generic') {
       confirmInstallBrokenAnticheat(path)
       return
     }
