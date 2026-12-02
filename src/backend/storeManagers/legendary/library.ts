@@ -38,6 +38,7 @@ import {
   libraryStore
 } from './electronStores'
 import { callRunner } from '../../launcher'
+import { GlobalConfig } from 'backend/config'
 import { dirname, join } from 'path'
 import { isOnline } from 'backend/online_monitor'
 import { LegendaryCommand } from './commands'
@@ -707,6 +708,13 @@ export default class LegendaryLibraryManager implements LibraryManager {
     options.env['LEGENDARY_CONFIG_PATH'] = legendaryConfigPath
 
     const commandParts = this.commandToArgsArray(command)
+
+    // Legendary only honors global options like `-A` before the subcommand,
+    // so they are added here instead of through `LegendaryCommand`.
+    // Unset (0) keeps Legendary's own default of 10 seconds
+    const { legendaryApiTimeout = 0 } = GlobalConfig.get().getSettings()
+    if (legendaryApiTimeout > 0)
+      commandParts.unshift('-A', legendaryApiTimeout.toString())
 
     return callRunner(
       commandParts,
