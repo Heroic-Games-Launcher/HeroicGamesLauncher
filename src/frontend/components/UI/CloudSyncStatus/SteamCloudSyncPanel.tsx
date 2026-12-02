@@ -13,6 +13,8 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { toIntlLocale } from 'common/utils'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 
 import Alert from '../Alert'
 import type { AlertVariant } from '../Alert'
@@ -38,19 +40,6 @@ import './index.css'
 interface Props {
   appName: string
   status: SteamCloudSyncStatus
-}
-
-/** Formats a byte count for the file list. */
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  const units = ['KB', 'MB', 'GB']
-  let value = bytes / 1024
-  let unit = 0
-  while (value >= 1024 && unit < units.length - 1) {
-    value /= 1024
-    unit++
-  }
-  return `${value.toFixed(value < 10 ? 1 : 0)} ${units[unit]}`
 }
 
 /** Ascending, so the last match is the largest unit that still fits. */
@@ -136,6 +125,7 @@ function CloudSyncAction({
  */
 export default function SteamCloudSyncPanel({ appName, status }: Props) {
   const { t, i18n } = useTranslation()
+  const units = useDisplayUnits((state) => state.units)
   const stateLabels = useCloudSyncStateLabels()
 
   const [current, setCurrent] = useState(status)
@@ -262,7 +252,7 @@ export default function SteamCloudSyncPanel({ appName, status }: Props) {
   const fileCountHint = cloudStats
     ? t('cloudSync.hint.fileCount', '{{count}} files · {{size}}', {
         count: cloudStats.count,
-        size: formatSize(cloudStats.size)
+        size: formatSize(cloudStats.size, units)
       })
     : stillChecking
       ? checkingHint
@@ -282,7 +272,7 @@ export default function SteamCloudSyncPanel({ appName, status }: Props) {
       key: 'size',
       header: t('cloudSync.column.size', 'Size'),
       align: 'end',
-      render: (file) => formatSize(file.size)
+      render: (file) => formatSize(file.size, units)
     },
     {
       key: 'modified',

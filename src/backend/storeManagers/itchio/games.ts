@@ -576,6 +576,7 @@ async function importGame(
   info.install = {
     install_path: path,
     install_size: String(installSize),
+    install_size_bytes: installSize,
     is_dlc: false,
     version: installInfo?.upload?.channelName ?? '0',
     platform: installedPlatform,
@@ -634,7 +635,7 @@ function createProgressEmitter(
       appName,
       runner: 'itchio',
       status: action,
-      progress: { percent, bytes: '', eta, downSpeed }
+      progress: { percent, bytes: undefined, eta, downSpeed }
     })
 
     const now = Date.now()
@@ -731,6 +732,7 @@ async function persistInstalledCave(
     cachedInfo.install = {
       install_path: installFolder,
       install_size: String(installInfo.install_size),
+      install_size_bytes: installInfo.install_size,
       is_dlc: false,
       version: installedUpload?.channelName ?? '0',
       platform: installedPlatform,

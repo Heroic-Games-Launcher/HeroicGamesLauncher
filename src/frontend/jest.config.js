@@ -13,7 +13,7 @@ module.exports = {
   rootDir: '../..',
 
   // The root of your source code, typically /src
-  roots: ['<rootDir>/src/frontend'],
+  roots: ['<rootDir>/src/frontend', '<rootDir>/src/common'],
 
   testMatch: ['**/__tests__/**/*.test.{ts,tsx}'],
   // Jest transformations -- this adds support for TypeScript

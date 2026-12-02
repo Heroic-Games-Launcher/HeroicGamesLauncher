@@ -39,7 +39,7 @@ jest.mock('backend/storeManagers', () => {
   }
   const manager = {
     getGameInfo: () => ({}),
-    getInstallInfo: async () => Promise.resolve(undefined),
+    getInstallInfo: jest.fn(async () => Promise.resolve(undefined)),
     getGame: () => game
   }
   return { libraryManagerMap: { steam: manager } }
@@ -204,5 +204,35 @@ describe('auto-updates', () => {
 
     await dm.addToQueue(element('rust', 'update'), { userStarted: true })
     expect(dm.hasFailedUpdate('rust', 'steam')).toBe(false)
+  })
+})
+
+describe('queue size bookkeeping', () => {
+  it('stores the numeric download size for the row', async () => {
+    const { libraryManagerMap } = await import('backend/storeManagers')
+    jest
+      .mocked(libraryManagerMap.steam.getInstallInfo)
+      .mockResolvedValueOnce({ manifest: { download_size: 123456 } } as never)
+
+    await dm.addToQueue(element('sized'))
+    await flush()
+
+    const item = dm
+      .getQueueInformation()
+      .elements.find((entry) => entry.params.appName === 'sized')
+
+    expect(item?.params.sizeBytes).toBe(123456)
+    expect(item?.params.size).toBeUndefined()
+  })
+
+  it('leaves the numeric size undefined when install info is missing', async () => {
+    await dm.addToQueue(element('unsized'))
+    await flush()
+
+    const item = dm
+      .getQueueInformation()
+      .elements.find((entry) => entry.params.appName === 'unsized')
+
+    expect(item?.params.sizeBytes).toBeUndefined()
   })
 })
