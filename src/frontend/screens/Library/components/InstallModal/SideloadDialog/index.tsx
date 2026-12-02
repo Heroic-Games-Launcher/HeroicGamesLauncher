@@ -11,7 +11,8 @@ import {
 import {
   getSideloadPresetAppName,
   getSideloadPresetText,
-  type SideloadPreset
+  type SideloadPreset,
+  type SideloadPresetPlatform
 } from 'common/sideload_presets'
 import { ModalContent, ModalFooter } from 'frontend/components/UI/Modal'
 import Button from 'frontend/components/UI/Button'
@@ -637,6 +638,16 @@ export default function SideloadDialog({
       case 'compat':
         return (
           <div className="sideloadCompatForm">
+            {preset?.requiresCrossover?.includes(
+              platform as SideloadPresetPlatform
+            ) && (
+              <Alert variant="warning" className="sideloadPresetNote">
+                {t(
+                  'sideload.presets.macos-requires-crossover',
+                  'macOS: this launcher needs the commercial CrossOver version. Free Wine builds can install it, but its window does not open.'
+                )}
+              </Alert>
+            )}
             {preset?.launcher?.installer.silentArgs && (
               <ToggleSwitch
                 htmlId="sideload-silent-install"
@@ -686,6 +697,11 @@ export default function SideloadDialog({
               onCheckAgain={() => void detectAndContinue()}
               onSelectManually={handleSelectExecutableManually}
               onCancel={handleCancelPreset}
+              showInstallerNotice={Boolean(
+                preset?.installerOpensApp?.includes(
+                  platform as SideloadPresetPlatform
+                )
+              )}
               canRetryInteractive={Boolean(
                 preset?.launcher?.installer.silentArgs
               )}

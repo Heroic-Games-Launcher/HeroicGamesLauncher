@@ -443,6 +443,8 @@
                 "no-prefix-message": "Continuing will run the preset again. You can adjust the setup in the next step.",
                 "title": "{{title}} is already installed"
             },
+            "macos-installer-notice": "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Heroic's graphics settings. Close it, finish the setup, and start {{title}} from Heroic.",
+            "macos-requires-crossover": "macOS: this launcher needs the commercial CrossOver version. Free Wine builds can install it, but its window does not open.",
             "next-steps": "Open {{title}}, sign in, install a game there, then return to this page and use \"Scan games\" to add it to Heroic.",
             "not-found": {
                 "description": "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",

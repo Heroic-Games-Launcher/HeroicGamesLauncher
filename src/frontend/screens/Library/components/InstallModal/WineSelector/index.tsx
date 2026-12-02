@@ -27,6 +27,7 @@ type Props = {
   appName: string
   initiallyOpen?: boolean
   noDetails?: boolean
+  preferredWineType?: WineInstallation['type']
 }
 
 export default function WineSelector({
@@ -40,7 +41,8 @@ export default function WineSelector({
   setCrossoverBottle,
   initiallyOpen,
   appName,
-  noDetails = false
+  noDetails = false,
+  preferredWineType
 }: Props) {
   const { t, i18n } = useTranslation('gamepage')
 
@@ -77,9 +79,12 @@ export default function WineSelector({
   useEffect(() => {
     if (wineVersion) return
 
-    const firstAvailableVersion = wineVersionList.at(0)
+    const preferredVersion = wineVersionList.find(
+      (version) => version.type === preferredWineType
+    )
+    const firstAvailableVersion = preferredVersion ?? wineVersionList.at(0)
     if (firstAvailableVersion) setWineVersion(firstAvailableVersion)
-  }, [wineVersion, wineVersionList, setWineVersion])
+  }, [wineVersion, wineVersionList, preferredWineType, setWineVersion])
 
   const showPrefix = wineVersion?.type !== 'crossover'
   const showBottle = wineVersion?.type === 'crossover'

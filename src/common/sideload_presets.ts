@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next'
 
-import type { InstallPlatform } from './types'
+import type { InstallPlatform, WineInstallation } from './types'
 
 /**
  * Presets for the "Add Game" dialog.
@@ -36,6 +36,23 @@ interface SideloadPresetWebApp {
 
 export interface SideloadPresetLauncher {
   installer: SideloadPresetInstaller
+  /**
+   * Environment variables applied on every launch, for example Wine quirks
+   * the launcher needs to render its own window.
+   */
+  launchEnv?: Record<string, string>
+  /**
+   * Extra arguments passed to the launcher when starting it, per host
+   * platform. Used for the Chromium switches some launchers need under Wine.
+   */
+  launchArgs?: Partial<Record<SideloadPresetPlatform, string[]>>
+  /**
+   * Wine flavour the launcher is known to install and run with, per host
+   * platform. Only used as the default pick; the user can choose another one.
+   */
+  preferredWineType?: Partial<
+    Record<SideloadPresetPlatform, WineInstallation['type']>
+  >
   /**
    * Executable paths relative to the Windows drive root (`drive_c` in a Wine
    * prefix), ordered by likelihood. The first existing file wins.
@@ -81,6 +98,17 @@ export interface SideloadPreset {
   id: string
   kind: SideloadPresetKind
   title: string
+  /**
+   * Platforms where the vendor installer opens the app itself at the end. On
+   * macOS that window can render blank because the installer does not apply
+   * Heroic's graphics settings, so the install step warns about it.
+   */
+  installerOpensApp?: SideloadPresetPlatform[]
+  /**
+   * Platforms where this launcher only works with the commercial CrossOver
+   * build. Free Wine builds may install it but cannot display its window.
+   */
+  requiresCrossover?: SideloadPresetPlatform[]
   platforms: SideloadPresetPlatform[]
   artwork: SideloadPresetArtwork
   web?: SideloadPresetWebApp
@@ -104,6 +132,7 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'battlenet',
     kind: 'launcher',
     title: 'Battle.net',
+    installerOpensApp: ['darwin'],
     platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'battlenet-square.jpg',
@@ -126,11 +155,29 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
           WINE_SIMULATE_WRITECOPY: '1'
         }
       },
+      // Apple's Game Porting Toolkit ships an old Wine that fails while
+      // downloading the Battle.net Agent, so default to Wine Staging there.
+      preferredWineType: {
+        darwin: 'wine'
+      },
+      launchEnv: {
+        WINE_SIMULATE_WRITECOPY: '1'
+      },
+      // On macOS the CEF login window stays blank when it renders through the
+      // D3D GPU process; these switches keep it on the CPU renderer.
+      launchArgs: {
+        darwin: [
+          '--from-launcher',
+          '--disable-gpu-compositing',
+          '--in-process-gpu',
+          '--use-gl=swiftshader'
+        ]
+      },
       exeCandidates: [
-        'Program Files (x86)/Battle.net/Battle.net Launcher.exe',
         'Program Files (x86)/Battle.net/Battle.net.exe',
-        'Program Files/Battle.net/Battle.net Launcher.exe',
-        'Program Files/Battle.net/Battle.net.exe'
+        'Program Files (x86)/Battle.net/Battle.net Launcher.exe',
+        'Program Files/Battle.net/Battle.net.exe',
+        'Program Files/Battle.net/Battle.net Launcher.exe'
       ]
     }
   },
@@ -168,6 +215,7 @@ export const SIDELOAD_PRESETS: SideloadPreset[] = [
     id: 'ubisoft-connect',
     kind: 'launcher',
     title: 'Ubisoft Connect',
+    requiresCrossover: ['darwin'],
     platforms: ALL_DESKTOP_PLATFORMS,
     artwork: {
       square: 'ubisoft-square.jpg',
@@ -226,6 +274,19 @@ export function getSideloadPresetPlatform(
   preset: SideloadPreset
 ): InstallPlatform {
   return preset.kind === 'web' ? 'Browser' : 'Windows'
+}
+
+export function getSideloadPresetLaunchArgs(
+  preset: SideloadPreset,
+  platform: NodeJS.Platform
+): string[] {
+  return preset.launcher?.launchArgs?.[platform as SideloadPresetPlatform] ?? []
+}
+
+export function getSideloadPresetLaunchEnv(
+  preset: SideloadPreset
+): Record<string, string> {
+  return preset.launcher?.launchEnv ?? {}
 }
 
 export function getPresetInstallerArgs(

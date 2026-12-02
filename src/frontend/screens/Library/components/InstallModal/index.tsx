@@ -411,6 +411,11 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
                   title={sideloadTitle}
                   initiallyOpen
                   noDetails
+                  preferredWineType={
+                    preset?.launcher?.preferredWineType?.[
+                      platform as SideloadPresetPlatform
+                    ]
+                  }
                 />
               ) : null
             }

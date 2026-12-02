@@ -6,6 +6,8 @@ import {
   getPresetInstallerArgs,
   getSideloadPreset,
   getSideloadPresetAppName,
+  getSideloadPresetLaunchArgs,
+  getSideloadPresetLaunchEnv,
   getSideloadPresetPlatform
 } from 'common/sideload_presets'
 import {
@@ -83,6 +85,31 @@ describe('sideload preset catalog', () => {
       'EAX_LAUNCH_CLIENT=0',
       'IGNORE_INSTALLED=1'
     ])
+  })
+
+  it('applies the Battle.net window fixes when launching on macOS', () => {
+    const battlenet = getSideloadPreset('battlenet')!
+    const launchArgs = getSideloadPresetLaunchArgs(battlenet, 'darwin')
+
+    expect(launchArgs).toContain('--use-gl=swiftshader')
+    expect(launchArgs).toContain('--in-process-gpu')
+    expect(launchArgs).toContain('--disable-gpu-compositing')
+    expect(getSideloadPresetLaunchArgs(battlenet, 'linux')).toEqual([])
+    expect(getSideloadPresetLaunchEnv(battlenet)).toEqual({
+      WINE_SIMULATE_WRITECOPY: '1'
+    })
+    expect(battlenet.launcher?.exeCandidates[0]).toBe(
+      'Program Files (x86)/Battle.net/Battle.net.exe'
+    )
+    expect(battlenet.launcher?.preferredWineType?.darwin).toBe('wine')
+    expect(battlenet.launcher?.preferredWineType?.linux).toBeUndefined()
+    expect(battlenet.installerOpensApp).toEqual(['darwin'])
+  })
+
+  it('points macOS users to CrossOver for Ubisoft Connect', () => {
+    const ubisoft = getSideloadPreset('ubisoft-connect')!
+
+    expect(ubisoft.requiresCrossover).toEqual(['darwin'])
   })
 
   it('uses stable app names and the right install platform', () => {

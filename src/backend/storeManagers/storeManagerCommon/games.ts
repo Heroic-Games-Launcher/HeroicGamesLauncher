@@ -1,4 +1,9 @@
 import { GameSettings } from 'common/types'
+import {
+  getSideloadPreset,
+  getSideloadPresetLaunchArgs,
+  getSideloadPresetLaunchEnv
+} from 'common/sideload_presets'
 import { GameConfig } from '../../game_config'
 import { logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { basename, dirname } from 'path'
@@ -221,9 +226,22 @@ export async function launchGame(
     return true
   }
 
+  const preset =
+    runner === 'sideload' && gameInfo.presetId
+      ? getSideloadPreset(gameInfo.presetId)
+      : undefined
+  const presetLaunchArgs = preset
+    ? getSideloadPresetLaunchArgs(preset, process.platform)
+    : []
+  const presetLaunchEnv = preset ? getSideloadPresetLaunchEnv(preset) : {}
+
   const gameSettings = await getAppSettings(appName)
   const { launcherArgs } = gameSettings
-  const extraArgs = [...shlex.split(launcherArgs ?? ''), ...args]
+  const extraArgs = [
+    ...shlex.split(launcherArgs ?? ''),
+    ...presetLaunchArgs,
+    ...args
+  ]
   const extraArgsJoined = extraArgs.join(' ')
 
   if (executable) {
@@ -338,6 +356,7 @@ export async function launchGame(
       options: {
         wrappers,
         logWriters: [logWriter],
+        env: presetLaunchEnv,
         logMessagePrefix: LogPrefix.Backend
       }
     })

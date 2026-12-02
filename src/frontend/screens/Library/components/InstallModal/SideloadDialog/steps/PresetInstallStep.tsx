@@ -33,6 +33,7 @@ type Props = {
   onCancel: () => void
   canRetryInteractive: boolean
   onRetryInteractive: () => void
+  showInstallerNotice?: boolean
 }
 
 export default function PresetInstallStep({
@@ -47,7 +48,8 @@ export default function PresetInstallStep({
   onSelectManually,
   onCancel,
   canRetryInteractive,
-  onRetryInteractive
+  onRetryInteractive,
+  showInstallerNotice = false
 }: Props) {
   const { t } = useTranslation('gamepage')
   const logContent = useInstallerLog(appName, phase === 'running')
@@ -210,6 +212,15 @@ export default function PresetInstallStep({
             { title: presetTitle }
           )}
         </p>
+        {showInstallerNotice && (
+          <Alert variant="warning" className="sideloadPresetNote">
+            {t(
+              'sideload.presets.macos-installer-notice',
+              "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Heroic's graphics settings. Close it, finish the setup, and start {{title}} from Heroic.",
+              { title: presetTitle }
+            )}
+          </Alert>
+        )}
         <div className="sideloadPresetInstall__actions">
           <Button variant="secondary" onClick={onContinue}>
             {t('sideload.presets.continue', 'Continue anyway')}
