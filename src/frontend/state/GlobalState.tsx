@@ -20,6 +20,7 @@ import {
 } from 'frontend/types'
 import { withTranslation } from 'react-i18next'
 import { getGameInfo, getLegendaryConfig } from '../helpers'
+import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
 
 import ContextProvider from './ContextProvider'
@@ -1103,6 +1104,15 @@ class GlobalState extends PureComponent<Props> {
 
     // when error or done we remove it from the status info
     if (['error', 'done'].includes(status)) {
+      const shouldCloseDialog = shouldCloseStopInstallationDialog(
+        this.state.dialogModalOptions,
+        appName,
+        status
+      )
+      const closedDialogState = shouldCloseDialog
+        ? { dialogModalOptions: { showDialog: false } }
+        : {}
+
       // also remove from updates if it was updating; GOG updates end with a redist setup step
       if (['updating', 'redist'].includes(currentApp.status)) {
         const updatedGamesUpdates = gameUpdates.filter(
@@ -1118,13 +1128,14 @@ class GlobalState extends PureComponent<Props> {
         storage.setItem('updates', JSON.stringify(updatedGamesUpdates))
         return this.setState({
           gameUpdates: updatedGamesUpdates,
-          libraryStatus: newLibraryStatus
+          libraryStatus: newLibraryStatus,
+          ...closedDialogState
         })
       }
 
       this.refreshLibrary({ runInBackground: true, library: runner })
 
-      this.setState({ libraryStatus: newLibraryStatus })
+      this.setState({ libraryStatus: newLibraryStatus, ...closedDialogState })
     }
   }
 

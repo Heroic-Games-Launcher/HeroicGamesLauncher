@@ -2,7 +2,8 @@ import type { TFunction } from 'i18next'
 import {
   getStopInstallationCancel,
   getStopInstallationDialog,
-  openStopInstallationDialog
+  openStopInstallationDialog,
+  shouldCloseStopInstallationDialog
 } from '../stopInstallation'
 
 type Progress = Parameters<typeof getStopInstallationDialog>[1]
@@ -215,5 +216,60 @@ describe('openStopInstallationDialog', () => {
     expect(result.api.cancelDownload).not.toHaveBeenCalled()
     expect(result.storage.setItem).not.toHaveBeenCalled()
     expect(result.storage.removeItem).not.toHaveBeenCalled()
+  })
+
+  it('tags the dialog with the installing app name', () => {
+    const result = open(false, baseProgress)
+    expect(result.dialog.stopInstallAppName).toBe('game')
+  })
+})
+
+describe('shouldCloseStopInstallationDialog', () => {
+  it('closes when the matching app finishes or errors while the dialog is open', () => {
+    expect(
+      shouldCloseStopInstallationDialog(
+        { showDialog: true, stopInstallAppName: 'game' },
+        'game',
+        'done'
+      )
+    ).toBe(true)
+
+    expect(
+      shouldCloseStopInstallationDialog(
+        { showDialog: true, stopInstallAppName: 'game' },
+        'game',
+        'error'
+      )
+    ).toBe(true)
+  })
+
+  it('does not close for another app, other statuses, or unrelated dialogs', () => {
+    expect(
+      shouldCloseStopInstallationDialog(
+        { showDialog: true, stopInstallAppName: 'game' },
+        'other-game',
+        'done'
+      )
+    ).toBe(false)
+
+    expect(
+      shouldCloseStopInstallationDialog(
+        { showDialog: true, stopInstallAppName: 'game' },
+        'game',
+        'installing'
+      )
+    ).toBe(false)
+
+    expect(
+      shouldCloseStopInstallationDialog({ showDialog: true }, 'game', 'done')
+    ).toBe(false)
+
+    expect(
+      shouldCloseStopInstallationDialog(
+        { showDialog: false, stopInstallAppName: 'game' },
+        'game',
+        'done'
+      )
+    ).toBe(false)
   })
 })
