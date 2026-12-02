@@ -21,6 +21,7 @@ jest.mock('frontend/components/UI/Anticheat/index.scss', () => ({}))
 jest.mock('frontend/components/UI/Alert/index.css', () => ({}))
 jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
 jest.mock('frontend/components/UI/DetailList/index.css', () => ({}))
+jest.mock('frontend/components/UI/Link/index.css', () => ({}))
 jest.mock('frontend/helpers', () => ({ createNewWindow: jest.fn() }))
 
 const CAVEAT = 'Steam Deck and SteamOS are not supported for Fortnite yet.'
@@ -128,8 +129,10 @@ describe('Fortnite on Linux notice', () => {
   it('opens the Epic guide in a new window', () => {
     renderAnticheat(null, { appName: 'Fortnite' })
 
-    fireEvent.click(screen.getByText("Read Epic's Linux setup guide"))
+    const guide = screen.getByText("Read Epic's Linux setup guide")
+    fireEvent.click(guide)
 
+    expect(guide.closest('a')?.getAttribute('href')).toBe(LINUX_SETUP_GUIDE)
     expect(createNewWindow).toHaveBeenCalledWith(LINUX_SETUP_GUIDE)
   })
 })

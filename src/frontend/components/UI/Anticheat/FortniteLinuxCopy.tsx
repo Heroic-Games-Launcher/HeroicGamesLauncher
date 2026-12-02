@@ -1,5 +1,6 @@
 import { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import Link from 'frontend/components/UI/Link'
 import { createNewWindow } from 'frontend/helpers'
 
 export const LINUX_SETUP_GUIDE =
@@ -39,13 +40,14 @@ export default function FortniteLinuxCopy() {
           'AreWeAntiCheatYet may still list Fortnite as unsupported.'
         )}
       </span>
-      <a
-        className="link fortniteLinuxCopy__guide"
-        href="#"
+      <Link
+        external
+        href={LINUX_SETUP_GUIDE}
+        className="fortniteLinuxCopy__guide"
         onClick={onGuideClick}
       >
         {t('anticheat.fortnite_linux.guide', "Read Epic's Linux setup guide")}
-      </a>
+      </Link>
     </>
   )
 }

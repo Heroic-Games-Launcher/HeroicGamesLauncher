@@ -1,4 +1,5 @@
 .anticheatInfo {
+  box-sizing: border-box;
   max-width: 560px;
   margin-block: var(--space-lg);
 }
@@ -23,8 +24,12 @@
   margin-top: var(--space-xs);
 }
 
+.fortniteLinuxCopy__trackerNote {
+  font-size: 0.8rem;
+  color: var(--text-neutral-muted);
+}
+
 .fortniteLinuxCopy__guide {
-  display: inline-block;
   margin-top: var(--space-xs);
   max-width: 72ch;
 }
