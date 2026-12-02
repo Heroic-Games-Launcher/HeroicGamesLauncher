@@ -1,6 +1,7 @@
+import { Download } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faDownload } from '@fortawesome/free-solid-svg-icons'
+import Icon from 'frontend/components/UI/Icon'
+import { useExtraInfoBatchProgress } from 'frontend/state/ExtraInfoBatchProgress'
 
 interface DownloadExtraInfoButtonProps {
   onClick: () => void
@@ -12,15 +13,17 @@ function DownloadExtraInfoButton({
   'data-tour': dataTour
 }: DownloadExtraInfoButtonProps) {
   const { t } = useTranslation()
+  const isActive = useExtraInfoBatchProgress(({ isActive }) => isActive)
 
   return (
     <button
       className="downloadExtraInfoButton"
       onClick={onClick}
       data-tour={dataTour}
+      disabled={isActive}
       title={t('library.downloadAllExtraInfo', 'Download All Extra Info')}
     >
-      <FontAwesomeIcon icon={faDownload} />
+      <Icon glyph={Download} size="sm" />
       {t('library.downloadAllExtraInfo', 'Download All Extra Info')}
     </button>
   )

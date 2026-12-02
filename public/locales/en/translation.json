@@ -924,6 +924,11 @@
     "library": {
         "alphabetFilter": "Filter by first letter",
         "backToTop": "Back to top",
+        "downloadAllExtraInfo": "Download All Extra Info",
+        "downloadAllExtraInfoConfirm": "This will download extra information for all games in your library. This might take a while depending on your internet connection and library size. Do you want to continue?",
+        "downloadingExtraInfo": "Downloading Extra Info",
+        "downloadingExtraInfoFor": "Downloading Extra Info for {{game}}",
+        "downloadingExtraInfoProgress": "{{completed}} / {{total}} games",
         "gamesCount_one": "{{count}} game",
         "gamesCount_other": "{{count}} games",
         "hideAlphabetFilter": "Hide alphabet filter",
