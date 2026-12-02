@@ -95,3 +95,32 @@ describe('pickLaunchTarget', () => {
     expect(pickLaunchTarget(targets, undefined, true)).toBeUndefined()
   })
 })
+
+describe('isSteamSupported', () => {
+  const load = async (env: { isMac: boolean; isFlatpak: boolean }) => {
+    let mod: typeof import('../utils') | undefined
+    await jest.isolateModulesAsync(async () => {
+      jest.doMock('backend/constants/environment', () => ({
+        isWindows: false,
+        ...env
+      }))
+      mod = await import('../utils')
+    })
+    return mod!
+  }
+
+  it('is supported on native Linux', async () => {
+    const utils = await load({ isMac: false, isFlatpak: false })
+    expect(utils.isSteamSupported()).toBe(true)
+  })
+
+  it('is disabled in the Flatpak', async () => {
+    const utils = await load({ isMac: false, isFlatpak: true })
+    expect(utils.isSteamSupported()).toBe(false)
+  })
+
+  it('is disabled on macOS', async () => {
+    const utils = await load({ isMac: true, isFlatpak: false })
+    expect(utils.isSteamSupported()).toBe(false)
+  })
+})
