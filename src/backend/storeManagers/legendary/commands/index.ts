@@ -1,5 +1,3 @@
-import { PositiveInteger } from './base'
-
 import InstallCommand from './install'
 import LaunchCommand from './launch'
 import ListCommand from './list'
@@ -23,8 +21,6 @@ interface BaseLegendaryCommand {
   '--version'?: true
   '-J'?: true
   '--pretty-json'?: true
-  '-A'?: PositiveInteger
-  '--api-timeout'?: PositiveInteger
 }
 
 export type LegendaryCommand = BaseLegendaryCommand &

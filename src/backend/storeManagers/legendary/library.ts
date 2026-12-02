@@ -707,8 +707,10 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
     const commandParts = this.commandToArgsArray(command)
 
-    // Legendary only honors global options like `-A` before the subcommand
-    const { legendaryApiTimeout } = GlobalConfig.get().getSettings()
+    // Legendary only honors global options like `-A` before the subcommand,
+    // so they are added here instead of through `LegendaryCommand`.
+    // Unset (0) keeps Legendary's own default of 10 seconds
+    const { legendaryApiTimeout = 0 } = GlobalConfig.get().getSettings()
     if (legendaryApiTimeout > 0)
       commandParts.unshift('-A', legendaryApiTimeout.toString())
 
