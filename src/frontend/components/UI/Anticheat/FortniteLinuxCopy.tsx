@@ -5,16 +5,11 @@ import { createNewWindow } from 'frontend/helpers'
 export const LINUX_SETUP_GUIDE =
   'https://www.easy.ac/support/articles#linux-setup'
 
-type Props = {
-  // The confirmation dialog reuses the notice copy without the tracker note.
-  showTrackerNote?: boolean
-}
-
 /**
  * Canonical Fortnite on Linux copy, shared by the game page, the install
  * dialog notice and the install confirmation.
  */
-export default function FortniteLinuxCopy({ showTrackerNote = true }: Props) {
+export default function FortniteLinuxCopy() {
   const { t } = useTranslation()
 
   const onGuideClick = (event: MouseEvent) => {
@@ -36,14 +31,12 @@ export default function FortniteLinuxCopy({ showTrackerNote = true }: Props) {
           'Steam Deck and SteamOS are not supported for Fortnite yet.'
         )}
       </span>
-      {showTrackerNote && (
-        <span className="fortniteLinuxCopy__trackerNote">
-          {t(
-            'anticheat.fortnite_linux.tracker_note',
-            'AreWeAntiCheatYet may still list Fortnite as unsupported.'
-          )}
-        </span>
-      )}
+      <span className="fortniteLinuxCopy__trackerNote">
+        {t(
+          'anticheat.fortnite_linux.tracker_note',
+          'AreWeAntiCheatYet may still list Fortnite as unsupported.'
+        )}
+      </span>
       <a
         className="link fortniteLinuxCopy__guide"
         href="#"

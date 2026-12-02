@@ -141,7 +141,7 @@ describe('Fortnite on Linux install confirmation', () => {
       onContinue
     )
 
-  it('uses the canonical copy without the tracker note', () => {
+  it('uses the canonical copy with the tracker note', () => {
     const options = confirm()
 
     expect(options.title).toBe('Fortnite on Linux (beta)')
@@ -152,7 +152,7 @@ describe('Fortnite on Linux install confirmation', () => {
       screen.getByText(/Fortnite runs in Heroic through Proton/)
     ).toBeTruthy()
     expect(screen.getByText(CAVEAT)).toBeTruthy()
-    expect(screen.queryByText(TRACKER_NOTE)).toBeNull()
+    expect(screen.getByText(TRACKER_NOTE)).toBeTruthy()
     expect(screen.getByText("Read Epic's Linux setup guide")).toBeTruthy()
     expect(container.textContent).not.toContain(
       'there is nothing you (or the Heroic team) can do about it'

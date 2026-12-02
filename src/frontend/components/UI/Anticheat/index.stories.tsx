@@ -83,6 +83,9 @@ export const FortniteOnLinux: Story = {
     await expect(text).toContain(
       'Steam Deck and SteamOS are not supported for Fortnite yet.'
     )
+    await expect(text).toContain(
+      'AreWeAntiCheatYet may still list Fortnite as unsupported.'
+    )
     await expect(text).toContain("Read Epic's Linux setup guide")
     await expect(text).not.toContain('Denied')
     await expect(text).not.toContain('This game includes anticheat software')
