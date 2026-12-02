@@ -54,7 +54,10 @@ import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
-import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
+import {
+  anticheatConfirmationFor,
+  runAnticheatConfirmation
+} from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
@@ -271,30 +274,30 @@ export default function DownloadDialog({
   }
 
   function confirmFortniteLinuxInstall(path?: string) {
-    showDialogModal(
-      getFortniteLinuxConfirmOptions(tr, () => {
-        void handleInstall(path, true)
-      })
-    )
+    showDialogModal(getFortniteLinuxConfirmOptions(tr, handleInstall, path))
   }
 
   async function handleInstall(path?: string, ignoreAnticheat = false) {
     if (!wineSelectionValid) return
 
-    const confirmation = ignoreAnticheat
-      ? null
-      : anticheatConfirmationFor(anticheatInfo, platform, {
-          appName: gameInfo.app_name,
-          runner: gameInfo.runner
-        })
+    const confirmation = anticheatConfirmationFor(
+      anticheatInfo,
+      platform,
+      {
+        appName: gameInfo.app_name,
+        runner: gameInfo.runner
+      },
+      ignoreAnticheat
+    )
 
-    if (confirmation === 'fortnite') {
-      confirmFortniteLinuxInstall(path)
-      return
-    }
-
-    if (confirmation === 'generic') {
-      confirmInstallBrokenAnticheat(path)
+    if (
+      runAnticheatConfirmation(confirmation, {
+        fortnite: () => confirmFortniteLinuxInstall(path),
+        generic: () => {
+          void confirmInstallBrokenAnticheat(path)
+        }
+      })
+    ) {
       return
     }
 

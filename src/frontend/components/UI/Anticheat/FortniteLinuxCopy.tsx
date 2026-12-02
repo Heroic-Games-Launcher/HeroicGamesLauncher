@@ -5,6 +5,8 @@ import { createNewWindow } from 'frontend/helpers'
 export const LINUX_SETUP_GUIDE =
   'https://www.easy.ac/support/articles#linux-setup'
 
+export const FORTNITE_LINUX_TITLE = 'Fortnite on Linux (beta)'
+
 /**
  * Canonical Fortnite on Linux copy, shared by the game page, the install
  * dialog notice and the install confirmation.

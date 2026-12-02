@@ -1,11 +1,11 @@
 import type { AntiCheatInfo, Runner } from 'common/types'
 
 // Epic's catalog app name for Fortnite, not the display title.
-export const FORTNITE_APP_NAME = 'fortnite'
+const FORTNITE_APP_NAME = 'fortnite'
 
-export const UNSAFE_ANTICHEAT_STATUSES = ['Denied', 'Broken', 'Unknown']
+const UNSAFE_ANTICHEAT_STATUSES = ['Denied', 'Broken', 'Unknown']
 
-export type AnticheatConfirmation = 'fortnite' | 'generic' | null
+type AnticheatConfirmation = 'fortnite' | 'generic' | null
 
 type Platform = NodeJS.Platform | 'unknown'
 
@@ -34,13 +34,19 @@ export function isFortniteOnLinux(
  *
  * Fortnite on Linux always gets its own confirmation: the anticheat notice is
  * the disclosure and the generic broken-anticheat flow, with the Advanced
- * toggle, does not apply to it.
+ * toggle, does not apply to it. `alreadyConfirmed` is set when the user
+ * accepted that confirmation, so the install goes through.
  */
 export function anticheatConfirmationFor(
   anticheatInfo: AntiCheatInfo | null,
   platform: Platform | undefined,
-  target: AnticheatTarget
+  target: AnticheatTarget,
+  alreadyConfirmed = false
 ): AnticheatConfirmation {
+  if (alreadyConfirmed) {
+    return null
+  }
+
   if (isFortniteOnLinux(platform, target)) {
     return 'fortnite'
   }
@@ -49,4 +55,28 @@ export function anticheatConfirmationFor(
     !!anticheatInfo && UNSAFE_ANTICHEAT_STATUSES.includes(anticheatInfo.status)
 
   return isUnsafe ? 'generic' : null
+}
+
+/**
+ * Runs the confirmation that matches the current game. Returns true when a
+ * confirmation was opened, so the install waits for the user.
+ */
+export function runAnticheatConfirmation(
+  confirmation: AnticheatConfirmation,
+  handlers: {
+    fortnite: () => void
+    generic: () => void
+  }
+): boolean {
+  if (confirmation === 'fortnite') {
+    handlers.fortnite()
+    return true
+  }
+
+  if (confirmation === 'generic') {
+    handlers.generic()
+    return true
+  }
+
+  return false
 }

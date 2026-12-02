@@ -7,10 +7,12 @@ import { I18nextProvider } from 'react-i18next'
 
 import Anticheat from 'frontend/components/UI/Anticheat'
 import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinuxConfirm'
+import { LINUX_SETUP_GUIDE } from 'frontend/components/UI/Anticheat/FortniteLinuxCopy'
 import { createNewWindow } from 'frontend/helpers'
 import {
   anticheatConfirmationFor,
-  isFortniteOnLinux
+  isFortniteOnLinux,
+  runAnticheatConfirmation
 } from 'frontend/helpers/anticheat'
 import { AntiCheatInfo } from 'common/types'
 import translation from '../../../public/locales/en/translation.json'
@@ -20,8 +22,6 @@ jest.mock('frontend/components/UI/Alert/index.css', () => ({}))
 jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
 jest.mock('frontend/components/UI/DetailList/index.css', () => ({}))
 jest.mock('frontend/helpers', () => ({ createNewWindow: jest.fn() }))
-
-const LINUX_GUIDE = 'https://www.easy.ac/support/articles#linux-setup'
 
 const CAVEAT = 'Steam Deck and SteamOS are not supported for Fortnite yet.'
 
@@ -130,15 +130,16 @@ describe('Fortnite on Linux notice', () => {
 
     fireEvent.click(screen.getByText("Read Epic's Linux setup guide"))
 
-    expect(createNewWindow).toHaveBeenCalledWith(LINUX_GUIDE)
+    expect(createNewWindow).toHaveBeenCalledWith(LINUX_SETUP_GUIDE)
   })
 })
 
 describe('Fortnite on Linux install confirmation', () => {
-  const confirm = (onContinue = jest.fn()) =>
+  const confirm = (handleInstall = jest.fn(), path?: string) =>
     getFortniteLinuxConfirmOptions(
       i18n.getFixedT(null, 'translation'),
-      onContinue
+      handleInstall,
+      path
     )
 
   it('uses the canonical copy with the tracker note', () => {
@@ -160,16 +161,22 @@ describe('Fortnite on Linux install confirmation', () => {
   })
 
   it('offers Continue installation and Cancel', () => {
-    const onContinue = jest.fn()
-    const options = confirm(onContinue)
+    const options = confirm()
 
     expect(options.buttons.map((button) => button.text)).toEqual([
       'Continue installation',
       'Cancel'
     ])
+  })
+
+  it('continues the install with the anticheat check already accepted', () => {
+    const handleInstall = jest.fn()
+    const options = confirm(handleInstall, '/games/fortnite')
 
     options.buttons[0].onClick()
-    expect(onContinue).toHaveBeenCalledTimes(1)
+
+    expect(handleInstall).toHaveBeenCalledWith('/games/fortnite', true)
+    expect(handleInstall).toHaveBeenCalledTimes(1)
   })
 })
 
@@ -255,5 +262,44 @@ describe('anticheat gating', () => {
         runner: 'legendary'
       })
     ).toBeNull()
+  })
+
+  it('does not ask again once the confirmation was accepted', () => {
+    expect(
+      anticheatConfirmationFor(withStatus('Denied'), 'linux', fortnite, true)
+    ).toBeNull()
+  })
+})
+
+describe('anticheat confirmation dispatch', () => {
+  it('routes Fortnite to its own confirmation only', () => {
+    const fortnite = jest.fn()
+    const generic = jest.fn()
+
+    expect(runAnticheatConfirmation('fortnite', { fortnite, generic })).toBe(
+      true
+    )
+    expect(fortnite).toHaveBeenCalledTimes(1)
+    expect(generic).not.toHaveBeenCalled()
+  })
+
+  it('routes other unsafe games to the generic confirmation only', () => {
+    const fortnite = jest.fn()
+    const generic = jest.fn()
+
+    expect(runAnticheatConfirmation('generic', { fortnite, generic })).toBe(
+      true
+    )
+    expect(generic).toHaveBeenCalledTimes(1)
+    expect(fortnite).not.toHaveBeenCalled()
+  })
+
+  it('opens nothing when no confirmation is needed', () => {
+    const fortnite = jest.fn()
+    const generic = jest.fn()
+
+    expect(runAnticheatConfirmation(null, { fortnite, generic })).toBe(false)
+    expect(fortnite).not.toHaveBeenCalled()
+    expect(generic).not.toHaveBeenCalled()
   })
 })

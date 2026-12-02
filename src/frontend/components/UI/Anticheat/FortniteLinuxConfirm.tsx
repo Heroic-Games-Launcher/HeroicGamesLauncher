@@ -1,7 +1,5 @@
 import type { TFunction } from 'i18next'
-import FortniteLinuxCopy from './FortniteLinuxCopy'
-
-export const FORTNITE_LINUX_TITLE = 'Fortnite on Linux (beta)'
+import FortniteLinuxCopy, { FORTNITE_LINUX_TITLE } from './FortniteLinuxCopy'
 
 /**
  * Payload for the install confirmation shown before installing Fortnite on
@@ -10,7 +8,8 @@ export const FORTNITE_LINUX_TITLE = 'Fortnite on Linux (beta)'
  */
 export const getFortniteLinuxConfirmOptions = (
   t: TFunction,
-  onContinue: () => void
+  handleInstall: (path?: string, ignoreAnticheat?: boolean) => unknown,
+  path?: string
 ) => ({
   title: t('anticheat.fortnite_linux.title', FORTNITE_LINUX_TITLE),
   message: <FortniteLinuxCopy />,
@@ -20,7 +19,9 @@ export const getFortniteLinuxConfirmOptions = (
         'anticheat.fortnite_linux.continue_installation',
         'Continue installation'
       ),
-      onClick: onContinue
+      onClick: () => {
+        void handleInstall(path, true)
+      }
     },
     {
       text: t('button.cancel', 'Cancel'),
