@@ -13,7 +13,7 @@ export default function WikiLink({ wikiLink }: Props) {
     <p className="wikiLink">
       <Info />
       <span>
-        <Trans i18nKey="wikiLink" ns="gamepage" i18n={i18n}>
+        <Trans i18nKey="wikiLink" ns="gamepage" i18n={i18n} shouldUnescape>
           Important information about this game, read this:&nbsp;
           <Link to={wikiLink}>Open page</Link>
         </Trans>

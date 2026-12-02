@@ -13,9 +13,11 @@ module.exports = {
   setupFiles: ['<rootDir>/src/frontend/jest.setup.ts'],
 
   moduleNameMapper: {
-    '\\.(css|scss)$': '<rootDir>/src/frontend/jest.fileMock.js',
-    '\\.(png|jpg|jpeg|gif|svg|webp|ico)(\\?react)?$':
-      '<rootDir>/src/frontend/jest.fileMock.js'
+    '\\.(css|scss)$': '<rootDir>/src/frontend/jest.styleMock.js',
+    '\\.(png|jpg|jpeg|gif|svg|webp|ico)\\?react$':
+      '<rootDir>/src/frontend/jest.reactComponentMock.js',
+    '\\.(png|jpg|jpeg|gif|svg|webp|ico)$':
+      '<rootDir>/src/frontend/jest.assetMock.js'
   },
 
   rootDir: '../..',

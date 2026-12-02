@@ -35,6 +35,7 @@ export default function MetadataStep({
             i18n={i18n}
             i18nKey="sideload.import-hint.content"
             ns="gamepage"
+            shouldUnescape
           >
             Do NOT use this feature for that.
             <br />
