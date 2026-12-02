@@ -6,14 +6,19 @@
   --game-panel-blur: var(--blur-light);
 
   position: relative;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gamePage__scroller {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  height: 100vh;
+  height: 100%;
   padding: var(--game-page-gutter);
   overflow-y: auto;
   overflow-x: hidden;
-  isolation: isolate;
 }
 
 .gameConfigContainer:has(.UpdateComponent) {
@@ -21,17 +26,17 @@
 }
 
 .gameConfigContainer .backgroundImage {
-  position: fixed;
+  position: absolute;
   z-index: -2;
   inset: 0;
-  height: 100vh;
+  height: 100%;
   width: 100%;
   object-fit: cover;
   object-position: center top;
 }
 
 .gamePage__scrim {
-  position: fixed;
+  position: absolute;
   z-index: -1;
   inset: 0;
   background:
@@ -50,13 +55,13 @@
   pointer-events: none;
 }
 
-.gameConfigContainer::-webkit-scrollbar-thumb {
+.gamePage__scroller::-webkit-scrollbar-thumb {
   border-color: rgba(6, 10, 15, 0.55);
   background: color-mix(in oklab, var(--ink-on-overlay) 70%, transparent);
   background-clip: padding-box;
 }
 
-.gameConfigContainer::-webkit-scrollbar-thumb:hover {
+.gamePage__scroller::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklab, var(--ink-on-overlay) 90%, transparent);
   background-clip: padding-box;
 }
