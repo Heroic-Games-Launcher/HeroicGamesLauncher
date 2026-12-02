@@ -23,7 +23,9 @@
 
 .Badge svg {
   flex-shrink: 0;
-  color: var(--badge-color);
+  /* Match the label ink, not the raw role colour: the label is mixed with
+     --on-panel and the raw colour is unreadable on the tinted surface. */
+  color: inherit;
 }
 
 .Badge--neutral {

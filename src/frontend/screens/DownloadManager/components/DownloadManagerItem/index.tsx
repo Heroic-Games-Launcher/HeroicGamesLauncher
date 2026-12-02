@@ -28,6 +28,9 @@ import { handleStopInstallation } from 'frontend/helpers/library'
 import { getGameInfo, getIntlLocale, getStoreName } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import { hasProgress } from 'frontend/hooks/hasProgress'
+import { getProgressSummary, rowAmountUnits } from './getProgressSummary'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useNavigate } from 'react-router-dom'
@@ -106,6 +109,7 @@ const DownloadManagerItem = ({
     path,
     gameInfo: DmGameInfo,
     size,
+    sizeBytes,
     platformToInstall
   } = params
 
@@ -319,22 +323,24 @@ const DownloadManagerItem = ({
   const { fullDate, hour, date } = getTime()
   const platform = platformToInstall === 'osx' ? 'Mac' : platformToInstall
   const storeName = getStoreName(runner, t2('Other'))
+  const units = useDisplayUnits((state) => state.units)
+  const hasNumericSize = sizeBytes !== undefined
+  const sizeText = hasNumericSize
+    ? formatSize(sizeBytes, units)
+    : size || formatSize(undefined, units)
+  // Legacy rows keep the old preformatted total, so their amount must stay in
+  // the same (binary) family instead of following the setting.
+  const amountUnits = rowAmountUnits(hasNumericSize, units)
   const details = isHero
     ? `${date} ${hour}`
-    : [size, platform].filter(Boolean).join(' · ')
+    : [sizeText, platform].filter(Boolean).join(' · ')
 
   const hasStarted =
     Boolean(liveProgress?.downSpeed) || Boolean(liveProgress?.percent)
   const isPreparing =
     current && !isPaused && !finished && !canceled && !hasStarted
 
-  const progressDetail = [
-    progress.bytes,
-    `${Math.round(progress.percent ?? 0)}%`
-  ]
-    .filter(Boolean)
-    .join(' · ')
-  const progressSummary = [size, `(${progressDetail})`]
+  const progressSummary = [sizeText, getProgressSummary(progress, amountUnits)]
     .filter(Boolean)
     .join(' ')
 

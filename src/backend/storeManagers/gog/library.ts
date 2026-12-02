@@ -945,6 +945,7 @@ export default class GOGLibraryManager implements LibraryManager {
       install_path: executablePath,
       executable: executablePath,
       install_size: getFileSize(gameInfo.manifest?.disk_size),
+      install_size_bytes: gameInfo.manifest?.disk_size,
       is_dlc: false,
       version: data.versionName,
       platform: data.platform,

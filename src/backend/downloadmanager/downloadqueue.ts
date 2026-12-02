@@ -1,7 +1,7 @@
 import { libraryManagerMap } from 'backend/storeManagers'
 import { TypeCheckedStoreBackend } from './../electron_store'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
-import { getFileSize, removeFolder, sendGameStatusUpdate } from '../utils'
+import { removeFolder, sendGameStatusUpdate } from '../utils'
 import { DMQueueElement, DMStatus, DownloadManagerState } from 'common/types'
 import { installQueueElement, updateQueueElement } from './utils'
 import { sendFrontendMessage } from '../ipc'
@@ -207,9 +207,7 @@ async function addToQueue(
         }
       )
 
-      element.params.size = installInfo?.manifest?.download_size
-        ? getFileSize(installInfo?.manifest?.download_size)
-        : '?? MB'
+      element.params.sizeBytes = installInfo?.manifest?.download_size
 
       if (
         element.params.runner === 'gog' &&
@@ -227,7 +225,7 @@ async function addToQueue(
         }
       }
     } else {
-      element.params.size = '?? MB'
+      element.params.sizeBytes = undefined
     }
   }
 

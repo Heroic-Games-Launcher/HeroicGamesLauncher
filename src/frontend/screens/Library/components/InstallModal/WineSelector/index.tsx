@@ -14,9 +14,10 @@ import { TriangleAlert } from 'lucide-react'
 import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { MenuItem } from '@mui/material'
 import { useAwaited } from 'frontend/hooks/useAwaited'
+import { repickWineVersion } from './selectDefaultWineVersion'
 
 type Props = {
-  setWineVersion: (newVersion: WineInstallation) => void
+  setWineVersion: (newVersion: WineInstallation | undefined) => void
   setWinePrefix: (newPrefix: string) => void
   setCrossoverBottle: React.Dispatch<React.SetStateAction<string>>
   winePrefix: string
@@ -27,6 +28,10 @@ type Props = {
   appName: string
   initiallyOpen?: boolean
   noDetails?: boolean
+  userPickedWineVersion: boolean
+  onWineVersionPicked: () => void
+  useSharedPrefix: boolean
+  setUseSharedPrefix: (value: boolean) => void
 }
 
 export default function WineSelector({
@@ -40,11 +45,13 @@ export default function WineSelector({
   setCrossoverBottle,
   initiallyOpen,
   appName,
-  noDetails = false
+  noDetails = false,
+  userPickedWineVersion,
+  onWineVersionPicked,
+  useSharedPrefix,
+  setUseSharedPrefix
 }: Props) {
   const { t, i18n } = useTranslation('gamepage')
-
-  const [useSharedPrefix, setUseSharedPrefix] = useState(false)
 
   const globalConfig = useAwaited(window.api.requestAppSettings)
 
@@ -75,11 +82,26 @@ export default function WineSelector({
   ])
 
   useEffect(() => {
-    if (wineVersion) return
+    if (!globalConfig || useSharedPrefix) return
 
-    const firstAvailableVersion = wineVersionList.at(0)
-    if (firstAvailableVersion) setWineVersion(firstAvailableVersion)
-  }, [wineVersion, wineVersionList, setWineVersion])
+    const nextWineVersion = repickWineVersion(
+      wineVersion,
+      globalConfig.wineVersion,
+      wineVersionList,
+      userPickedWineVersion
+    )
+
+    if (nextWineVersion !== wineVersion) {
+      setWineVersion(nextWineVersion)
+    }
+  }, [
+    wineVersion,
+    wineVersionList,
+    globalConfig,
+    setWineVersion,
+    useSharedPrefix,
+    userPickedWineVersion
+  ])
 
   const showPrefix = wineVersion?.type !== 'crossover'
   const showBottle = wineVersion?.type === 'crossover'
@@ -136,11 +158,12 @@ export default function WineSelector({
         htmlId="wineVersion"
         value={wineVersion?.name || ''}
         disabled={useSharedPrefix || wineVersionList.length === 0}
-        onChange={(e) =>
+        onChange={(e) => {
+          onWineVersionPicked()
           setWineVersion(
-            wineVersionList.find((version) => version.name === e.target.value)!
+            wineVersionList.find((version) => version.name === e.target.value)
           )
-        }
+        }}
       >
         {wineVersionList &&
           wineVersionList.map((version, i) => (

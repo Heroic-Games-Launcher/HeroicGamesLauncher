@@ -11,6 +11,7 @@ import {
   DefaultSteamPath,
   DisableGOGPresence,
   EgsSettings,
+  LegendaryApiTimeout,
   ShowValveProton,
   SteamLinuxRuntimeSettings
 } from '../../components'
@@ -27,6 +28,7 @@ export default function RunnersSettings() {
         title={t('settings.section.epic', 'Epic Games')}
       >
         <AltLegendaryBin />
+        <LegendaryApiTimeout />
         <EgsSettings />
       </SettingsCard>
 
