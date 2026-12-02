@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-height: 100%;
+  height: 100vh;
   padding: var(--game-page-gutter);
   overflow-y: auto;
   overflow-x: hidden;
@@ -48,6 +48,17 @@
       transparent 85%
     );
   pointer-events: none;
+}
+
+.gameConfigContainer::-webkit-scrollbar-thumb {
+  border-color: rgba(6, 10, 15, 0.55);
+  background: color-mix(in oklab, var(--ink-on-overlay) 70%, transparent);
+  background-clip: padding-box;
+}
+
+.gameConfigContainer::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--ink-on-overlay) 90%, transparent);
+  background-clip: padding-box;
 }
 
 .gamePage__back {
