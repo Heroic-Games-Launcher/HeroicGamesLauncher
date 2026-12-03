@@ -16,6 +16,7 @@ import { VirtualKeyboardController } from './virtualKeyboard'
 import {
   clearGamepadRowFocus,
   GAMEPAD_TAB_EVENT,
+  getActiveSettingsScope,
   isTabSwitchingBlocked,
   moveSettingsFocus,
   moveSettingsFocusHorizontal
@@ -533,9 +534,10 @@ export const initGamepad = () => {
               case 'padDown':
               case 'leftStickDown':
                 if (insideMuiSlider() || isSettingsRow()) {
-                  moveSettingsFocus(1)
-                  scrollFocusedIntoView()
-                  return
+                  if (moveSettingsFocus(1)) {
+                    scrollFocusedIntoView()
+                    return
+                  }
                 }
                 // MUI Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
@@ -549,9 +551,10 @@ export const initGamepad = () => {
               case 'padUp':
               case 'leftStickUp':
                 if (insideMuiSlider() || isSettingsRow()) {
-                  moveSettingsFocus(-1)
-                  scrollFocusedIntoView()
-                  return
+                  if (moveSettingsFocus(-1)) {
+                    scrollFocusedIntoView()
+                    return
+                  }
                 }
                 if (isMuiSelect()) {
                   action = 'shiftTab'
@@ -693,18 +696,24 @@ export const initGamepad = () => {
     const el = currentElement()
     if (!el || !el.closest('.Settings, .settingsDialogContent')) return false
 
+    // Nav, search and the tab bar keep their own/spatial navigation; only the
+    // active settings pane should walk the form sequentially.
+    if (
+      el.closest('.settingsNav, .settingsSidebar, .settingsSearchRow') ||
+      el.closest('[role="tablist"]')
+    ) {
+      return false
+    }
+
+    const scope = getActiveSettingsScope()
+    if (!scope || !scope.contains(el)) return false
+
     // Multi-line fields and sliders keep the arrow keys. Single-line text
     // fields navigate vertically: up/down only moves the caret there, which
     // left fields like the Legendary binary path as dead ends.
     if (el.tagName === 'TEXTAREA') return false
     if (el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'range') {
       return false
-    }
-
-    // The settings search navigates its suggestion list with the arrows, but
-    // only while there is a query; an empty field must not become a dead end.
-    if (el.closest('.settingsSearchRow')) {
-      return el.tagName !== 'INPUT' || (el as HTMLInputElement).value === ''
     }
 
     return !insideMuiSlider()

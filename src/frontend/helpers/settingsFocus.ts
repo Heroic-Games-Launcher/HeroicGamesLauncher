@@ -29,7 +29,9 @@ export function getFocusableControls(scope: HTMLElement): HTMLElement[] {
 }
 
 export function getActiveSettingsScope(): HTMLElement | null {
-  const modal = document.querySelector<HTMLElement>('.settingsDialogContent')
+  const modal =
+    document.querySelector<HTMLElement>('.settingsDialogContent') ??
+    document.querySelector<HTMLElement>('.InstallModal__content')
   const pane =
     modal && modal.getClientRects().length > 0
       ? modal
@@ -52,9 +54,12 @@ export function clearGamepadRowFocus() {
   document
     .querySelectorAll('[data-gamepad-focused]')
     .forEach((element) => element.removeAttribute('data-gamepad-focused'))
+  document
+    .querySelectorAll('[data-gamepad-tab-focused]')
+    .forEach((element) => element.removeAttribute('data-gamepad-tab-focused'))
 }
 
-export function focusControl(element: HTMLElement) {
+function focusControl(element: HTMLElement) {
   clearGamepadRowFocus()
   element.focus()
   element.setAttribute('data-gamepad-focused', 'true')
@@ -68,6 +73,17 @@ export function focusControl(element: HTMLElement) {
       element.removeAttribute('data-gamepad-focused')
       row?.classList.remove('gamepad-focus')
     },
+    { once: true }
+  )
+}
+
+export function focusTabControl(tab: HTMLElement) {
+  clearGamepadRowFocus()
+  tab.focus()
+  tab.setAttribute('data-gamepad-tab-focused', 'true')
+  tab.addEventListener(
+    'focusout',
+    () => tab.removeAttribute('data-gamepad-tab-focused'),
     { once: true }
   )
 }
@@ -103,10 +119,13 @@ export function moveSettingsFocus(direction: 1 | -1): boolean {
 
   const controls = getFocusableControls(scope)
   const current = controls.indexOf(document.activeElement as HTMLElement)
-  if (current === -1) return focusFirstControlIn(scope)
+
+  // The focus is outside the active scope (nav/search/tab bar): let spatial
+  // navigation move it instead of pulling it back into the panel.
+  if (current === -1) return false
 
   const next = controls[current + direction]
-  if (!next) return true
+  if (!next) return false
 
   focusControl(next)
   return true
@@ -140,7 +159,9 @@ export function moveSettingsFocusHorizontal(direction: 1 | -1): boolean {
   if (current === -1) return false
 
   const next = controls[current + direction]
-  if (next) focusControl(next)
+  if (!next) return false
+
+  focusControl(next)
   return true
 }
 

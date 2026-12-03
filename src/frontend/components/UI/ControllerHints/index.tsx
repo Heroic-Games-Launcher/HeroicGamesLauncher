@@ -226,6 +226,11 @@ export default function ControllerHints() {
     return <></>
   }
 
+  const showTabHint =
+    !inWebview &&
+    hasTablist &&
+    (boundButtons.prevTab !== null || boundButtons.nextTab !== null)
+
   return (
     <div
       className={`controller-hints ${layout}${inWebview ? ' in-webview' : ''}`}
@@ -283,13 +288,15 @@ export default function ControllerHints() {
             {t('controller.hints.switch_tab', 'Switch tab')}
           </div>
         )}
-      <div className="hint">
-        <i className="buttonImage d-pad" />
-        <i className="buttonImage left-stick" />
-        {inWebview
-          ? moveHint || t('controller.hints.move_focus', 'Move focus')
-          : t('controller.hints.move_cursor', 'Move cursor')}
-      </div>
+      {!showTabHint && (
+        <div className="hint">
+          <i className="buttonImage d-pad" />
+          <i className="buttonImage left-stick" />
+          {inWebview
+            ? moveHint || t('controller.hints.move_focus', 'Move focus')
+            : t('controller.hints.move_cursor', 'Move cursor')}
+        </div>
+      )}
       <div className="hint">
         <i className="buttonImage right-stick" />
         {scrollHint || t('controller.hints.scroll', 'Scroll')}

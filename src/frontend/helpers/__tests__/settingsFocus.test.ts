@@ -109,6 +109,24 @@ describe('settingsFocus', () => {
     expect(document.activeElement?.id).toBe('second-button')
   })
 
+  it('lets focus leave the panel at the first and last control', () => {
+    focusFirstSettingsControl()
+    expect(document.activeElement?.id).toBe('toggle')
+
+    expect(moveSettingsFocus(-1)).toBe(false)
+    expect(document.activeElement?.id).toBe('toggle')
+
+    document.getElementById('second-button')?.focus()
+    expect(moveSettingsFocus(1)).toBe(false)
+  })
+
+  it('does not swallow horizontal moves on a single-control row', () => {
+    document.getElementById('toggle')?.focus()
+
+    expect(moveSettingsFocusHorizontal(1)).toBe(false)
+    expect(moveSettingsFocusHorizontal(-1)).toBe(false)
+  })
+
   it('focuses the controlling tablist for the active panel', () => {
     document.getElementById('first-button')?.focus()
 
@@ -211,6 +229,29 @@ describe('settingsFocus', () => {
 
     expect(getPreferredTabList()).toBeNull()
     expect(hasFocusedTablist()).toBe(false)
+  })
+
+  it('does not fall back to the outer tabs for a single inner tab', () => {
+    document.body.innerHTML = `
+      <div class="settingsSidebar">
+        <div role="tablist" data-gamepad-tabs="true">
+          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">General</button>
+          <button role="tab" aria-controls="tabpanel-gamepad">Gamepad</button>
+        </div>
+      </div>
+      <div class="settingsPane">
+        <div role="tablist" data-gamepad-tabs="true">
+          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Only</button>
+        </div>
+        <div role="tabpanel" id="tabpanel-advanced">
+          <button id="single-control">Control</button>
+        </div>
+      </div>
+    `
+
+    document.getElementById('single-control')?.focus()
+
+    expect(getPreferredTabList()).toBeNull()
   })
 
   it('does not consider a single-tab list switchable', () => {

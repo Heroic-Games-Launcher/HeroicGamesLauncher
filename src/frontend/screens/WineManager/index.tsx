@@ -248,6 +248,7 @@ export default function WineManager(): JSX.Element | null {
         value={repository.value}
         onChange={handleChangeTab}
         aria-label={t('wine.manager.title', 'Wine manager')}
+        gamepadNavigation
       />
 
       {wineVersionExplanation && (

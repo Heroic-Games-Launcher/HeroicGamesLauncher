@@ -3,8 +3,8 @@ import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
 import {
-  focusControl,
   focusFirstControlIn,
+  focusTabControl,
   forgetGamepadTabList,
   GAMEPAD_TAB_EVENT,
   GAMEPAD_TABLIST_EVENT,
@@ -151,7 +151,7 @@ export default function Tabs<T extends string>({
       requestAnimationFrame(() => {
         const panelId = next.getAttribute('aria-controls')
         const panel = panelId ? document.getElementById(panelId) : null
-        if (!panel || !focusFirstControlIn(panel)) focusControl(next)
+        if (!panel || !focusFirstControlIn(panel)) focusTabControl(next)
         scrollTabPanelToTop(next)
       })
     }
