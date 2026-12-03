@@ -1797,7 +1797,6 @@
         }
     },
     "stores": "Stores",
-    "uncategorized": "Uncategorized",
     "support": {
         "actions": {
             "copyEmail": "Copy email",
@@ -1919,6 +1918,7 @@
         "remove": "Remove",
         "save_hint": "Changes in this table are not saved automatically. Click the + button"
     },
+    "uncategorized": "Uncategorized",
     "Update available!": "Update available!",
     "userselector": {
         "cancel": "Cancel",
