@@ -1178,14 +1178,8 @@ body.christmas {
     background: color-mix(in oklab, #3fa66a 36%, transparent);
   }
 
-  /* Room above logo for hat */
   .Sidebar__brand {
     position: relative;
-    padding-top: calc(var(--space-sm) + 16px);
-  }
-
-  .Sidebar.collapsed .Sidebar__brand {
-    padding-top: calc(var(--space-sm) + 14px);
   }
 
   /* Brim sits on shield top */
@@ -1193,10 +1187,10 @@ body.christmas {
     content: '';
     position: absolute;
     left: 50%;
-    top: calc(var(--space-sm) - 6px);
-    width: 40px;
+    top: calc(var(--space-sm) - 22px);
+    width: 57px;
     aspect-ratio: 64 / 52;
-    transform: translateX(-50%) translateX(7px) rotate(12deg);
+    transform: translateX(-50%) translateX(2px) rotate(23deg);
     transform-origin: center bottom;
     background: url('./assets/santa-hat.svg') no-repeat center / contain;
     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
@@ -1205,9 +1199,9 @@ body.christmas {
   }
 
   .Sidebar.collapsed .Sidebar__brand::after {
-    width: 28px;
-    top: calc(var(--space-sm) - 1px);
-    transform: translateX(-50%) translateX(5px) rotate(12deg);
+    width: 31px;
+    top: calc(var(--space-sm) - 15.6px);
+    transform: translateX(-50%) translateX(2.5px) rotate(10deg);
   }
 
   /* Snow behind cards, above background */
