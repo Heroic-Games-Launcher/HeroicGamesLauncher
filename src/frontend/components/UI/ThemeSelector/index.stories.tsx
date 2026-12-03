@@ -38,7 +38,9 @@ const WithRemovedTheme: Decorator = (Story) => {
 export const RemovedThemeFallsBackToDefault: Story = {
   decorators: [WithRemovedTheme],
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('combobox')).toHaveTextContent('Heroic Theme')
+    await expect(canvas.getByRole('combobox')).toHaveTextContent(
+      'Heroic Blue Theme'
+    )
   }
 }
 
