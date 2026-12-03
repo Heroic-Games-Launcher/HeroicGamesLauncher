@@ -23,14 +23,23 @@ export function getMissingInstallInfoAction(
   return 'error'
 }
 
+// A zero/zero manifest is the GOG goodie case: the store answered, but there
+// is no downloadable content. Both the initial load and Try again must use it.
+export function isGoodieInstallInfo(info: InstallInfo): boolean {
+  return Boolean(
+    info.manifest &&
+    info.manifest.disk_size === 0 &&
+    info.manifest.download_size === 0
+  )
+}
+
 /**
  * Try again for the install info lookup. A successful result replaces the
  * inline unavailable state; a failure keeps it so the user can retry again.
  */
 export async function retryInstallInfoLookup(
   load: () => Promise<InstallInfo | null>,
-  onLoaded: (info: InstallInfo) => void,
-  onUnavailableChange: (unavailable: boolean) => void
+  onLoaded: (info: InstallInfo) => void
 ): Promise<InstallInfo | null> {
   const info = await load()
 
@@ -39,6 +48,5 @@ export async function retryInstallInfoLookup(
   }
 
   onLoaded(info)
-  onUnavailableChange(false)
   return info
 }

@@ -52,6 +52,7 @@ import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 import { hasStatus } from 'frontend/hooks/hasStatus'
 import {
   getMissingInstallInfoAction,
+  isGoodieInstallInfo,
   retryInstallInfoLookup
 } from './installInfo'
 import GameContext from '../GameContext'
@@ -167,6 +168,21 @@ export default React.memo(function GamePage(): JSX.Element | null {
     message: unknown
   }>({ error: false, message: '' })
   const [playClicked, setPlayClicked] = useState(false)
+
+  const applyInstallInfo = useCallback((info: InstallInfo) => {
+    // Zoom lists the available files in the install modal instead of marking
+    // a zero-size manifest as a goodie.
+    if (runner !== 'zoom' && isGoodieInstallInfo(info)) {
+      setNotInstallable(true)
+      setInstallInfoError(null)
+      setInstallInfoUnavailable(false)
+      return
+    }
+
+    setGameInstallInfo(info)
+    setInstallInfoError(null)
+    setInstallInfoUnavailable(false)
+  }, [runner])
 
   const anticheatInfo = hasAnticheatInfo(gameInfo)
 
@@ -311,19 +327,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
                 throw new Error('Cannot get game info')
               }
-              // Zoom shows the available files in the install modal instead
-              if (
-                runner !== 'zoom' &&
-                info.manifest &&
-                info.manifest.disk_size === 0 &&
-                info.manifest.download_size === 0
-              ) {
-                setNotInstallable(true)
-                return
-              }
-              setGameInstallInfo(info)
-              setInstallInfoError(null)
-              setInstallInfoUnavailable(false)
+              applyInstallInfo(info)
             })
             .catch((error) => {
               console.error(error)
@@ -394,24 +398,19 @@ export default React.memo(function GamePage(): JSX.Element | null {
     let retryError: string | null = null
 
     try {
-      const info = await retryInstallInfoLookup(
-        async () => {
-          const result = await getInstallInfoResult(
-            appName,
-            runner,
-            installPlatform
-          )
-          retryError = result.error ?? null
-          return result.info
-        },
-        setGameInstallInfo,
-        setInstallInfoUnavailable
-      )
+      const info = await retryInstallInfoLookup(async () => {
+        const result = await getInstallInfoResult(
+          appName,
+          runner,
+          installPlatform
+        )
+        retryError = result.error ?? null
+        return result.info
+      }, applyInstallInfo)
 
-      if (info) {
-        setInstallInfoError(null)
-      } else if (retryError) {
+      if (!info && retryError) {
         setInstallInfoError(retryError)
+        setInstallInfoUnavailable(true)
       }
     } catch (error) {
       console.error(error)
@@ -419,7 +418,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
       setInstallInfoError(`${error}`)
       setInstallInfoUnavailable(true)
     }
-  }, [appName, gameInfo, isMac, runner])
+  }, [appName, applyInstallInfo, gameInfo, isMac, runner])
 
   const handleRefreshLibrary = async () => {
     await refreshLibrary({ checkForUpdates: true, runInBackground: false })
@@ -490,8 +489,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
       : tGlobal('error.unknown-store', 'Unknown store')
     const installInfoRunner =
       gameInfo.runner || tGlobal('error.unknown-runner', 'Unknown')
-    const installInfoMessage =
-      installInfoError || tGlobal('error.unknown-error', 'Unknown error')
     const gameRoute = `${location.pathname}${location.search}${location.hash}`
     const showInstallInfoError = installInfoUnavailable && !is_installed
 
@@ -515,6 +512,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
         id: 'back-to-library',
         label: tGlobal('error.back-to-library', 'Back to library'),
         icon: ArrowLeft,
+        mirror: true,
         onSelect: () => navigate(backRoute)
       },
       {
@@ -714,10 +712,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
                             {
                               label: tGlobal('error.context.runner', 'Runner'),
                               value: installInfoRunner
-                            },
-                            {
-                              label: tGlobal('error.context.error', 'Error'),
-                              value: installInfoMessage
                             }
                           ]}
                           primaryAction={{
@@ -726,9 +720,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                               'Try again'
                             ),
                             icon: RefreshCw,
-                            onClick: () => {
-                              void retryInstallInfo()
-                            }
+                            onClick: retryInstallInfo
                           }}
                           menuActionsBefore={installInfoMenuBefore}
                           menuActionsAfter={installInfoMenuAfter}

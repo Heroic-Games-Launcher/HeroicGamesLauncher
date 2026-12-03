@@ -1,6 +1,7 @@
 import { InstallInfo } from 'common/types'
 import {
   getMissingInstallInfoAction,
+  isGoodieInstallInfo,
   retryInstallInfoLookup
 } from '../installInfo'
 
@@ -29,33 +30,46 @@ describe('getMissingInstallInfoAction', () => {
 describe('retryInstallInfoLookup', () => {
   const info = { manifest: null } as unknown as InstallInfo
 
-  it('loads the info and clears the unavailable state', async () => {
+  it('loads the info through the same apply callback', async () => {
     const onLoaded = jest.fn()
-    const onUnavailableChange = jest.fn()
 
     const result = await retryInstallInfoLookup(
       () => Promise.resolve(info),
-      onLoaded,
-      onUnavailableChange
+      onLoaded
     )
 
     expect(result).toBe(info)
     expect(onLoaded).toHaveBeenCalledWith(info)
-    expect(onUnavailableChange).toHaveBeenCalledWith(false)
   })
 
   it('keeps the state when the retry has no info yet', async () => {
     const onLoaded = jest.fn()
-    const onUnavailableChange = jest.fn()
 
     const result = await retryInstallInfoLookup(
       () => Promise.resolve(null),
-      onLoaded,
-      onUnavailableChange
+      onLoaded
     )
 
     expect(result).toBeNull()
     expect(onLoaded).not.toHaveBeenCalled()
-    expect(onUnavailableChange).not.toHaveBeenCalled()
+  })
+})
+
+describe('isGoodieInstallInfo', () => {
+  it('detects the zero-size goodie manifest', () => {
+    expect(
+      isGoodieInstallInfo({
+        manifest: { disk_size: 0, download_size: 0 }
+      } as InstallInfo)
+    ).toBe(true)
+  })
+
+  it('keeps a normal manifest installable', () => {
+    expect(
+      isGoodieInstallInfo({
+        manifest: { disk_size: 100, download_size: 50 }
+      } as InstallInfo)
+    ).toBe(false)
+    expect(isGoodieInstallInfo({} as InstallInfo)).toBe(false)
   })
 })

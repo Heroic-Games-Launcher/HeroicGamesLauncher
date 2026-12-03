@@ -38,12 +38,13 @@ export type AppErrorMenuAction = {
   onSelect: () => void
   separated?: boolean
   danger?: boolean
+  mirror?: boolean
 }
 
 type AppErrorPrimaryAction = {
   label: string
   icon?: LucideIcon
-  onClick?: () => void
+  onClick?: () => void | Promise<void>
 }
 
 type ErrorInfo = {
@@ -204,15 +205,16 @@ export default function AppErrorPanel({
   const messageRef = useRef<HTMLParagraphElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const menuTriggerRef = useRef<HTMLButtonElement>(null)
+  const mountedRef = useRef(false)
 
   const [heroicVersion, setHeroicVersion] = useState('')
   const [versionSettled, setVersionSettled] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [primaryBusy, setPrimaryBusy] = useState(false)
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [messageExpanded, setMessageExpanded] = useState(false)
   const [messageOverflows, setMessageOverflows] = useState(false)
-  const [detailsOpen, setDetailsOpen] = useState(false)
   const [logExcerpt, setLogExcerpt] = useState('')
 
   const [occurredAt] = useState(() => new Date().toISOString())
@@ -235,6 +237,19 @@ export default function AppErrorPanel({
       })),
     [context]
   )
+  const displayContext = useMemo(() => {
+    const errorLabel = t('error.context.error', 'Error')
+
+    if (isInline) {
+      return safeContext.filter((item) => item.label !== errorLabel)
+    }
+
+    if (safeContext.some((item) => item.label === errorLabel)) {
+      return safeContext
+    }
+
+    return [...safeContext, { label: errorLabel, value: safeErrorInfo.message }]
+  }, [isInline, safeContext, safeErrorInfo.message, t])
 
   const logRef = useRef<string | null>(null)
   const logRequestRef = useRef<Promise<string> | null>(null)
@@ -266,6 +281,13 @@ export default function AppErrorPanel({
       cancelled = true
     }
   }, [loadLog])
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
 
   useEffect(() => {
     if (autoFocusTitle) {
@@ -524,6 +546,43 @@ export default function AppErrorPanel({
     })
   }
 
+  const handlePrimaryAction = async () => {
+    if (!primaryAction?.onClick) return
+
+    const result = primaryAction.onClick()
+    if (!isInline || !result || typeof result.then !== 'function') return
+
+    setPrimaryBusy(true)
+    setFeedback(null)
+
+    try {
+      await result
+      if (mountedRef.current) {
+        setFeedback({
+          tone: 'error',
+          message: t(
+            'error.install-info.still-unavailable',
+            'Still unavailable. Try Refresh library or Clear cache from More.'
+          )
+        })
+      }
+    } catch {
+      if (mountedRef.current) {
+        setFeedback({
+          tone: 'error',
+          message: t(
+            'error.install-info.still-unavailable',
+            'Still unavailable. Try Refresh library or Clear cache from More.'
+          )
+        })
+      }
+    } finally {
+      if (mountedRef.current) {
+        setPrimaryBusy(false)
+      }
+    }
+  }
+
   const internalMenuActions: AppErrorMenuAction[] = [
     {
       id: 'open-log-folder',
@@ -531,12 +590,16 @@ export default function AppErrorPanel({
       icon: FolderOpen,
       onSelect: handleOpenLogFolder
     },
-    {
-      id: 'download-report',
-      label: t('error.download-report', 'Download error report'),
-      icon: Download,
-      onSelect: handleDownloadReport
-    },
+    ...(reportMode === 'copy'
+      ? [
+          {
+            id: 'download-report',
+            label: t('error.download-report', 'Download error report'),
+            icon: Download,
+            onSelect: handleDownloadReport
+          }
+        ]
+      : []),
     {
       id: 'report-issue',
       label: t('error.report-issue', 'Report on GitHub'),
@@ -558,7 +621,8 @@ export default function AppErrorPanel({
     <div
       className={classNames('AppError', `AppError--${variant}`)}
       data-variant={variant}
-      role="alert"
+      role={isInline ? 'status' : 'alert'}
+      aria-live={isInline ? 'polite' : undefined}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
     >
@@ -582,9 +646,9 @@ export default function AppErrorPanel({
           </div>
         </header>
 
-        {context.length > 0 && (
+        {displayContext.length > 0 && (
           <dl className="AppError__context">
-            {safeContext.map((item) => (
+            {displayContext.map((item) => (
               <div className="AppError__contextRow" key={item.label}>
                 <dt>{item.label}</dt>
                 <dd>{item.value}</dd>
@@ -614,7 +678,7 @@ export default function AppErrorPanel({
           )}
         </div>
 
-        {!isInline && heroicVersion && (
+        {variant === 'page' && heroicVersion && (
           <p className="AppError__caption">
             {t('error.version-caption', 'Heroic {{version}}', {
               version: heroicVersion
@@ -622,13 +686,8 @@ export default function AppErrorPanel({
           </p>
         )}
 
-        <details
-          className="AppError__details"
-          onToggle={(event) => setDetailsOpen(event.currentTarget.open)}
-        >
-          <summary aria-expanded={detailsOpen}>
-            {t('error.technical-details', 'Technical details')}
-          </summary>
+        <details className="AppError__details">
+          <summary>{t('error.technical-details', 'Technical details')}</summary>
           <pre className="AppError__stack">{technicalDetails}</pre>
         </details>
 
@@ -644,9 +703,14 @@ export default function AppErrorPanel({
                   />
                 ) : undefined
               }
-              onClick={primaryAction.onClick}
+              disabled={primaryBusy}
+              onClick={() => {
+                void handlePrimaryAction()
+              }}
             >
-              {primaryAction.label}
+              {primaryBusy
+                ? t('error.install-info.trying-again', 'Trying again…')
+                : primaryAction.label}
             </Button>
           )}
 
@@ -721,7 +785,11 @@ export default function AppErrorPanel({
                       action.onSelect()
                     }}
                   >
-                    <Icon glyph={action.icon} size="sm" />
+                    <Icon
+                      glyph={action.icon}
+                      size="sm"
+                      className={action.mirror ? 'AppError__mirror' : undefined}
+                    />
                     <span>{action.label}</span>
                   </button>
                 ))}

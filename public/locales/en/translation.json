@@ -607,7 +607,9 @@
         "install-info": {
             "title": "Install info unavailable",
             "description": "Heroic couldn't load the install information for {{game}} from {{store}}.",
-            "try-again": "Try again"
+            "try-again": "Try again",
+            "trying-again": "Trying again…",
+            "still-unavailable": "Still unavailable. Try Refresh library or Clear cache from More."
         },
         "more-actions": "More actions",
         "open-log-folder": "Open log folder",
@@ -629,7 +631,11 @@
         "retry-page": "Try this page again",
         "show-full-message": "Show full message",
         "technical-details": "Technical details",
-        "version-caption": "Heroic {{version}}"
+        "version-caption": "Heroic {{version}}",
+        "unknown-error": "Unknown error",
+        "unknown-game": "Unknown game",
+        "unknown-runner": "Unknown runner",
+        "unknown-store": "Unknown store"
     },
     "externalLink": {
         "dontAskAgain": "Don't ask again",

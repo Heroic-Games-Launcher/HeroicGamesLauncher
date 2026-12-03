@@ -30,8 +30,10 @@ jest.mock('../../Badge/index.css', () => ({}))
 jest.mock('../../Button/index.css', () => ({}))
 jest.mock('../../Icon/index.css', () => ({}))
 jest.mock('../../Panel/index.css', () => ({}))
+let mockLogTooLarge = false
+
 jest.mock('../../AppErrorBoundary/logReport', () => ({
-  isLogTooLarge: () => false
+  isLogTooLarge: () => mockLogTooLarge
 }))
 
 const context: AppErrorContextItem[] = [
@@ -63,6 +65,7 @@ const renderPanel = (props: Partial<PanelProps> = {}) => {
       id: 'back-to-library',
       label: 'Back to library',
       icon: FolderOpen,
+      mirror: true,
       onSelect: onBack
     },
     {
@@ -95,6 +98,7 @@ describe('AppErrorPanel inline', () => {
   let writeText: jest.Mock
 
   beforeEach(() => {
+    mockLogTooLarge = false
     writeText = jest.fn(async () => undefined)
 
     global.ResizeObserver = class {
@@ -121,24 +125,31 @@ describe('AppErrorPanel inline', () => {
     })
   })
 
-  it('renders the GOG inline panel with context and an accessible alert', () => {
+  it('renders the GOG inline panel with context and an accessible status', () => {
     renderPanel()
 
-    const alert = screen.getByRole('alert')
+    const status = screen.getByRole('status')
     const title = screen.getByRole('heading', {
       name: 'Install info unavailable'
     })
 
-    expect(alert.getAttribute('aria-labelledby')).toBe(title.id)
-    expect(alert.getAttribute('aria-describedby')).toBeTruthy()
+    expect(status.getAttribute('aria-labelledby')).toBe(title.id)
+    expect(status.getAttribute('aria-describedby')).toBeTruthy()
+    expect(status.getAttribute('aria-live')).toBe('polite')
     expect(screen.getAllByText(/Doom \+ Doom II/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/GOG/).length).toBeGreaterThan(0)
     expect(screen.getAllByText('gog').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Unknown error').length).toBeGreaterThan(0)
+
+    const labels = Array.from(
+      document.querySelectorAll('.AppError__contextRow dt')
+    ).map((element) => element.textContent)
+    expect(labels).toEqual(['Game', 'Store', 'Runner'])
   })
 
   it('renders the Zoom case with its store and runner', () => {
     renderPanel({
+      error: new Error('Zoom Platform is disabled'),
       context: [
         { label: 'Game', value: 'Doom + Doom II' },
         { label: 'Store', value: 'Zoom Platform' },
@@ -149,7 +160,9 @@ describe('AppErrorPanel inline', () => {
 
     expect(screen.getByText('Zoom Platform')).toBeTruthy()
     expect(screen.getByText('zoom')).toBeTruthy()
-    expect(screen.getByText('Zoom Platform is disabled')).toBeTruthy()
+    expect(
+      screen.getAllByText('Zoom Platform is disabled').length
+    ).toBeGreaterThan(0)
   })
 
   it('calls Try again from the primary action', () => {
@@ -158,6 +171,65 @@ describe('AppErrorPanel inline', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
 
     expect(onRetry).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows Trying again and then the still unavailable feedback', async () => {
+    let resolveRetry: () => void = () => undefined
+    const retry = new Promise<void>((resolve) => {
+      resolveRetry = resolve
+    })
+
+    renderPanel({
+      primaryAction: { label: 'Try again', onClick: () => retry }
+    })
+
+    const button = screen.getByRole('button', { name: 'Try again' })
+    fireEvent.click(button)
+
+    expect(button.hasAttribute('disabled')).toBe(true)
+    expect(screen.getByText('Trying again…')).toBeTruthy()
+
+    resolveRetry()
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(
+          'Still unavailable. Try Refresh library or Clear cache from More.'
+        )
+      ).toBeTruthy()
+    })
+  })
+
+  it('adds the Error row to the page context but not to inline', async () => {
+    renderPanel({
+      error: new Error('gogdl failed')
+    })
+
+    expect(
+      Array.from(document.querySelectorAll('.AppError__contextRow dt')).map(
+        (element) => element.textContent
+      )
+    ).not.toContain('Error')
+
+    const { unmount } = render(
+      <AppErrorPanel
+        variant="page"
+        title="Page unavailable"
+        subtitle="Page failed"
+        error={new Error('gogdl failed')}
+        context={[]}
+      />
+    )
+
+    await waitFor(() => {
+      expect(
+        Array.from(document.querySelectorAll('.AppError__contextRow dt')).map(
+          (element) => element.textContent
+        )
+      ).toContain('Error')
+    })
+
+    unmount()
   })
 
   it('lists the more actions and asks for confirmation on reset', () => {
@@ -178,7 +250,10 @@ describe('AppErrorPanel inline', () => {
       screen.getByRole('menuitem', { name: 'Back to library' })
     ).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Back to library' }))
+    const back = screen.getByRole('menuitem', { name: 'Back to library' })
+    expect(back.querySelector('.AppError__mirror')).not.toBeNull()
+
+    fireEvent.click(back)
     expect(onBack).toHaveBeenCalledTimes(1)
 
     fireEvent.click(screen.getByRole('button', { name: 'More actions' }))
@@ -251,6 +326,52 @@ describe('AppErrorPanel inline', () => {
     expect(report).toContain('[redacted]')
   })
 
+  it('shows the version caption only on the page variant', async () => {
+    const page = render(
+      <AppErrorPanel
+        variant="page"
+        title="Page unavailable"
+        subtitle="Page failed"
+        error={new Error('boom')}
+      />
+    )
+
+    await waitFor(() => {
+      expect(document.querySelector('.AppError__caption')).not.toBeNull()
+    })
+    page.unmount()
+
+    render(
+      <AppErrorPanel
+        variant="shell"
+        title="Shell unavailable"
+        subtitle="Shell failed"
+        error={new Error('boom')}
+      />
+    )
+
+    await waitFor(() => {
+      expect(document.querySelector('.AppError__caption')).toBeNull()
+    })
+  })
+
+  it('hides the download menu item when the secondary action downloads', async () => {
+    mockLogTooLarge = true
+    renderPanel()
+
+    await waitFor(() => expect(api.getLogContent).toHaveBeenCalled())
+
+    expect(
+      screen.getByRole('button', { name: 'Download error report' })
+    ).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'More actions' }))
+
+    expect(
+      screen.queryByRole('menuitem', { name: 'Download error report' })
+    ).toBeNull()
+  })
+
   it('expands technical details and reports the route, version and platform', async () => {
     renderPanel()
 
@@ -260,7 +381,7 @@ describe('AppErrorPanel inline', () => {
     details.open = true
     fireEvent(details, new Event('toggle'))
 
-    expect(summary.getAttribute('aria-expanded')).toBe('true')
+    expect(summary.hasAttribute('aria-expanded')).toBe(false)
     await waitFor(() => {
       expect(screen.getByText(/Route: \/game\/gog\/doom/)).toBeTruthy()
     })
