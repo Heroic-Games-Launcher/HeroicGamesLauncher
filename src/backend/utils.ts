@@ -1243,26 +1243,41 @@ export async function moveOnUnix(
         })
       }
     )
-    if (code !== 1) {
-      logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
-      // remove the old install path
-      await spawnAsync('rm', ['-rf', install_path])
-    } else {
-      logError(`Error: ${stderr}`, LogPrefix.Backend)
-      return { status: 'error', error: stderr }
+    // Only a zero exit code means the copy finished. Anything else (out of
+    // space, a bad destination, a killed process) must leave the install where
+    // it is: removing it here would delete the game without a copy.
+    if (code !== 0 || !existsSync(destination)) {
+      logError(
+        [`Error moving ${title}`, stderr || `rsync exited with ${code}`],
+        LogPrefix.Backend
+      )
+      return {
+        status: 'error',
+        error: stderr || `rsync exited with ${code}`
+      }
     }
+
+    logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
+    // remove the old install path
+    await spawnAsync('rm', ['-rf', install_path])
   } else {
     const { code, stderr } = await spawnAsync('mv', [
       '-f',
       install_path,
       destination
     ])
-    if (code !== 1) {
-      return { status: 'done', installPath: destination }
-    } else {
-      logError(`Error: ${stderr}`, LogPrefix.Backend)
-      return { status: 'error', error: stderr }
+    if (code !== 0 || !existsSync(destination)) {
+      logError(
+        [`Error moving ${title}`, stderr || `mv exited with ${code}`],
+        LogPrefix.Backend
+      )
+      return {
+        status: 'error',
+        error: stderr || `mv exited with ${code}`
+      }
     }
+
+    return { status: 'done', installPath: destination }
   }
   return { status: 'done', installPath: destination }
 }
