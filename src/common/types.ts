@@ -204,6 +204,12 @@ export interface ExtraInfo {
   cover?: string
   score?: string
   platforms?: InstallPlatform[]
+  screenshots?: GameScreenshot[]
+}
+
+export interface GameScreenshot {
+  full: string
+  thumbnail?: string
 }
 
 export type GameConfigVersion = 'auto' | 'v0' | 'v0.1'
@@ -255,6 +261,8 @@ export interface GameInfo {
   is_linux_native?: boolean
   // True for Steam games that come from a Steam Family member's library
   isFamilyShare?: boolean
+  // Steam game pulled from the store
+  storeStatus?: 'removed' | 'delisted'
   browserUrl?: string
   description?: string
   //used for store release versions. if remote !== local, then update

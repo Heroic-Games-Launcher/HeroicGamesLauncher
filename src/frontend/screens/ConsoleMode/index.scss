@@ -421,30 +421,31 @@
     xbox: (
       xbox-series,
       XboxSeriesX,
-      (A, B, LB, RB, RT, View)
+      (A, B, LB, RB, LT, RT, View)
     ),
     ps4: (
       ps4,
       PS4,
-      (Cross, Circle, L1, R1, R2, Share)
+      (Cross, Circle, L1, R1, L2, R2, Share)
     ),
     ps5: (
       ps5,
       PS5,
-      (Cross, Circle, L1, R1, R2, Share)
+      (Cross, Circle, L1, R1, L2, R2, Share)
     ),
     steam-deck: (
       steam-deck,
       SteamDeck,
-      (A, B, L1, R1, R2, Minus)
+      (A, B, L1, R1, L2, R2, Minus)
     ),
     nintendo: (
       switch,
       Switch,
-      (A, B, LB, RB, RT, Minus)
+      (A, B, LB, RB, LT, RT, Minus)
     )
   );
-  $button-classes: main-action, back, shoulder-l, shoulder-r, trigger-r, select;
+  $button-classes:
+    main-action, back, shoulder-l, shoulder-r, trigger-l, trigger-r, select;
 
   @each $layout, $config in $layouts {
     $folder: list.nth($config, 1);

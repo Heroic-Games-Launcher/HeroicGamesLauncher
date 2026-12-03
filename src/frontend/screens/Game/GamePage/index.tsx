@@ -14,6 +14,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
+  Alert,
   BackButton,
   CachedImage,
   Panel,
@@ -49,7 +50,7 @@ import {
   GameActions,
   GameBadges,
   GameDetails,
-  GameStats,
+  GameMedia,
   GameStatus,
   HLTB,
   InstalledInfo,
@@ -425,10 +426,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
       ) ?? []
 
     const tabs: TabItem<GameTab>[] = [
-      { value: 'overview', label: t('game.about', 'About') },
+      { value: 'overview', label: t('game.info', 'Info') },
       {
         value: 'info',
-        label: t('game.install_info', 'Installation info')
+        label: t('game.installation', 'Installation')
       }
     ]
 
@@ -439,7 +440,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     if (hasAchievements) {
       tabs.push({
         value: 'achievements',
-        label: `${t('game.achievements', 'Achievements')} · ${achievementPercentage}%`
+        label: t('game.achievements', 'Achievements')
       })
     }
 
@@ -483,97 +484,108 @@ export default React.memo(function GamePage(): JSX.Element | null {
               )}
             <div className="gamePage__scrim" />
 
-            <div className="topRowWrapper">
+            <div className="gamePage__scroller">
               <BackButton
+                className="gamePage__back"
                 to={backRoute}
                 label={t('button.backToLibrary', 'Back to library')}
+                iconOnly
               />
-            </div>
 
-            <div className="gamePage__content">
-              {runner === 'steam' && (
-                <SteamLoginBanner appName={appName} failures={steamFailures} />
-              )}
-              <Panel tone="glass" padding="lg" className="gamePage__hero">
-                <div className="gamePage__heroMain">
-                  <h1 className="gamePage__title">{title}</h1>
-                  <GameBadges gameInfo={gameInfo} genres={genres} />
+              <div className="gamePage__content">
+                {runner === 'steam' && (
+                  <SteamLoginBanner
+                    appName={appName}
+                    failures={steamFailures}
+                  />
+                )}
+                <section className="gamePage__hero">
+                  <div className="gamePage__heroMain">
+                    <h1 className="gamePage__title">{title}</h1>
+                    <GameBadges gameInfo={gameInfo} genres={genres} />
+                    <Description />
 
-                  <GameActions
-                    gameInfo={gameInfo}
-                    handlePlay={handlePlay}
-                    handleInstall={handleInstall}
-                    handleUpdate={handleUpdate}
-                    hasUpdate={hasUpdate}
+                    <GameActions
+                      gameInfo={gameInfo}
+                      handlePlay={handlePlay}
+                      handleInstall={handleInstall}
+                      handleUpdate={handleUpdate}
+                      hasUpdate={hasUpdate}
+                    />
+
+                    <GameStatus gameInfo={gameInfo} progress={progress} />
+                    <LaunchOptionSelector showTitle={false} />
+                    {wikiLink}
+                  </div>
+
+                  <GameMedia gameInfo={gameInfo} />
+                </section>
+
+                <Panel tone="glass" padding="lg" className="gamePage__tabs">
+                  <Tabs
+                    items={tabs}
+                    value={activeTab}
+                    onChange={setCurrentTab}
+                    aria-label={t('game.tabs', 'Game information')}
                   />
 
-                  <GameStatus gameInfo={gameInfo} progress={progress} />
-                  <LaunchOptionSelector showTitle={false} />
-                  {wikiLink}
-                </div>
-
-                {!notInstallable && (
-                  <div className="gamePage__heroAside">
-                    <GameStats gameInfo={gameInfo} />
-                  </div>
-                )}
-              </Panel>
-
-              <Panel tone="glass" padding="lg" className="gamePage__tabs">
-                <Tabs
-                  items={tabs}
-                  value={activeTab}
-                  onChange={setCurrentTab}
-                  aria-label={t('game.tabs', 'Game information')}
-                />
-
-                <TabPanel
-                  value={activeTab}
-                  index="overview"
-                  className="overviewTab"
-                >
-                  <div className="overviewTab__main">
-                    <Description />
-                    <Scores gameInfo={gameInfo} />
+                  <TabPanel
+                    value={activeTab}
+                    index="overview"
+                    className="overviewTab"
+                  >
+                    <div className="gamePage__infoColumns">
+                      <GameDetails
+                        gameInfo={gameInfo}
+                        showPlayStats={!notInstallable}
+                        achievementPercentage={
+                          hasAchievements ? achievementPercentage : undefined
+                        }
+                      />
+                      <Scores gameInfo={gameInfo} />
+                    </div>
                     <ReportIssue gameInfo={gameInfo} />
-                  </div>
-                  <GameDetails gameInfo={gameInfo} />
-                </TabPanel>
+                  </TabPanel>
 
-                <TabPanel value={activeTab} index="info" className="infoTab">
-                  <DownloadSizeInfo gameInfo={gameInfo} />
-                  <InstalledInfo gameInfo={gameInfo} />
-                </TabPanel>
+                  <TabPanel value={activeTab} index="info" className="infoTab">
+                    <DownloadSizeInfo gameInfo={gameInfo} />
+                    <InstalledInfo gameInfo={gameInfo} />
+                  </TabPanel>
 
-                <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
-                  <Panel tone="glass" className="installationInfo">
-                    <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
-                  </Panel>
-                </TabPanel>
+                  <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
+                    <Panel tone="glass" className="installationInfo">
+                      <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
+                    </Panel>
+                  </TabPanel>
 
-                <TabPanel
-                  value={activeTab}
-                  index="achievements"
-                  className="achievementsTab"
-                >
-                  <Achievements achievements={achievements} />
-                </TabPanel>
+                  <TabPanel
+                    value={activeTab}
+                    index="achievements"
+                    className="achievementsTab"
+                  >
+                    <Achievements achievements={achievements} />
+                  </TabPanel>
 
-                <TabPanel value={activeTab} index="extra" className="extraTab">
-                  <HLTB />
-                  <CompatibilityInfo gameInfo={gameInfo} />
-                </TabPanel>
+                  <TabPanel
+                    value={activeTab}
+                    index="extra"
+                    className="extraTab"
+                  >
+                    <HLTB />
+                    <CompatibilityInfo gameInfo={gameInfo} />
+                  </TabPanel>
 
-                <TabPanel
-                  value={activeTab}
-                  index="requirements"
-                  className="requirementsTab"
-                >
-                  <Requirements />
-                </TabPanel>
-              </Panel>
+                  <TabPanel
+                    value={activeTab}
+                    index="requirements"
+                    className="requirementsTab"
+                  >
+                    <Requirements />
+                  </TabPanel>
+                </Panel>
 
-              <Anticheat anticheatInfo={anticheatInfo} />
+                <Anticheat anticheatInfo={anticheatInfo} />
+              </div>
             </div>
           </div>
         </GameContext.Provider>

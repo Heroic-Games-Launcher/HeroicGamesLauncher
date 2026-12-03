@@ -248,6 +248,14 @@
         "close": "Close",
         "continue": "Continue"
     },
+    "carousel": {
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "position": "{{index}} of {{total}}",
+        "roleDescription": "carousel",
+        "show": "Show image {{index}}",
+        "slide": "slide"
+    },
     "categories-manager": {
         "add": "Add",
         "add-placeholder": "Add new category",
@@ -376,7 +384,8 @@
             "hold_quit": "Hold to quit",
             "launch": "Launch",
             "navigate": "Navigate",
-            "sort": "Sort"
+            "sort": "Sort",
+            "toggle_installed": "Toggle Installed"
         },
         "install": {
             "path": "Install to",
@@ -581,7 +590,32 @@
         "offline-notification-title": "offline"
     },
     "error": {
-        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not."
+        "back-to-library": "Back to library",
+        "boundary": {
+            "subtitle": "Heroic couldn't finish loading this screen. Reloading usually fixes it.",
+            "title": "Something went wrong"
+        },
+        "copy-failed": "Could not copy. Try again, or open the log folder.",
+        "copy-report": "Copy error report",
+        "download-report": "Download error report",
+        "more-actions": "More actions",
+        "open-log-folder": "Open log folder",
+        "page": {
+            "subtitle": "The rest of Heroic is still working. Go back to your library, or try this page again.",
+            "title": "This page couldn't load"
+        },
+        "preparing-report": "Preparing…",
+        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not.",
+        "reload": "Reload Heroic",
+        "report-copied": "Error report copied. Paste it into your issue on GitHub.",
+        "report-copied-no-log": "Error report copied, without the Heroic log (none was found).",
+        "report-download-failed": "Could not download the report. Try again.",
+        "report-downloaded": "Error report downloaded. Attach it to your issue on GitHub.",
+        "report-issue": "Report on GitHub",
+        "retry-page": "Try this page again",
+        "show-full-message": "Show full message",
+        "technical-details": "Technical details",
+        "version-caption": "Heroic {{version}}"
     },
     "externalLink": {
         "dontAskAgain": "Don't ask again",
@@ -1197,7 +1231,6 @@
         "backups-summary": "{{changed}} changed, {{deleted}} deleted",
         "backupSaves": "Back up saves on every sync",
         "backupSaves-description": "Store a backup of changed save files on every sync",
-        "backupSize": "{{size}} GB",
         "before-launch-script-path": "Select a script to run before the game is launched",
         "change-target-exe": "Select an alternative EXE to run",
         "checkForUpdatesOnStartup": "Check for Heroic updates on startup",
