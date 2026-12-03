@@ -10,8 +10,10 @@ import {
   getPreferredTabList,
   canContinueSettingsFocusRetry,
   hasSwitchableTablist,
+  isSettingsFocusTakeover,
   isTabSwitchingBlocked,
   retrySettingsFocus,
+  shouldEnterSettingsGamepadFocus,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
   rememberGamepadTabListForFocus,
@@ -384,5 +386,54 @@ describe('settings focus retry', () => {
         true
       )
     ).toBe(false)
+  })
+})
+
+describe('settings gamepad entry after a takeover', () => {
+  it('enters for a fresh controller action even after a takeover', () => {
+    expect(
+      shouldEnterSettingsGamepadFocus({
+        gamepadActive: true,
+        gamepadConnected: true,
+        bodyFocused: true,
+        userTookOver: true
+      })
+    ).toBe(true)
+  })
+
+  it('does not restart the focus after keyboard or mouse took over', () => {
+    expect(
+      shouldEnterSettingsGamepadFocus({
+        gamepadActive: false,
+        gamepadConnected: true,
+        bodyFocused: true,
+        userTookOver: true
+      })
+    ).toBe(false)
+  })
+
+  it('enters on mount with a connected controller and body focused', () => {
+    expect(
+      shouldEnterSettingsGamepadFocus({
+        gamepadActive: false,
+        gamepadConnected: true,
+        bodyFocused: true,
+        userTookOver: false
+      })
+    ).toBe(true)
+    expect(
+      shouldEnterSettingsGamepadFocus({
+        gamepadActive: false,
+        gamepadConnected: true,
+        bodyFocused: false,
+        userTookOver: false
+      })
+    ).toBe(false)
+  })
+
+  it('counts real keyboard input but not the synthetic gamepad keys', () => {
+    expect(isSettingsFocusTakeover('pointer', true)).toBe(true)
+    expect(isSettingsFocusTakeover('keyboard', true)).toBe(false)
+    expect(isSettingsFocusTakeover('keyboard', false)).toBe(true)
   })
 })

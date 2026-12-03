@@ -1,6 +1,6 @@
 import './index.css'
 
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -36,7 +36,9 @@ import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import {
   canContinueSettingsFocusRetry,
   focusFirstSettingsControl,
-  retrySettingsFocus
+  isSettingsFocusTakeover,
+  retrySettingsFocus,
+  shouldEnterSettingsGamepadFocus
 } from 'frontend/helpers/settingsFocus'
 import { isGamepadConnected } from 'frontend/helpers/gamepad'
 import {
@@ -61,6 +63,7 @@ function Settings() {
   const { platform } = useContext(ContextProvider)
   const navigate = useNavigate()
   const isNarrow = useMediaQuery('(max-width: 1100px)')
+  const userTookOverFocus = useRef(false)
   const isWin = platform === 'win32'
 
   const [currentConfig, setCurrentConfig] =
@@ -166,9 +169,20 @@ function Settings() {
         active === document.body ||
         active === document.documentElement ||
         active.id === 'app'
-      const connectedEntry = isGamepadConnected() && bodyFocused
+      if (
+        !shouldEnterSettingsGamepadFocus({
+          gamepadActive,
+          gamepadConnected: isGamepadConnected(),
+          bodyFocused,
+          userTookOver: userTookOverFocus.current
+        })
+      ) {
+        return
+      }
 
-      if (!gamepadActive && !connectedEntry) return
+      // A real controller action takes the wheel back from an earlier
+      // keyboard/mouse takeover.
+      if (gamepadActive) userTookOverFocus.current = false
 
       cancelFocus?.()
       document.body.classList.add('gamepad-active')
@@ -177,6 +191,7 @@ function Settings() {
       cancelFocus = retrySettingsFocus(
         () => focusFirstSettingsControl(),
         () =>
+          !userTookOverFocus.current &&
           canContinueSettingsFocusRetry(
             requireBody,
             document.activeElement as HTMLElement | null,
@@ -185,14 +200,32 @@ function Settings() {
       )
     }
 
+    const markTakeover = (source: 'pointer' | 'keyboard') => {
+      if (
+        isSettingsFocusTakeover(
+          source,
+          document.body.classList.contains('gamepad-active')
+        )
+      ) {
+        userTookOverFocus.current = true
+      }
+    }
+
+    const markPointerTakeover = () => markTakeover('pointer')
+    const markKeyboardTakeover = () => markTakeover('keyboard')
+
     focusOnGamepadEntry()
     // A controller connected after this screen loaded still gets the same
     // behaviour, as long as the user has not focused something else.
     window.addEventListener('gamepadconnected', focusOnGamepadEntry)
+    window.addEventListener('pointerdown', markPointerTakeover, true)
+    window.addEventListener('keydown', markKeyboardTakeover, true)
 
     return () => {
       cancelFocus?.()
       window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
+      window.removeEventListener('pointerdown', markPointerTakeover, true)
+      window.removeEventListener('keydown', markKeyboardTakeover, true)
     }
   }, [type, appName, currentConfig])
 

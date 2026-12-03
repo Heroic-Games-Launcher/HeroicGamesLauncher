@@ -380,3 +380,36 @@ export function retrySettingsFocus(
     if (timer !== undefined) clearTimeout(timer)
   }
 }
+
+/**
+ * Decides whether the Settings screen should move focus on a gamepad entry.
+ * A fresh controller action (body.gamepad-active) always wins, but a
+ * connected controller alone must not restart the focus after the user took
+ * over with keyboard or mouse while the pane was still loading.
+ */
+export function shouldEnterSettingsGamepadFocus({
+  gamepadActive,
+  gamepadConnected,
+  bodyFocused,
+  userTookOver
+}: {
+  gamepadActive: boolean
+  gamepadConnected: boolean
+  bodyFocused: boolean
+  userTookOver: boolean
+}): boolean {
+  if (gamepadActive) return true
+  return !userTookOver && gamepadConnected && bodyFocused
+}
+
+/**
+ * A pointer input always means the user took over. Keyboard input only counts
+ * when the gamepad mode is already off, because gamepad actions replay
+ * synthetic keys.
+ */
+export function isSettingsFocusTakeover(
+  source: 'pointer' | 'keyboard',
+  gamepadActive: boolean
+): boolean {
+  return source === 'pointer' || !gamepadActive
+}
