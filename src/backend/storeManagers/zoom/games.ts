@@ -331,7 +331,11 @@ export default class ZoomGame implements Game {
 
           downloaded = downloaded + file.total_size
         } catch (error) {
-          await fs.promises.rm(`${downloadPath}.partial`, { force: true })
+          await fs.promises
+            .rm(`${downloadPath}.partial`, { force: true })
+            .catch(() => {
+              // The original failure is the one worth reporting.
+            })
 
           if (selection.extras.some((extra) => extra.id === file.id)) {
             logWarning(

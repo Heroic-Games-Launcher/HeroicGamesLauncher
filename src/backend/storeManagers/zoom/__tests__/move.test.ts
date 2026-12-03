@@ -42,4 +42,16 @@ describe('remapInstallPath', () => {
   it('handles a missing value', () => {
     expect(remapInstallPath(undefined, '/old', '/new')).toBeUndefined()
   })
+
+  it('does not claim a sibling folder with a shared prefix', () => {
+    expect(
+      remapInstallPath('/games/Game2/start.sh', '/games/Game', '/new/Game')
+    ).toBe('/games/Game2/start.sh')
+  })
+
+  it('remaps the folder itself', () => {
+    expect(remapInstallPath('/games/Game', '/games/Game', '/new/Game')).toBe(
+      '/new/Game'
+    )
+  })
 })

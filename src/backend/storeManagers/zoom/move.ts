@@ -1,3 +1,5 @@
+import { sep } from 'path'
+
 /** Re-points a value that lived under the old install path to the new one. */
 export function remapInstallPath(
   value: string | undefined,
@@ -8,8 +10,17 @@ export function remapInstallPath(
     return value
   }
 
-  if (!value.startsWith(previousPath)) {
+  // Compare against the folder boundary so `/games/Game` does not claim
+  // `/games/Game2/start.sh` as its own.
+  const base = previousPath.endsWith(sep)
+    ? previousPath
+    : `${previousPath}${sep}`
+  if (value !== previousPath && !value.startsWith(base)) {
     return value
+  }
+
+  if (value === previousPath) {
+    return newInstallPath
   }
 
   return `${newInstallPath}${value.slice(previousPath.length)}`
