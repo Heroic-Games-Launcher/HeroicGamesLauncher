@@ -14,7 +14,6 @@ import { useLocation, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
-  Alert,
   BackButton,
   CachedImage,
   Panel,
