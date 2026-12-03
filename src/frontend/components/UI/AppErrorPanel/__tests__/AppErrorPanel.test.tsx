@@ -19,9 +19,12 @@ jest.mock('react-router-dom', () => ({
     )
 }))
 
+let mockUnknownError = 'Unknown error'
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string, fallback?: string) => fallback ?? key
+    t: (key: string, fallback?: string) =>
+      key === 'error.unknown-error' ? mockUnknownError : (fallback ?? key)
   })
 }))
 
@@ -99,6 +102,7 @@ describe('AppErrorPanel inline', () => {
 
   beforeEach(() => {
     mockLogTooLarge = false
+    mockUnknownError = 'Unknown error'
     writeText = jest.fn(async () => undefined)
 
     global.ResizeObserver = class {
@@ -184,9 +188,12 @@ describe('AppErrorPanel inline', () => {
     })
 
     const button = screen.getByRole('button', { name: 'Try again' })
+    button.focus()
     fireEvent.click(button)
 
-    expect(button.hasAttribute('disabled')).toBe(true)
+    expect(button.getAttribute('aria-disabled')).toBe('true')
+    expect(button.hasAttribute('disabled')).toBe(false)
+    expect(document.activeElement).toBe(button)
     expect(screen.getByText('Trying again…')).toBeTruthy()
 
     resolveRetry()
@@ -200,18 +207,25 @@ describe('AppErrorPanel inline', () => {
     })
   })
 
-  it('adds the Error row to the page context but not to inline', async () => {
-    renderPanel({
-      error: new Error('gogdl failed')
-    })
+  it('never adds an Error row to the context', () => {
+    const inline = render(
+      <AppErrorPanel
+        variant="inline"
+        title="Install info unavailable"
+        subtitle="Subtitle"
+        error={new Error('gogdl failed')}
+        context={context}
+      />
+    )
 
     expect(
       Array.from(document.querySelectorAll('.AppError__contextRow dt')).map(
         (element) => element.textContent
       )
-    ).not.toContain('Error')
+    ).toEqual(['Game', 'Store', 'Runner'])
+    inline.unmount()
 
-    const { unmount } = render(
+    render(
       <AppErrorPanel
         variant="page"
         title="Page unavailable"
@@ -221,15 +235,15 @@ describe('AppErrorPanel inline', () => {
       />
     )
 
-    await waitFor(() => {
-      expect(
-        Array.from(document.querySelectorAll('.AppError__contextRow dt')).map(
-          (element) => element.textContent
-        )
-      ).toContain('Error')
-    })
+    expect(document.querySelector('.AppError__context')).toBeNull()
+  })
 
-    unmount()
+  it('uses the translated unknown error copy', () => {
+    mockUnknownError = 'Erro desconhecido'
+
+    renderPanel({ error: undefined })
+
+    expect(screen.getAllByText('Erro desconhecido').length).toBeGreaterThan(0)
   })
 
   it('lists the more actions and asks for confirmation on reset', () => {

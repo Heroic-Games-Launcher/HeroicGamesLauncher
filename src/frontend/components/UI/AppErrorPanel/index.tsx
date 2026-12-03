@@ -86,11 +86,14 @@ function safeStringify(value: unknown): string {
   }
 }
 
-function normalizeError(error: unknown): ErrorInfo {
+function normalizeError(
+  error: unknown,
+  unknownMessage = 'Unknown error'
+): ErrorInfo {
   if (isRouteErrorResponse(error)) {
     return {
       name: `HTTP ${error.status}`,
-      message: safeStringify(error.data) || error.statusText || 'Unknown error',
+      message: safeStringify(error.data) || error.statusText || unknownMessage,
       stack: ''
     }
   }
@@ -98,14 +101,14 @@ function normalizeError(error: unknown): ErrorInfo {
   if (error instanceof Error) {
     return {
       name: error.name || 'Error',
-      message: error.message || safeStringify(error) || 'Unknown error',
+      message: error.message || safeStringify(error) || unknownMessage,
       stack: error.stack ?? ''
     }
   }
 
   return {
     name: 'Error',
-    message: safeStringify(error) || 'Unknown error',
+    message: safeStringify(error) || unknownMessage,
     stack: ''
   }
 }
@@ -220,7 +223,11 @@ export default function AppErrorPanel({
   const [occurredAt] = useState(() => new Date().toISOString())
   const [reportMode, setReportMode] = useState<'copy' | 'download'>('copy')
 
-  const errorInfo = useMemo(() => normalizeError(error), [error])
+  const unknownMessage = t('error.unknown-error', 'Unknown error')
+  const errorInfo = useMemo(
+    () => normalizeError(error, unknownMessage),
+    [error, unknownMessage]
+  )
   const safeErrorInfo = useMemo(
     () => ({
       name: scrubSensitive(errorInfo.name),
@@ -240,16 +247,10 @@ export default function AppErrorPanel({
   const displayContext = useMemo(() => {
     const errorLabel = t('error.context.error', 'Error')
 
-    if (isInline) {
-      return safeContext.filter((item) => item.label !== errorLabel)
-    }
-
-    if (safeContext.some((item) => item.label === errorLabel)) {
-      return safeContext
-    }
-
-    return [...safeContext, { label: errorLabel, value: safeErrorInfo.message }]
-  }, [isInline, safeContext, safeErrorInfo.message, t])
+    return isInline
+      ? safeContext.filter((item) => item.label !== errorLabel)
+      : safeContext
+  }, [isInline, safeContext, t])
 
   const logRef = useRef<string | null>(null)
   const logRequestRef = useRef<Promise<string> | null>(null)
@@ -703,9 +704,11 @@ export default function AppErrorPanel({
                   />
                 ) : undefined
               }
-              disabled={primaryBusy}
+              aria-disabled={primaryBusy}
               onClick={() => {
-                void handlePrimaryAction()
+                if (!primaryBusy) {
+                  void handlePrimaryAction()
+                }
               }}
             >
               {primaryBusy
