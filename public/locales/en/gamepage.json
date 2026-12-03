@@ -272,6 +272,7 @@
             "title": "Not available in Heroic"
         },
         "status": {
+            "bundle": "Bundle",
             "free": "Free",
             "unowned": "Not owned"
         }

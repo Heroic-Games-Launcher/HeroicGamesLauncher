@@ -685,18 +685,22 @@ const GameCard = ({
             >
               <span>{title}</span>
             </span>
-            {itchioBundle && (
-              <Badge variant="neutral" className="itchioStatus">
-                {t('itchio.status.bundle', 'Bundle')}
-              </Badge>
-            )}
-            {showItchioStatus && itchioStatusLabel && (
-              <Badge
-                variant={itchioStatus === 'unowned' ? 'warning' : 'info'}
-                className="itchioStatus"
-              >
-                {itchioStatusLabel}
-              </Badge>
+            {(itchioBundle || (showItchioStatus && itchioStatusLabel)) && (
+              <div className="itchioTags">
+                {itchioBundle && (
+                  <Badge variant="neutral" className="itchioStatus">
+                    {t('itchio.status.bundle', 'Bundle')}
+                  </Badge>
+                )}
+                {showItchioStatus && itchioStatusLabel && (
+                  <Badge
+                    variant={itchioStatus === 'unowned' ? 'warning' : 'info'}
+                    className="itchioStatus"
+                  >
+                    {itchioStatusLabel}
+                  </Badge>
+                )}
+              </div>
             )}
             <span
               className={classNames('runner', {
