@@ -16,10 +16,11 @@ export const ThemeSelector = () => {
   const [themes, setThemes] = useState<string[]>(Object.keys(defaultThemes))
   const selectedTheme = themes.includes(theme) ? theme : DEFAULT_THEME
   const themeLabel = (key: string) => defaultThemes[key] || key
-  // Default first, rest alphabetical
+  const isHexa = (key: string) => themeLabel(key).startsWith('Hexa')
+  // Hexa themes first, rest alphabetical
   const sortedThemes = [...themes].sort(
     (a, b) =>
-      Number(b === DEFAULT_THEME) - Number(a === DEFAULT_THEME) ||
+      Number(isHexa(b)) - Number(isHexa(a)) ||
       themeLabel(a).localeCompare(themeLabel(b))
   )
 
