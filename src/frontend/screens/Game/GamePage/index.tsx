@@ -169,20 +169,23 @@ export default React.memo(function GamePage(): JSX.Element | null {
   }>({ error: false, message: '' })
   const [playClicked, setPlayClicked] = useState(false)
 
-  const applyInstallInfo = useCallback((info: InstallInfo) => {
-    // Zoom lists the available files in the install modal instead of marking
-    // a zero-size manifest as a goodie.
-    if (runner !== 'zoom' && isGoodieInstallInfo(info)) {
-      setNotInstallable(true)
+  const applyInstallInfo = useCallback(
+    (info: InstallInfo) => {
+      // Zoom lists the available files in the install modal instead of marking
+      // a zero-size manifest as a goodie.
+      if (runner !== 'zoom' && isGoodieInstallInfo(info)) {
+        setNotInstallable(true)
+        setInstallInfoError(null)
+        setInstallInfoUnavailable(false)
+        return
+      }
+
+      setGameInstallInfo(info)
       setInstallInfoError(null)
       setInstallInfoUnavailable(false)
-      return
-    }
-
-    setGameInstallInfo(info)
-    setInstallInfoError(null)
-    setInstallInfoUnavailable(false)
-  }, [runner])
+    },
+    [runner]
+  )
 
   const anticheatInfo = hasAnticheatInfo(gameInfo)
 
