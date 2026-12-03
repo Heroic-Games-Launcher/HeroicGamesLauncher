@@ -1,3 +1,13 @@
+:root {
+  --gamepad-focus-ring: var(--accent, var(--navbar-accent));
+}
+
+/* The yellow accent loses contrast on the warm light theme. Use its dark
+   counterpart for the controller ring there. */
+body.heroicHexaLight {
+  --gamepad-focus-ring: var(--color-hexa-yellow-700, var(--accent));
+}
+
 .SettingRow {
   display: flex;
   width: 100%;
@@ -93,7 +103,7 @@ body.gamepad-active .SettingRow.gamepad-focus {
 }
 
 body.gamepad-active [data-gamepad-focused] {
-  outline: 3px solid var(--accent, var(--navbar-accent));
+  outline: 3px solid var(--gamepad-focus-ring);
   outline-offset: 2px;
 }
 
@@ -101,6 +111,6 @@ body.gamepad-active
   .SettingRow.gamepad-focus
   .ToggleSwitch__input:focus
   + .ToggleSwitch__track {
-  outline: 3px solid var(--accent, var(--navbar-accent));
+  outline: 3px solid var(--gamepad-focus-ring);
   outline-offset: 2px;
 }

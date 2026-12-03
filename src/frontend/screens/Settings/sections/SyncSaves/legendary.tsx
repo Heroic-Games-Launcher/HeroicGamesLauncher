@@ -200,6 +200,7 @@ export default function LegendarySyncSaves({
           </div>
 
           <SettingRow
+            className="settingsManualSyncRow"
             label={t('setting.manualsync.title')}
             description={t('help.sync.part3')}
             htmlFor="selectSyncType"

@@ -734,3 +734,25 @@ a {
   color: var(--on-panel, var(--text-default));
   font-weight: var(--medium);
 }
+
+/* Narrow manual-sync row: stacking keeps the description readable and the
+   sync button inside the modal even with the longer pt_BR copy. */
+@media (max-width: 700px) {
+  .SettingRow.settingsManualSyncRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xs);
+  }
+
+  .SettingRow.settingsManualSyncRow > .SettingRow__control {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .SettingRow.settingsManualSyncRow .SettingRow__description {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
