@@ -34,11 +34,9 @@ import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import {
-  canContinueSettingsFocusRetry,
+  beginSettingsGamepadFocus,
   focusFirstSettingsControl,
-  isSettingsFocusTakeover,
-  retrySettingsFocus,
-  shouldEnterSettingsGamepadFocus
+  isSettingsFocusTakeover
 } from 'frontend/helpers/settingsFocus'
 import { isGamepadConnected } from 'frontend/helpers/gamepad'
 import {
@@ -178,31 +176,26 @@ function Settings() {
         active === document.body ||
         active === document.documentElement ||
         active.id === 'app'
-      if (
-        !shouldEnterSettingsGamepadFocus({
-          gamepadActive,
-          gamepadConnected: isGamepadConnected(),
-          bodyFocused,
-          userTookOver: userTookOverFocus.current
-        })
-      ) {
-        return
-      }
-
-      cancelFocus?.()
-      document.body.classList.add('gamepad-active')
-
-      const requireBody = !gamepadActive
-      cancelFocus = retrySettingsFocus(
-        () => focusFirstSettingsControl(),
-        () =>
-          !userTookOverFocus.current &&
-          canContinueSettingsFocusRetry(
-            requireBody,
-            document.activeElement as HTMLElement | null,
-            document.body.classList.contains('gamepad-active')
-          )
-      )
+      const start = beginSettingsGamepadFocus({
+        gamepadActive,
+        gamepadConnected: isGamepadConnected(),
+        bodyFocused,
+        userTookOver: userTookOverFocus.current,
+        clearTakeOver: () => {
+          userTookOverFocus.current = false
+        },
+        isTakenOver: () => userTookOverFocus.current,
+        focusFirst: focusFirstSettingsControl,
+        getActiveElement: () => document.activeElement as HTMLElement | null,
+        isGamepadActive: () =>
+          document.body.classList.contains('gamepad-active'),
+        beforeRetry: () => {
+          cancelFocus?.()
+          document.body.classList.add('gamepad-active')
+        }
+      })
+      if (!start) return
+      cancelFocus = start
     }
 
     const markTakeover = (source: 'pointer' | 'keyboard') => {

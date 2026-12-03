@@ -403,6 +403,72 @@ export function shouldEnterSettingsGamepadFocus({
 }
 
 /**
+ * Runs the Settings gamepad entry: decides whether to focus, lets a real
+ * controller action clear an earlier takeover, and retries while the pane
+ * mounts. Returns the cancel handle, or null when this event is not an entry.
+ * `beforeRetry` runs after the takeover is cleared and before the retry
+ * starts, so the screen can cancel a previous retry and paint the ring class.
+ */
+export function beginSettingsGamepadFocus({
+  gamepadActive,
+  gamepadConnected,
+  bodyFocused,
+  userTookOver,
+  clearTakeOver,
+  isTakenOver,
+  focusFirst,
+  getActiveElement,
+  isGamepadActive,
+  beforeRetry,
+  maxRetries,
+  retryMs
+}: {
+  gamepadActive: boolean
+  gamepadConnected: boolean
+  bodyFocused: boolean
+  userTookOver: boolean
+  clearTakeOver: () => void
+  isTakenOver: () => boolean
+  focusFirst: () => boolean
+  getActiveElement: () => HTMLElement | null
+  isGamepadActive: () => boolean
+  beforeRetry?: () => void
+  maxRetries?: number
+  retryMs?: number
+}): (() => void) | null {
+  if (
+    !shouldEnterSettingsGamepadFocus({
+      gamepadActive,
+      gamepadConnected,
+      bodyFocused,
+      userTookOver
+    })
+  ) {
+    return null
+  }
+
+  // A real controller action takes the wheel back from an earlier
+  // keyboard/mouse takeover, so the retry below must not stop on the stale
+  // flag.
+  if (gamepadActive) clearTakeOver()
+
+  beforeRetry?.()
+
+  const requireBody = !gamepadActive
+  return retrySettingsFocus(
+    focusFirst,
+    () =>
+      !isTakenOver() &&
+      canContinueSettingsFocusRetry(
+        requireBody,
+        getActiveElement(),
+        isGamepadActive()
+      ),
+    { maxRetries, retryMs }
+  )
+}
+
+/**
  * A pointer input always means the user took over. Keyboard input only counts
  * when the gamepad mode is already off, because gamepad actions replay
  * synthetic keys.
