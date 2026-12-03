@@ -661,6 +661,8 @@
             "noSteamHint": "No Steam DRM wrapper found. Third-party DRM was not checked.",
             "steam": "Steam DRM",
             "steamHint": "Steam DRM wrapper detected. This game needs the Steam client.",
+            "steamworks": "Needs Steam",
+            "steamworksHint": "Steamworks API detected. This game may need the Steam client.",
             "thirdParty": "Third-party DRM"
         },
         "modify": "Modify installation",

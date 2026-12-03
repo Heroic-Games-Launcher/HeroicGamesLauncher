@@ -56,6 +56,20 @@ const GameBadges = ({ gameInfo, genres, runner, extraInfo }: Props) => {
         </Badge>
       )
     }
+    if (drm.steamworks) {
+      return (
+        <Badge
+          variant="warning"
+          glyph={ShieldAlert}
+          title={t(
+            'game.drm.steamworksHint',
+            'Steamworks API detected. This game may need the Steam client.'
+          )}
+        >
+          {t('game.drm.steamworks', 'Needs Steam')}
+        </Badge>
+      )
+    }
     if (drm.scanned && !drm.storeChecked) {
       return (
         <Badge

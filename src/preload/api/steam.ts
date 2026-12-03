@@ -1,6 +1,7 @@
 import { makeHandlerInvoker, makeListenerCaller, frontendListenerSlot } from '../ipc'
 
 export const getSteamUserInfo = makeHandlerInvoker('getSteamUserInfo')
+export const isSteamSupported = makeHandlerInvoker('isSteamSupported')
 export const getSteamDlcInfo = makeHandlerInvoker('getSteamDlcInfo')
 export const getSteamInstallLibraries = makeHandlerInvoker('getSteamInstallLibraries')
 export const getSteamDownloadLimit = makeHandlerInvoker('getSteamDownloadLimit')

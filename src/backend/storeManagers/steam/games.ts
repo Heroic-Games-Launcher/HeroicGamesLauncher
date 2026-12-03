@@ -94,6 +94,7 @@ import {
   isSteamLanguageName,
   toSteamApiLanguage
 } from './languages'
+import { GlobalConfig } from 'backend/config'
 import type {
   AureliaAchievementsResponse,
   AureliaCloudConflict,
@@ -656,13 +657,15 @@ export default class SteamGame implements Game {
         ? launchArguments.steamLaunchId
         : undefined
     if (selectedId) {
-      const selected = options.find((option) => option.id === selectedId)
+      const selected = options.find(
+        (option) => String(option.id) === String(selectedId)
+      )
       if (selected) return selected
       await logWriter.logWarning(
         `Launch option ${selectedId} is not a Windows launch option, using the default`
       )
     }
-    return options.find((option) => option.id === '0') ?? options[0]
+    return options.find((option) => String(option.id) === '0') ?? options[0]
   }
 
   /**
@@ -1147,6 +1150,11 @@ export default class SteamGame implements Game {
     return
   }
 
+  private invalidateExtraInfoCache() {
+    const language = GlobalConfig.get().getSettings().language || 'en-US'
+    extraInfoStore.delete(`${this.id}-${toSteamApiLanguage(language)}`)
+  }
+
   async install({
     platformToInstall,
     path,
@@ -1189,6 +1197,7 @@ export default class SteamGame implements Game {
     )
 
     if (result.status === 'done') {
+      this.invalidateExtraInfoCache()
       void this.addShortcuts()
       await libraryManagerMap['steam'].markInstalled(this.id)
       logInfo(
@@ -1752,6 +1761,8 @@ export default class SteamGame implements Game {
     })
 
     if (useWindowsSteam) {
+      // Rendered by Aurelia's Windows Steam runtime in its own prefix. Per-game
+      // launch options, wrappers and Wine settings cannot be applied until GPTK 4.
       const res = await libraryManagerMap['steam'].runRunnerCommand(
         [
           'play',
@@ -2073,6 +2084,7 @@ export default class SteamGame implements Game {
       return { stdout: '', stderr: describeError(error) }
     }
 
+    this.invalidateExtraInfoCache()
     await removeShortcutsUtil(this)
     libraryManagerMap['steam'].installState(this.id, false)
     await libraryManagerMap['steam'].refresh()
@@ -2100,6 +2112,7 @@ export default class SteamGame implements Game {
       'update'
     )
     if (result.status === 'done') {
+      this.invalidateExtraInfoCache()
       await libraryManagerMap['steam'].refresh()
     }
     return result
@@ -2158,8 +2171,9 @@ export default class SteamGame implements Game {
     logInfo(`Stopping ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
     if (this.isMacWindowsBuild()) {
       const gameSettings = await this.getSettings()
-      const stopWine =
-        gameSettings.wineVersion.type === 'crossover'
+      const stopWine = macSteamRuntimeLaunches.has(this.id)
+        ? runAurelia(['stop', this.id])
+        : gameSettings.wineVersion.type === 'crossover'
           ? runWineCommand({
               gameSettings,
               commandParts: ['wineboot', '-k'],

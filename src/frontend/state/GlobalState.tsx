@@ -266,7 +266,8 @@ class GlobalState extends PureComponent<Props> {
         ? this.loadSteamLibrary()
         : [],
       username: steamConfigStore.get_nodefault('username'),
-      enabled: !window.isFlatpak,
+      // On macOS the backend confirms that the Aurelia helper exists.
+      enabled: !window.isFlatpak && window.platform !== 'darwin',
       users: []
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
@@ -1142,7 +1143,15 @@ class GlobalState extends PureComponent<Props> {
       }
     }
 
-    if (steam.enabled) {
+    const steamSupported = await window.api.isSteamSupported()
+    if (steamSupported !== this.state.steam.enabled) {
+      this.setState((prev) => {
+        const state = prev as StateProps
+        return { steam: { ...state.steam, enabled: steamSupported } }
+      })
+    }
+
+    if (steamSupported) {
       void this.loadSteamUsers()
     }
 

@@ -262,6 +262,7 @@ interface AsyncIPCFunctions {
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>
   getZoomUserInfo: () => Promise<{ username: string } | undefined>
   getSteamUserInfo: () => Promise<{ username: string } | undefined>
+  isSteamSupported: () => Promise<boolean>
   getSteamDlcInfo: (
     appName: string,
     noCache?: boolean

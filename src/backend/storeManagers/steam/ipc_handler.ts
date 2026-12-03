@@ -9,7 +9,7 @@ import {
   setSteamDownloadLimit,
   setSteamPlatformSwitchInstall
 } from './aurelia'
-import { describeError } from './utils'
+import { describeError, isSteamSupported } from './utils'
 import {
   getSteamLinuxRuntimeSettings,
   setSteamLinuxRuntimeSetting,
@@ -30,6 +30,8 @@ import type { WineVersionInfo } from 'common/types'
 import { isGptkRunner, selectSteamRuntimeRunner } from './runtime_runner'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
+
+addHandler('isSteamSupported', () => isSteamSupported())
 
 addHandler('getSteamDlcInfo', async (_e, appName, noCache) =>
   libraryManagerMap['steam'].getDLCInfo(appName, noCache)

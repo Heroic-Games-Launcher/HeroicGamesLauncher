@@ -11,6 +11,7 @@ export default function WindowsSteamRuntime() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const [signingIn, setSigningIn] = useState(false)
 
   const refresh = useCallback(async () => {
     setStatus(await window.api.getSteamRuntimeStatus())
@@ -24,8 +25,11 @@ export default function WindowsSteamRuntime() {
     if (
       platform !== 'darwin' ||
       !status ||
+      !status.supported ||
+      !status.installed ||
       status.loggedIn ||
-      status.savedLogin
+      status.savedLogin ||
+      (!status.running && !signingIn)
     ) {
       return
     }
@@ -33,7 +37,7 @@ export default function WindowsSteamRuntime() {
       void refresh()
     }, 3000)
     return () => clearInterval(timer)
-  }, [platform, status, refresh])
+  }, [platform, status, refresh, signingIn])
 
   if (platform !== 'darwin') return null
 
@@ -64,6 +68,7 @@ export default function WindowsSteamRuntime() {
     )
 
   const login = async () => {
+    setSigningIn(true)
     setBusy(true)
     setError('')
     setMessage(
@@ -71,6 +76,7 @@ export default function WindowsSteamRuntime() {
     )
     const result = await window.api.loginSteamWineRuntime()
     if (result.status === 'error') {
+      setSigningIn(false)
       setBusy(false)
       setError(result.error ?? '')
       return
@@ -85,6 +91,7 @@ export default function WindowsSteamRuntime() {
         break
       }
     }
+    setSigningIn(false)
     setBusy(false)
     setMessage(
       running
