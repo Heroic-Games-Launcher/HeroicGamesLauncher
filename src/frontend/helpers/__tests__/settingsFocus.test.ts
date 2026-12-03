@@ -8,7 +8,7 @@ import {
   getActiveSettingsScope,
   getFocusableControls,
   getPreferredTabList,
-  hasFocusedTablist,
+  hasSwitchableTablist,
   isTabSwitchingBlocked,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
@@ -133,7 +133,7 @@ describe('settingsFocus', () => {
     expect(getPreferredTabList()).toBe(
       document.querySelector('[role="tablist"]')
     )
-    expect(hasFocusedTablist()).toBe(true)
+    expect(hasSwitchableTablist()).toBe(true)
   })
 
   it('prefers the inner tablist when legacy ids collide with the sidebar', () => {
@@ -201,7 +201,7 @@ describe('settingsFocus', () => {
     document.getElementById('pane-toggle')?.focus()
 
     expect(getPreferredTabList()?.id).toBe('section-tabs')
-    expect(hasFocusedTablist()).toBe(true)
+    expect(hasSwitchableTablist()).toBe(true)
   })
 
   it('does not fall back when focus is in a non-opted tablist', () => {
@@ -238,6 +238,24 @@ describe('settingsFocus', () => {
     overlay.remove()
   })
 
+  it('lets an empty search enter the active panel with Down', () => {
+    document.body.innerHTML = `
+      <div class="settingsPane">
+        <div class="settingsSearchRow"><input id="search" type="text" /></div>
+        <div id="panel"><button id="panel-first">First</button></div>
+      </div>
+    `
+
+    document.getElementById('search')?.focus()
+
+    expect(moveSettingsFocus(1)).toBe(true)
+    expect(document.activeElement?.id).toBe('panel-first')
+
+    expect(moveSettingsFocus(-1)).toBe(true)
+    expect(document.activeElement?.id).toBe('search')
+    expect(moveSettingsFocus(-1)).toBe(false)
+  })
+
   it('does not switch tabs while a field has focus', () => {
     document.body.innerHTML = `
       <div role="tablist" data-gamepad-tabs="true">
@@ -252,7 +270,7 @@ describe('settingsFocus', () => {
     document.getElementById('field')?.focus()
 
     expect(getPreferredTabList()).toBeNull()
-    expect(hasFocusedTablist()).toBe(false)
+    expect(hasSwitchableTablist()).toBe(false)
   })
 
   it('does not fall back to the outer tabs for a single inner tab', () => {
@@ -284,7 +302,7 @@ describe('settingsFocus', () => {
     `
 
     expect(getPreferredTabList()).toBeNull()
-    expect(hasFocusedTablist()).toBe(false)
+    expect(hasSwitchableTablist()).toBe(false)
   })
 
   it('scrolls the controlled panel back to the top', () => {

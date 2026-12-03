@@ -8,7 +8,7 @@ import {
 } from 'frontend/helpers/gamepad'
 import {
   GAMEPAD_TABLIST_EVENT,
-  hasFocusedTablist
+  hasSwitchableTablist
 } from 'frontend/helpers/settingsFocus'
 
 import './index.css'
@@ -57,7 +57,7 @@ export default function ControllerHints() {
   }, [])
 
   useEffect(() => {
-    const refresh = () => setHasTablist(hasFocusedTablist())
+    const refresh = () => setHasTablist(hasSwitchableTablist())
     refresh()
     window.addEventListener(GAMEPAD_TABLIST_EVENT, refresh)
     return () => {
@@ -172,7 +172,7 @@ export default function ControllerHints() {
       // must not be overridden by host focus changes (URL bar, sidebar, ...).
       if (inWebview) return
       const tgt = !e.target ? null : (e.target as HTMLElement)
-      setHasTablist(hasFocusedTablist())
+      setHasTablist(hasSwitchableTablist())
       setHints(tgt)
     }
 
@@ -194,7 +194,7 @@ export default function ControllerHints() {
     if (inWebview) {
       applyWebviewHints()
     } else {
-      setHasTablist(hasFocusedTablist())
+      setHasTablist(hasSwitchableTablist())
       setPrevPageHint('')
       setNextPageHint('')
       setMoveHint('')

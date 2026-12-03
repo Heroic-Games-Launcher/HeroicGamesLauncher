@@ -120,9 +120,20 @@ export function moveSettingsFocus(direction: 1 | -1): boolean {
   const controls = getFocusableControls(scope)
   const current = controls.indexOf(document.activeElement as HTMLElement)
 
-  // The focus is outside the active scope (nav/search/tab bar): let spatial
-  // navigation move it instead of pulling it back into the panel.
-  if (current === -1) return false
+  // Empty search: Down enters the active panel. Other out-of-scope focus
+  // (nav/tab bar) keeps spatial navigation.
+  if (current === -1) {
+    const active = document.activeElement as HTMLElement | null
+    const emptySearch =
+      active?.tagName === 'INPUT' &&
+      !!active.closest('.settingsSearchRow') &&
+      (active as HTMLInputElement).value === ''
+
+    if (direction === 1 && emptySearch) {
+      return focusFirstControlIn(scope)
+    }
+    return false
+  }
 
   const next = controls[current + direction]
   if (!next) return false
@@ -284,11 +295,8 @@ export function getPreferredTabList(): HTMLElement | null {
   return null
 }
 
-export function hasFocusedTablist(): boolean {
-  const active = document.activeElement as HTMLElement | null
-  if (isEditingControl(active)) return false
-
-  return isValidGamepadTabList(resolveTabListForTarget(active))
+export function hasSwitchableTablist(): boolean {
+  return getPreferredTabList() !== null
 }
 
 export function isTabSwitchingBlocked(): boolean {

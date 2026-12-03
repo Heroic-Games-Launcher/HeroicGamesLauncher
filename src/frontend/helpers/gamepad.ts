@@ -696,10 +696,17 @@ export const initGamepad = () => {
     const el = currentElement()
     if (!el || !el.closest('.Settings, .settingsDialogContent')) return false
 
-    // Nav, search and the tab bar keep their own/spatial navigation; only the
-    // active settings pane should walk the form sequentially.
+    // An empty search field must not become a dead end: Down enters the
+    // active panel, Up leaves it to the spatial navigation. With a query the
+    // suggestions own the arrows.
+    if (el.closest('.settingsSearchRow')) {
+      return el.tagName === 'INPUT' && (el as HTMLInputElement).value === ''
+    }
+
+    // Nav and the tab bar keep their own/spatial navigation; only the active
+    // settings pane should walk the form sequentially.
     if (
-      el.closest('.settingsNav, .settingsSidebar, .settingsSearchRow') ||
+      el.closest('.settingsNav, .settingsSidebar') ||
       el.closest('[role="tablist"]')
     ) {
       return false
