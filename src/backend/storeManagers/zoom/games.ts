@@ -321,11 +321,18 @@ export default class ZoomGame implements Game {
             }
           })
 
-          await pipeline(response.data, createWriteStream(downloadPath)) // Use pipeline for robust stream handling
+          // Download beside the target and rename only when complete, so a
+          // dropped connection cannot leave a truncated file that the next
+          // attempt would trust as already downloaded.
+          const partialPath = `${downloadPath}.partial`
+          await pipeline(response.data, createWriteStream(partialPath))
+          await fs.promises.rename(partialPath, downloadPath)
           logInfo(`Downloaded ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
           downloaded = downloaded + file.total_size
         } catch (error) {
+          await fs.promises.rm(`${downloadPath}.partial`, { force: true })
+
           if (selection.extras.some((extra) => extra.id === file.id)) {
             logWarning(
               [`Failed to download extra ${file.name}:`, error],

@@ -31,7 +31,7 @@ import { apiUrl, tokenPath, zoomConfigPath } from './constants'
 import { isAxiosError } from 'axios'
 import { installerLookupError } from './errors'
 import { isInstallableZoomFile } from 'common/zoomFiles'
-import { withInstallPath } from './move'
+import { remapInstallPath, withInstallPath } from './move'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 
@@ -421,6 +421,12 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
 
     installedGamesStore.set('installed', updatedArray)
+    cachedGameData.install.executable =
+      remapInstallPath(
+        cachedGameData.install.executable,
+        cachedGameData.install.install_path ?? '',
+        newInstallPath
+      ) ?? cachedGameData.install.executable
     cachedGameData.install.install_path = newInstallPath
     this.refreshInstalled()
     sendFrontendMessage('pushGameToLibrary', cachedGameData)
