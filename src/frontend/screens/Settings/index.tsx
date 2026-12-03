@@ -34,7 +34,7 @@ import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
-import { isUsingGamepad } from 'frontend/helpers/gamepad'
+import { isGamepadConnected } from 'frontend/helpers/gamepad'
 import {
   ArchiveRestore,
   Boxes,
@@ -152,20 +152,34 @@ function Settings() {
   )
 
   useEffect(() => {
-    const active = document.activeElement
-    const bodyFocused =
-      !active ||
-      active === document.body ||
-      active === document.documentElement ||
-      active.id === 'app'
-    const gamepadEntry =
-      document.body.classList.contains('gamepad-active') ||
-      (isUsingGamepad() && bodyFocused)
+    let frame: number | undefined
 
-    if (!gamepadEntry) return
+    const focusOnGamepadEntry = () => {
+      const active = document.activeElement
+      const bodyFocused =
+        !active ||
+        active === document.body ||
+        active === document.documentElement ||
+        active.id === 'app'
+      const gamepadEntry =
+        document.body.classList.contains('gamepad-active') ||
+        (isGamepadConnected() && bodyFocused)
 
-    const frame = requestAnimationFrame(() => focusFirstSettingsControl())
-    return () => cancelAnimationFrame(frame)
+      if (!gamepadEntry) return
+
+      document.body.classList.add('gamepad-active')
+      frame = requestAnimationFrame(() => focusFirstSettingsControl())
+    }
+
+    focusOnGamepadEntry()
+    // A controller connected after this screen loaded still gets the same
+    // behaviour, as long as the user has not focused something else.
+    window.addEventListener('gamepadconnected', focusOnGamepadEntry)
+
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame)
+      window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
+    }
   }, [type, appName, currentConfig])
 
   // Load Heroic's or game's config, only if not loaded already

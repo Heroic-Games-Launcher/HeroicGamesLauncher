@@ -32,6 +32,7 @@ const SCROLL_REPEAT_DELAY = 50
 let controllerIsDisabled = false
 let controllerEnabledInConsole = true
 let currentController = -1
+let connectedControllers = 0
 let webviewHasFocus = false
 let gamepadPassthrough = false
 let lastGamepadActionAt = 0
@@ -51,6 +52,10 @@ export const setGamepadPassthrough = (enabled: boolean) => {
 }
 
 export const isUsingGamepad = () => currentController !== -1
+export const isGamepadConnected = () =>
+  connectedControllers > 0 ||
+  (typeof navigator !== 'undefined' &&
+    Array.from(navigator.getGamepads()).some(Boolean))
 
 export type NavigateDirection = 'up' | 'down' | 'left' | 'right'
 type ScrollDirection = 'up' | 'down'
@@ -333,6 +338,7 @@ export const initGamepad = () => {
   for (const gamepad of navigator.getGamepads()) {
     if (gamepad) controllers.push(gamepad.index)
   }
+  connectedControllers = controllers.length
   isPolling = controllers.length > 0
   if (isPolling) requestAnimationFrame(updateStatus)
 
@@ -1001,6 +1007,7 @@ export const initGamepad = () => {
   function addgamepad(gamepad: Gamepad) {
     console.log(`Gamepad added: ${JSON.stringify(gamepad.id)}`)
     if (!controllers.includes(gamepad.index)) controllers.push(gamepad.index)
+    connectedControllers = controllers.length
     if (!isPolling) {
       isPolling = true
       requestAnimationFrame(updateStatus)
@@ -1016,6 +1023,7 @@ export const initGamepad = () => {
 
     // remove disconnected controller
     controllers = controllers.filter((idx) => idx !== gamepad.index)
+    connectedControllers = controllers.length
 
     // if controller was the current controller, reset, emit and drop the
     // controller focus styling even when another pad is still connected
