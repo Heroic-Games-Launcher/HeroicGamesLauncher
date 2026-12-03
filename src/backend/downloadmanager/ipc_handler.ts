@@ -8,10 +8,67 @@ import {
   removeFromQueue,
   resumeCurrentDownload
 } from './downloadqueue'
+import { t } from 'i18next'
+import { sendGameStatusUpdate } from 'backend/utils'
+import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 
 import type { DMQueueElement } from 'common/types'
+import { libraryManagerMap } from 'backend/storeManagers'
 
 addHandler('install', async (_e, args) => {
+  if (
+    args?.previousProgress?.folder &&
+    args.previousProgress.folder !== args.path
+  ) {
+    if (args.previousProgressStrategy === 'move') {
+      sendGameStatusUpdate({
+        appName: args.gameInfo.app_name,
+        status: 'moving'
+      })
+
+      const result = await libraryManagerMap[args.runner].movePartialDownload(
+        args.previousProgress.folder,
+        args.path,
+        args.gameInfo
+      )
+
+      if (result.status === 'error') {
+        showDialogBoxModalAuto({
+          title: t(
+            'box.error.previous_progress_move_failure.title',
+            'Failed to move previously downloaded files'
+          ),
+          message: t(
+            'box.error.previous_progress_move_failure.message',
+            `Error: {{error}}\nContinuing without moving previous progress.`,
+            { error: result.error }
+          ),
+          type: 'ERROR'
+        })
+      }
+    } else if (args.previousProgressStrategy === 'delete') {
+      const result = await libraryManagerMap[args.runner].deletePartialDownload(
+        args.previousProgress.folder,
+        args.gameInfo
+      )
+
+      if (result.status === 'error') {
+        showDialogBoxModalAuto({
+          title: t(
+            'box.error.previous_progress_delete_failure.title',
+            'Failed to delete previously downloaded files'
+          ),
+          message: t(
+            'box.error.previous_progress_delete_failure.message',
+            `Error: {{error}}\nContinuing without deleting previous progress.`,
+            { error: result.error }
+          ),
+          type: 'ERROR'
+        })
+      }
+    }
+  }
+
   const dmQueueElement: DMQueueElement = {
     params: args,
     type: 'install',
@@ -72,3 +129,7 @@ addListener('cancelQueuedDownload', (e, appName, removeDownloaded) =>
   cancelQueuedDownload(appName, removeDownloaded)
 )
 addHandler('getDMQueueInformation', getQueueInformation)
+
+addHandler('getRunnerPartialDownloadCapabilities', (_e, runner) => {
+  return libraryManagerMap[runner].getPartialDownloadCapabilities()
+})

@@ -23,7 +23,10 @@ import {
   getLegendaryBin,
   isEpicServiceOffline,
   getFileSize,
-  axiosClient
+  axiosClient,
+  moveOnUnix,
+  moveOnWindows,
+  removeFolder
 } from '../../utils'
 import {
   logDebug,
@@ -992,5 +995,42 @@ export default class LegendaryLibraryManager implements LibraryManager {
         }
       }
     }
+  }
+
+  getPartialDownloadCapabilities(): { move: boolean; delete: boolean } {
+    return { move: true, delete: true }
+  }
+
+  async movePartialDownload(
+    oldFolder: string,
+    newFolder: string,
+    gameInfo: GameInfo
+  ): Promise<{ status: 'success' } | { status: 'error'; error: string }> {
+    if (!gameInfo?.folder_name) {
+      return { status: 'error', error: 'Game folder name is undefined' }
+    }
+
+    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
+    const result = await moveImpl(newFolder, {
+      ...gameInfo,
+      install: {
+        install_path: join(oldFolder, gameInfo.folder_name)
+      }
+    })
+
+    return result.status === 'done' ? { status: 'success' } : result
+  }
+
+  async deletePartialDownload(
+    folder: string,
+    gameInfo: GameInfo
+  ): Promise<{ status: 'success' } | { status: 'error'; error: string }> {
+    if (!gameInfo?.folder_name) {
+      return { status: 'error', error: 'Game folder name is undefined' }
+    }
+
+    removeFolder(folder, gameInfo.folder_name)
+
+    return { status: 'success' }
   }
 }

@@ -107,6 +107,14 @@
                 "generic": "An error has occurred! Try to logout and login on your Epic account. {{newline}}  {{error}}"
             },
             "moving": "Error moving game {{error}}",
+            "previous_progress_delete_failure": {
+                "message": "Error: {{error}}\nContinuing without deleteing previous progress.",
+                "title": "Failed to delete previously downloaded files"
+            },
+            "previous_progress_move_failure": {
+                "message": "Error: {{error}}\nContinuing without moving previous progress.",
+                "title": "Failed to move previously downloaded files"
+            },
             "remove": {
                 "steam": {
                     "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}",

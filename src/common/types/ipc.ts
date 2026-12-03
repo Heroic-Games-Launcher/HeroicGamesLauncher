@@ -518,6 +518,10 @@ interface AsyncIPCFunctions {
   getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
   rollbackHeroicBackup: () => Promise<HeroicApplyResult>
   restartHeroic: () => Promise<void>
+  getRunnerPartialDownloadCapabilities: (runner: Runner) => {
+    move: boolean
+    delete: boolean
+  }
 }
 
 interface FrontendMessages {
