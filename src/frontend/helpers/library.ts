@@ -105,7 +105,7 @@ async function install({
     build,
     branch,
     previousProgress: previousProgress ? previousProgress : undefined,
-    previousProgressStrategy
+    previousProgressStrategy,
     zoomFileIds
   })
 }
