@@ -1,18 +1,24 @@
 .gameConfigContainer {
   --game-page-gutter: clamp(16px, 4vw, 48px);
   --game-page-max-width: 1280px;
-  --game-panel-opacity: 55%;
+  --game-panel-opacity-dark: 0.55;
+  --game-panel-opacity-light: 0.8;
   --game-panel-blur: var(--blur-light);
 
   position: relative;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gamePage__scroller {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  min-height: 100%;
+  height: 100%;
   padding: var(--game-page-gutter);
   overflow-y: auto;
   overflow-x: hidden;
-  isolation: isolate;
 }
 
 .gameConfigContainer:has(.UpdateComponent) {
@@ -20,17 +26,17 @@
 }
 
 .gameConfigContainer .backgroundImage {
-  position: fixed;
+  position: absolute;
   z-index: -2;
   inset: 0;
-  height: 100vh;
+  height: 100%;
   width: 100%;
   object-fit: cover;
   object-position: center top;
 }
 
 .gamePage__scrim {
-  position: fixed;
+  position: absolute;
   z-index: -1;
   inset: 0;
   background:
@@ -40,23 +46,30 @@
       rgba(6, 10, 15, 0.52) 55%,
       rgba(6, 10, 15, 0.8) 100%
     ),
-    linear-gradient(90deg, rgba(6, 10, 15, 0.42), transparent 72%);
+    linear-gradient(
+      90deg,
+      rgba(6, 10, 15, 0.72) 0%,
+      rgba(6, 10, 15, 0.55) 50%,
+      transparent 85%
+    );
   pointer-events: none;
 }
 
-.topRowWrapper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-sm);
-  width: 100%;
-  max-width: var(--game-page-max-width);
-  margin: 0 auto;
-  z-index: 2;
+.gamePage__scroller::-webkit-scrollbar-thumb {
+  border-color: rgba(6, 10, 15, 0.55);
+  background: color-mix(in oklab, var(--ink-on-overlay) 70%, transparent);
+  background-clip: padding-box;
 }
 
-.App.frameless:not(.fullscreen) .topRowWrapper {
-  margin-right: var(--overlay-controls-width);
+.gamePage__scroller::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--ink-on-overlay) 90%, transparent);
+  background-clip: padding-box;
+}
+
+.gamePage__back {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
 }
 
 .gamePage__content {
@@ -69,23 +82,44 @@
   padding-block-end: var(--space-xl);
 }
 
-.gameConfigContainer .gamePage__hero,
 .gameConfigContainer .gamePage__tabs {
-  background: color-mix(
-    in oklab,
-    var(--panel-surface) var(--game-panel-opacity),
-    transparent
+  background: oklch(
+    from var(--panel-surface) l c h /
+      clamp(
+        var(--game-panel-opacity-dark),
+        calc(var(--game-panel-opacity-dark) + (l - 0.5) * 0.9),
+        var(--game-panel-opacity-light)
+      )
   );
   backdrop-filter: blur(var(--game-panel-blur));
 }
 
 .gamePage__hero {
+  --hero-ink: var(--ink-on-overlay);
+  --hero-ink-soft: color-mix(
+    in oklab,
+    var(--ink-on-overlay) 88%,
+    var(--color-neutral-300)
+  );
+  --hero-ink-muted: color-mix(in oklab, var(--ink-on-overlay) 78%, transparent);
+
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3xl-fixed);
+  padding-block: var(--space-xl-fixed);
+}
+
+.gamePage__hero .aboutGame {
+  max-width: 72ch;
+}
+
+.gamePage__hero .aboutGame .summary {
+  gap: var(--space-xs-fixed);
+  color: var(--hero-ink-soft);
+  text-shadow: 0 1px 2px rgba(6, 10, 15, 0.6);
 }
 
 .gamePage__heroMain {
@@ -102,7 +136,7 @@
   font-weight: var(--bold);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  color: var(--on-panel, var(--text-default));
+  color: var(--hero-ink);
   text-align: start;
   overflow-wrap: anywhere;
 }
@@ -190,82 +224,52 @@
   margin-block-end: 8px;
 }
 
+.gameStatus .installProgress .ProgressBar__value {
+  color: var(--hero-ink);
+}
+
 .gameStatus__label {
   margin: 0;
   font-size: var(--body-sm);
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--hero-ink-muted);
 }
 
 .gameStatus__label--busy {
-  color: var(--on-panel-muted, var(--text-secondary));
+  color: var(--hero-ink-muted);
 }
 
 .gameStatus__label a {
   color: inherit;
 }
 
-.gamePage__heroAside {
-  display: flex;
-  flex-direction: column;
-  align-self: center;
-  gap: 16px;
+.gamePage__media {
   min-width: 0;
 }
 
-.gameStats {
+.gamePage__infoColumns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+  gap: var(--space-xl-fixed) var(--space-3xl-fixed);
 }
 
-.gameScores {
+.gamePage__infoColumn {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  width: 100%;
-  container-type: inline-size;
-  container-name: gameScores;
+  min-width: 0;
 }
 
-.gameScores__title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  font-size: var(--title-sm);
-  font-weight: var(--semibold);
+.gamePage__infoTitle {
+  margin: 0 0 var(--space-md-fixed);
+  font-size: var(--title-md);
+  font-weight: var(--bold);
   color: var(--on-panel, var(--text-default));
+  text-align: start;
 }
 
-.gameScores__title svg {
-  color: var(--text-brand);
-}
-
-.gameScores__list {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 8px 16px;
-}
-
-.gameScores__list > *:not(:last-child)::after {
-  content: '•';
-  margin-inline-start: 16px;
-  color: var(--text-faint, var(--text-secondary));
-}
-
-@container gameScores (max-width: 380px) {
-  .gameScores__list {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .gameScores__list > *:not(:last-child)::after {
-    content: none;
-    margin-inline-start: 0;
-  }
+.gameScores .Score__value {
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .gamePage__tabs {
@@ -276,28 +280,18 @@
   gap: 24px;
 }
 
+.gameConfigContainer .gamePage__tabs.Panel--padding-lg {
+  padding-block-start: var(--space-md-fixed);
+}
+
 .gamePage__tabs > [role='tabpanel']:empty {
   display: none;
 }
 
 .overviewTab > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
-  align-items: stretch;
-  gap: 32px;
-  min-height: 260px;
-}
-
-.overviewTab__main {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  min-width: 0;
-}
-
-.overviewTab__main .aboutGame {
-  flex: 1;
+  gap: var(--space-2xl-fixed);
 }
 
 .aboutGame .summary {
@@ -313,22 +307,6 @@
 
 .aboutGame .summary p {
   margin: 0;
-}
-
-.gameDetails__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-block-end: 16px;
-}
-
-.gameDetails__title {
-  margin: 0;
-  font-size: var(--title-md);
-  font-weight: var(--bold);
-  color: var(--on-panel, var(--text-default));
-  text-align: start;
 }
 
 .infoTab > div {
@@ -445,29 +423,16 @@
 }
 
 .gameConfigContainer .anticheatInfo {
-  max-width: none;
+  max-width: 72ch;
   margin: 0;
 }
 
-.overviewTab__main .reportProblem {
-  margin-block-start: auto;
+.overviewTab .reportProblem {
+  align-self: flex-start;
 }
 
 .gameConfigContainer .wikiLink {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  margin: 0;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--status-warning);
-  color: #000;
-}
-
-.gameConfigContainer .wikiLink a {
-  color: #000;
-  text-decoration: underline;
+  align-self: stretch;
 }
 
 .game-actions {
@@ -526,9 +491,13 @@
 }
 
 @container main-content (max-width: 1100px) {
-  .gamePage__hero,
-  .overviewTab > div {
+  .gamePage__hero {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gamePage__media {
+    width: 100%;
+    max-width: 640px;
   }
 }
 

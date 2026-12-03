@@ -116,7 +116,7 @@ export default function Anticheat({
           )}
         </p>
       )}
-      <DetailList items={items} />
+      <DetailList layout="inline" items={items} />
     </Alert>
   )
 }

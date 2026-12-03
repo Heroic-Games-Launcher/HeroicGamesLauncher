@@ -34,8 +34,8 @@ const ACTIONS: Record<GameAction, ActionStyle> = {
   play: { glyph: Play, variant: 'primary', legacyClass: 'playIcon' },
   install: { glyph: Download, variant: 'secondary', legacyClass: 'downIcon' },
   update: { glyph: RefreshCw, variant: 'ghost', legacyClass: 'updateIcon' },
-  stop: { glyph: Square, variant: 'danger', legacyClass: 'cancelIcon' },
-  cancel: { glyph: X, variant: 'danger', legacyClass: 'cancelIcon' },
+  stop: { glyph: Square, variant: 'dangerSubtle', legacyClass: 'cancelIcon' },
+  cancel: { glyph: X, variant: 'dangerSubtle', legacyClass: 'cancelIcon' },
   queue: { glyph: CircleMinus, variant: 'danger', legacyClass: 'queueIcon' },
   unavailable: {
     glyph: Ban,

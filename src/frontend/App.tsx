@@ -20,9 +20,13 @@ import LogFileUploadDialog from './components/UI/LogFileUploadDialog'
 import UploadedLogFilesList from './screens/Settings/sections/LogSettings/components/UploadedLogFilesList'
 import { TourProvider } from './state/TourContext'
 import { InstallGameWrapper } from './screens/Library/components/InstallModal'
+import StoreStatusWarning from './components/UI/StoreStatusWarning'
 import { SettingsModalWrapper } from './screens/Settings/components/SettingsModal'
 import AnalyticsDialog from './screens/Settings/components/AnalyticsDialog'
 import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboListener'
+import AppErrorBoundary, {
+  PageErrorBoundary
+} from './components/UI/AppErrorBoundary'
 
 function Root() {
   const {
@@ -90,6 +94,7 @@ function Root() {
                 console UI too, e.g. launch-option pickers and errors */}
             <DialogHandler />
             <InstallGameWrapper />
+            <StoreStatusWarning />
             <SettingsModalWrapper />
             <ExternalLinkDialog />
             <LogFileUploadDialog />
@@ -108,6 +113,7 @@ function Root() {
             <main className="content">
               <DialogHandler />
               <InstallGameWrapper />
+              <StoreStatusWarning />
               <SettingsModalWrapper />
               <ExternalLinkDialog />
               <LogFileUploadDialog />
@@ -143,66 +149,74 @@ const router = createHashRouter([
   {
     path: '/',
     element: <Root />,
+    errorElement: <AppErrorBoundary />,
     children: [
       {
-        index: true,
-        lazy: makeLazyFunc(import('./screens/Library'))
-      },
-      {
-        path: 'login',
-        lazy: makeLazyFunc(import('./screens/Login'))
-      },
-      {
-        path: 'store/:store',
-        lazy: makeLazyFunc(import('./screens/WebView'))
-      },
-      {
-        path: 'wiki',
-        lazy: makeLazyFunc(import('./screens/WebView'))
-      },
-      {
-        path: 'gamepage/:runner/:appName',
-        lazy: makeLazyFunc(import('./screens/Game/GamePage'))
-      },
-      {
-        path: 'store-page',
-        lazy: makeLazyFunc(import('./screens/WebView'))
-      },
-      {
-        path: 'discounts',
-        lazy: makeLazyFunc(import('./screens/Discounts'))
-      },
-      {
-        path: 'loginweb/:runner',
-        lazy: makeLazyFunc(import('./screens/WebView'))
-      },
-      {
-        path: 'settings/:type',
-        lazy: makeLazyFunc(import('./screens/Settings'))
-      },
-      {
-        path: 'wine-manager',
-        lazy: makeLazyFunc(import('./screens/WineManager'))
-      },
-      {
-        path: 'download-manager',
-        lazy: makeLazyFunc(import('./screens/DownloadManager'))
-      },
-      {
-        path: 'accessibility',
-        lazy: makeLazyFunc(import('./screens/Accessibility'))
-      },
-      {
-        path: 'support',
-        lazy: makeLazyFunc(import('./screens/Support'))
-      },
-      {
-        path: 'console',
-        lazy: makeLazyFunc(import('./screens/ConsoleMode'))
-      },
-      {
-        path: '*',
-        element: <Navigate replace to="/" />
+        // Pathless layout route: keeps ShellError for shell failures while
+        // page errors render inside main.content and leave the shell usable.
+        errorElement: <PageErrorBoundary />,
+        children: [
+          {
+            index: true,
+            lazy: makeLazyFunc(import('./screens/Library'))
+          },
+          {
+            path: 'login',
+            lazy: makeLazyFunc(import('./screens/Login'))
+          },
+          {
+            path: 'store/:store',
+            lazy: makeLazyFunc(import('./screens/WebView'))
+          },
+          {
+            path: 'wiki',
+            lazy: makeLazyFunc(import('./screens/WebView'))
+          },
+          {
+            path: 'gamepage/:runner/:appName',
+            lazy: makeLazyFunc(import('./screens/Game/GamePage'))
+          },
+          {
+            path: 'store-page',
+            lazy: makeLazyFunc(import('./screens/WebView'))
+          },
+          {
+            path: 'discounts',
+            lazy: makeLazyFunc(import('./screens/Discounts'))
+          },
+          {
+            path: 'loginweb/:runner',
+            lazy: makeLazyFunc(import('./screens/WebView'))
+          },
+          {
+            path: 'settings/:type',
+            lazy: makeLazyFunc(import('./screens/Settings'))
+          },
+          {
+            path: 'wine-manager',
+            lazy: makeLazyFunc(import('./screens/WineManager'))
+          },
+          {
+            path: 'download-manager',
+            lazy: makeLazyFunc(import('./screens/DownloadManager'))
+          },
+          {
+            path: 'accessibility',
+            lazy: makeLazyFunc(import('./screens/Accessibility'))
+          },
+          {
+            path: 'support',
+            lazy: makeLazyFunc(import('./screens/Support'))
+          },
+          {
+            path: 'console',
+            lazy: makeLazyFunc(import('./screens/ConsoleMode'))
+          },
+          {
+            path: '*',
+            element: <Navigate replace to="/" />
+          }
+        ]
       }
     ]
   }
