@@ -864,6 +864,15 @@ export interface GameScoreInfo {
   score: string
   urlid: string
 }
+
+/**
+ * Critic scores resolved from third-party providers (Metacritic, OpenCritic),
+ * independently of PCGamingWiki.
+ */
+export interface GameScores {
+  metacritic?: GameScoreInfo
+  opencritic?: GameScoreInfo
+}
 export interface PCGamingWikiInfo {
   steamID: string
   howLongToBeatID: string
@@ -906,6 +915,7 @@ export interface WikiInfo {
   gamesdb: GamesDBInfo | null
   steamInfo: SteamInfo | null
   umuId: string | null
+  scores?: GameScores
 }
 
 /**

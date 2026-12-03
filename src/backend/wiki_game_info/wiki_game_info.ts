@@ -9,6 +9,7 @@ import { getInfoFromAppleGamingWiki } from './applegamingwiki/utils'
 import { getHowLongToBeat } from './howlongtobeat/utils'
 import { fetchPCGamingWikiInfo } from './pcgamingwiki/utils'
 import { getUmuId } from './umu/utils'
+import { getGameScores } from './scores'
 import { isLinux, isMac } from 'backend/constants/environment'
 import type { Game } from 'common/types/game_manager'
 
@@ -68,7 +69,9 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
         [`Using cached ExtraGameInfo data for ${title}`],
         LogPrefix.ExtraGameInfo
       )
-      return cachedResponse
+      // Scores are resolved on every read: they have their own cache and must
+      // not be frozen by the 30 day wiki cache.
+      return { ...cachedResponse, scores: await getGameScores(title) }
     }
 
     logInfo(`Getting ExtraGameInfo data for ${title}`, LogPrefix.ExtraGameInfo)
@@ -78,7 +81,7 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
       if (cacheable) {
         wikiGameInfoStore.set(cacheKey, info)
       }
-      return info
+      return { ...info, scores: await getGameScores(title) }
     }
 
     const [pcgwResult, gamesdb, applegamingwiki, umuId] = await Promise.all([
@@ -126,7 +129,7 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
       wikiGameInfoStore.set(cacheKey, wikiGameInfo)
     }
 
-    return wikiGameInfo
+    return { ...wikiGameInfo, scores: await getGameScores(title) }
   } catch (error) {
     logError(
       [`Was not able to get ExtraGameInfo data for ${gameInfo.title}`, error],

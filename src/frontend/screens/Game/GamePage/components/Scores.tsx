@@ -18,7 +18,15 @@ const Scores = ({ gameInfo }: Props) => {
   const pcgamingwiki = wikiInfo?.pcgamingwiki
   const applegamingwiki = wikiInfo?.applegamingwiki
 
-  const { metacritic, opencritic, igdb } = pcgamingwiki ?? {}
+  const {
+    metacritic: wikiMetacritic,
+    opencritic: wikiOpenCritic,
+    igdb
+  } = pcgamingwiki ?? {}
+  // Providers resolved outside PCGamingWiki win over whatever came from its
+  // wikitext, which has been unreliable since the 2026 server migration.
+  const metacritic = wikiInfo?.scores?.metacritic ?? wikiMetacritic
+  const opencritic = wikiInfo?.scores?.opencritic ?? wikiOpenCritic
   const metacriticScore = metacritic?.score || gameExtraInfo?.score
 
   const title = gameInfo.overrides?.title || gameInfo.title
