@@ -62,7 +62,7 @@ import React, {
   useRef,
   useState
 } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { AvailablePlatforms } from '../index'
 import { configStore } from 'frontend/helpers/electronStores'
 import DLCDownloadListing from './DLCDownloadListing'
@@ -73,6 +73,7 @@ import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
 import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
+import AnticheatDisabledMessage from './AnticheatDisabledMessage'
 import { getVisibleInstallTabs, InstallTab } from './installTabs'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
@@ -289,26 +290,7 @@ export default function DownloadDialog({
     } else {
       showDialogModal({
         title,
-        message: (
-          <Trans
-            key="install.anticheat-warning.disabled_installation"
-            i18n={i18n}
-          >
-            This game uses anticheat software that is not compatible with your
-            operating system or the support was not enabled by the game
-            developers. This means that the multiplayer features will not work,
-            and there is nothing you (or the Heroic team) can do about it.
-            <br />
-            <br />
-            To install this game and try it anyway, go to Settings, Advanced,
-            and check the option to allow the installation of games with broken
-            or denied anticheat.
-            <br />
-            <br />
-            Note that there is no solution for this and you will risk getting
-            banned in the game.
-          </Trans>
-        ),
+        message: <AnticheatDisabledMessage />,
         buttons: [
           {
             text: t('install.anticheat-warning.ok', 'Ok'),
