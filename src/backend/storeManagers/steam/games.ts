@@ -1191,7 +1191,7 @@ export default class SteamGame implements Game {
       appName: this.id,
       runner: 'steam',
       status: 'moving',
-      progress: { bytes: '', eta: '' }
+      progress: { eta: '' }
     })
 
     let warnings: string[] = []
