@@ -175,8 +175,11 @@ export default function LibraryFilters() {
       checked: showBundlesOnly,
       set: setShowBundlesOnly,
       defaultChecked: false,
-      // Only worth showing when at least one itch.io game came from a bundle.
-      show: itchio.library.some((game) => game.itchio_source === 'bundle')
+      // Hidden only when there is nothing to filter and it is not active, so
+      // the library can never stay filtered by an option that is not rendered.
+      show:
+        showBundlesOnly ||
+        itchio.library.some((game) => game.itchio_source === 'bundle')
     },
     {
       key: 'free',
@@ -184,7 +187,9 @@ export default function LibraryFilters() {
       checked: showFreeOnly,
       set: setShowFreeOnly,
       defaultChecked: false,
-      show: itchio.library.some((game) => game.itchio_status === 'free')
+      show:
+        showFreeOnly ||
+        itchio.library.some((game) => game.itchio_status === 'free')
     },
     {
       key: 'steamOwned',
