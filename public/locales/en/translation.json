@@ -595,9 +595,22 @@
             "subtitle": "Heroic couldn't finish loading this screen. Reloading usually fixes it.",
             "title": "Something went wrong"
         },
+        "context": {
+            "error": "Error",
+            "game": "Game",
+            "runner": "Runner",
+            "store": "Store"
+        },
         "copy-failed": "Could not copy. Try again, or open the log folder.",
         "copy-report": "Copy error report",
         "download-report": "Download error report",
+        "install-info": {
+            "description": "Heroic couldn't load the install information for {{game}} from {{store}}.",
+            "still-unavailable": "Still unavailable. Try Refresh library or Clear cache from More.",
+            "title": "Install info unavailable",
+            "try-again": "Try again",
+            "trying-again": "Trying again…"
+        },
         "more-actions": "More actions",
         "open-log-folder": "Open log folder",
         "page": {
@@ -612,9 +625,16 @@
         "report-download-failed": "Could not download the report. Try again.",
         "report-downloaded": "Error report downloaded. Attach it to your issue on GitHub.",
         "report-issue": "Report on GitHub",
+        "reset-heroic": {
+            "message": "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
+        },
         "retry-page": "Try this page again",
         "show-full-message": "Show full message",
         "technical-details": "Technical details",
+        "unknown-error": "Unknown error",
+        "unknown-game": "Unknown game",
+        "unknown-runner": "Unknown runner",
+        "unknown-store": "Unknown store",
         "version-caption": "Heroic {{version}}"
     },
     "externalLink": {

@@ -36,6 +36,7 @@ export const getAvailableCyberpunkMods = makeHandlerInvoker('getAvailableCyberpu
 export const setCyberpunModConfig = makeHandlerInvoker('setCyberpunkModConfig')
 export const getGameSettings = makeHandlerInvoker('getGameSettings')
 export const getInstallInfo = makeHandlerInvoker('getInstallInfo')
+export const getInstallInfoResult = makeHandlerInvoker('getInstallInfoResult')
 export const runWineCommand = makeHandlerInvoker('runWineCommand')
 export const runWineCommandForGame = makeHandlerInvoker('runWineCommandForGame')
 export const onConnectivityChanged = frontendListenerSlot('connectivity-changed')

@@ -675,3 +675,8 @@
   border-color: var(--divider);
   color: var(--text-default);
 }
+
+.gamePage__installError {
+  width: 100%;
+  max-width: 44rem;
+}
