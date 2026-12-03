@@ -265,7 +265,7 @@ class GlobalState extends PureComponent<Props> {
         ? this.loadSteamLibrary()
         : [],
       username: steamConfigStore.get_nodefault('username'),
-      enabled: window.platform !== 'darwin',
+      enabled: window.platform !== 'darwin' && !window.isFlatpak,
       users: []
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),

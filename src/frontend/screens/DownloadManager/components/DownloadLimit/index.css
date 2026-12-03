@@ -3,5 +3,9 @@
 }
 
 .DownloadLimit__select {
-  min-width: 140px;
+  min-width: 220px;
+}
+
+.DownloadLimit__select .MuiSelect-select {
+  white-space: nowrap;
 }

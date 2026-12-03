@@ -4,6 +4,8 @@ import classNames from 'classnames'
 import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile'
 
 import { Alert, PathSelectionBox } from 'frontend/components/UI'
+import { formatSize } from 'common/format'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 
 import type { HeroicBackupDiscoveryResult } from 'common/types/importExport'
 
@@ -14,12 +16,6 @@ interface Props {
   error: string | null
 }
 
-function formatSize(bytes: number): string {
-  if (bytes >= 1024 ** 3) return `${(bytes / 1024 ** 3).toFixed(1)} GB`
-  if (bytes >= 1024 ** 2) return `${(bytes / 1024 ** 2).toFixed(1)} MB`
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`
-}
-
 export default function StepPickFile({
   filePath,
   onPick,
@@ -27,6 +23,7 @@ export default function StepPickFile({
   error
 }: Props) {
   const { t } = useTranslation()
+  const units = useDisplayUnits((state) => state.units)
   const [discovery, setDiscovery] =
     useState<HeroicBackupDiscoveryResult | null>(null)
   const [scanning, setScanning] = useState(true)
@@ -91,7 +88,7 @@ export default function StepPickFile({
                       </span>
                       <span className="ImportExportWizard__backupSub">
                         {new Date(backup.modifiedAt).toLocaleString()} ·{' '}
-                        {formatSize(backup.size)}
+                        {formatSize(backup.size, units)}
                       </span>
                     </span>
                   </button>
