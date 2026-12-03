@@ -10,6 +10,16 @@ module.exports = {
   testPathIgnorePatterns: ['./node_modules/'],
   resetMocks: true,
 
+  setupFiles: ['<rootDir>/src/frontend/jest.setup.ts'],
+
+  moduleNameMapper: {
+    '\\.(css|scss)$': '<rootDir>/src/frontend/jest.styleMock.js',
+    '\\.(png|jpg|jpeg|gif|svg|webp|ico)\\?react$':
+      '<rootDir>/src/frontend/jest.reactComponentMock.js',
+    '\\.(png|jpg|jpeg|gif|svg|webp|ico)$':
+      '<rootDir>/src/frontend/jest.assetMock.js'
+  },
+
   rootDir: '../..',
 
   // The root of your source code, typically /src
