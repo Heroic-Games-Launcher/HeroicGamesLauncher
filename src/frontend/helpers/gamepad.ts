@@ -1017,8 +1017,10 @@ export const initGamepad = () => {
     // remove disconnected controller
     controllers = controllers.filter((idx) => idx !== gamepad.index)
 
-    // if controller was the current controller, reset and emit
+    // if controller was the current controller, reset, emit and drop the
+    // controller focus styling even when another pad is still connected
     if (gamepad.index === currentController) {
+      clearGamepadActive()
       emitControllerEvent(-1)
     }
 

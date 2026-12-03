@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import Tabs from '..'
 import { GAMEPAD_TAB_EVENT } from 'frontend/helpers/settingsFocus'
 
@@ -163,9 +163,33 @@ describe('Tabs gamepad navigation', () => {
       />
     )
 
+    document.querySelector<HTMLElement>('[role="tab"]')?.focus()
     act(() => dispatchTab(1))
 
     expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('moves focus and scrolls the new panel after switching', async () => {
+    const onChange = jest.fn()
+    render(
+      <>
+        <Tabs items={items} value="one" onChange={onChange} gamepadNavigation />
+        <div id="tabpanel-two" role="tabpanel">
+          <button id="panel-control">Panel control</button>
+        </div>
+      </>
+    )
+
+    const panel = document.getElementById('tabpanel-two')!
+    panel.scrollTop = 120
+    document.querySelector<HTMLElement>('[role="tab"]')?.focus()
+
+    act(() => dispatchTab(1))
+
+    await waitFor(() => {
+      expect(document.activeElement?.id).toBe('panel-control')
+    })
+    expect(panel.scrollTop).toBe(0)
   })
 
   it('ignores the event when another tablist is preferred', () => {
@@ -178,7 +202,9 @@ describe('Tabs gamepad navigation', () => {
     `
 
     document.querySelector<HTMLElement>('[role="tab"]')?.focus()
-    render(<Tabs items={items} value="one" onChange={onChange} />)
+    render(
+      <Tabs items={items} value="one" onChange={onChange} gamepadNavigation />
+    )
 
     act(() => dispatchTab(1))
 
