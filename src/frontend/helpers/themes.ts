@@ -17,7 +17,8 @@ export const defaultThemes: Record<string, string> = {
   vampyria: 'Vampyria',
   forest: 'Mint',
   onePiece: 'One Piece',
-  cyberpunk: 'Cyberpunk'
+  cyberpunk: 'Cyberpunk',
+  christmas: 'Christmas'
 }
 
 const legacyThemes: Record<string, string> = {

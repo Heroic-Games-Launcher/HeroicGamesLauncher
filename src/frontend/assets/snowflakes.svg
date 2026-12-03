@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="320" viewBox="0 0 320 320">
+  <defs>
+    <style>g { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }</style>
+    <g id="a"><g id="arm-a"><path d="M0 0 V-10 M0 -6 L-3 -9 M0 -6 L3 -9"/></g><use xlink:href="#arm-a" transform="rotate(60)"/><use xlink:href="#arm-a" transform="rotate(120)"/><use xlink:href="#arm-a" transform="rotate(180)"/><use xlink:href="#arm-a" transform="rotate(240)"/><use xlink:href="#arm-a" transform="rotate(300)"/></g>
+    <g id="b"><g id="arm-b"><path d="M0 0 V-11 M0 -4 L-3 -7 M0 -4 L3 -7 M0 -8 L-2 -10 M0 -8 L2 -10"/></g><use xlink:href="#arm-b" transform="rotate(60)"/><use xlink:href="#arm-b" transform="rotate(120)"/><use xlink:href="#arm-b" transform="rotate(180)"/><use xlink:href="#arm-b" transform="rotate(240)"/><use xlink:href="#arm-b" transform="rotate(300)"/></g>
+    <g id="c"><g id="arm-c"><path d="M0 0 V-7 L-3 -10 M0 -7 L3 -10"/></g><use xlink:href="#arm-c" transform="rotate(60)"/><use xlink:href="#arm-c" transform="rotate(120)"/><use xlink:href="#arm-c" transform="rotate(180)"/><use xlink:href="#arm-c" transform="rotate(240)"/><use xlink:href="#arm-c" transform="rotate(300)"/></g>
+    <g id="d"><g id="arm-d"><path d="M0 -2.5 V-7 M0 -7 L-2 -9 L0 -11 L2 -9 Z"/></g><use xlink:href="#arm-d" transform="rotate(60)"/><use xlink:href="#arm-d" transform="rotate(120)"/><use xlink:href="#arm-d" transform="rotate(180)"/><use xlink:href="#arm-d" transform="rotate(240)"/><use xlink:href="#arm-d" transform="rotate(300)"/><path d="M0 -2.5 L2.2 -1.25 L2.2 1.25 L0 2.5 L-2.2 1.25 L-2.2 -1.25 Z"/></g>
+    <g id="e"><g id="arm-e"><path d="M0 0 V-8"/><circle cx="0" cy="-9.5" r="1.4" fill="#fff" stroke="none"/></g><use xlink:href="#arm-e" transform="rotate(60)"/><use xlink:href="#arm-e" transform="rotate(120)"/><use xlink:href="#arm-e" transform="rotate(180)"/><use xlink:href="#arm-e" transform="rotate(240)"/><use xlink:href="#arm-e" transform="rotate(300)"/><path d="M0 -4 L3.5 -2 L3.5 2 L0 4 L-3.5 2 L-3.5 -2 Z"/></g>
+  </defs>
+  <use xlink:href="#a" transform="translate(30 40) scale(0.5) rotate(0)"/>
+  <use xlink:href="#b" transform="translate(150 24) scale(0.35) rotate(15)"/>
+  <use xlink:href="#c" transform="translate(250 90) scale(0.6) rotate(30)"/>
+  <use xlink:href="#d" transform="translate(95 140) scale(0.45) rotate(10)"/>
+  <use xlink:href="#e" transform="translate(205 195) scale(0.5) rotate(0)"/>
+  <use xlink:href="#b" transform="translate(40 255) scale(0.6) rotate(20)"/>
+  <use xlink:href="#c" transform="translate(282 272) scale(0.35) rotate(0)"/>
+  <use xlink:href="#d" transform="translate(150 290) scale(0.4) rotate(35)"/>
+  <use xlink:href="#e" transform="translate(300 20) scale(0.3) rotate(0)"/>
+  <use xlink:href="#a" transform="translate(120 215) scale(0.3) rotate(25)"/>
+</svg>

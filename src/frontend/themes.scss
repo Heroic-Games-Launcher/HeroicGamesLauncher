@@ -1111,3 +1111,139 @@ body.onePiece .Sidebar.collapsed .Sidebar__brand::after {
   width: 34px;
   top: calc(var(--space-sm) - 6px);
 }
+
+body.christmas {
+  /* Gold */
+  --accent: #e8b94a;
+  --accent-overlay: #f2cc6d;
+  --border-brand: #e8b94a;
+  --status-warning: #e8b94a;
+  --status-warning-hover: #f2cc6d;
+
+  /* Greens: pine, fir, moss, holly */
+  --background: #0e2117;
+  --body-background: var(--background);
+  --background-darker: #0a1912;
+  --current-background: var(--body-background);
+  --gradient-body-background: var(--body-background);
+  --panel-surface: #17392a;
+  --panel-border: #2b5a3e;
+  --input-background: #1f4a33;
+  --modal-background: #0f271b;
+  --modal-border: #2b5a3e;
+  --brand-secondary: #3fa66a;
+  --success: #4fbf7a;
+  --success-hover: #6fd093;
+  --success-button: #2f8f55;
+  --secondary-button: #2f8f55;
+  --secondary-button-overlay: #3fa66a;
+
+  /* Red sidebar, buttons */
+  --navbar-background: #64111b;
+  --navbar-accent: #e8b94a;
+  --on-nav-accent: #f2cc6d;
+  --role-brand: #c8202e;
+  --logo-mark: #e8b94a;
+  --logo-ink: #5c0e18;
+  --ink-on-accent: #4a0d15;
+  --bg-brand-subtle: color-mix(in oklab, #3fa66a 24%, transparent);
+  --text-brand: #f0d58a;
+  --primary: #d42a35;
+  --primary-hover: #e8444e;
+  --danger: #ff5c5c;
+  --danger-hover: #ff8080;
+  --gradient-brand: linear-gradient(#c8202e, #c8202e);
+
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: #2b5a3e;
+  --action-icon: var(--text-default);
+  --action-icon-hover: var(--accent);
+  --action-icon-active: var(--accent);
+
+  /* White */
+  .Chip--active {
+    background: #f7f4ef;
+    border-color: #f7f4ef;
+    color: #9e1b28;
+  }
+
+  /* Gold hairline sidebar edge */
+  .Sidebar {
+    box-shadow: inset -1px 0 0 color-mix(in oklab, #e8b94a 45%, transparent);
+  }
+
+  .Button--secondary:hover:not(:disabled),
+  .Button--secondary:focus-visible:not(:disabled) {
+    background: color-mix(in oklab, #3fa66a 36%, transparent);
+  }
+
+  /* Room above logo for hat */
+  .Sidebar__brand {
+    position: relative;
+    padding-top: calc(var(--space-sm) + 16px);
+  }
+
+  .Sidebar.collapsed .Sidebar__brand {
+    padding-top: calc(var(--space-sm) + 14px);
+  }
+
+  /* Brim sits on shield top */
+  .Sidebar__brand::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(var(--space-sm) - 6px);
+    width: 40px;
+    aspect-ratio: 64 / 52;
+    transform: translateX(-50%) translateX(7px) rotate(12deg);
+    transform-origin: center bottom;
+    background: url('./assets/santa-hat.svg') no-repeat center / contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .Sidebar.collapsed .Sidebar__brand::after {
+    width: 28px;
+    top: calc(var(--space-sm) - 1px);
+    transform: translateX(-50%) translateX(5px) rotate(12deg);
+  }
+
+  /* Snow behind cards, above background */
+  .App .content {
+    isolation: isolate;
+  }
+
+  .App .content::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.35;
+    background: url('./assets/snowflakes.svg') repeat;
+    animation: christmas-snow 30s linear infinite;
+  }
+
+  /* Frosted toolbar over scrolling cards */
+  .libraryStickyTop {
+    background: color-mix(in srgb, var(--body-background) 72%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .App .content::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes christmas-snow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 320px;
+  }
+}
