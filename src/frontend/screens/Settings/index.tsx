@@ -64,6 +64,7 @@ function Settings() {
   const navigate = useNavigate()
   const isNarrow = useMediaQuery('(max-width: 1100px)')
   const userTookOverFocus = useRef(false)
+  const lastEntryKey = useRef('')
   const isWin = platform === 'win32'
 
   const [currentConfig, setCurrentConfig] =
@@ -161,6 +162,14 @@ function Settings() {
   useEffect(() => {
     let cancelFocus: (() => void) | undefined
 
+    // A new route or app is a new entry: the takeover only silences the entry
+    // the user interrupted, not the next one.
+    const entryKey = `${type}:${appName}`
+    if (lastEntryKey.current !== entryKey) {
+      lastEntryKey.current = entryKey
+      userTookOverFocus.current = false
+    }
+
     const focusOnGamepadEntry = () => {
       const active = document.activeElement as HTMLElement | null
       const gamepadActive = document.body.classList.contains('gamepad-active')
@@ -179,10 +188,6 @@ function Settings() {
       ) {
         return
       }
-
-      // A real controller action takes the wheel back from an earlier
-      // keyboard/mouse takeover.
-      if (gamepadActive) userTookOverFocus.current = false
 
       cancelFocus?.()
       document.body.classList.add('gamepad-active')

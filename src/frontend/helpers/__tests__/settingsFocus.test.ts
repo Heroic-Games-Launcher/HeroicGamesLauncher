@@ -390,7 +390,7 @@ describe('settings focus retry', () => {
 })
 
 describe('settings gamepad entry after a takeover', () => {
-  it('enters for a fresh controller action even after a takeover', () => {
+  it('does not pull focus back for a stray controller action', () => {
     expect(
       shouldEnterSettingsGamepadFocus({
         gamepadActive: true,
@@ -398,10 +398,10 @@ describe('settings gamepad entry after a takeover', () => {
         bodyFocused: true,
         userTookOver: true
       })
-    ).toBe(true)
+    ).toBe(false)
   })
 
-  it('does not restart the focus after keyboard or mouse took over', () => {
+  it('stays out of the way for reconnects and config reloads', () => {
     expect(
       shouldEnterSettingsGamepadFocus({
         gamepadActive: false,
