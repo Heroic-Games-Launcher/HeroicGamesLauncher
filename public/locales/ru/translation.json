@@ -344,7 +344,6 @@
         "filters": "Фильтры",
         "all_categories": "Все категории",
         "show_installed_only": "Показать только установленные",
-        "uncategorized": "Без категории",
         "categories": "Категории",
         "select_all": "Выбрать все",
         "only": "только",
@@ -1802,5 +1801,6 @@
         "summaryValue": "Значение",
         "version": "Версия Heroic",
         "wine-versions": "Версия Wine"
-    }
+    },
+    "uncategorized": "Без категории"
 }

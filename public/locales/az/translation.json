@@ -345,7 +345,6 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "Platform",
         "stores": "Store",
         "display": "",
@@ -1739,5 +1738,6 @@
             "wine-downloadable": "Download",
             "wine-unavailable": "DLC-Əlavə Genişləmə Paketləri yoxdur və ya əlçatan deyil"
         }
-    }
+    },
+    "uncategorized": ""
 }

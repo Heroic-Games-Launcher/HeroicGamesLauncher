@@ -348,7 +348,6 @@
         "reset": "Reiniciar",
         "show_installed_only": "Mostrar apenas Instalados",
         "no_categories": "Não existem categorias personalizadas. Adicione categorias a partir do menu de cada jogo.",
-        "uncategorized": "Sem Categoria",
         "show_support_offline_only": "Mostrar apenas com Suporte Offline",
         "show_third_party_managed_only": "Mostrar apenas Geridos por Terceiros",
         "show_updates_only": "Mostrar apenas Com Atualizações",
@@ -1796,5 +1795,6 @@
         "summaryValue": "Value",
         "version": "Heroic Version",
         "wine-versions": "Versão do  Wine"
-    }
+    },
+    "uncategorized": "Sem Categoria"
 }

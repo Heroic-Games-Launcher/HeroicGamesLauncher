@@ -341,7 +341,6 @@
         "show_installed_only": "설치된 것만 표시",
         "reset": "재설정",
         "select_all": "모두 선택",
-        "uncategorized": "분류되지 않음",
         "only": "전용",
         "show_third_party_managed_only": "타사 관리만 표시",
         "show_support_offline_only": "오프라인 지원만 표시",
@@ -1773,5 +1772,6 @@
         "summaryValue": "값",
         "version": "Heroic 버전",
         "wine-versions": "와인 버전"
-    }
+    },
+    "uncategorized": "분류되지 않음"
 }

@@ -346,7 +346,6 @@
         "reset": "Reset",
         "show_installed_only": "Visualizza Solo Installati",
         "show_support_offline_only": "Mostra solo giochi che supportano offline",
-        "uncategorized": "Senza Categoria",
         "only": "solo",
         "select_all": "Seleziona Tutto",
         "no_categories": "Nessuna categoria personalizzata. Aggiungi categorie utilizzando il menu di ogni gioco.",
@@ -1798,5 +1797,6 @@
         "summaryValue": "Valore",
         "version": "Versione Heroic",
         "wine-versions": "Versione di Wine"
-    }
+    },
+    "uncategorized": "Senza Categoria"
 }

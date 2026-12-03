@@ -582,7 +582,6 @@
         "filters": "ფილტრები",
         "only": "მხოლოდ",
         "reset": "ჩამოყრა",
-        "uncategorized": "უკატეგორიო",
         "show_support_offline_only": "",
         "select_all": "",
         "show_hidden": "",
@@ -1696,5 +1695,6 @@
         },
         "summaryValue": "მნიშვნელობა",
         "wine-versions": "Wine-ის ვერსია"
-    }
+    },
+    "uncategorized": "უკატეგორიო"
 }

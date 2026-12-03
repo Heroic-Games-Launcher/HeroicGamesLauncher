@@ -347,7 +347,6 @@
         "filters": "Фільтры",
         "all_categories": "Усе катэгорыі",
         "show_installed_only": "Паказаць толькі ўсталяваныя",
-        "uncategorized": "Без катэгорыі",
         "categories": "Катэгорыі",
         "select_all": "Выбраць усё",
         "only": "толькі",
@@ -1806,5 +1805,6 @@
         "summaryValue": "Значэнне",
         "version": "Heroic Version",
         "wine-versions": "Версія Wine"
-    }
+    },
+    "uncategorized": "Без катэгорыі"
 }

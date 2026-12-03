@@ -347,7 +347,6 @@
         "filters": "Filtros",
         "reset": "Restablecer",
         "show_installed_only": "Amosar só os xogos instalados",
-        "uncategorized": "Sen categoría",
         "show_support_offline_only": "Amosar só os xogos compatibles sen conexión",
         "categories": "Categorías",
         "select_all": "Seleccionar todo",
@@ -1810,5 +1809,6 @@
         "summaryValue": "Valor",
         "version": "Versión de Heroic",
         "wine-versions": "Versión de Wine"
-    }
+    },
+    "uncategorized": "Sen categoría"
 }

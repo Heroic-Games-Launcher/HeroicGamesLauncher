@@ -348,7 +348,6 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "Platform",
         "stores": "Store",
         "display": "",
@@ -1761,5 +1760,6 @@
             "global-settings": "Setări Globale"
         },
         "wine-versions": "Versiune Wine"
-    }
+    },
+    "uncategorized": ""
 }

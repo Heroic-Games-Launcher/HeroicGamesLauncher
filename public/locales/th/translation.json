@@ -306,7 +306,6 @@
         "show_installed_only": "",
         "show_available_games": "",
         "no_categories": "",
-        "uncategorized": "",
         "display": "",
         "stores": "",
         "hidden": "",
@@ -1683,5 +1682,6 @@
             "download": "กำลังดาวน์โหลด"
         },
         "close": "ปิด"
-    }
+    },
+    "uncategorized": ""
 }

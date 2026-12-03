@@ -349,7 +349,6 @@
         "filters": "Filter",
         "all_categories": "Alle Kategorien",
         "show_installed_only": "Nur installierte anzeigen",
-        "uncategorized": "Unkategorisiert",
         "categories": "Kategorien",
         "no_categories": "Keine benutzerdefinierten Kategorien vorhanden. Füge Kategorien über das jeweilige Spielmenü hinzu.",
         "only": "auswählen",
@@ -1844,5 +1843,6 @@
         "invalid-backup": "Diese Datei ist keine gültige Heroic Sicherung.",
         "pick-backup": "Wählen Sie ein Heroic Sicherungs-Archiv",
         "wizard-title": "Importiere eine Heroic Sicherung"
-    }
+    },
+    "uncategorized": "Unkategorisiert"
 }

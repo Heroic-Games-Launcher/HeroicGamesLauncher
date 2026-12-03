@@ -342,7 +342,6 @@
         "reset": "റീസെറ്റ് ചെയ്യുക",
         "show_installed_only": "ഇൻസ്റ്റാൾ ചെയ്തവ മാത്രം കാണിക്കുക",
         "no_categories": "കസ്റ്റം വിഭാഗങ്ങൾ ഇല്ല. ഗെയിം മെനു വഴി ഓരോ ഗെയിമിനും വിഭാഗങ്ങൾ ചേർക്കുക.",
-        "uncategorized": "വർഗ്ഗീകരിക്കാത്തത്",
         "show_support_offline_only": "",
         "show_third_party_managed_only": "",
         "show_updates_only": "",
@@ -1760,5 +1759,6 @@
         "summaryValue": "Value",
         "version": "Heroic Version",
         "wine-versions": "Wine Version"
-    }
+    },
+    "uncategorized": "വർഗ്ഗീകരിക്കാത്തത്"
 }

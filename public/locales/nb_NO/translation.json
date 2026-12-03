@@ -349,7 +349,6 @@
         "select_all": "Velg alt",
         "reset": "Tilbakestill",
         "show_support_offline_only": "Vis kun støttet uten nett",
-        "uncategorized": "Ukategorisert",
         "show_third_party_managed_only": "Vis kun tredjepartsadministrerte",
         "show_updates_only": "Bare vis spill med oppdateringer",
         "platforms": "Platform",
@@ -1781,5 +1780,6 @@
         },
         "version": "Heroic-versjon",
         "wine-versions": "Wine-versjon"
-    }
+    },
+    "uncategorized": "Ukategorisert"
 }

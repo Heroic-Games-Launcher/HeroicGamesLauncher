@@ -349,7 +349,6 @@
         "filters": "Filtry",
         "all_categories": "Všechny kategorie",
         "show_installed_only": "Zobrazit pouze nainstalované",
-        "uncategorized": "Nezařazeno",
         "select_all": "Vybrat vše",
         "only": "pouze",
         "reset": "Resetovat",
@@ -1948,5 +1947,6 @@
         "unsupported-format": "Tato záloha využívá novější formát, než jaký podporuje tato verze programu Heroic.",
         "validating": "Ověřování...",
         "wizard-title": "Načíst zálohu Heroic"
-    }
+    },
+    "uncategorized": "Nezařazeno"
 }

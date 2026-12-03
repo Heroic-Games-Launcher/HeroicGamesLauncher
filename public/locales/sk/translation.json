@@ -335,7 +335,6 @@
         "show_favourites_only": "Show Favourites only",
         "show_hidden": "Show Hidden",
         "store": "Filter Store",
-        "uncategorized": "Nekategorizované",
         "reset": "Resetovať",
         "select_all": "Vybrať Všetko",
         "filters": "Filtre",
@@ -1773,5 +1772,6 @@
         "summaryValue": "Value",
         "version": "Heroic Version",
         "wine-versions": "Verzia Winu"
-    }
+    },
+    "uncategorized": "Nekategorizované"
 }

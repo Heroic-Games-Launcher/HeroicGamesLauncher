@@ -345,7 +345,6 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "Platform",
         "stores": "Stores",
         "display": "",
@@ -1757,5 +1756,6 @@
         "summaryValue": "Value",
         "version": "Heroic verzija",
         "wine-versions": "Wine verzija"
-    }
+    },
+    "uncategorized": ""
 }

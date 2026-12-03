@@ -340,7 +340,6 @@
         "show_third_party_managed_only": "Enkel door derde partij beheerde tonen",
         "show_installed_only": "Enkel geïnstalleerde tonen",
         "show_support_offline_only": "Enkel offline-ondersteunde tonen",
-        "uncategorized": "Niet Gecategoriseerd",
         "no_categories": "Geen aangepaste categorieën. Voeg categorieën toe in elk game menu.",
         "select_all": "Selecteer Alles",
         "only": "slechts",
@@ -1773,5 +1772,6 @@
         "summaryValue": "Value",
         "version": "Heroic Version",
         "wine-versions": "Wine Versie"
-    }
+    },
+    "uncategorized": "Niet Gecategoriseerd"
 }

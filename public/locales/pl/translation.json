@@ -348,7 +348,6 @@
         "reset": "Resetuj",
         "show_installed_only": "Pokaż tylko zainstalowane",
         "show_support_offline_only": "Pokaż tylko obsługujące tryb offline",
-        "uncategorized": "Nieskategoryzowane",
         "select_all": "Zaznacz wszystkie",
         "show_third_party_managed_only": "Pokaż tylko zarządzane zewnętrznie",
         "show_updates_only": "Pokaż tylko gry z aktualizacją",
@@ -1933,5 +1932,6 @@
         "unsupported-format": "Ta kopia zapasowa używa nowszego formatu od tego wspieranego przez tę wersję Heroic.",
         "validating": "Sprawdzanie poprawności...",
         "wizard-title": "Importuj kopię zapasową Heroic"
-    }
+    },
+    "uncategorized": "Nieskategoryzowane"
 }
