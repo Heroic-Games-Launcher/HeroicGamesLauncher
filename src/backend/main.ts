@@ -7,6 +7,7 @@ import {
 import { fetchLastestReleases } from './utils/releases'
 import { getControllerBatteries } from './utils/controller_battery'
 import { DiskSpaceData, StatusPromise, WineInstallation } from 'common/types'
+import { runnerCapabilities } from 'common/runnerCapabilities'
 import * as path from 'path'
 import {
   BrowserWindow,
@@ -43,6 +44,7 @@ import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { GOGUser } from './storeManagers/gog/user'
 import gogPresence from './storeManagers/gog/presence'
 import { NileUser } from './storeManagers/nile/user'
+import { addGameToCatalog } from './storeManagers/itchio/library'
 import { ItchioUser } from './storeManagers/itchio/user'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import { ZoomUser } from './storeManagers/zoom/user'
@@ -715,6 +717,9 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
   for (const runner of Object.keys(
     libraryManagerMap
   ) as (keyof typeof libraryManagerMap)[]) {
+    // Stores without an update flow never contribute to the update badges
+    if (!runnerCapabilities[runner].update) continue
+
     let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
     if (autoUpdateGames) {
       gamesToUpdate = autoUpdate(runner, gamesToUpdate)
@@ -907,6 +912,12 @@ addHandler('authItchioOAuth', async (_event, data) =>
   ItchioUser.loginWithOAuthCode(data)
 )
 addHandler('logoutItchio', async () => ItchioUser.logout())
+addHandler('itchioAddGameToCatalog', async (_event, appName) => {
+  const result = await addGameToCatalog(appName)
+  return result.error
+    ? { status: 'failed' as const, error: result.error }
+    : { status: 'done' as const }
+})
 
 addHandler('authZoom', async (event, url) => {
   const login = await ZoomUser.login(url)

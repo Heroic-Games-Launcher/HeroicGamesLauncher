@@ -9,7 +9,11 @@ import {
   LegendaryInstallInfo
 } from './types/legendary'
 import { NileInstallInfo, NileInstallPlatform } from './types/nile'
-import { ItchioInstallInfo } from './types/itchio'
+import {
+  ItchioGameSource,
+  ItchioGameStatus,
+  ItchioInstallInfo
+} from './types/itchio'
 import type { DisplayUnits } from './format'
 import {
   ZoomInstallPlatform,
@@ -110,6 +114,10 @@ export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
   umuSupport?: boolean
+  /**
+   * @deprecated Zoom Platform is no longer experimental. Nothing reads this
+   * flag; it stays optional so old configs keep loading until it is removed.
+   */
   zoomPlatform?: boolean
 }
 
@@ -261,6 +269,8 @@ export interface GameInfo {
   is_linux_native?: boolean
   // True for Steam games that come from a Steam Family member's library
   isFamilyShare?: boolean
+  itchio_source?: ItchioGameSource
+  itchio_status?: ItchioGameStatus
   // Steam game pulled from the store
   storeStatus?: 'removed' | 'delisted'
   browserUrl?: string
@@ -500,6 +510,7 @@ export interface InstallArgs {
   branch?: string
   build?: string
   dependencies?: string[]
+  zoomFileIds?: string[]
 }
 
 export interface InstallParams extends InstallArgs {

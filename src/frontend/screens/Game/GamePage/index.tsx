@@ -33,6 +33,7 @@ import {
   InstallInfo,
   GameAchievement
 } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import ErrorComponent from 'frontend/components/UI/ErrorComponent'
@@ -270,7 +271,9 @@ export default React.memo(function GamePage(): JSX.Element | null {
               if (!info) {
                 throw new Error('Cannot get game info')
               }
+              // Zoom shows the available files in the install modal instead
               if (
+                runner !== 'zoom' &&
                 info.manifest &&
                 info.manifest.disk_size === 0 &&
                 info.manifest.download_size === 0
@@ -352,7 +355,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const title = gameInfo.overrides?.title || gameInfo.title
     const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
 
-    hasUpdate = is_installed && gameUpdates?.includes(appName)
+    hasUpdate =
+      supportsCapability(runner, 'update') &&
+      is_installed &&
+      gameUpdates?.includes(appName)
 
     /*
     Other Keys:
