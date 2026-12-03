@@ -10,7 +10,7 @@ import React, {
 
 import {
   getGameInfo,
-  getInstallInfo,
+  getInstallInfoResult,
   getStoreName,
   sendKill
 } from 'frontend/helpers'
@@ -287,8 +287,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
           !thirdPartyManagedApp &&
           !isOffline
         ) {
-          getInstallInfo(appName, runner, installPlatform)
-            .then((info) => {
+          getInstallInfoResult(appName, runner, installPlatform)
+            .then(({ info, error }) => {
               if (!info) {
                 const action = getMissingInstallInfoAction(runner)
 
@@ -304,7 +304,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   window.api.logError(
                     `Install info unavailable for ${appName} (${runner})`
                   )
-                  setInstallInfoError(null)
+                  setInstallInfoError(error ?? null)
                   setInstallInfoUnavailable(true)
                   return
                 }
@@ -391,15 +391,27 @@ export default React.memo(function GamePage(): JSX.Element | null {
       gameInfo.install.platform ||
       (gameInfo.is_mac_native && isMac ? 'Mac' : 'Windows')
 
+    let retryError: string | null = null
+
     try {
       const info = await retryInstallInfoLookup(
-        () => getInstallInfo(appName, runner, installPlatform),
+        async () => {
+          const result = await getInstallInfoResult(
+            appName,
+            runner,
+            installPlatform
+          )
+          retryError = result.error ?? null
+          return result.info
+        },
         setGameInstallInfo,
         setInstallInfoUnavailable
       )
 
       if (info) {
         setInstallInfoError(null)
+      } else if (retryError) {
+        setInstallInfoError(retryError)
       }
     } catch (error) {
       console.error(error)

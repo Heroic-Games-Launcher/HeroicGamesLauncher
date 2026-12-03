@@ -245,6 +245,13 @@ interface AsyncIPCFunctions {
     branch?: string,
     build?: string
   ) => Promise<InstallInfo | null>
+  getInstallInfoResult: (
+    appName: string,
+    runner: Runner,
+    installPlatform: InstallPlatform,
+    build?: string,
+    branch?: string
+  ) => Promise<{ info: InstallInfo | null; error?: string }>
   getUserInfo: () => Promise<UserInfo | undefined>
   getAmazonUserInfo: () => Promise<NileUserData | undefined>
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>

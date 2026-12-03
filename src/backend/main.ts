@@ -47,6 +47,7 @@ import { NileUser } from './storeManagers/nile/user'
 import { addGameToCatalog } from './storeManagers/itchio/library'
 import { ItchioUser } from './storeManagers/itchio/user'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
+import { serializeInstallInfoError } from 'common/utils'
 import { ZoomUser } from './storeManagers/zoom/user'
 import { SteamUser } from './storeManagers/steam/user'
 import {
@@ -882,6 +883,29 @@ addHandler(
         runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
       )
       return null
+    }
+  }
+)
+
+addHandler(
+  'getInstallInfoResult',
+  async (event, appName, runner, installPlatform, build, branch) => {
+    try {
+      const info = await libraryManagerMap[runner].getInstallInfo(
+        appName,
+        installPlatform,
+        {
+          branch,
+          build
+        }
+      )
+      return { info: info ?? null }
+    } catch (error) {
+      logError(
+        error,
+        runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
+      )
+      return { info: null, error: serializeInstallInfoError(error) }
     }
   }
 )
