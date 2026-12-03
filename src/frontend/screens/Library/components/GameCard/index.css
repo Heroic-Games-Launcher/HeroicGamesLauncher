@@ -255,6 +255,17 @@
   -webkit-line-clamp: 4;
 }
 
+.gameCard .itchioTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs-fixed);
+  align-self: flex-start;
+}
+
+.gameCard .itchioStatus {
+  align-self: flex-start;
+}
+
 .gameCard .runner {
   display: inline-block;
   font-family: var(--primary-font-family);
