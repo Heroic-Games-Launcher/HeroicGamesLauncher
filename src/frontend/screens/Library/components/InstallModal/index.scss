@@ -111,7 +111,7 @@
 }
 
 .ZoomCollections {
-  margin: var(--space-md) var(--space-md) 0;
+  margin-block: var(--space-md) 0;
 
   &__title {
     margin: 0 0 var(--space-xs);
@@ -182,6 +182,27 @@
   &__extras {
     margin-top: var(--space-sm);
     border-top: 1px solid var(--divider);
+  }
+
+  &__chevron {
+    flex: 0 0 auto;
+    transition: transform 150ms ease;
+  }
+
+  &__extras[open] &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__loading {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  &__stateActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
   }
 
   &__summaryRow {
@@ -278,4 +299,11 @@
 
 .InstallModal__dlcsList .ToggleSwitch {
   padding-block: var(--space-2xs);
+}
+
+.InstallModal__zoomHint {
+  margin: 0;
+  padding: 0 var(--modal-padding-inline) var(--space-xs);
+  color: var(--status-warning);
+  font-size: var(--body-sm);
 }

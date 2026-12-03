@@ -1985,16 +1985,19 @@
     },
     "zoom": {
         "collections": {
-            "back": "Back",
             "changePlatform": "Change platform",
+            "close": "Close",
             "description": "This product includes more than one file. Pick what you want to install.",
             "extrasGroup": "Extras",
             "extrasSummary_one": "{{count}} files · {{size}}",
             "extrasSummary_other": "{{count}} files · {{size}}",
             "gameGroup": "Game files",
+            "loadError": "Could not load the files.",
+            "loading": "Loading files…",
             "noBuild": "No game files are available for this platform.",
             "noBuildHint": "Choose another platform to see its files.",
             "noFiles": "This product has no files to install.",
+            "retry": "Try again",
             "selectedTotal": "Selected: {{size}}",
             "selectOne": "Select at least one game file to continue.",
             "title": "Select files to install"

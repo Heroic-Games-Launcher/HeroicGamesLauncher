@@ -23,8 +23,10 @@ import { ZoomInstallInfo } from 'common/types/zoom'
 import {
   carryZoomSelection,
   hasSelectedGameFile,
+  selectedZoomFileGroups,
   shouldShowZoomCollections,
-  ZoomFileGroups
+  ZoomFileGroups,
+  zoomFilesBytes
 } from 'common/zoomFiles'
 import {
   PathSelectionBox,
@@ -69,7 +71,7 @@ import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
 import BranchSelector from './BranchSelector'
-import ZoomCollections from './ZoomCollections'
+import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
 import { getVisibleInstallTabs, InstallTab } from './installTabs'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
@@ -181,6 +183,9 @@ export default function DownloadDialog({
     extras: []
   })
   const [selectedZoomFiles, setSelectedZoomFiles] = useState<string[]>([])
+  const [zoomFilesError, setZoomFilesError] = useState<string | null>(null)
+  const [zoomFilesLoaded, setZoomFilesLoaded] = useState(false)
+  const [zoomRetryKey, setZoomRetryKey] = useState(0)
 
   function focusPlatformPicker() {
     const picker = document.getElementById('platformPick')
@@ -383,6 +388,10 @@ export default function DownloadDialog({
         const fetchedPlatform = platformToInstall
         const fetchedBuild = selectedBuild
         setGettingInstallInfo(true)
+        if (isZoom) {
+          setZoomFilesError(null)
+          setZoomFilesLoaded(false)
+        }
         const gameInstallInfo = await getInstallInfo(
           appName,
           runner,
@@ -434,6 +443,8 @@ export default function DownloadDialog({
         if (isZoom) {
           const zoomInfo = gameInstallInfo as ZoomInstallInfo | null
           const files = zoomInfo?.files ?? { game: [], extras: [] }
+          setZoomFilesError(null)
+          setZoomFilesLoaded(true)
           setZoomFiles(files)
           setSelectedZoomFiles((previous) =>
             carryZoomSelection(files, previous, zoomInfo?.installedFileIds)
@@ -523,6 +534,14 @@ export default function DownloadDialog({
           }
         }
       } catch (error) {
+        if (isZoom) {
+          setGettingInstallInfo(false)
+          setZoomFilesLoaded(true)
+          setZoomFilesError(
+            error instanceof Error ? error.message : String(error)
+          )
+          return
+        }
         showDialogModal({
           type: 'ERROR',
           title: tr('box.error.generic.title', 'Error!'),
@@ -541,7 +560,8 @@ export default function DownloadDialog({
     platformToInstall,
     selectedBuild,
     branch,
-    savedBranchPassword
+    savedBranchPassword,
+    zoomRetryKey
   ])
 
   useEffect(() => {
@@ -615,6 +635,12 @@ export default function DownloadDialog({
     []
 
   const downloadSize = useMemo(() => {
+    if (isZoom) {
+      if (!zoomFilesLoaded) return ''
+      if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
+      const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
+      return size(zoomFilesBytes([...selected.game, ...selected.extras]))
+    }
     if (
       gameInstallInfo &&
       gameInstallInfo.manifest &&
@@ -650,9 +676,24 @@ export default function DownloadDialog({
       return size(Number(gameInstallInfo?.manifest?.download_size))
     }
     return ''
-  }, [installPath, gameInstallInfo, installLanguage, dlcsToInstall])
+  }, [
+    installPath,
+    gameInstallInfo,
+    installLanguage,
+    dlcsToInstall,
+    isZoom,
+    zoomFiles,
+    selectedZoomFiles,
+    zoomFilesLoaded
+  ])
 
   const installSize = useMemo(() => {
+    if (isZoom) {
+      if (!zoomFilesLoaded) return ''
+      if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
+      const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
+      return size(zoomFilesBytes([...selected.game, ...selected.extras]))
+    }
     if (
       gameInstallInfo &&
       gameInstallInfo.manifest &&
@@ -680,7 +721,16 @@ export default function DownloadDialog({
     }
 
     return ''
-  }, [gameInstallInfo, installLanguage, platformToInstall, dlcsToInstall])
+  }, [
+    gameInstallInfo,
+    installLanguage,
+    platformToInstall,
+    dlcsToInstall,
+    isZoom,
+    zoomFiles,
+    selectedZoomFiles,
+    zoomFilesLoaded
+  ])
 
   const {
     validPath,
@@ -705,6 +755,31 @@ export default function DownloadDialog({
   }
 
   const zoomGameSelected = hasSelectedGameFile(zoomFiles, selectedZoomFiles)
+  const zoomCollectionsLoading = isZoom && !zoomFilesLoaded
+  const zoomCollectionsEmpty =
+    isZoom &&
+    zoomFilesLoaded &&
+    !zoomFilesError &&
+    !zoomFiles.game.length &&
+    !zoomFiles.extras.length
+  const zoomCollectionsStatus: ZoomCollectionsStatus = zoomFilesError
+    ? 'error'
+    : zoomCollectionsLoading
+      ? 'loading'
+      : zoomCollectionsEmpty
+        ? 'empty'
+        : 'ready'
+  const zoomSelectionHint =
+    isZoom &&
+    zoomCollectionsStatus === 'ready' &&
+    !hasSelectedGameFile(zoomFiles, selectedZoomFiles)
+      ? tr(
+          'zoom.collections.selectOne',
+          'Select at least one game file to continue.'
+        )
+      : ''
+  const showInstallSpinner =
+    gettingInstallInfo || (!isZoom && !diskSize) || (isZoom && !zoomFilesLoaded)
   const readyToInstall = isZoom
     ? !!installPath &&
       !gettingInstallInfo &&
@@ -913,16 +988,22 @@ export default function DownloadDialog({
         </div>
       )}
 
-      {isZoom && shouldShowZoomCollections(zoomFiles) && (
-        <ZoomCollections
-          files={zoomFiles}
-          selectedIds={selectedZoomFiles}
-          onToggle={handleZoomFileToggle}
-          canChangePlatform={availablePlatforms.length > 1}
-          onChangePlatform={focusPlatformPicker}
-          onBack={backdropClick}
-        />
-      )}
+      {isZoom &&
+        (zoomCollectionsLoading ||
+          !!zoomFilesError ||
+          shouldShowZoomCollections(zoomFiles)) && (
+          <ZoomCollections
+            files={zoomFiles}
+            selectedIds={selectedZoomFiles}
+            status={zoomCollectionsStatus}
+            error={zoomFilesError}
+            onToggle={handleZoomFileToggle}
+            onRetry={() => setZoomRetryKey((key) => key + 1)}
+            canChangePlatform={availablePlatforms.length > 1}
+            onChangePlatform={focusPlatformPicker}
+            onClose={backdropClick}
+          />
+        )}
     </>
   )
 
@@ -1009,12 +1090,22 @@ export default function DownloadDialog({
           )}
         </div>
       </ModalContent>
+      {zoomSelectionHint && (
+        <p
+          className="InstallModal__zoomHint"
+          id="zoom-select-hint"
+          aria-live="polite"
+        >
+          {zoomSelectionHint}
+        </p>
+      )}
       <ModalFooter>
         <Button
           onClick={async () => handleInstall()}
           disabled={!readyToInstall}
+          aria-describedby={zoomSelectionHint ? 'zoom-select-hint' : undefined}
           icon={
-            !readyToInstall ? (
+            showInstallSpinner ? (
               <FontAwesomeIcon className="fa-spin-pulse" icon={faSpinner} />
             ) : null
           }
