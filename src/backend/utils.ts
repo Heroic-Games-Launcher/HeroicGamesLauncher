@@ -1175,7 +1175,7 @@ export async function moveOnUnix(
   if (rsyncExists) {
     const origin = install_path + '/'
     logInfo(
-      `moving command: rsync --archive --compress --no-human-readable --remove-source-files --info=name,progress ${origin} ${destination} `,
+      `moving command: rsync --archive --compress --no-human-readable --info=name,progress ${origin} ${destination} `,
       LogPrefix.Backend
     )
     const { code, stderr } = await spawnAsync(
@@ -1184,7 +1184,6 @@ export async function moveOnUnix(
         '--archive',
         '--compress',
         '--no-human-readable',
-        '--remove-source-files',
         '--info=name,progress',
         origin,
         destination
@@ -1243,16 +1242,16 @@ export async function moveOnUnix(
         })
       }
     )
-    // Only a zero exit code means the copy finished. Anything else (out of
-    // space, a bad destination, a killed process) must not reach the rm below:
-    // that would delete what is left of the install without a complete copy.
-    // rsync's --remove-source-files may already have taken some files, so the
-    // old folder can be incomplete after a failure, but it is still there and
-    // a retry resumes.
+    // The copy leaves the source untouched, so a failure can return here with
+    // the game still installed and playable. Only a zero exit code with a
+    // destination on disk may reach the rm below.
     if (code !== 0 || !existsSync(destination)) {
       const reason = stderr || `rsync exited with ${code ?? 'a signal'}`
       logError([`Error moving ${title}`, reason], LogPrefix.Backend)
-      return { status: 'error', error: reason }
+      return {
+        status: 'error',
+        error: `${reason}. A partial copy may be in ${destination}`
+      }
     }
 
     logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
