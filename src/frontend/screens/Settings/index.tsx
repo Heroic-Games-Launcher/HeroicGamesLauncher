@@ -34,6 +34,7 @@ import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
+import { isUsingGamepad } from 'frontend/helpers/gamepad'
 import {
   ArchiveRestore,
   Boxes,
@@ -151,7 +152,17 @@ function Settings() {
   )
 
   useEffect(() => {
-    if (!document.body.classList.contains('gamepad-active')) return
+    const active = document.activeElement
+    const bodyFocused =
+      !active ||
+      active === document.body ||
+      active === document.documentElement ||
+      active.id === 'app'
+    const gamepadEntry =
+      document.body.classList.contains('gamepad-active') ||
+      (isUsingGamepad() && bodyFocused)
+
+    if (!gamepadEntry) return
 
     const frame = requestAnimationFrame(() => focusFirstSettingsControl())
     return () => cancelAnimationFrame(frame)
