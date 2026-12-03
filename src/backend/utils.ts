@@ -29,7 +29,7 @@ import {
   logWarning,
   logDebug
 } from 'backend/logger'
-import { basename, dirname, join, normalize } from 'path'
+import { basename, dirname, join, normalize, resolve, sep } from 'path'
 import {
   gameInfoStore,
   installStore,
@@ -1162,6 +1162,23 @@ export async function moveOnUnix(
   }
 
   const destination = join(newInstallPath, basename(install_path))
+
+  // Copying a folder into itself, or into one of its own subfolders, ends with
+  // rsync reporting success and the cleanup deleting the game (#6031).
+  const resolvedInstall = resolve(install_path)
+  const resolvedDestination = resolve(destination)
+  if (resolvedDestination === resolvedInstall) {
+    return {
+      status: 'error',
+      error: 'The destination is the folder the game is already installed in'
+    }
+  }
+  if (resolvedDestination.startsWith(resolvedInstall + sep)) {
+    return {
+      status: 'error',
+      error: 'The destination is inside the folder the game is installed in'
+    }
+  }
 
   let currentFile = ''
 
