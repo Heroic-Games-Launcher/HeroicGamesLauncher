@@ -79,3 +79,28 @@
 .SettingRow--stacked > .SettingRow__control > .Button {
   flex: 0 0 auto;
 }
+
+/* Gamepad navigation paints the focused row and its control. The row class is
+   only added by the controller focus helpers, so keyboard focus keeps its own
+   ring without the accent tint. */
+body.gamepad-active .SettingRow.gamepad-focus {
+  border-radius: var(--radius-sm);
+  background-color: color-mix(
+    in oklab,
+    var(--accent, var(--navbar-accent)) 8%,
+    transparent
+  );
+}
+
+body.gamepad-active [data-gamepad-focused] {
+  outline: 3px solid var(--accent, var(--navbar-accent));
+  outline-offset: 2px;
+}
+
+body.gamepad-active
+  .SettingRow.gamepad-focus
+  .ToggleSwitch__input:focus
+  + .ToggleSwitch__track {
+  outline: 3px solid var(--accent, var(--navbar-accent));
+  outline-offset: 2px;
+}

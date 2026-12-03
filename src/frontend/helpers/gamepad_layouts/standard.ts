@@ -20,8 +20,8 @@ export function checkStandard(
     altButton = buttons[3], // Xbox: Y, PS: Triangle
     leftBumper = buttons[4], // Xbox: LB, PS: L1
     rightBumper = buttons[5], // Xbox: RB, PS: R1
-    // LT = buttons[6], // has .value
-    // RT = buttons[7], // has .value
+    leftTrigger = buttons[6], // LT / L2, has .value
+    rightTrigger = buttons[7], // RT / R2, has .value
     // view = buttons[8],
     // menu = buttons[9],
     // L3 = buttons[10], // press left stick
@@ -48,6 +48,9 @@ export function checkStandard(
     return override === undefined ? fallback : buttons[override]
   }
 
+  const pressed = (button: GamepadButton | undefined) =>
+    !!button && (button.pressed || button.value > 0.5)
+
   checkAction(
     'mainAction',
     button('mainAction', mainButton)?.pressed ?? false,
@@ -71,6 +74,16 @@ export function checkStandard(
   checkAction(
     'nextPage',
     button('nextPage', rightBumper)?.pressed ?? false,
+    controllerIndex
+  )
+  checkAction(
+    'prevTab',
+    pressed(button('prevTab', leftTrigger)),
+    controllerIndex
+  )
+  checkAction(
+    'nextTab',
+    pressed(button('nextTab', rightTrigger)),
     controllerIndex
   )
   checkAction('leftStickLeft', leftAxisX < -0.5, controllerIndex)

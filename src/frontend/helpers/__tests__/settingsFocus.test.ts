@@ -1,0 +1,163 @@
+/**
+ * @jest-environment jsdom
+ */
+import {
+  focusFirstControlIn,
+  focusFirstSettingsControl,
+  GAMEPAD_SKIP_ATTR,
+  getActiveSettingsScope,
+  getFocusableControls,
+  getPreferredTabList,
+  hasSwitchableTablist,
+  moveSettingsFocus,
+  moveSettingsFocusHorizontal,
+  scrollTabPanelToTop
+} from '../settingsFocus'
+
+const rects = [{ width: 10, height: 10 }] as unknown as DOMRectList
+
+const mockRects = () => {
+  jest.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue(rects)
+}
+
+const buildSettings = () => {
+  document.body.innerHTML = `
+    <div class="settingsPane">
+      <div role="tablist">
+        <button role="tab" aria-selected="false" aria-controls="tabpanel-wine">Wine</button>
+        <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
+      </div>
+      <div role="tabpanel" id="tabpanel-wine" hidden>
+        <div class="SettingRow"><div class="SettingRow__control">
+          <button id="hidden-button">Hidden</button>
+        </div></div>
+      </div>
+      <div role="tabpanel" id="tabpanel-advanced">
+        <div class="SettingRow" id="row-toggle">
+          <div class="SettingRow__text"><span class="SettingRow__label">Toggle</span></div>
+          <div class="SettingRow__control">
+            <span class="InfoTooltip" data-gamepad-skip="true" tabindex="0">i</span>
+            <span class="ToggleSwitch">
+              <input class="ToggleSwitch__input" id="toggle" type="checkbox" />
+              <label class="ToggleSwitch__track"></label>
+            </span>
+          </div>
+        </div>
+        <div class="SettingRow" id="row-buttons">
+          <div class="SettingRow__control">
+            <button id="first-button">First</button>
+            <button id="second-button">Second</button>
+          </div>
+        </div>
+        <button id="disabled" disabled>Disabled</button>
+      </div>
+    </div>
+  `
+}
+
+describe('settingsFocus', () => {
+  beforeEach(() => {
+    mockRects()
+    buildSettings()
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+    document.body.innerHTML = ''
+  })
+
+  it('scopes focus to the active tabpanel and skips the info icon', () => {
+    const scope = getActiveSettingsScope()
+    expect(scope?.id).toBe('tabpanel-advanced')
+
+    const controls = getFocusableControls(scope!)
+    const ids = controls.map((element) => element.id)
+
+    expect(ids).toContain('toggle')
+    expect(ids).toContain('first-button')
+    expect(ids).not.toContain('hidden-button')
+    expect(ids).not.toContain('disabled')
+    expect(
+      controls.some((element) => element.matches(`[${GAMEPAD_SKIP_ATTR}]`))
+    ).toBe(false)
+  })
+
+  it('focuses the first toggle before other controls', () => {
+    expect(focusFirstSettingsControl()).toBe(true)
+    expect(document.activeElement?.id).toBe('toggle')
+    expect(document.querySelector('#row-toggle')?.classList).toContain(
+      'gamepad-focus'
+    )
+  })
+
+  it('walks controls vertically and horizontally', () => {
+    focusFirstControlIn(document.getElementById('tabpanel-advanced')!)
+    expect(document.activeElement?.id).toBe('toggle')
+
+    moveSettingsFocus(1)
+    expect(document.activeElement?.id).toBe('first-button')
+
+    moveSettingsFocus(1)
+    expect(document.activeElement?.id).toBe('second-button')
+
+    moveSettingsFocus(-1)
+    expect(document.activeElement?.id).toBe('first-button')
+
+    moveSettingsFocusHorizontal(1)
+    expect(document.activeElement?.id).toBe('second-button')
+  })
+
+  it('focuses the controlling tablist for the active panel', () => {
+    document.getElementById('first-button')?.focus()
+
+    expect(getPreferredTabList()).toBe(
+      document.querySelector('[role="tablist"]')
+    )
+    expect(hasSwitchableTablist()).toBe(true)
+  })
+
+  it('prefers the inner tablist when legacy ids collide with the sidebar', () => {
+    document.body.innerHTML = `
+      <div class="settingsSidebar">
+        <div role="tablist" id="sidebar-list">
+          <button role="tab" aria-selected="false" aria-controls="tabpanel-advanced">Games</button>
+          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
+        </div>
+      </div>
+      <div class="settingsPane">
+        <div role="tablist" id="inner-list">
+          <button role="tab" aria-selected="false" aria-controls="tabpanel-wine">Wine</button>
+          <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
+        </div>
+        <div role="tabpanel" id="tabpanel-advanced">
+          <button id="inner-focus">Focus</button>
+        </div>
+      </div>
+    `
+
+    document.getElementById('inner-focus')?.focus()
+
+    expect(getPreferredTabList()?.id).toBe('inner-list')
+  })
+
+  it('does not consider a single-tab list switchable', () => {
+    document.body.innerHTML = `
+      <div role="tablist"><button role="tab" aria-selected="true">Only</button></div>
+    `
+
+    expect(getPreferredTabList()).toBeNull()
+    expect(hasSwitchableTablist()).toBe(false)
+  })
+
+  it('scrolls the controlled panel back to the top', () => {
+    const tab = document.querySelector<HTMLElement>(
+      '[role="tab"][aria-controls="tabpanel-advanced"]'
+    )!
+    const panel = document.getElementById('tabpanel-advanced')!
+    panel.scrollTop = 240
+
+    scrollTabPanelToTop(tab)
+
+    expect(panel.scrollTop).toBe(0)
+  })
+})

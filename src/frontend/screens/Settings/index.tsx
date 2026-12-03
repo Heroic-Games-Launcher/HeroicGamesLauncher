@@ -33,6 +33,7 @@ import {
 import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
+import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
 import {
   ArchiveRestore,
   Boxes,
@@ -148,6 +149,13 @@ function Settings() {
     t('help.title.settings', 'Settings'),
     <p>{helpContent}</p>
   )
+
+  useEffect(() => {
+    if (!document.body.classList.contains('gamepad-active')) return
+
+    const frame = requestAnimationFrame(() => focusFirstSettingsControl())
+    return () => cancelAnimationFrame(frame)
+  }, [type, appName, currentConfig])
 
   // Load Heroic's or game's config, only if not loaded already
   useEffect(() => {

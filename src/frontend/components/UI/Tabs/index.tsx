@@ -1,7 +1,16 @@
-import { KeyboardEvent, useRef } from 'react'
+import { KeyboardEvent, useEffect, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
+import {
+  focusControl,
+  focusFirstControlIn,
+  GAMEPAD_TAB_EVENT,
+  GAMEPAD_TABLIST_EVENT,
+  getPreferredTabList,
+  getVisibleTabButtons,
+  scrollTabPanelToTop
+} from 'frontend/helpers/settingsFocus'
 import './index.css'
 
 export interface TabItem<T extends string> {
@@ -34,6 +43,7 @@ export default function Tabs<T extends string>({
   'aria-label': ariaLabel
 }: TabsProps<T>) {
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
+  const rootRef = useRef<HTMLDivElement>(null)
 
   const focusTab = (index: number) => {
     const next = items[index]
@@ -80,8 +90,48 @@ export default function Tabs<T extends string>({
     focusTab(next)
   }
 
+  useEffect(() => {
+    window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    return () => {
+      window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    }
+  }, [items.length])
+
+  useEffect(() => {
+    const onGamepadTab = (event: Event) => {
+      const root = rootRef.current
+      if (!root || getPreferredTabList() !== root) return
+
+      const buttons = getVisibleTabButtons(root)
+      if (buttons.length <= 1) return
+
+      const direction = (event as CustomEvent<{ direction: number }>).detail
+        ?.direction
+      if (direction !== 1 && direction !== -1) return
+
+      const current = buttons.findIndex(
+        (button) => button.getAttribute('aria-selected') === 'true'
+      )
+      const next =
+        buttons[(current + direction + buttons.length) % buttons.length]
+      if (!next) return
+
+      next.click()
+      requestAnimationFrame(() => {
+        const panelId = next.getAttribute('aria-controls')
+        const panel = panelId ? document.getElementById(panelId) : null
+        if (!panel || !focusFirstControlIn(panel)) focusControl(next)
+        scrollTabPanelToTop(next)
+      })
+    }
+
+    window.addEventListener(GAMEPAD_TAB_EVENT, onGamepadTab)
+    return () => window.removeEventListener(GAMEPAD_TAB_EVENT, onGamepadTab)
+  }, [])
+
   return (
     <div
+      ref={rootRef}
       className={classNames('Tabs', 'scrollbar--none', className)}
       role="tablist"
       aria-label={ariaLabel}

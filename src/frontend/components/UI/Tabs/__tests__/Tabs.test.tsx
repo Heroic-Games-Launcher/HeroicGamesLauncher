@@ -1,8 +1,9 @@
 /**
  * @jest-environment jsdom
  */
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import Tabs from '..'
+import { GAMEPAD_TAB_EVENT } from 'frontend/helpers/settingsFocus'
 
 jest.mock('../index.css', () => ({}))
 jest.mock('../../Icon/index.css', () => ({}))
@@ -12,6 +13,14 @@ const items = [
   { value: 'two', label: 'Two' },
   { value: 'three', label: 'Three' }
 ]
+
+const rects = [{ width: 10, height: 10 }] as unknown as DOMRectList
+
+const dispatchTab = (direction: 1 | -1) => {
+  window.dispatchEvent(
+    new CustomEvent(GAMEPAD_TAB_EVENT, { detail: { direction } })
+  )
+}
 
 describe('Tabs keyboard navigation', () => {
   it('moves focus and activates with arrows in auto mode', () => {
@@ -85,5 +94,58 @@ describe('Tabs keyboard navigation', () => {
 
     fireEvent.keyDown(third, { key: 'ArrowLeft' })
     expect(document.activeElement).toBe(second)
+  })
+})
+
+describe('Tabs gamepad navigation', () => {
+  beforeEach(() => {
+    jest.spyOn(HTMLElement.prototype, 'getClientRects').mockReturnValue(rects)
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  it('moves to the next and previous tab with wrap-around', () => {
+    const onChange = jest.fn()
+    const { rerender } = render(
+      <Tabs items={items} value="one" onChange={onChange} />
+    )
+
+    act(() => dispatchTab(1))
+    expect(onChange).toHaveBeenLastCalledWith('two')
+
+    rerender(<Tabs items={items} value="three" onChange={onChange} />)
+    act(() => dispatchTab(1))
+    expect(onChange).toHaveBeenLastCalledWith('one')
+
+    rerender(<Tabs items={items} value="one" onChange={onChange} />)
+    act(() => dispatchTab(-1))
+    expect(onChange).toHaveBeenLastCalledWith('three')
+  })
+
+  it('does nothing when there is a single tab', () => {
+    const onChange = jest.fn()
+    render(<Tabs items={items.slice(0, 1)} value="one" onChange={onChange} />)
+
+    act(() => dispatchTab(1))
+
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it('ignores the event when another tablist is preferred', () => {
+    const onChange = jest.fn()
+    document.body.innerHTML = `
+      <div role="tablist">
+        <button role="tab" aria-selected="true">Other one</button>
+        <button role="tab">Other two</button>
+      </div>
+    `
+
+    render(<Tabs items={items} value="one" onChange={onChange} />)
+
+    act(() => dispatchTab(1))
+
+    expect(onChange).not.toHaveBeenCalled()
   })
 })

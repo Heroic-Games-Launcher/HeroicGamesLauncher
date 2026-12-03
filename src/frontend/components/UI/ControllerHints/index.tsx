@@ -6,6 +6,10 @@ import {
   GAMEPAD_MAPPING_CHANGED_EVENT,
   getMappedButton
 } from 'frontend/helpers/gamepad'
+import {
+  GAMEPAD_TABLIST_EVENT,
+  hasSwitchableTablist
+} from 'frontend/helpers/settingsFocus'
 
 import './index.css'
 
@@ -16,7 +20,9 @@ const readBoundButtons = () => ({
   context: getMappedButton('rightClick'),
   alt: getMappedButton('altAction'),
   prev: getMappedButton('prevPage'),
-  next: getMappedButton('nextPage')
+  next: getMappedButton('nextPage'),
+  prevTab: getMappedButton('prevTab'),
+  nextTab: getMappedButton('nextTab')
 })
 
 function ButtonGlyph({ index }: { index: number | null }) {
@@ -36,6 +42,7 @@ export default function ControllerHints() {
   const [nextPageHint, setNextPageHint] = useState('') // R1 / RB
   const [moveHint, setMoveHint] = useState('')
   const [scrollHint, setScrollHint] = useState('')
+  const [hasTablist, setHasTablist] = useState(false)
 
   const location = useLocation()
   const { t } = useTranslation()
@@ -46,6 +53,15 @@ export default function ControllerHints() {
     window.addEventListener(GAMEPAD_MAPPING_CHANGED_EVENT, refresh)
     return () => {
       window.removeEventListener(GAMEPAD_MAPPING_CHANGED_EVENT, refresh)
+    }
+  }, [])
+
+  useEffect(() => {
+    const refresh = () => setHasTablist(hasSwitchableTablist())
+    refresh()
+    window.addEventListener(GAMEPAD_TABLIST_EVENT, refresh)
+    return () => {
+      window.removeEventListener(GAMEPAD_TABLIST_EVENT, refresh)
     }
   }, [])
   const inWebview =
@@ -88,6 +104,8 @@ export default function ControllerHints() {
         main = t('controller.hints.game_details', 'Game details')
         alt2 = t('controller.hints.install_game', 'Install game')
       }
+    } else if (target.closest('.ToggleSwitch')) {
+      main = t('controller.hints.toggle', 'Toggle')
     } else if (target.id === 'search') {
       // focusing the search bar
       main = t(
@@ -175,6 +193,7 @@ export default function ControllerHints() {
     if (inWebview) {
       applyWebviewHints()
     } else {
+      setHasTablist(hasSwitchableTablist())
       setPrevPageHint('')
       setNextPageHint('')
       setMoveHint('')
@@ -250,6 +269,19 @@ export default function ControllerHints() {
           )}
         </>
       )}
+      {!inWebview &&
+        hasTablist &&
+        (boundButtons.prevTab !== null || boundButtons.nextTab !== null) && (
+          <div className="hint">
+            {boundButtons.prevTab !== null && (
+              <ButtonGlyph index={boundButtons.prevTab} />
+            )}
+            {boundButtons.nextTab !== null && (
+              <ButtonGlyph index={boundButtons.nextTab} />
+            )}
+            {t('controller.hints.switch_tab', 'Switch tab')}
+          </div>
+        )}
       <div className="hint">
         <i className="buttonImage d-pad" />
         <i className="buttonImage left-stick" />

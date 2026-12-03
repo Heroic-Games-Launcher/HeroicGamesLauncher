@@ -68,6 +68,18 @@ export const gamepadSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'settings.gamepad.button.nextPage'
   },
   {
+    id: 'gamepad-binding-prevTab',
+    tab: 'gamepad',
+    sectionKey: 'settings.gamepad.buttonMapping.title',
+    titleKey: 'settings.gamepad.button.prevTab'
+  },
+  {
+    id: 'gamepad-binding-nextTab',
+    tab: 'gamepad',
+    sectionKey: 'settings.gamepad.buttonMapping.title',
+    titleKey: 'settings.gamepad.button.nextTab'
+  },
+  {
     id: 'gamepad-binding-enter',
     tab: 'gamepad',
     sectionKey: 'settings.gamepad.buttonMapping.title',

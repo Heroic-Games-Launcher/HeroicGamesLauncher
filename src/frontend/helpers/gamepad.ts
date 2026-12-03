@@ -13,6 +13,11 @@ import {
   checkNintendo
 } from './gamepad_layouts'
 import { VirtualKeyboardController } from './virtualKeyboard'
+import {
+  GAMEPAD_TAB_EVENT,
+  moveSettingsFocus,
+  moveSettingsFocusHorizontal
+} from './settingsFocus'
 
 const SCROLL_REPEAT_DELAY = 50
 
@@ -217,6 +222,8 @@ export const DEFAULT_GAMEPAD_BUTTONS: Record<
   altAction: 3,
   prevPage: 4,
   nextPage: 5,
+  prevTab: 6,
+  nextTab: 7,
   enter: 10,
   guide: 16
 }
@@ -300,6 +307,8 @@ export const updateGamepadActions = async () => {
     rightClick: { triggeredAt: {}, repeatDelay: false },
     prevPage: { triggeredAt: {}, repeatDelay: false },
     nextPage: { triggeredAt: {}, repeatDelay: false },
+    prevTab: { triggeredAt: {}, repeatDelay: false },
+    nextTab: { triggeredAt: {}, repeatDelay: false },
     esc: { triggeredAt: {}, repeatDelay: false },
     tab: { triggeredAt: {}, repeatDelay: false },
     shiftTab: { triggeredAt: {}, repeatDelay: false },
@@ -433,6 +442,18 @@ export const initGamepad = () => {
         return
       }
 
+      // L2/R2 switch tabs. Console Mode owns R2 for sort/quit, so never take
+      // those presses there.
+      if (action === 'prevTab' || action === 'nextTab') {
+        if (window.location.hash.startsWith('#/console')) return
+        window.dispatchEvent(
+          new CustomEvent(GAMEPAD_TAB_EVENT, {
+            detail: { direction: action === 'nextTab' ? 1 : -1 }
+          })
+        )
+        return
+      }
+
       // check special cases for the different actions, more details on the wiki
       switch (action) {
         case 'mainAction':
@@ -506,10 +527,18 @@ export const initGamepad = () => {
             document.getElementById('app')?.focus()
           } else {
             switch (action) {
+              case 'padLeft':
+              case 'leftStickLeft':
+                if (isSettingsRow() && moveSettingsFocusHorizontal(-1)) return
+                break
+              case 'padRight':
+              case 'leftStickRight':
+                if (isSettingsRow() && moveSettingsFocusHorizontal(1)) return
+                break
               case 'padDown':
               case 'leftStickDown':
                 if (insideMuiSlider() || isSettingsRow()) {
-                  moveFocusSequentially(1)
+                  moveSettingsFocus(1)
                   scrollFocusedIntoView()
                   return
                 }
@@ -525,7 +554,7 @@ export const initGamepad = () => {
               case 'padUp':
               case 'leftStickUp':
                 if (insideMuiSlider() || isSettingsRow()) {
-                  moveFocusSequentially(-1)
+                  moveSettingsFocus(-1)
                   scrollFocusedIntoView()
                   return
                 }
@@ -667,7 +696,7 @@ export const initGamepad = () => {
    */
   function isSettingsRow() {
     const el = currentElement()
-    if (!el || !el.closest('.Settings')) return false
+    if (!el || !el.closest('.Settings, .settingsDialogContent')) return false
 
     // Multi-line fields and sliders keep the arrow keys. Single-line text
     // fields navigate vertically: up/down only moves the caret there, which
@@ -684,34 +713,6 @@ export const initGamepad = () => {
     }
 
     return !insideMuiSlider()
-  }
-
-  const FOCUSABLE_SELECTOR =
-    'a[href], button:not([disabled]), input:not([disabled]), ' +
-    'select:not([disabled]), textarea:not([disabled]), ' +
-    '[tabindex]:not([tabindex="-1"]), .MuiSelect-select'
-
-  /**
-   * Focus order step. `Tab` alone is not enough here: the MUI slider root is a
-   * dead stop (it takes focus but the arrows do nothing) that sits between a
-   * slider and its neighbours. MUI selects are listed explicitly because they
-   * carry `tabIndex={-1}` yet must be reachable to be opened with confirm.
-   */
-  function moveFocusSequentially(direction: 1 | -1) {
-    const scope = document.querySelector<HTMLElement>('.Settings') ?? document
-
-    const candidates = Array.from(
-      scope.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-    ).filter(
-      (el) =>
-        (el.tabIndex >= 0 || el.classList.contains('MuiSelect-select')) &&
-        el.getClientRects().length > 0
-    )
-
-    const index = candidates.indexOf(document.activeElement as HTMLElement)
-    if (index === -1) return
-
-    candidates[index + direction]?.focus()
   }
 
   function isMuiDialogCloseButton() {
