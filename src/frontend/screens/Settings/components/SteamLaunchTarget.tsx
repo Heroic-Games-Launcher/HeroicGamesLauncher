@@ -47,9 +47,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
     if (window.platform !== 'darwin' || gameInfo?.runner !== 'steam') return
     const needsAttention = targets.some(
       (target) =>
-        target.id === 'windows-runtime' &&
-        (target.missing === 'steam-runtime' ||
-          target.missing === 'steam-sign-in')
+        target.id === 'windows-wine' &&
+        (target.missing === 'steam-wine' || target.missing === 'steam-sign-in')
     )
     if (!needsAttention) return
 
@@ -77,7 +76,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
 
   const modeLabel = (target: Target) => {
     switch (target.steamMode) {
-      case 'runtime':
+      case 'wine':
         return t('setting.steamLaunchTarget.runtime', 'In-Wine Steam runtime')
       case 'host':
         return t('setting.steamLaunchTarget.host', 'Host Steam')
@@ -144,7 +143,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
       })
       return
     }
-    if (current.missing === 'steam-runtime') {
+    if (current.missing === 'steam-wine') {
       setBusy(true)
       const result = await window.api.installSteamWineRuntime()
       setBusy(false)
@@ -206,7 +205,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
 
   const canDownload =
     (current?.missing === 'build' && !downloadsItself) ||
-    current?.missing === 'steam-runtime' ||
+    current?.missing === 'steam-wine' ||
     current?.missing === 'steam-sign-in'
 
   const info = () => (

@@ -190,13 +190,13 @@ export default class SteamGame implements Game {
     const loggedIn = runtimeReady && (runtime.loggedIn || runtime.savedLogin)
     return [
       {
-        id: 'windows-runtime',
+        id: 'windows-wine',
         platform: 'windows',
-        steam_mode: 'runtime',
-        flags: ['--platform', 'windows', '--steam-mode', 'runtime'],
+        steam_mode: 'wine',
+        flags: ['--platform', 'windows', '--steam-mode', 'wine'],
         available: runtimeReady,
         missing: !runtimeReady
-          ? 'steam-runtime'
+          ? 'steam-wine'
           : loggedIn
             ? null
             : 'steam-sign-in',
@@ -1702,7 +1702,7 @@ export default class SteamGame implements Game {
     )
 
     const target = await this.resolveLaunchTarget(logWriter)
-    const useWindowsSteam = isMacWindows && target?.steam_mode === 'runtime'
+    const useWindowsSteam = isMacWindows && target?.steam_mode === 'wine'
     if (useWindowsSteam) {
       macSteamRuntimeLaunches.add(this.id)
     } else {
@@ -1770,7 +1770,7 @@ export default class SteamGame implements Game {
           '--platform',
           'windows',
           '--steam-mode',
-          'runtime',
+          'wine',
           '--json'
         ],
         {

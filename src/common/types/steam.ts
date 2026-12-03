@@ -33,10 +33,10 @@ export interface SteamLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
   // Only set for Windows builds
-  steamMode: 'runtime' | 'host' | 'none' | null
+  steamMode: 'wine' | 'host' | 'none' | null
   available: boolean
   // What must be installed or signed in first
-  missing: 'build' | 'steam-runtime' | 'steam-sign-in' | 'host-steam' | null
+  missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
   // What Aurelia picks without a choice
   isDefault: boolean
 }

@@ -176,14 +176,14 @@ async function ensureSteamRuntimeRunner(): Promise<void> {
     ['Configuring the Windows Steam runtime to use', candidate.bin],
     LogPrefix.Steam
   )
-  await runAurelia(['config', 'steam-runtime-runner', candidate.bin])
+  await runAurelia(['config', 'steam-wine-runner', candidate.bin])
 }
 
 // Opens the Windows Steam installer under Wine
 addHandler('installSteamWineRuntime', async () => {
   try {
     await ensureSteamRuntimeRunner()
-    await runAurelia(['steam-runtime', 'install'])
+    await runAurelia(['steam-wine', 'install'])
     return { status: 'done' as const }
   } catch (error) {
     logError(
@@ -198,7 +198,7 @@ addHandler('installSteamWineRuntime', async () => {
 addHandler('loginSteamWineRuntime', async () => {
   try {
     await ensureSteamRuntimeRunner()
-    await runAurelia(['steam-runtime', 'login'])
+    await runAurelia(['steam-wine', 'login'])
     return { status: 'done' as const }
   } catch (error) {
     logError(

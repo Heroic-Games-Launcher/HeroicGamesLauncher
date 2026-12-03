@@ -678,7 +678,7 @@ export async function setSteamPlatformSwitchInstall(
 export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus> {
   try {
     const status = await runAurelia<AureliaSteamRuntimeStatus>([
-      'steam-runtime',
+      'steam-wine',
       'status'
     ])
     return {
@@ -687,8 +687,8 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
       savedLogin: status.saved_login ?? false,
       running: status.running,
       supported: status.supported,
-      runnerConfigured: status.steam_runtime_runner_configured,
-      runnerPath: status.steam_runtime_runner ?? undefined
+      runnerConfigured: status.steam_wine_runner_configured,
+      runnerPath: status.steam_wine_runner ?? undefined
     }
   } catch (error) {
     logWarning(
