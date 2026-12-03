@@ -8,8 +8,7 @@ import { ExperimentalFeatures as IExperimentalFeatures } from 'common/types'
 const ExperimentalFeatures = () => {
   const FEATURES: (keyof IExperimentalFeatures)[] = [
     'enableHelp',
-    'cometSupport',
-    'zoomPlatform'
+    'cometSupport'
   ]
 
   const { t } = useTranslation()
@@ -17,8 +16,7 @@ const ExperimentalFeatures = () => {
     'experimentalFeatures',
     {
       enableHelp: false,
-      cometSupport: true,
-      zoomPlatform: false
+      cometSupport: true
     }
   )
   const { handleExperimentalFeatures } = useContext(ContextProvider)
@@ -37,7 +35,6 @@ const ExperimentalFeatures = () => {
     t('setting.experimental_features.enableNewDesign', 'New design')
     t('setting.experimental_features.enableHelp', 'Help component')
     t('setting.experimental_features.cometSupport', 'Comet support')
-    t('setting.experimental_features.zoomPlatform', 'Zoom Platform support (only linux)')
   */
 
   const descriptions: Partial<Record<keyof IExperimentalFeatures, string>> = {
@@ -48,10 +45,6 @@ const ExperimentalFeatures = () => {
     cometSupport: t(
       'setting.experimental_features_description.cometSupport',
       'Enable GOG Galaxy features such as achievements and multiplayer'
-    ),
-    zoomPlatform: t(
-      'setting.experimental_features_description.zoomPlatform',
-      'Add the Zoom Platform store to your library'
     )
   }
 

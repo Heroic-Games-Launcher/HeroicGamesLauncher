@@ -239,7 +239,7 @@ export default function LogSettings() {
       { title: 'GOG', args: { runner: 'gog' } },
       { title: 'Amazon/Nile', args: { runner: 'nile' } }
     ]
-    if (zoom.enabled) {
+    if (zoom.username) {
       baseFiles.push({ title: 'Zoom', args: { runner: 'zoom' } })
     }
     if (itchio.username) {
@@ -256,7 +256,7 @@ export default function LogSettings() {
       }
     }))
     return baseFiles.concat(logsForInstalledGames)
-  }, [installedGames, zoom.enabled, itchio.username, steam.enabled])
+  }, [installedGames, zoom.username, itchio.username, steam.enabled])
 
   return (
     <SettingsCard

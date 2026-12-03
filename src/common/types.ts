@@ -110,6 +110,10 @@ export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
   umuSupport?: boolean
+  /**
+   * @deprecated Zoom Platform is no longer experimental. Nothing reads this
+   * flag; it stays optional so old configs keep loading until it is removed.
+   */
   zoomPlatform?: boolean
 }
 
@@ -500,6 +504,7 @@ export interface InstallArgs {
   branch?: string
   build?: string
   dependencies?: string[]
+  zoomFileIds?: string[]
 }
 
 export interface InstallParams extends InstallArgs {

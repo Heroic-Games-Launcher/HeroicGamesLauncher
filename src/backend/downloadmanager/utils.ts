@@ -22,7 +22,8 @@ async function installQueueElement(params: InstallParams): Promise<{
     installLanguage,
     platformToInstall,
     build,
-    branch
+    branch,
+    zoomFileIds
   } = params
   const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
 
@@ -85,7 +86,8 @@ async function installQueueElement(params: InstallParams): Promise<{
         platformToInstall,
         installLanguage,
         build,
-        branch
+        branch,
+        zoomFileIds
       })
 
     if (status === 'error') {
