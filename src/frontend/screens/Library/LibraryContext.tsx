@@ -11,7 +11,8 @@ const initialContext: LibraryContextType = {
     sideload: true,
     zoom: true,
     itchio: true,
-    steam: true
+    steam: true,
+    'humble-bundle': true
   },
   platformsFilters: { win: true, linux: true, mac: true, browser: true },
   filterText: '',

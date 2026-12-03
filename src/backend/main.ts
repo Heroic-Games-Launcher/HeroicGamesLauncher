@@ -46,6 +46,7 @@ import { NileUser } from './storeManagers/nile/user'
 import { ItchioUser } from './storeManagers/itchio/user'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import { ZoomUser } from './storeManagers/zoom/user'
+import { HumbleBundleUser } from './storeManagers/humble_bundle/user'
 import { SteamUser } from './storeManagers/steam/user'
 import {
   clearCache,
@@ -885,6 +886,10 @@ addHandler('getUserInfo', async () => {
   return LegendaryUser.getUserInfo()
 })
 
+addHandler('getHumbleBundleUserInfo', async () =>
+  HumbleBundleUser.getUserInfo()
+)
+
 addHandler('getAmazonUserInfo', async () => NileUser.getUserData())
 
 // Checks if the user have logged in with Legendary already
@@ -892,7 +897,9 @@ addHandler('isLoggedIn', () => LegendaryUser.isLoggedIn())
 
 addHandler('login', async (event, sid) => LegendaryUser.login(sid))
 addHandler('authGOG', async (event, code) => GOGUser.login(code))
+addHandler('authHumbleBundle', () => HumbleBundleUser.login())
 addHandler('logoutLegendary', () => LegendaryUser.logout())
+addHandler('logoutHumble', () => HumbleBundleUser.logout())
 addListener('logoutGOG', () => GOGUser.logout())
 
 addHandler('getAmazonLoginData', () => NileUser.getLoginData())

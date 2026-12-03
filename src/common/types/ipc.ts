@@ -86,6 +86,7 @@ import type {
   SteamLoginData
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
+import { HumbleBundleUserInfo } from './humble_bundle'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
@@ -275,6 +276,7 @@ interface AsyncIPCFunctions {
     status: 'done' | 'error'
     error?: string
   }>
+  getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
   isLoggedIn: () => boolean
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
@@ -283,6 +285,10 @@ interface AsyncIPCFunctions {
   authGOG: (code: string) => Promise<{
     status: 'done' | 'error'
     data?: UserData
+  }>
+  authHumbleBundle: () => Promise<{
+    status: 'done' | 'error'
+    data?: HumbleBundleUserInfo
   }>
   authAmazon: (data: NileRegisterData) => Promise<{
     status: 'done' | 'failed'
@@ -306,6 +312,7 @@ interface AsyncIPCFunctions {
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
   logoutItchio: () => Promise<void>
+  logoutHumble: () => Promise<void>
 
   getAlternativeWine: () => Promise<WineInstallation[]>
   readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>

@@ -29,6 +29,8 @@ import {
   gogConfigStore,
   gogInstalledGamesStore,
   gogLibraryStore,
+  humbleBundleLibraryStore,
+  humbleBundleConfigStore,
   libraryStore,
   nileConfigStore,
   nileLibraryStore,
@@ -90,6 +92,11 @@ interface StateProps {
     username?: string
     enabled: boolean
     users: SteamAccount[]
+  }
+  humbleBundle: {
+    library: GameInfo[]
+    user_id?: string
+    email?: string
   }
   wineVersions: WineVersionInfo[]
   error: boolean
@@ -236,6 +243,15 @@ class GlobalState extends PureComponent<Props> {
     return applyGameOverrides(games, overrides)
   }
 
+  loadHumbleBundleLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
+    return applyGameOverrides(
+      humbleBundleLibraryStore.get('games', []),
+      overrides
+    )
+  }
+
   state: StateProps = {
     epic: {
       library: this.loadLegendaryLibrary(),
@@ -267,6 +283,10 @@ class GlobalState extends PureComponent<Props> {
       username: steamConfigStore.get_nodefault('username'),
       enabled: window.platform !== 'darwin' && !window.isFlatpak,
       users: []
+    },
+    humbleBundle: {
+      library: this.loadHumbleBundleLibrary(),
+      email: humbleBundleConfigStore.get_nodefault('userData.email')
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
     error: false,
@@ -645,8 +665,36 @@ class GlobalState extends PureComponent<Props> {
     window.location.reload()
   }
 
+  humbleLogin = async () => {
+    const response = await window.api.authHumbleBundle()
+    if (response.status === 'done') {
+      this.setState({
+        humbleBundle: {
+          library: [],
+          ...response.data
+        }
+      })
+      this.handleSuccessfulLogin('humble-bundle')
+    }
+    return response.status
+  }
+
+  humbleLogout = async () => {
+    this.setState({ refreshing: true })
+    await window.api.logoutHumble().finally(() => {
+      this.setState({
+        humbleBundle: {
+          library: [],
+          email: undefined
+        }
+      })
+    })
+    console.log('Logging out from Humble')
+    this.setState({ refreshing: false })
+    window.location.reload()
+  }
+
   gogLogin = async (token: string) => {
-    console.log('logging gog')
     const response = await window.api.authGOG(token)
 
     if (response.status === 'done') {
@@ -894,7 +942,16 @@ class GlobalState extends PureComponent<Props> {
   ): Promise<void> => {
     console.log('refreshing')
 
-    const { epic, gog, amazon, zoom, itchio, steam, gameUpdates } = this.state
+    const {
+      epic,
+      gog,
+      amazon,
+      zoom,
+      itchio,
+      steam,
+      humbleBundle,
+      gameUpdates
+    } = this.state
 
     const overrides = overridesArg || currentOverrides()
 
@@ -957,6 +1014,16 @@ class GlobalState extends PureComponent<Props> {
       itchioLibrary = this.loadItchioLibrary(overrides)
     }
 
+    let humbleBundleLibrary = this.loadHumbleBundleLibrary(overrides)
+    if (
+      humbleBundle.email &&
+      (!humbleBundleLibrary.length || !humbleBundle.library.length)
+    ) {
+      window.api.logInfo('No cache found, getting data from humble bundle...')
+      await window.api.refreshLibrary('humble-bundle')
+      humbleBundleLibrary = this.loadHumbleBundleLibrary(overrides)
+    }
+
     const updatedSideload = sideloadLibrary.get('games', [])
 
     this.setState((prev) => ({
@@ -988,6 +1055,10 @@ class GlobalState extends PureComponent<Props> {
       itchio: {
         library: itchioLibrary,
         username: itchio.username
+      },
+      humbleBundle: {
+        library: humbleBundleLibrary,
+        email: humbleBundle.email
       },
       gameUpdates: updates,
       refreshing: false,
@@ -1110,6 +1181,7 @@ class GlobalState extends PureComponent<Props> {
       amazon,
       zoom,
       steam,
+      humbleBundle,
       gameUpdates = [],
       libraryStatus,
       platform
@@ -1253,6 +1325,11 @@ class GlobalState extends PureComponent<Props> {
     const zoomUser = zoomConfigStore.has('isLoggedIn')
     const itchioUser = itchioConfigStore.has('userData')
     const steamUser = steamConfigStore.has('isLoggedIn')
+    const humbleBundleUser = humbleBundleConfigStore.has('userData')
+
+    if (humbleBundleUser) {
+      await window.api.getHumbleBundleUserInfo()
+    }
 
     if (legendaryUser) {
       await window.api.getUserInfo()
@@ -1293,7 +1370,8 @@ class GlobalState extends PureComponent<Props> {
       amazonUser ||
       (zoom.enabled && zoomUser) ||
       itchioUser ||
-      (steam.enabled && steamUser)
+      (steam.enabled && steamUser) ||
+      humbleBundleUser
     ) {
       this.refreshLibrary({
         checkForUpdates: true,
@@ -1302,7 +1380,8 @@ class GlobalState extends PureComponent<Props> {
           gog.library.length !== 0 ||
           amazon.library.length !== 0 ||
           ((this.state.zoom.enabled && zoom.library) || []).length !== 0 ||
-          ((this.state.steam.enabled && steam.library) || []).length !== 0
+          ((this.state.steam.enabled && steam.library) || []).length !== 0 ||
+          humbleBundle.library.length !== 0
       })
     }
 
@@ -1402,6 +1481,7 @@ class GlobalState extends PureComponent<Props> {
       zoom,
       itchio,
       steam,
+      humbleBundle,
       favouriteGames,
       customCategories,
       hiddenGames,
@@ -1464,6 +1544,12 @@ class GlobalState extends PureComponent<Props> {
             enabled: this.state.steam.enabled,
             users: this.state.steam.users,
             logoutUser: this.logoutSteamUser
+          },
+          humbleBundle: {
+            library: humbleBundle.library,
+            email: humbleBundle.email,
+            login: this.humbleLogin,
+            logout: this.humbleLogout
           },
           installingEpicGame,
           setLanguage: this.setLanguage,

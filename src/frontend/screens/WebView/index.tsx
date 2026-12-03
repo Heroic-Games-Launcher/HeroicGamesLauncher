@@ -45,6 +45,8 @@ const validStoredUrl = (url: string, store: string) => {
       return url.includes('itch.io')
     case 'steam':
       return url.includes('steampowered.com')
+    case 'humble-bundle':
+      return url.includes('humblebundle.com')
     default:
       return false
   }
@@ -60,6 +62,7 @@ export default function WebView() {
     amazon,
     zoom,
     itchio,
+    humbleBundle,
     connectivity,
     disableGOGAffiliate,
     setDisableGOGAffiliate
@@ -107,6 +110,7 @@ export default function WebView() {
   const itchioStore = `https://itch.io`
   const zoomStore = `https://www.zoom-platform.com`
   const steamStore = `https://store.steampowered.com/?l=${lang}`
+  const humbleBundleStore = 'https://www.humblebundle.com/store'
   const wikiURL =
     'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki'
   const gogEmbedRegExp = new RegExp('https://embed.gog.com/on_login_success?')
@@ -114,6 +118,10 @@ export default function WebView() {
     'https://auth.gog.com/auth?client_id=46899977096215655&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient&response_type=code&layout=galaxy'
   const zoomLoginUrl =
     'https://www.zoom-platform.com/login?li=heroic&return_li_token=true'
+
+  const humbleBundleLoginUrl =
+    'https://auth.humblebundle.com/self-service/login/browser?return_to=' +
+    encodeURIComponent('https://www.humblebundle.com/home/library')
 
   const trueAsStr = 'true' as unknown as boolean | undefined
 
@@ -125,6 +133,7 @@ export default function WebView() {
       '/store/itchio': itchioStore,
       '/store/zoom': zoomStore,
       '/store/steam': steamStore,
+      '/store/humble-bundle': humbleBundleStore,
       '/wiki': wikiURL,
       '/loginEpic': epicLoginUrl,
       '/loginGOG': gogLoginUrl,
@@ -132,7 +141,8 @@ export default function WebView() {
       '/loginweb/gog': gogLoginUrl,
       '/loginweb/nile': amazonLoginData ? amazonLoginData.url : '',
       '/loginweb/zoom': zoomLoginUrl,
-      '/loginweb/itchio': itchioOAuthUrl
+      '/loginweb/itchio': itchioOAuthUrl,
+      '/loginweb/humble-bundle': humbleBundleLoginUrl
     }
     let url = urls[pathname]
 
@@ -388,6 +398,14 @@ export default function WebView() {
               epic.login(code).then(() => handleSuccessfulLogin())
             }
           }
+        } else if (runner === 'humble-bundle') {
+          // Auth redirects back after login
+          const { hostname } = new URL(webview.getURL())
+          if (hostname === 'www.humblebundle.com') {
+            void humbleBundle.login().then((status) => {
+              if (status === 'done') handleSuccessfulLogin()
+            })
+          }
         }
       }
 
@@ -557,7 +575,7 @@ export default function WebView() {
   }, [runner])
 
   const [showLoginWarningFor, setShowLoginWarningFor] = useState<
-    null | 'epic' | 'gog' | 'amazon' | 'zoom'
+    null | 'epic' | 'gog' | 'amazon' | 'zoom' | 'humble-bundle'
   >(null)
 
   const [showAdtractionWarning, setShowAdtractionWarning] =
@@ -607,6 +625,8 @@ export default function WebView() {
       setShowLoginWarningFor('amazon')
     } else if (startUrl.match(/zoom-platform\.com\/$/) && !zoom.username) {
       setShowLoginWarningFor('zoom')
+    } else if (startUrl.match(humbleBundleStore) && !humbleBundle.email) {
+      setShowLoginWarningFor('humble-bundle')
     } else {
       setShowLoginWarningFor(null)
     }

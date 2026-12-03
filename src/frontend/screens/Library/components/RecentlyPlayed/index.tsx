@@ -42,8 +42,16 @@ export default memo(function RecentlyPlayed({
   showHidden
 }: Props) {
   const { t } = useTranslation()
-  const { epic, gog, sideloadedLibrary, amazon, zoom, itchio, steam } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    sideloadedLibrary,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle
+  } = useContext(ContextProvider)
   const { layout } = useContext(LibraryContext)
   const [recentGames, setRecentGames] = useState<GameInfo[]>([])
 
@@ -60,7 +68,8 @@ export default memo(function RecentlyPlayed({
         ...amazon.library,
         ...zoom.library,
         ...itchio.library,
-        ...steam.library
+        ...steam.library,
+        ...humbleBundle.library
       ],
       maxRecentGames,
       onlyInstalled
@@ -103,6 +112,7 @@ export default memo(function RecentlyPlayed({
     zoom.library,
     itchio.library,
     steam.library,
+    humbleBundle.library,
     sideloadedLibrary,
     hiddenGames,
     showHidden

@@ -5,6 +5,7 @@ import NileLibraryManager from 'backend/storeManagers/nile/library'
 import ZoomLibraryManager from 'backend/storeManagers/zoom/library'
 import ItchioLibraryManager from 'backend/storeManagers/itchio/library'
 import SteamLibraryManager from 'backend/storeManagers/steam/library'
+import HumbleBundleLibraryManager from 'backend/storeManagers/humble_bundle/library'
 
 import { logInfo, RunnerToLogPrefixMap } from 'backend/logger'
 import {
@@ -22,7 +23,8 @@ export const libraryManagerMap = {
   nile: new NileLibraryManager(),
   zoom: new ZoomLibraryManager(),
   itchio: new ItchioLibraryManager(),
-  steam: new SteamLibraryManager()
+  steam: new SteamLibraryManager(),
+  'humble-bundle': new HumbleBundleLibraryManager()
 } satisfies Record<Runner, LibraryManager>
 
 function getDMElement(gameInfo: GameInfo, appName: string) {
