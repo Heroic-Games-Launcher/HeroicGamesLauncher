@@ -267,9 +267,7 @@
             "next_page": "Sonraki sayfa",
             "previous_page": "Önceki sayfa",
             "search": "Ara",
-            "url_bar": "URL çubuğu",
-            "switch_tab": "Sekmeyi değiştir",
-            "toggle": "Aç/Kapat"
+            "url_bar": "URL çubuğu"
         }
     },
     "docs": "Dokümantasyon",
@@ -1216,9 +1214,7 @@
             "button": {
                 "back": "Geri",
                 "guide": "Konsol Modu",
-                "reset": "Varsayılana Sıfırla",
-                "prevTab": "Önceki sekme",
-                "nextTab": "Sonraki sekme"
+                "reset": "Varsayılana Sıfırla"
             }
         }
     },

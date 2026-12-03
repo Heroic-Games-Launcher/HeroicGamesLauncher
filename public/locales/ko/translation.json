@@ -259,9 +259,7 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": "",
-            "switch_tab": "탭 전환",
-            "toggle": "전환"
+            "next_page": ""
         }
     },
     "docs": "문서",
@@ -1192,13 +1190,7 @@
             "systeminfo": "",
             "advanced": ""
         },
-        "clear-images-cache": "",
-        "gamepad": {
-            "button": {
-                "prevTab": "이전 탭",
-                "nextTab": "다음 탭"
-            }
-        }
+        "clear-images-cache": ""
     },
     "Settings": "설정",
     "sidebar": {

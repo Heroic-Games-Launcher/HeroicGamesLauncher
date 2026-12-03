@@ -263,9 +263,7 @@
             "move_focus": "フォーカスを移動",
             "previous_page": "前のページ",
             "search": "検索",
-            "url_bar": "URLバー",
-            "switch_tab": "タブを切り替え",
-            "toggle": "切り替え"
+            "url_bar": "URLバー"
         }
     },
     "docs": "ドキュメント",
@@ -1206,9 +1204,7 @@
             "button": {
                 "back": "戻る",
                 "guide": "コンソールモード",
-                "reset": "デフォルト設定に戻す",
-                "prevTab": "前のタブ",
-                "nextTab": "次のタブ"
+                "reset": "デフォルト設定に戻す"
             }
         }
     },
