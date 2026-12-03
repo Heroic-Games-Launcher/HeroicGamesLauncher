@@ -8,9 +8,14 @@ import React, {
   useState
 } from 'react'
 
-import { getGameInfo, getInstallInfo, sendKill } from 'frontend/helpers'
+import {
+  getGameInfo,
+  getInstallInfo,
+  getStoreName,
+  sendKill
+} from 'frontend/helpers'
 import { launch, updateGame, install } from 'frontend/helpers/library'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { Trans, useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -39,8 +44,16 @@ import { supportsCapability } from 'common/runnerCapabilities'
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import ErrorComponent from 'frontend/components/UI/ErrorComponent'
 import Anticheat from 'frontend/components/UI/Anticheat'
+import AppErrorPanel, {
+  type AppErrorMenuAction
+} from 'frontend/components/UI/AppErrorPanel'
+import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
 import { hasStatus } from 'frontend/hooks/hasStatus'
+import {
+  getMissingInstallInfoAction,
+  retryInstallInfoLookup
+} from './installInfo'
 import GameContext from '../GameContext'
 import { GameContextType } from 'frontend/types'
 import {
@@ -84,15 +97,27 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const { appName, runner } = useParams() as { appName: string; runner: Runner }
   const location = useLocation() as {
     state: { fromDM: boolean; gameInfo: GameInfo }
+    pathname: string
+    search: string
+    hash: string
   }
+  const navigate = useNavigate()
   const { t, i18n } = useTranslation('gamepage')
+  const { t: tGlobal } = useTranslation()
 
   const { gameInfo: locationGameInfo } = location.state
 
   const [wikiInfo, setWikiInfo] = useState<WikiInfo | null>(null)
 
-  const { epic, gog, gameUpdates, platform, showDialogModal, connectivity } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    gameUpdates,
+    platform,
+    refreshLibrary,
+    showDialogModal,
+    connectivity
+  } = useContext(ContextProvider)
 
   const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
 
@@ -130,6 +155,9 @@ export default React.memo(function GamePage(): JSX.Element | null {
     : 0
 
   const [notInstallable, setNotInstallable] = useState<boolean>(false)
+  const [installInfoUnavailable, setInstallInfoUnavailable] =
+    useState<boolean>(false)
+  const [installInfoError, setInstallInfoError] = useState<string | null>(null)
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>(
     null
   )
@@ -261,14 +289,34 @@ export default React.memo(function GamePage(): JSX.Element | null {
         ) {
           getInstallInfo(appName, runner, installPlatform)
             .then((info) => {
-              // Steam fails when logged out
-              if (!info && runner === 'steam') {
-                window.api.logError(
-                  `Steam install info unavailable for ${appName}, possibly not logged in`
-                )
-                return
-              }
               if (!info) {
+                const action = getMissingInstallInfoAction(runner)
+
+                if (action === 'ignore') {
+                  // Steam fails when logged out
+                  window.api.logError(
+                    `Steam install info unavailable for ${appName}, possibly not logged in`
+                  )
+                  return
+                }
+
+                if (action === 'not-installable') {
+                  window.api.logError(
+                    `Zoom install info unavailable for ${appName}`
+                  )
+                  setNotInstallable(true)
+                  return
+                }
+
+                if (action === 'install-info-unavailable') {
+                  window.api.logError(
+                    `Install info unavailable for ${appName} (${runner})`
+                  )
+                  setInstallInfoError(null)
+                  setInstallInfoUnavailable(true)
+                  return
+                }
+
                 throw new Error('Cannot get game info')
               }
               // Zoom shows the available files in the install modal instead
@@ -282,12 +330,24 @@ export default React.memo(function GamePage(): JSX.Element | null {
                 return
               }
               setGameInstallInfo(info)
+              setInstallInfoError(null)
+              setInstallInfoUnavailable(false)
             })
             .catch((error) => {
               console.error(error)
               window.api.logError(`${`${error}`}`)
               // Keep Steam page usable
               if (runner === 'steam') return
+              const action = getMissingInstallInfoAction(runner)
+              if (action === 'not-installable') {
+                setNotInstallable(true)
+                return
+              }
+              if (action === 'install-info-unavailable') {
+                setInstallInfoError(`${error}`)
+                setInstallInfoUnavailable(true)
+                return
+              }
               setHasError({ error: true, message: `${error}` })
             })
         }
@@ -333,6 +393,62 @@ export default React.memo(function GamePage(): JSX.Element | null {
       updateGame({ appName, runner, gameInfo })
   }
 
+  // Refresh only the install info lookup; this must never start an install.
+  const retryInstallInfo = useCallback(async () => {
+    if (!gameInfo?.install) return
+
+    const installPlatform =
+      gameInfo.install.platform ||
+      (gameInfo.is_mac_native && isMac ? 'Mac' : 'Windows')
+
+    try {
+      const info = await retryInstallInfoLookup(
+        () => getInstallInfo(appName, runner, installPlatform),
+        setGameInstallInfo,
+        setInstallInfoUnavailable
+      )
+
+      if (info) {
+        setInstallInfoError(null)
+      }
+    } catch (error) {
+      console.error(error)
+      window.api.logError(`${error}`)
+      setInstallInfoError(`${error}`)
+      setInstallInfoUnavailable(true)
+    }
+  }, [appName, gameInfo, isMac, runner])
+
+  const handleRefreshLibrary = async () => {
+    await refreshLibrary({ checkForUpdates: true, runInBackground: false })
+    void retryInstallInfo()
+  }
+
+  const handleClearCache = async () => {
+    window.localStorage.removeItem('updates')
+    window.api.clearCache(true)
+    await refreshLibrary({ runInBackground: true })
+    void retryInstallInfo()
+  }
+
+  const handleResetHeroic = () => {
+    showDialogModal({
+      title: tGlobal('settings.advanced.title.resetHeroic', 'Reset Heroic'),
+      message: tGlobal(
+        'error.reset-heroic.message',
+        "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
+      ),
+      buttons: [
+        {
+          text: tGlobal('box.yes'),
+          variant: 'dangerSubtle',
+          onClick: window.api.resetHeroic
+        },
+        { text: tGlobal('box.no') }
+      ]
+    })
+  }
+
   function handleModal() {
     openInstallGameModal({ appName, runner, gameInfo })
   }
@@ -359,6 +475,55 @@ export default React.memo(function GamePage(): JSX.Element | null {
       supportsCapability(runner, 'update') &&
       is_installed &&
       gameUpdates?.includes(appName)
+
+    const installInfoGameTitle =
+      gameInfo.overrides?.title ||
+      gameInfo.title ||
+      tGlobal('error.unknown-game', 'Unknown game')
+    const installInfoStore = gameInfo.runner
+      ? getStoreName(
+          gameInfo.runner,
+          tGlobal('error.unknown-store', 'Unknown store')
+        )
+      : tGlobal('error.unknown-store', 'Unknown store')
+    const installInfoRunner =
+      gameInfo.runner || tGlobal('error.unknown-runner', 'Unknown')
+    const installInfoMessage =
+      installInfoError || tGlobal('error.unknown-error', 'Unknown error')
+    const gameRoute = `${location.pathname}${location.search}${location.hash}`
+    const showInstallInfoError = installInfoUnavailable && !is_installed
+
+    const installInfoMenuBefore: AppErrorMenuAction[] = [
+      {
+        id: 'refresh-library',
+        label: tGlobal('generic.library.refresh', 'Refresh library'),
+        icon: RefreshCw,
+        onSelect: handleRefreshLibrary
+      },
+      {
+        id: 'clear-cache',
+        label: tGlobal('settings.clear-cache', 'Clear Heroic cache'),
+        icon: Brush,
+        onSelect: handleClearCache
+      }
+    ]
+
+    const installInfoMenuAfter: AppErrorMenuAction[] = [
+      {
+        id: 'back-to-library',
+        label: tGlobal('error.back-to-library', 'Back to library'),
+        icon: ArrowLeft,
+        onSelect: () => navigate(backRoute)
+      },
+      {
+        id: 'reset-heroic',
+        label: tGlobal('settings.reset-heroic', 'Reset Heroic'),
+        icon: Trash2,
+        onSelect: handleResetHeroic,
+        separated: true,
+        danger: true
+      }
+    ]
 
     /*
     Other Keys:
@@ -517,15 +682,70 @@ export default React.memo(function GamePage(): JSX.Element | null {
                     <GameBadges gameInfo={gameInfo} genres={genres} />
                     <Description />
 
+                    {showInstallInfoError && (
+                      <div className="gamePage__installError">
+                        <AppErrorPanel
+                          variant="inline"
+                          title={tGlobal(
+                            'error.install-info.title',
+                            'Install info unavailable'
+                          )}
+                          subtitle={tGlobal(
+                            'error.install-info.description',
+                            "Heroic couldn't load the install information for {{game}} from {{store}}.",
+                            {
+                              game: installInfoGameTitle,
+                              store: installInfoStore
+                            }
+                          )}
+                          error={installInfoError || undefined}
+                          route={gameRoute}
+                          context={[
+                            {
+                              label: tGlobal('error.context.game', 'Game'),
+                              value: installInfoGameTitle
+                            },
+                            {
+                              label: tGlobal('error.context.store', 'Store'),
+                              value: installInfoStore
+                            },
+                            {
+                              label: tGlobal('error.context.runner', 'Runner'),
+                              value: installInfoRunner
+                            },
+                            {
+                              label: tGlobal('error.context.error', 'Error'),
+                              value: installInfoMessage
+                            }
+                          ]}
+                          primaryAction={{
+                            label: tGlobal(
+                              'error.install-info.try-again',
+                              'Try again'
+                            ),
+                            icon: RefreshCw,
+                            onClick: () => {
+                              void retryInstallInfo()
+                            }
+                          }}
+                          menuActionsBefore={installInfoMenuBefore}
+                          menuActionsAfter={installInfoMenuAfter}
+                        />
+                      </div>
+                    )}
+
                     <GameActions
                       gameInfo={gameInfo}
                       handlePlay={handlePlay}
                       handleInstall={handleInstall}
                       handleUpdate={handleUpdate}
                       hasUpdate={hasUpdate}
+                      hideMainButton={showInstallInfoError}
                     />
 
-                    <GameStatus gameInfo={gameInfo} progress={progress} />
+                    {!showInstallInfoError && (
+                      <GameStatus gameInfo={gameInfo} progress={progress} />
+                    )}
                     <LaunchOptionSelector showTitle={false} />
                     {wikiLink}
                   </div>

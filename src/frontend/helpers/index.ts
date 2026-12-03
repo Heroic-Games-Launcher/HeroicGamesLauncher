@@ -134,6 +134,10 @@ const getStoreName = (runner: Runner, other: string) => {
       return 'itch.io'
     case 'steam':
       return 'Steam'
+    case 'zoom':
+      return 'Zoom Platform'
+    case 'sideload':
+      return 'Sideloaded'
     default:
       return other
   }
