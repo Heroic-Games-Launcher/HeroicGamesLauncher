@@ -204,6 +204,12 @@ export interface ExtraInfo {
   cover?: string
   score?: string
   platforms?: InstallPlatform[]
+  screenshots?: GameScreenshot[]
+}
+
+export interface GameScreenshot {
+  full: string
+  thumbnail?: string
 }
 
 export type GameConfigVersion = 'auto' | 'v0' | 'v0.1'
