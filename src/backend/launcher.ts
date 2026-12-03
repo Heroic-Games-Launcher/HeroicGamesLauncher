@@ -1329,21 +1329,12 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     }
     // add back default wine/dxvk debug logging
     if (gameSettings?.verboseLogs) {
-      if (
-        !gameSettings?.enviromentOptions.find((env) => env.key === 'WINEDEBUG')
-      )
+      const envOptions = gameSettings.enviromentOptions ?? []
+      if (!envOptions.find((env) => env.key === 'WINEDEBUG'))
         ret.WINEDEBUG = '+fixme'
-      if (
-        !gameSettings?.enviromentOptions.find(
-          (env) => env.key === 'DXVK_LOG_LEVEL'
-        )
-      )
+      if (!envOptions.find((env) => env.key === 'DXVK_LOG_LEVEL'))
         ret.DXVK_LOG_LEVEL = 'info'
-      if (
-        !gameSettings?.enviromentOptions.find(
-          (env) => env.key === 'VKD3D_DEBUG'
-        )
-      )
+      if (!envOptions.find((env) => env.key === 'VKD3D_DEBUG'))
         ret.VKD3D_DEBUG = 'fixme'
     }
   }
