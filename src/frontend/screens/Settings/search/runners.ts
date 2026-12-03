@@ -8,6 +8,12 @@ export const runnersSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.alt-legendary-bin'
   },
   {
+    id: 'setting-legendary-api-timeout',
+    tab: 'runners',
+    sectionKey: 'settings.section.epic',
+    titleKey: 'setting.legendary-api-timeout'
+  },
+  {
     id: 'syncToggle',
     tab: 'runners',
     sectionKey: 'settings.section.epic',

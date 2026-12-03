@@ -161,10 +161,17 @@ const GameCard = ({
     window.api
       .getWikiGameInfo(gameInfo.title, appName, runner)
       .then((info) => {
-        const wikiCover = info?.pcgamingwiki?.cover
-        if (wikiCover) setSteamCover(wikiCover)
+        // No art anywhere: Heroic's card
+        setSteamCover(info?.pcgamingwiki?.cover || fallBackImage)
       })
-      .catch(() => undefined)
+      .catch(() => setSteamCover(fallBackImage))
+  }
+
+  // No art anywhere: Heroic's card
+  const handleCoverGone = (): void => {
+    if (runner === 'steam' && steamCover !== fallBackImage) {
+      setSteamCover(fallBackImage)
+    }
   }
 
   const isInstallable =
@@ -360,8 +367,16 @@ const GameCard = ({
         <GameActionButton
           iconOnly={grid}
           action={notAvailable ? 'unavailable' : 'play'}
-          label={t('button.play', 'Play')}
-          title={`${t('label.playing.start')} (${title})`}
+          label={
+            notAvailable
+              ? t('status.unavailable', 'Not available')
+              : t('button.play', 'Play')
+          }
+          title={
+            notAvailable
+              ? t('status.unavailable', 'Not available')
+              : `${t('label.playing.start')} (${title})`
+          }
           disabled={disabled}
           onClick={() => handlePlay(runner)}
         />
@@ -575,7 +590,7 @@ const GameCard = ({
           data-app-name={appName}
           data-tour={dataTour}
         >
-          {haveStatus && (
+          {haveStatus && !notAvailable ? (
             <Badge
               variant="success"
               onOverlay
@@ -585,6 +600,18 @@ const GameCard = ({
             >
               {label}
             </Badge>
+          ) : (
+            gameInfo.storeStatus && (
+              <Badge
+                variant="warning"
+                onOverlay
+                className="gameCardStatus gameCardStatus--store"
+              >
+                {gameInfo.storeStatus === 'removed'
+                  ? t('status.removed', 'Removed')
+                  : t('status.delisted', 'Delisted')}
+              </Badge>
+            )
           )}
           <Link
             to={`/gamepage/${runner}/${appName}`}
@@ -626,6 +653,7 @@ const GameCard = ({
                 className={imgClasses}
                 alt={title}
                 onError={handleCoverError}
+                onFinalError={handleCoverGone}
               />
             )}
             {(justPlayed || runner !== 'nile') && logo && (

@@ -125,6 +125,7 @@ export interface AppSettings extends GameSettings {
   altGogdlBin: string
   altCometBin: string
   altLegendaryBin: string
+  legendaryApiTimeout?: number
   altNileBin: string
   altButlerBin: string
   altAureliaBin: string
@@ -207,6 +208,12 @@ export interface ExtraInfo {
   cover?: string
   score?: string
   platforms?: InstallPlatform[]
+  screenshots?: GameScreenshot[]
+}
+
+export interface GameScreenshot {
+  full: string
+  thumbnail?: string
 }
 
 export type GameConfigVersion = 'auto' | 'v0' | 'v0.1'
@@ -260,6 +267,8 @@ export interface GameInfo {
   isFamilyShare?: boolean
   itchio_source?: ItchioGameSource
   itchio_status?: ItchioGameStatus
+  // Steam game pulled from the store
+  storeStatus?: 'removed' | 'delisted'
   browserUrl?: string
   description?: string
   //used for store release versions. if remote !== local, then update
