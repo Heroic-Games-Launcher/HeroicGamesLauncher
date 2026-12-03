@@ -949,6 +949,16 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         }
     },
+    "install": {
+        "anticheat": {
+            "details": "Details",
+            "hideDetails": "Hide details"
+        },
+        "dlc": {
+            "selectAllDescription": "Select every DLC available for this game.",
+            "title": "Select to install"
+        }
+    },
     "label": {
         "loading": "Loading"
     },

@@ -737,9 +737,16 @@ export default function DownloadDialog({
     panelAreaRef.current?.scrollTo({ top: 0 })
   }
 
+  const tabLabels: Record<InstallTab, string> = {
+    installation: t('install.tabs.installation', 'Installation'),
+    components: t('install.tabs.components', 'Components'),
+    dlcs: t('install.tabs.dlcs', 'DLCs'),
+    wine: t('install.tabs.wine', 'Wine')
+  }
+
   const tabItems: Array<TabItem<InstallTab>> = installTabs.map((value) => ({
     value,
-    label: t(`install.tabs.${value}`, value)
+    label: tabLabels[value]
   }))
 
   const sizeChips = (

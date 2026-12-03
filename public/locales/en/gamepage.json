@@ -239,6 +239,9 @@
             "ok": "Ok",
             "title": "Anticheat Broken/Denied"
         },
+        "components": {
+            "required": "Required"
+        },
         "disk-space-left": "Space Available",
         "flatpak-path-not-writtable": "Error: Sandbox access not granted to this path, data loss will occur.",
         "free": "free",
@@ -249,8 +252,6 @@
         "space-after-install": "After Install",
         "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
         "steam-path": "Install Path (Steam library)",
-        "wineprefix": "WinePrefix",
-        "wineversion": "Wine version",
         "tabs": {
             "ariaLabel": "Install sections",
             "components": "Components",
@@ -258,9 +259,8 @@
             "installation": "Installation",
             "wine": "Wine"
         },
-        "components": {
-            "required": "Required"
-        }
+        "wineprefix": "WinePrefix",
+        "wineversion": "Wine version"
     },
     "itchio": {
         "catalog": {
