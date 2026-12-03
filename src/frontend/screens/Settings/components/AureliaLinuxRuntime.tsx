@@ -5,7 +5,10 @@ import useSetting from 'frontend/hooks/useSetting'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
 import { MenuItem } from '@mui/material'
-import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+import type {
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame
+} from 'common/types/steam'
 
 // Names as they appear in the Steam client
 const RUNTIME_NAMES: Record<string, string> = {
@@ -31,8 +34,8 @@ function AureliaLinuxRuntime() {
   const { isDefault, isLinuxNative, runner, appName } =
     useContext(SettingsContext)
   const [choice, setChoice] = useSetting('aureliaLinuxRuntime', 'auto')
-  // undefined: loading; null: unsupported
-  const [effective, setEffective] = useState<string | null>()
+  // Aurelia's stored state, read once
+  const [stored, setStored] = useState<SteamLinuxRuntimeGame>()
 
   // Only native builds use these
   const shown =
@@ -40,21 +43,34 @@ function AureliaLinuxRuntime() {
 
   useEffect(() => {
     if (!shown) return
-    // Keeps Aurelia in step with Heroic
-    void window.api
-      .syncSteamLinuxRuntime(appName, choice)
-      .then((value) => setEffective(value ?? null))
-  }, [shown, appName, choice])
+    void window.api.getSteamLinuxRuntime(appName).then(setStored)
+  }, [shown, appName])
 
-  if (!shown || effective === undefined || effective === null) {
+  if (!shown || stored?.supported === false) {
     return <></>
   }
 
-  const hostLabel = t('setting.aureliaLinuxRuntime.host', 'no container')
+  const change = async (value: SteamLinuxRuntimeChoice) => {
+    setChoice(value)
+    try {
+      setStored(await window.api.setSteamLinuxRuntime(appName, value))
+    } catch (error) {
+      window.api.logError(
+        `Could not set the Steam Linux Runtime: ${String(error)}`
+      )
+    }
+  }
+
+  // Auto's pick, if Aurelia stores auto
+  const autoPick = stored?.choice === 'auto' ? stored.effective : undefined
+  const autoName =
+    autoPick === 'none'
+      ? t('setting.aureliaLinuxRuntime.host', 'no container')
+      : autoPick && (RUNTIME_NAMES[autoPick] ?? autoPick)
   const autoLabel =
-    choice === 'auto'
+    choice === 'auto' && autoName
       ? t('setting.aureliaLinuxRuntime.autoNative', 'Auto ({{name}})', {
-          name: RUNTIME_NAMES[effective] ?? hostLabel
+          name: autoName
         })
       : t('setting.aureliaLinuxRuntime.auto', 'Auto')
 
@@ -67,7 +83,7 @@ function AureliaLinuxRuntime() {
         'Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.'
       )}
       onChange={(event) =>
-        setChoice(event.target.value as SteamLinuxRuntimeChoice)
+        void change(event.target.value as SteamLinuxRuntimeChoice)
       }
       value={CHOICES.includes(choice) ? choice : 'auto'}
     >

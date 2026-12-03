@@ -1,13 +1,15 @@
 import type LogWriter from 'backend/logger/log_writer'
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
 import { sendGameStatusUpdate } from 'backend/utils'
-import type { CallRunnerOptions } from 'common/types'
+import type { CallRunnerOptions, OutputStream } from 'common/types'
 import type {
   SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame,
   SteamLinuxRuntimeSettings
 } from 'common/types/steam'
 import { aureliaHasFeature, runAurelia } from './aurelia'
 import type {
+  AureliaGameLinuxRuntimeResponse,
   AureliaLinuxRuntimeAutoInstallResponse,
   AureliaLinuxRuntimeEvent,
   AureliaLinuxRuntimeResponse
@@ -36,8 +38,9 @@ export function parseLinuxRuntimeEvent(
 export function linuxRuntimeOutputHandler(
   appName: string,
   logWriter: LogWriter
-): (output: string) => void {
-  let pending = ''
+): (output: string, stream?: OutputStream) => void {
+  // Streams interleave, so buffer separately
+  const pending: Record<OutputStream, string> = { stdout: '', stderr: '' }
   const show = (context?: string) =>
     sendGameStatusUpdate({
       appName,
@@ -75,10 +78,10 @@ export function linuxRuntimeOutputHandler(
     }
   }
 
-  return (output: string) => {
-    pending += output
-    const lines = pending.split('\n')
-    pending = lines.pop() ?? ''
+  return (output: string, stream: OutputStream = 'stderr') => {
+    pending[stream] += output
+    const lines = pending[stream].split('\n')
+    pending[stream] = lines.pop() ?? ''
     for (const line of lines) {
       const event = parseLinuxRuntimeEvent(line)
       if (event) handle(event)
@@ -99,9 +102,9 @@ export function withLinuxRuntimeEvents(
   const handleRuntime = linuxRuntimeOutputHandler(abortId, logWriters[0])
   return {
     ...options,
-    onOutput: (output, child) => {
-      handleRuntime(output)
-      onOutput?.(output, child)
+    onOutput: (output, child, stream) => {
+      handleRuntime(output, stream)
+      onOutput?.(output, child, stream)
     }
   }
 }
@@ -144,27 +147,52 @@ export async function setSteamLinuxRuntimeSetting(
   return getSteamLinuxRuntimeSettings()
 }
 
-/** Store a game's choice; return the native runtime. */
-export async function syncSteamLinuxRuntime(
-  appId: string,
-  choice: SteamLinuxRuntimeChoice
-): Promise<string | undefined> {
-  if (!(await aureliaHasFeature('play.linux_runtime'))) return undefined
+/** Read a game's runtime without changing it. */
+export async function getSteamLinuxRuntime(
+  appId: string
+): Promise<SteamLinuxRuntimeGame> {
+  if (!(await aureliaHasFeature('play.linux_runtime'))) {
+    return { supported: false }
+  }
   try {
-    const result = await runAurelia<{ linux_runtime_effective?: string }>([
+    const result = await runAurelia<AureliaGameLinuxRuntimeResponse>([
       'config',
       'game',
-      appId,
-      '--linux-runtime',
-      choice
+      appId
     ])
-    return result.linux_runtime_effective
+    return {
+      supported: true,
+      choice: result.linux_runtime,
+      effective: result.linux_runtime_effective
+    }
   } catch (error) {
     logWarning(
       ['Unable to read the Steam Linux Runtime of', appId, error],
       LogPrefix.Steam
     )
-    return undefined
+    return { supported: true }
+  }
+}
+
+/** Store a game's choice; return its state. */
+export async function setSteamLinuxRuntime(
+  appId: string,
+  choice: SteamLinuxRuntimeChoice
+): Promise<SteamLinuxRuntimeGame> {
+  if (!(await aureliaHasFeature('play.linux_runtime'))) {
+    return { supported: false }
+  }
+  const result = await runAurelia<AureliaGameLinuxRuntimeResponse>([
+    'config',
+    'game',
+    appId,
+    '--linux-runtime',
+    choice
+  ])
+  return {
+    supported: true,
+    choice: result.linux_runtime,
+    effective: result.linux_runtime_effective
   }
 }
 

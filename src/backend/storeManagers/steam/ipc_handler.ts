@@ -10,7 +10,8 @@ import { describeError } from './utils'
 import {
   getSteamLinuxRuntimeSettings,
   setSteamLinuxRuntimeSetting,
-  syncSteamLinuxRuntime
+  getSteamLinuxRuntime,
+  setSteamLinuxRuntime
 } from './linux_runtime'
 import { logError, LogPrefix } from 'backend/logger'
 
@@ -59,8 +60,12 @@ addHandler('setSteamLinuxRuntimeSetting', async (_e, key, value) =>
   setSteamLinuxRuntimeSetting(key, value)
 )
 
-addHandler('syncSteamLinuxRuntime', async (_e, appName, choice) =>
-  syncSteamLinuxRuntime(appName, choice)
+addHandler('getSteamLinuxRuntime', async (_e, appName) =>
+  getSteamLinuxRuntime(appName)
+)
+
+addHandler('setSteamLinuxRuntime', async (_e, appName, choice) =>
+  setSteamLinuxRuntime(appName, choice)
 )
 
 addHandler('getSteamLaunchTargets', async (_e, appName) =>

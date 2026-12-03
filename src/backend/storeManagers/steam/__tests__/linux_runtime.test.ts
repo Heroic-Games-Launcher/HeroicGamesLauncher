@@ -48,6 +48,17 @@ describe('linuxRuntimeOutputHandler', () => {
     )
   })
 
+  it('keeps stdout out of a stderr line', () => {
+    const log = writer()
+    const handle = linuxRuntimeOutputHandler('70', log as unknown as LogWriter)
+    handle(applied.slice(0, 40), 'stderr')
+    handle('game output\n', 'stdout')
+    handle(`${applied.slice(40)}\n`, 'stderr')
+    expect(log.logInfo).toHaveBeenCalledWith(
+      'Running in Steam Linux Runtime 1.0 (scout)'
+    )
+  })
+
   it('shows a download as a pre-launch step', () => {
     const log = writer()
     const handle = linuxRuntimeOutputHandler('70', log as unknown as LogWriter)
@@ -98,10 +109,10 @@ describe('withLinuxRuntimeEvents', () => {
       logWriters: [log as unknown as LogWriter],
       onOutput
     })
-    options.onOutput?.(`${applied}\n`, child)
+    options.onOutput?.(`${applied}\n`, child, 'stderr')
     expect(log.logInfo).toHaveBeenCalledWith(
       'Running in Steam Linux Runtime 1.0 (scout)'
     )
-    expect(onOutput).toHaveBeenCalledWith(`${applied}\n`, child)
+    expect(onOutput).toHaveBeenCalledWith(`${applied}\n`, child, 'stderr')
   })
 })

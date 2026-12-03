@@ -24,6 +24,10 @@ const SteamLinuxRuntimeSettings = () => {
       setSettings(
         await window.api.setSteamLinuxRuntimeSetting(key, !settings[key])
       )
+    } catch (error) {
+      window.api.logError(
+        `Could not change the Steam Linux Runtime ${key} setting: ${String(error)}`
+      )
     } finally {
       setSaving(false)
     }

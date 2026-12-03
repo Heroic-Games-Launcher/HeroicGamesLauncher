@@ -558,13 +558,19 @@ export interface RpcClient {
   destroy(): void
 }
 
+export type OutputStream = 'stdout' | 'stderr'
+
 export interface CallRunnerOptions {
   logMessagePrefix?: string
   logWriters?: LogWriter[]
   logSanitizer?: (line: string) => string
   env?: Record<string, string> | NodeJS.ProcessEnv
   wrappers?: string[]
-  onOutput?: (output: string, child: ChildProcess) => void
+  onOutput?: (
+    output: string,
+    child: ChildProcess,
+    stream?: OutputStream
+  ) => void
   abortId?: string
   cwd?: string
   waitForChildProcesses?: boolean

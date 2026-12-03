@@ -24,6 +24,8 @@ export interface SteamDLCInfo {
 export interface SteamPendingDlcChange {
   appId: string
   enable: boolean
+  // Failed apply attempts so far
+  attempts?: number
 }
 
 /** An installed build plus how Steam runs alongside it. */
@@ -145,6 +147,14 @@ export type SteamLinuxRuntimeChoice =
   | 'soldier'
   | 'sniper'
   | 'steamrt4'
+
+/** One game's runtime as Aurelia stores it. */
+export interface SteamLinuxRuntimeGame {
+  supported: boolean
+  choice?: SteamLinuxRuntimeChoice
+  // Runtime a native launch uses
+  effective?: string
+}
 
 /** Aurelia's global Steam Linux Runtime switches. */
 export interface SteamLinuxRuntimeSettings {

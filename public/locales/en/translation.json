@@ -233,6 +233,9 @@
                     "title": "Are you sure you want to quit?"
                 }
             },
+            "steam": {
+                "dlcChangeFailed": "Steam could not apply the DLC change for {{ids}} after {{attempts}} attempts. Toggle the DLC again to retry."
+            },
             "title": "Warning",
             "wine-change": {
                 "message": "We could not find the selected wine version to launch this title ({{selectedWine}}). {{newline}} We found another one, do you want to continue launching using {{foundWine}} ?",

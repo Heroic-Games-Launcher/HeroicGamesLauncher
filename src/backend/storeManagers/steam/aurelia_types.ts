@@ -1,3 +1,5 @@
+import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+
 // Data shapes
 
 /** One `{event:"progress"}` line emitted by install/update/verify/move. */
@@ -166,6 +168,12 @@ export interface AureliaLinuxRuntimeResponse {
 /** Result of `aurelia config linux-runtime-auto-install --json`. */
 export interface AureliaLinuxRuntimeAutoInstallResponse {
   linux_runtime_auto_install?: boolean
+}
+
+/** Runtime fields of `aurelia config game <app> --json`. */
+export interface AureliaGameLinuxRuntimeResponse {
+  linux_runtime?: SteamLinuxRuntimeChoice
+  linux_runtime_effective?: string
 }
 
 /** `linux_runtime` line from `aurelia play --json`. */

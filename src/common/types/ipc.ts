@@ -84,6 +84,7 @@ import type {
   SteamInstallLibrary,
   SteamLaunchTargets,
   SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame,
   SteamLinuxRuntimeSettings,
   SteamLoginData
 } from './steam'
@@ -276,10 +277,11 @@ interface AsyncIPCFunctions {
     key: 'enabled' | 'autoInstall',
     value: boolean
   ) => Promise<SteamLinuxRuntimeSettings>
-  syncSteamLinuxRuntime: (
+  getSteamLinuxRuntime: (appName: string) => Promise<SteamLinuxRuntimeGame>
+  setSteamLinuxRuntime: (
     appName: string,
     choice: SteamLinuxRuntimeChoice
-  ) => Promise<string | undefined>
+  ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
   installSteamWineRuntime: () => Promise<{

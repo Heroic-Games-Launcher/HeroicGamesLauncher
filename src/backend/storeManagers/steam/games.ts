@@ -83,10 +83,14 @@ import type {
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
-  SteamLaunchTargets
+  SteamLaunchTargets,
+  SteamPendingDlcChange
 } from 'common/types/steam'
 
 import type LogWriter from 'backend/logger/log_writer'
+
+// Launches before a DLC change stops
+const MAX_DLC_ATTEMPTS = 3
 
 /**
  * Steam game manager.
@@ -471,6 +475,9 @@ export default class SteamGame implements Game {
       `Applying ${pending.length} pending Steam DLC change(s) with a Steam restart`,
       LogPrefix.Steam
     )
+    // Failed batches retry, then give up
+    const remaining: typeof pending = []
+    const abandoned: typeof pending = []
     // One Steam restart per direction.
     for (const enable of [false, true]) {
       const ids = pending
@@ -493,9 +500,43 @@ export default class SteamGame implements Game {
           ],
           LogPrefix.Steam
         )
+        for (const change of pending) {
+          if (change.enable !== enable) continue
+          const attempts = (change.attempts ?? 0) + 1
+          if (attempts < MAX_DLC_ATTEMPTS) {
+            remaining.push({ ...change, attempts })
+          } else {
+            abandoned.push(change)
+          }
+        }
       }
     }
-    configStore.delete('pendingDlc')
+    if (abandoned.length) {
+      this.reportAbandonedDlcChanges(abandoned)
+    }
+    if (remaining.length) {
+      configStore.set('pendingDlc', remaining)
+    } else {
+      configStore.delete('pendingDlc')
+    }
+  }
+
+  /** Warn about DLC changes given up. */
+  private reportAbandonedDlcChanges(changes: SteamPendingDlcChange[]): void {
+    const ids = changes.map((change) => change.appId).join(', ')
+    logWarning(
+      `Gave up on DLC change for ${ids} after ${MAX_DLC_ATTEMPTS} attempts`,
+      LogPrefix.Steam
+    )
+    showDialogBoxModalAuto({
+      title: t('box.warning.title', 'Warning'),
+      message: t(
+        'box.warning.steam.dlcChangeFailed',
+        'Steam could not apply the DLC change for {{ids}} after {{attempts}} attempts. Toggle the DLC again to retry.',
+        { ids, attempts: MAX_DLC_ATTEMPTS }
+      ),
+      type: 'MESSAGE'
+    })
   }
 
   /**
@@ -690,11 +731,9 @@ export default class SteamGame implements Game {
     nativeBuild: boolean,
     logWriter: LogWriter
   ): Promise<void> {
-    if (!isLinux) return
     // Proton picks its own runtime
-    const choice = nativeBuild
-      ? (gameSettings.aureliaLinuxRuntime ?? 'auto')
-      : 'auto'
+    if (!isLinux || !nativeBuild) return
+    const choice = gameSettings.aureliaLinuxRuntime ?? 'auto'
     try {
       const applied = await applySteamLinuxRuntime(this.id, choice)
       if (applied && choice !== 'auto') {
