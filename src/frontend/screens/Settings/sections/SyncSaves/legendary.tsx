@@ -199,35 +199,39 @@ export default function LegendarySyncSaves({
             </Alert>
           </div>
 
-          <SettingRow
-            className="settingsManualSyncRow"
-            label={t('setting.manualsync.title')}
-            description={t('help.sync.part3')}
-            htmlFor="selectSyncType"
-          >
-            <SelectField
-              htmlId="selectSyncType"
-              onChange={(event) => setSyncType(event.target.value as SyncType)}
-              value={syncType}
-              disabled={!savesPath.length}
+          <div className="settingsManualSyncRowContainer">
+            <SettingRow
+              className="settingsManualSyncRow"
+              label={t('setting.manualsync.title')}
+              description={t('help.sync.part3')}
+              htmlFor="selectSyncType"
             >
-              {syncCommands.map((el, i) => (
-                <MenuItem value={el.value} key={i}>
-                  {el.name}
-                </MenuItem>
-              ))}
-            </SelectField>
-            <Button
-              variant="ghost"
-              data-testid="setSync"
-              onClick={async () => handleSync()}
-              disabled={isSyncing || !savesPath.length}
-            >
-              {isSyncing
-                ? t('setting.manualsync.syncing')
-                : t('setting.manualsync.sync')}
-            </Button>
-          </SettingRow>
+              <SelectField
+                htmlId="selectSyncType"
+                onChange={(event) =>
+                  setSyncType(event.target.value as SyncType)
+                }
+                value={syncType}
+                disabled={!savesPath.length}
+              >
+                {syncCommands.map((el, i) => (
+                  <MenuItem value={el.value} key={i}>
+                    {el.name}
+                  </MenuItem>
+                ))}
+              </SelectField>
+              <Button
+                variant="ghost"
+                data-testid="setSync"
+                onClick={async () => handleSync()}
+                disabled={isSyncing || !savesPath.length}
+              >
+                {isSyncing
+                  ? t('setting.manualsync.syncing')
+                  : t('setting.manualsync.sync')}
+              </Button>
+            </SettingRow>
+          </div>
 
           <ToggleSwitch
             htmlId="autosync"

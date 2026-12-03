@@ -114,3 +114,31 @@ body.gamepad-active
   outline: 3px solid var(--gamepad-focus-ring);
   outline-offset: 2px;
 }
+
+/* Shared by the Settings page and the eager settings modal: stack the manual
+   sync row when its container is narrow (the modal is narrower than the
+   viewport). */
+.settingsManualSyncRowContainer {
+  container-type: inline-size;
+  width: 100%;
+}
+
+@container (max-width: 600px) {
+  .SettingRow.settingsManualSyncRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xs);
+  }
+
+  .SettingRow.settingsManualSyncRow > .SettingRow__control {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .SettingRow.settingsManualSyncRow .SettingRow__description {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
