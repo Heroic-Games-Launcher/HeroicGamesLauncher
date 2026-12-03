@@ -244,6 +244,8 @@ export default function AppErrorPanel({
       })),
     [context]
   )
+  const showErrorBlock = !isInline || safeErrorInfo.message !== unknownMessage
+
   const displayContext = useMemo(() => {
     const errorLabel = t('error.context.error', 'Error')
 
@@ -658,26 +660,28 @@ export default function AppErrorPanel({
           </dl>
         )}
 
-        <div className="AppError__error">
-          <Badge variant="error">{safeErrorInfo.name}</Badge>
-          <p
-            className={classNames('AppError__message', {
-              'is-expanded': messageExpanded
-            })}
-            ref={messageRef}
-          >
-            {safeErrorInfo.message}
-          </p>
-          {messageOverflows && !messageExpanded && (
-            <button
-              type="button"
-              className="AppError__show-full"
-              onClick={() => setMessageExpanded(true)}
+        {showErrorBlock && (
+          <div className="AppError__error">
+            <Badge variant="error">{safeErrorInfo.name}</Badge>
+            <p
+              className={classNames('AppError__message', {
+                'is-expanded': messageExpanded
+              })}
+              ref={messageRef}
             >
-              {t('error.show-full-message', 'Show full message')}
-            </button>
-          )}
-        </div>
+              {safeErrorInfo.message}
+            </p>
+            {messageOverflows && !messageExpanded && (
+              <button
+                type="button"
+                className="AppError__show-full"
+                onClick={() => setMessageExpanded(true)}
+              >
+                {t('error.show-full-message', 'Show full message')}
+              </button>
+            )}
+          </div>
+        )}
 
         {variant === 'page' && heroicVersion && (
           <p className="AppError__caption">

@@ -10,7 +10,7 @@ describe('getMissingInstallInfoAction', () => {
     expect(getMissingInstallInfoAction('steam')).toBe('ignore')
   })
 
-  it.each(['gog', 'zoom'] as const)(
+  it.each(['gog', 'zoom', 'itchio'] as const)(
     'marks %s as having no install info instead of an error',
     (runner) => {
       expect(getMissingInstallInfoAction(runner)).toBe(
@@ -19,7 +19,7 @@ describe('getMissingInstallInfoAction', () => {
     }
   )
 
-  it.each(['legendary', 'nile', 'sideload', 'itchio'] as const)(
+  it.each(['legendary', 'nile', 'sideload'] as const)(
     'keeps the generic error for %s',
     (runner) => {
       expect(getMissingInstallInfoAction(runner)).toBe('error')

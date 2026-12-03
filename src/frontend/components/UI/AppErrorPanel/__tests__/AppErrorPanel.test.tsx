@@ -143,7 +143,10 @@ describe('AppErrorPanel inline', () => {
     expect(screen.getAllByText(/Doom \+ Doom II/).length).toBeGreaterThan(0)
     expect(screen.getAllByText(/GOG/).length).toBeGreaterThan(0)
     expect(screen.getAllByText('gog').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Unknown error').length).toBeGreaterThan(0)
+    expect(document.querySelector('.AppError__error')).toBeNull()
+    expect(document.querySelector('.AppError__stack')?.textContent).toContain(
+      'Unknown error'
+    )
 
     const labels = Array.from(
       document.querySelectorAll('.AppError__contextRow dt')
@@ -243,7 +246,35 @@ describe('AppErrorPanel inline', () => {
 
     renderPanel({ error: undefined })
 
-    expect(screen.getAllByText('Erro desconhecido').length).toBeGreaterThan(0)
+    expect(document.querySelector('.AppError__error')).toBeNull()
+    expect(document.querySelector('.AppError__stack')?.textContent).toContain(
+      'Erro desconhecido'
+    )
+  })
+
+  it('renders the badge and message inline when there is a real error', () => {
+    renderPanel({ error: new Error('gogdl failed') })
+
+    expect(document.querySelector('.AppError__error')).not.toBeNull()
+    expect(screen.getByText('gogdl failed')).toBeTruthy()
+  })
+
+  it('always renders the badge and message on page', () => {
+    const page = render(
+      <AppErrorPanel
+        variant="page"
+        title="Page unavailable"
+        subtitle="Page failed"
+        error={undefined}
+      />
+    )
+
+    expect(document.querySelector('.AppError__error')).not.toBeNull()
+    expect(document.querySelector('.AppError__stack')?.textContent).toContain(
+      'Unknown error'
+    )
+
+    page.unmount()
   })
 
   it('lists the more actions and asks for confirmation on reset', () => {
