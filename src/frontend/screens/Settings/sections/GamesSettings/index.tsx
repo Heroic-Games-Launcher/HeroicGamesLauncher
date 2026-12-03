@@ -214,6 +214,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         aria-label={t('settings.navbar.tabs', 'Settings sections')}
         className="settingsTabs"
         idPrefix="settings-games"
+        activation="manual"
       />
 
       {isDefault && (
