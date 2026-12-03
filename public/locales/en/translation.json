@@ -1198,7 +1198,6 @@
         "backups-summary": "{{changed}} changed, {{deleted}} deleted",
         "backupSaves": "Back up saves on every sync",
         "backupSaves-description": "Store a backup of changed save files on every sync",
-        "backupSize": "{{size}} GB",
         "before-launch-script-path": "Select a script to run before the game is launched",
         "change-target-exe": "Select an alternative EXE to run",
         "checkForUpdatesOnStartup": "Check for Heroic updates on startup",
