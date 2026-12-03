@@ -32,7 +32,9 @@ export const Selected: Story = {}
 export const NotSelected: Story = {
   args: { value: 'wine' },
   play: async ({ canvas }) => {
-    await expect(canvas.getByRole('tabpanel')).toBeEmptyDOMElement()
+    const panel = canvas.getByRole('tabpanel', { hidden: true })
+    await expect(panel).toHaveAttribute('hidden')
+    await expect(panel).toBeEmptyDOMElement()
   }
 }
 

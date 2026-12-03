@@ -109,7 +109,7 @@ export default function Anticheat({ anticheatInfo, compact = false }: Props) {
         title={t('anticheat.title', 'This game includes anticheat software')}
         variant={variant}
       >
-        {mayNotWork && (
+        {mayNotWork && !expanded && (
           <span className="anticheatInfo__summary">
             {t(
               'anticheat.multiplayer_may_not_work',

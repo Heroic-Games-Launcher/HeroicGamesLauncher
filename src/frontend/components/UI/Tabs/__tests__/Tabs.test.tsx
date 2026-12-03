@@ -29,8 +29,18 @@ describe('Tabs keyboard navigation', () => {
     expect(first.getAttribute('aria-controls')).toBe('testpanel-one')
 
     fireEvent.keyDown(first, { key: 'ArrowRight' })
+    fireEvent.keyDown(second, { key: 'ArrowRight' })
 
-    expect(onChange).toHaveBeenCalledWith('two')
+    expect(onChange).toHaveBeenLastCalledWith('three')
+    expect(document.activeElement).toBe(
+      screen.getByRole('tab', { name: 'Three' })
+    )
+
+    fireEvent.keyDown(screen.getByRole('tab', { name: 'Three' }), {
+      key: 'ArrowLeft'
+    })
+
+    expect(onChange).toHaveBeenLastCalledWith('two')
     expect(document.activeElement).toBe(second)
   })
 
@@ -65,10 +75,15 @@ describe('Tabs keyboard navigation', () => {
 
     const first = screen.getByRole('tab', { name: 'One' })
     const second = screen.getByRole('tab', { name: 'Two' })
+    const third = screen.getByRole('tab', { name: 'Three' })
 
     fireEvent.keyDown(first, { key: 'ArrowRight' })
+    fireEvent.keyDown(second, { key: 'ArrowRight' })
 
     expect(onChange).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(third)
+
+    fireEvent.keyDown(third, { key: 'ArrowLeft' })
     expect(document.activeElement).toBe(second)
   })
 })

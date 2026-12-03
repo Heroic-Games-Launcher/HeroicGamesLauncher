@@ -46,7 +46,16 @@ export default function Tabs<T extends string>({
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const current = items.findIndex((item) => item.value === value)
+    // In manual mode `value` does not follow focus, so start from the tab that
+    // actually has focus. The event target and selected value are fallbacks.
+    const focused = tabsRef.current.findIndex(
+      (tab) => tab === document.activeElement
+    )
+    const target = (event.target as HTMLElement).closest('[role="tab"]')
+    const targetIndex = tabsRef.current.findIndex((tab) => tab === target)
+    const selected = items.findIndex((item) => item.value === value)
+    const current =
+      focused !== -1 ? focused : targetIndex !== -1 ? targetIndex : selected
     if (current === -1) return
 
     let next = current
