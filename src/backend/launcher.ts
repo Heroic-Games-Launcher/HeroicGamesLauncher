@@ -1172,8 +1172,10 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
 
       // Disable Winemenubuilder to not mess with file associations
       const wmbDisableString = 'winemenubuilder.exe=d'
-      // If the user already set WINEDLLOVERRIDES, append to the end
-      const dllOverridesVar = gameSettings.enviromentOptions.find(
+      // If the user already set WINEDLLOVERRIDES, append to the end. A partial
+      // config (a preset that was just created, for example) may not carry the
+      // list at all, and that used to crash before the prefix existed.
+      const dllOverridesVar = (gameSettings.enviromentOptions ?? []).find(
         ({ key }) => key.toLowerCase() === 'winedlloverrides'
       )
       if (dllOverridesVar) {
