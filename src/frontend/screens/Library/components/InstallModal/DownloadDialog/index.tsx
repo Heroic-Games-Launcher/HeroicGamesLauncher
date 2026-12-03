@@ -418,6 +418,15 @@ export default function DownloadDialog({
           return
         }
 
+        if (isZoom && !gameInstallInfo) {
+          setZoomFilesError(
+            tr('zoom.collections.loadError', 'Could not load the files.')
+          )
+          setZoomFilesLoaded(true)
+          setGettingInstallInfo(false)
+          return
+        }
+
         if (noContent && !isZoom) {
           showDialogModal({
             showDialog: true,
@@ -535,10 +544,11 @@ export default function DownloadDialog({
         }
       } catch (error) {
         if (isZoom) {
+          console.error(error)
           setGettingInstallInfo(false)
           setZoomFilesLoaded(true)
           setZoomFilesError(
-            error instanceof Error ? error.message : String(error)
+            tr('zoom.collections.loadError', 'Could not load the files.')
           )
           return
         }
@@ -636,6 +646,7 @@ export default function DownloadDialog({
 
   const downloadSize = useMemo(() => {
     if (isZoom) {
+      if (zoomFilesError) return '—'
       if (!zoomFilesLoaded) return ''
       if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
       const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
@@ -684,11 +695,13 @@ export default function DownloadDialog({
     isZoom,
     zoomFiles,
     selectedZoomFiles,
-    zoomFilesLoaded
+    zoomFilesLoaded,
+    zoomFilesError
   ])
 
   const installSize = useMemo(() => {
     if (isZoom) {
+      if (zoomFilesError) return '—'
       if (!zoomFilesLoaded) return ''
       if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
       const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
@@ -729,7 +742,8 @@ export default function DownloadDialog({
     isZoom,
     zoomFiles,
     selectedZoomFiles,
-    zoomFilesLoaded
+    zoomFilesLoaded,
+    zoomFilesError
   ])
 
   const {
@@ -844,24 +858,26 @@ export default function DownloadDialog({
           `${t('game.getting-download-size', 'Geting download size')}...`
         )}
       </div>
-      <div className="InstallModal__size">
-        <FontAwesomeIcon
-          className={classNames('InstallModal__sizeIcon', {
-            'fa-spin-pulse': !downloadSize
-          })}
-          icon={downloadSize ? faHardDrive : faSpinner}
-        />
-        {downloadSize ? (
-          <>
-            <div className="InstallModal__sizeLabel">
-              {t('game.installSize', 'Install Size')}:
-            </div>
-            <div className="InstallModal__sizeValue">{installSize}</div>
-          </>
-        ) : (
-          `${t('game.getting-install-size', 'Geting install size')}...`
-        )}
-      </div>
+      {!isZoom && (
+        <div className="InstallModal__size">
+          <FontAwesomeIcon
+            className={classNames('InstallModal__sizeIcon', {
+              'fa-spin-pulse': !downloadSize
+            })}
+            icon={downloadSize ? faHardDrive : faSpinner}
+          />
+          {downloadSize ? (
+            <>
+              <div className="InstallModal__sizeLabel">
+                {t('game.installSize', 'Install Size')}:
+              </div>
+              <div className="InstallModal__sizeValue">{installSize}</div>
+            </>
+          ) : (
+            `${t('game.getting-install-size', 'Geting install size')}...`
+          )}
+        </div>
+      )}
       {previousProgress.folder === installPath && (
         <div className="InstallModal__size">
           <FontAwesomeIcon

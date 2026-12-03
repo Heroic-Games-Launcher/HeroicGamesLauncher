@@ -113,18 +113,6 @@
 .ZoomCollections {
   margin-block: var(--space-md) 0;
 
-  &__title {
-    margin: 0 0 var(--space-xs);
-    font-size: 1em;
-    font-weight: 600;
-  }
-
-  &__description {
-    margin: 0 0 var(--space-sm);
-    color: var(--text-secondary);
-    font-size: 0.9em;
-  }
-
   &__group {
     margin: 0;
     padding: 0;
