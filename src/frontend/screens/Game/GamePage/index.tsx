@@ -434,18 +434,21 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
   const handleResetHeroic = () => {
     showDialogModal({
-      title: tGlobal('settings.advanced.title.resetHeroic', 'Reset Heroic'),
+      title: tGlobal(
+        'translation:settings.advanced.title.resetHeroic',
+        'Reset Heroic'
+      ),
       message: tGlobal(
-        'error.reset-heroic.message',
+        'translation:error.reset-heroic.message',
         "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
       ),
       buttons: [
         {
-          text: tGlobal('box.yes'),
+          text: tGlobal('translation:box.yes'),
           variant: 'dangerSubtle',
           onClick: window.api.resetHeroic
         },
-        { text: tGlobal('box.no') }
+        { text: tGlobal('translation:box.no') }
       ]
     })
   }
@@ -480,28 +483,34 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const installInfoGameTitle =
       gameInfo.overrides?.title ||
       gameInfo.title ||
-      tGlobal('error.unknown-game', 'Unknown game')
+      tGlobal('translation:error.unknown-game', 'Unknown game')
     const installInfoStore = gameInfo.runner
       ? getStoreName(
           gameInfo.runner,
-          tGlobal('error.unknown-store', 'Unknown store')
+          tGlobal('translation:error.unknown-store', 'Unknown store')
         )
-      : tGlobal('error.unknown-store', 'Unknown store')
+      : tGlobal('translation:error.unknown-store', 'Unknown store')
     const installInfoRunner =
-      gameInfo.runner || tGlobal('error.unknown-runner', 'Unknown')
+      gameInfo.runner || tGlobal('translation:error.unknown-runner', 'Unknown')
     const gameRoute = `${location.pathname}${location.search}${location.hash}`
     const showInstallInfoError = installInfoUnavailable && !is_installed
 
     const installInfoMenuBefore: AppErrorMenuAction[] = [
       {
         id: 'refresh-library',
-        label: tGlobal('generic.library.refresh', 'Refresh library'),
+        label: tGlobal(
+          'translation:generic.library.refresh',
+          'Refresh library'
+        ),
         icon: RefreshCw,
         onSelect: handleRefreshLibrary
       },
       {
         id: 'clear-cache',
-        label: tGlobal('settings.clear-cache', 'Clear Heroic cache'),
+        label: tGlobal(
+          'translation:settings.clear-cache',
+          'Clear Heroic cache'
+        ),
         icon: Brush,
         onSelect: handleClearCache
       }
@@ -510,14 +519,14 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const installInfoMenuAfter: AppErrorMenuAction[] = [
       {
         id: 'back-to-library',
-        label: tGlobal('error.back-to-library', 'Back to library'),
+        label: tGlobal('translation:error.back-to-library', 'Back to library'),
         icon: ArrowLeft,
         mirror: true,
         onSelect: () => navigate(backRoute)
       },
       {
         id: 'reset-heroic',
-        label: tGlobal('settings.reset-heroic', 'Reset Heroic'),
+        label: tGlobal('translation:settings.reset-heroic', 'Reset Heroic'),
         icon: Trash2,
         onSelect: handleResetHeroic,
         separated: true,
@@ -687,11 +696,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
                         <AppErrorPanel
                           variant="inline"
                           title={tGlobal(
-                            'error.install-info.title',
+                            'translation:error.install-info.title',
                             'Install info unavailable'
                           )}
                           subtitle={tGlobal(
-                            'error.install-info.description',
+                            'translation:error.install-info.description',
                             "Heroic couldn't load the install information for {{game}} from {{store}}.",
                             {
                               game: installInfoGameTitle,
@@ -702,21 +711,30 @@ export default React.memo(function GamePage(): JSX.Element | null {
                           route={gameRoute}
                           context={[
                             {
-                              label: tGlobal('error.context.game', 'Game'),
+                              label: tGlobal(
+                                'translation:error.context.game',
+                                'Game'
+                              ),
                               value: installInfoGameTitle
                             },
                             {
-                              label: tGlobal('error.context.store', 'Store'),
+                              label: tGlobal(
+                                'translation:error.context.store',
+                                'Store'
+                              ),
                               value: installInfoStore
                             },
                             {
-                              label: tGlobal('error.context.runner', 'Runner'),
+                              label: tGlobal(
+                                'translation:error.context.runner',
+                                'Runner'
+                              ),
                               value: installInfoRunner
                             }
                           ]}
                           primaryAction={{
                             label: tGlobal(
-                              'error.install-info.try-again',
+                              'translation:error.install-info.try-again',
                               'Try again'
                             ),
                             icon: RefreshCw,

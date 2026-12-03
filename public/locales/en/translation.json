@@ -596,20 +596,20 @@
             "title": "Something went wrong"
         },
         "context": {
+            "error": "Error",
             "game": "Game",
-            "store": "Store",
             "runner": "Runner",
-            "error": "Error"
+            "store": "Store"
         },
         "copy-failed": "Could not copy. Try again, or open the log folder.",
         "copy-report": "Copy error report",
         "download-report": "Download error report",
         "install-info": {
-            "title": "Install info unavailable",
             "description": "Heroic couldn't load the install information for {{game}} from {{store}}.",
+            "still-unavailable": "Still unavailable. Try Refresh library or Clear cache from More.",
+            "title": "Install info unavailable",
             "try-again": "Try again",
-            "trying-again": "Trying again…",
-            "still-unavailable": "Still unavailable. Try Refresh library or Clear cache from More."
+            "trying-again": "Trying again…"
         },
         "more-actions": "More actions",
         "open-log-folder": "Open log folder",
@@ -631,11 +631,11 @@
         "retry-page": "Try this page again",
         "show-full-message": "Show full message",
         "technical-details": "Technical details",
-        "version-caption": "Heroic {{version}}",
         "unknown-error": "Unknown error",
         "unknown-game": "Unknown game",
         "unknown-runner": "Unknown runner",
-        "unknown-store": "Unknown store"
+        "unknown-store": "Unknown store",
+        "version-caption": "Heroic {{version}}"
     },
     "externalLink": {
         "dontAskAgain": "Don't ask again",
