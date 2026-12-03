@@ -18,7 +18,13 @@ import {
   SpawnOptions,
   spawnSync
 } from 'child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'graceful-fs'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync
+} from 'graceful-fs'
 import { promisify } from 'util'
 import i18next, { t } from 'i18next'
 
@@ -1164,9 +1170,21 @@ export async function moveOnUnix(
   const destination = join(newInstallPath, basename(install_path))
 
   // Copying a folder into itself, or into one of its own subfolders, ends with
-  // rsync reporting success and the cleanup deleting the game (#6031).
-  const resolvedInstall = resolve(install_path)
-  const resolvedDestination = resolve(destination)
+  // rsync reporting success and the cleanup deleting the game (#6031). The
+  // comparison follows symlinks, because the same folder can be named twice on
+  // systems where /home is a symlink (Fedora Atomic, Bazzite).
+  let resolvedInstall: string
+  let resolvedDestination: string
+  try {
+    resolvedInstall = realpathSync(install_path)
+    resolvedDestination = join(
+      realpathSync(dirname(destination)),
+      basename(destination)
+    )
+  } catch {
+    resolvedInstall = resolve(install_path)
+    resolvedDestination = resolve(destination)
+  }
   if (resolvedDestination === resolvedInstall) {
     return {
       status: 'error',
