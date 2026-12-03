@@ -1,4 +1,4 @@
-export interface ThumbnailCandidate {
+interface ThumbnailCandidate {
   src: string
   thumbnail?: string
 }

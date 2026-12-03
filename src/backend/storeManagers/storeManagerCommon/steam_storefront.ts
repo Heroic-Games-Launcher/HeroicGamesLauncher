@@ -25,9 +25,7 @@ const screenshotsCache = new CacheStore<GameScreenshot[]>(
   60 * 24 * 30
 )
 
-export async function findSteamAppId(
-  title: string
-): Promise<number | undefined> {
+async function findSteamAppId(title: string): Promise<number | undefined> {
   try {
     const { data } = await axiosClient.get<StoreSearchResponse>(
       STORE_SEARCH_URL,
@@ -51,7 +49,7 @@ export async function findSteamAppId(
   }
 }
 
-export async function getSteamStoreScreenshots(
+async function getSteamStoreScreenshots(
   appId: number
 ): Promise<GameScreenshot[]> {
   try {

@@ -8,7 +8,7 @@ const BASE_URL = 'https://backend.metacritic.com'
 // mcoTypeId=13 is Metacritic's id for games.
 const GAMES_TYPE_ID = 13
 
-export type MetacriticSearchItem = {
+type MetacriticSearchItem = {
   title?: string
   slug?: string
   criticScoreSummary?: { score?: number | null }

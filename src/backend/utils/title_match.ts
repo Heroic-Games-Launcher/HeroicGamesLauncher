@@ -1,4 +1,4 @@
-export interface TitleCandidate {
+interface TitleCandidate {
   name: string
 }
 

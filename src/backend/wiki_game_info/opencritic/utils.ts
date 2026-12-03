@@ -12,7 +12,7 @@ const SITEMAP_URLS = [1, 2, 3, 4, 5].map(
 const EMPTY_SCORE: GameScoreInfo = { score: '', urlid: '' }
 
 /** slug -> game id, built from the public sitemaps. */
-export type OpenCriticIndex = Record<string, number>
+type OpenCriticIndex = Record<string, number>
 
 const indexCache = new CacheStore<OpenCriticIndex>(
   'opencritic_index',
