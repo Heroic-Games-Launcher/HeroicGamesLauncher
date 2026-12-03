@@ -1245,13 +1245,21 @@ export async function moveOnUnix(
     // The copy leaves the source untouched, so a failure can return here with
     // the game still installed and playable. Only a zero exit code with a
     // destination on disk may reach the rm below.
-    if (code !== 0 || !existsSync(destination)) {
-      const reason = stderr || `rsync exited with ${code ?? 'a signal'}`
+    if (code !== 0) {
+      const reason = (
+        stderr || `rsync exited with ${code ?? 'a signal'}`
+      ).trim()
       logError([`Error moving ${title}`, reason], LogPrefix.Backend)
       return {
         status: 'error',
         error: `${reason}. A partial copy may be in ${destination}`
       }
+    }
+
+    if (!existsSync(destination)) {
+      const reason = `rsync finished but ${destination} is missing`
+      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+      return { status: 'error', error: reason }
     }
 
     logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
