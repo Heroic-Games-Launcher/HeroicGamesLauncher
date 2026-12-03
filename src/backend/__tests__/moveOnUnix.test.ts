@@ -60,6 +60,7 @@ describe('moveOnUnix', () => {
 
     expect(result.status).toBe('error')
     expect(spawnCalls().some(([command]) => command === 'rm')).toBe(false)
+    expect(spawnCalls().some(([command]) => command === 'rsync')).toBe(false)
   })
 
   it('refuses the same folder reached through a symlink', async () => {
@@ -81,6 +82,7 @@ describe('moveOnUnix', () => {
 
     expect(result.status).toBe('error')
     expect(spawnCalls().some(([command]) => command === 'rm')).toBe(false)
+    expect(spawnCalls().some(([command]) => command === 'rsync')).toBe(false)
   })
 
   it('does not delete the install when the copy fails', async () => {
