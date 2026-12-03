@@ -5,7 +5,17 @@ import {
 } from './constants'
 import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { AppleGamingWikiInfo } from 'common/types'
-import { axiosClient } from 'backend/utils'
+import { agwGet } from 'backend/wiki_game_info/pcgamingwiki/client'
+
+type AppleGamingWikiSearchResponse = {
+  query: { search: Array<{ pageid: string }> }
+}
+
+type AppleGamingWikiParseResponse = {
+  parse: { wikitext?: { '*'?: string } }
+}
+
+const APPLE_GAMING_WIKI_API = 'https://www.applegamingwiki.com/w/api.php'
 
 export async function getInfoFromAppleGamingWiki(
   title: string
@@ -42,8 +52,8 @@ export async function getInfoFromAppleGamingWiki(
 }
 
 async function getPageID(title: string): Promise<string> {
-  const { data } = await axiosClient.get(
-    `https://www.applegamingwiki.com/w/api.php?action=query&list=search&srsearch=${title.replaceAll(
+  const { data } = await agwGet<AppleGamingWikiSearchResponse>(
+    `${APPLE_GAMING_WIKI_API}?action=query&list=search&srsearch=${title.replaceAll(
       ' ',
       '%20'
     )}&format=json`
@@ -53,8 +63,8 @@ async function getPageID(title: string): Promise<string> {
 }
 
 async function getWikiText(id: string): Promise<string | null> {
-  const { data } = await axiosClient.get(
-    `https://www.applegamingwiki.com/w/api.php?action=parse&format=json&pageid=${id}&redirects=true&prop=wikitext`
+  const { data } = await agwGet<AppleGamingWikiParseResponse>(
+    `${APPLE_GAMING_WIKI_API}?action=parse&format=json&pageid=${id}&redirects=true&prop=wikitext`
   )
 
   if (!data.parse.wikitext || !data.parse.wikitext['*']) {
