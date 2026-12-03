@@ -9,13 +9,14 @@ describe('getMissingInstallInfoAction', () => {
     expect(getMissingInstallInfoAction('steam')).toBe('ignore')
   })
 
-  it('marks gog as having no install info instead of an error', () => {
-    expect(getMissingInstallInfoAction('gog')).toBe('install-info-unavailable')
-  })
-
-  it('keeps zoom on the not-installable path for now', () => {
-    expect(getMissingInstallInfoAction('zoom')).toBe('not-installable')
-  })
+  it.each(['gog', 'zoom'] as const)(
+    'marks %s as having no install info instead of an error',
+    (runner) => {
+      expect(getMissingInstallInfoAction(runner)).toBe(
+        'install-info-unavailable'
+      )
+    }
+  )
 
   it.each(['legendary', 'nile', 'sideload', 'itchio'] as const)(
     'keeps the generic error for %s',

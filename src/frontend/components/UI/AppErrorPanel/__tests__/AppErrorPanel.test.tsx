@@ -137,6 +137,21 @@ describe('AppErrorPanel inline', () => {
     expect(screen.getAllByText('Unknown error').length).toBeGreaterThan(0)
   })
 
+  it('renders the Zoom case with its store and runner', () => {
+    renderPanel({
+      context: [
+        { label: 'Game', value: 'Doom + Doom II' },
+        { label: 'Store', value: 'Zoom Platform' },
+        { label: 'Runner', value: 'zoom' },
+        { label: 'Error', value: 'Zoom Platform is disabled' }
+      ]
+    })
+
+    expect(screen.getByText('Zoom Platform')).toBeTruthy()
+    expect(screen.getByText('zoom')).toBeTruthy()
+    expect(screen.getByText('Zoom Platform is disabled')).toBeTruthy()
+  })
+
   it('calls Try again from the primary action', () => {
     const { onRetry } = renderPanel()
 

@@ -300,14 +300,6 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   return
                 }
 
-                if (action === 'not-installable') {
-                  window.api.logError(
-                    `Zoom install info unavailable for ${appName}`
-                  )
-                  setNotInstallable(true)
-                  return
-                }
-
                 if (action === 'install-info-unavailable') {
                   window.api.logError(
                     `Install info unavailable for ${appName} (${runner})`
@@ -338,12 +330,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
               window.api.logError(`${`${error}`}`)
               // Keep Steam page usable
               if (runner === 'steam') return
-              const action = getMissingInstallInfoAction(runner)
-              if (action === 'not-installable') {
-                setNotInstallable(true)
-                return
-              }
-              if (action === 'install-info-unavailable') {
+              if (
+                getMissingInstallInfoAction(runner) ===
+                'install-info-unavailable'
+              ) {
                 setInstallInfoError(`${error}`)
                 setInstallInfoUnavailable(true)
                 return

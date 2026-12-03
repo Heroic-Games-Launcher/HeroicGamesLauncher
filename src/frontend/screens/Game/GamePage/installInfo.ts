@@ -1,16 +1,13 @@
 import { InstallInfo, Runner } from 'common/types'
 
-type MissingInstallInfoAction =
-  | 'ignore'
-  | 'install-info-unavailable'
-  | 'not-installable'
-  | 'error'
+type MissingInstallInfoAction = 'ignore' | 'install-info-unavailable' | 'error'
 
 /**
  * What the game page should do when the install info lookup returned nothing.
  * Steam can fail that lookup while logged out and the page must stay usable;
- * GOG can legitimately have no install info (invalid cache), so it gets the
- * inline panel. Zoom still uses the not-installable state for now.
+ * GOG and Zoom can legitimately have no install info (invalid cache, feature
+ * off, or no installer files for the platform), so they get the inline panel
+ * instead of the generic error screen.
  */
 export function getMissingInstallInfoAction(
   runner: Runner
@@ -19,12 +16,8 @@ export function getMissingInstallInfoAction(
     return 'ignore'
   }
 
-  if (runner === 'gog') {
+  if (runner === 'gog' || runner === 'zoom') {
     return 'install-info-unavailable'
-  }
-
-  if (runner === 'zoom') {
-    return 'not-installable'
   }
 
   return 'error'
