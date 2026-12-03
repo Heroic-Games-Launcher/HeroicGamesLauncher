@@ -1,14 +1,16 @@
-import { MouseEvent, useContext } from 'react'
+import { MouseEvent, useContext, useState } from 'react'
 import { AntiCheatInfo } from 'common/types'
 import { createNewWindow } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import './index.scss'
 import Alert from '../Alert'
+import Button from '../Button'
 import DetailList from '../DetailList'
 
 type Props = {
   anticheatInfo: AntiCheatInfo | null
+  compact?: boolean
 }
 
 const awacyUrl = 'https://areweanticheatyet.com/'
@@ -21,9 +23,10 @@ const VARIANTS = {
   Denied: 'error'
 } as const
 
-export default function Anticheat({ anticheatInfo }: Props) {
+export default function Anticheat({ anticheatInfo, compact = false }: Props) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
+  const [expanded, setExpanded] = useState(!compact)
 
   if (!anticheatInfo) {
     return null
@@ -84,12 +87,8 @@ export default function Anticheat({ anticheatInfo }: Props) {
     })
   }
 
-  return (
-    <Alert
-      className="anticheatInfo"
-      title={t('anticheat.title', 'This game includes anticheat software')}
-      variant={variant}
-    >
+  const body = (
+    <>
       {mayNotWork && (
         <p className="anticheatInfo__note">
           {t(
@@ -99,6 +98,46 @@ export default function Anticheat({ anticheatInfo }: Props) {
         </p>
       )}
       <DetailList layout="inline" items={items} />
+    </>
+  )
+
+  if (compact) {
+    return (
+      <Alert
+        className="anticheatInfo anticheatInfo--compact"
+        title={t('anticheat.title', 'This game includes anticheat software')}
+        variant={variant}
+      >
+        {mayNotWork && (
+          <span className="anticheatInfo__summary">
+            {t(
+              'anticheat.multiplayer_may_not_work',
+              'Multiplayer features may not work due to denied or broken anticheat support.'
+            )}
+          </span>
+        )}
+        <Button
+          variant="link"
+          className="anticheatInfo__detailsToggle"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {expanded
+            ? t('install.anticheat.hideDetails', 'Hide details')
+            : t('install.anticheat.details', 'Details')}
+        </Button>
+        {expanded && <div className="anticheatInfo__details">{body}</div>}
+      </Alert>
+    )
+  }
+
+  return (
+    <Alert
+      className="anticheatInfo"
+      title={t('anticheat.title', 'This game includes anticheat software')}
+      variant={variant}
+    >
+      {body}
     </Alert>
   )
 }

@@ -238,3 +238,42 @@
     }
   }
 }
+
+.InstallModal__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.InstallModal__tabs {
+  flex: 0 0 auto;
+  margin-bottom: var(--space-md);
+}
+
+.InstallModal__panelArea {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: var(--space-md);
+}
+
+.InstallModal__dlcMaster {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-background);
+  padding-block: var(--space-xs);
+}
+
+.InstallModal__dlcsList {
+  margin-inline-start: 24px;
+  padding-inline-start: var(--space-sm);
+  border-inline-start: 1px solid var(--panel-divider);
+  max-width: none;
+}
+
+.InstallModal__dlcsList .ToggleSwitch {
+  padding-block: var(--space-2xs);
+}

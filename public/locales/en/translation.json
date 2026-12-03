@@ -1988,5 +1988,15 @@
             "selectOne": "Select at least one game file to continue.",
             "title": "Select files to install"
         }
+    },
+    "install": {
+        "anticheat": {
+            "details": "Details",
+            "hideDetails": "Hide details"
+        },
+        "dlc": {
+            "title": "Select to install",
+            "selectAllDescription": "Select every DLC available for this game."
+        }
     }
 }

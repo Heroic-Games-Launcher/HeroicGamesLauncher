@@ -250,7 +250,17 @@
         "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
         "steam-path": "Install Path (Steam library)",
         "wineprefix": "WinePrefix",
-        "wineversion": "Wine version"
+        "wineversion": "Wine version",
+        "tabs": {
+            "ariaLabel": "Install sections",
+            "components": "Components",
+            "dlcs": "DLCs",
+            "installation": "Installation",
+            "wine": "Wine"
+        },
+        "components": {
+            "required": "Required"
+        }
     },
     "itchio": {
         "catalog": {

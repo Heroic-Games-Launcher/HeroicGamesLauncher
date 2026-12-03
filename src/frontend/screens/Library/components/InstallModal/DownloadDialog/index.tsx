@@ -26,7 +26,14 @@ import {
   shouldShowZoomCollections,
   ZoomFileGroups
 } from 'common/zoomFiles'
-import { PathSelectionBox, ToggleSwitch } from 'frontend/components/UI'
+import {
+  PathSelectionBox,
+  SettingsCard,
+  TabPanel,
+  Tabs,
+  ToggleSwitch
+} from 'frontend/components/UI'
+import type { TabItem } from 'frontend/components/UI/Tabs'
 import Anticheat from 'frontend/components/UI/Anticheat'
 import {
   ModalHeader,
@@ -49,6 +56,7 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState
 } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
@@ -62,6 +70,7 @@ import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
 import BranchSelector from './BranchSelector'
 import ZoomCollections from './ZoomCollections'
+import { getVisibleInstallTabs, InstallTab } from './installTabs'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Props {
@@ -75,7 +84,8 @@ interface Props {
   crossoverBottle: string
   wineVersion: WineInstallation | undefined
   wineSelectionValid: boolean
-  children: React.ReactNode
+  platformSelection: React.ReactNode
+  wineSelector?: React.ReactNode
   gameInfo: GameInfo
 }
 
@@ -115,7 +125,8 @@ export default function DownloadDialog({
   winePrefix,
   wineVersion,
   wineSelectionValid,
-  children,
+  platformSelection,
+  wineSelector,
   gameInfo,
   crossoverBottle
 }: Props) {
@@ -186,6 +197,9 @@ export default function DownloadDialog({
         : [...current, fileId]
     )
   }, [])
+
+  const [activeTab, setActiveTab] = useState<InstallTab>('installation')
+  const panelAreaRef = useRef<HTMLDivElement>(null)
 
   const installFolder = gameStatus?.folder || installPath
 
@@ -594,10 +608,6 @@ export default function DownloadDialog({
     getSpace()
   }, [installPath, diskSize])
 
-  const haveDLCs =
-    gameInstallInfo &&
-    'game' in gameInstallInfo &&
-    gameInstallInfo?.game?.owned_dlc?.length > 0
   const DLCList: Array<GOGDLCInfo | LegendaryDLCInfo> =
     (gameInstallInfo &&
       'game' in gameInstallInfo &&
@@ -707,12 +717,233 @@ export default function DownloadDialog({
       validFlatpakPath &&
       wineSelectionValid
 
-  const showDlcSelector =
-    ['legendary', 'gog'].includes(runner) && DLCList && DLCList?.length > 0
+  const hasDlcs = DLCList.length > 0
+  const hasWine = Boolean(wineSelector)
+
+  const installTabs = getVisibleInstallTabs({
+    hasComponents: haveSDL,
+    hasDlcs,
+    hasWine
+  })
+
+  useEffect(() => {
+    if (!installTabs.includes(activeTab)) {
+      setActiveTab('installation')
+    }
+  }, [activeTab, installTabs])
+
+  const changeTab = (value: InstallTab) => {
+    setActiveTab(value)
+    panelAreaRef.current?.scrollTo({ top: 0 })
+  }
+
+  const tabItems: Array<TabItem<InstallTab>> = installTabs.map((value) => ({
+    value,
+    label: t(`install.tabs.${value}`, value)
+  }))
+
+  const sizeChips = (
+    <>
+      <div className="InstallModal__size">
+        <FontAwesomeIcon
+          className={classNames('InstallModal__sizeIcon', {
+            'fa-spin-pulse': !downloadSize
+          })}
+          icon={downloadSize ? faDownload : faSpinner}
+        />
+        {downloadSize ? (
+          <>
+            <div className="InstallModal__sizeLabel">
+              {t('game.downloadSize', 'Download Size')}:
+            </div>
+            <div className="InstallModal__sizeValue">{downloadSize}</div>
+          </>
+        ) : (
+          `${t('game.getting-download-size', 'Geting download size')}...`
+        )}
+      </div>
+      <div className="InstallModal__size">
+        <FontAwesomeIcon
+          className={classNames('InstallModal__sizeIcon', {
+            'fa-spin-pulse': !downloadSize
+          })}
+          icon={downloadSize ? faHardDrive : faSpinner}
+        />
+        {downloadSize ? (
+          <>
+            <div className="InstallModal__sizeLabel">
+              {t('game.installSize', 'Install Size')}:
+            </div>
+            <div className="InstallModal__sizeValue">{installSize}</div>
+          </>
+        ) : (
+          `${t('game.getting-install-size', 'Geting install size')}...`
+        )}
+      </div>
+      {previousProgress.folder === installPath && (
+        <div className="InstallModal__size">
+          <FontAwesomeIcon
+            className="InstallModal__sizeIcon"
+            icon={faSpinner}
+          />
+          <div className="InstallModal__sizeLabel">
+            {t('status.totalDownloaded', 'Total Downloaded')}:
+          </div>
+          <div className="InstallModal__sizeValue">
+            {getProgress(previousProgress)}%
+          </div>
+        </div>
+      )}
+    </>
+  )
+
+  const installationContent = (
+    <>
+      {platformSelection}
+      {installLanguages && installLanguages?.length > 1 && (
+        <GameLanguageSelector
+          installPlatform={platformToInstall}
+          installLanguage={installLanguage}
+          setInstallLanguage={setInstallLanguage}
+          installLanguages={installLanguages}
+          languageLocales={languageLocales}
+        />
+      )}
+
+      {isSteam ? (
+        <SteamLibrarySelector
+          libraries={steamLibraries}
+          selectedPath={installPath}
+          onChange={setInstallPath}
+        />
+      ) : (
+        <PathSelectionBox
+          type="directory"
+          onPathChange={setInstallPath}
+          path={installPath}
+          placeholder={getDefaultInstallPath()}
+          pathDialogTitle={t('install.path')}
+          pathDialogDefaultPath={getDefaultInstallPath()}
+          htmlId="setinstallpath"
+          label={t('install.path', 'Select Install Path')}
+          noDeleteButton
+          afterInput={
+            downloadSize ? (
+              <span className="smallInputInfo">
+                {validPath && validFlatpakPath && (
+                  <>
+                    <span>
+                      {`${t('install.disk-space-left', 'Space Available')}: `}
+                    </span>
+                    <span>
+                      <strong>{`${message}`}</strong>
+                    </span>
+                    {!notEnoughDiskSpace && (
+                      <>
+                        <span>
+                          {` - ${t(
+                            'install.space-after-install',
+                            'After Install'
+                          )}: `}
+                        </span>
+                        <span>
+                          <strong>{`${spaceLeftAfter}`}</strong>
+                        </span>
+                      </>
+                    )}
+                  </>
+                )}
+                {!validPath && (
+                  <span className="warning">
+                    {`${t(
+                      'install.path-not-writtable',
+                      'Warning: path might not be writable.'
+                    )}`}
+                  </span>
+                )}
+                {validPath && !validFlatpakPath && (
+                  <span className="error">
+                    {`${t(
+                      'install.flatpak-path-not-writtable',
+                      'Error: Sandbox access not granted to this path, data loss will occur.'
+                    )}`}
+                  </span>
+                )}
+                {validPath && notEnoughDiskSpace && (
+                  <span className="warning">
+                    {` (${t(
+                      'install.not-enough-disk-space',
+                      'Not enough disk space'
+                    )})`}
+                  </span>
+                )}
+              </span>
+            ) : null
+          }
+        />
+      )}
+
+      {platformToInstall !== 'linux' && branches.length > 1 && (
+        <div>
+          <BranchSelector
+            appName={gameInfo.app_name}
+            branches={branches}
+            branch={branch}
+            setBranch={setBranch}
+            savedBranchPassword={savedBranchPassword}
+            onPasswordChange={(newPasswd) => setSavedBranchPassword(newPasswd)}
+          />
+        </div>
+      )}
+
+      {platformToInstall !== 'linux' && !!gameBuilds.length && (
+        <div>
+          <BuildSelector
+            gameBuilds={gameBuilds}
+            selectedBuild={selectedBuild}
+            setSelectedBuild={setSelectedBuild}
+          />
+        </div>
+      )}
+
+      {isZoom && shouldShowZoomCollections(zoomFiles) && (
+        <ZoomCollections
+          files={zoomFiles}
+          selectedIds={selectedZoomFiles}
+          onToggle={handleZoomFileToggle}
+          canChangePlatform={availablePlatforms.length > 1}
+          onChangePlatform={focusPlatformPicker}
+          onBack={backdropClick}
+        />
+      )}
+    </>
+  )
+
+  const componentsContent = (
+    <SettingsCard title={t('sdl.title', 'Select components to Install')}>
+      {sdls.map((sdl: SelectiveDownload, idx: number) => (
+        <ToggleSwitch
+          key={sdl.name}
+          htmlId={`sdls-${idx}`}
+          title={
+            sdl.required
+              ? `${sdl.name} (${t('install.components.required', 'Required')})`
+              : sdl.name
+          }
+          description={sdl.description}
+          value={!!sdl.required || !!selectedSdls[getUniqueKey(sdl)]}
+          disabled={sdl.required}
+          handleChange={(e) => handleSdl(sdl, e.target.checked)}
+        />
+      ))}
+    </SettingsCard>
+  )
 
   return (
     <>
-      <ModalHeader>
+      <ModalHeader
+        meta={<div className="InstallModal__sizes">{sizeChips}</div>}
+      >
         {title ? title : '...'}
         {availablePlatforms.map((p) => (
           <FontAwesomeIcon
@@ -722,209 +953,54 @@ export default function DownloadDialog({
           />
         ))}
       </ModalHeader>
-      <Anticheat anticheatInfo={anticheatInfo} />
-      <ModalContent>
-        <div className="InstallModal__sizes">
-          <div className="InstallModal__size">
-            <FontAwesomeIcon
-              className={classNames('InstallModal__sizeIcon', {
-                'fa-spin-pulse': !downloadSize
-              })}
-              icon={downloadSize ? faDownload : faSpinner}
-            />
-            {downloadSize ? (
-              <>
-                <div className="InstallModal__sizeLabel">
-                  {t('game.downloadSize', 'Download Size')}:
-                </div>
-                <div className="InstallModal__sizeValue">{downloadSize}</div>
-              </>
-            ) : (
-              `${t('game.getting-download-size', 'Geting download size')}...`
-            )}
-          </div>
-          <div className="InstallModal__size">
-            <FontAwesomeIcon
-              className={classNames('InstallModal__sizeIcon', {
-                'fa-spin-pulse': !downloadSize
-              })}
-              icon={downloadSize ? faHardDrive : faSpinner}
-            />
-            {downloadSize ? (
-              <>
-                <div className="InstallModal__sizeLabel">
-                  {t('game.installSize', 'Install Size')}:
-                </div>
-                <div className="InstallModal__sizeValue">{installSize}</div>
-              </>
-            ) : (
-              `${t('game.getting-install-size', 'Geting install size')}...`
-            )}
-          </div>
-          {previousProgress.folder === installPath && (
-            <div className="InstallModal__size">
-              <FontAwesomeIcon
-                className="InstallModal__sizeIcon"
-                icon={faSpinner}
+      <Anticheat anticheatInfo={anticheatInfo} compact />
+      <ModalContent className="InstallModal__content">
+        {installTabs.length > 1 && (
+          <Tabs
+            items={tabItems}
+            value={activeTab}
+            onChange={changeTab}
+            aria-label={t('install.tabs.ariaLabel', 'Install sections')}
+            idPrefix="install-tab"
+            className="InstallModal__tabs"
+          />
+        )}
+        <div className="InstallModal__panelArea" ref={panelAreaRef}>
+          {installTabs.length > 1 ? (
+            <TabPanel
+              value={activeTab}
+              idPrefix="install-tab"
+              index="installation"
+            >
+              {installationContent}
+            </TabPanel>
+          ) : (
+            installationContent
+          )}
+          {haveSDL && (
+            <TabPanel
+              value={activeTab}
+              idPrefix="install-tab"
+              index="components"
+            >
+              {componentsContent}
+            </TabPanel>
+          )}
+          {hasDlcs && (
+            <TabPanel value={activeTab} idPrefix="install-tab" index="dlcs">
+              <DLCDownloadListing
+                DLCList={DLCList}
+                dlcsToInstall={dlcsToInstall}
+                setDlcsToInstall={setDlcsToInstall}
               />
-              <div className="InstallModal__sizeLabel">
-                {t('status.totalDownloaded', 'Total Downloaded')}:
-              </div>
-              <div className="InstallModal__sizeValue">
-                {getProgress(previousProgress)}%
-              </div>
-            </div>
+            </TabPanel>
+          )}
+          {hasWine && (
+            <TabPanel value={activeTab} idPrefix="install-tab" index="wine">
+              {wineSelector}
+            </TabPanel>
           )}
         </div>
-        {installLanguages && installLanguages?.length > 1 && (
-          <GameLanguageSelector
-            installPlatform={platformToInstall}
-            installLanguage={installLanguage}
-            setInstallLanguage={setInstallLanguage}
-            installLanguages={installLanguages}
-            languageLocales={languageLocales}
-          />
-        )}
-
-        {isSteam ? (
-          <SteamLibrarySelector
-            libraries={steamLibraries}
-            selectedPath={installPath}
-            onChange={setInstallPath}
-          />
-        ) : (
-          <PathSelectionBox
-            type="directory"
-            onPathChange={setInstallPath}
-            path={installPath}
-            placeholder={getDefaultInstallPath()}
-            pathDialogTitle={t('install.path')}
-            pathDialogDefaultPath={getDefaultInstallPath()}
-            htmlId="setinstallpath"
-            label={t('install.path', 'Select Install Path')}
-            noDeleteButton
-            afterInput={
-              downloadSize ? (
-                <span className="smallInputInfo">
-                  {validPath && validFlatpakPath && (
-                    <>
-                      <span>
-                        {`${t('install.disk-space-left', 'Space Available')}: `}
-                      </span>
-                      <span>
-                        <strong>{`${message}`}</strong>
-                      </span>
-                      {!notEnoughDiskSpace && (
-                        <>
-                          <span>
-                            {` - ${t(
-                              'install.space-after-install',
-                              'After Install'
-                            )}: `}
-                          </span>
-                          <span>
-                            <strong>{`${spaceLeftAfter}`}</strong>
-                          </span>
-                        </>
-                      )}
-                    </>
-                  )}
-                  {!validPath && (
-                    <span className="warning">
-                      {`${t(
-                        'install.path-not-writtable',
-                        'Warning: path might not be writable.'
-                      )}`}
-                    </span>
-                  )}
-                  {validPath && !validFlatpakPath && (
-                    <span className="error">
-                      {`${t(
-                        'install.flatpak-path-not-writtable',
-                        'Error: Sandbox access not granted to this path, data loss will occur.'
-                      )}`}
-                    </span>
-                  )}
-                  {validPath && notEnoughDiskSpace && (
-                    <span className="warning">
-                      {` (${t(
-                        'install.not-enough-disk-space',
-                        'Not enough disk space'
-                      )})`}
-                    </span>
-                  )}
-                </span>
-              ) : null
-            }
-          />
-        )}
-
-        {platformToInstall !== 'linux' && branches.length > 1 && (
-          <div>
-            <BranchSelector
-              appName={gameInfo.app_name}
-              branches={branches}
-              branch={branch}
-              setBranch={setBranch}
-              savedBranchPassword={savedBranchPassword}
-              onPasswordChange={(newPasswd) =>
-                setSavedBranchPassword(newPasswd)
-              }
-            />
-          </div>
-        )}
-
-        {platformToInstall !== 'linux' && !!gameBuilds.length && (
-          <div>
-            <BuildSelector
-              gameBuilds={gameBuilds}
-              selectedBuild={selectedBuild}
-              setSelectedBuild={setSelectedBuild}
-            />
-          </div>
-        )}
-        {isZoom && shouldShowZoomCollections(zoomFiles) && (
-          <ZoomCollections
-            files={zoomFiles}
-            selectedIds={selectedZoomFiles}
-            onToggle={handleZoomFileToggle}
-            canChangePlatform={availablePlatforms.length > 1}
-            onChangePlatform={focusPlatformPicker}
-            onBack={backdropClick}
-          />
-        )}
-        {(haveDLCs || haveSDL) && (
-          <div className="InstallModal__sectionHeader">
-            {t('sdl.title', 'Select components to Install')}:
-          </div>
-        )}
-        {haveSDL && (
-          <div className="InstallModal__sdls">
-            {sdls.map((sdl: SelectiveDownload, idx: number) => (
-              <label
-                key={sdl.name}
-                className="InstallModal__toggle toggleWrapper"
-              >
-                <ToggleSwitch
-                  htmlId={`sdls-${idx}`}
-                  title={sdl.name}
-                  extraClass="InstallModal__toggle--sdl"
-                  value={!!sdl.required || !!selectedSdls[getUniqueKey(sdl)]}
-                  disabled={sdl.required}
-                  handleChange={(e) => handleSdl(sdl, e.target.checked)}
-                />
-              </label>
-            ))}
-          </div>
-        )}
-        {showDlcSelector && (
-          <DLCDownloadListing
-            DLCList={DLCList}
-            dlcsToInstall={dlcsToInstall}
-            setDlcsToInstall={setDlcsToInstall}
-          />
-        )}
-        {children}
       </ModalContent>
       <ModalFooter>
         <Button
