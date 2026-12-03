@@ -11,6 +11,7 @@ import {
   hasSwitchableTablist,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
+  rememberGamepadTabListForFocus,
   scrollTabPanelToTop
 } from '../settingsFocus'
 
@@ -138,6 +139,46 @@ describe('settingsFocus', () => {
     document.getElementById('inner-focus')?.focus()
 
     expect(getPreferredTabList()?.id).toBe('inner-list')
+  })
+
+  it('is a no-op when nothing has focused a tablist yet', () => {
+    expect(getPreferredTabList()).toBeNull()
+  })
+
+  it('keeps the last focused tablist after focus leaves it', () => {
+    const tab = document.querySelector<HTMLElement>('[role="tab"]')!
+    const list = document.querySelector<HTMLElement>('[role="tablist"]')!
+
+    rememberGamepadTabListForFocus(tab)
+
+    const outside = document.createElement('button')
+    document.body.append(outside)
+    outside.focus()
+
+    expect(getPreferredTabList()).toBe(list)
+
+    list.remove()
+    expect(getPreferredTabList()).toBeNull()
+  })
+
+  it('does not fall back when focus is in a non-opted tablist', () => {
+    document.body.innerHTML = `
+      <div role="tablist" data-gamepad-tabs="true" id="opted">
+        <button role="tab" aria-selected="true">Opted one</button>
+        <button role="tab">Opted two</button>
+      </div>
+      <div role="tablist" id="plain">
+        <button role="tab" aria-selected="true">Plain one</button>
+        <button role="tab">Plain two</button>
+      </div>
+    `
+
+    rememberGamepadTabListForFocus(
+      document.querySelector<HTMLElement>('#opted [role="tab"]')
+    )
+    document.querySelector<HTMLElement>('#plain [role="tab"]')?.focus()
+
+    expect(getPreferredTabList()).toBeNull()
   })
 
   it('does not consider a single-tab list switchable', () => {

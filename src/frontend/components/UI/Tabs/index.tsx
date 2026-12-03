@@ -9,6 +9,7 @@ import {
   GAMEPAD_TABLIST_EVENT,
   getPreferredTabList,
   getVisibleTabButtons,
+  rememberGamepadTabListForFocus,
   scrollTabPanelToTop
 } from 'frontend/helpers/settingsFocus'
 import './index.css'
@@ -106,6 +107,17 @@ export default function Tabs<T extends string>({
   useEffect(() => {
     if (!gamepadNavigation) return
 
+    const onFocusIn = (event: FocusEvent) => {
+      rememberGamepadTabListForFocus(event.target as HTMLElement)
+    }
+
+    document.addEventListener('focusin', onFocusIn, true)
+    return () => document.removeEventListener('focusin', onFocusIn, true)
+  }, [gamepadNavigation])
+
+  useEffect(() => {
+    if (!gamepadNavigation) return
+
     const onGamepadTab = (event: Event) => {
       const root = rootRef.current
       if (!root || getPreferredTabList() !== root) return
@@ -124,6 +136,7 @@ export default function Tabs<T extends string>({
         buttons[(current + direction + buttons.length) % buttons.length]
       if (!next) return
 
+      rememberGamepadTabListForFocus(root)
       next.click()
       requestAnimationFrame(() => {
         const panelId = next.getAttribute('aria-controls')

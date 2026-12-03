@@ -112,6 +112,7 @@ describe('Tabs gamepad navigation', () => {
       <Tabs items={items} value="one" onChange={onChange} gamepadNavigation />
     )
 
+    document.querySelector<HTMLElement>('[role="tab"]')?.focus()
     act(() => dispatchTab(1))
     expect(onChange).toHaveBeenLastCalledWith('two')
 
@@ -162,6 +163,7 @@ describe('Tabs gamepad navigation', () => {
       </div>
     `
 
+    document.querySelector<HTMLElement>('[role="tab"]')?.focus()
     render(<Tabs items={items} value="one" onChange={onChange} />)
 
     act(() => dispatchTab(1))

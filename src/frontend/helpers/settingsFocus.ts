@@ -150,52 +150,79 @@ export function getVisibleTabButtons(tablist: HTMLElement): HTMLElement[] {
 const isGamepadTabList = (list: HTMLElement) =>
   list.dataset.gamepadTabs === 'true'
 
+let lastGamepadTabList: HTMLElement | null = null
+
+const isValidGamepadTabList = (list: HTMLElement | null): list is HTMLElement =>
+  !!list &&
+  list.isConnected &&
+  isGamepadTabList(list) &&
+  list.getClientRects().length > 0 &&
+  getVisibleTabButtons(list).length > 1
+
+function getControllingTabList(panel: HTMLElement): HTMLElement | null {
+  if (!panel.id) return null
+
+  const pane = panel.closest<HTMLElement>(
+    '.settingsPane, .settingsDialogContent'
+  )
+  const controllingTabs = Array.from(
+    document.querySelectorAll<HTMLElement>('[role="tab"]')
+  ).filter((tab) => tab.getAttribute('aria-controls') === panel.id)
+
+  // The narrow settings sidebar and the inner GamesSettings tabs can share the
+  // same legacy ids. Prefer the tablist living in the panel's own pane.
+  const controllingTab =
+    controllingTabs.find((tab) => {
+      const list = tab.closest<HTMLElement>('[role="tablist"]')
+      return (
+        pane &&
+        list?.closest<HTMLElement>('.settingsPane, .settingsDialogContent') ===
+          pane
+      )
+    }) ?? controllingTabs[0]
+
+  return controllingTab?.closest<HTMLElement>('[role="tablist"]') ?? null
+}
+
+function resolveTabListForTarget(
+  target: HTMLElement | null
+): HTMLElement | null {
+  if (!target) return null
+
+  const focusedList = target.closest<HTMLElement>('[role="tablist"]')
+  if (focusedList) return focusedList
+
+  const panel = target.closest<HTMLElement>('[role="tabpanel"]')
+  return panel ? getControllingTabList(panel) : null
+}
+
+export function rememberGamepadTabListForFocus(target: HTMLElement | null) {
+  const list = resolveTabListForTarget(target)
+  if (isValidGamepadTabList(list)) {
+    lastGamepadTabList = list
+  }
+}
+
 export function getPreferredTabList(): HTMLElement | null {
   const active = document.activeElement as HTMLElement | null
+  const fromFocus = resolveTabListForTarget(active)
 
-  const focusedList = active?.closest<HTMLElement>('[role="tablist"]')
-  if (
-    focusedList &&
-    isGamepadTabList(focusedList) &&
-    getVisibleTabButtons(focusedList).length > 1
-  ) {
-    return focusedList
+  if (fromFocus) {
+    if (isValidGamepadTabList(fromFocus)) {
+      lastGamepadTabList = fromFocus
+      return fromFocus
+    }
+
+    // Focus is inside a tablist or panel that is not opted in, so it must not
+    // fall back to a different tablist elsewhere on the page.
+    return null
   }
 
-  const panel = active?.closest<HTMLElement>('[role="tabpanel"]')
-  if (panel?.id) {
-    const pane = panel.closest<HTMLElement>(
-      '.settingsPane, .settingsDialogContent'
-    )
-    const controllingTabs = Array.from(
-      document.querySelectorAll<HTMLElement>('[role="tab"]')
-    ).filter((tab) => tab.getAttribute('aria-controls') === panel.id)
+  // No focus in a tablist or panel: only the last one that had focus may
+  // respond. Without history (or if it disappeared) this is a no-op.
+  if (isValidGamepadTabList(lastGamepadTabList)) return lastGamepadTabList
 
-    // The narrow settings sidebar and the inner GamesSettings tabs can share
-    // the same legacy ids. Prefer the tablist living in the panel's own pane.
-    const controllingTab =
-      controllingTabs.find((tab) => {
-        const list = tab.closest<HTMLElement>('[role="tablist"]')
-        return (
-          pane &&
-          list?.closest<HTMLElement>(
-            '.settingsPane, .settingsDialogContent'
-          ) === pane
-        )
-      }) ?? controllingTabs[0]
-
-    const list = controllingTab?.closest<HTMLElement>('[role="tablist"]')
-    if (list && isGamepadTabList(list) && getVisibleTabButtons(list).length > 1)
-      return list
-  }
-
-  return (
-    Array.from(document.querySelectorAll<HTMLElement>('[role="tablist"]')).find(
-      (list) =>
-        list.getClientRects().length > 0 &&
-        getVisibleTabButtons(list).length > 1
-    ) ?? null
-  )
+  return null
 }
 
 export function hasSwitchableTablist(): boolean {

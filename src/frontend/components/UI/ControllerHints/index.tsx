@@ -172,6 +172,7 @@ export default function ControllerHints() {
       // must not be overridden by host focus changes (URL bar, sidebar, ...).
       if (inWebview) return
       const tgt = !e.target ? null : (e.target as HTMLElement)
+      setHasTablist(hasSwitchableTablist())
       setHints(tgt)
     }
 
