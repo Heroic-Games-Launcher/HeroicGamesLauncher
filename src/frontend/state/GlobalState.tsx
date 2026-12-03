@@ -1143,7 +1143,10 @@ class GlobalState extends PureComponent<Props> {
       }
     }
 
-    const steamSupported = await window.api.isSteamSupported()
+    // A failing support check must not abort the rest of this refresh.
+    const steamSupported = await window.api
+      .isSteamSupported()
+      .catch(() => false)
     if (steamSupported !== this.state.steam.enabled) {
       this.setState((prev) => {
         const state = prev as StateProps

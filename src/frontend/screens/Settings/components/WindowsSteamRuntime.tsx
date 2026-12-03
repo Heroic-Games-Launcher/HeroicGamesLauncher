@@ -74,37 +74,47 @@ export default function WindowsSteamRuntime() {
     setMessage(
       t('setting.windowsSteamRuntime.opening', 'Opening Windows Steam…')
     )
-    const result = await window.api.loginSteamWineRuntime()
-    if (result.status === 'error') {
+    try {
+      const result = await window.api.loginSteamWineRuntime()
+      if (result.status === 'error') {
+        setError(result.error ?? '')
+        return
+      }
+
+      let running = false
+      for (let attempt = 0; attempt < 20; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        const runtime = await window.api.getSteamRuntimeStatus()
+        if (runtime.running) {
+          running = true
+          break
+        }
+      }
+      setMessage(
+        running
+          ? t(
+              'setting.windowsSteamRuntime.loginOpened',
+              'Sign in in the Windows Steam window. This page will update automatically.'
+            )
+          : t(
+              'setting.windowsSteamRuntime.openingFailed',
+              'Windows Steam did not open. Check the log and try again.'
+            )
+      )
+      await refresh()
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : t(
+              'setting.windowsSteamRuntime.openFailed',
+              'Could not open Windows Steam.'
+            )
+      )
+    } finally {
       setSigningIn(false)
       setBusy(false)
-      setError(result.error ?? '')
-      return
     }
-
-    let running = false
-    for (let attempt = 0; attempt < 20; attempt++) {
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-      const runtime = await window.api.getSteamRuntimeStatus()
-      if (runtime.running) {
-        running = true
-        break
-      }
-    }
-    setSigningIn(false)
-    setBusy(false)
-    setMessage(
-      running
-        ? t(
-            'setting.windowsSteamRuntime.loginOpened',
-            'Sign in in the Windows Steam window. This page will update automatically.'
-          )
-        : t(
-            'setting.windowsSteamRuntime.openingFailed',
-            'Windows Steam did not open. Check the log and try again.'
-          )
-    )
-    await refresh()
   }
 
   return (
