@@ -33,10 +33,7 @@ import {
 import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
-import {
-  focusFirstSettingsControl,
-  rememberGamepadTabListForFocus
-} from 'frontend/helpers/settingsFocus'
+import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
 import {
   ArchiveRestore,
   Boxes,
@@ -156,14 +153,7 @@ function Settings() {
   useEffect(() => {
     if (!document.body.classList.contains('gamepad-active')) return
 
-    const frame = requestAnimationFrame(() => {
-      // Route-based section tabs have no TabPanel: associate the pane with the
-      // sidebar tablist before the first D-pad tab press.
-      rememberGamepadTabListForFocus(
-        document.querySelector<HTMLElement>('.settingsPane')
-      )
-      focusFirstSettingsControl()
-    })
+    const frame = requestAnimationFrame(() => focusFirstSettingsControl())
     return () => cancelAnimationFrame(frame)
   }, [type, appName, currentConfig])
 

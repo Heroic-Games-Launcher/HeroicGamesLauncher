@@ -189,13 +189,19 @@ describe('settingsFocus', () => {
         </div>
       </div>
       <div class="settingsPane" id="tabpanel-general" role="tabpanel" aria-labelledby="tab-general">
-        <button id="first-control">First control</button>
+        <div class="SettingRow"><div class="SettingRow__control">
+          <span class="ToggleSwitch">
+            <input class="ToggleSwitch__input" id="pane-toggle" type="checkbox" />
+            <label class="ToggleSwitch__track"></label>
+          </span>
+        </div></div>
       </div>
     `
 
-    document.getElementById('first-control')?.focus()
+    document.getElementById('pane-toggle')?.focus()
 
     expect(getPreferredTabList()?.id).toBe('section-tabs')
+    expect(hasFocusedTablist()).toBe(true)
   })
 
   it('does not fall back when focus is in a non-opted tablist', () => {
