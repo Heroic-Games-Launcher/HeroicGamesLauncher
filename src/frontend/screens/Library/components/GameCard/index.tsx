@@ -301,8 +301,16 @@ const GameCard = ({
         <GameActionButton
           iconOnly={grid}
           action={notAvailable ? 'unavailable' : 'play'}
-          label={t('button.play', 'Play')}
-          title={`${t('label.playing.start')} (${title})`}
+          label={
+            notAvailable
+              ? t('status.unavailable', 'Not available')
+              : t('button.play', 'Play')
+          }
+          title={
+            notAvailable
+              ? t('status.unavailable', 'Not available')
+              : `${t('label.playing.start')} (${title})`
+          }
           disabled={disabled}
           onClick={() => handlePlay(runner)}
         />
@@ -517,7 +525,7 @@ const GameCard = ({
           data-app-name={appName}
           data-tour={dataTour}
         >
-          {haveStatus && (
+          {haveStatus && !notAvailable ? (
             <Badge
               variant="success"
               onOverlay
@@ -527,6 +535,18 @@ const GameCard = ({
             >
               {label}
             </Badge>
+          ) : (
+            gameInfo.storeStatus && (
+              <Badge
+                variant="warning"
+                onOverlay
+                className="gameCardStatus gameCardStatus--store"
+              >
+                {gameInfo.storeStatus === 'removed'
+                  ? t('status.removed', 'Removed')
+                  : t('status.delisted', 'Delisted')}
+              </Badge>
+            )
           )}
           <Link
             to={`/gamepage/${runner}/${appName}`}
