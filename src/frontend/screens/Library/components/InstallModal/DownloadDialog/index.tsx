@@ -1084,7 +1084,12 @@ export default function DownloadDialog({
             </TabPanel>
           )}
           {hasWine && (
-            <TabPanel value={activeTab} idPrefix="install-tab" index="wine">
+            <TabPanel
+              value={activeTab}
+              idPrefix="install-tab"
+              index="wine"
+              keepMounted
+            >
               {wineSelector}
             </TabPanel>
           )}
