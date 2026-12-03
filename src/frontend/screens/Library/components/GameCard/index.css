@@ -86,8 +86,30 @@
   text-overflow: ellipsis;
 }
 
-.gameCard:has(> .gameCardStatus) .StoreBadge {
+.gameCard:has(> .gameCardStatus:not(.gameCardStatus--store)) .StoreBadge {
   display: none;
+}
+
+/* Make room for the store icon */
+.gameCard > .gameCardStatus--store {
+  transition: transform 180ms ease;
+}
+
+.gameCardWrapper:hover .gameCard > .gameCardStatus--store,
+.gameCard:focus-within > .gameCardStatus--store {
+  transform: translateX(calc(-32px - var(--space-xs-fixed)));
+}
+
+@media (hover: none) {
+  .gameCard > .gameCardStatus--store {
+    transform: translateX(calc(-32px - var(--space-xs-fixed)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gameCard > .gameCardStatus--store {
+    transition: none;
+  }
 }
 
 .gameCardStatus--pending::after {
@@ -132,11 +154,6 @@
 
 .gameListItem .gameCardUpdateBadge {
   display: none;
-}
-
-.gameCard.notAvailable > .gameCardStatus {
-  color: var(--text-log);
-  text-align: end;
 }
 
 .gameCard > a {
@@ -236,6 +253,17 @@
 .gameCardWrapper:hover .gameCard .gameTitle,
 .gameCard:focus-within .gameTitle {
   -webkit-line-clamp: 4;
+}
+
+.gameCard .itchioTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs-fixed);
+  align-self: flex-start;
+}
+
+.gameCard .itchioStatus {
+  align-self: flex-start;
 }
 
 .gameCard .runner {

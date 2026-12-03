@@ -85,7 +85,7 @@ export default function CategoryFilter() {
         <FilterOptionList>
           {categoriesList.map((category) => categoryRow(category))}
           {categoryRow(
-            t('header.uncategorized', 'Uncategorized'),
+            t('uncategorized', 'Uncategorized'),
             'preset_uncategorized'
           )}
         </FilterOptionList>

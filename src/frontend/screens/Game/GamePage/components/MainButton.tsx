@@ -139,7 +139,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
       return {
         glyph: X,
         label: t('button.queue.remove', 'Remove from Queue'),
-        variant: 'danger',
+        variant: 'dangerSubtle',
         legacyClass: 'queueIcon'
       }
     }
@@ -147,7 +147,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
       return {
         glyph: Pause,
         label: t('button.cancel'),
-        variant: 'danger',
+        variant: 'dangerSubtle',
         legacyClass: 'cancelIcon'
       }
     }
