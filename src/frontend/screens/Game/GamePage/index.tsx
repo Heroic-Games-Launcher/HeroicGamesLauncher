@@ -313,9 +313,18 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
   useEffect(() => {
     window.api.getWikiGameInfo(gameInfo.title, appName, runner).then((info) => {
+      // Scores come from their own providers, so keep the wiki info even when
+      // PCGamingWiki/AppleGamingWiki/HowLongToBeat have nothing for the game.
+      const hasScores = Boolean(
+        info?.scores?.metacritic?.score || info?.scores?.opencritic?.score
+      )
+
       if (
         info &&
-        (info.applegamingwiki || info.howlongtobeat || info.pcgamingwiki)
+        (info.applegamingwiki ||
+          info.howlongtobeat ||
+          info.pcgamingwiki ||
+          hasScores)
       ) {
         setWikiInfo(info)
       }
