@@ -1244,17 +1244,15 @@ export async function moveOnUnix(
       }
     )
     // Only a zero exit code means the copy finished. Anything else (out of
-    // space, a bad destination, a killed process) must leave the install where
-    // it is: removing it here would delete the game without a copy.
+    // space, a bad destination, a killed process) must not reach the rm below:
+    // that would delete what is left of the install without a complete copy.
+    // rsync's --remove-source-files may already have taken some files, so the
+    // old folder can be incomplete after a failure, but it is still there and
+    // a retry resumes.
     if (code !== 0 || !existsSync(destination)) {
-      logError(
-        [`Error moving ${title}`, stderr || `rsync exited with ${code}`],
-        LogPrefix.Backend
-      )
-      return {
-        status: 'error',
-        error: stderr || `rsync exited with ${code}`
-      }
+      const reason = stderr || `rsync exited with ${code ?? 'a signal'}`
+      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+      return { status: 'error', error: reason }
     }
 
     logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
@@ -1267,14 +1265,9 @@ export async function moveOnUnix(
       destination
     ])
     if (code !== 0 || !existsSync(destination)) {
-      logError(
-        [`Error moving ${title}`, stderr || `mv exited with ${code}`],
-        LogPrefix.Backend
-      )
-      return {
-        status: 'error',
-        error: stderr || `mv exited with ${code}`
-      }
+      const reason = stderr || `mv exited with ${code ?? 'a signal'}`
+      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+      return { status: 'error', error: reason }
     }
 
     return { status: 'done', installPath: destination }
