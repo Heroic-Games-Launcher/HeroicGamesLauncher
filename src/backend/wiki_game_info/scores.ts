@@ -1,5 +1,6 @@
 import { GameScoreInfo, GameScores } from 'common/types'
 import { getMetacriticScore } from './metacritic/utils'
+import { getOpenCriticScore } from './opencritic/utils'
 
 const EMPTY_SCORE: GameScoreInfo = { score: '', urlid: '' }
 
@@ -12,9 +13,13 @@ const EMPTY_SCORE: GameScoreInfo = { score: '', urlid: '' }
  * providers had a chance to run.
  */
 export async function getGameScores(title: string): Promise<GameScores> {
-  const metacritic = await getMetacriticScore(title).catch(() => EMPTY_SCORE)
+  const [metacritic, opencritic] = await Promise.all([
+    getMetacriticScore(title).catch(() => EMPTY_SCORE),
+    getOpenCriticScore(title).catch(() => EMPTY_SCORE)
+  ])
 
   return {
-    ...(metacritic.score ? { metacritic } : {})
+    ...(metacritic.score ? { metacritic } : {}),
+    ...(opencritic.score ? { opencritic } : {})
   }
 }
