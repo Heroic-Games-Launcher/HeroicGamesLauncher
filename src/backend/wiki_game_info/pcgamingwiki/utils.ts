@@ -9,8 +9,15 @@ import {
   releaseDateRegEx,
   steamIDRegEx
 } from './constants'
-import { logError, logInfo, LogPrefix } from 'backend/logger'
+import {
+  logDebug,
+  logError,
+  logInfo,
+  logWarning,
+  LogPrefix
+} from 'backend/logger'
 import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
+import { httpStatus, summarizeError } from 'backend/utils/error_summary'
 import { pcgwGet } from './client'
 
 const PCGW_BASE_URL = 'https://www.pcgamingwiki.com'
@@ -100,12 +107,45 @@ export async function fetchPCGamingWikiInfo(
       }
     }
   } catch (error) {
-    logError(
-      [`Was not able to get PCGamingWiki data for ${title}`, error],
-      LogPrefix.ExtraGameInfo
-    )
+    logPCGamingWikiFailure(title, error)
     return { status: 'failed' }
   }
+}
+
+let blockedWarningLogged = false
+
+/**
+ * Being blocked or rate limited by PCGamingWiki is an expected condition on
+ * some networks and happens for every game, so a full stack trace per lookup
+ * only floods the log. Warn once per session and keep the details at debug.
+ */
+function logPCGamingWikiFailure(title: string, error: unknown) {
+  const status = httpStatus(error)
+
+  if (status === 403 || status === 429) {
+    if (blockedWarningLogged) {
+      logDebug(
+        `PCGamingWiki still refusing ${title} (HTTP ${status})`,
+        LogPrefix.ExtraGameInfo
+      )
+      return
+    }
+
+    blockedWarningLogged = true
+    logWarning(
+      `PCGamingWiki is refusing requests (HTTP ${status}); its wiki data and scores will be skipped`,
+      LogPrefix.ExtraGameInfo
+    )
+    return
+  }
+
+  logError(
+    [
+      `Was not able to get PCGamingWiki data for ${title}: ${summarizeError(error)}`,
+      error
+    ],
+    LogPrefix.ExtraGameInfo
+  )
 }
 
 function getReleaseDates(wikitext: string) {

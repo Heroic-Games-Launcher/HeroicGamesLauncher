@@ -1,4 +1,4 @@
-import { logError } from 'backend/logger'
+import { logDebug, logError, logWarning } from 'backend/logger'
 import { fetchPCGamingWikiInfo, getInfoFromPCGamingWiki } from '../utils'
 import { axiosClient } from 'backend/utils'
 
@@ -165,9 +165,32 @@ describe('getInfoFromPCGamingWiki', () => {
     expect(result).toBeNull()
     expect(logError).toBeCalledWith(
       [
-        'Was not able to get PCGamingWiki data for The Witcher 3',
+        'Was not able to get PCGamingWiki data for The Witcher 3: Failed',
         Error('Failed')
       ],
+      'ExtraGameInfo'
+    )
+  })
+
+  test('warns about a blocked wiki only once', async () => {
+    jest.spyOn(axiosClient, 'get').mockRejectedValue({
+      isAxiosError: true,
+      response: { status: 403 },
+      config: { url: 'https://www.pcgamingwiki.com/w/api.php' }
+    })
+
+    expect(await getInfoFromPCGamingWiki('Hades')).toBeNull()
+    expect(logWarning).toHaveBeenCalledTimes(1)
+    expect(logWarning).toHaveBeenCalledWith(
+      'PCGamingWiki is refusing requests (HTTP 403); its wiki data and scores will be skipped',
+      'ExtraGameInfo'
+    )
+    expect(logError).not.toHaveBeenCalled()
+
+    expect(await getInfoFromPCGamingWiki('Hades II')).toBeNull()
+    expect(logWarning).toHaveBeenCalledTimes(1)
+    expect(logDebug).toHaveBeenCalledWith(
+      'PCGamingWiki still refusing Hades II (HTTP 403)',
       'ExtraGameInfo'
     )
   })
