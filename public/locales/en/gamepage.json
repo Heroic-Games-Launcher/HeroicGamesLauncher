@@ -384,7 +384,6 @@
         "launching": "Launching",
         "moving": "Moving Installation, please wait",
         "moving-files": "Moving file '{{file}}': {{percent}}%",
-        "notAvailable": "Not available",
         "notinstalled": "This game is not installed",
         "notSupported": "Not supported",
         "notSupportedGame": "Not Supported",
@@ -397,6 +396,7 @@
         "syncingSaves": "Syncing Saves",
         "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
         "totalDownloaded": "Total Downloaded",
+        "unavailable": "Not available",
         "uninstalling": "Uninstalling",
         "updating": "Updating Game",
         "winetricks": "Applying Winetricks fixes"

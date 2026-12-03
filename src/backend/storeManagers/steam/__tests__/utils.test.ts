@@ -1,5 +1,5 @@
 import { AureliaError } from '../aurelia'
-import { isLibraryApp, isSteamRunningError, reportSteamRunning } from '../utils'
+import { isSteamRunningError, reportSteamRunning } from '../utils'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
@@ -51,25 +51,31 @@ describe('reportSteamRunning', () => {
   })
 })
 
-describe('isLibraryApp', () => {
-  it('hides soundtracks', () => {
-    expect(isLibraryApp({ type: 'Soundtrack' })).toBe(false)
+describe('isSteamSupported', () => {
+  const load = async (env: { isMac: boolean; isFlatpak: boolean }) => {
+    let mod: typeof import('../utils') | undefined
+    await jest.isolateModulesAsync(async () => {
+      jest.doMock('backend/constants/environment', () => ({
+        isWindows: false,
+        ...env
+      }))
+      mod = await import('../utils')
+    })
+    return mod!
+  }
+
+  it('is supported on native Linux', async () => {
+    const utils = await load({ isMac: false, isFlatpak: false })
+    expect(utils.isSteamSupported()).toBe(true)
   })
 
-  it('hides betas and playtests', () => {
-    expect(isLibraryApp({ type: 'Beta' })).toBe(false)
+  it('is disabled in the Flatpak', async () => {
+    const utils = await load({ isMac: false, isFlatpak: true })
+    expect(utils.isSteamSupported()).toBe(false)
   })
 
-  it('keeps removed and delisted games', () => {
-    expect(isLibraryApp({ type: 'Removed' })).toBe(true)
-    expect(isLibraryApp({ type: 'Delisted' })).toBe(true)
-  })
-
-  it('keeps games and apps without a type', () => {
-    expect(isLibraryApp({ type: 'Game' })).toBe(true)
-    expect(isLibraryApp({ type: 'Advertising' })).toBe(true)
-    // Aurelia before 0.3.3, or unknown
-    expect(isLibraryApp({})).toBe(true)
-    expect(isLibraryApp({ type: null })).toBe(true)
+  it('is disabled on macOS', async () => {
+    const utils = await load({ isMac: true, isFlatpak: false })
+    expect(utils.isSteamSupported()).toBe(false)
   })
 })

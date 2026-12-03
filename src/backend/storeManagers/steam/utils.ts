@@ -1,6 +1,6 @@
 import { sep } from 'path'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
-import { isMac, isWindows } from 'backend/constants/environment'
+import { isFlatpak, isMac, isWindows } from 'backend/constants/environment'
 import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
 import type { AureliaLibraryGame } from './aurelia_types'
@@ -9,12 +9,12 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
 import { AureliaError } from './aurelia'
 
-/** Returned by every command on macOS. */
-export const STEAM_UNSUPPORTED = 'Steam is not supported on macOS'
+/** Returned by every unsupported command. */
+export const STEAM_UNSUPPORTED = 'Steam support is not available'
 
-// No Aurelia binaries for macOS
+// No macOS binaries, Flatpak unsupported
 export function isSteamSupported(): boolean {
-  return !isMac
+  return !isMac && !isFlatpak
 }
 
 export function describeError(error: unknown): string {
@@ -90,6 +90,14 @@ export function platformArgs(platform: string): string[] {
   return mapped ? ['-p', mapped] : []
 }
 
+/** Apps shown in the library and search. */
+export function isLibraryApp(game: Pick<AureliaLibraryGame, 'type'>): boolean {
+  // Soundtracks aren't games
+  if (game.type === 'Soundtrack') return false
+  // Betas may be unowned
+  return game.type !== 'Beta'
+}
+
 /**
  * Normalises a chosen install path to the Steam **library root**
  */
@@ -137,12 +145,4 @@ export async function steamCall<T>(
     }
     return fallback
   }
-}
-
-/** Apps shown in the library and search. */
-export function isLibraryApp(game: Pick<AureliaLibraryGame, 'type'>): boolean {
-  // Soundtracks aren't games
-  if (game.type === 'Soundtrack') return false
-  // Betas may be unowned
-  return game.type !== 'Beta'
 }
