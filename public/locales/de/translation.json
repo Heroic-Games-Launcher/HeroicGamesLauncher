@@ -270,7 +270,9 @@
             "next_page": "Nächste Seite",
             "previous_page": "Vorherige Seite",
             "search": "Suche",
-            "url_bar": "URL Zeile"
+            "url_bar": "URL Zeile",
+            "switch_tab": "Tab wechseln",
+            "toggle": "Umschalten"
         }
     },
     "docs": "Dokumentation",
@@ -1212,7 +1214,9 @@
             "button": {
                 "back": "Zurück",
                 "guide": "Konsolen-Modus",
-                "reset": "Auf Standardwerte zurücksetzen"
+                "reset": "Auf Standardwerte zurücksetzen",
+                "prevTab": "Vorheriger Tab",
+                "nextTab": "Nächster Tab"
             }
         }
     },

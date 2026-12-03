@@ -265,7 +265,9 @@
             "next_page": "下一页",
             "previous_page": "上一页",
             "search": "搜索",
-            "url_bar": "地址栏"
+            "url_bar": "地址栏",
+            "switch_tab": "切换标签页",
+            "toggle": "切换"
         }
     },
     "docs": "文档",
@@ -1206,7 +1208,13 @@
             "systeminfo": "",
             "advanced": ""
         },
-        "clear-images-cache": ""
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "prevTab": "上一个标签页",
+                "nextTab": "下一个标签页"
+            }
+        }
     },
     "Settings": "设置",
     "sidebar": {

@@ -1,6 +1,7 @@
 // Holds layouts for different Nintendo official and clone controllers
 
 import { RemappableGamepadAction, ValidGamepadAction } from 'common/types'
+import { getMappedButtonFrom } from '../gamepadMapping'
 
 type ButtonOverrides = Partial<Record<RemappableGamepadAction, number | null>>
 
@@ -74,8 +75,6 @@ export function checkNintendo(
     left = buttons[14],
     right = buttons[15],
     guideButton = buttons[16],
-    leftTrigger = buttons[6], // ZL
-    rightTrigger = buttons[7], // ZR
     leftAxisX = axes[0],
     leftAxisY = axes[1],
     rightAxisX = axes[2],
@@ -92,6 +91,11 @@ export function checkNintendo(
 
   const pressed = (button: GamepadButton | undefined) =>
     !!button && (button.pressed || button.value > 0.5)
+
+  const mappedButton = (action: RemappableGamepadAction) => {
+    const index = getMappedButtonFrom(overrides, action)
+    return index === null ? undefined : buttons[index]
+  }
 
   checkAction(
     'mainAction',
@@ -114,16 +118,8 @@ export function checkNintendo(
     button('enter', buttons[10])?.pressed ?? false,
     controllerIndex
   ) // L3
-  checkAction(
-    'prevTab',
-    pressed(button('prevTab', leftTrigger)),
-    controllerIndex
-  )
-  checkAction(
-    'nextTab',
-    pressed(button('nextTab', rightTrigger)),
-    controllerIndex
-  )
+  checkAction('prevTab', pressed(mappedButton('prevTab')), controllerIndex)
+  checkAction('nextTab', pressed(mappedButton('nextTab')), controllerIndex)
   checkAction('leftStickLeft', leftAxisX < -0.5, controllerIndex)
   checkAction('leftStickRight', leftAxisX > 0.5, controllerIndex)
   checkAction('leftStickUp', leftAxisY < -0.5, controllerIndex)

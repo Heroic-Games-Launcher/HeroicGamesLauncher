@@ -14,10 +14,13 @@ import {
 } from './gamepad_layouts'
 import { VirtualKeyboardController } from './virtualKeyboard'
 import {
+  clearGamepadRowFocus,
   GAMEPAD_TAB_EVENT,
+  isTabSwitchingBlocked,
   moveSettingsFocus,
   moveSettingsFocusHorizontal
 } from './settingsFocus'
+import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from './gamepadMapping'
 
 const SCROLL_REPEAT_DELAY = 50
 
@@ -30,9 +33,16 @@ let controllerEnabledInConsole = true
 let currentController = -1
 let webviewHasFocus = false
 let gamepadPassthrough = false
+let lastGamepadActionAt = 0
+
+const clearGamepadActive = () => {
+  document.body.classList.remove('gamepad-active')
+  clearGamepadRowFocus()
+}
 
 export const toggleWebviewFocus = (focused: boolean) => {
   webviewHasFocus = focused
+  if (focused) clearGamepadActive()
 }
 
 export const setGamepadPassthrough = (enabled: boolean) => {
@@ -212,27 +222,11 @@ export const detectGamepadLayout = (id: string): GamepadLayout => {
   return 'standard'
 }
 
-export const DEFAULT_GAMEPAD_BUTTONS: Record<
-  RemappableGamepadAction,
-  number | null
-> = {
-  mainAction: 0,
-  back: 1,
-  rightClick: 2,
-  altAction: 3,
-  prevPage: 4,
-  nextPage: 5,
-  prevTab: 6,
-  nextTab: 7,
-  enter: 10,
-  guide: 16
-}
-
 // physical button currently bound to an action (user mapping over defaults)
-export const getMappedButton = (action: RemappableGamepadAction) => {
-  const override = buttonMapping[action]
-  return override === undefined ? DEFAULT_GAMEPAD_BUTTONS[action] : override
-}
+export const getMappedButton = (action: RemappableGamepadAction) =>
+  getMappedButtonFrom(buttonMapping, action)
+
+export { DEFAULT_GAMEPAD_BUTTONS }
 
 const NAVIGATION_ACTIONS: ValidGamepadAction[] = [
   'padUp',
@@ -403,6 +397,7 @@ export const initGamepad = () => {
       // Lets CSS draw focus rings for programmatic focus, which does not
       // necessarily match `:focus-visible`.
       document.body.classList.add('gamepad-active')
+      lastGamepadActionAt = now
       const el = currentElement()
 
       // Guide / PS button toggles Console Mode. Many OSes (Steam, Game Bar)
@@ -445,7 +440,7 @@ export const initGamepad = () => {
       // L2/R2 switch tabs. Console Mode owns R2 for sort/quit, so never take
       // those presses there.
       if (action === 'prevTab' || action === 'nextTab') {
-        if (window.location.hash.startsWith('#/console')) return
+        if (isTabSwitchingBlocked()) return
         window.dispatchEvent(
           new CustomEvent(GAMEPAD_TAB_EVENT, {
             detail: { direction: action === 'nextTab' ? 1 : -1 }
@@ -1010,7 +1005,28 @@ export const initGamepad = () => {
     if (gamepad.index === currentController) {
       emitControllerEvent(-1)
     }
+
+    if (!controllers.length) clearGamepadActive()
   }
+
+  const onKeyboardInput = () => {
+    // Ignore the synthetic keys Heroic sends right after a controller press.
+    if (Date.now() - lastGamepadActionAt > 500) clearGamepadActive()
+  }
+
+  const onModalFocus = (event: FocusEvent) => {
+    const target = event.target as HTMLElement | null
+    if (
+      target?.closest('.Modal__dialog') &&
+      !target.closest('.settingsDialogContent')
+    ) {
+      clearGamepadActive()
+    }
+  }
+
+  window.addEventListener('blur', clearGamepadActive)
+  window.addEventListener('keydown', onKeyboardInput, true)
+  document.addEventListener('focusin', onModalFocus, true)
 
   function dispatchControllerEvent(id: string) {
     const controllerEvent = new CustomEvent('controller-changed', {
@@ -1049,6 +1065,7 @@ export const initGamepad = () => {
       'mousemove',
       () => {
         currentController = -1
+        clearGamepadActive()
         dispatchControllerEvent('')
       },
       { once: true }
@@ -1058,11 +1075,7 @@ export const initGamepad = () => {
   window.addEventListener('gamepadconnected', connecthandler)
   window.addEventListener('gamepaddisconnected', disconnecthandler)
 
-  window.addEventListener(
-    'pointerdown',
-    () => document.body.classList.remove('gamepad-active'),
-    true
-  )
+  window.addEventListener('pointerdown', clearGamepadActive, true)
 }
 
 // True when controller nav is blocked

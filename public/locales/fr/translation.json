@@ -265,7 +265,9 @@
             "previous_page": "Page précédente",
             "search": "Rechercher",
             "url_bar": "Barre d'adresse",
-            "move_focus": "Changer le focus"
+            "move_focus": "Changer le focus",
+            "switch_tab": "Changer d’onglet",
+            "toggle": "Activer/Désactiver"
         }
     },
     "docs": "Documentation",
@@ -1214,6 +1216,12 @@
         "clear-images-cache": "",
         "copySettings": {
             "button": "Copier"
+        },
+        "gamepad": {
+            "button": {
+                "prevTab": "Onglet précédent",
+                "nextTab": "Onglet suivant"
+            }
         }
     },
     "Settings": "Options",

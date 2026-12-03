@@ -265,7 +265,9 @@
             "previous_page": "Poprzednia strona",
             "search": "Wyszukaj",
             "url_bar": "Pasek URL",
-            "move_focus": "Oznacz element"
+            "move_focus": "Oznacz element",
+            "switch_tab": "Przełącz kartę",
+            "toggle": "Przełącz"
         }
     },
     "docs": "Dokumentacja",
@@ -1219,6 +1221,12 @@
             "noResults": "Nie znaleziono ustawień",
             "placeholder": "Wyszukaj ustawienia",
             "results": "Wyniki ustawień"
+        },
+        "gamepad": {
+            "button": {
+                "prevTab": "Poprzednia karta",
+                "nextTab": "Następna karta"
+            }
         }
     },
     "Settings": "Ustawienia",

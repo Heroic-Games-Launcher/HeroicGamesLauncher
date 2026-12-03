@@ -265,7 +265,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "Mudar de separador",
+            "toggle": "Alternar"
         }
     },
     "docs": "Documentação",
@@ -1203,6 +1205,12 @@
         "clear-images-cache": "",
         "copySettings": {
             "button": "Copiar"
+        },
+        "gamepad": {
+            "button": {
+                "prevTab": "Separador anterior",
+                "nextTab": "Separador seguinte"
+            }
         }
     },
     "Settings": "Definições",

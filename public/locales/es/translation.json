@@ -265,7 +265,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "Cambiar pestaña",
+            "toggle": "Alternar"
         }
     },
     "docs": "Documentación",
@@ -1206,7 +1208,13 @@
             "systeminfo": "",
             "advanced": ""
         },
-        "clear-images-cache": ""
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "prevTab": "Pestaña anterior",
+                "nextTab": "Pestaña siguiente"
+            }
+        }
     },
     "Settings": "Ajustes",
     "sidebar": {

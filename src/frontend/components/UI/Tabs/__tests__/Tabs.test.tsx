@@ -138,6 +138,20 @@ describe('Tabs gamepad navigation', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
+  it('does nothing while console launch is active', () => {
+    const onChange = jest.fn()
+    render(
+      <Tabs items={items} value="one" onChange={onChange} gamepadNavigation />
+    )
+    document.querySelector<HTMLElement>('[role="tab"]')?.focus()
+
+    document.body.classList.add('console-launching')
+    act(() => dispatchTab(1))
+    document.body.classList.remove('console-launching')
+
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
   it('does nothing when there is a single tab', () => {
     const onChange = jest.fn()
     render(

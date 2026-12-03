@@ -265,7 +265,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "Cambia scheda",
+            "toggle": "Attiva/disattiva"
         }
     },
     "docs": "Documentazione",
@@ -1204,6 +1206,12 @@
         "clear-images-cache": "",
         "copySettings": {
             "button": "Copia"
+        },
+        "gamepad": {
+            "button": {
+                "prevTab": "Scheda precedente",
+                "nextTab": "Scheda successiva"
+            }
         }
     },
     "Settings": "Impostazioni",

@@ -45,7 +45,7 @@ export function getActiveSettingsScope(): HTMLElement | null {
   return panels.at(-1) ?? pane
 }
 
-function clearGamepadRowFocus() {
+export function clearGamepadRowFocus() {
   document
     .querySelectorAll('.SettingRow.gamepad-focus')
     .forEach((row) => row.classList.remove('gamepad-focus'))
@@ -120,6 +120,14 @@ function isTextEditingControl(element: HTMLElement | null): boolean {
 
   const type = (element as HTMLInputElement).type
   return !['checkbox', 'radio', 'button', 'submit', 'reset'].includes(type)
+}
+
+function isEditingControl(element: HTMLElement | null): boolean {
+  if (!element) return false
+  if (element.closest('[contenteditable="true"]')) return true
+  if (element.tagName === 'TEXTAREA' || element.tagName === 'SELECT')
+    return true
+  return isTextEditingControl(element)
 }
 
 export function moveSettingsFocusHorizontal(direction: 1 | -1): boolean {
@@ -197,14 +205,30 @@ function resolveTabListForTarget(
 }
 
 export function rememberGamepadTabListForFocus(target: HTMLElement | null) {
+  if (!target) return
+
+  const modal = target.closest<HTMLElement>(
+    '.Modal__dialog, [aria-modal="true"]'
+  )
+  if (modal && (!lastGamepadTabList || !modal.contains(lastGamepadTabList))) {
+    // A different modal took focus: never carry the previous tablist across.
+    lastGamepadTabList = null
+  }
+
   const list = resolveTabListForTarget(target)
   if (isValidGamepadTabList(list)) {
     lastGamepadTabList = list
   }
 }
 
+export function forgetGamepadTabList(list: HTMLElement | null) {
+  if (!list || lastGamepadTabList === list) lastGamepadTabList = null
+}
+
 export function getPreferredTabList(): HTMLElement | null {
   const active = document.activeElement as HTMLElement | null
+  if (isEditingControl(active)) return null
+
   const fromFocus = resolveTabListForTarget(active)
 
   if (fromFocus) {
@@ -218,6 +242,20 @@ export function getPreferredTabList(): HTMLElement | null {
     return null
   }
 
+  const activeModal = active?.closest<HTMLElement>(
+    '.Modal__dialog, [aria-modal="true"]'
+  )
+
+  // A modal that does not own the remembered tablist breaks the chain.
+  if (
+    activeModal &&
+    lastGamepadTabList &&
+    !activeModal.contains(lastGamepadTabList)
+  ) {
+    lastGamepadTabList = null
+    return null
+  }
+
   // No focus in a tablist or panel: only the last one that had focus may
   // respond. Without history (or if it disappeared) this is a no-op.
   if (isValidGamepadTabList(lastGamepadTabList)) return lastGamepadTabList
@@ -225,8 +263,19 @@ export function getPreferredTabList(): HTMLElement | null {
   return null
 }
 
-export function hasSwitchableTablist(): boolean {
-  return getPreferredTabList() !== null
+export function hasFocusedTablist(): boolean {
+  const active = document.activeElement as HTMLElement | null
+  if (isEditingControl(active)) return false
+
+  return isValidGamepadTabList(resolveTabListForTarget(active))
+}
+
+export function isTabSwitchingBlocked(): boolean {
+  if (typeof window === 'undefined') return true
+  if (window.location.hash.startsWith('#/console')) return true
+  if (document.body.classList.contains('console-launching')) return true
+  if (document.body.classList.contains('console-modal-open')) return true
+  return !!document.querySelector('.consoleLaunchOverlay')
 }
 
 export function scrollTabPanelToTop(tab: HTMLElement) {

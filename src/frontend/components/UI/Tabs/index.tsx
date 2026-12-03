@@ -5,9 +5,11 @@ import Icon from '../Icon'
 import {
   focusControl,
   focusFirstControlIn,
+  forgetGamepadTabList,
   GAMEPAD_TAB_EVENT,
   GAMEPAD_TABLIST_EVENT,
   getPreferredTabList,
+  isTabSwitchingBlocked,
   getVisibleTabButtons,
   rememberGamepadTabListForFocus,
   scrollTabPanelToTop
@@ -107,6 +109,13 @@ export default function Tabs<T extends string>({
   useEffect(() => {
     if (!gamepadNavigation) return
 
+    const root = rootRef.current
+    return () => forgetGamepadTabList(root)
+  }, [gamepadNavigation])
+
+  useEffect(() => {
+    if (!gamepadNavigation) return
+
     const onFocusIn = (event: FocusEvent) => {
       rememberGamepadTabListForFocus(event.target as HTMLElement)
     }
@@ -120,7 +129,8 @@ export default function Tabs<T extends string>({
 
     const onGamepadTab = (event: Event) => {
       const root = rootRef.current
-      if (!root || getPreferredTabList() !== root) return
+      if (!root || isTabSwitchingBlocked() || getPreferredTabList() !== root)
+        return
 
       const buttons = getVisibleTabButtons(root)
       if (buttons.length <= 1) return

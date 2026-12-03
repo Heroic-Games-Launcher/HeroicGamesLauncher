@@ -265,7 +265,9 @@
             "previous_page": "Előző oldal",
             "search": "Keresés",
             "url_bar": "URL-sáv",
-            "move_focus": "Fókusz mozgatása"
+            "move_focus": "Fókusz mozgatása",
+            "switch_tab": "Lap váltása",
+            "toggle": "Bekapcsolás/kikapcsolás"
         }
     },
     "docs": "Dokumentáció",
@@ -1203,7 +1205,13 @@
             "log": "A Heroic naplóinak megtekintése és megosztása",
             "systeminfo": "A hardvered és a Heroic által használt verziók"
         },
-        "clear-images-cache": ""
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "prevTab": "Előző lap",
+                "nextTab": "Következő lap"
+            }
+        }
     },
     "Settings": "Beállítások",
     "sidebar": {

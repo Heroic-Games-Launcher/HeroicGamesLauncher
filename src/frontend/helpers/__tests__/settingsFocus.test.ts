@@ -8,7 +8,8 @@ import {
   getActiveSettingsScope,
   getFocusableControls,
   getPreferredTabList,
-  hasSwitchableTablist,
+  hasFocusedTablist,
+  isTabSwitchingBlocked,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
   rememberGamepadTabListForFocus,
@@ -114,7 +115,7 @@ describe('settingsFocus', () => {
     expect(getPreferredTabList()).toBe(
       document.querySelector('[role="tablist"]')
     )
-    expect(hasSwitchableTablist()).toBe(true)
+    expect(hasFocusedTablist()).toBe(true)
   })
 
   it('prefers the inner tablist when legacy ids collide with the sidebar', () => {
@@ -181,13 +182,44 @@ describe('settingsFocus', () => {
     expect(getPreferredTabList()).toBeNull()
   })
 
+  it('blocks tab switching in console launch and overlays', () => {
+    expect(isTabSwitchingBlocked()).toBe(false)
+
+    document.body.classList.add('console-launching')
+    expect(isTabSwitchingBlocked()).toBe(true)
+    document.body.classList.remove('console-launching')
+
+    const overlay = document.createElement('div')
+    overlay.className = 'consoleLaunchOverlay'
+    document.body.append(overlay)
+    expect(isTabSwitchingBlocked()).toBe(true)
+    overlay.remove()
+  })
+
+  it('does not switch tabs while a field has focus', () => {
+    document.body.innerHTML = `
+      <div role="tablist" data-gamepad-tabs="true">
+        <button role="tab" aria-selected="true" aria-controls="tabpanel-fields">Fields</button>
+        <button role="tab" aria-controls="tabpanel-other">Other</button>
+      </div>
+      <div role="tabpanel" id="tabpanel-fields">
+        <input id="field" type="text" />
+      </div>
+    `
+
+    document.getElementById('field')?.focus()
+
+    expect(getPreferredTabList()).toBeNull()
+    expect(hasFocusedTablist()).toBe(false)
+  })
+
   it('does not consider a single-tab list switchable', () => {
     document.body.innerHTML = `
       <div role="tablist"><button role="tab" aria-selected="true">Only</button></div>
     `
 
     expect(getPreferredTabList()).toBeNull()
-    expect(hasSwitchableTablist()).toBe(false)
+    expect(hasFocusedTablist()).toBe(false)
   })
 
   it('scrolls the controlled panel back to the top', () => {
