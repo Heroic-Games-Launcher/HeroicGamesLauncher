@@ -2,6 +2,12 @@
   --gamepad-focus-ring: var(--accent, var(--navbar-accent));
 }
 
+/* Themes set --accent on the body; declare the ring there so Hexa and high
+   contrast keep their own accent. :root stays as a fallback. */
+body {
+  --gamepad-focus-ring: var(--accent, var(--navbar-accent));
+}
+
 /* The yellow accent loses contrast on the warm light theme. Use its dark
    counterpart for the controller ring there. */
 body.heroicHexaLight {

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router-dom'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
+  detectGamepadLayout,
   GAMEPAD_MAPPING_CHANGED_EVENT,
   getMappedButton
 } from 'frontend/helpers/gamepad'
@@ -226,8 +227,12 @@ export default function ControllerHints() {
     return <></>
   }
 
+  const cloneLayout = ['gamecube', 'ps3-clone', 'n64-clone', 'genius'].includes(
+    detectGamepadLayout(activeController)
+  )
   const showTabHint =
     !inWebview &&
+    !cloneLayout &&
     hasTablist &&
     (boundButtons.prevTab !== null || boundButtons.nextTab !== null)
 
