@@ -383,9 +383,9 @@ export function retrySettingsFocus(
 
 /**
  * Decides whether the Settings screen should move focus on a gamepad entry.
- * After a keyboard or mouse takeover the deep link stays out of the way for
- * the rest of the entry: even a stray controller action does not pull focus
- * back, and gamepad navigation keeps working on its own.
+ * A real controller action (body.gamepad-active) lets the next entry refocus
+ * even after a keyboard/mouse takeover; only the bare connected-controller
+ * path respects the takeover. There is no resume on the takeover itself.
  */
 export function shouldEnterSettingsGamepadFocus({
   gamepadActive,
@@ -398,8 +398,8 @@ export function shouldEnterSettingsGamepadFocus({
   bodyFocused: boolean
   userTookOver: boolean
 }): boolean {
-  if (userTookOver) return false
-  return gamepadActive || (gamepadConnected && bodyFocused)
+  if (gamepadActive) return true
+  return !userTookOver && gamepadConnected && bodyFocused
 }
 
 /**
