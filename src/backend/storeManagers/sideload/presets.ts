@@ -249,8 +249,13 @@ export async function runPresetInstaller(
         { env: installerEnv },
         (data) => logWriter.writeString(data)
       )
-      if (result.code !== null && result.code !== 0) {
-        return { status: 'error', error: `installer-exit-${result.code}` }
+      // A null code means the installer was killed by a signal, which is a
+      // failure too, so both branches treat anything but 0 the same way.
+      if (result.code !== 0) {
+        return {
+          status: 'error',
+          error: `installer-exit-${result.code ?? 'unknown'}`
+        }
       }
       return { status: 'done' }
     }
