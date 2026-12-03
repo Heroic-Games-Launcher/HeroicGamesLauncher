@@ -1616,6 +1616,7 @@
             "loginOpened": "Sign in in the Windows Steam window, then refresh this page.",
             "notInstalled": "Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.",
             "notSignedIn": "Windows Steam is installed but not signed in.",
+            "openFailed": "Could not open Windows Steam.",
             "opening": "Opening Windows Steam…",
             "openingFailed": "Windows Steam did not open. Check the log and try again.",
             "ready": "Windows Steam runtime is ready.",
