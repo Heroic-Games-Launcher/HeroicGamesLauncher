@@ -33,7 +33,10 @@ import {
 import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
-import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
+import {
+  focusFirstSettingsControl,
+  rememberGamepadTabListForFocus
+} from 'frontend/helpers/settingsFocus'
 import {
   ArchiveRestore,
   Boxes,
@@ -153,7 +156,14 @@ function Settings() {
   useEffect(() => {
     if (!document.body.classList.contains('gamepad-active')) return
 
-    const frame = requestAnimationFrame(() => focusFirstSettingsControl())
+    const frame = requestAnimationFrame(() => {
+      // Route-based section tabs have no TabPanel: associate the pane with the
+      // sidebar tablist before the first D-pad tab press.
+      rememberGamepadTabListForFocus(
+        document.querySelector<HTMLElement>('.settingsPane')
+      )
+      focusFirstSettingsControl()
+    })
     return () => cancelAnimationFrame(frame)
   }, [type, appName, currentConfig])
 
@@ -379,7 +389,12 @@ function Settings() {
                   />
                 )}
               </div>
-              <div className="settingsPane">
+              <div
+                className="settingsPane"
+                id={isNarrow ? `tabpanel-${type}` : undefined}
+                role={isNarrow ? 'tabpanel' : undefined}
+                aria-labelledby={isNarrow ? `tab-${type}` : undefined}
+              >
                 {!isNarrow && settingsSearchRow}
                 {isGeneralSettings && <GeneralSettings />}
                 {isGamesSettings && <GamesSettings />}

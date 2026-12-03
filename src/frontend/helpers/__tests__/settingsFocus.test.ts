@@ -180,6 +180,24 @@ describe('settingsFocus', () => {
     expect(getPreferredTabList()).toBeNull()
   })
 
+  it('associates a route-based settings pane with the sidebar tabs', () => {
+    document.body.innerHTML = `
+      <div class="settingsSidebar">
+        <div role="tablist" data-gamepad-tabs="true" id="section-tabs">
+          <button role="tab" id="tab-general" aria-selected="true" aria-controls="tabpanel-general">General</button>
+          <button role="tab" id="tab-gamepad" aria-controls="tabpanel-gamepad">Gamepad</button>
+        </div>
+      </div>
+      <div class="settingsPane" id="tabpanel-general" role="tabpanel" aria-labelledby="tab-general">
+        <button id="first-control">First control</button>
+      </div>
+    `
+
+    document.getElementById('first-control')?.focus()
+
+    expect(getPreferredTabList()?.id).toBe('section-tabs')
+  })
+
   it('does not fall back when focus is in a non-opted tablist', () => {
     document.body.innerHTML = `
       <div role="tablist" data-gamepad-tabs="true" id="opted">
