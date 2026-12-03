@@ -277,7 +277,7 @@ export default function LibraryFilters() {
       className="libraryFilters"
       dataTour="library-filters"
     >
-      <FilterSection label={t('header.stores', 'Stores')}>
+      <FilterSection label={t('stores', 'Stores')}>
         <FilterOptionList>
           {stores
             .filter((s) => s.show)
