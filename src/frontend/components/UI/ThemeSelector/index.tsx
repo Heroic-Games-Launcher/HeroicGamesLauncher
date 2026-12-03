@@ -16,7 +16,7 @@ export const ThemeSelector = () => {
   const [themes, setThemes] = useState<string[]>(Object.keys(defaultThemes))
   const selectedTheme = themes.includes(theme) ? theme : DEFAULT_THEME
   const themeLabel = (key: string) => defaultThemes[key] || key
-  const isHexa = (key: string) => themeLabel(key).startsWith('Hexa')
+  const isHexa = (key: string) => key.startsWith('heroicHexa')
   // Hexa themes first, rest alphabetical
   const sortedThemes = [...themes].sort(
     (a, b) =>
