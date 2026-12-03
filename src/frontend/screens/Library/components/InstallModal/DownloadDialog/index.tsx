@@ -883,6 +883,18 @@ export default function DownloadDialog({
           />
         )}
 
+        {previousProgress?.folder &&
+          previousProgress.folder !== installPath &&
+          !runnerPartialDownloadCapabilities.move &&
+          !runnerPartialDownloadCapabilities.delete && (
+            <span className="warning">
+              {`${t(
+                'partial_download_warning',
+                'Installing to a different location will NOT delete your previous install attempt.'
+              )}`}
+            </span>
+          )}
+
         {platformToInstall !== 'linux' && branches.length > 1 && (
           <div>
             <BranchSelector
