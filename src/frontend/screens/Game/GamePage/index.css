@@ -246,6 +246,19 @@
   min-width: 0;
 }
 
+.gamePage__storeLink {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.gamePage__storeLink:hover,
+.gamePage__storeLink:focus-visible {
+  opacity: 0.85;
+}
+
 .gamePage__infoColumns {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
