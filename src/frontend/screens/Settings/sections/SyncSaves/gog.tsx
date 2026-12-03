@@ -213,7 +213,6 @@ export default function GOGSyncSaves({
                   <ul>
                     <li>{t('help.sync.part1')}</li>
                     {!isWin && <li>{t('help.sync.part2')}</li>}
-                    <li>{t('help.sync.part3')}</li>
                     <li>{t('help.sync.part4')}</li>
                   </ul>
                 }
@@ -245,6 +244,7 @@ export default function GOGSyncSaves({
 
           <SettingRow
             label={t('setting.manualsync.title')}
+            description={t('help.sync.part3')}
             htmlFor="selectSyncType"
           >
             <SelectField
