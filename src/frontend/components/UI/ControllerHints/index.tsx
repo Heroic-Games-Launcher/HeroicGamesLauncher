@@ -280,19 +280,17 @@ export default function ControllerHints() {
           )}
         </>
       )}
-      {!inWebview &&
-        hasTablist &&
-        (boundButtons.prevTab !== null || boundButtons.nextTab !== null) && (
-          <div className="hint">
-            {boundButtons.prevTab !== null && (
-              <ButtonGlyph index={boundButtons.prevTab} />
-            )}
-            {boundButtons.nextTab !== null && (
-              <ButtonGlyph index={boundButtons.nextTab} />
-            )}
-            {t('controller.hints.switch_tab', 'Switch tab')}
-          </div>
-        )}
+      {showTabHint && (
+        <div className="hint">
+          {boundButtons.prevTab !== null && (
+            <ButtonGlyph index={boundButtons.prevTab} />
+          )}
+          {boundButtons.nextTab !== null && (
+            <ButtonGlyph index={boundButtons.nextTab} />
+          )}
+          {t('controller.hints.switch_tab', 'Switch tab')}
+        </div>
+      )}
       {!showTabHint && (
         <div className="hint">
           <i className="buttonImage d-pad" />
