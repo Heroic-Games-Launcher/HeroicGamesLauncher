@@ -87,3 +87,15 @@ export function zoomSelectionDefaults(
 
   return files.game.map((file) => file.id)
 }
+
+// The install modal may keep the previous file list around while a reload
+// fails. Only allow install when the current fetch succeeded and the list has
+// a selected game file.
+export function canInstallZoomSelection(
+  files: ZoomFileGroups,
+  selectedIds: string[],
+  error: string | null | undefined,
+  loaded: boolean
+): boolean {
+  return loaded && !error && hasSelectedGameFile(files, selectedIds)
+}

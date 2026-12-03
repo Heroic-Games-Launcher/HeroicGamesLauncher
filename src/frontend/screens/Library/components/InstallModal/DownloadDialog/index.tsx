@@ -21,6 +21,7 @@ import {
 import { BuildItem, DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import { ZoomInstallInfo } from 'common/types/zoom'
 import {
+  canInstallZoomSelection,
   carryZoomSelection,
   hasSelectedGameFile,
   selectedZoomFileGroups,
@@ -321,7 +322,15 @@ export default function DownloadDialog({
   async function handleInstall(path?: string, ignoreAnticheat = false) {
     if (!wineSelectionValid) return
 
-    if (isZoom && !hasSelectedGameFile(zoomFiles, selectedZoomFiles)) {
+    if (
+      isZoom &&
+      !canInstallZoomSelection(
+        zoomFiles,
+        selectedZoomFiles,
+        zoomFilesError,
+        zoomFilesLoaded
+      )
+    ) {
       return
     }
 
@@ -768,7 +777,12 @@ export default function DownloadDialog({
     return t('button.no-path-selected', 'No path selected')
   }
 
-  const zoomGameSelected = hasSelectedGameFile(zoomFiles, selectedZoomFiles)
+  const zoomSelectionReady = canInstallZoomSelection(
+    zoomFiles,
+    selectedZoomFiles,
+    zoomFilesError,
+    zoomFilesLoaded
+  )
   const zoomCollectionsLoading = isZoom && !zoomFilesLoaded
   const zoomCollectionsEmpty =
     isZoom &&
@@ -798,7 +812,7 @@ export default function DownloadDialog({
     ? !!installPath &&
       !gettingInstallInfo &&
       validFlatpakPath &&
-      zoomGameSelected &&
+      zoomSelectionReady &&
       wineSelectionValid
     : installPath &&
       !!diskSize &&
