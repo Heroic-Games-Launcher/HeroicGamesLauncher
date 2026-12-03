@@ -951,28 +951,6 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         }
     },
-    "itchio": {
-        "catalog": {
-            "added": {
-                "title": "Added to your catalog",
-                "message": "The game was added to your \"heroic\" collection on itch.io."
-            },
-            "failed": {
-                "title": "Could not add to your catalog"
-            }
-        },
-        "locked": {
-            "title": "Not available in Heroic",
-            "message": "Heroic can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library.",
-            "add": "Add to catalog",
-            "open": "Open on itch.io"
-        },
-        "status": {
-            "bundle": "Bundle",
-            "free": "Free",
-            "unowned": "Not owned"
-        }
-    },
     "label": {
         "loading": "Loading"
     },
