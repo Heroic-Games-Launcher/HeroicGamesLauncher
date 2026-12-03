@@ -260,13 +260,20 @@ export async function runPresetInstaller(
       return { status: 'error', error: 'wine-not-configured' }
     }
 
-    await runWineCommand({
+    const result = await runWineCommand({
       gameSettings,
       commandParts: [installerPath, ...args],
       wait: true,
       protonVerb: 'run',
       options: { logWriters: [logWriter], env }
     })
+
+    if (result.code !== 0) {
+      return {
+        status: 'error',
+        error: `installer-exit-${result.code ?? 'unknown'}`
+      }
+    }
 
     return { status: 'done' }
   } catch (error) {
