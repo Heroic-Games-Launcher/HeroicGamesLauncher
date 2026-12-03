@@ -178,6 +178,8 @@
         "requirements": "System requirements",
         "screenshotAlt": "{{title}} screenshot {{index}}",
         "screenshots": "Screenshots",
+        "showLess": "Show less",
+        "showMore": "Show more",
         "tabs": "Game information",
         "totalPlayed": "Time played"
     },

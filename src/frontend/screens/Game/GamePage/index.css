@@ -114,12 +114,32 @@
 
 .gamePage__hero .aboutGame {
   max-width: 72ch;
+  text-align: start;
 }
 
 .gamePage__hero .aboutGame .summary {
   gap: var(--space-xs-fixed);
   color: var(--hero-ink-soft);
   text-shadow: 0 1px 2px rgba(6, 10, 15, 0.6);
+}
+
+.aboutGame__toggle {
+  margin-block-start: var(--space-xs-fixed);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-ink-soft, inherit);
+  font: inherit;
+  font-weight: var(--bold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.aboutGame__toggle:hover,
+.aboutGame__toggle:focus-visible {
+  opacity: 0.85;
 }
 
 .gamePage__heroMain {
