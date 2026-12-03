@@ -347,7 +347,6 @@
         "filters": "Filtros",
         "all_categories": "Todas as categorias",
         "show_installed_only": "Exibir somente os instalados",
-        "uncategorized": "Sem categoria",
         "categories": "Categorias",
         "no_categories": "Nenhuma categoria personalizada. Adicione categorias usando o menu de cada jogo.",
         "only": "somente",
@@ -1813,5 +1812,6 @@
         "summaryValue": "Value",
         "version": "Versão do Heroic",
         "wine-versions": "Versão do Wine"
-    }
+    },
+    "uncategorized": "Sem categoria"
 }

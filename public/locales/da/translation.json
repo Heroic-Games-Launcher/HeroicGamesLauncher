@@ -1104,7 +1104,6 @@
         "show_available_games": "Vis ikke-tilgængelige spil",
         "categories": "Kategorier",
         "filters": "Filtre",
-        "uncategorized": "Ikke Kategoriseret",
         "show_third_party_managed_only": "Vis Kun Trejdeparts Administreret",
         "only": "kun",
         "reset": "Genindlæs",
@@ -1807,5 +1806,6 @@
             "done": "Færdig"
         },
         "wine-versions": "Wine version"
-    }
+    },
+    "uncategorized": "Ikke Kategoriseret"
 }

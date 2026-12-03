@@ -339,7 +339,6 @@
         "show_hidden": "Εμφάνιση κρυφών",
         "store": "Φιλτράρισμα καταστήματος",
         "categories": "Κατηγορίες",
-        "uncategorized": "Χωρίς κατηγοριοποίηση",
         "filters": "Φίλτρα",
         "reset": "Επαναφορά",
         "select_all": "Επιλογή Όλων",
@@ -1787,5 +1786,6 @@
         "summaryValue": "Τιμή",
         "version": "Έκδοση Heroic",
         "wine-versions": "Έκδοση Wine"
-    }
+    },
+    "uncategorized": "Χωρίς κατηγοριοποίηση"
 }

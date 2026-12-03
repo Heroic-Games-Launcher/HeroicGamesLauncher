@@ -323,7 +323,6 @@
         "filters": "Filtrai",
         "only": "tik",
         "reset": "Atstatyti",
-        "uncategorized": "Be kategorijos",
         "no_categories": "Nėra pasirinktinių kategorijų. Pridėkite kategorijas naudojant kiekvieno žaidimo meniu.",
         "show_available_games": "Rodyti nepasiekiamus žaidimus",
         "show_installed_only": "Rodyti tik įdiegtus",
@@ -1757,5 +1756,6 @@
         "summaryValue": "Reikšmė",
         "version": "„Heroic“ versija",
         "wine-versions": "„Wine“ versija"
-    }
+    },
+    "uncategorized": "Be kategorijos"
 }

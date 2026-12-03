@@ -344,7 +344,6 @@
         "filters": "Filtros",
         "show_installed_only": "Mostrar solo lo instalado",
         "all_categories": "Todas las categorías",
-        "uncategorized": "Sin categoría",
         "select_all": "Seleccionar todo",
         "only": "solo",
         "reset": "Restablecer",
@@ -1799,5 +1798,6 @@
         "summaryValue": "Valor",
         "version": "Versión de Heroic",
         "wine-versions": "Versión de Wine"
-    }
+    },
+    "uncategorized": "Sin categoría"
 }

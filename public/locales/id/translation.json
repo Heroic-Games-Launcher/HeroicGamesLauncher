@@ -338,7 +338,6 @@
         "filters": "Filter",
         "all_categories": "Semua Kategori",
         "show_installed_only": "Tampilkan yang terinstal saja",
-        "uncategorized": "Tidak dikategorikan",
         "categories": "Kategori",
         "no_categories": "Tidak ada kategori khusus. Tambahkan kategori menggunakan menu setiap game.",
         "only": "hanya",
@@ -1774,5 +1773,6 @@
         "summaryValue": "Nilai",
         "version": "Versi Heroic",
         "wine-versions": "Versi Wine"
-    }
+    },
+    "uncategorized": "Tidak dikategorikan"
 }

@@ -338,7 +338,6 @@
         "filters": "Filter",
         "all_categories": "Alla kategorier",
         "show_installed_only": "Visa endast installerade",
-        "uncategorized": "Okategoriserad",
         "select_all": "Markera alla",
         "only": "endast",
         "reset": "Återställ",
@@ -1782,5 +1781,6 @@
         "summaryValue": "Värde",
         "version": "Heroic-version",
         "wine-versions": "Wine-versioner"
-    }
+    },
+    "uncategorized": "Okategoriserad"
 }

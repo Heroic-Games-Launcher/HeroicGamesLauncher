@@ -347,7 +347,6 @@
         "filters": "Filtres",
         "all_categories": "Totes les categories",
         "show_installed_only": "Mostra només els instal·lats",
-        "uncategorized": "Sense categoria",
         "categories": "Categories",
         "only": "només",
         "reset": "Restableix",
@@ -1809,5 +1808,6 @@
         "summaryValue": "Valor",
         "version": "Versió del Heroic",
         "wine-versions": "Versió del Wine"
-    }
+    },
+    "uncategorized": "Sense categoria"
 }

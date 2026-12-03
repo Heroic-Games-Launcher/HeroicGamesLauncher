@@ -346,7 +346,6 @@
         "filters": "Filtreler",
         "all_categories": "Tüm Kategoriler",
         "show_installed_only": "Yalnızca kurulu olanları göster",
-        "uncategorized": "Sınıflandırılmamış",
         "categories": "Kategoriler",
         "show_support_offline_only": "Yalnızca çevrim dışı desteklenenleri göster",
         "select_all": "Tümünü Seç",
@@ -1813,5 +1812,6 @@
         "summaryValue": "Değer",
         "version": "Heroic Sürümü",
         "wine-versions": "Wine sürümü"
-    }
+    },
+    "uncategorized": "Sınıflandırılmamış"
 }

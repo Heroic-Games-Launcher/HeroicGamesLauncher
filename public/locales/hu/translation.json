@@ -348,7 +348,6 @@
         "reset": "Visszaállítás",
         "show_installed_only": "Csak a telepítettek megjelenítése",
         "no_categories": "Nincsenek egyéni kategóriák. Adj hozzá kategóriákat a játékmenük használatával.",
-        "uncategorized": "Kategorizálatlan",
         "show_support_offline_only": "Csak az offline támogatásúak megjelenítése",
         "show_third_party_managed_only": "Csak a külső kezelésűek megjelenítése",
         "show_updates_only": "Csak a frissítésekkel rendelkező játékok megjelenítése",
@@ -1799,5 +1798,6 @@
         "summaryValue": "Érték",
         "version": "Heroic verzió",
         "wine-versions": "Wine verzió"
-    }
+    },
+    "uncategorized": "Kategorizálatlan"
 }

@@ -801,7 +801,6 @@
         "show_support_offline_only": "Taispeáin tacaíocht as líne amháin",
         "show_third_party_managed_only": "Taispeáin bainistithe tríú páirtí amháin",
         "show_updates_only": "Taispeáin cluichí le nuashonruithe amháin",
-        "uncategorized": "Gan catagóir",
         "platforms": "Ardán",
         "stores": "Siopaí",
         "display": "Taispeáint",
@@ -1744,5 +1743,6 @@
         "summaryValue": "Luach",
         "version": "Leagan Heroic",
         "wine-versions": "Leagan Wine"
-    }
+    },
+    "uncategorized": "Gan catagóir"
 }

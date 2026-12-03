@@ -782,7 +782,6 @@
         "show_updates_only": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "פלטפורמה",
         "stores": "חנויות",
         "display": "",
@@ -1743,5 +1742,6 @@
         "summaryValue": "ערך",
         "version": "גרסת Heroic",
         "wine-versions": "גרסת Wine"
-    }
+    },
+    "uncategorized": ""
 }

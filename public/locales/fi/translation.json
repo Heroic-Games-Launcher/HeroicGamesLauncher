@@ -341,7 +341,6 @@
         "reset": "Nollaa",
         "show_support_offline_only": "Näytä vain verkkoyhteyttä vaatimattomat",
         "select_all": "Valitse kaikki",
-        "uncategorized": "Luokittelemattomat",
         "show_installed_only": "Näytä vain asennetut",
         "show_third_party_managed_only": "Näytä vain kolmansien osapuolten ylläpitämät",
         "no_categories": "Muovattuja luokituksia ei ole. Lisää luokkia käyttäen pelivalikkoja.",
@@ -1779,5 +1778,6 @@
         "summaryValue": "Arvo",
         "version": "Heroic-versio",
         "wine-versions": "Wine-versio"
-    }
+    },
+    "uncategorized": "Luokittelemattomat"
 }

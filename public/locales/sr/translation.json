@@ -341,7 +341,6 @@
         "no_categories": "Нема прилагођених категорија. Додајте категорије користећи сваки мени игре.",
         "show_installed_only": "Прикажи само инсталиране игре",
         "show_support_offline_only": "Прикажи само оне које су подржане без интернета",
-        "uncategorized": "Некатегоризовано",
         "show_updates_only": "Прикажи само игре са ажурирањима",
         "show_third_party_managed_only": "",
         "only": "",
@@ -1756,5 +1755,6 @@
             "per-game": "Подешавања игре"
         },
         "wine-versions": "Wine верзија"
-    }
+    },
+    "uncategorized": "Некатегоризовано"
 }

@@ -342,7 +342,6 @@
         "filters": "フィルター",
         "all_categories": "すべてのカテゴリー",
         "show_installed_only": "インストール済みのゲームのみ表示する",
-        "uncategorized": "未分類",
         "categories": "カテゴリー",
         "select_all": "すべて選択",
         "reset": "リセット",
@@ -1802,5 +1801,6 @@
         "summaryValue": "値",
         "version": "Heroicバージョン",
         "wine-versions": "Wineバージョン"
-    }
+    },
+    "uncategorized": "未分類"
 }

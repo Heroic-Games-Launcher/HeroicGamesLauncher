@@ -343,7 +343,6 @@
         "store": "Filtrer le magasin",
         "filters": "Filtres",
         "all_categories": "Toutes les catégories",
-        "uncategorized": "Sans catégorie",
         "show_installed_only": "N'afficher que les jeux installés",
         "select_all": "Tout sélectionner",
         "categories": "Catégories",
@@ -1810,5 +1809,6 @@
         "summaryValue": "Valeur",
         "version": "Version d'Heroic",
         "wine-versions": "Version de Wine"
-    }
+    },
+    "uncategorized": "Sans catégorie"
 }

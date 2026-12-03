@@ -406,7 +406,6 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "display": "",
         "stores": "",
         "hidden": "",
@@ -1718,5 +1717,6 @@
     "changelog": {
         "view_full": ""
     },
-    "Update available!": ""
+    "Update available!": "",
+    "uncategorized": ""
 }

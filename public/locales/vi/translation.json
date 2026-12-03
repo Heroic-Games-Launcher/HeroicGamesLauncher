@@ -345,7 +345,6 @@
         "show_support_offline_only": "Chỉ hiển thị được hỗ trợ ngoại tuyến",
         "show_third_party_managed_only": "Chỉ hiển thị do bên thứ ba quản lý",
         "show_updates_only": "Chỉ hiển thị các trò chơi có bản cập nhật",
-        "uncategorized": "Chưa được phân loại",
         "platforms": "Platform",
         "stores": "Cửa hàng",
         "display": "",
@@ -1769,5 +1768,6 @@
         "summaryValue": "Value",
         "version": "Phiên bản Heroic",
         "wine-versions": "Phiên bản Wine"
-    }
+    },
+    "uncategorized": "Chưa được phân loại"
 }

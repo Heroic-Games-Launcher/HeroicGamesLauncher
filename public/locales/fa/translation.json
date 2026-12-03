@@ -345,7 +345,6 @@
         "reset": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": "",
         "platforms": "Platform",
         "stores": "فروشگاهها",
         "display": "",
@@ -1760,5 +1759,6 @@
         "summaryValue": "مقدار",
         "version": "Heroic Version",
         "wine-versions": "نسخه Wine"
-    }
+    },
+    "uncategorized": ""
 }

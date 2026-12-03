@@ -346,7 +346,6 @@
         "store": "Filtreeri poodi",
         "filters": "Filtrid",
         "show_installed_only": "Näita ainult paigaldatud",
-        "uncategorized": "Pole kategoorias",
         "reset": "Lähtesta",
         "select_all": "Vali kõik",
         "categories": "Kategooriad",
@@ -1813,5 +1812,6 @@
         "summaryValue": "Väärtus",
         "version": "Heroicu versioon",
         "wine-versions": "Wine'i versioon"
-    }
+    },
+    "uncategorized": "Pole kategoorias"
 }

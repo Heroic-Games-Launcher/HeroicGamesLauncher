@@ -338,7 +338,6 @@
         "filters": "التصفية",
         "all_categories": "كلُّ الفئات",
         "show_installed_only": "أظهر المُثبَّت فقط",
-        "uncategorized": "ليست من فئة",
         "categories": "الفئات",
         "select_all": "حدِّد الكلَّ",
         "only": "فقط",
@@ -1774,5 +1773,6 @@
         "summaryValue": "القيمة",
         "version": "إصدار هِرُوِك",
         "wine-versions": "إصدار واين"
-    }
+    },
+    "uncategorized": "ليست من فئة"
 }
