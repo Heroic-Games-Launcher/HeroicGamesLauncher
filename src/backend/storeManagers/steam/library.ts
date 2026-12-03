@@ -38,6 +38,7 @@ import {
   currentOsList,
   describeError,
   installedPlatformFor,
+  isLibraryApp,
   isSteamSupported,
   platformArgs,
   steamCall,
@@ -151,6 +152,7 @@ export default class SteamLibraryManager implements LibraryManager {
         skipped++
         continue
       }
+      if (!isLibraryApp(game)) continue
       const appId = String(game.app_id)
       const info = this.steamToUnifiedInfo(game)
 
@@ -158,6 +160,12 @@ export default class SteamLibraryManager implements LibraryManager {
       // own a license for it themselves.
       if (game.is_family_shared) {
         info.isFamilyShare = true
+      }
+
+      if (game.type === 'Removed') {
+        info.storeStatus = 'removed'
+      } else if (game.type === 'Delisted') {
+        info.storeStatus = 'delisted'
       }
 
       if (game.is_installed && game.install_path) {
@@ -386,7 +394,7 @@ export default class SteamLibraryManager implements LibraryManager {
           '--check-updates'
         ])
         const updates = games
-          .filter((game) => game.update_available)
+          .filter((game) => isLibraryApp(game) && game.update_available)
           .map((game) => String(game.app_id))
         if (updates.length) {
           logInfo(

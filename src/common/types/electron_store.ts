@@ -88,6 +88,8 @@ export interface StoreStructure {
     credentials?: ZoomCredentials
     isLoggedIn: boolean
     username?: string
+    // Selected Zoom download files per app, then per install platform
+    installedFileIds?: Record<string, Record<string, string[]>>
   }
   steamConfigStore: {
     isLoggedIn: boolean

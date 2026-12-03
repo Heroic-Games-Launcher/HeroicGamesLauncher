@@ -60,3 +60,22 @@ export const toIntlLocale = (language: string): string => {
     return 'en'
   }
 }
+
+// IPC-safe description of an install info failure. Keep it a string so it can
+// cross the Electron boundary without relying on Error serialization.
+export const serializeInstallInfoError = (error: unknown): string => {
+  if (error instanceof Error) {
+    return error.message || error.name || 'Unknown error'
+  }
+
+  if (typeof error === 'string') {
+    return error || 'Unknown error'
+  }
+
+  try {
+    const serialized = JSON.stringify(error)
+    return serialized && serialized !== '{}' ? serialized : 'Unknown error'
+  } catch {
+    return 'Unknown error'
+  }
+}

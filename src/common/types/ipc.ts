@@ -248,6 +248,13 @@ interface AsyncIPCFunctions {
     branch?: string,
     build?: string
   ) => Promise<InstallInfo | null>
+  getInstallInfoResult: (
+    appName: string,
+    runner: Runner,
+    installPlatform: InstallPlatform,
+    build?: string,
+    branch?: string
+  ) => Promise<{ info: InstallInfo | null; error?: string }>
   getUserInfo: () => Promise<UserInfo | undefined>
   getAmazonUserInfo: () => Promise<NileUserData | undefined>
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>
@@ -304,6 +311,10 @@ interface AsyncIPCFunctions {
   authItchio: (data: ItchioRegisterData) => Promise<{
     status: 'done' | 'failed'
     user: ItchioUserData | undefined
+  }>
+  itchioAddGameToCatalog: (appName: string) => Promise<{
+    status: 'done' | 'failed'
+    error?: string
   }>
   getItchioOAuthUrl: () => Promise<ItchioOAuthLoginData>
   authItchioOAuth: (data: ItchioOAuthCodeData) => Promise<{

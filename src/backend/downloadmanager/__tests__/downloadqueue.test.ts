@@ -56,13 +56,14 @@ const pending = new Map<string, (status: DMStatus) => void>()
 
 function element(
   appName: string,
-  type: DMQueueElement['type'] = 'install'
+  type: DMQueueElement['type'] = 'install',
+  runner = 'steam'
 ): DMQueueElement {
   return {
     type,
     params: {
       appName,
-      runner: 'steam',
+      runner,
       path: '/games',
       platformToInstall: 'linux',
       gameInfo: { title: appName }
@@ -108,6 +109,18 @@ async function pauseFirstDownload() {
   await flush()
   expect(dm.isPaused()).toBe(true)
 }
+
+describe('update capability', () => {
+  it('never queues an update for a store without an update flow', async () => {
+    await dm.addToQueue(element('zoom-game', 'update', 'zoom'), {
+      userStarted: true
+    })
+    await flush()
+
+    expect(queued()).toEqual([])
+    expect(update).not.toHaveBeenCalled()
+  })
+})
 
 describe('starting a download while one is paused', () => {
   it('starts the new one and queues the paused one', async () => {
