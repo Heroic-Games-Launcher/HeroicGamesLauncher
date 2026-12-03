@@ -29,9 +29,12 @@ describe('getInfoFromPCGamingWiki', () => {
     expect(result).toStrictEqual(testPCGamingWikiInfo)
   })
 
-  test('fetches successfully via id', async () => {
+  test('resolves the GOG id through the redirect API', async () => {
     const mockAxios = jest.spyOn(axiosClient, 'get').mockResolvedValueOnce({
-      data: { cargoquery: [{ title: { pageID: 1 } }] }
+      status: 302,
+      headers: {
+        location: 'https://www.pcgamingwiki.com/wiki/The_Witcher_3:_Wild_Hunt'
+      }
     })
     mockAxios.mockResolvedValueOnce({
       data: {
@@ -51,6 +54,37 @@ describe('getInfoFromPCGamingWiki', () => {
 
     const result = await getInfoFromPCGamingWiki('The Witcher 3', '1234')
     expect(result).toStrictEqual(testPCGamingWikiInfo)
+    expect(mockAxios).toHaveBeenNthCalledWith(
+      1,
+      expect.stringContaining('api/gog.php?page=1234'),
+      expect.objectContaining({ maxRedirects: 0 })
+    )
+    expect(mockAxios).toHaveBeenNthCalledWith(
+      2,
+      expect.stringContaining('page=The%20Witcher%203%3A%20Wild%20Hunt'),
+      expect.anything()
+    )
+  })
+
+  test('falls back to the title search when the GOG redirect does not resolve', async () => {
+    const mockAxios = jest.spyOn(axiosClient, 'get').mockResolvedValueOnce({
+      status: 200,
+      headers: {}
+    })
+    mockAxios.mockResolvedValueOnce({
+      data: { query: { search: [{ pageid: 1, title: 'Hades' }] } }
+    })
+    mockAxios.mockResolvedValueOnce({
+      data: { parse: { wikitext: { '*': '|steam appid  = 100\n' } } }
+    })
+
+    const result = await getInfoFromPCGamingWiki('Hades', '1234')
+    expect(result?.steamID).toBe('100')
+    expect(mockAxios).toHaveBeenNthCalledWith(
+      3,
+      expect.stringContaining('pageid=1'),
+      expect.anything()
+    )
   })
 
   test('prefers exact title match over first search result', async () => {

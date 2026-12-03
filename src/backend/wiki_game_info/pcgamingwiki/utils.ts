@@ -13,9 +13,9 @@ import { logError, logInfo, LogPrefix } from 'backend/logger'
 import { GameScoreInfo, PCGamingWikiInfo } from 'common/types'
 import { pcgwGet } from './client'
 
-type CargoQueryResponse = {
-  cargoquery: Array<{ title?: { pageID?: string } }>
-}
+const PCGW_BASE_URL = 'https://www.pcgamingwiki.com'
+const API_URL = `${PCGW_BASE_URL}/w/api.php`
+const GOG_REDIRECT_URL = `${PCGW_BASE_URL}/api/gog.php`
 
 type SearchResponse = {
   query: { search: Array<{ pageid: string; title?: string }> }
@@ -30,6 +30,13 @@ type ImageInfoResponse = {
 type ParseResponse = {
   parse: { wikitext?: { '*'?: string } }
 }
+
+/**
+ * A PCGamingWiki page can be addressed either by its numeric id or by its
+ * title. The GOG redirect API only gives us the title, while the search API
+ * gives us the id.
+ */
+type PageRef = { pageId: string } | { pageTitle: string }
 
 type PCGamingWikiResult =
   | { status: 'found'; info: PCGamingWikiInfo }
@@ -54,13 +61,13 @@ export async function fetchPCGamingWikiInfo(
 
     logInfo(`Getting PCGamingWiki data for ${title}`, LogPrefix.ExtraGameInfo)
 
-    const id = await getPageID(title, gogID)
+    const page = await resolvePage(title, gogID)
 
-    if (!id) {
+    if (!page) {
       return { status: 'notFound' }
     }
 
-    const wikitext = await getWikiText(id)
+    const wikitext = await getWikiText(page)
 
     if (!wikitext) {
       return { status: 'notFound' }
@@ -110,21 +117,58 @@ function getReleaseDates(wikitext: string) {
   return releaseDates
 }
 
-async function getPageID(title: string, id?: string): Promise<string | null> {
-  if (id) {
-    const { data } = await pcgwGet<CargoQueryResponse>(
-      `https://www.pcgamingwiki.com/w/api.php?action=cargoquery&tables=Infobox_game&fields=Infobox_game._pageID%3DpageID%2C&where=Infobox_game.GOGcom_ID%20HOLDS%20${id}&format=json`
-    )
-
-    const number = data.cargoquery[0]?.title?.pageID
-
-    if (number) {
-      return number
+async function resolvePage(
+  title: string,
+  gogId?: string
+): Promise<PageRef | null> {
+  if (gogId) {
+    const pageTitle = await getPageTitleFromGogId(gogId)
+    if (pageTitle) {
+      return { pageTitle }
     }
   }
 
+  const pageId = await searchPageId(title)
+  return pageId ? { pageId } : null
+}
+
+/**
+ * Resolves a GOG product id to a wiki page using PCGamingWiki's redirect API.
+ *
+ * This replaces the old `cargoquery` lookup: since the August 2026 server
+ * migration the Cargo endpoint requires an authenticated bot password (and the
+ * `Infobox_game` table was renamed to `Game`), so it is not usable by an
+ * unauthenticated launcher anymore.
+ */
+async function getPageTitleFromGogId(gogId: string): Promise<string | null> {
+  try {
+    const { headers } = await pcgwGet<unknown>(
+      `${GOG_REDIRECT_URL}?page=${encodeURIComponent(gogId)}`,
+      { maxRedirects: 0, validateStatus: () => true }
+    )
+
+    return pageTitleFromLocation(headers?.location)
+  } catch {
+    return null
+  }
+}
+
+function pageTitleFromLocation(location: unknown): string | null {
+  if (typeof location !== 'string') return null
+
+  const match = /\/wiki\/([^?#]+)/.exec(location)
+  if (!match) return null
+
+  try {
+    return decodeURIComponent(match[1]).replaceAll('_', ' ')
+  } catch {
+    return null
+  }
+}
+
+async function searchPageId(title: string): Promise<string | null> {
   const { data } = await pcgwGet<SearchResponse>(
-    `https://www.pcgamingwiki.com/w/api.php?action=query&list=search&srsearch=${title.replaceAll(
+    `${API_URL}?action=query&list=search&srsearch=${title.replaceAll(
       ' ',
       '%20'
     )}&format=json`
@@ -141,7 +185,7 @@ async function getPageID(title: string, id?: string): Promise<string | null> {
 async function getImageUrl(fileName: string): Promise<string | undefined> {
   try {
     const { data } = await pcgwGet<ImageInfoResponse>(
-      `https://www.pcgamingwiki.com/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(
+      `${API_URL}?action=query&format=json&prop=imageinfo&iiprop=url&titles=${encodeURIComponent(
         `File:${fileName}`
       )}`
     )
@@ -154,9 +198,14 @@ async function getImageUrl(fileName: string): Promise<string | undefined> {
   }
 }
 
-async function getWikiText(id: string): Promise<string | null> {
+async function getWikiText(page: PageRef): Promise<string | null> {
+  const pageParam =
+    'pageId' in page
+      ? `pageid=${page.pageId}`
+      : `page=${encodeURIComponent(page.pageTitle)}`
+
   const { data } = await pcgwGet<ParseResponse>(
-    `https://www.pcgamingwiki.com/w/api.php?action=parse&format=json&pageid=${id}&redirects=true&prop=wikitext`
+    `${API_URL}?action=parse&format=json&${pageParam}&redirects=true&prop=wikitext`
   )
 
   if (!data.parse.wikitext || !data.parse.wikitext['*']) {
