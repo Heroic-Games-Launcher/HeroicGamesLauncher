@@ -223,6 +223,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         className="settingsTabs"
         idPrefix="settings-games"
         activation="manual"
+        gamepadNavigation
       />
 
       {isDefault && (

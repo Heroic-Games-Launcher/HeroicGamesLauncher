@@ -109,24 +109,44 @@ describe('Tabs gamepad navigation', () => {
   it('moves to the next and previous tab with wrap-around', () => {
     const onChange = jest.fn()
     const { rerender } = render(
-      <Tabs items={items} value="one" onChange={onChange} />
+      <Tabs items={items} value="one" onChange={onChange} gamepadNavigation />
     )
 
     act(() => dispatchTab(1))
     expect(onChange).toHaveBeenLastCalledWith('two')
 
-    rerender(<Tabs items={items} value="three" onChange={onChange} />)
+    rerender(
+      <Tabs items={items} value="three" onChange={onChange} gamepadNavigation />
+    )
     act(() => dispatchTab(1))
     expect(onChange).toHaveBeenLastCalledWith('one')
 
-    rerender(<Tabs items={items} value="one" onChange={onChange} />)
+    rerender(
+      <Tabs items={items} value="one" onChange={onChange} gamepadNavigation />
+    )
     act(() => dispatchTab(-1))
     expect(onChange).toHaveBeenLastCalledWith('three')
   })
 
+  it('does nothing by default without opting in', () => {
+    const onChange = jest.fn()
+    render(<Tabs items={items} value="one" onChange={onChange} />)
+
+    act(() => dispatchTab(1))
+
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
   it('does nothing when there is a single tab', () => {
     const onChange = jest.fn()
-    render(<Tabs items={items.slice(0, 1)} value="one" onChange={onChange} />)
+    render(
+      <Tabs
+        items={items.slice(0, 1)}
+        value="one"
+        onChange={onChange}
+        gamepadNavigation
+      />
+    )
 
     act(() => dispatchTab(1))
 
@@ -136,7 +156,7 @@ describe('Tabs gamepad navigation', () => {
   it('ignores the event when another tablist is preferred', () => {
     const onChange = jest.fn()
     document.body.innerHTML = `
-      <div role="tablist">
+      <div role="tablist" data-gamepad-tabs="true">
         <button role="tab" aria-selected="true">Other one</button>
         <button role="tab">Other two</button>
       </div>

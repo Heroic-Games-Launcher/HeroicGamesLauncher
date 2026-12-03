@@ -23,7 +23,7 @@ const mockRects = () => {
 const buildSettings = () => {
   document.body.innerHTML = `
     <div class="settingsPane">
-      <div role="tablist">
+      <div role="tablist" data-gamepad-tabs="true">
         <button role="tab" aria-selected="false" aria-controls="tabpanel-wine">Wine</button>
         <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
       </div>
@@ -119,13 +119,13 @@ describe('settingsFocus', () => {
   it('prefers the inner tablist when legacy ids collide with the sidebar', () => {
     document.body.innerHTML = `
       <div class="settingsSidebar">
-        <div role="tablist" id="sidebar-list">
+        <div role="tablist" id="sidebar-list" data-gamepad-tabs="true">
           <button role="tab" aria-selected="false" aria-controls="tabpanel-advanced">Games</button>
           <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
         </div>
       </div>
       <div class="settingsPane">
-        <div role="tablist" id="inner-list">
+        <div role="tablist" id="inner-list" data-gamepad-tabs="true">
           <button role="tab" aria-selected="false" aria-controls="tabpanel-wine">Wine</button>
           <button role="tab" aria-selected="true" aria-controls="tabpanel-advanced">Advanced</button>
         </div>

@@ -147,11 +147,18 @@ export function getVisibleTabButtons(tablist: HTMLElement): HTMLElement[] {
   )
 }
 
+const isGamepadTabList = (list: HTMLElement) =>
+  list.dataset.gamepadTabs === 'true'
+
 export function getPreferredTabList(): HTMLElement | null {
   const active = document.activeElement as HTMLElement | null
 
   const focusedList = active?.closest<HTMLElement>('[role="tablist"]')
-  if (focusedList && getVisibleTabButtons(focusedList).length > 1) {
+  if (
+    focusedList &&
+    isGamepadTabList(focusedList) &&
+    getVisibleTabButtons(focusedList).length > 1
+  ) {
     return focusedList
   }
 
@@ -178,7 +185,8 @@ export function getPreferredTabList(): HTMLElement | null {
       }) ?? controllingTabs[0]
 
     const list = controllingTab?.closest<HTMLElement>('[role="tablist"]')
-    if (list && getVisibleTabButtons(list).length > 1) return list
+    if (list && isGamepadTabList(list) && getVisibleTabButtons(list).length > 1)
+      return list
   }
 
   return (

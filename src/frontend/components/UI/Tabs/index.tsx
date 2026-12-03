@@ -31,6 +31,9 @@ interface TabsProps<T extends string> {
   idPrefix?: string
   // `auto` activates a tab when arrowing to it; `manual` only moves focus.
   activation?: TabActivation
+  // Opt in to L2/R2 tab switching. Off by default so existing tablists keep
+  // their current keyboard/mouse behaviour.
+  gamepadNavigation?: boolean
 }
 
 export default function Tabs<T extends string>({
@@ -40,6 +43,7 @@ export default function Tabs<T extends string>({
   className,
   idPrefix = 'tab',
   activation = 'auto',
+  gamepadNavigation = false,
   'aria-label': ariaLabel
 }: TabsProps<T>) {
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
@@ -91,13 +95,17 @@ export default function Tabs<T extends string>({
   }
 
   useEffect(() => {
+    if (!gamepadNavigation) return
+
     window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
     return () => {
       window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
     }
-  }, [items.length])
+  }, [items.length, gamepadNavigation])
 
   useEffect(() => {
+    if (!gamepadNavigation) return
+
     const onGamepadTab = (event: Event) => {
       const root = rootRef.current
       if (!root || getPreferredTabList() !== root) return
@@ -127,13 +135,14 @@ export default function Tabs<T extends string>({
 
     window.addEventListener(GAMEPAD_TAB_EVENT, onGamepadTab)
     return () => window.removeEventListener(GAMEPAD_TAB_EVENT, onGamepadTab)
-  }, [])
+  }, [gamepadNavigation])
 
   return (
     <div
       ref={rootRef}
       className={classNames('Tabs', 'scrollbar--none', className)}
       role="tablist"
+      data-gamepad-tabs={gamepadNavigation ? 'true' : undefined}
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
     >

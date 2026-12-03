@@ -367,6 +367,7 @@ function Settings() {
                       className="settingsNav settingsNav--tabs"
                       idPrefix="settings-nav"
                       activation="manual"
+                      gamepadNavigation
                     />
                     {settingsSearchRow}
                   </>
