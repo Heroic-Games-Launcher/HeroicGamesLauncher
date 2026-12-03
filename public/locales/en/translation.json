@@ -663,9 +663,7 @@
         "show_steam_owned_only": "Show Steam owned games only",
         "show_support_offline_only": "Show offline-supported only",
         "show_third_party_managed_only": "Show third-party managed only",
-        "show_updates_only": "Show games with updates only",
-        "stores": "Stores",
-        "uncategorized": "Uncategorized"
+        "show_updates_only": "Show games with updates only"
     },
     "help": {
         "advertiseAvxForRosetta": "Enables AVX instruction set support when running windows games through Rosetta on Apple Silicon macs. This may be required for some games like Death Stranding that need AVX support.",
@@ -1799,6 +1797,7 @@
         }
     },
     "stores": "Stores",
+    "uncategorized": "Uncategorized",
     "support": {
         "actions": {
             "copyEmail": "Copy email",
