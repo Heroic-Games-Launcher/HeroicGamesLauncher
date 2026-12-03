@@ -3,13 +3,15 @@ import { SteamUser } from './user'
 import { libraryManagerMap } from '..'
 import {
   getSteamDownloadLimit,
-  getSteamLinuxRuntimeSettings,
   runAurelia,
-  setSteamDownloadLimit,
-  setSteamLinuxRuntimeSetting,
-  syncSteamLinuxRuntime
+  setSteamDownloadLimit
 } from './aurelia'
 import { describeError } from './utils'
+import {
+  getSteamLinuxRuntimeSettings,
+  setSteamLinuxRuntimeSetting,
+  syncSteamLinuxRuntime
+} from './linux_runtime'
 import { logError, LogPrefix } from 'backend/logger'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
@@ -26,18 +28,6 @@ addHandler('getSteamDownloadLimit', async () => getSteamDownloadLimit())
 
 addHandler('setSteamDownloadLimit', async (_e, kbit) =>
   setSteamDownloadLimit(kbit)
-)
-
-addHandler('getSteamLinuxRuntimeSettings', async () =>
-  getSteamLinuxRuntimeSettings()
-)
-
-addHandler('setSteamLinuxRuntimeSetting', async (_e, key, value) =>
-  setSteamLinuxRuntimeSetting(key, value)
-)
-
-addHandler('syncSteamLinuxRuntime', async (_e, appName, choice) =>
-  syncSteamLinuxRuntime(appName, choice)
 )
 
 addHandler('getSteamCloudSyncStatus', (_e, appName) =>
@@ -59,6 +49,18 @@ addHandler('listSteamCloudFiles', async (_e, appName) =>
 addHandler('setSteamDlcEnabled', async (_e, dlcAppId, enabled) =>
   // setDlcEnabled operates on the DLC's app id, not a specific game instance.
   libraryManagerMap['steam'].getGame(dlcAppId).setDlcEnabled(dlcAppId, enabled)
+)
+
+addHandler('getSteamLinuxRuntimeSettings', async () =>
+  getSteamLinuxRuntimeSettings()
+)
+
+addHandler('setSteamLinuxRuntimeSetting', async (_e, key, value) =>
+  setSteamLinuxRuntimeSetting(key, value)
+)
+
+addHandler('syncSteamLinuxRuntime', async (_e, appName, choice) =>
+  syncSteamLinuxRuntime(appName, choice)
 )
 
 addHandler('getSteamLaunchTargets', async (_e, appName) =>

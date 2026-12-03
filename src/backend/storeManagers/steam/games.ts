@@ -46,7 +46,6 @@ import {
   recordCloudSyncResult
 } from './cloud_sync_status'
 import {
-  applySteamLinuxRuntime,
   aureliaSupportsLaunchOption,
   disableAureliaCloudSync,
   runAurelia,
@@ -55,7 +54,7 @@ import {
   makeAureliaProgressHandler,
   AureliaError
 } from './aurelia'
-import { linuxRuntimeOutputHandler } from './linux_runtime'
+import { applySteamLinuxRuntime } from './linux_runtime'
 import {
   aureliaPlatform,
   describeError,
@@ -685,7 +684,6 @@ export default class SteamGame implements Game {
     }
   }
 
-  /** Pass the custom prefix to Aurelia. */
   /** Pass the runtime choice to Aurelia. */
   private async applyLinuxRuntime(
     gameSettings: GameSettings,
@@ -712,6 +710,7 @@ export default class SteamGame implements Game {
     }
   }
 
+  /** Pass the custom prefix to Aurelia. */
   private async applyPrefix(
     gameSettings: GameSettings,
     logWriter?: LogWriter
@@ -1162,8 +1161,7 @@ export default class SteamGame implements Game {
 
     const res = await libraryManagerMap['steam'].runRunnerCommand(playCommand, {
       abortId: this.id,
-      logWriters: [logWriter],
-      onOutput: linuxRuntimeOutputHandler(this.id, logWriter)
+      logWriters: [logWriter]
     })
 
     launchCleanup(prep.rpcClient)

@@ -1,11 +1,14 @@
 import { sendGameStatusUpdate } from 'backend/utils'
 import type LogWriter from 'backend/logger/log_writer'
+import type { ChildProcess } from 'child_process'
 import {
   linuxRuntimeOutputHandler,
-  parseLinuxRuntimeEvent
+  parseLinuxRuntimeEvent,
+  withLinuxRuntimeEvents
 } from '../linux_runtime'
 
 jest.mock('backend/utils', () => ({ sendGameStatusUpdate: jest.fn() }))
+jest.mock('../aurelia', () => ({}))
 
 const applied =
   '{"event":"linux_runtime","name":"Steam Linux Runtime 1.0 (scout)","runtime":"scout","runtime_app_id":1070560,"state":"applied"}'
@@ -76,5 +79,29 @@ describe('linuxRuntimeOutputHandler', () => {
     expect(log.logWarning).toHaveBeenCalledWith(
       'Could not install SLR 3.0: offline'
     )
+  })
+})
+
+describe('withLinuxRuntimeEvents', () => {
+  const child = {} as ChildProcess
+
+  it('leaves other commands alone', () => {
+    const options = { abortId: '70', logWriters: [] }
+    expect(withLinuxRuntimeEvents(['install', '70'], options)).toBe(options)
+  })
+
+  it('follows play output and keeps the caller handler', () => {
+    const log = writer()
+    const onOutput = jest.fn()
+    const options = withLinuxRuntimeEvents(['play', '70'], {
+      abortId: '70',
+      logWriters: [log as unknown as LogWriter],
+      onOutput
+    })
+    options.onOutput?.(`${applied}\n`, child)
+    expect(log.logInfo).toHaveBeenCalledWith(
+      'Running in Steam Linux Runtime 1.0 (scout)'
+    )
+    expect(onOutput).toHaveBeenCalledWith(`${applied}\n`, child)
   })
 })
