@@ -152,23 +152,54 @@ function Settings() {
   )
 
   useEffect(() => {
-    let frame: number | undefined
+    const MAX_RETRIES = 40
+    const RETRY_MS = 50
+    let retryTimer: ReturnType<typeof setTimeout> | undefined
+    let cancelled = false
 
-    const focusOnGamepadEntry = () => {
+    const bodyFocused = () => {
       const active = document.activeElement
-      const bodyFocused =
+      return (
         !active ||
         active === document.body ||
         active === document.documentElement ||
         active.id === 'app'
-      const gamepadEntry =
-        document.body.classList.contains('gamepad-active') ||
-        (isGamepadConnected() && bodyFocused)
+      )
+    }
 
-      if (!gamepadEntry) return
+    // While the pane is mounting, keep trying for a short window. During a
+    // normal gamepad route change focus may be on the sidebar; that still
+    // counts. Once the user focuses a control (or anything outside the nav),
+    // stop so we never steal focus.
+    const canKeepRetrying = (requireBody: boolean) => {
+      if (bodyFocused()) return true
+      if (requireBody) return false
 
+      const active = document.activeElement as HTMLElement | null
+      return !!active?.closest('.settingsNav, .settingsSidebar')
+    }
+
+    const attemptFocus = (attempt: number, requireBody: boolean) => {
+      if (cancelled || !canKeepRetrying(requireBody)) return
+
+      if (focusFirstSettingsControl()) return
+      if (attempt >= MAX_RETRIES) return
+
+      retryTimer = setTimeout(
+        () => attemptFocus(attempt + 1, requireBody),
+        RETRY_MS
+      )
+    }
+
+    const focusOnGamepadEntry = () => {
+      const gamepadAction = document.body.classList.contains('gamepad-active')
+      const connectedEntry = isGamepadConnected() && bodyFocused()
+
+      if (!gamepadAction && !connectedEntry) return
+
+      if (retryTimer !== undefined) clearTimeout(retryTimer)
       document.body.classList.add('gamepad-active')
-      frame = requestAnimationFrame(() => focusFirstSettingsControl())
+      attemptFocus(0, !gamepadAction)
     }
 
     focusOnGamepadEntry()
@@ -177,7 +208,8 @@ function Settings() {
     window.addEventListener('gamepadconnected', focusOnGamepadEntry)
 
     return () => {
-      if (frame !== undefined) cancelAnimationFrame(frame)
+      cancelled = true
+      if (retryTimer !== undefined) clearTimeout(retryTimer)
       window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
     }
   }, [type, appName, currentConfig])
