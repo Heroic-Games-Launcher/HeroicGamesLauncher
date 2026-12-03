@@ -33,7 +33,11 @@ import {
 import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
-import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
+import {
+  canContinueSettingsFocusRetry,
+  focusFirstSettingsControl,
+  retrySettingsFocus
+} from 'frontend/helpers/settingsFocus'
 import { isGamepadConnected } from 'frontend/helpers/gamepad'
 import {
   ArchiveRestore,
@@ -152,54 +156,33 @@ function Settings() {
   )
 
   useEffect(() => {
-    const MAX_RETRIES = 40
-    const RETRY_MS = 50
-    let retryTimer: ReturnType<typeof setTimeout> | undefined
-    let cancelled = false
+    let cancelFocus: (() => void) | undefined
 
-    const bodyFocused = () => {
-      const active = document.activeElement
-      return (
+    const focusOnGamepadEntry = () => {
+      const active = document.activeElement as HTMLElement | null
+      const gamepadActive = document.body.classList.contains('gamepad-active')
+      const bodyFocused =
         !active ||
         active === document.body ||
         active === document.documentElement ||
         active.id === 'app'
-      )
-    }
+      const connectedEntry = isGamepadConnected() && bodyFocused
 
-    // While the pane is mounting, keep trying for a short window. During a
-    // normal gamepad route change focus may be on the sidebar; that still
-    // counts. Once the user focuses a control (or anything outside the nav),
-    // stop so we never steal focus.
-    const canKeepRetrying = (requireBody: boolean) => {
-      if (bodyFocused()) return true
-      if (requireBody) return false
+      if (!gamepadActive && !connectedEntry) return
 
-      const active = document.activeElement as HTMLElement | null
-      return !!active?.closest('.settingsNav, .settingsSidebar')
-    }
-
-    const attemptFocus = (attempt: number, requireBody: boolean) => {
-      if (cancelled || !canKeepRetrying(requireBody)) return
-
-      if (focusFirstSettingsControl()) return
-      if (attempt >= MAX_RETRIES) return
-
-      retryTimer = setTimeout(
-        () => attemptFocus(attempt + 1, requireBody),
-        RETRY_MS
-      )
-    }
-
-    const focusOnGamepadEntry = () => {
-      const gamepadAction = document.body.classList.contains('gamepad-active')
-      const connectedEntry = isGamepadConnected() && bodyFocused()
-
-      if (!gamepadAction && !connectedEntry) return
-
-      if (retryTimer !== undefined) clearTimeout(retryTimer)
+      cancelFocus?.()
       document.body.classList.add('gamepad-active')
-      attemptFocus(0, !gamepadAction)
+
+      const requireBody = !gamepadActive
+      cancelFocus = retrySettingsFocus(
+        () => focusFirstSettingsControl(),
+        () =>
+          canContinueSettingsFocusRetry(
+            requireBody,
+            document.activeElement as HTMLElement | null,
+            document.body.classList.contains('gamepad-active')
+          )
+      )
     }
 
     focusOnGamepadEntry()
@@ -208,8 +191,7 @@ function Settings() {
     window.addEventListener('gamepadconnected', focusOnGamepadEntry)
 
     return () => {
-      cancelled = true
-      if (retryTimer !== undefined) clearTimeout(retryTimer)
+      cancelFocus?.()
       window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
     }
   }, [type, appName, currentConfig])

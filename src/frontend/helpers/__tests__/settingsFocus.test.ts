@@ -8,8 +8,10 @@ import {
   getActiveSettingsScope,
   getFocusableControls,
   getPreferredTabList,
+  canContinueSettingsFocusRetry,
   hasSwitchableTablist,
   isTabSwitchingBlocked,
+  retrySettingsFocus,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
   rememberGamepadTabListForFocus,
@@ -315,5 +317,72 @@ describe('settingsFocus', () => {
     scrollTabPanelToTop(tab)
 
     expect(panel.scrollTop).toBe(0)
+  })
+})
+
+describe('settings focus retry', () => {
+  afterEach(() => {
+    jest.useRealTimers()
+  })
+
+  it('stops once focus succeeds', () => {
+    jest.useFakeTimers()
+    const focus = jest
+      .fn()
+      .mockReturnValueOnce(false)
+      .mockReturnValueOnce(false)
+      .mockReturnValue(true)
+
+    retrySettingsFocus(focus, () => true, { retryMs: 50 })
+
+    expect(focus).toHaveBeenCalledTimes(1)
+    jest.advanceTimersByTime(100)
+    expect(focus).toHaveBeenCalledTimes(3)
+    jest.advanceTimersByTime(500)
+    expect(focus).toHaveBeenCalledTimes(3)
+  })
+
+  it('stops when the stop condition becomes false', () => {
+    jest.useFakeTimers()
+    const focus = jest.fn().mockReturnValue(false)
+    let canContinue = true
+
+    retrySettingsFocus(focus, () => canContinue, { retryMs: 50 })
+    canContinue = false
+
+    jest.advanceTimersByTime(500)
+    expect(focus).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps retrying while the body or nav is still valid', () => {
+    expect(canContinueSettingsFocusRetry(false, document.body, true)).toBe(true)
+    expect(canContinueSettingsFocusRetry(false, document.body, false)).toBe(
+      false
+    )
+    expect(canContinueSettingsFocusRetry(true, document.body, false)).toBe(true)
+
+    document.body.innerHTML = `
+      <div class="settingsNav" id="nav">nav</div>
+      <div class="settingsSearchRow"><input id="search" /></div>
+      <button id="control">control</button>
+    `
+
+    expect(
+      canContinueSettingsFocusRetry(false, document.getElementById('nav'), true)
+    ).toBe(true)
+    expect(
+      canContinueSettingsFocusRetry(
+        false,
+        document.getElementById('search'),
+        true
+      )
+    ).toBe(false)
+    expect(
+      canContinueSettingsFocusRetry(
+        false,
+        document.getElementById('control'),
+        true
+      )
+    ).toBe(false)
   })
 })

@@ -332,3 +332,51 @@ export function scrollTabPanelToTop(tab: HTMLElement) {
     window.scrollTo({ top: 0 })
   }
 }
+
+export function canContinueSettingsFocusRetry(
+  requireBody: boolean,
+  active: HTMLElement | null,
+  gamepadActive: boolean
+): boolean {
+  const bodyFocused =
+    !active ||
+    active === document.body ||
+    active === document.documentElement ||
+    active.id === 'app'
+
+  if (bodyFocused) {
+    return requireBody || gamepadActive
+  }
+
+  if (requireBody) return false
+
+  // A normal gamepad route change can leave focus on the section nav. Search
+  // and controls must stop the retry instead of being pulled into the pane.
+  return gamepadActive && !!active?.closest('.settingsNav')
+}
+
+export function retrySettingsFocus(
+  focus: () => boolean,
+  canContinue: () => boolean,
+  {
+    maxRetries = 40,
+    retryMs = 50
+  }: { maxRetries?: number; retryMs?: number } = {}
+): () => void {
+  let cancelled = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+
+  const attempt = (retry: number) => {
+    if (cancelled || !canContinue()) return
+    if (focus()) return
+    if (retry >= maxRetries) return
+
+    timer = setTimeout(() => attempt(retry + 1), retryMs)
+  }
+
+  attempt(0)
+  return () => {
+    cancelled = true
+    if (timer !== undefined) clearTimeout(timer)
+  }
+}
