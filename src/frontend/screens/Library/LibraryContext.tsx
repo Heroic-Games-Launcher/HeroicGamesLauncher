@@ -11,7 +11,6 @@ const initialContext: LibraryContextType = {
     sideload: true,
     zoom: true,
     itchio: true,
-    itchioBundles: false,
     steam: true
   },
   platformsFilters: { win: true, linux: true, mac: true, browser: true },
@@ -38,6 +37,10 @@ const initialContext: LibraryContextType = {
   setShowSupportOfflineOnly: () => null,
   showThirdPartyManagedOnly: false,
   setShowThirdPartyManagedOnly: () => null,
+  showBundlesOnly: false,
+  setShowBundlesOnly: () => null,
+  showFreeOnly: false,
+  setShowFreeOnly: () => null,
   showUpdatesOnly: false,
   setShowUpdatesOnly: () => null,
   showSteamOwnedOnly: false,

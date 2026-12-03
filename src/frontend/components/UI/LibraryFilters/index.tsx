@@ -16,7 +16,6 @@ type StoreKey =
   | 'zoom'
   | 'sideload'
   | 'itchio'
-  | 'itchioBundles'
   | 'steam'
 
 export default function LibraryFilters() {
@@ -38,6 +37,10 @@ export default function LibraryFilters() {
     setPlatformsFilters,
     showSupportOfflineOnly,
     setShowSupportOfflineOnly,
+    showBundlesOnly,
+    setShowBundlesOnly,
+    showFreeOnly,
+    setShowFreeOnly,
     showThirdPartyManagedOnly,
     setShowThirdPartyManagedOnly,
     showUpdatesOnly,
@@ -111,11 +114,6 @@ export default function LibraryFilters() {
       show: !!itchio.username
     },
     {
-      key: 'itchioBundles',
-      label: 'itch.io bundles',
-      show: !!itchio.username
-    },
-    {
       key: 'sideload',
       label: t('Other', 'Other'),
       show: true
@@ -172,6 +170,23 @@ export default function LibraryFilters() {
       show: true
     },
     {
+      key: 'bundles',
+      label: t('header.show_bundles_only', 'From bundles'),
+      checked: showBundlesOnly,
+      set: setShowBundlesOnly,
+      defaultChecked: false,
+      // Only worth showing when at least one itch.io game came from a bundle.
+      show: itchio.library.some((game) => game.itchio_source === 'bundle')
+    },
+    {
+      key: 'free',
+      label: t('header.show_free_only', 'Free'),
+      checked: showFreeOnly,
+      set: setShowFreeOnly,
+      defaultChecked: false,
+      show: itchio.library.some((game) => game.itchio_status === 'free')
+    },
+    {
       key: 'steamOwned',
       label: t('header.show_steam_owned_only', 'Steam owned only'),
       checked: showSteamOwnedOnly,
@@ -221,18 +236,14 @@ export default function LibraryFilters() {
       sideload: true,
       zoom: true,
       itchio: true,
-      itchioBundles: false,
       steam: true
     })
     setPlatformsFilters({ win: true, linux: true, mac: true, browser: true })
     displayOptions.forEach((option) => option.set(option.defaultChecked))
   }
 
-  // Bundle games are hidden by default, so that toggle isn't an active filter.
   const activeFilterCount =
-    stores.filter(
-      (s) => s.show && s.key !== 'itchioBundles' && !storesFilters[s.key]
-    ).length +
+    stores.filter((s) => s.show && !storesFilters[s.key]).length +
     platforms.filter((p) => p.show && !platformsFilters[p.key]).length +
     displayOptions.filter(
       (option) => option.show && option.checked !== option.defaultChecked

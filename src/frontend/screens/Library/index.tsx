@@ -106,7 +106,6 @@ export default React.memo(function Library(): JSX.Element {
       sideload: sideloadedCategories.includes(storedCategory),
       zoom: zoom.enabled && zoomCategories.includes(storedCategory),
       itchio: itchioCategories.includes(storedCategory),
-      itchioBundles: false,
       steam: steam.enabled && steamCategories.includes(storedCategory)
     }
   }
@@ -212,6 +211,23 @@ export default React.memo(function Library(): JSX.Element {
   const handleShowSteamOwnedOnly = (value: boolean) => {
     storage.setItem('show_steam_owned_only', JSON.stringify(value))
     setShowSteamOwnedOnly(value)
+  }
+
+  // Provenance of itch.io games: bundles and free games are owned like any
+  // other, so these narrow the list instead of adding a store.
+  const [showBundlesOnly, setShowBundlesOnly] = useState(
+    JSON.parse(storage.getItem('show_bundles_only') || 'false')
+  )
+  const handleShowBundlesOnly = (value: boolean) => {
+    storage.setItem('show_bundles_only', JSON.stringify(value))
+    setShowBundlesOnly(value)
+  }
+  const [showFreeOnly, setShowFreeOnly] = useState(
+    JSON.parse(storage.getItem('show_free_only') || 'false')
+  )
+  const handleShowFreeOnly = (value: boolean) => {
+    storage.setItem('show_free_only', JSON.stringify(value))
+    setShowFreeOnly(value)
   }
 
   const [showCategories, setShowCategories] = useState(false)
@@ -468,12 +484,7 @@ export default React.memo(function Library(): JSX.Element {
     const sideloadedApps = showSideloaded ? sideloadedLibrary : []
     const amazonLibrary = showAmazon ? amazon.library : []
     const zoomLibrary = showZoom ? zoom.library : []
-    const itchioLibrary = showItchio
-      ? itchio.library.filter(
-          (game) =>
-            storesFilters['itchioBundles'] || game.itchio_source !== 'bundle'
-        )
-      : []
+    const itchioLibrary = showItchio ? itchio.library : []
     const steamLibrary = showSteam ? steam.library : []
 
     return [
@@ -548,6 +559,14 @@ export default React.memo(function Library(): JSX.Element {
         // Only hides Steam family-shared games; games from other stores (and
         // owned Steam games) are left untouched.
         library = library.filter((game) => !game.isFamilyShare)
+      }
+
+      if (showBundlesOnly) {
+        library = library.filter((game) => game.itchio_source === 'bundle')
+      }
+
+      if (showFreeOnly) {
+        library = library.filter((game) => game.itchio_status === 'free')
       }
 
       if (!showNonAvailable) {
@@ -642,6 +661,8 @@ export default React.memo(function Library(): JSX.Element {
     showThirdPartyManagedOnly,
     showUpdatesOnly,
     showSteamOwnedOnly,
+    showBundlesOnly,
+    showFreeOnly,
     gameUpdates
   ])
 
@@ -737,6 +758,10 @@ export default React.memo(function Library(): JSX.Element {
         setShowUpdatesOnly: handleShowUpdatesOnly,
         showSteamOwnedOnly,
         setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
+        showBundlesOnly,
+        setShowBundlesOnly: handleShowBundlesOnly,
+        showFreeOnly,
+        setShowFreeOnly: handleShowFreeOnly,
         sortDescending,
         sortInstalled,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),

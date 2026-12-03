@@ -212,6 +212,8 @@ const GameCard = ({
       updateGame({ appName, runner, gameInfo })
   }
 
+  const itchioBundle = gameInfo.itchio_source === 'bundle'
+
   const itchioStatusLabel =
     itchioStatus === 'free'
       ? t('itchio.status.free', 'Free')
@@ -683,6 +685,11 @@ const GameCard = ({
             >
               <span>{title}</span>
             </span>
+            {itchioBundle && (
+              <Badge variant="neutral" className="itchioStatus">
+                {t('itchio.status.bundle', 'Bundle')}
+              </Badge>
+            )}
             {showItchioStatus && itchioStatusLabel && (
               <Badge
                 variant={itchioStatus === 'unowned' ? 'warning' : 'info'}
