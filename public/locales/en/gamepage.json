@@ -423,14 +423,14 @@
             "broser": "BrowserURL",
             "cover-hint": "Cover/Hero Art (click on the image to search on SteamGridDB)",
             "exe": "Select Executable",
+            "fullscreen": "Launch Fullscreen (F11 to exit)",
+            "game-executable": "Game executable",
+            "image-hint": "Square Art (click on the image to search on SteamGridDB)",
             "launcher-exe": "Heroic identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.",
             "launcher-exe-label": "Launcher executable",
             "launcher-exe-placeholder": "Launcher executable",
-            "launcher-shortcuts-title": "Detected software — choose the launcher",
             "launcher-shortcuts-hint": "Heroic found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.",
-            "game-executable": "Game executable",
-            "fullscreen": "Launch Fullscreen (F11 to exit)",
-            "image-hint": "Square Art (click on the image to search on SteamGridDB)",
+            "launcher-shortcuts-title": "Detected software — choose the launcher",
             "no-proton-shortcuts": {
                 "subtitle": "Heroic didn't detect any installed software. Please select the executable manually instead.",
                 "title": "No shortcuts found"
