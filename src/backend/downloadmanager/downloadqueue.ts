@@ -36,6 +36,21 @@ let queueLoop: Promise<void> | null = null
 const failedUpdates = new Set<string>()
 const updateKey = (appName: string, runner: string) => `${runner}:${appName}`
 
+interface ExternalDownload {
+  // Settles with the download's outcome.
+  finish: (status: DMStatus) => void
+  done: Promise<DMStatus>
+  // Settles once the queue recorded it.
+  recorded: () => void
+  whenRecorded: Promise<void>
+  // Queue loop awaits `done`.
+  claimed: boolean
+  // User cancelled; skip the history.
+  cancelled: boolean
+}
+// Downloads a backend runs itself; the queue only shows them.
+const externalDownloads = new Map<string, ExternalDownload>()
+
 onConnectivityChange((status) => {
   if (status === 'offline' && isRunning()) {
     logInfo('System offline, auto-pausing downloads', LogPrefix.DownloadManager)
@@ -89,6 +104,82 @@ function addToFinished(element: DMQueueElement, status: DMStatus) {
 #### Public ####
 */
 
+/**
+ * Show a download a backend runs itself (e.g. a game version fetched while
+ * starting the game) as a queue element, with the progress it reports through
+ * `sendProgressUpdate`. Returns the function to call with the outcome; it
+ * resolves once the element moved to the finished downloads.
+ *
+ * Returns undefined, tracking nothing, while the game already has a queued
+ * download (its own or a tracked one): that one keeps its place.
+ *
+ * A paused element stays queued and resumes as a normal install.
+ */
+function trackExternalDownload(
+  element: DMQueueElement
+): ((status: DMStatus) => Promise<void>) | undefined {
+  const { appName, runner } = element.params
+  const key = updateKey(appName, runner)
+
+  const elements = downloadManager.get('queue', [])
+  if (
+    externalDownloads.has(key) ||
+    elements.some(
+      (el) => updateKey(el.params.appName, el.params.runner) === key
+    )
+  ) {
+    logWarning(
+      [appName, 'already has a queued download, not tracking another'],
+      LogPrefix.DownloadManager
+    )
+    return undefined
+  }
+
+  let finish: ExternalDownload['finish'] = () => undefined
+  const done = new Promise<DMStatus>((resolve) => {
+    finish = resolve
+  })
+  let recorded: ExternalDownload['recorded'] = () => undefined
+  const whenRecorded = new Promise<void>((resolve) => {
+    recorded = resolve
+  })
+  const entry: ExternalDownload = {
+    finish,
+    done,
+    recorded,
+    whenRecorded,
+    claimed: false,
+    cancelled: false
+  }
+  externalDownloads.set(key, entry)
+
+  elements.push(element)
+  downloadManager.set('queue', elements)
+  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  if (isIdle() && !isPaused()) {
+    void initQueue()
+  }
+
+  let settled = false
+  return async (status: DMStatus) => {
+    if (settled) return
+    settled = true
+    if (externalDownloads.get(key) === entry) externalDownloads.delete(key)
+
+    if (entry.claimed) {
+      // The queue loop records it.
+      entry.finish(status)
+      await entry.whenRecorded
+      return
+    }
+    // Cancelled before reaching the front.
+    if (entry.cancelled) return
+    // Never reached the front of the queue.
+    addToFinished({ ...element, endTime: Date.now() }, status)
+    removeFromQueue(appName)
+  }
+}
+
 function initQueue(): Promise<void> {
   queueLoop ??= runQueue().finally(() => {
     queueLoop = null
@@ -121,8 +212,13 @@ async function runQueue() {
     queueState = 'running'
     sendFrontendMessage('changedDMQueueInformation', queuedElements, queueState)
 
-    const { status } =
-      element.type === 'install'
+    const external = externalDownloads.get(
+      updateKey(element.params.appName, element.params.runner)
+    )
+    if (external) external.claimed = true
+    const { status } = external
+      ? { status: await external.done }
+      : element.type === 'install'
         ? await installQueueElement(element.params)
         : await updateQueueElement(element.params)
     element.endTime = Date.now()
@@ -138,8 +234,10 @@ async function runQueue() {
     if (!isPaused()) {
       addToFinished(element, status)
       removeFromQueue(element.params.appName)
+      external?.recorded()
       element = getFirstQueueElement()
     } else {
+      external?.recorded()
       element = null
     }
   }
@@ -335,6 +433,12 @@ function cancelElement(element: DMQueueElement, removeDownloaded: boolean) {
   removeFromQueue(element.params.appName)
 
   const { appName, runner } = element.params
+  const external = externalDownloads.get(updateKey(appName, runner))
+  if (external) {
+    external.cancelled = true
+    // Queue loop stops the current one.
+    if (!external.claimed) callAbortController(appName)
+  }
   if (runner === 'steam') {
     // Aurelia knows the safe folder.
     void forgetSteamInstall(appName, removeDownloaded)
@@ -461,6 +565,7 @@ export {
   cancelCurrentDownload,
   cancelQueuedDownload,
   hasFailedUpdate,
+  trackExternalDownload,
   pauseCurrentDownload,
   resumeCurrentDownload,
   isRunning,

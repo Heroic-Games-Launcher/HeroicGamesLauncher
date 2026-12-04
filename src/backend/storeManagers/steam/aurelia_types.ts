@@ -191,6 +191,8 @@ export interface AureliaLinuxRuntimeEvent {
 /** Result of `aurelia capabilities <command> --json`. */
 export interface AureliaCapabilitiesResponse {
   flags?: Array<{ long: string }>
+  // Behaviours, listed by the root command only
+  features?: string[]
 }
 
 /** One entry from `aurelia launch-targets <id> --json`. */

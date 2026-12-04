@@ -120,6 +120,9 @@
                 "running-gamemode": "A one-time Steam restart is required before Heroic can manage Steam shortcuts on this device. Restart Steam and try again."
             },
             "steam-move-no-library": "Choose a Steam library folder to move the game to.",
+            "steam-platform-switch": {
+                "title": "Could not switch the game version"
+            },
             "steam-running": "Steam is running. Close Steam, then try again.",
             "title": "Error",
             "uncaught-exception": {
@@ -1558,9 +1561,13 @@
             "missingRuntime": "Steam runtime not installed",
             "native": "Native",
             "none": "No Steam",
+            "platformSwitchNote": "Switching platform downloads it on next launch.",
+            "platformSwitchNoteNow": "Switching platform downloads it when you close the settings.",
             "runtime": "In-Wine Steam runtime",
             "title": "Game version to launch"
         },
+        "steamPlatformSwitchInstall": "Download Steam game versions when switching",
+        "steamPlatformSwitchInstall-description": "Start the download when you close the game settings after picking the Linux or Windows version of a Steam game, instead of on its next launch",
         "steamRuntime": {
             "defaultLabel": "Default Steam runtime (native Linux games)",
             "label": "Steam runtime (native Linux games)",

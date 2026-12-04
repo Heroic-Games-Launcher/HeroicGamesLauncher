@@ -3,8 +3,10 @@ import { SteamUser } from './user'
 import { libraryManagerMap } from '..'
 import {
   getSteamDownloadLimit,
+  getSteamPlatformSwitchInstall,
   runAurelia,
-  setSteamDownloadLimit
+  setSteamDownloadLimit,
+  setSteamPlatformSwitchInstall
 } from './aurelia'
 import { describeError } from './utils'
 import {
@@ -14,6 +16,7 @@ import {
   setSteamLinuxRuntime
 } from './linux_runtime'
 import { logError, LogPrefix } from 'backend/logger'
+import { isLinux } from 'backend/constants/environment'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
 
@@ -30,6 +33,32 @@ addHandler('getSteamDownloadLimit', async () => getSteamDownloadLimit())
 addHandler('setSteamDownloadLimit', async (_e, kbit) =>
   setSteamDownloadLimit(kbit)
 )
+
+// Only Linux has two versions to switch between
+addHandler('getSteamPlatformSwitchInstall', async () => {
+  if (!isLinux) return undefined
+  try {
+    return await getSteamPlatformSwitchInstall()
+  } catch (error) {
+    logError(
+      ['Unable to read the platform switch setting', describeError(error)],
+      LogPrefix.Steam
+    )
+    return undefined
+  }
+})
+
+addHandler('setSteamPlatformSwitchInstall', async (_e, mode) => {
+  try {
+    return await setSteamPlatformSwitchInstall(mode)
+  } catch (error) {
+    logError(
+      ['Unable to set the platform switch setting', describeError(error)],
+      LogPrefix.Steam
+    )
+    throw error
+  }
+})
 
 addHandler('getSteamCloudSyncStatus', (_e, appName) =>
   libraryManagerMap['steam'].getGame(appName).getCloudSyncStatus()
@@ -74,6 +103,10 @@ addHandler('getSteamLaunchTargets', async (_e, appName) =>
 
 addHandler('setSteamLaunchTarget', (_e, appName, targetId) =>
   libraryManagerMap['steam'].getGame(appName).setLaunchTarget(targetId)
+)
+
+addHandler('applySteamLaunchTarget', (_e, appName) =>
+  libraryManagerMap['steam'].getGame(appName).applyLaunchTarget()
 )
 
 // Opens the Windows Steam installer under Wine

@@ -1,4 +1,4 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem, SelectChangeEvent } from '@mui/material'
 import DownIcon from 'frontend/assets/down-icon.svg?react'
@@ -21,10 +21,18 @@ interface Props {
 const SteamLaunchTarget = ({ state }: Props) => {
   const { t } = useTranslation()
   const { appName, isDefault, gameInfo } = useContext(SettingsContext)
-  const { targets, selected, select, refresh } = state
+  const { targets, selected, select, refresh, pinsPlatform } = state
 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [downloadsOnSwitch, setDownloadsOnSwitch] = useState(false)
+
+  useEffect(() => {
+    void window.api
+      .getSteamPlatformSwitchInstall()
+      .then((mode) => setDownloadsOnSwitch(mode === 'switch'))
+      .catch(() => setDownloadsOnSwitch(false))
+  }, [])
 
   const installPath = gameInfo?.install?.install_path
 
@@ -112,8 +120,16 @@ const SteamLaunchTarget = ({ state }: Props) => {
     }
   }
 
+  // Only one platform's files stay installed
+  const switchesPlatform =
+    new Set(targets.map((target) => target.platform)).size > 1
+
+  // Pinned builds download on switch/play
+  const downloadsItself = pinsPlatform && current?.missing === 'build'
+
   const canDownload =
-    current?.missing === 'build' || current?.missing === 'steam-runtime'
+    (current?.missing === 'build' && !downloadsItself) ||
+    current?.missing === 'steam-runtime'
 
   return (
     <SelectField
@@ -159,13 +175,26 @@ const SteamLaunchTarget = ({ state }: Props) => {
                   )}
             </button>
           )}
-          {current && !current.available && fallback && (
+          {current && !current.available && !downloadsItself && fallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
               {t('setting.steamLaunchTarget.fallback', 'Until then, Play uses')}
               {labelFor(fallback)}
             </span>
           )}
           {error && <span className="smallInputInfo danger">{error}</span>}
+          {switchesPlatform && (
+            <span className="smallInputInfo">
+              {downloadsOnSwitch
+                ? t(
+                    'setting.steamLaunchTarget.platformSwitchNoteNow',
+                    'Switching platform downloads it when you close the settings.'
+                  )
+                : t(
+                    'setting.steamLaunchTarget.platformSwitchNote',
+                    'Switching platform downloads it on next launch.'
+                  )}
+            </span>
+          )}
         </>
       }
     >

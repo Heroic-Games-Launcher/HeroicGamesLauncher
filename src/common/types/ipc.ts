@@ -278,6 +278,10 @@ interface AsyncIPCFunctions {
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
+  getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
+  setSteamPlatformSwitchInstall: (
+    mode: 'play' | 'switch'
+  ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
@@ -292,6 +296,7 @@ interface AsyncIPCFunctions {
   ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
+  applySteamLaunchTarget: (appName: string) => void
   installSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string

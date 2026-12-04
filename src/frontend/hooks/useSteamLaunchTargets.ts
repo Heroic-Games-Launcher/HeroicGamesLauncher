@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GameInfo } from 'common/types'
 import type { SteamLaunchTarget } from 'common/types/steam'
 
@@ -12,6 +12,8 @@ export interface SteamLaunchTargetsState {
   effective?: SteamLaunchTarget
   // Launch platform, known offline too
   platform?: string
+  // Missing picks download on their own
+  pinsPlatform: boolean
 }
 
 /**
@@ -24,6 +26,10 @@ export function useSteamLaunchTargets(
 ): SteamLaunchTargetsState {
   const [targets, setTargets] = useState<SteamLaunchTarget[]>([])
   const [selected, setSelected] = useState('')
+  const [pinsPlatform, setPinsPlatform] = useState(false)
+  // Pick when settings opened
+  const initial = useRef<string>()
+  const latest = useRef<string>()
 
   const active =
     enabled && gameInfo?.runner === 'steam' && !!gameInfo.is_installed
@@ -37,16 +43,35 @@ export function useSteamLaunchTargets(
     const result = await window.api.getSteamLaunchTargets(appName)
     setTargets(result.targets)
     setSelected(result.selected ?? '')
+    initial.current ??= result.selected ?? ''
+    latest.current ??= result.selected ?? ''
+    setPinsPlatform(result.pinsPlatform ?? false)
   }, [appName, active])
 
   useEffect(() => {
     void refresh()
   }, [refresh, installPath])
 
+  // Changed pick applies on settings close
+  useEffect(() => {
+    initial.current = undefined
+    latest.current = undefined
+    return () => {
+      if (latest.current !== initial.current) {
+        void window.api.applySteamLaunchTarget(appName)
+      }
+    }
+  }, [appName])
+
   const select = useCallback(
     async (targetId: string) => {
       setSelected(targetId)
+      latest.current = targetId
       await window.api.setSteamLaunchTarget(appName, targetId)
+      // Launch options follow the platform
+      window.dispatchEvent(
+        new CustomEvent('steam-launch-target-changed', { detail: { appName } })
+      )
     },
     [appName]
   )
@@ -62,7 +87,15 @@ export function useSteamLaunchTargets(
       String(gameInfo?.install?.platform ?? '').toLowerCase())
     : undefined
 
-  return { targets, selected, select, refresh, effective, platform }
+  return {
+    targets,
+    selected,
+    select,
+    refresh,
+    effective,
+    platform,
+    pinsPlatform
+  }
 }
 
 /** Platform encoded in a target id. */
