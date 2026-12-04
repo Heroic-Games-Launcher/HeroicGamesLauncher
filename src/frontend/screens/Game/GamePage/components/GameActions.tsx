@@ -18,6 +18,7 @@ interface Props {
   ) => Promise<void | { status: 'done' | 'error' | 'abort' }>
   handleUpdate: () => void
   hasUpdate: boolean
+  hideMainButton?: boolean
 }
 
 const GameActions = ({
@@ -25,7 +26,8 @@ const GameActions = ({
   handlePlay,
   handleInstall,
   handleUpdate,
-  hasUpdate
+  hasUpdate,
+  hideMainButton = false
 }: Props) => {
   const { t } = useTranslation('gamepage')
   const { favouriteGames } = useContext(ContextProvider)
@@ -42,11 +44,13 @@ const GameActions = ({
 
   return (
     <div className="gameActions">
-      <MainButton
-        gameInfo={gameInfo}
-        handlePlay={handlePlay}
-        handleInstall={handleInstall}
-      />
+      {!hideMainButton && (
+        <MainButton
+          gameInfo={gameInfo}
+          handlePlay={handlePlay}
+          handleInstall={handleInstall}
+        />
+      )}
 
       <DotsMenu gameInfo={gameInfo} handleUpdate={handleUpdate} />
 

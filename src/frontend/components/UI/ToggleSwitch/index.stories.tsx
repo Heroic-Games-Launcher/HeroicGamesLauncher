@@ -41,6 +41,16 @@ export const WithInfo: Story = {
   }
 }
 
+export const Indeterminate: Story = {
+  args: { indeterminate: true },
+  play: async ({ canvas }) => {
+    const toggle = canvas.getByRole('checkbox')
+
+    await expect(toggle).toHaveAttribute('aria-checked', 'mixed')
+    await expect((toggle as HTMLInputElement).indeterminate).toBe(true)
+  }
+}
+
 function ControlledToggle() {
   const [value, setValue] = useState(false)
 

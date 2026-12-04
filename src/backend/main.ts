@@ -13,6 +13,7 @@ import {
   WineInstallation
 } from 'common/types'
 import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
+import { runnerCapabilities } from 'common/runnerCapabilities'
 import * as path from 'path'
 import {
   BrowserWindow,
@@ -49,8 +50,10 @@ import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { GOGUser } from './storeManagers/gog/user'
 import gogPresence from './storeManagers/gog/presence'
 import { NileUser } from './storeManagers/nile/user'
+import { addGameToCatalog } from './storeManagers/itchio/library'
 import { ItchioUser } from './storeManagers/itchio/user'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
+import { serializeInstallInfoError } from 'common/utils'
 import { ZoomUser } from './storeManagers/zoom/user'
 import { SteamUser } from './storeManagers/steam/user'
 import {
@@ -721,6 +724,9 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
   for (const runner of Object.keys(
     libraryManagerMap
   ) as (keyof typeof libraryManagerMap)[]) {
+    // Stores without an update flow never contribute to the update badges
+    if (!runnerCapabilities[runner].update) continue
+
     let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
     if (autoUpdateGames) {
       gamesToUpdate = autoUpdate(runner, gamesToUpdate)
@@ -887,6 +893,29 @@ addHandler(
   }
 )
 
+addHandler(
+  'getInstallInfoResult',
+  async (event, appName, runner, installPlatform, build, branch) => {
+    try {
+      const info = await libraryManagerMap[runner].getInstallInfo(
+        appName,
+        installPlatform,
+        {
+          branch,
+          build
+        }
+      )
+      return { info: info ?? null }
+    } catch (error) {
+      logError(
+        error,
+        runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
+      )
+      return { info: null, error: serializeInstallInfoError(error) }
+    }
+  }
+)
+
 addHandler('getUserInfo', async () => {
   return LegendaryUser.getUserInfo()
 })
@@ -913,6 +942,12 @@ addHandler('authItchioOAuth', async (_event, data) =>
   ItchioUser.loginWithOAuthCode(data)
 )
 addHandler('logoutItchio', async () => ItchioUser.logout())
+addHandler('itchioAddGameToCatalog', async (_event, appName) => {
+  const result = await addGameToCatalog(appName)
+  return result.error
+    ? { status: 'failed' as const, error: result.error }
+    : { status: 'done' as const }
+})
 
 addHandler('authZoom', async (event, url) => {
   const login = await ZoomUser.login(url)

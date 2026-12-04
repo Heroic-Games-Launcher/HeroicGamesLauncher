@@ -109,7 +109,9 @@ export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
       })
       return setGameStatus({ status: 'notInstalled', label, statusContext })
     }
-    checkGameStatus()
+    checkGameStatus().catch((error) => {
+      console.error('Failed to update the game status', error)
+    })
   }, [
     libraryStatus,
     appName,

@@ -233,13 +233,15 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const isImportMode = action === 'import'
 
   const closeModal = () => closeInstallGameModal()
+  const isDownloadDialog =
+    showDownloadDialog && !isThirdPartyManagedApp && !isImportMode
 
   return (
     <div className="InstallModal">
       <Modal
         onClose={closeModal}
         showCloseButton
-        size="lg"
+        size={isDownloadDialog ? 'md' : 'lg'}
         className="InstallModal__dialog"
       >
         {isThirdPartyManagedApp ? (
@@ -318,26 +320,28 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
             setPlatformToInstall={setPlatformToInstall}
             gameInfo={gameInfo}
             crossoverBottle={crossoverBottle}
-          >
-            {platformSelection()}
-            {hasWine ? (
-              <WineSelector
-                appName={appName}
-                winePrefix={winePrefix}
-                wineVersion={wineVersion}
-                wineVersionList={wineVersionList}
-                title={gameInfo?.title}
-                setWinePrefix={setWinePrefix}
-                setWineVersion={setWineVersion}
-                crossoverBottle={crossoverBottle}
-                setCrossoverBottle={setCrossoverBottle}
-                userPickedWineVersion={userPickedWineVersion}
-                onWineVersionPicked={() => setUserPickedWineVersion(true)}
-                useSharedPrefix={useSharedPrefix}
-                setUseSharedPrefix={setUseSharedPrefix}
-              />
-            ) : null}
-          </DownloadDialog>
+            platformSelection={platformSelection()}
+            wineSelector={
+              hasWine ? (
+                <WineSelector
+                  appName={appName}
+                  winePrefix={winePrefix}
+                  wineVersion={wineVersion}
+                  wineVersionList={wineVersionList}
+                  title={gameInfo?.title}
+                  setWinePrefix={setWinePrefix}
+                  setWineVersion={setWineVersion}
+                  crossoverBottle={crossoverBottle}
+                  setCrossoverBottle={setCrossoverBottle}
+                  userPickedWineVersion={userPickedWineVersion}
+                  onWineVersionPicked={() => setUserPickedWineVersion(true)}
+                  useSharedPrefix={useSharedPrefix}
+                  setUseSharedPrefix={setUseSharedPrefix}
+                  noDetails
+                />
+              ) : null
+            }
+          />
         ) : (
           <SideloadDialog
             title={sideloadTitle}

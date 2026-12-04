@@ -29,7 +29,7 @@ type DownloadedBinary =
 
 const RELEASE_TAGS = {
   legendary: '0.21.1',
-  gogdl: 'v1.4.0',
+  gogdl: 'v1.4.1',
   nile: 'v1.2.0',
   comet: 'v0.4.1',
   aurelia: 'v0.4.0',

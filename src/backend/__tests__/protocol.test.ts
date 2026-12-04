@@ -73,6 +73,9 @@ jest.mock('../storeManagers', () => ({
     },
     steam: {
       getGame: jest.fn()
+    },
+    itchio: {
+      getGame: jest.fn()
     }
   }
 }))
@@ -156,6 +159,9 @@ describe('protocol.ts --no-gui behavior', () => {
       emptyGameInfoMock
     )
     ;(libraryManagerMap.steam.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap.itchio.getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
   })

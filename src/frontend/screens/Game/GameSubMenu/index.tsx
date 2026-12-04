@@ -3,6 +3,7 @@ import './index.css'
 import { useCallback, useContext, useEffect, useState } from 'react'
 
 import { GameInfo, GameStatus, MoveUnify, Runner } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 
 import { createNewWindow } from 'frontend/helpers'
 import { repair } from 'frontend/helpers/library'
@@ -91,6 +92,8 @@ export default function GamesSubmenu({
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
+  const canUpdate = supportsCapability(runner, 'update')
+  const canRepair = supportsCapability(runner, 'repair')
 
   async function onMoveInstallYesClick() {
     const { defaultInstallPath } = await window.api.requestAppSettings()
@@ -380,7 +383,7 @@ export default function GamesSubmenu({
               >
                 {t('button.uninstall', 'Uninstall')}
               </MenuItem>{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
+              {canUpdate && !isSideloaded && !isThirdPartyManaged && (
                 <MenuItem
                   glyph={ArrowUpCircle}
                   onClick={async () => handleUpdate()}
@@ -405,7 +408,7 @@ export default function GamesSubmenu({
                   {t('submenu.change', 'Change install path')}
                 </MenuItem>
               )}{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
+              {canRepair && !isSideloaded && !isThirdPartyManaged && (
                 <MenuItem
                   glyph={CircleCheck}
                   onClick={async () => handleRepair(appName)}

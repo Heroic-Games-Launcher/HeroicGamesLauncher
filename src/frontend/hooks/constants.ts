@@ -53,10 +53,18 @@ const nonAvailbleGames = storage.getItem('nonAvailableGames') || '[]'
 const nonAvailbleGamesArray = JSON.parse(nonAvailbleGames)
 
 export async function handleNonAvailableGames(appName: string, runner: Runner) {
-  const gameAvailable = await window.api.isGameAvailable({
-    appName,
-    runner
-  })
+  let gameAvailable: boolean
+
+  try {
+    gameAvailable = await window.api.isGameAvailable({
+      appName,
+      runner
+    })
+  } catch (error) {
+    // A failed probe must not break the status: treat it as available.
+    console.warn('Could not check whether the game is available', error)
+    return true
+  }
 
   if (!gameAvailable) {
     if (!nonAvailbleGamesArray.includes(appName)) {
