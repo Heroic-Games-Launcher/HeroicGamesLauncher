@@ -1391,3 +1391,145 @@ body.onePiece .Sidebar.collapsed .Sidebar__brand::after {
   width: 34px;
   top: calc(var(--space-sm) - 6px);
 }
+
+body.christmas {
+  /* Gold */
+  --accent: var(--color-christmas-gold-400);
+  --accent-overlay: var(--color-christmas-gold-300);
+  --border-brand: var(--color-christmas-gold-400);
+  --status-warning: var(--color-christmas-gold-400);
+  --status-warning-hover: var(--color-christmas-gold-300);
+
+  /* Greens: pine, fir, moss, holly */
+  --background: var(--color-christmas-pine-900);
+  --body-background: var(--background);
+  --background-darker: var(--color-christmas-pine-950);
+  --current-background: var(--body-background);
+  --gradient-body-background: var(--body-background);
+  --panel-surface: var(--color-christmas-pine-700);
+  --panel-border: var(--color-christmas-pine-500);
+  --input-background: var(--color-christmas-pine-600);
+  --modal-background: var(--color-christmas-pine-800);
+  --modal-border: var(--color-christmas-pine-500);
+  --brand-secondary: var(--color-christmas-holly-500);
+  --success: var(--color-christmas-holly-400);
+  --success-hover: var(--color-christmas-holly-300);
+  --success-button: var(--color-christmas-holly-600);
+  --secondary-button: var(--color-christmas-holly-600);
+  --secondary-button-overlay: var(--color-christmas-holly-500);
+
+  /* Red sidebar, buttons */
+  --navbar-background: var(--color-christmas-red-800);
+  --navbar-accent: var(--color-christmas-gold-400);
+  --on-nav-accent: var(--color-christmas-gold-300);
+  --role-brand: var(--color-christmas-red-600);
+  --logo-mark: var(--color-christmas-gold-400);
+  --logo-ink: var(--color-christmas-red-900);
+  --ink-on-accent: var(--color-christmas-red-950);
+  --bg-brand-subtle: color-mix(
+    in oklab,
+    var(--color-christmas-holly-500) 24%,
+    transparent
+  );
+  --text-brand: var(--color-christmas-gold-200);
+  --primary: var(--color-christmas-red-500);
+  --primary-hover: var(--color-christmas-red-400);
+  --danger: var(--color-christmas-red-300);
+  --danger-hover: var(--color-christmas-red-200);
+  --gradient-brand: linear-gradient(
+    var(--color-christmas-red-600),
+    var(--color-christmas-red-600)
+  );
+
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: var(--color-christmas-pine-500);
+  --action-icon: var(--text-default);
+  --action-icon-hover: var(--accent);
+  --action-icon-active: var(--accent);
+
+  /* White */
+  .Chip--active {
+    background: var(--color-christmas-snow-50);
+    border-color: var(--color-christmas-snow-50);
+    color: var(--color-christmas-red-700);
+  }
+
+  /* Gold hairline sidebar edge */
+  .Sidebar {
+    box-shadow: inset -1px 0 0
+      color-mix(in oklab, var(--color-christmas-gold-400) 45%, transparent);
+  }
+
+  .Button--secondary:hover:not(:disabled),
+  .Button--secondary:focus-visible:not(:disabled) {
+    background: color-mix(
+      in oklab,
+      var(--color-christmas-holly-500) 36%,
+      transparent
+    );
+  }
+
+  .Sidebar__brand {
+    position: relative;
+  }
+
+  /* Brim sits on shield top */
+  .Sidebar__brand::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(var(--space-sm) - 22px);
+    width: 57px;
+    aspect-ratio: 64 / 52;
+    transform: translateX(-50%) translateX(2px) rotate(23deg);
+    transform-origin: center bottom;
+    background: url('./assets/santa-hat.svg') no-repeat center / contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .Sidebar.collapsed .Sidebar__brand::after {
+    width: 31px;
+    top: calc(var(--space-sm) - 15.6px);
+    transform: translateX(-50%) translateX(2.5px) rotate(10deg);
+  }
+
+  /* Snow behind cards, above background */
+  .App .content {
+    isolation: isolate;
+  }
+
+  .App .content::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.35;
+    background: url('./assets/snowflakes.svg') repeat;
+    animation: christmas-snow 30s linear infinite;
+  }
+
+  /* Frosted toolbar over scrolling cards */
+  .libraryStickyTop {
+    background: color-mix(in srgb, var(--body-background) 72%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .App .content::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes christmas-snow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 320px;
+  }
+}
