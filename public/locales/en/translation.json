@@ -449,6 +449,8 @@
             "search": "Search",
             "select": "Select",
             "space": "Space",
+            "switch_tab": "Switch tab",
+            "toggle": "Toggle",
             "update_game": "Update game",
             "url_bar": "URL bar"
         }
@@ -1712,7 +1714,9 @@
                 "guide": "Console mode",
                 "main": "Confirm / select",
                 "nextPage": "Page down",
+                "nextTab": "Next tab",
                 "prevPage": "Page up",
+                "prevTab": "Previous tab",
                 "reset": "Reset to defaults",
                 "unbound": "Not bound"
             },

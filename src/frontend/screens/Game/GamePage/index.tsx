@@ -781,6 +781,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                     value={activeTab}
                     onChange={setCurrentTab}
                     aria-label={t('game.tabs', 'Game information')}
+                    gamepadNavigation
                   />
 
                   <TabPanel

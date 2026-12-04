@@ -1,7 +1,19 @@
-import { KeyboardEvent, useRef } from 'react'
+import { KeyboardEvent, useEffect, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
+import {
+  focusFirstControlIn,
+  focusTabControl,
+  forgetGamepadTabList,
+  GAMEPAD_TAB_EVENT,
+  GAMEPAD_TABLIST_EVENT,
+  getPreferredTabList,
+  isTabSwitchingBlocked,
+  getVisibleTabButtons,
+  rememberGamepadTabListForFocus,
+  scrollTabPanelToTop
+} from 'frontend/helpers/settingsFocus'
 import './index.css'
 
 export interface TabItem<T extends string> {
@@ -22,6 +34,9 @@ interface TabsProps<T extends string> {
   idPrefix?: string
   // `auto` activates a tab when arrowing to it; `manual` only moves focus.
   activation?: TabActivation
+  // Opt in to L2/R2 tab switching. Off by default so existing tablists keep
+  // their current keyboard/mouse behaviour.
+  gamepadNavigation?: boolean
 }
 
 export default function Tabs<T extends string>({
@@ -31,9 +46,11 @@ export default function Tabs<T extends string>({
   className,
   idPrefix = 'tab',
   activation = 'auto',
+  gamepadNavigation = false,
   'aria-label': ariaLabel
 }: TabsProps<T>) {
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
+  const rootRef = useRef<HTMLDivElement>(null)
 
   const focusTab = (index: number) => {
     const next = items[index]
@@ -80,10 +97,75 @@ export default function Tabs<T extends string>({
     focusTab(next)
   }
 
+  useEffect(() => {
+    if (!gamepadNavigation) return
+
+    window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    return () => {
+      window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    }
+  }, [items.length, gamepadNavigation])
+
+  useEffect(() => {
+    if (!gamepadNavigation) return
+
+    const root = rootRef.current
+    return () => forgetGamepadTabList(root)
+  }, [gamepadNavigation])
+
+  useEffect(() => {
+    if (!gamepadNavigation) return
+
+    const onFocusIn = (event: FocusEvent) => {
+      rememberGamepadTabListForFocus(event.target as HTMLElement)
+    }
+
+    document.addEventListener('focusin', onFocusIn, true)
+    return () => document.removeEventListener('focusin', onFocusIn, true)
+  }, [gamepadNavigation])
+
+  useEffect(() => {
+    if (!gamepadNavigation) return
+
+    const onGamepadTab = (event: Event) => {
+      const root = rootRef.current
+      if (!root || isTabSwitchingBlocked() || getPreferredTabList() !== root)
+        return
+
+      const buttons = getVisibleTabButtons(root)
+      if (buttons.length <= 1) return
+
+      const direction = (event as CustomEvent<{ direction: number }>).detail
+        ?.direction
+      if (direction !== 1 && direction !== -1) return
+
+      const current = buttons.findIndex(
+        (button) => button.getAttribute('aria-selected') === 'true'
+      )
+      const next =
+        buttons[(current + direction + buttons.length) % buttons.length]
+      if (!next) return
+
+      rememberGamepadTabListForFocus(root)
+      next.click()
+      requestAnimationFrame(() => {
+        const panelId = next.getAttribute('aria-controls')
+        const panel = panelId ? document.getElementById(panelId) : null
+        if (!panel || !focusFirstControlIn(panel)) focusTabControl(next)
+        scrollTabPanelToTop(next)
+      })
+    }
+
+    window.addEventListener(GAMEPAD_TAB_EVENT, onGamepadTab)
+    return () => window.removeEventListener(GAMEPAD_TAB_EVENT, onGamepadTab)
+  }, [gamepadNavigation])
+
   return (
     <div
+      ref={rootRef}
       className={classNames('Tabs', 'scrollbar--none', className)}
       role="tablist"
+      data-gamepad-tabs={gamepadNavigation ? 'true' : undefined}
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
     >

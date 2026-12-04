@@ -13,6 +13,17 @@ import {
   checkNintendo
 } from './gamepad_layouts'
 import { VirtualKeyboardController } from './virtualKeyboard'
+import {
+  clearGamepadRowFocus,
+  GAMEPAD_TAB_EVENT,
+  getActiveSettingsScope,
+  isTabSwitchingBlocked,
+  moveFocusSequentially,
+  moveSettingsFocus,
+  moveSettingsFocusHorizontal,
+  MODAL_SELECTOR
+} from './settingsFocus'
+import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from './gamepadMapping'
 
 const SCROLL_REPEAT_DELAY = 50
 
@@ -23,11 +34,19 @@ const SCROLL_REPEAT_DELAY = 50
 let controllerIsDisabled = false
 let controllerEnabledInConsole = true
 let currentController = -1
+let connectedControllers = 0
 let webviewHasFocus = false
 let gamepadPassthrough = false
+let lastGamepadActionAt = 0
+
+const clearGamepadActive = () => {
+  document.body.classList.remove('gamepad-active')
+  clearGamepadRowFocus()
+}
 
 export const toggleWebviewFocus = (focused: boolean) => {
   webviewHasFocus = focused
+  if (focused) clearGamepadActive()
 }
 
 export const setGamepadPassthrough = (enabled: boolean) => {
@@ -35,6 +54,10 @@ export const setGamepadPassthrough = (enabled: boolean) => {
 }
 
 export const isUsingGamepad = () => currentController !== -1
+export const isGamepadConnected = () =>
+  connectedControllers > 0 ||
+  (typeof navigator !== 'undefined' &&
+    Array.from(navigator.getGamepads()).some(Boolean))
 
 export type NavigateDirection = 'up' | 'down' | 'left' | 'right'
 type ScrollDirection = 'up' | 'down'
@@ -207,25 +230,11 @@ export const detectGamepadLayout = (id: string): GamepadLayout => {
   return 'standard'
 }
 
-export const DEFAULT_GAMEPAD_BUTTONS: Record<
-  RemappableGamepadAction,
-  number | null
-> = {
-  mainAction: 0,
-  back: 1,
-  rightClick: 2,
-  altAction: 3,
-  prevPage: 4,
-  nextPage: 5,
-  enter: 10,
-  guide: 16
-}
-
 // physical button currently bound to an action (user mapping over defaults)
-export const getMappedButton = (action: RemappableGamepadAction) => {
-  const override = buttonMapping[action]
-  return override === undefined ? DEFAULT_GAMEPAD_BUTTONS[action] : override
-}
+export const getMappedButton = (action: RemappableGamepadAction) =>
+  getMappedButtonFrom(buttonMapping, action)
+
+export { DEFAULT_GAMEPAD_BUTTONS }
 
 const NAVIGATION_ACTIONS: ValidGamepadAction[] = [
   'padUp',
@@ -300,6 +309,8 @@ export const updateGamepadActions = async () => {
     rightClick: { triggeredAt: {}, repeatDelay: false },
     prevPage: { triggeredAt: {}, repeatDelay: false },
     nextPage: { triggeredAt: {}, repeatDelay: false },
+    prevTab: { triggeredAt: {}, repeatDelay: false },
+    nextTab: { triggeredAt: {}, repeatDelay: false },
     esc: { triggeredAt: {}, repeatDelay: false },
     tab: { triggeredAt: {}, repeatDelay: false },
     shiftTab: { triggeredAt: {}, repeatDelay: false },
@@ -329,6 +340,7 @@ export const initGamepad = () => {
   for (const gamepad of navigator.getGamepads()) {
     if (gamepad) controllers.push(gamepad.index)
   }
+  connectedControllers = controllers.length
   isPolling = controllers.length > 0
   if (isPolling) requestAnimationFrame(updateStatus)
 
@@ -394,6 +406,7 @@ export const initGamepad = () => {
       // Lets CSS draw focus rings for programmatic focus, which does not
       // necessarily match `:focus-visible`.
       document.body.classList.add('gamepad-active')
+      lastGamepadActionAt = now
       const el = currentElement()
 
       // Guide / PS button toggles Console Mode. Many OSes (Steam, Game Bar)
@@ -430,6 +443,18 @@ export const initGamepad = () => {
           return
         }
       } else if (webviewHasFocus && handleWebviewAction(action)) {
+        return
+      }
+
+      // L2/R2 switch tabs. Console Mode owns R2 for sort/quit, so never take
+      // those presses there.
+      if (action === 'prevTab' || action === 'nextTab') {
+        if (isTabSwitchingBlocked()) return
+        window.dispatchEvent(
+          new CustomEvent(GAMEPAD_TAB_EVENT, {
+            detail: { direction: action === 'nextTab' ? 1 : -1 }
+          })
+        )
         return
       }
 
@@ -506,13 +531,17 @@ export const initGamepad = () => {
             document.getElementById('app')?.focus()
           } else {
             switch (action) {
+              case 'padLeft':
+              case 'leftStickLeft':
+                if (isSettingsRow() && moveSettingsFocusHorizontal(-1)) return
+                break
+              case 'padRight':
+              case 'leftStickRight':
+                if (isSettingsRow() && moveSettingsFocusHorizontal(1)) return
+                break
               case 'padDown':
               case 'leftStickDown':
-                if (insideMuiSlider() || isSettingsRow()) {
-                  moveFocusSequentially(1)
-                  scrollFocusedIntoView()
-                  return
-                }
+                if (moveVerticalFocus(1)) return
                 // MUI Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
                 if (isMuiSelect()) {
@@ -524,11 +553,7 @@ export const initGamepad = () => {
                 break
               case 'padUp':
               case 'leftStickUp':
-                if (insideMuiSlider() || isSettingsRow()) {
-                  moveFocusSequentially(-1)
-                  scrollFocusedIntoView()
-                  return
-                }
+                if (moveVerticalFocus(-1)) return
                 if (isMuiSelect()) {
                   action = 'shiftTab'
                 }
@@ -667,7 +692,26 @@ export const initGamepad = () => {
    */
   function isSettingsRow() {
     const el = currentElement()
-    if (!el || !el.closest('.Settings')) return false
+    if (!el || !el.closest('.Settings, .settingsDialogContent')) return false
+
+    // An empty search field must not become a dead end: Down enters the
+    // active panel, Up leaves it to the spatial navigation. With a query the
+    // suggestions own the arrows.
+    if (el.closest('.settingsSearchRow')) {
+      return el.tagName === 'INPUT' && (el as HTMLInputElement).value === ''
+    }
+
+    // Nav and the tab bar keep their own/spatial navigation; only the active
+    // settings pane should walk the form sequentially.
+    if (
+      el.closest('.settingsNav, .settingsSidebar') ||
+      el.closest('[role="tablist"]')
+    ) {
+      return false
+    }
+
+    const scope = getActiveSettingsScope()
+    if (!scope || !scope.contains(el)) return false
 
     // Multi-line fields and sliders keep the arrow keys. Single-line text
     // fields navigate vertically: up/down only moves the caret there, which
@@ -677,41 +721,29 @@ export const initGamepad = () => {
       return false
     }
 
-    // The settings search navigates its suggestion list with the arrows, but
-    // only while there is a query; an empty field must not become a dead end.
-    if (el.closest('.settingsSearchRow')) {
-      return el.tagName !== 'INPUT' || (el as HTMLInputElement).value === ''
-    }
-
     return !insideMuiSlider()
   }
 
-  const FOCUSABLE_SELECTOR =
-    'a[href], button:not([disabled]), input:not([disabled]), ' +
-    'select:not([disabled]), textarea:not([disabled]), ' +
-    '[tabindex]:not([tabindex="-1"]), .MuiSelect-select'
-
   /**
-   * Focus order step. `Tab` alone is not enough here: the MUI slider root is a
-   * dead stop (it takes focus but the arrows do nothing) that sits between a
-   * slider and its neighbours. MUI selects are listed explicitly because they
-   * carry `tabIndex={-1}` yet must be reachable to be opened with confirm.
+   * Vertical focus step for the settings form and for MUI sliders. Returns
+   * true when the press belongs to the focus order (whether or not it moved)
+   * so the caller does not send the arrow key to the control.
    */
-  function moveFocusSequentially(direction: 1 | -1) {
-    const scope = document.querySelector<HTMLElement>('.Settings') ?? document
+  function moveVerticalFocus(direction: 1 | -1): boolean {
+    const onSlider = insideMuiSlider()
+    if (!onSlider && !isSettingsRow()) return false
 
-    const candidates = Array.from(
-      scope.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
-    ).filter(
-      (el) =>
-        (el.tabIndex >= 0 || el.classList.contains('MuiSelect-select')) &&
-        el.getClientRects().length > 0
-    )
+    if (moveSettingsFocus(direction)) {
+      scrollFocusedIntoView()
+      return true
+    }
+    if (!onSlider) return false
 
-    const index = candidates.indexOf(document.activeElement as HTMLElement)
-    if (index === -1) return
-
-    candidates[index + direction]?.focus()
+    // A slider outside the settings (the Discounts price and rating filters)
+    // has no pane to walk and the arrow keys belong to the slider: keep the
+    // sequential focus move, or the value changes and the focus stays trapped.
+    if (moveFocusSequentially(direction)) scrollFocusedIntoView()
+    return true
   }
 
   function isMuiDialogCloseButton() {
@@ -989,6 +1021,7 @@ export const initGamepad = () => {
   function addgamepad(gamepad: Gamepad) {
     console.log(`Gamepad added: ${JSON.stringify(gamepad.id)}`)
     if (!controllers.includes(gamepad.index)) controllers.push(gamepad.index)
+    connectedControllers = controllers.length
     if (!isPolling) {
       isPolling = true
       requestAnimationFrame(updateStatus)
@@ -1004,12 +1037,36 @@ export const initGamepad = () => {
 
     // remove disconnected controller
     controllers = controllers.filter((idx) => idx !== gamepad.index)
+    connectedControllers = controllers.length
 
-    // if controller was the current controller, reset and emit
+    // if controller was the current controller, reset, emit and drop the
+    // controller focus styling even when another pad is still connected
     if (gamepad.index === currentController) {
+      clearGamepadActive()
       emitControllerEvent(-1)
     }
+
+    if (!controllers.length) clearGamepadActive()
   }
+
+  const onKeyboardInput = () => {
+    // Ignore the synthetic keys Heroic sends right after a controller press.
+    if (Date.now() - lastGamepadActionAt > 500) clearGamepadActive()
+  }
+
+  const onModalFocus = (event: FocusEvent) => {
+    const target = event.target as HTMLElement | null
+    if (
+      target?.closest(MODAL_SELECTOR) &&
+      !target.closest('.settingsDialogContent')
+    ) {
+      clearGamepadActive()
+    }
+  }
+
+  window.addEventListener('blur', clearGamepadActive)
+  window.addEventListener('keydown', onKeyboardInput, true)
+  document.addEventListener('focusin', onModalFocus, true)
 
   function dispatchControllerEvent(id: string) {
     const controllerEvent = new CustomEvent('controller-changed', {
@@ -1048,6 +1105,7 @@ export const initGamepad = () => {
       'mousemove',
       () => {
         currentController = -1
+        clearGamepadActive()
         dispatchControllerEvent('')
       },
       { once: true }
@@ -1057,11 +1115,7 @@ export const initGamepad = () => {
   window.addEventListener('gamepadconnected', connecthandler)
   window.addEventListener('gamepaddisconnected', disconnecthandler)
 
-  window.addEventListener(
-    'pointerdown',
-    () => document.body.classList.remove('gamepad-active'),
-    true
-  )
+  window.addEventListener('pointerdown', clearGamepadActive, true)
 }
 
 // True when controller nav is blocked

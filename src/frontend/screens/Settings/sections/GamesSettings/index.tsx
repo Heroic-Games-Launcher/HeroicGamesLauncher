@@ -71,6 +71,7 @@ import FooterInfo from '../FooterInfo'
 import { GameInfo } from 'common/types'
 import DisableUMU from '../../components/DisableUMU'
 import VerboseLogs from '../../components/VerboseLogs'
+import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
 
 const windowsPlatforms = ['Win32', 'Windows', 'windows']
 function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
@@ -103,6 +104,13 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const [wineVersion] = useSetting('wineVersion', defaultWineVersion)
   const [disableUMU] = useSetting('disableUMU', false)
   const [nativeFromApi, setIsNative] = useState(false)
+
+  useEffect(() => {
+    if (!document.body.classList.contains('gamepad-active')) return
+
+    const frame = requestAnimationFrame(() => focusFirstSettingsControl())
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const isLinux = platform === 'linux'
   const isWin = platform === 'win32'
   const isMac = platform === 'darwin'
@@ -232,6 +240,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         className="settingsTabs"
         idPrefix="settings-games"
         activation="manual"
+        gamepadNavigation
       />
 
       {isDefault && (

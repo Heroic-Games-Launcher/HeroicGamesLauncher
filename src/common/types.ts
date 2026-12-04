@@ -712,6 +712,8 @@ export type RemappableGamepadAction =
   | 'rightClick'
   | 'prevPage'
   | 'nextPage'
+  | 'prevTab'
+  | 'nextTab'
   | 'enter'
   | 'guide'
 
@@ -756,6 +758,8 @@ interface GamepadActionArgsWithoutMetadata {
     | 'rightStickDown'
     | 'rightStickLeft'
     | 'rightStickRight'
+    | 'prevTab'
+    | 'nextTab'
     | 'mainAction'
     | 'back'
     | 'altAction'

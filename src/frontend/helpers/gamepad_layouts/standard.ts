@@ -1,4 +1,5 @@
 import { RemappableGamepadAction, ValidGamepadAction } from 'common/types'
+import { getMappedButtonFrom } from '../gamepadMapping'
 // Holds layouts for different XBox official an clone controllers
 
 type ButtonOverrides = Partial<Record<RemappableGamepadAction, number | null>>
@@ -20,8 +21,6 @@ export function checkStandard(
     altButton = buttons[3], // Xbox: Y, PS: Triangle
     leftBumper = buttons[4], // Xbox: LB, PS: L1
     rightBumper = buttons[5], // Xbox: RB, PS: R1
-    // LT = buttons[6], // has .value
-    // RT = buttons[7], // has .value
     // view = buttons[8],
     // menu = buttons[9],
     // L3 = buttons[10], // press left stick
@@ -46,6 +45,14 @@ export function checkStandard(
     const override = overrides[action]
     if (override === null) return undefined
     return override === undefined ? fallback : buttons[override]
+  }
+
+  const pressed = (button: GamepadButton | undefined) =>
+    !!button && (button.pressed || button.value > 0.5)
+
+  const mappedButton = (action: RemappableGamepadAction) => {
+    const index = getMappedButtonFrom(overrides, action)
+    return index === null ? undefined : buttons[index]
   }
 
   checkAction(
@@ -73,6 +80,8 @@ export function checkStandard(
     button('nextPage', rightBumper)?.pressed ?? false,
     controllerIndex
   )
+  checkAction('prevTab', pressed(mappedButton('prevTab')), controllerIndex)
+  checkAction('nextTab', pressed(mappedButton('nextTab')), controllerIndex)
   checkAction('leftStickLeft', leftAxisX < -0.5, controllerIndex)
   checkAction('leftStickRight', leftAxisX > 0.5, controllerIndex)
   checkAction('leftStickUp', leftAxisY < -0.5, controllerIndex)
