@@ -32,6 +32,7 @@ import React, {
   useState
 } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { AvailablePlatforms } from '..'
 import fallbackImage from 'frontend/assets/heroic_card.jpg'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -83,6 +84,7 @@ export default function SideloadDialog({
   onPresetBusyChange
 }: Props) {
   const { t } = useTranslation('gamepage')
+  const navigate = useNavigate()
   const [activeStep, setActiveStep] = useState(0)
   const [selectedExe, setSelectedExe] = useState('')
   const [gameUrl, setGameUrl] = useState('')
@@ -300,6 +302,28 @@ export default function SideloadDialog({
       checkForUpdates: true
     })
     setAddingApp(false)
+
+    // When a launcher preset is added, check right away whether the prefix
+    // already contains games. If it does, take the user to the launcher page
+    // with the scan dialog open; if not, just close without an empty dialog.
+    if (preset?.kind === 'launcher' && !editMode) {
+      try {
+        const scan = await window.api.scanSideloadPresetGames(preset.id)
+        if (scan.games.length > 0) {
+          const info = await window.api.getGameInfo(app_name, 'sideload')
+          if (info) {
+            backdropClick()
+            navigate(`/gamepage/sideload/${app_name}`, {
+              state: { gameInfo: info, autoScanGames: true }
+            })
+            return
+          }
+        }
+      } catch (scanError) {
+        window.api.logError(String(scanError))
+      }
+    }
+
     return backdropClick()
   }
 
@@ -761,6 +785,8 @@ export default function SideloadDialog({
               selectedExe={selectedExe}
               setSelectedExe={setSelectedExe}
               fileFilters={fileFilters}
+              launcherMode={preset?.kind === 'launcher'}
+              presetTitle={preset?.title}
             />
           </>
         )

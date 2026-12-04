@@ -16,6 +16,7 @@ import {
   ModalHeader
 } from 'frontend/components/UI/Modal'
 import ContextProvider from 'frontend/state/ContextProvider'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 type Props = {
   presetId: string
@@ -24,7 +25,25 @@ type Props = {
 
 function ScanGamesButton({ presetId, launcherTitle }: Props) {
   const { t } = useTranslation('gamepage')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const autoScan = Boolean(
+    (location.state as { autoScanGames?: boolean } | null)?.autoScanGames
+  )
   const [open, setOpen] = useState(false)
+  const [autoOpened, setAutoOpened] = useState(false)
+
+  useEffect(() => {
+    if (!autoScan) {
+      return
+    }
+    setAutoOpened(true)
+    setOpen(true)
+    navigate(location.pathname, {
+      replace: true,
+      state: { ...location.state, autoScanGames: false }
+    })
+  }, [autoScan])
 
   return (
     <>
@@ -43,7 +62,11 @@ function ScanGamesButton({ presetId, launcherTitle }: Props) {
         <ScanGamesDialog
           presetId={presetId}
           launcherTitle={launcherTitle}
-          onClose={() => setOpen(false)}
+          autoOpened={autoOpened}
+          onClose={() => {
+            setOpen(false)
+            setAutoOpened(false)
+          }}
         />
       )}
     </>
@@ -53,8 +76,9 @@ function ScanGamesButton({ presetId, launcherTitle }: Props) {
 function ScanGamesDialog({
   presetId,
   launcherTitle,
+  autoOpened = false,
   onClose
-}: Props & { onClose: () => void }) {
+}: Props & { autoOpened?: boolean; onClose: () => void }) {
   const { t } = useTranslation('gamepage')
   const { showDialogModal } = useContext(ContextProvider)
   const [games, setGames] = useState<ScannedSideloadGame[]>([])
@@ -101,6 +125,18 @@ function ScanGamesDialog({
   useEffect(() => {
     void scan()
   }, [scan])
+
+  useEffect(() => {
+    if (
+      autoOpened &&
+      !loading &&
+      !error &&
+      games.length === 0 &&
+      missing.length === 0
+    ) {
+      onClose()
+    }
+  }, [autoOpened, loading, error, games.length, missing.length, onClose])
 
   const toggle = (game: ScannedSideloadGame) => {
     if (game.added) {

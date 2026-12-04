@@ -2,6 +2,7 @@ import { CircleCheck, MonitorX } from 'lucide-react'
 import { InstallPlatform, WineInstallation } from 'common/types'
 import { ParsedProtonShorctut } from 'common/types/proton_shorctuts'
 import {
+  Alert,
   CachedImage,
   EmptyState,
   Icon,
@@ -26,6 +27,8 @@ type Props = {
   setSelectedExe: (val: string) => void
   selectedExe: string
   fileFilters: (installPlatform: InstallPlatform) => Electron.FileFilter[]
+  launcherMode?: boolean
+  presetTitle?: string
 }
 
 export default function FinishStep({
@@ -40,7 +43,9 @@ export default function FinishStep({
   setGameUrl,
   setCustomUserAgent,
   setLaunchFullScreen,
-  fileFilters
+  fileFilters,
+  launcherMode = false,
+  presetTitle
 }: Props) {
   const { t } = useTranslation('gamepage')
 
@@ -71,11 +76,23 @@ export default function FinishStep({
     <div className="sideloadFinish">
       {showSideloadExe && (
         <>
+          {launcherMode && (
+            <Alert variant="warning" className="sideloadLauncherExeNotice">
+              {t(
+                'sideload.info.launcher-exe',
+                'Heroic identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.',
+                { title: presetTitle ?? '' }
+              )}
+            </Alert>
+          )}
+
           {window.platform === 'linux' && appPlatform === 'Windows' && (
             <ProtonShorcutsSection
               protonShortcuts={protonShortcuts}
               selectedExe={selectedExe}
               setSelectedExe={setSelectedExe}
+              launcherMode={launcherMode}
+              launcherTitle={presetTitle}
             />
           )}
 
@@ -83,12 +100,30 @@ export default function FinishStep({
             type="file"
             onPathChange={setSelectedExe}
             path={selectedExe}
-            placeholder={t('sideload.info.exe', 'Select Executable')}
-            pathDialogTitle={t('box.sideload.exe', 'Select Executable')}
+            placeholder={
+              launcherMode
+                ? t(
+                    'sideload.info.launcher-exe-placeholder',
+                    'Launcher executable'
+                  )
+                : t('sideload.info.exe', 'Select Executable')
+            }
+            pathDialogTitle={
+              launcherMode
+                ? t(
+                    'box.sideload.launcher-exe',
+                    'Select the launcher executable'
+                  )
+                : t('box.sideload.exe', 'Select Executable')
+            }
             pathDialogDefaultPath={winePrefix}
             pathDialogFilters={fileFilters(appPlatform)}
             htmlId="sideload-exe"
-            label={t('sideload.info.exe', 'Select Executable')}
+            label={
+              launcherMode
+                ? t('sideload.info.launcher-exe-label', 'Launcher executable')
+                : t('sideload.info.exe', 'Select Executable')
+            }
             noDeleteButton
           />
         </>
@@ -134,12 +169,16 @@ interface ProtonShorcutsSectionProps {
   protonShortcuts: ParsedProtonShorctut[]
   selectedExe: string
   setSelectedExe: (val: string) => void
+  launcherMode?: boolean
+  launcherTitle?: string
 }
 
 function ProtonShorcutsSection({
   protonShortcuts,
   selectedExe,
-  setSelectedExe
+  setSelectedExe,
+  launcherMode = false,
+  launcherTitle
 }: ProtonShorcutsSectionProps) {
   const { t } = useTranslation('gamepage')
 
@@ -147,8 +186,22 @@ function ProtonShorcutsSection({
     <>
       {!!protonShortcuts.length && (
         <h5 className="protonShortcutsTitle">
-          {t('sideload.info.proton-shortcuts', 'Detected software')}
+          {launcherMode
+            ? t(
+                'sideload.info.launcher-shortcuts-title',
+                'Detected software — choose the launcher'
+              )
+            : t('sideload.info.proton-shortcuts', 'Detected software')}
         </h5>
+      )}
+      {launcherMode && (
+        <p className="protonShortcutsHint">
+          {t(
+            'sideload.info.launcher-shortcuts-hint',
+            'Heroic found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.',
+            { title: launcherTitle ?? '' }
+          )}
+        </p>
       )}
       <div className="proton-shortcuts">
         {!protonShortcuts.length && !selectedExe && (
@@ -164,33 +217,64 @@ function ProtonShorcutsSection({
             )}
           />
         )}
-        {protonShortcuts.map((shortcut) => (
-          <Button
-            key={shortcut.name}
-            variant="ghost"
-            className={
-              selectedExe === shortcut.executable
-                ? 'shortcutTile shortcutTile--selected'
-                : 'shortcutTile'
-            }
-            onClick={() => setSelectedExe(shortcut.executable)}
-          >
-            {shortcut.icon && (
-              <CachedImage
-                className="shortcutImage"
-                src={`file://${shortcut.icon}`}
-              />
-            )}
-            <span className="shortcutName">{shortcut.name}</span>
-            {selectedExe === shortcut.executable && (
-              <Icon
-                glyph={CircleCheck}
-                size="md"
-                className="shortcutSelectedIcon"
-              />
-            )}
-          </Button>
-        ))}
+        {protonShortcuts.map((shortcut) => {
+          const isSelected = selectedExe === shortcut.executable
+          const isLauncherShortcut =
+            !launcherMode ||
+            shortcut.name.localeCompare(launcherTitle ?? '', undefined, {
+              sensitivity: 'base'
+            }) === 0
+          const hasLauncherTile =
+            !launcherMode ||
+            protonShortcuts.some(
+              (candidate) =>
+                candidate.name.localeCompare(launcherTitle ?? '', undefined, {
+                  sensitivity: 'base'
+                }) === 0
+            )
+          const isGameExecutable =
+            launcherMode && hasLauncherTile && !isLauncherShortcut
+
+          return (
+            <Button
+              key={shortcut.name}
+              variant="ghost"
+              className={[
+                'shortcutTile',
+                isSelected ? 'shortcutTile--selected' : '',
+                isGameExecutable ? 'shortcutTile--disabled' : ''
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              disabled={isGameExecutable}
+              onClick={() => {
+                if (!isGameExecutable) {
+                  setSelectedExe(shortcut.executable)
+                }
+              }}
+            >
+              {shortcut.icon && (
+                <CachedImage
+                  className="shortcutImage"
+                  src={`file://${shortcut.icon}`}
+                />
+              )}
+              <span className="shortcutName">{shortcut.name}</span>
+              {isGameExecutable && (
+                <span className="shortcutTag">
+                  {t('sideload.info.game-executable', 'Game executable')}
+                </span>
+              )}
+              {isSelected && (
+                <Icon
+                  glyph={CircleCheck}
+                  size="md"
+                  className="shortcutSelectedIcon"
+                />
+              )}
+            </Button>
+          )
+        })}
       </div>
     </>
   )
