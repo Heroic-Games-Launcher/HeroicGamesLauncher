@@ -31,6 +31,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const [busy, setBusy] = useState(false)
   const [steamRunning, setSteamRunning] = useState(false)
   const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
   const [downloadsOnSwitch, setDownloadsOnSwitch] = useState(false)
 
   useEffect(() => {
@@ -39,7 +40,6 @@ const SteamLaunchTarget = ({ state }: Props) => {
       .then((mode) => setDownloadsOnSwitch(mode === 'switch'))
       .catch(() => setDownloadsOnSwitch(false))
   }, [])
-  const [message, setMessage] = useState('')
 
   const installPath = gameInfo?.install?.install_path
 
@@ -291,9 +291,10 @@ const SteamLaunchTarget = ({ state }: Props) => {
       {(message ||
         error ||
         (current?.missing === 'steam-sign-in' && steamRunning) ||
-        (current && !current.available && fallback)) && (
+        switchesPlatform ||
+        (current && !current.available && !downloadsItself && fallback)) && (
         <div className="steamLaunchTarget__hints">
-          {current && !current.available && fallback && (
+          {current && !current.available && !downloadsItself && fallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
               {t('setting.steamLaunchTarget.fallback', 'Until then, Play uses')}{' '}
               {modeLabel(fallback)}
@@ -309,6 +310,19 @@ const SteamLaunchTarget = ({ state }: Props) => {
           )}
           {message && <span className="smallInputInfo">{message}</span>}
           {error && <span className="smallInputInfo danger">{error}</span>}
+          {switchesPlatform && (
+            <span className="smallInputInfo">
+              {downloadsOnSwitch
+                ? t(
+                    'setting.steamLaunchTarget.platformSwitchNoteNow',
+                    'Switching platform downloads it when you close the settings.'
+                  )
+                : t(
+                    'setting.steamLaunchTarget.platformSwitchNote',
+                    'Switching platform downloads it on next launch.'
+                  )}
+            </span>
+          )}
         </div>
       )}
     </div>
