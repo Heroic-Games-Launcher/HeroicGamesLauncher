@@ -13,6 +13,15 @@ const CONTROL_SELECTOR =
   'select:not([disabled]), textarea:not([disabled]), ' +
   '[tabindex]:not([tabindex="-1"]), .MuiSelect-select'
 
+/*
+ * MUI's Dialog puts `role="dialog"` on the paper and never sets `aria-modal`,
+ * and it can also focus the portal root, so `.MuiDialog-root` is needed too.
+ * The hand-rolled modals (login, console overlay) mark themselves with
+ * `aria-modal="true"`. Keep every modal check on this one selector.
+ */
+export const MODAL_SELECTOR =
+  '.MuiDialog-root, [role="dialog"], [aria-modal="true"]'
+
 function isGamepadFocusable(element: HTMLElement): boolean {
   if (element.closest(`[${GAMEPAD_SKIP_ATTR}]`)) return false
   if (element.hasAttribute('disabled')) return false
@@ -142,6 +151,32 @@ export function moveSettingsFocus(direction: 1 | -1): boolean {
   return true
 }
 
+/**
+ * Focus order step for a control the settings walk cannot reach. Sliders keep
+ * the arrow keys for their value, so a slider outside the settings (the
+ * Discounts price and rating filters) can only be left by walking the focus
+ * order. That walk stays inside the settings pane whenever the pane owns the
+ * focus, so a settings slider never jumps to the page behind it.
+ */
+export function moveFocusSequentially(direction: 1 | -1): boolean {
+  const active = document.activeElement as HTMLElement | null
+  const settingsScope = getActiveSettingsScope()
+  const scope =
+    settingsScope && active && settingsScope.contains(active)
+      ? settingsScope
+      : document.body
+
+  const controls = getFocusableControls(scope)
+  const current = active ? controls.indexOf(active) : -1
+  if (current === -1) return false
+
+  const next = controls[current + direction]
+  if (!next) return false
+
+  focusControl(next)
+  return true
+}
+
 function isTextEditingControl(element: HTMLElement | null): boolean {
   if (!element) return false
 
@@ -239,9 +274,7 @@ function resolveTabListForTarget(
 export function rememberGamepadTabListForFocus(target: HTMLElement | null) {
   if (!target) return
 
-  const modal = target.closest<HTMLElement>(
-    '.Modal__dialog, [aria-modal="true"]'
-  )
+  const modal = target.closest<HTMLElement>(MODAL_SELECTOR)
   if (modal && (!lastGamepadTabList || !modal.contains(lastGamepadTabList))) {
     // A different modal took focus: never carry the previous tablist across.
     lastGamepadTabList = null
@@ -274,9 +307,7 @@ export function getPreferredTabList(): HTMLElement | null {
     return null
   }
 
-  const activeModal = active?.closest<HTMLElement>(
-    '.Modal__dialog, [aria-modal="true"]'
-  )
+  const activeModal = active?.closest<HTMLElement>(MODAL_SELECTOR)
 
   // A modal that does not own the remembered tablist breaks the chain.
   if (

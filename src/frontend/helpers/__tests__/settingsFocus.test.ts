@@ -17,6 +17,7 @@ import {
   shouldEnterSettingsGamepadFocus,
   moveSettingsFocus,
   moveSettingsFocusHorizontal,
+  moveFocusSequentially,
   rememberGamepadTabListForFocus,
   scrollTabPanelToTop
 } from '../settingsFocus'
@@ -130,6 +131,111 @@ describe('settingsFocus', () => {
 
     expect(moveSettingsFocusHorizontal(1)).toBe(false)
     expect(moveSettingsFocusHorizontal(-1)).toBe(false)
+  })
+
+  it('walks the focus order out of a slider outside the settings', () => {
+    document.body.innerHTML = `
+      <div class="discountFilters">
+        <button id="before">Before</button>
+        <div class="rangeSlider">
+          <span class="MuiSlider-root">
+            <span class="MuiSlider-thumb" id="thumb" tabindex="0"></span>
+          </span>
+        </div>
+        <button id="after">After</button>
+      </div>
+    `
+
+    document.getElementById('thumb')?.focus()
+
+    expect(moveSettingsFocus(1)).toBe(false)
+    expect(moveFocusSequentially(1)).toBe(true)
+    expect(document.activeElement?.id).toBe('after')
+
+    expect(moveFocusSequentially(-1)).toBe(true)
+    expect(document.activeElement?.id).toBe('thumb')
+  })
+
+  it('keeps the sequential walk inside the settings pane', () => {
+    document.body.innerHTML = `
+      <button id="page-control">Page</button>
+      <div class="settingsPane"><button id="pane-control">Pane</button></div>
+    `
+
+    document.getElementById('pane-control')?.focus()
+
+    expect(moveFocusSequentially(-1)).toBe(false)
+    expect(document.activeElement?.id).toBe('pane-control')
+  })
+
+  it('does not switch the page tabs from inside a dialog', () => {
+    document.body.innerHTML = `
+      <div role="tablist" data-gamepad-tabs="true">
+        <button role="tab" aria-selected="true" aria-controls="tabpanel-library">Library</button>
+        <button role="tab" aria-controls="tabpanel-store">Store</button>
+      </div>
+      <div role="tabpanel" id="tabpanel-library"><button id="card">Card</button></div>
+      <div class="MuiDialog-root">
+        <div class="MuiDialog-container">
+          <div class="MuiDialog-paper Modal" role="dialog">
+            <button id="confirm">Uninstall</button>
+          </div>
+        </div>
+      </div>
+    `
+
+    rememberGamepadTabListForFocus(
+      document.querySelector<HTMLElement>('[role="tab"]')
+    )
+    document.getElementById('confirm')?.focus()
+
+    expect(getPreferredTabList()).toBeNull()
+  })
+
+  it('keeps switching the tabs owned by the open dialog', () => {
+    document.body.innerHTML = `
+      <div role="tablist" data-gamepad-tabs="true">
+        <button role="tab" aria-selected="true" aria-controls="tabpanel-page">Library</button>
+        <button role="tab" aria-controls="tabpanel-page-two">Store</button>
+      </div>
+      <div class="MuiDialog-root">
+        <div role="dialog" class="MuiDialog-paper">
+          <div role="tablist" id="dialog-tabs" data-gamepad-tabs="true">
+            <button role="tab" aria-selected="true" aria-controls="tabpanel-game">Game</button>
+            <button role="tab" aria-controls="tabpanel-saves">Saves</button>
+          </div>
+          <div role="tabpanel" id="tabpanel-game">
+            <button id="dialog-control">Control</button>
+          </div>
+        </div>
+      </div>
+    `
+
+    document.getElementById('dialog-control')?.focus()
+
+    expect(getPreferredTabList()?.id).toBe('dialog-tabs')
+  })
+
+  it('forgets the page tablist when another dialog takes the focus', () => {
+    document.body.innerHTML = `
+      <div role="tablist" data-gamepad-tabs="true">
+        <button role="tab" aria-selected="true" aria-controls="tabpanel-library">Library</button>
+        <button role="tab" aria-controls="tabpanel-store">Store</button>
+      </div>
+      <div class="MuiDialog-root">
+        <div role="dialog" class="MuiDialog-paper">
+          <button id="confirm">Uninstall</button>
+        </div>
+      </div>
+    `
+
+    rememberGamepadTabListForFocus(
+      document.querySelector<HTMLElement>('[role="tab"]')
+    )
+    rememberGamepadTabListForFocus(document.getElementById('confirm'))
+
+    document.querySelector('.MuiDialog-root')?.remove()
+    expect(getPreferredTabList()).toBeNull()
   })
 
   it('focuses the controlling tablist for the active panel', () => {

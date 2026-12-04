@@ -18,8 +18,10 @@ import {
   GAMEPAD_TAB_EVENT,
   getActiveSettingsScope,
   isTabSwitchingBlocked,
+  moveFocusSequentially,
   moveSettingsFocus,
-  moveSettingsFocusHorizontal
+  moveSettingsFocusHorizontal,
+  MODAL_SELECTOR
 } from './settingsFocus'
 import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from './gamepadMapping'
 
@@ -539,12 +541,7 @@ export const initGamepad = () => {
                 break
               case 'padDown':
               case 'leftStickDown':
-                if (insideMuiSlider() || isSettingsRow()) {
-                  if (moveSettingsFocus(1)) {
-                    scrollFocusedIntoView()
-                    return
-                  }
-                }
+                if (moveVerticalFocus(1)) return
                 // MUI Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
                 if (isMuiSelect()) {
@@ -556,12 +553,7 @@ export const initGamepad = () => {
                 break
               case 'padUp':
               case 'leftStickUp':
-                if (insideMuiSlider() || isSettingsRow()) {
-                  if (moveSettingsFocus(-1)) {
-                    scrollFocusedIntoView()
-                    return
-                  }
-                }
+                if (moveVerticalFocus(-1)) return
                 if (isMuiSelect()) {
                   action = 'shiftTab'
                 }
@@ -730,6 +722,28 @@ export const initGamepad = () => {
     }
 
     return !insideMuiSlider()
+  }
+
+  /**
+   * Vertical focus step for the settings form and for MUI sliders. Returns
+   * true when the press belongs to the focus order (whether or not it moved)
+   * so the caller does not send the arrow key to the control.
+   */
+  function moveVerticalFocus(direction: 1 | -1): boolean {
+    const onSlider = insideMuiSlider()
+    if (!onSlider && !isSettingsRow()) return false
+
+    if (moveSettingsFocus(direction)) {
+      scrollFocusedIntoView()
+      return true
+    }
+    if (!onSlider) return false
+
+    // A slider outside the settings (the Discounts price and rating filters)
+    // has no pane to walk and the arrow keys belong to the slider: keep the
+    // sequential focus move, or the value changes and the focus stays trapped.
+    if (moveFocusSequentially(direction)) scrollFocusedIntoView()
+    return true
   }
 
   function isMuiDialogCloseButton() {
@@ -1043,7 +1057,7 @@ export const initGamepad = () => {
   const onModalFocus = (event: FocusEvent) => {
     const target = event.target as HTMLElement | null
     if (
-      target?.closest('.Modal__dialog') &&
+      target?.closest(MODAL_SELECTOR) &&
       !target.closest('.settingsDialogContent')
     ) {
       clearGamepadActive()
