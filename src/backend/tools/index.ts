@@ -52,6 +52,7 @@ import {
   downloadFile as downloadFileInet
 } from '../utils/inet/downloader'
 import { getUmuPath, isUmuSupported } from 'backend/utils/compatibility_layers'
+import { summarizeError } from 'backend/utils/error_summary'
 import { toolsPath, userHome } from 'backend/constants/paths'
 import {
   isIntelMac,
@@ -199,7 +200,18 @@ export const DXVK = {
       }
     ]
 
-    await Promise.all(tools.map(installOrUpdateTool))
+    await Promise.all(
+      tools.map((tool) =>
+        installOrUpdateTool(tool).catch((error) => {
+          // A blocked or rate limited GitHub API must not break the other
+          // tools, nor surface as an unhandled rejection.
+          logWarning(
+            `Could not update ${tool.name}: ${summarizeError(error)}`,
+            LogPrefix.ToolInstaller
+          )
+        })
+      )
+    )
   },
 
   installRemove: async (

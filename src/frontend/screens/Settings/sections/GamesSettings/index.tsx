@@ -213,6 +213,8 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         onChange={handleChange}
         aria-label={t('settings.navbar.tabs', 'Settings sections')}
         className="settingsTabs"
+        idPrefix="settings-games"
+        activation="manual"
       />
 
       {isDefault && (
@@ -224,7 +226,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </Alert>
       )}
 
-      <TabPanel value={activeTab} index={'wine'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
         <SettingsCard
           glyph={WineIcon}
           title={t('settings.section.wineVersion', 'Wine')}
@@ -272,7 +274,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'other'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'other'}>
         <SettingsCard
           glyph={Gauge}
           title={t('settings.section.performance', 'Performance & overlays')}
@@ -299,7 +301,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'advanced'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'advanced'}>
         <SettingsCard
           glyph={SlidersHorizontal}
           title={t('settings.section.launch', 'Launch options')}
@@ -351,7 +353,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'saves'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'saves'}>
         <SettingsCard
           glyph={Save}
           title={t('settings.navbar.sync', 'Cloud saves sync')}
@@ -360,12 +362,12 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </SettingsCard>
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'gamescope'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'gamescope'}>
         <Gamescope />
       </TabPanel>
 
       {isLinux && (
-        <TabPanel value={activeTab} index={'legacy'}>
+        <TabPanel value={activeTab} idPrefix="settings-games" index={'legacy'}>
           <Alert variant="warning">
             {t(
               'settings.legacy_warning',

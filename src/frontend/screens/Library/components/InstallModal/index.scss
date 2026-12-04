@@ -36,10 +36,12 @@
 }
 
 .InstallModal__sizes {
-  display: inline-grid;
-  grid-gap: 24px;
-  grid-auto-flow: column;
-  margin: var(--space-xs) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) 24px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
 }
 
 .InstallModal__size {
@@ -106,4 +108,190 @@
   a {
     text-decoration: underline;
   }
+}
+
+.ZoomCollections {
+  margin-block: var(--space-md) 0;
+
+  &__group {
+    margin: 0;
+    padding: 0;
+    border: none;
+    min-width: 0;
+
+    legend {
+      padding: 0;
+      margin-bottom: var(--space-xs);
+      font-weight: 600;
+    }
+  }
+
+  &__row,
+  &__summaryRow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 44px;
+    padding-inline-start: var(--space-xs);
+    padding-inline-end: var(--space-sm);
+    cursor: pointer;
+  }
+
+  &__row:hover,
+  &__summaryRow:hover {
+    background: var(--background-secondary);
+    border-radius: var(--radius-sm);
+  }
+
+  &__checkbox {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+  }
+
+  &__name,
+  &__summaryLabel {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__size,
+  &__summary {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+    white-space: nowrap;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__extras {
+    margin-top: var(--space-sm);
+    border-top: 1px solid var(--divider);
+  }
+
+  &__chevron {
+    flex: 0 0 auto;
+    transition: transform 150ms ease;
+  }
+
+  &__extras[open] &__chevron {
+    transform: rotate(180deg);
+  }
+
+  &__loading {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  &__stateActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+  }
+
+  &__summaryRow {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__summaryLabel {
+    font-weight: 600;
+  }
+
+  &__extrasList {
+    padding-bottom: var(--space-xs);
+  }
+
+  &__noBuild {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  &__empty,
+  &__hint {
+    margin: var(--space-xs) 0 0;
+    color: var(--text-secondary);
+  }
+
+  &__selectedTotal {
+    margin: var(--space-sm) 0 0;
+    font-weight: 600;
+  }
+
+  &__hint {
+    color: var(--status-warning);
+  }
+
+  @media (max-width: 600px) {
+    &__row {
+      flex-wrap: wrap;
+      row-gap: 2px;
+    }
+
+    &__name {
+      flex-basis: calc(100% - 34px);
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    &__size {
+      flex-basis: 100%;
+      margin-inline-start: 26px;
+    }
+  }
+}
+
+.InstallModal__content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.InstallModal__tabs {
+  flex: 0 0 auto;
+  margin-bottom: var(--space-md);
+}
+
+.InstallModal__panelArea {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-bottom: var(--space-md);
+}
+
+.InstallModal__dlcMaster {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel-background-raised, var(--panel-background));
+  padding-block: var(--space-xs);
+}
+
+.InstallModal__dlcsList {
+  margin-inline-start: 24px;
+  padding-inline-start: var(--space-sm);
+  border-inline-start: 1px solid var(--panel-divider);
+  max-width: none;
+}
+
+.InstallModal__dlcsList .ToggleSwitch {
+  padding-block: var(--space-2xs);
+}
+
+.InstallModal__zoomHint {
+  margin: 0;
+  padding: 0 var(--modal-padding-inline) var(--space-xs);
+  color: var(--status-warning);
+  font-size: var(--body-sm);
 }

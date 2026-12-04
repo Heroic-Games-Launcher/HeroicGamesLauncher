@@ -25,6 +25,7 @@ import { removePrefix } from 'backend/utils/uninstaller'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -182,16 +183,17 @@ export default class SideloadGame implements Game {
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
-    logWarning(
-      `getExtraInfo not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    const title = this.getGameInfo().title ?? ''
+    const screenshots = await getSteamScreenshotsByTitle(title)
+
     return {
       about: {
         description: '',
         shortDescription: ''
       },
       reqs: [],
-      storeUrl: ''
+      storeUrl: '',
+      screenshots
     }
   }
 

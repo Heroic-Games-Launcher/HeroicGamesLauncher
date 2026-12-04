@@ -213,6 +213,23 @@ export default React.memo(function Library(): JSX.Element {
     setShowSteamOwnedOnly(value)
   }
 
+  // Provenance of itch.io games: bundles and free games are owned like any
+  // other, so these narrow the list instead of adding a store.
+  const [showBundlesOnly, setShowBundlesOnly] = useState(
+    JSON.parse(storage.getItem('show_bundles_only') || 'false')
+  )
+  const handleShowBundlesOnly = (value: boolean) => {
+    storage.setItem('show_bundles_only', JSON.stringify(value))
+    setShowBundlesOnly(value)
+  }
+  const [showFreeOnly, setShowFreeOnly] = useState(
+    JSON.parse(storage.getItem('show_free_only') || 'false')
+  )
+  const handleShowFreeOnly = (value: boolean) => {
+    storage.setItem('show_free_only', JSON.stringify(value))
+    setShowFreeOnly(value)
+  }
+
   const [showCategories, setShowCategories] = useState(false)
 
   const [showAlphabetFilter, setShowAlphabetFilter] = useState(
@@ -544,6 +561,14 @@ export default React.memo(function Library(): JSX.Element {
         library = library.filter((game) => !game.isFamilyShare)
       }
 
+      if (showBundlesOnly) {
+        library = library.filter((game) => game.itchio_source === 'bundle')
+      }
+
+      if (showFreeOnly) {
+        library = library.filter((game) => game.itchio_status === 'free')
+      }
+
       if (!showNonAvailable) {
         const nonAvailbleGames = storage.getItem('nonAvailableGames') || '[]'
         const nonAvailbleGamesArray = JSON.parse(nonAvailbleGames)
@@ -618,6 +643,7 @@ export default React.memo(function Library(): JSX.Element {
     gog.library,
     amazon.library,
     zoom.library,
+    itchio.library,
     steam.library,
     steam.enabled,
     sideloadedLibrary,
@@ -635,6 +661,8 @@ export default React.memo(function Library(): JSX.Element {
     showThirdPartyManagedOnly,
     showUpdatesOnly,
     showSteamOwnedOnly,
+    showBundlesOnly,
+    showFreeOnly,
     gameUpdates
   ])
 
@@ -730,6 +758,10 @@ export default React.memo(function Library(): JSX.Element {
         setShowUpdatesOnly: handleShowUpdatesOnly,
         showSteamOwnedOnly,
         setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
+        showBundlesOnly,
+        setShowBundlesOnly: handleShowBundlesOnly,
+        showFreeOnly,
+        setShowFreeOnly: handleShowFreeOnly,
         sortDescending,
         sortInstalled,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),

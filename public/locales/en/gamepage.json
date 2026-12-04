@@ -144,6 +144,7 @@
     "game": {
         "about": "About",
         "achievements": "Achievements",
+        "backgroundAlt": "{{title}} artwork",
         "branch": {
             "disabled": "Disabled",
             "password": "Set private channel password",
@@ -156,22 +157,31 @@
             "version": "Version"
         },
         "changelogFor": "Changelog for {{gameTitle}}",
-        "details": "Game details",
+        "coverAlt": "{{title}} cover art",
+        "detailsSection": "Details",
         "dlcs": "DLC's",
         "downloadSize": "Download Size",
         "extra_info": "Extra",
         "firstPlayed": "First played",
         "getting-download-size": "Getting download size",
         "getting-install-size": "Getting install size",
+        "heroicLogoAlt": "Heroic Games Launcher logo",
         "hoursPlayedShort": "{{hours}} hours",
-        "install_info": "Installation info",
+        "info": "Info",
+        "installation": "Installation",
         "installSize": "Install Size",
         "language": "Language",
         "lastPlayed": "Last played",
+        "logoAlt": "{{title}} logo",
         "modify": "Modify installation",
         "neverPlayed": "Never",
+        "openStorePage": "Open game page",
         "platform": "Select Platform Version to Install",
         "requirements": "System requirements",
+        "screenshotAlt": "{{title}} screenshot {{index}}",
+        "screenshots": "Screenshots",
+        "showLess": "Show less",
+        "showMore": "Show more",
         "tabs": "Game information",
         "totalPlayed": "Time played"
     },
@@ -212,6 +222,7 @@
         "installedPlatform": "Installed platform",
         "path": "Install Path",
         "protondb-compatibility-info": "Proton Compatibility Tier",
+        "scoreNotAvailable": "Not available",
         "size": "Size",
         "steamdeck": {
             "playable": "Playable",
@@ -233,6 +244,9 @@
             "ok": "Ok",
             "title": "Anticheat Broken/Denied"
         },
+        "components": {
+            "required": "Required"
+        },
         "disk-space-left": "Space Available",
         "flatpak-path-not-writtable": "Error: Sandbox access not granted to this path, data loss will occur.",
         "free": "free",
@@ -243,12 +257,39 @@
         "space-after-install": "After Install",
         "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
         "steam-path": "Install Path (Steam library)",
+        "tabs": {
+            "ariaLabel": "Install sections",
+            "components": "Components",
+            "dlcs": "DLCs",
+            "installation": "Installation",
+            "wine": "Wine"
+        },
         "wineprefix": "WinePrefix",
         "wineversion": "Wine version"
     },
     "itchio": {
+        "catalog": {
+            "added": {
+                "message": "The game was added to your \"heroic\" collection on itch.io.",
+                "title": "Added to your catalog"
+            },
+            "failed": {
+                "title": "Could not add to your catalog"
+            }
+        },
         "import": {
             "warning": "Folders installed by the itch.io app are fully imported, including updates. For any other folder, Heroic cannot check for updates and uninstalling will not delete the game files."
+        },
+        "locked": {
+            "add": "Add to catalog",
+            "message": "Heroic can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library.",
+            "open": "Open on itch.io",
+            "title": "Not available in Heroic"
+        },
+        "status": {
+            "bundle": "Bundle",
+            "free": "Free",
+            "unowned": "Not owned"
         }
     },
     "label": {
@@ -514,6 +555,7 @@
         "recommended": "Recommended"
     },
     "status": {
+        "delisted": "Delisted",
         "downloading": "Downloading",
         "extracting": "Extracting",
         "gameNotAvailable": "Game not available",
@@ -533,10 +575,12 @@
         "processing": "Processing files, please wait",
         "queued": "Queued",
         "redist": "Installing Redistributables ({{redist}})",
+        "removed": "Removed",
         "reparing": "Repairing Game, please wait",
         "syncingSaves": "Syncing Saves",
         "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
         "totalDownloaded": "Total Downloaded",
+        "unavailable": "Not available",
         "uninstalling": "Uninstalling",
         "updating": "Updating Game",
         "winetricks": "Applying Winetricks fixes"
@@ -554,6 +598,13 @@
             "message": "Online features might not work.",
             "title": "Steam account not logged in to Heroic"
         }
+    },
+    "store_status_warning": {
+        "agree": "I Agree",
+        "cancel": "Cancel",
+        "delisted": "{{title}} has been delisted from Steam.\n\nIt should still run, but it may not get updates anymore.",
+        "removed": "{{title}} has been removed from Steam.\n\nOnline features may not work, and the game itself may not run.",
+        "title": "Attention"
     },
     "submenu": {
         "addShortcut": "Add shortcut",

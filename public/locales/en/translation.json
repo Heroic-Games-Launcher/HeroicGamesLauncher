@@ -248,6 +248,14 @@
         "close": "Close",
         "continue": "Continue"
     },
+    "carousel": {
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "position": "{{index}} of {{total}}",
+        "roleDescription": "carousel",
+        "show": "Show image {{index}}",
+        "slide": "slide"
+    },
     "categories-manager": {
         "add": "Add",
         "add-placeholder": "Add new category",
@@ -376,7 +384,8 @@
             "hold_quit": "Hold to quit",
             "launch": "Launch",
             "navigate": "Navigate",
-            "sort": "Sort"
+            "sort": "Sort",
+            "toggle_installed": "Toggle Installed"
         },
         "install": {
             "path": "Install to",
@@ -581,7 +590,52 @@
         "offline-notification-title": "offline"
     },
     "error": {
-        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not."
+        "back-to-library": "Back to library",
+        "boundary": {
+            "subtitle": "Heroic couldn't finish loading this screen. Reloading usually fixes it.",
+            "title": "Something went wrong"
+        },
+        "context": {
+            "error": "Error",
+            "game": "Game",
+            "runner": "Runner",
+            "store": "Store"
+        },
+        "copy-failed": "Could not copy. Try again, or open the log folder.",
+        "copy-report": "Copy error report",
+        "download-report": "Download error report",
+        "install-info": {
+            "description": "Heroic couldn't load the install information for {{game}} from {{store}}.",
+            "still-unavailable": "Still unavailable. Try Refresh library or Clear cache from More.",
+            "title": "Install info unavailable",
+            "try-again": "Try again",
+            "trying-again": "Trying again…"
+        },
+        "more-actions": "More actions",
+        "open-log-folder": "Open log folder",
+        "page": {
+            "subtitle": "The rest of Heroic is still working. Go back to your library, or try this page again.",
+            "title": "This page couldn't load"
+        },
+        "preparing-report": "Preparing…",
+        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not.",
+        "reload": "Reload Heroic",
+        "report-copied": "Error report copied. Paste it into your issue on GitHub.",
+        "report-copied-no-log": "Error report copied, without the Heroic log (none was found).",
+        "report-download-failed": "Could not download the report. Try again.",
+        "report-downloaded": "Error report downloaded. Attach it to your issue on GitHub.",
+        "report-issue": "Report on GitHub",
+        "reset-heroic": {
+            "message": "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
+        },
+        "retry-page": "Try this page again",
+        "show-full-message": "Show full message",
+        "technical-details": "Technical details",
+        "unknown-error": "Unknown error",
+        "unknown-game": "Unknown game",
+        "unknown-runner": "Unknown runner",
+        "unknown-store": "Unknown store",
+        "version-caption": "Heroic {{version}}"
     },
     "externalLink": {
         "dontAskAgain": "Don't ask again",
@@ -622,14 +676,14 @@
         "platforms": "Platforms",
         "reset": "Reset",
         "select_all": "Select all",
+        "show_bundles_only": "From bundles",
         "show_favourites_only": "Show favourites only",
+        "show_free_only": "Free",
         "show_installed_only": "Show installed only",
         "show_steam_owned_only": "Show Steam owned games only",
         "show_support_offline_only": "Show offline-supported only",
         "show_third_party_managed_only": "Show third-party managed only",
-        "show_updates_only": "Show games with updates only",
-        "stores": "Stores",
-        "uncategorized": "Uncategorized"
+        "show_updates_only": "Show games with updates only"
     },
     "help": {
         "advertiseAvxForRosetta": "Enables AVX instruction set support when running windows games through Rosetta on Apple Silicon macs. This may be required for some games like Death Stranding that need AVX support.",
@@ -913,6 +967,16 @@
         "wine-path-none-found": "No Wine version was found, download one from the Wine manager",
         "wine-repfix": {
             "message": "Wine uses what is called a WINEPREFIX to encapsulate windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
+        }
+    },
+    "install": {
+        "anticheat": {
+            "details": "Details",
+            "hideDetails": "Hide details"
+        },
+        "dlc": {
+            "selectAllDescription": "Select every DLC available for this game.",
+            "title": "Select to install"
         }
     },
     "label": {
@@ -1278,13 +1342,11 @@
         "experimental_features": {
             "cometSupport": "Comet support",
             "enableHelp": "Help component",
-            "enableNewDesign": "New design",
-            "zoomPlatform": "Zoom Platform support (only linux)"
+            "enableNewDesign": "New design"
         },
         "experimental_features_description": {
             "cometSupport": "Enable GOG Galaxy features such as achievements and multiplayer",
-            "enableHelp": "Show an in-app help panel explaining the setting you are hovering",
-            "zoomPlatform": "Add the Zoom Platform store to your library"
+            "enableHelp": "Show an in-app help panel explaining the setting you are hovering"
         },
         "frameless-window": {
             "confirmation": {
@@ -1876,6 +1938,7 @@
         "remove": "Remove",
         "save_hint": "Changes in this table are not saved automatically. Click the + button"
     },
+    "uncategorized": "Uncategorized",
     "Update available!": "Update available!",
     "userselector": {
         "cancel": "Cancel",
@@ -1938,5 +2001,25 @@
         "nothingYet": "Nothing was installed by winetricks yet",
         "openGUI": "Open winetricks GUI",
         "search": "Search fonts or components"
+    },
+    "zoom": {
+        "collections": {
+            "changePlatform": "Change platform",
+            "close": "Close",
+            "description": "This product includes more than one file. Pick what you want to install.",
+            "extrasGroup": "Extras",
+            "extrasSummary_one": "{{count}} files · {{size}}",
+            "extrasSummary_other": "{{count}} files · {{size}}",
+            "gameGroup": "Game files",
+            "loadError": "Could not load the files.",
+            "loading": "Loading files…",
+            "noBuild": "No game files are available for this platform.",
+            "noBuildHint": "Choose another platform to see its files.",
+            "noFiles": "This product has no files to install.",
+            "retry": "Try again",
+            "selectedTotal": "Selected: {{size}}",
+            "selectOne": "Select at least one game file to continue.",
+            "title": "Select files to install"
+        }
     }
 }

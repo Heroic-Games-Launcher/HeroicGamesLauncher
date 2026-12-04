@@ -8,12 +8,15 @@ import React, {
   useState
 } from 'react'
 
-import { Info } from 'lucide-react'
-
-import { getGameInfo, getInstallInfo, sendKill } from 'frontend/helpers'
+import {
+  getGameInfo,
+  getInstallInfoResult,
+  getStoreName,
+  sendKill
+} from 'frontend/helpers'
 import { launch, updateGame, install } from 'frontend/helpers/library'
-import { Link, useLocation, useParams } from 'react-router-dom'
-import { Trans, useTranslation } from 'react-i18next'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
   BackButton,
@@ -35,12 +38,22 @@ import {
   InstallInfo,
   GameAchievement
 } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import ErrorComponent from 'frontend/components/UI/ErrorComponent'
 import Anticheat from 'frontend/components/UI/Anticheat'
+import AppErrorPanel, {
+  type AppErrorMenuAction
+} from 'frontend/components/UI/AppErrorPanel'
+import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
 import { hasStatus } from 'frontend/hooks/hasStatus'
+import {
+  getMissingInstallInfoAction,
+  isGoodieInstallInfo,
+  retryInstallInfoLookup
+} from './installInfo'
 import GameContext from '../GameContext'
 import { GameContextType } from 'frontend/types'
 import {
@@ -51,14 +64,15 @@ import {
   GameActions,
   GameBadges,
   GameDetails,
-  GameStats,
+  GameMedia,
   GameStatus,
   HLTB,
   InstalledInfo,
   DlcList,
   ReportIssue,
   Requirements,
-  Scores
+  Scores,
+  WikiLink
 } from './components'
 import SteamLoginBanner, {
   useSteamDataFailures
@@ -84,15 +98,27 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const { appName, runner } = useParams() as { appName: string; runner: Runner }
   const location = useLocation() as {
     state: { fromDM: boolean; gameInfo: GameInfo }
+    pathname: string
+    search: string
+    hash: string
   }
+  const navigate = useNavigate()
   const { t, i18n } = useTranslation('gamepage')
+  const { t: tGlobal } = useTranslation()
 
   const { gameInfo: locationGameInfo } = location.state
 
   const [wikiInfo, setWikiInfo] = useState<WikiInfo | null>(null)
 
-  const { epic, gog, gameUpdates, platform, showDialogModal, connectivity } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    gameUpdates,
+    platform,
+    refreshLibrary,
+    showDialogModal,
+    connectivity
+  } = useContext(ContextProvider)
 
   const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
 
@@ -130,6 +156,9 @@ export default React.memo(function GamePage(): JSX.Element | null {
     : 0
 
   const [notInstallable, setNotInstallable] = useState<boolean>(false)
+  const [installInfoUnavailable, setInstallInfoUnavailable] =
+    useState<boolean>(false)
+  const [installInfoError, setInstallInfoError] = useState<string | null>(null)
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>(
     null
   )
@@ -139,6 +168,24 @@ export default React.memo(function GamePage(): JSX.Element | null {
     message: unknown
   }>({ error: false, message: '' })
   const [playClicked, setPlayClicked] = useState(false)
+
+  const applyInstallInfo = useCallback(
+    (info: InstallInfo) => {
+      // Zoom lists the available files in the install modal instead of marking
+      // a zero-size manifest as a goodie.
+      if (runner !== 'zoom' && isGoodieInstallInfo(info)) {
+        setNotInstallable(true)
+        setInstallInfoError(null)
+        setInstallInfoUnavailable(false)
+        return
+      }
+
+      setGameInstallInfo(info)
+      setInstallInfoError(null)
+      setInstallInfoUnavailable(false)
+    },
+    [runner]
+  )
 
   const anticheatInfo = hasAnticheatInfo(gameInfo)
 
@@ -259,33 +306,45 @@ export default React.memo(function GamePage(): JSX.Element | null {
           !thirdPartyManagedApp &&
           !isOffline
         ) {
-          getInstallInfo(appName, runner, installPlatform)
-            .then((info) => {
-              // Steam fails when logged out
-              if (!info && runner === 'steam') {
-                window.api.logError(
-                  `Steam install info unavailable for ${appName}, possibly not logged in`
-                )
-                return
-              }
+          getInstallInfoResult(appName, runner, installPlatform)
+            .then(({ info, error }) => {
               if (!info) {
+                const action = getMissingInstallInfoAction(runner)
+
+                if (action === 'ignore') {
+                  // Steam fails when logged out
+                  window.api.logError(
+                    `Steam install info unavailable for ${appName}, possibly not logged in`
+                  )
+                  return
+                }
+
+                if (action === 'install-info-unavailable') {
+                  window.api.logError(
+                    `Install info unavailable for ${appName} (${runner})`
+                  )
+                  setInstallInfoError(error ?? null)
+                  setInstallInfoUnavailable(true)
+                  return
+                }
+
                 throw new Error('Cannot get game info')
               }
-              if (
-                info.manifest &&
-                info.manifest.disk_size === 0 &&
-                info.manifest.download_size === 0
-              ) {
-                setNotInstallable(true)
-                return
-              }
-              setGameInstallInfo(info)
+              applyInstallInfo(info)
             })
             .catch((error) => {
               console.error(error)
               window.api.logError(`${`${error}`}`)
               // Keep Steam page usable
               if (runner === 'steam') return
+              if (
+                getMissingInstallInfoAction(runner) ===
+                'install-info-unavailable'
+              ) {
+                setInstallInfoError(`${error}`)
+                setInstallInfoUnavailable(true)
+                return
+              }
               setHasError({ error: true, message: `${error}` })
             })
         }
@@ -311,9 +370,18 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
   useEffect(() => {
     window.api.getWikiGameInfo(gameInfo.title, appName, runner).then((info) => {
+      // Scores come from their own providers, so keep the wiki info even when
+      // PCGamingWiki/AppleGamingWiki/HowLongToBeat have nothing for the game.
+      const hasScores = Boolean(
+        info?.scores?.metacritic?.score || info?.scores?.opencritic?.score
+      )
+
       if (
         info &&
-        (info.applegamingwiki || info.howlongtobeat || info.pcgamingwiki)
+        (info.applegamingwiki ||
+          info.howlongtobeat ||
+          info.pcgamingwiki ||
+          hasScores)
       ) {
         setWikiInfo(info)
       }
@@ -329,6 +397,72 @@ export default React.memo(function GamePage(): JSX.Element | null {
   function handleUpdate() {
     if (gameInfo.runner !== 'sideload')
       updateGame({ appName, runner, gameInfo })
+  }
+
+  // Refresh only the install info lookup; this must never start an install.
+  const retryInstallInfo = useCallback(async () => {
+    if (!gameInfo?.install) return
+
+    const installPlatform =
+      gameInfo.install.platform ||
+      (gameInfo.is_mac_native && isMac ? 'Mac' : 'Windows')
+
+    let retryError: string | null = null
+
+    try {
+      const info = await retryInstallInfoLookup(async () => {
+        const result = await getInstallInfoResult(
+          appName,
+          runner,
+          installPlatform
+        )
+        retryError = result.error ?? null
+        return result.info
+      }, applyInstallInfo)
+
+      if (!info && retryError) {
+        setInstallInfoError(retryError)
+        setInstallInfoUnavailable(true)
+      }
+    } catch (error) {
+      console.error(error)
+      window.api.logError(`${error}`)
+      setInstallInfoError(`${error}`)
+      setInstallInfoUnavailable(true)
+    }
+  }, [appName, applyInstallInfo, gameInfo, isMac, runner])
+
+  const handleRefreshLibrary = async () => {
+    await refreshLibrary({ checkForUpdates: true, runInBackground: false })
+    void retryInstallInfo()
+  }
+
+  const handleClearCache = async () => {
+    window.localStorage.removeItem('updates')
+    window.api.clearCache(true)
+    await refreshLibrary({ runInBackground: true })
+    void retryInstallInfo()
+  }
+
+  const handleResetHeroic = () => {
+    showDialogModal({
+      title: tGlobal(
+        'translation:settings.advanced.title.resetHeroic',
+        'Reset Heroic'
+      ),
+      message: tGlobal(
+        'translation:error.reset-heroic.message',
+        "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
+      ),
+      buttons: [
+        {
+          text: tGlobal('translation:box.yes'),
+          variant: 'dangerSubtle',
+          onClick: window.api.resetHeroic
+        },
+        { text: tGlobal('translation:box.no') }
+      ]
+    })
   }
 
   function handleModal() {
@@ -353,7 +487,64 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const title = gameInfo.overrides?.title || gameInfo.title
     const art_cover = gameInfo.overrides?.art_cover || gameInfo.art_cover
 
-    hasUpdate = is_installed && gameUpdates?.includes(appName)
+    hasUpdate =
+      supportsCapability(runner, 'update') &&
+      is_installed &&
+      gameUpdates?.includes(appName)
+
+    const installInfoGameTitle =
+      gameInfo.overrides?.title ||
+      gameInfo.title ||
+      tGlobal('translation:error.unknown-game', 'Unknown game')
+    const installInfoStore = gameInfo.runner
+      ? getStoreName(
+          gameInfo.runner,
+          tGlobal('translation:error.unknown-store', 'Unknown store')
+        )
+      : tGlobal('translation:error.unknown-store', 'Unknown store')
+    const installInfoRunner =
+      gameInfo.runner || tGlobal('translation:error.unknown-runner', 'Unknown')
+    const gameRoute = `${location.pathname}${location.search}${location.hash}`
+    const showInstallInfoError = installInfoUnavailable && !is_installed
+
+    const installInfoMenuBefore: AppErrorMenuAction[] = [
+      {
+        id: 'refresh-library',
+        label: tGlobal(
+          'translation:generic.library.refresh',
+          'Refresh library'
+        ),
+        icon: RefreshCw,
+        onSelect: handleRefreshLibrary
+      },
+      {
+        id: 'clear-cache',
+        label: tGlobal(
+          'translation:settings.clear-cache',
+          'Clear Heroic cache'
+        ),
+        icon: Brush,
+        onSelect: handleClearCache
+      }
+    ]
+
+    const installInfoMenuAfter: AppErrorMenuAction[] = [
+      {
+        id: 'back-to-library',
+        label: tGlobal('translation:error.back-to-library', 'Back to library'),
+        icon: ArrowLeft,
+        mirror: true,
+        onSelect: () => navigate(backRoute)
+      },
+      {
+        id: 'reset-heroic',
+        label: tGlobal('translation:settings.reset-heroic', 'Reset Heroic'),
+        icon: Trash2,
+        onSelect: handleResetHeroic,
+        separated: true,
+        danger: true
+      }
+    ]
 
     /*
     Other Keys:
@@ -426,10 +617,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
       ) ?? []
 
     const tabs: TabItem<GameTab>[] = [
-      { value: 'overview', label: t('game.about', 'About') },
+      { value: 'overview', label: t('game.info', 'Info') },
       {
         value: 'info',
-        label: t('game.install_info', 'Installation info')
+        label: t('game.installation', 'Installation')
       }
     ]
 
@@ -440,7 +631,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     if (hasAchievements) {
       tabs.push({
         value: 'achievements',
-        label: `${t('game.achievements', 'Achievements')} · ${achievementPercentage}%`
+        label: t('game.achievements', 'Achievements')
       })
     }
 
@@ -461,17 +652,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
     let wikiLink = <></>
     if (knownFixes && knownFixes.wikiLink) {
-      wikiLink = (
-        <p className="wikiLink">
-          <Info />
-          <span>
-            <Trans key="wikiLink" i18n={i18n}>
-              Important information about this game, read this:&nbsp;
-              <Link to={knownFixes.wikiLink}>Open page</Link>
-            </Trans>
-          </span>
-        </p>
-      )
+      wikiLink = <WikiLink wikiLink={knownFixes.wikiLink} />
     }
 
     if (!title) {
@@ -494,97 +675,166 @@ export default React.memo(function GamePage(): JSX.Element | null {
               )}
             <div className="gamePage__scrim" />
 
-            <div className="topRowWrapper">
+            <div className="gamePage__scroller">
               <BackButton
+                className="gamePage__back"
                 to={backRoute}
                 label={t('button.backToLibrary', 'Back to library')}
+                iconOnly
               />
-            </div>
 
-            <div className="gamePage__content">
-              {runner === 'steam' && (
-                <SteamLoginBanner appName={appName} failures={steamFailures} />
-              )}
-              <Panel tone="glass" padding="lg" className="gamePage__hero">
-                <div className="gamePage__heroMain">
-                  <h1 className="gamePage__title">{title}</h1>
-                  <GameBadges gameInfo={gameInfo} genres={genres} />
+              <div className="gamePage__content">
+                {runner === 'steam' && (
+                  <SteamLoginBanner
+                    appName={appName}
+                    failures={steamFailures}
+                  />
+                )}
+                <section className="gamePage__hero">
+                  <div className="gamePage__heroMain">
+                    <h1 className="gamePage__title">{title}</h1>
+                    <GameBadges gameInfo={gameInfo} genres={genres} />
+                    <Description />
 
-                  <GameActions
-                    gameInfo={gameInfo}
-                    handlePlay={handlePlay}
-                    handleInstall={handleInstall}
-                    handleUpdate={handleUpdate}
-                    hasUpdate={hasUpdate}
+                    {showInstallInfoError && (
+                      <div className="gamePage__installError">
+                        <AppErrorPanel
+                          variant="inline"
+                          title={tGlobal(
+                            'translation:error.install-info.title',
+                            'Install info unavailable'
+                          )}
+                          subtitle={tGlobal(
+                            'translation:error.install-info.description',
+                            "Heroic couldn't load the install information for {{game}} from {{store}}.",
+                            {
+                              game: installInfoGameTitle,
+                              store: installInfoStore
+                            }
+                          )}
+                          error={installInfoError || undefined}
+                          route={gameRoute}
+                          context={[
+                            {
+                              label: tGlobal(
+                                'translation:error.context.game',
+                                'Game'
+                              ),
+                              value: installInfoGameTitle
+                            },
+                            {
+                              label: tGlobal(
+                                'translation:error.context.store',
+                                'Store'
+                              ),
+                              value: installInfoStore
+                            },
+                            {
+                              label: tGlobal(
+                                'translation:error.context.runner',
+                                'Runner'
+                              ),
+                              value: installInfoRunner
+                            }
+                          ]}
+                          primaryAction={{
+                            label: tGlobal(
+                              'translation:error.install-info.try-again',
+                              'Try again'
+                            ),
+                            icon: RefreshCw,
+                            onClick: retryInstallInfo
+                          }}
+                          menuActionsBefore={installInfoMenuBefore}
+                          menuActionsAfter={installInfoMenuAfter}
+                        />
+                      </div>
+                    )}
+
+                    <GameActions
+                      gameInfo={gameInfo}
+                      handlePlay={handlePlay}
+                      handleInstall={handleInstall}
+                      handleUpdate={handleUpdate}
+                      hasUpdate={hasUpdate}
+                      hideMainButton={showInstallInfoError}
+                    />
+
+                    {!showInstallInfoError && (
+                      <GameStatus gameInfo={gameInfo} progress={progress} />
+                    )}
+                    <LaunchOptionSelector showTitle={false} />
+                    {wikiLink}
+                  </div>
+
+                  <GameMedia gameInfo={gameInfo} />
+                </section>
+
+                <Panel tone="glass" padding="lg" className="gamePage__tabs">
+                  <Tabs
+                    items={tabs}
+                    value={activeTab}
+                    onChange={setCurrentTab}
+                    aria-label={t('game.tabs', 'Game information')}
                   />
 
-                  <GameStatus gameInfo={gameInfo} progress={progress} />
-                  <LaunchOptionSelector showTitle={false} />
-                  {wikiLink}
-                </div>
-
-                {!notInstallable && (
-                  <div className="gamePage__heroAside">
-                    <GameStats gameInfo={gameInfo} />
-                  </div>
-                )}
-              </Panel>
-
-              <Panel tone="glass" padding="lg" className="gamePage__tabs">
-                <Tabs
-                  items={tabs}
-                  value={activeTab}
-                  onChange={setCurrentTab}
-                  aria-label={t('game.tabs', 'Game information')}
-                />
-
-                <TabPanel
-                  value={activeTab}
-                  index="overview"
-                  className="overviewTab"
-                >
-                  <div className="overviewTab__main">
-                    <Description />
-                    <Scores gameInfo={gameInfo} />
+                  <TabPanel
+                    value={activeTab}
+                    index="overview"
+                    className="overviewTab"
+                  >
+                    <div className="gamePage__infoColumns">
+                      <GameDetails
+                        gameInfo={gameInfo}
+                        showPlayStats={!notInstallable}
+                        achievementPercentage={
+                          hasAchievements ? achievementPercentage : undefined
+                        }
+                      />
+                      <Scores gameInfo={gameInfo} />
+                    </div>
                     <ReportIssue gameInfo={gameInfo} />
-                  </div>
-                  <GameDetails gameInfo={gameInfo} />
-                </TabPanel>
+                  </TabPanel>
 
-                <TabPanel value={activeTab} index="info" className="infoTab">
-                  <DownloadSizeInfo gameInfo={gameInfo} />
-                  <InstalledInfo gameInfo={gameInfo} />
-                </TabPanel>
+                  <TabPanel value={activeTab} index="info" className="infoTab">
+                    <DownloadSizeInfo gameInfo={gameInfo} />
+                    <InstalledInfo gameInfo={gameInfo} />
+                  </TabPanel>
 
-                <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
-                  <Panel tone="glass" className="installationInfo">
-                    <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
-                  </Panel>
-                </TabPanel>
+                  <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
+                    <Panel tone="glass" className="installationInfo">
+                      <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
+                    </Panel>
+                  </TabPanel>
 
-                <TabPanel
-                  value={activeTab}
-                  index="achievements"
-                  className="achievementsTab"
-                >
-                  <Achievements achievements={achievements} />
-                </TabPanel>
+                  <TabPanel
+                    value={activeTab}
+                    index="achievements"
+                    className="achievementsTab"
+                  >
+                    <Achievements achievements={achievements} />
+                  </TabPanel>
 
-                <TabPanel value={activeTab} index="extra" className="extraTab">
-                  <HLTB />
-                  <CompatibilityInfo gameInfo={gameInfo} />
-                </TabPanel>
+                  <TabPanel
+                    value={activeTab}
+                    index="extra"
+                    className="extraTab"
+                  >
+                    <HLTB />
+                    <CompatibilityInfo gameInfo={gameInfo} />
+                  </TabPanel>
 
-                <TabPanel
-                  value={activeTab}
-                  index="requirements"
-                  className="requirementsTab"
-                >
-                  <Requirements />
-                </TabPanel>
-              </Panel>
+                  <TabPanel
+                    value={activeTab}
+                    index="requirements"
+                    className="requirementsTab"
+                  >
+                    <Requirements />
+                  </TabPanel>
+                </Panel>
 
-              <Anticheat anticheatInfo={anticheatInfo} />
+                <Anticheat anticheatInfo={anticheatInfo} />
+              </div>
             </div>
           </div>
         </GameContext.Provider>

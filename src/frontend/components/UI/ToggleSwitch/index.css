@@ -60,6 +60,55 @@
   background: var(--ink-on-accent, var(--background-darker));
 }
 
+/* A checkbox that controls a list is mixed: partially filled track, and the
+   thumb keeps its position with a dash instead of the "on" accent dot. */
+.ToggleSwitch__input:indeterminate + .ToggleSwitch__track {
+  background: color-mix(
+    in oklab,
+    var(--navbar-accent, var(--accent)) 32%,
+    var(--input-background)
+  );
+  border-color: var(--navbar-accent, var(--accent));
+}
+
+.ToggleSwitch__input:indeterminate + .ToggleSwitch__track .ToggleSwitch__thumb {
+  position: relative;
+  transform: none;
+  background: var(--navbar-accent, var(--accent));
+}
+
+.ToggleSwitch__input:indeterminate
+  + .ToggleSwitch__track
+  .ToggleSwitch__thumb::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 5px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink-on-accent, var(--background-darker));
+  transform: translateY(-50%);
+}
+
+@media (forced-colors: active) {
+  .ToggleSwitch__input:indeterminate + .ToggleSwitch__track {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .ToggleSwitch__input:indeterminate
+    + .ToggleSwitch__track
+    .ToggleSwitch__thumb {
+    background: CanvasText;
+  }
+
+  .ToggleSwitch__input:indeterminate
+    + .ToggleSwitch__track
+    .ToggleSwitch__thumb::after {
+    background: Canvas;
+  }
+}
+
 .isRTL
   .ToggleSwitch__input:checked
   + .ToggleSwitch__track

@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import ToggleSwitch from 'frontend/components/UI/ToggleSwitch'
+import SettingsCard from 'frontend/components/UI/SettingsCard'
 import { useTranslation } from 'react-i18next'
 import { DLCInfo } from 'common/types/legendary'
+import { DlcMasterState, getDlcMasterState, toggleAllDlcs } from './installTabs'
 
 interface Props {
   DLCList: DLCInfo[]
@@ -15,70 +17,55 @@ const DLCDownloadListing: React.FC<Props> = ({
   dlcsToInstall
 }) => {
   const { t } = useTranslation()
-  const [installAllDlcs, setInstallAllDlcs] = useState(false)
 
   if (!DLCList) {
     return null
   }
 
-  useEffect(() => {
-    setInstallAllDlcs(dlcsToInstall.length === DLCList.length)
-  }, [dlcsToInstall])
+  const allIds = DLCList.map(({ app_name }) => app_name)
+  const masterState: DlcMasterState = getDlcMasterState(dlcsToInstall, allIds)
 
   const handleAllDlcs = () => {
-    setInstallAllDlcs(!installAllDlcs)
-    if (!installAllDlcs) {
-      setDlcsToInstall(DLCList.map(({ app_name }) => app_name))
-    }
-
-    if (installAllDlcs) {
-      setDlcsToInstall([])
-    }
+    setDlcsToInstall(toggleAllDlcs(masterState, allIds))
   }
 
-  const handleDlcToggle = (index: number) => {
-    const { app_name } = DLCList[index]
+  const handleDlcToggle = (appName: string) => {
     const newDlcsToInstall = [...dlcsToInstall]
-    if (newDlcsToInstall.includes(app_name)) {
-      newDlcsToInstall.splice(newDlcsToInstall.indexOf(app_name), 1)
+    if (newDlcsToInstall.includes(appName)) {
+      newDlcsToInstall.splice(newDlcsToInstall.indexOf(appName), 1)
     } else {
-      newDlcsToInstall.push(app_name)
+      newDlcsToInstall.push(appName)
     }
     setDlcsToInstall(newDlcsToInstall)
   }
 
   return (
-    <div className="InstallModal__dlcs">
-      <label
-        className="InstallModal__toggle toggleWrapper"
-        htmlFor="allDlcsSwitch"
-      >
+    <SettingsCard title={t('install.dlc.title', 'Select to install')}>
+      <div className="InstallModal__dlcMaster">
         <ToggleSwitch
           htmlId="allDlcsSwitch"
-          value={installAllDlcs}
-          handleChange={() => handleAllDlcs()}
+          value={masterState === 'all'}
+          indeterminate={masterState === 'partial'}
+          handleChange={handleAllDlcs}
           title={t('dlc.installDlcs', 'Install all DLCs')}
+          description={t(
+            'install.dlc.selectAllDescription',
+            'Install every DLC available for this game.'
+          )}
         />
-      </label>
+      </div>
       <div className="InstallModal__dlcsList">
-        {DLCList?.map(({ title, app_name }, index) => (
-          <label
-            key={title}
-            className="InstallModal__toggle toggleWrapper"
+        {DLCList.map(({ title, app_name }) => (
+          <ToggleSwitch
+            key={app_name}
+            htmlId={`dlcSelector-${app_name}`}
+            value={dlcsToInstall.includes(app_name)}
             title={title}
-            htmlFor={`dlcSelector-${index}`}
-          >
-            <ToggleSwitch
-              htmlId={`dlcSelector-${index}`}
-              value={dlcsToInstall.includes(app_name)}
-              title={title}
-              extraClass="InstallModal__toggle--sdl"
-              handleChange={() => handleDlcToggle(index)}
-            />
-          </label>
+            handleChange={() => handleDlcToggle(app_name)}
+          />
         ))}
       </div>
-    </div>
+    </SettingsCard>
   )
 }
 

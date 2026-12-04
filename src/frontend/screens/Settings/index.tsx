@@ -357,6 +357,8 @@ function Settings() {
                       onChange={(value) => navigate(`/settings/${value}`)}
                       aria-label={t('Settings', 'Settings')}
                       className="settingsNav settingsNav--tabs"
+                      idPrefix="settings-nav"
+                      activation="manual"
                     />
                     {settingsSearchRow}
                   </>
