@@ -30,20 +30,14 @@ export default function SteamLibrarySelector({
 
   if (!libraries.length) {
     return (
-      <SelectField
-        label={label}
-        htmlId="steamLibrarySelector"
-        value=""
-        disabled
-        onChange={() => undefined}
-      >
-        <MenuItem value="">
+      <div className="InstallModal__steamLibraryNotice">
+        <span>
           {t(
             'install.steam-no-libraries',
             'No Steam library folders found — add a drive in Steam first.'
           )}
-        </MenuItem>
-      </SelectField>
+        </span>
+      </div>
     )
   }
 
