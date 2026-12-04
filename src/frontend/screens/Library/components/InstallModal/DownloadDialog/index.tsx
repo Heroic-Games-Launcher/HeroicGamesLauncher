@@ -52,6 +52,11 @@ import {
   getPreferredInstallLanguage
 } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'
+import { isUsingGamepad } from 'frontend/helpers/gamepad'
+import {
+  GAMEPAD_TABLIST_EVENT,
+  rememberGamepadTabListForFocus
+} from 'frontend/helpers/settingsFocus'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { InstallProgress } from 'frontend/types'
 import React, {
@@ -816,6 +821,25 @@ export default function DownloadDialog({
       setActiveTab('installation')
     }
   }, [activeTab, installTabs])
+
+  // Hand the install tabs to the controller when the dialog opens with one in
+  // use. Focus may sit on the close button, so seed the tablist instead of
+  // moving focus: the first L2/R2 works and the hint shows right away.
+  useEffect(() => {
+    if (installTabs.length <= 1 || !isUsingGamepad()) return
+
+    const frame = requestAnimationFrame(() => {
+      const tablist = document.querySelector<HTMLElement>(
+        '.InstallModal__tabs[role="tablist"]'
+      )
+      if (!tablist) return
+
+      rememberGamepadTabListForFocus(tablist)
+      window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [installTabs.length])
 
   const changeTab = (value: InstallTab) => {
     setActiveTab(value)
