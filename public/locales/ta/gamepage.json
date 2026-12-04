@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "நிறுவுவதை தொடரு",
             "message": "பதிவிறக்கம் செய்யப்பட்ட கோப்புகளை வைத்திருக்க விரும்புகிறீர்களா?",
-            "title": "நிறுவலை நிறுத்து"
+            "title": "நிறுவலை நிறுத்து",
+            "removeFromQueue": "வரிசையில் இருந்து அகற்று",
+            "titleQueued": "வரிசையில் இருந்து அகற்று"
         },
         "uninstall": {
             "checkbox": "முன்னொட்டை அகற்று: {{prefix}}{{newLine}}குறிப்பு: இதைச் செயல்தவிர்க்க முடியாது மேலும் காப்புப் பிரதி எடுக்கப்படாத சேமிக் கோப்புகளையும் அகற்றும்.",
@@ -106,8 +108,14 @@
         "back": "பின்னே",
         "next": "அடுத்தது",
         "skip-installer": {
-            "title": "தவிர்"
-        }
+            "title": "தவிர்",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "ஆதரவற்ற",
     "disabled": "முடக்கப்பட்டது",
@@ -148,7 +156,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "இதனை பற்றி"
+        "about": "இதனை பற்றி",
+        "detailsSection": "விவரங்கள்",
+        "heroicLogoAlt": "வீர விளையாட்டு துவக்கி",
+        "info": "Info",
+        "installation": "நிறுவலை நிறுத்து"
     },
     "gamecard": {
         "moving": "நகரும்",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "டி.எல்.சி கிடைக்கவில்லை"
     },
     "install": {
         "disk-space-left": "இடம் கிடைக்கிறது",
@@ -215,7 +228,12 @@
         "flatpak-path-not-writtable": "பிழை: இந்தப் பாதைக்கு சாண்ட்பாக்ஸ் அணுகல் வழங்கப்படவில்லை, தரவு இழப்பு ஏற்படும்.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "தரவிறக்கம் செய்யக்கூடிய உள்ளடக்கம்",
+            "installation": "நிறுவலை நிறுத்து"
+        }
     },
     "label": {
         "game": {
@@ -298,7 +316,12 @@
             "useragent": "தனிப்பயன் பயனர் முகவர்",
             "fullscreen": "முழுத்திரையை இயக்கவும் (வெளியேற F11)",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "ஒரு படத்தின் முகவரி ஐ ஒட்டவும் அல்லது உங்கள் கணினியிலிருந்து ஒன்றைத் தேர்ந்தெடுக்கவும்",
@@ -311,12 +334,26 @@
             "title": "முக்கியமானது! நீங்கள் காவிய/கோக்/அமேசானிலிருந்து ஒரு விளையாட்டைச் சேர்க்கிறீர்களா? இங்கே சொடுக்கு செய்க!"
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "பொருந்தக்கூடிய தன்மையை சரிபார்",
             "finish": "முடிக்கவும்",
-            "install": "நிறுவலை நிறுத்து"
+            "install": "நிறுவலை நிறுத்து",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -353,7 +390,9 @@
         "goodie": "நிறுவ முடியாது",
         "winetricks": "வின்ட்ரிக்ச் திருத்தங்களைப் பயன்படுத்துதல்",
         "redist": "மறுவிநியோகங்களை நிறுவுதல் ({{redist}})",
-        "importing": "இறக்குமதி"
+        "importing": "இறக்குமதி",
+        "unavailable": "டி.எல்.சி கிடைக்கவில்லை",
+        "moving-short": "நகரும்"
     },
     "submenu": {
         "addShortcut": "குறுக்குவழியை சேர்",
@@ -444,5 +483,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "ரத்து செய்"
     }
 }
