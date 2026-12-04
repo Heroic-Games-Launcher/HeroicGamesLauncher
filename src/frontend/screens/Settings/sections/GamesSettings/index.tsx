@@ -180,6 +180,11 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   }
 
   useEffect(() => {
+    if (!initialTab) return
+    setValue(initialTab)
+  }, [initialTab])
+
+  useEffect(() => {
     if (gameInfo) {
       const getIsNative = async () => {
         const isNative = await window.api.isNative({
