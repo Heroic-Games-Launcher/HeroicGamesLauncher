@@ -15,6 +15,7 @@ import {
   Status,
   CloudSyncResult
 } from 'common/types'
+import { sendProgressUpdate } from 'backend/utils'
 import {
   logError,
   logInfo,
@@ -27,7 +28,7 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
-import { sendGameStatusUpdate, sendProgressUpdate } from 'backend/utils'
+import { sendGameStatusUpdate } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isLinux } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
