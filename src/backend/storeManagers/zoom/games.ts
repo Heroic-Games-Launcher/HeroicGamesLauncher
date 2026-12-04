@@ -58,7 +58,11 @@ import { findBatchLauncher, parseBatchLauncher } from './install'
 import { missingInstallersError } from './errors'
 import { resolveZoomInstallSelection } from './selection'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
-import { stoppedGameStatus, stopNeedsWineShutdown } from './stop'
+import {
+  stoppedGameStatus,
+  stopNeedsWineShutdown,
+  stopNativeGame
+} from './stop'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
@@ -1009,13 +1013,27 @@ export default class ZoomGame implements Game {
 
   async stop(): Promise<void> {
     logInfo(`Stopping ${this.id}`, LogPrefix.Zoom)
+    const isNative = this.isNative()
 
-    if (stopNeedsWineShutdown(this.isNative())) {
+    if (stopNeedsWineShutdown(isNative)) {
       const gameSettings = await this.getSettings()
       try {
         await shutdownWine(gameSettings)
       } catch (error) {
         logError(['Error shutting down Wine:', error], LogPrefix.Zoom)
+      }
+    } else if (isLinux) {
+      const gameInfo = this.getGameInfo()
+      const { executable, install_path: installPath } = gameInfo.install
+
+      if (executable && installPath) {
+        const killed = stopNativeGame(executable, installPath)
+        if (killed.length) {
+          logInfo(
+            `Stopped ${killed.length} native process(es) for ${this.id}`,
+            LogPrefix.Zoom
+          )
+        }
       }
     }
 
