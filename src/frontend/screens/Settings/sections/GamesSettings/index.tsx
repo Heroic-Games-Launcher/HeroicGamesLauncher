@@ -33,6 +33,7 @@ import {
   PreferSystemLibs,
   ShowFPS,
   SteamRuntime,
+  AureliaLinuxRuntime,
   SteamLaunchTarget,
   WinePrefix,
   WineVersionSelector,
@@ -290,6 +291,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         >
           {isLinux && <PreferSystemLibs />}
           <SteamRuntime />
+          <AureliaLinuxRuntime />
         </SettingsCard>
         {showSteamCard && (
           <SettingsCard

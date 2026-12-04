@@ -1,3 +1,5 @@
+import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+
 // Data shapes
 
 /** One `{event:"progress"}` line emitted by install/update/verify/move. */
@@ -153,6 +155,37 @@ interface AureliaLaunchOption {
 export interface AureliaLaunchOptionsResponse {
   app_id: number
   launch_options: AureliaLaunchOption[]
+}
+
+/** Result of `aurelia capabilities --json`. */
+export interface AureliaFeaturesResponse {
+  features?: string[]
+}
+
+/** Result of `aurelia config linux-runtime --json`. */
+export interface AureliaLinuxRuntimeResponse {
+  linux_runtime?: boolean
+}
+
+/** Result of `aurelia config linux-runtime-auto-install --json`. */
+export interface AureliaLinuxRuntimeAutoInstallResponse {
+  linux_runtime_auto_install?: boolean
+}
+
+/** Runtime fields of `aurelia config game <app> --json`. */
+export interface AureliaGameLinuxRuntimeResponse {
+  linux_runtime?: SteamLinuxRuntimeChoice
+  linux_runtime_effective?: string
+}
+
+/** `linux_runtime` line from `aurelia play --json`. */
+export interface AureliaLinuxRuntimeEvent {
+  event: 'linux_runtime'
+  state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
+  runtime: string
+  name: string
+  percent?: number
+  error?: string
 }
 
 /** Result of `aurelia capabilities <command> --json`. */

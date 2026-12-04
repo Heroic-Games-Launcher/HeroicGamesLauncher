@@ -12,6 +12,7 @@ import type {
   AureliaCloudSyncConfigResponse,
   AureliaConfigShowResponse,
   AureliaDownloadLimitResponse,
+  AureliaFeaturesResponse,
   AureliaInfoResponse,
   AureliaLibrariesResponse,
   AureliaProgressEvent
@@ -598,4 +599,24 @@ export async function getSteamInstallLibraries(): Promise<
     logError(['Unable to list Steam install libraries', error], LogPrefix.Steam)
     return []
   }
+}
+
+/** Features of the Aurelia binary, cached per binary. */
+let featureCache: { stamp: string; features: string[] } | undefined
+
+/** Does Aurelia report this capability feature? */
+export async function aureliaHasFeature(feature: string): Promise<boolean> {
+  const stamp = aureliaBinaryStamp()
+  if (featureCache?.stamp !== stamp) {
+    try {
+      const { features } = await runAurelia<AureliaFeaturesResponse>([
+        'capabilities'
+      ])
+      featureCache = { stamp, features: features ?? [] }
+    } catch (error) {
+      logWarning(['Unable to read Aurelia features', error], LogPrefix.Steam)
+      return false
+    }
+  }
+  return featureCache.features.includes(feature)
 }
