@@ -29,9 +29,11 @@
             "exe": "Вибрати виконуваний файл"
         },
         "stopInstall": {
-            "keepInstalling": "Продовжити встановлення",
+            "keepInstalling": "Продовжити Встановлення",
             "message": "Бажаєте ЗАЛИШИТИ завантажені файли?",
-            "title": "Зупинити встановлення"
+            "title": "Зупинити встановлення",
+            "removeFromQueue": "Прибрати з Черги",
+            "titleQueued": "Прибрати з Черги"
         },
         "uninstall": {
             "checkbox": "Видалити префікс: {{prefix}}{{newLine}}Примітка: цю дію не можна скасувати, вона також видалить файли збережень, для яких не було створено резервної копію.",
@@ -106,8 +108,14 @@
         "back": "Назад",
         "next": "Далі",
         "skip-installer": {
-            "title": "Пропустити"
-        }
+            "title": "Пропустити",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Не підтримується",
     "disabled": "Вимкнено",
@@ -148,7 +156,11 @@
         "about": "Про програму",
         "hoursPlayedShort": "{{hours}} годин",
         "overview": "Огляд",
-        "tabs": "Інформація про гру"
+        "tabs": "Інформація про гру",
+        "detailsSection": "Подробиці",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Зупинити Встановлення"
     },
     "gamecard": {
         "moving": "Переміщення",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "DLC недоступні"
     },
     "install": {
         "disk-space-left": "Доступно на диску",
@@ -215,7 +228,13 @@
         "flatpak-path-not-writtable": "Помилка: доступ до пісочниці не надано для цього шляху, можлива втрата даних.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs (завантажуваний вміст)",
+            "installation": "Зупинити Встановлення",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -299,7 +318,12 @@
             "useragent": "Власний User Agent",
             "fullscreen": "Запуск повноекранного режиму (F11 для виходу)",
             "cover-hint": "Значок/Головне зображення (натисніть на зображення, щоби знайти на SteamGridDB)",
-            "image-hint": "Квадратний значок (натисніть на зображення, щоби знайти на SteamGridDB)"
+            "image-hint": "Квадратний значок (натисніть на зображення, щоби знайти на SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Вставте URL-адресу зображення або виберіть його з комп'ютера",
@@ -312,13 +336,26 @@
             "title": "Важливо! Ви додаєте гру з Epic/GOG/Amazon? Клацніть тут!"
         },
         "images": {
-            "summary": "Зображення"
+            "summary": "Зображення",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Перевірити Сумісність",
             "finish": "Завершити",
             "images": "Зображення",
-            "install": "Зупинити Встановлення"
+            "install": "Зупинити Встановлення",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -356,7 +393,9 @@
         "prerequisites": "Встановлення залежностей",
         "winetricks": "Застосування виправлень Winetricks",
         "redist": "Встановлення розповсюджуваних пакетів ({{redist}})",
-        "importing": "Імпортування"
+        "importing": "Імпортування",
+        "removed": "Видалити",
+        "unavailable": "DLC недоступні"
     },
     "submenu": {
         "addShortcut": "Додати ярлик",
@@ -432,6 +471,9 @@
     "itchio": {
         "import": {
             "warning": "Теки, встановлені застосунком itch.io, повністю імпортуються, включаючи оновлення. Для будь-якої іншої теки Heroic не може перевірити наявність оновлень, а видалення не видалить файли гри."
+        },
+        "status": {
+            "bundle": "Набори"
         }
     },
     "steam": {
@@ -447,5 +489,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Скасувати"
     }
 }

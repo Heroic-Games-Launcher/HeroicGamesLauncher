@@ -105,7 +105,9 @@
                 "message": "Встановлення Steam не вдалося! Будь ласка, уважно прочитайте інструкції та спробуйте знову! {{paragraph}} {{error}}",
                 "title": "Помилка Steam",
                 "running": "Steam запущено. Закрийте Steam і спробуйте ще раз або перезапустіть Steam один раз, щоби Heroic міг керувати ярликами, поки Steam працює.",
-                "running-gamemode": "Перш ніж Heroic зможе керувати ярликами Steam на цьому пристрої, необхідно один раз перезапустити Steam. Перезапустіть Steam і спробуйте ще раз."
+                "running-gamemode": "Перш ніж Heroic зможе керувати ярликами Steam на цьому пристрої, необхідно один раз перезапустити Steam. Перезапустіть Steam і спробуйте ще раз.",
+                "language-change": "Не вдалося змінити мову {{game}}",
+                "language-change-unknown": "Aurelia не назвала причини. Подробиці є в журналі Steam."
             },
             "executableNotFound": "Виконуваний файл не знайдено",
             "executableNotFoundMessage": "Heroic не зміг знайти виконуваний файл для цієї гри. Встановіть його вручну в налаштуваннях гри.",
@@ -233,7 +235,10 @@
         "saveConflict": {
             "cancel": "Скасувати",
             "keepCloud": "Використовувати хмарне збереження",
-            "message": "Збереження в хмарі та локальні збереження для {{game}} відрізняються. Виберіть, яку копію залишити:\n\n{{files}}"
+            "message": "Збереження в хмарі та локальні збереження для {{game}} відрізняються. Виберіть, яку копію залишити:\n\n{{files}}",
+            "title": "Конфлікт збереження",
+            "keepLocal": "Використовувати збереження з цього ПК",
+            "detail": "Використання збережень із цього ПК назавжди замінить копію в хмарі. Хмарні збереження не входять до локальних резервних копій."
         }
     },
     "button": {
@@ -282,7 +287,8 @@
         "label": {
             "disk": "Накопичувач",
             "speed": "Завантаження",
-            "unit": "МБ / с"
+            "unit": "МБ / с",
+            "disk-write": "Запис на диск"
         },
         "link": "Завантаження",
         "queue": {
@@ -304,8 +310,21 @@
         "pageSubtitle": "Що зараз встановлюється, що далі і що вже готово",
         "limit": {
             "label": "Обмеження завантаження",
-            "unlimited": "Без обмежень"
-        }
+            "unlimited": "Без обмежень",
+            "short": "Обмеження: {{value}}",
+            "tooltip": "Обмеження завантаження: {{limit}} (≈ {{speed}})"
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "epic": {
         "offline-notification-body": "Мережеві сервіси можуть не повністю працювати, тому що сервери Epic Games наразі недоступні!",
@@ -313,7 +332,17 @@
     },
     "Epic Games": "Epic Games",
     "error": {
-        "recovery": "Зазвичай проблему вирішує оновлення бібліотеки. Якщо це не допоможе, наступними кроками буде очищення кешу або скидання налаштувань Heroic."
+        "recovery": "Зазвичай проблему вирішує оновлення бібліотеки. Якщо це не допоможе, наступними кроками буде очищення кешу або скидання налаштувань Heroic.",
+        "back-to-library": "Повернутися до бібліотеки",
+        "preparing-report": "Підготовка…",
+        "version-caption": "Версія Heroic",
+        "context": {
+            "error": "Error",
+            "game": "Ігри",
+            "runner": "Середовища виконання",
+            "store": "Магазин"
+        },
+        "unknown-error": "Невідома помилка"
     },
     "favourites": "Обране",
     "game": {
@@ -363,16 +392,20 @@
         "display": "Екран",
         "hidden": "Приховано",
         "non_available": "Недоступно",
-        "show_steam_owned_only": "Показувати лише ігри, придбані в Steam"
+        "show_steam_owned_only": "Показувати лише ігри, придбані в Steam",
+        "categories_selected_other": "Вибрано {{count}} категорій",
+        "filters_applied_other": "Застосовано {{count}} фільтрів",
+        "categories_selected_one": "Вибрано {{count}} категорію",
+        "filters_applied_one": "Застосовано {{count}} фільтр"
     },
     "help": {
-        "amdfsr": "AMD's FSR допомагає збільшити частоту кадрів шляхом підвищення маштабу кожного кадру гри, яка відтворюється у нижчій роздільності, у повноекранному режимі. Якість картинки збільшується з 5 до 1, ціною незначного зниження продуктивності. Увімкнення може покращити продуктивність.",
+        "amdfsr": "Повноекранна оптимізація FSR 1.0 від AMD працює лише з GE-Proton/TKG у X11. Він недоступний у Valve Proton або основній гілці Wine і несумісний із Wine-Wayland.",
         "custom_themes_path": "Не користуйтеся файлами CSS з ненадійних джерел. Якщо сумніваєтеся, задайте питання у нашому каналі Discord.",
         "custom_themes_wiki": "Більше інформації про власні теми можна знайти у нашій документації. Натисніть тут.",
         "dxvk": "DXVK це перекладний шар основний на Vulkan, для ігор написаних з DirectX 9, 10 та 11. Увімкнення може покращити сумісність. Може викликати проблеми, особливо у старіших DirectX іграх.",
         "dxvkfpslimit": "Встановіть обмеження кадрів на сек. у DXVK іграх",
-        "esync": "Esync має на меті зменшити споживання ресурсів wineserver, у іграх з інтенсивним використанням процесора. Увімкнення може покращити продуктивність.",
-        "fsync": "Fsync має на меті зменшити споживання ресурсів wineserver, у іграх з інтенсивним використанням процесора. Увімкнення може покращити продуктивність на підтриманих Linux ядрах.",
+        "esync": "Esync актуальний лише для Proton 10 і старіших виправлених збірках Wine. Його прибрали з Proton 11, а в основній гілці Wine він ігнорується.",
+        "fsync": "Fsync використовується лише як запасний варіант, коли NTSync недоступний, наприклад, у ядрах старіших за 6.14 або коли пристрій /dev/ntsync недоступний.",
         "game_language": {
             "fallback": "Залиште порожнім для використання мови Heroic.",
             "in_game_config": "Не всі ігри підтримують цю конфігурацію, деякі мають налаштування мови всередині гри.",
@@ -392,7 +425,7 @@
         "steam_path": {
             "info": "Цей шлях дозволяє Heroic визначити, яку версію Proton Steam використовувати для додавання ігор поза Steam, у Steam."
         },
-        "steamruntime": "Спеціальні бібліотеки, надані Steam, щоб допомогти із запуском ігор під Linux та Windows (Proton). Увімкнення може покращити сумісність.",
+        "steamruntime": "Запускати нативні ігри для Linux у контейнері Steam Linux Runtime. Глобальне типове налаштування застосовується до ігор, для яких не вибрано окреме налаштування; ігри Proton автоматично запускаються через umu.",
         "sync": {
             "part1": "Heroic намагається вгадати теку збережень і це працює в більшості випадків. Якщо тека неправильна, використайте поле заміни щоб змінити шлях.",
             "part2": "Якщо ви зміните теку префіксу для Wine або Proton, вам доведеться перевірити шлях знову оскільки Proton використовує инший префікс (/pfx) та ім'я користувача (steamuser). Тому ви можете просто стерти поточний шлях, вийти з налаштувань синхронізації і повернутись щоб Heroic знов спробував вгадати теку з правильним префіксом.",
@@ -416,7 +449,10 @@
             "upscaleHeight": "Роздільність по висоті, яку використовує gamescope. Передбачається співвідношення сторін 16:9.",
             "fpsLimiter": "Частота кадрів в gamescope повинна бути обмежена. Приклад: 60",
             "additionalOptions": "Додаткові параметри та флаги командного рядка, що будуть передаватися у gamescope.",
-            "forceGrabCursor": "Завжди використовувати відносний режим миші замість гортання залежно від видимості курсору. (Корисно, коли застосунки постійно втрачають фокус)"
+            "forceGrabCursor": "Завжди використовувати відносний режим миші замість гортання залежно від видимості курсору. (Корисно, коли застосунки постійно втрачають фокус)",
+            "hdr": "Попросити gamescope увімкнути виведення HDR. Дисплей, композитор і гра мають підтримувати HDR.",
+            "windowType": "Як Gamescope показує ігрове вікно.",
+            "adaptiveSync": "Увімкнути змінну частоту оновлення для вікна гри, якщо дисплей її підтримує."
         },
         "title": {
             "accessibility": "Спеціальні можливості, доступність",
@@ -446,14 +482,23 @@
         "dxfpslimit": "Встановіть обмеження кадрів / с у DXVK іграх",
         "advertiseAvxForRosetta": "Увімкнення підтримки набору інструкцій AVX при запуску Windows-ігор через Rosetta на Mac з Apple Silicon. Це може бути необхідним для деяких ігор, наприклад, Death Stranding, які потребують підтримки AVX.",
         "wine-hdr": "HDR покращує кольори, забезпечуючи яскравіші світлі ділянки та глибші контрасти. Щоб HDR працював, його повинні підтримувати як дисплей, так і гра.",
-        "wine-wayland": "Експериментальний драйвер Wine-Wayland дозволяє запускати ігри в нативному режимі під протоколом показу Wayland. Увімкнення може призвести до порушення роботи деяких ігор.",
+        "wine-wayland": "Драйвер Wine-Wayland дає змогу запускати ігри нативно з використанням протоколу показу Wayland. Він досі перебуває на стадії експериментальної розробки й може порушити роботу деяких ігор. У GE-Proton і Proton-CachyOS для цього використовується PROTON_ENABLE_WAYLAND; Valve Proton може ігнорувати цю змінну.",
         "analytics": "Дозволяє Heroic збирати на 100% анонімні дані про використання, щоби допомогти поліпшити роботу застосунку. Для набуття чинності потрібно перезапустити застосунок.",
-        "WoW64": "Режим Wine WoW64 дозволяє запускати 32-розрядні ігри Windows на 64-розрядному Wine. Увімкнення може покращити продуктивність, але також може зламати старіші 32-розрядні ігри.",
+        "WoW64": "Новий режим WoW64 запускає 32-бітні ігри для Windows у 64-бітному префіксі Wine без 32-бітних бібліотек хост-системи. Він повністю підтримується у Wine 11, але в Proton його й досі потрібно вмикати окремо.",
         "nvidiaprime": {
             "details": "Використовуйте окрему відеокарту для ігор на системах із кількома графічними картами. Це потрібено тільки на ігрових ноутбуках, або настільних комп’ютерах які використовують подвійні графічні процесори для візуалізації (NVIDIA Optimus, AMD CrossFire)",
             "link": "Більше інформації дивіться на нашій вікі-сторінці"
         },
-        "hide-window-on-protocol-launch": "Приховує вікно Heroic, коли гра запускається через зовнішній ярлик, наприклад, за допомогою функції «Додати до Steam»."
+        "hide-window-on-protocol-launch": "Приховує вікно Heroic, коли гра запускається через зовнішній ярлик, наприклад, за допомогою функції «Додати до Steam».",
+        "dlssUpgrade": "Потрібен GE-Proton або Proton-CachyOS і відеокарта NVIDIA RTX. Valve Proton ігнорує ці змінні.",
+        "disableProtonFixes": "Використовуйте це, якщо виправлення Proton призводить до збоїв у грі. Воно впливає лише на виправлення, застосовані umu, а не на сам Proton.",
+        "fsr4Upgrade": "Потрібен GE-Proton, Proton-CachyOS або umu-protonfixes. У Valve Proton оновлений DLL може вже постачатися.",
+        "nvapiMode": "Proton вмикає NVAPI по стандарту. Вимкніть її, якщо гра вилітає або зависає на відеокарті не NVIDIA, або примусово ввімкніть її для ігор, які не вмикають DLSS автоматично.",
+        "backupSaves": "Резервні копії створюються поступово та зберігаються в теці Saves_Backup у типовому каталозі встановлення",
+        "useOptiScaler": "Потрібен GE-Proton, Proton-CachyOS або umu-protonfixes. Корисно для запуску FSR 4 на відеокартах AMD в іграх, які підтримують лише DLSS.",
+        "umuGameId": "UMU використовує GAMEID для застосування виправлень Proton і збереження метаданих. Указуйте це значення, лише якщо гри немає в базі даних UMU або застосовуються неправильні виправлення.",
+        "disableNTSync": "NTSync автоматично вмикається в ядрах версії 6.14 і новіших. Вимикати його варто лише для діагностики регресій у певних іграх.",
+        "hdrMode": "«Авто» дозволяє грі та композитору узгоджувати режим HDR. «Примусово» стане в пригоді для композиторів, які не повідомляють про запас яскравості HDR (наприклад, KDE Plasma або Hyprland). «Вимкнено» вимикає HDR для ігор, у яких зображення виглядає бляклим або показується некоректно."
     },
     "info": {
         "heroic": {
@@ -481,10 +526,14 @@
             "message": "Wine використовує WINEPREFIX для узагальнення програм Windows. Цей префікс містить конфігураційні файли Wine та відтворення ієрархії файлів C: (основний диск в ОС Windows). У цьому відтворенні диска C: зберігаються ваші файли збереження гри та залежності для неї, встановлені за допомогою winetricks."
         },
         "wine-path-invalid": "Шлях до Wine недійсний, виберіть інший.",
-        "wine-path-none-found": "Версії Wine не знайдено, завантажте її з Wine Manager"
+        "wine-path-none-found": "Версії Wine не знайдено, завантажте її з Wine Manager",
+        "steam-wineprefix": "Proton зберігає префікс у теці pfx у цій теці. Залиште це поле порожнім, щоб використовувати теку, яку Steam використовує для цієї гри, у бібліотеці Steam, де її встановлено."
     },
     "install": {
-        "path": "Вкажіть Шлях Встановлення"
+        "path": "Вкажіть Шлях Встановлення",
+        "anticheat": {
+            "details": "Подробиці"
+        }
     },
     "label": {
         "loading": "Завантаження",
@@ -502,7 +551,9 @@
         "hideAlphabetFilter": "Сховати фільтр за алфавітом",
         "showAlphabetFilter": "Показати фільтр за алфавітом",
         "gamesCount_one": "{{count}} гра",
-        "gamesCount_other": "{{count}} ігор"
+        "gamesCount_other": "{{count}} ігор",
+        "alphabetFilter": "Фільтрувати за першою літерою",
+        "backToTop": "Назад угору"
     },
     "Library": "Бібліотека",
     "loading": {
@@ -510,10 +561,10 @@
         "website": "Завантаження вебсайту"
     },
     "login": {
-        "alternative_method": "Альтернативний метод входу",
+        "alternative_method": "Альтернативний вхід",
         "epic": "Вхід у Epic Games",
         "gog": "Вхід у GOG",
-        "message": "Увійдіть за допомогою своєї платформи. Ви можете увійти на декілька платформ одночасно.",
+        "message": "Увійдіть до будь-якої крамниці, де у вас є активний обліковий запис, щоб побачити всі свої ігри в бібліотеці. Ви можете одночасно ввійти в усі ці крамниці.",
         "amazon": "Вхід у Amazon",
         "old-mac": "Ваша версія macOS — {{version}}. Для входу в систему потрібна macOS 12 або новіша.",
         "zoom": "Увійти в Zoom",
@@ -530,23 +581,28 @@
         "gog_affiliate": {
             "confirm": {
                 "title": "Вимкнути партнерське посилання GOG",
-                "message": ""
+                "message": "Heroic використовуватиме партнерські посилання, коли ви придбаєте ігри в GOG. Це допоможе фінансувати розробку й не коштуватиме вам додатково. Ви можете будь-коли вимкнути цю функцію в розширених налаштуваннях."
             },
             "activate": "Activate"
         },
         "logged_in": "Увійти",
-        "title_steam": "",
-        "description_amazon": "",
-        "description_steam": "",
-        "gog_support": "",
-        "title_itchio": "",
-        "browse_store": "",
-        "description_gog": "",
-        "description_zoom": "",
-        "description_itchio": "",
-        "title_zoom": "",
-        "description_epic": "",
-        "logged_in_as": ""
+        "title_steam": "Steam",
+        "description_amazon": "Отримуйте ігри та грайте в них з Amazon Prime Gaming.",
+        "description_steam": "Придбайте та грайте в ігри у Steam.",
+        "gog_support": "Увімкніть партнерські посилання GOG, щоб підтримати Heroic.",
+        "title_itchio": "itch.io",
+        "browse_store": "Переглянути крамницю",
+        "description_gog": "Придбайте й грайте в ігри без DRM на GOG.com.",
+        "description_zoom": "Придбайте та грайте в ігри без DRM на Zoom Platform.",
+        "description_itchio": "Відкривайте для себе та грайте в інді-ігри з itch.io.",
+        "title_zoom": "Zoom Platform",
+        "description_epic": "Придбайте та грайте в ігри в Epic Games Store.",
+        "logged_in_as": "Ви ввійшли як",
+        "status": {
+            "connected": "Під’єднано",
+            "connected_as": "Під’єднано як {{user}}",
+            "not_connected": "Не під’єднано"
+        }
     },
     "message": {
         "sync": "Синхронізація завершена",
@@ -563,7 +619,8 @@
                     "corrupt": "{{game}} не вдалося додати до всіх знайдених користувачів Steam. Перегляньте журнал помилок задля додаткової інформації. Щоб зміни набули чинності, необхідно перезапустити Steam.",
                     "success": "{{game}} було успішно додано в Steam. Щоб зміни набули чинності, необхідно перезапустити Steam.",
                     "title": "Додано до Steam",
-                    "success-no-restart": "{{game}} було успішно додано до Steam."
+                    "success-no-restart": "{{game}} було успішно додано до Steam.",
+                    "already": "{{game}} уже додано до Steam."
                 }
             },
             "remove": {
@@ -609,7 +666,7 @@
         "offline": "Не в мережі",
         "offline-retry-in": "Не в мережі. Повторна спроба через {{seconds}} секунд.",
         "retrying": "Пробуємо знову",
-        "hint-label": ""
+        "hint-label": "Деталі перевірки з’єднання"
     },
     "Open": "Відкрити",
     "options": {
@@ -665,7 +722,10 @@
             "stretch": "Розтягнення зображення",
             "interger": "Цілочисельне масштабування",
             "windowed": "У вікні",
-            "additionalOptions": "Додаткові налаштування"
+            "additionalOptions": "Додаткові налаштування",
+            "monitorResolution": "Монітор",
+            "upscaleMethod": "Метод масштабування",
+            "windowType": "Тип вікна"
         }
     },
     "other": {
@@ -673,7 +733,7 @@
         "legendary-version": "Версія Legendary: ",
         "weblate": "Допоможіть перекласти Heroic.",
         "nile-version": "Версія Nile: ",
-        "aurelia-version": ""
+        "aurelia-version": "Версія Aurelia: "
     },
     "Other": "Інше",
     "placeholder": {
@@ -684,13 +744,14 @@
         "egs-prefix": "Префікс де встановлено EGS",
         "prefered_language": "Код із 2 або 4 символів (наприклад: «fr» або «pt-BR»)",
         "alt-nile-bin": "Використовується вбудований двійковий файл Nile...",
-        "alt-aurelia-bin": "Використовується вбудований двійковий файл Aurelia..."
+        "alt-aurelia-bin": "Використовується вбудований двійковий файл Nile...",
+        "umuGameId": "Залиште поле порожнім, щоб використати значення з бази даних UMU"
     },
     "platforms": {
         "linux": "Linux",
         "mac": "Mac",
         "win": "Windows",
-        "browser": "Браузер"
+        "browser": "браузер"
     },
     "please-wait": "Будь ласка, зачекайте...",
     "progress": "Прогрес",
@@ -733,7 +794,7 @@
         "download-no-https": "Завантажувати ігри без HTTPS (корисно для власних CDN як наприклад LanCache)",
         "dxvkfpslimit": "Обмеження кадрів на сек. (DX9, 10 та 11)",
         "egs-sync": "Синхронізуватися із встановленим лаунчером Epic Games",
-        "enableFSRHack": "Ввімкнути FSR Hack (версія Wine має це підтримувати)",
+        "enableFSRHack": "Wine FSR 1 (fshack, лише X11)",
         "eosOverlay": {
             "cancelInstall": "Скасувати",
             "checkForUpdates": "Перевірити на оновлення",
@@ -755,10 +816,10 @@
             "updating": "Оновлення...",
             "description": "Внутрішньоігрове накладення Epic, яке вимагається деякими іграми Epic для друзів і досягнень"
         },
-        "esync": "Ввімкнути Esync",
+        "esync": "Увімкнути Esync (застаріло)",
         "exit-to-tray": "Вийти до системної панелі",
         "FsrSharpnessStrenght": "Посилення різкості FSR",
-        "fsync": "Ввімкнути Fsync",
+        "fsync": "Резервний варіант fsync",
         "gamemode": "Використовувати GameMode (Feral Game Mode має бути встановлений)",
         "hideChangelogsOnStartup": "Не показувати зміни після оновлення, під час запуску",
         "language": "Вибрати мову програми",
@@ -815,7 +876,7 @@
                 "legendary": "Журнал Epic Games / Legendary",
                 "zoom": "Журнал Zoom",
                 "itchio": "Журнал itch.io",
-                "steam": ""
+                "steam": "Журнал Steam / Aurelia"
             },
             "show-uploads": "Показати завантажені файли журналів",
             "error": "Внутрішня помилка читання файлу журналу",
@@ -841,14 +902,15 @@
         "runexe": {
             "message": "Перетягніть сюди файли",
             "title": "Запустити EXE на префіксі",
-            "description": ""
+            "description": "Запускати будь-який виконуваний файл у цьому префіксі, наприклад встановлювач"
         },
         "savefolder": {
             "not-found": "Тека ігрових збережень не знайдена, вкажіть її вручну (натисніть, щоб повторити)",
             "placeholder": "Вкажіть точну теку збережень для гри",
             "warning": "Будь ласка, перевірте двічі чи вказаний шлях правильний (клацніть, щоб повторити)",
-            "retry": "",
-            "title": ""
+            "retry": "Виявити знову",
+            "title": "Тека для збережень",
+            "detect-failed": "Не вдалося автоматично визначити теку для збережень. Виберіть її вручну нижче або перегляньте журнал Heroic для отримання подробиць."
         },
         "select_theme": "Вибір теми",
         "showfps": "Показувати кількість кадрів (DX9, 10 та 11)",
@@ -888,7 +950,12 @@
             "enableForceGrabCursor": "Увімкнути курсор примусового захоплення",
             "missingMsgFlatpak": "Не вдалося знайти сумісну версію Gamescope. Встановіть Flatpak-пакет Gamescope з середовищем виконання 25.08 і перезапустіть Heroic.",
             "warningFlatpak": "Не вдалося знайти сумісну версію Gamescope. Встановіть Flatpak-пакет Gamescope з середовищем виконання {{runtimeVersion}} і перезапустіть Heroic.",
-            "enableHDR": "Увімкнути HDR"
+            "enableHDR": "Увімкнути HDR",
+            "additionalOptionsWarning": "Параметри передаються в gamescope без змін. Неправильні або непідтримувані прапорці можуть завадити запуску гри.",
+            "additionalOptionsDocs": "Перевірити документацію gamescope",
+            "enableLimiter-description": "Обмежити частоту кадрів за допомогою gamescope",
+            "enableAdaptiveSync": "Увімкнути адаптивну синхронізацію (VRR)",
+            "enableUpscaling-description": "Запустити гру з роздільністю нижче рідної, а потім збільшити її"
         },
         "msync": "Ввімкнути Msync",
         "after-launch-script-path": "Виберіть скрипт, який повинен запускатися після виходу із гри",
@@ -907,7 +974,7 @@
         },
         "verboseLogs": {
             "description": "Увімкнути розлогі журнали",
-            "hint": ""
+            "hint": "Вести докладний журнал кожного запуску, аби було зручно повідомляти про проблеми"
         },
         "download-proton-steam": "Завантажити GE-Proton до теки Steam",
         "advertiseAvxForRosetta": "Рекламувати підтримку AVX для Rosetta",
@@ -925,7 +992,7 @@
         },
         "hdr": "Увімкнути HDR",
         "no-tray-icon": "Сховати значок системного лотка (потрібен перезапуск)",
-        "wineWayland": "Увімкнути Wine-Wayland (експериментально) (версія Wine повинна підтримувати цю функцію)",
+        "wineWayland": "Примусовий Wine-Wayland (експериментально)",
         "analyticsOptIn": "Надішліть анонімні дані, щоби допомогти розвитку Heroic",
         "show_valve_proton": {
             "confirmation": {
@@ -938,25 +1005,26 @@
             "label": "Дозволити використання збірок Proton Valve для запуску ігор",
             "wine_selector_warning": "Версії Proton від Valve типово ігноруються, ввімкніть їх у розширених глобальних налаштуваннях"
         },
-        "WoW64": "Увімкнути WoW64 (експериментально)",
+        "WoW64": "Примусовий новий режим WoW64",
         "scripts": "Скрипти:",
         "enable-quick-sync-menu": "Увімкнути меню швидкого збереження та синхронізації на сторінці гри",
         "disable_gog_presence": "Вимкни оновлення статусу GOG",
         "start-in-console-mode": "Запустити в режимі консолі",
         "nvidiaprime": {
-            "description": "Примусово ввімкнути технологію NVIDIA Optimus або AMD Dynamic Switchable Graphics для дискретної відеокарти. Використовуйте цю функцію ТІЛЬКИ для ігор, що підтримують OpenGL та Vulkan."
+            "description": "Вимкнути PRIME-рендерингу (NVIDIA Optimus / перемикна графіка AMD)"
         },
         "hide-window-on-protocol-launch": "Приховувати вікно Heroic під час запуску ігор через посилання heroic://",
         "gamepad-initial-repeat-delay": "Початкова затримка повторення введення з ґеймпада",
         "gamepad-repeat-frequency": "Частота повторення введення ґеймпада",
         "steamRuntime": {
-            "label": "Використовувати середовище Steam",
-            "noRuntimeOption": "None"
+            "label": "Середовище виконання Steam (нативні гри на Linux)",
+            "noRuntimeOption": "Немає (виконати на хості)",
+            "defaultLabel": "Типове середовище виконання Steam (нативні ігри для Linux)"
         },
         "tools": {
             "open": "Відкрити",
             "selectExe": "Вибрати EXE",
-            "running": ""
+            "running": "Запуск…"
         },
         "allow-broken-anticheat": {
             "description": "Встановлювати ігри, навіть якщо відомо, що їхній античит не працює на цій системі"
@@ -984,77 +1052,139 @@
             "description": "Приховати нативну панель гри та використовувати власні елементи керування вікном Heroic"
         },
         "minimizeOnLaunch": {
-            "description": ""
+            "description": "Після запуску гри згортати вікно Heroic"
         },
-        "autodxvk-description": "",
-        "start-in-console-mode-description": "",
-        "msync-description": "",
+        "autodxvk-description": "Перетворювати виклики DirectX 9, 10 і 11 на Vulkan для кращої продуктивності",
+        "start-in-console-mode-description": "Відкривати Heroic в інтерфейсі для перегляду на великому екрані, розробленому для контролерів",
+        "msync-description": "Прискорити багатопотокові ігри за допомогою основного типу синхронізації macOS",
         "winecfg": {
-            "description": ""
+            "description": "Відкрити панель налаштування Wine для цього префікса"
         },
-        "autoUpdateGames-description": "",
+        "autoUpdateGames-description": "Завантажувати оновлення гри одразу після їхнього виходу",
         "nvidiaPrime": {
-            "description": ""
+            "description": "Запускати гру на дискретному ГП NVIDIA, а не на інтегрованому"
         },
-        "fsync-description": "",
+        "fsync-description": "Використовувати fsync лише тоді, коли NTSync недоступний",
         "winetricks": {
-            "description": ""
+            "description": "Встановити бібліотеки та компоненти Windows у цей префікс"
         },
         "wow64": {
-            "description": ""
+            "description": "Запускати 32-бітні ігри в 64-бітному префіксі — окремий префікс не потрібен"
         },
         "hdr-description": "",
-        "showfps-description": "",
-        "hideChangelogsOnStartup-description": "",
-        "autovkd3d-description": "",
-        "addgamestosteam-description": "",
-        "mangohud-description": "",
-        "advertiseAvxForRosetta-description": "",
-        "ignoreGameUpdates-description": "",
-        "autodxvknvapi-description": "",
-        "exit-to-tray-description": "",
+        "showfps-description": "Вивести лічильник частоти кадрів поверх гри",
+        "hideChangelogsOnStartup-description": "Пропускати примітки до випуску, що з’являються після оновлень Heroic",
+        "autovkd3d-description": "Перекладати виклики DirectX 12 у Vulkan",
+        "addgamestosteam-description": "Створювати ярлик у Steam щоразу, коли встановлюється гра",
+        "mangohud-description": "Показувати накладання з частотою кадрів, температурами та завантаженням системи",
+        "advertiseAvxForRosetta-description": "Повідомляти іграм, що AVX доступний і потрібен для деяких ігор під Rosetta",
+        "ignoreGameUpdates-description": "Ніколи не оновлювати цю гру, навіть якщо доступна нова версія",
+        "autodxvknvapi-description": "Надати іграм, що запускаються через DXVK, доступ до таких функцій NVIDIA, як DLSS",
+        "exit-to-tray-description": "Залишати Heroic запущеним у системному лотку замість виходу",
         "playtimeSync": {
-            "description": ""
+            "description": "Синхронізувати записаний час гри з даними в крамниці"
         },
-        "dxfpslimit-description": "",
-        "download-no-https-description": "",
-        "discordRPC-description": "",
-        "preferSystemLibs-description": "",
-        "esync-description": "",
-        "enableFSRHack-description": "",
-        "offlinemode-description": "",
-        "checkForUpdatesOnStartup-description": "",
-        "disableUMU-description": "",
-        "gamemode-description": "",
-        "alt-aurelia-bin": "Вибрати альтернативний двійковий файл Aurelia",
+        "dxfpslimit-description": "Обмежити частоту кадрів у іграх DirectX, щоб зменшити нагрівання та споживання енергії",
+        "download-no-https-description": "Не використовувати HTTPS під час завантаження файлів гри — корисно для локального кешу CDN",
+        "discordRPC-description": "Показувати гру, у яку ви граєте, у своєму профілі Discord",
+        "preferSystemLibs-description": "Використовувати бібліотеки, встановлені у вашій системі, замість вбудованих",
+        "esync-description": "Застаріла синхронізація через eventfd, використовується лише в старіших збірках Proton/Wine",
+        "enableFSRHack-description": "Застаріле масштабування на весь екран для ігор DirectX (лише X11)",
+        "offlinemode-description": "Запускати цю гру, не під’єднаючись до крамниці",
+        "checkForUpdatesOnStartup-description": "Щоразу під час відкриття застосунку перевіряти, чи з’явилася нова версія Heroic",
+        "disableUMU-description": "Запускати Proton безпосередньо, а не через лаунчер umu",
+        "gamemode-description": "Попросити систему надати грі пріоритет під час її запуску",
+        "alt-aurelia-bin": "Вибрати альтернативний двійковий файл Nile",
         "steamLaunchTarget": {
             "downloadBuild": "Завантаження",
             "missingBuild": "Всього Завантажено",
             "missingRuntime": "VCRuntime не встановлено",
             "info": {
-                "none": "",
-                "runtime": "",
-                "host": ""
+                "none": "Без Steam: запускає гру без Steam. Мережеві функції та ігри із захистом DRM можуть не працювати.",
+                "runtime": "Середовище виконання Steam у Wine: запускає окремий клієнт Steam у Wine, якщо Steam не встановлено у вашій системі.",
+                "host": "Хостити Steam: непомітно запускає встановлений клієнт Steam у фоновому режимі. Потрібен для мережевої гри, багатоосібного режиму та DRM."
             },
-            "native": "",
-            "runtime": "",
-            "installRuntime": "",
-            "none": "",
-            "automatic": "",
-            "fallback": "",
-            "title": "",
-            "host": ""
+            "native": "Нативно",
+            "runtime": "Середовище виконання Steam у Wine",
+            "installRuntime": "Встановити середовище виконання Steam",
+            "none": "Без Steam",
+            "automatic": "Автоматично",
+            "fallback": "До цього часу кнопка «Грати» використовує",
+            "title": "Версія гри для запуску",
+            "host": "Хостити Steam"
         },
-        "disableGOGAffiliateDescription": "",
-        "addgamestosteam-real-description": "",
-        "maxworkers-description": "",
-        "addgamestoapplications-description": ""
+        "disableGOGAffiliateDescription": "Придбання ігор GOG через Heroic допомагає підтримувати проєкт.",
+        "addgamestosteam-real-description": "Додати кожну встановлену гру до своєї бібліотеки Steam як ярлик.",
+        "maxworkers-description": "Більше потоків завантажують швидше, але використовують більше ресурсів процесора та пропускної здатності мережі. Максимальне значення задіює всі ядра.",
+        "addgamestoapplications-description": "Створювати ярлик застосунку щоразу, коли встановлюється гра.",
+        "backups-restore-confirm": "Відновити файли збережень від {{date}}?",
+        "backups": "Резервні копії збережень",
+        "wineWayland-description": "Запустити гру через експериментальний драйвер Wine-Wayland",
+        "useOptiScaler": "Увімкнути OptiScaler",
+        "backups-error-removed": "Цю резервну копію видалено через обмеження розміру",
+        "disableNTSync": "Вимкнути NTSync (усунення несправностей)",
+        "useOptiScaler-description": "Впровадити OptiScaler, щоби перемикати масштабувальники DLSS, FSR і XeSS",
+        "nvapiMode": {
+            "off": "Вимк.",
+            "auto": "Авто (рекомендовано)",
+            "label": "NVAPI / DLSS",
+            "force": "Примусово"
+        },
+        "disableProtonFixes-description": "Пропускати umu-protonfixes для цієї гри",
+        "backups-restore-failed": "Не вдалося відновити резервну копію",
+        "hdrMode": {
+            "off": "Вимк.",
+            "auto": "Авто (рекомендовано)",
+            "force": "Примусово",
+            "label": "HDR"
+        },
+        "umuGameId": "Перевизначення GAMEID UMU",
+        "maxSaveBackupSize": "Обмеження розміру резервної копії",
+        "disableGuideButton": {
+            "description": "Заборонити кнопці Guide/PS відкривати режим консолі. Увійти в нього, як і раніше, можна з бібліотеки."
+        },
+        "backups-empty": "Резервних копій збережень ще немає",
+        "wineprefix-save-warning": "Зміна префікса Wine або версії Wine/Proton може призвести до того, що Heroic втратить дані про те, де ця гра зберігає свої дані. Перш ніж запускати гру, перевірте вкладку «Хмарні збереження».",
+        "backups-current": "Відповідає вашим поточним збереженням",
+        "disableNTSync-description": "Перемикатися на fsync/wineserver, якщо гра зависає або підвисає з NTSync",
+        "disableProtonFixes": "Вимкнути ігрові виправлення UMU",
+        "backups-summary": "{{changed}} змінено, {{deleted}} видалено",
+        "backups-open-folder": "Відкрити теку резервних копій",
+        "backups-error-failed": "Не вдалося створити резервну копію перед відновленням",
+        "backupSaves": "Створювати резервні копії збережень під час кожної синхронізації",
+        "backups-already-current-title": "Збереження вже оновлені",
+        "enable-controller-in-console-mode": "Завжди вмикати контролер у режимі консолі",
+        "backups-already-current-body": "Ця резервна копія відповідає вашим поточним збереженням",
+        "backups-restored-body": "Файли збережень було відновлено з вибраної резервної копії",
+        "gamepad-deadzone": "Мертва зона стіку",
+        "fsr4Upgrade-description": "Замінити DLL FSR 3.1 у грі на FSR 4, якщо він підтримується",
+        "backupSize": "{{size}} ГБ",
+        "dlssUpgrade-description": "Використовувати новіші DLL-файли DLSS і Streamline, включно з файлами для багатокадрової генерації",
+        "backups-error-incomplete": "Цю резервну копію створено не повністю, тому її неможливо відновити",
+        "backups-restored-title": "Збереження відновлено",
+        "fsr4Upgrade": "Оновити FSR 3.1 до FSR 4",
+        "backupSaves-description": "Зберігати резервну копію змінених файлів збережень під час кожної синхронізації",
+        "backups-error-location": "Місце збереження змінилося після створення цієї резервної копії",
+        "disable_guide_button": "Вимкнути комбінацію клавіш для режиму консолі",
+        "dlssUpgrade": "Оновити DLSS / Streamline",
+        "backups-restore-button": "Відновити",
+        "backups-restore": "Відновити резервну копію збережень",
+        "legendary-api-timeout": "Час очікування Epic API (секунди)",
+        "legendary-api-timeout-description": "Як довго Legendary очікує на відповідь серверів Epic, перш ніж припинити спроби. Збільште це значення, якщо під час завантаження бібліотеки Epic виникає помилка перевищення часу очікування — таке може трапитися з великими бібліотеками.",
+        "units": "Одиниці вимірювання розміру та швидкості",
+        "units-description": "Як показуються розміри та швидкості.",
+        "units-info": "1 {{mib}} = 1 048 576 байтів; 1 {{mb}} = 1 000 000 байтів, тому той самий обсяг або швидкість у {{mb}} показується приблизно на 5% більше.",
+        "units-option-mb": "{{unit}} (десяткові)",
+        "units-option-mib": "{{unit}} (двійкові)",
+        "aureliaLinuxRuntime": {
+            "none": "Немає (виконати на хості)"
+        }
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Встановлюємо BattlEye Runtime...",
             "name": "Запускник BattlEye AntiCheat",
-            "hint": ""
+            "hint": "Застаріле середовище виконання для ігор, захищених BattlEye"
         },
         "clear-cache": "Очистити кеш Heroic",
         "copiedToClipboard": "Скопійовано у сховище обміну!",
@@ -1066,8 +1196,8 @@
                 "title": "Потрібен GameMode"
             },
             "installing": "Встановлення середовища виконання EAC...",
-            "name": "Середовище Виконання EasyAntiCheat",
-            "hint": ""
+            "name": "Середовище виконання EasyAntiCheat (застаріло)",
+            "hint": "Застаріле середовище виконання для ігор, захищених EasyAntiCheat"
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -1090,7 +1220,10 @@
             "gamescope": "Gamescope",
             "legacy": "Старий",
             "categories": "Категорії",
-            "tabs": ""
+            "tabs": "Розділи налаштувань",
+            "runners": "Середовища виконання",
+            "gamepad": "Ґеймпад",
+            "importExport": "Імпорт / Експорт"
         },
         "open-config-file": "Відкрити файл налаштування",
         "reset-heroic": "Скинути Heroic",
@@ -1122,9 +1255,9 @@
             "heroicVersion": "Heroic: {{heroicVersion}}",
             "nileVersion": "Nile: {{nileVersion}}",
             "cometVersion": "Версія Comet: {{cometVersion}}",
-            "memoryUsage": "",
-            "cpuCores": "",
-            "memoryPercent": ""
+            "memoryUsage": "{{usedGib}} з {{totalGib}}",
+            "cpuCores": "{{numOfCores}} ядер",
+            "memoryPercent": "Використано {{percentUsed}}%"
         },
         "experimental_features": {
             "title": "Експериментальні особливості"
@@ -1147,27 +1280,27 @@
                 "help5": "Інформація про бібліотеку Amazon (список ігор, діалогове вікно встановлення)",
                 "help1": "Ця дія очистить наступні кеші:",
                 "help2": "Інформація про сторонні ігри (оцінки, сумісність з steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
-                "description": ""
+                "description": "Видаляє кешовані дані ігор і крамниці, щоби Heroic завантажив їх знову. Ваші ігри, облікові записи та налаштування збережуться."
             },
             "details": "Детальніше",
             "title": {
                 "resetHeroic": "Скинути Heroic",
                 "clearCache": "Очистити кеш",
-                "clearImagesCache": ""
+                "clearImagesCache": "Очистити кеш зображень"
             },
             "resetHeroic": {
                 "help": "Ця дія видаляє всі налаштування та кеш, але не видаляє ваші встановлені ігри або облікові дані для входу в Epic. Портативні версії Heroic (AppImage, WinPortable, ...) необхідно перезапустити вручну після цієї дії.",
-                "description": ""
+                "description": "Відновлює налаштування Heroic до типових. Встановлені ігри та облікові дані крамниць залишаються."
             },
             "clearImagesCache": {
-                "description": ""
+                "description": "Видаляє лише завантажене зображення обкладинки, аби його можна було завантажити повторно, з обмеженням частоти запитів."
             }
         },
         "custom_css": {
             "title": "Власний стиль CSS"
         },
         "launchOptions": "Параметри запуску",
-        "legacy_warning": "Попередження: налаштування на цій вкладці здебільшого застаріли і можуть взагалі не працювати.",
+        "legacy_warning": "Попередження: ці налаштування застаріли або застосовуються лише до старіших збірок Proton/Wine. Їх залишили для усунення несправностей.",
         "steamgriddb": {
             "apikey": {
                 "title": "API-ключ SteamGridDB",
@@ -1185,46 +1318,92 @@
             "launch": "Параметри запуску",
             "wineTools": "Інструменти",
             "wineVersion": "Wine",
-            "environment": "",
-            "system": "",
-            "maintenance": "",
-            "behaviour": "",
+            "environment": "Обгортка та середовище",
+            "system": "Система",
+            "maintenance": "Персоналізація та технічне обслуговування",
+            "behaviour": "Поведінка",
             "binaries": "",
-            "graphics": "",
-            "runtimes": "",
-            "gameplay": "",
+            "graphics": "Графіка та переклад",
+            "runtimes": "Середовища виконання",
+            "gameplay": "Ігролад",
             "appearance": "Вигляд",
-            "performance": "",
-            "locations": "",
-            "winePerformance": "",
-            "integrations": "",
-            "controller": "",
-            "language": "",
-            "privacy": "",
-            "steam": "",
+            "performance": "Продуктивність і накладання",
+            "locations": "Розташування",
+            "winePerformance": "Продуктивність",
+            "integrations": "Інтеграції",
+            "controller": "Контролер",
+            "language": "Мова та регіон",
+            "privacy": "Приватність",
+            "steam": "Steam",
             "amazon": "Amazon Games",
             "epic": "Epic Games",
             "gog": "GOG",
             "gamescopeAdditionalOptions": "Додаткові налаштування",
-            "gamescopeDisplay": "Екран"
+            "gamescopeDisplay": "Екран",
+            "legacyGraphics": "Графіка",
+            "umu": "UMU (Proton)",
+            "anticheat": "Системи захисту від читів",
+            "eosOverlay": "Накладання EOS",
+            "gamescopeUpscaling": "Масштабування",
+            "gamescopeLimiter": "Обмежувач кадрів",
+            "legacySync": "Синхронізація"
         },
         "pageSubtitle": {
-            "log": "",
-            "games_settings_defaults": "",
-            "general": "",
-            "systeminfo": "",
-            "advanced": ""
+            "log": "Переглянути й поширити журнали Heroic",
+            "games_settings_defaults": "Типові налаштування для нововстановлених ігор",
+            "general": "Налаштувати параметри лаунчера",
+            "systeminfo": "Ваше обладнання та версії, на яких працює Heroic",
+            "advanced": "Поведінка, експериментальні функції та технічне обслуговування",
+            "gamepad": "Навігація контролером, мертва зона та призначення кнопок",
+            "importExport": "Створити резервну копію або відновити конфігурацію Heroic",
+            "runners": "Інтеграції крамниць і параметри, специфічні для середовища виконання"
         },
-        "clear-images-cache": "",
+        "clear-images-cache": "Очистити кеш зображень",
         "copySettings": {
-            "button": "Скопіювати"
+            "button": "Скопіювати",
+            "description": "Зберегти поточну конфігурацію Heroic у форматі JSON до буфера обміну."
         },
         "gamepad": {
             "button": {
                 "back": "Назад",
                 "guide": "Режим консолі",
-                "reset": "Скинути до типових"
+                "reset": "Скинути до типових",
+                "prevPage": "Прогорнути вгору",
+                "unbound": "Не призначено",
+                "alt": "Грати / встановити гру",
+                "main": "Підтвердити / вибрати",
+                "enter": "Надіслати / відкрити клавіатуру",
+                "context": "Меню параметрів",
+                "nextPage": "Прогорнути вниз"
+            },
+            "detected": {
+                "empty": "Контролер не виявлено. Натисніть будь-яку кнопку на ньому, щоб система його виявила.",
+                "custom": "Власний",
+                "charging": "Заряджання",
+                "full": "Повне",
+                "device": "Пристрій",
+                "mapping": "Налаштування для браузера",
+                "index": "Комірка",
+                "discharging": "Від акумулятора",
+                "copy": "Копіювати подробиці",
+                "vendor": "Постачальник / продукт",
+                "description": "Що система показує для кожного під’єднаного контролера. Зручно для сторонніх ґеймпадів, які неправильно розпізнаються.",
+                "title": "Контролер виявлено",
+                "layout": "Макет Heroic",
+                "battery": "Акумулятор",
+                "id": "Системний ідентифікатор",
+                "notReported": "Система виявляє акумулятор, але Heroic ще не бачить контролер. Натисніть на ньому будь-яку кнопку."
+            },
+            "description": "Навігація, швидкість повтору та наскільки стіки поблажливі",
+            "buttonMapping": {
+                "title": "Призначення кнопок",
+                "description": "Вибрати, яка фізична кнопка запускає кожну дію"
             }
+        },
+        "search": {
+            "placeholder": "Налаштування пошуку",
+            "noResults": "Налаштувань не знайдено",
+            "results": "Налаштування результатів"
         }
     },
     "Settings": "Налаштування",
@@ -1240,7 +1419,7 @@
         "processing": "Обробка файлів, будь ласка, зачекайте",
         "preparing_login": "Підготовка входу... ",
         "installed": "Встановлено",
-        "preparing": ""
+        "preparing": "Підготовка…"
     },
     "store": "Крамниця Epic",
     "stores": "Крамниці",
@@ -1407,7 +1586,19 @@
             "search": "Використати рядок пошуку, щоби знайти ігри.",
             "sortOptions": "Клацніть тут, щоби відсортувати ігри за абеткою.",
             "refresh": "Оновити бібліотеку, щоби перевірити наявність нових ігор або оновлень.",
-            "steamInstall": "Використовуйте цю кнопку, щоб встановити версію Steam для Windows та грати у свої Windows-ігри за допомогою Crossover, Wine або GPTK."
+            "steamInstall": "Використовуйте цю кнопку, щоб встановити версію Steam для Windows та грати у свої Windows-ігри за допомогою Crossover, Wine або GPTK.",
+            "sectionActionsTitle": "",
+            "filterControls": "",
+            "welcomeTitle": "",
+            "gameCardTitle": "",
+            "endTitle": "",
+            "sectionActions": "",
+            "filterControlsTitle": "",
+            "actions": "",
+            "empty": "",
+            "actionsTitle": "",
+            "emptyTitle": "",
+            "searchTitle": "Пошук"
         },
         "sidebar": {
             "community": "Приєднуйтесь до нашої спільноти у Discord і підтримайте розвиток Heroic.",
@@ -1425,7 +1616,13 @@
             "login": "Увійдіть до свого облікового запису в ігровій крамниці, щоб отримати доступ до бібліотеки.",
             "accounts": "Керуйте під'єднаними обліковими записами крамниць (Epic, GOG, Amazon), виходьте або входьте в них.",
             "stores": "Переглядайте та купуйте ігри в різних крамницях, включаючи Epic, GOG та Amazon.",
-            "version": "Перевірте вашу поточну версію Heroic, клацніть тут, щоби переглянути список останніх змін, і перейдіть туди за допомогою значка довідки."
+            "version": "Перевірте вашу поточну версію Heroic, клацніть тут, щоби переглянути список останніх змін, і перейдіть туди за допомогою значка довідки.",
+            "communityIntro": "",
+            "general": "",
+            "versionTitle": "",
+            "welcomeTitle": "Вітаємо в Heroic!",
+            "communitySectionTitle": "Спільнота",
+            "generalTitle": "Загальні"
         },
         "startTour": "Розпочати ознайомлення",
         "back": "Назад",
@@ -1516,7 +1713,8 @@
             "hideOwned": "Приховати придбані",
             "wishlistOnly": "Тільки в списку бажаного",
             "platform": "Platform",
-            "platformAny": "Будь-яка платформа"
+            "platformAny": "Будь-яка платформа",
+            "showMature": "Показувати NSFW"
         },
         "sidebar": "Пропозиції",
         "sort": {
@@ -1597,7 +1795,9 @@
             "sort": "Сортувати",
             "navigate": "Навігація",
             "quit": "Закрити",
-            "change_store": "Змінити крамницю"
+            "change_store": "Змінити крамницю",
+            "hold_quit": "Утримуйте, щоб вийти",
+            "toggle_installed": "Перемикач встановлено"
         },
         "launching": "Запускається",
         "card": {
@@ -1637,6 +1837,13 @@
             "enter": "Увійти в режим консолі",
             "message": "Режим консолі — це повноекранний інтерфейс, зручний для контролера. Елементи керування бічною панеллю та вікном будуть приховані.",
             "title": "Увійти в режим консолі?"
+        },
+        "quitting": "Вихід із консолі",
+        "close": {
+            "hintSuffix": "протягом 3 с, щоб закрити гру"
+        },
+        "quitHold": {
+            "hintSuffix": "протягом 3 с, щоб вийти"
         }
     },
     "next": "Далі",
@@ -1666,58 +1873,58 @@
     "support": {
         "actions": {
             "open": "Відкрити",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
+            "sendEmail": "Надіслати лист",
+            "shop": "Крамниця",
+            "copyEmail": "Копіювати пошту"
         },
         "donations": {
             "github": {
-                "description": ""
+                "description": "Станьте спонсором Heroic через GitHub і відкрито висловіть свою підтримку."
             },
             "kofi": {
-                "description": ""
+                "description": "Разові чайові, які йдуть безпосередньо на розробку."
             },
-            "description": "",
+            "description": "Оберіть, як саме ви хотіли б підтримати розвиток Heroic.",
             "paypal": {
-                "description": ""
+                "description": "Одноразова або регулярна пожертва у зручній для вас валюті."
             },
             "patreon": {
-                "description": ""
+                "description": "Регулярна підписка з ексклюзивними новинами з-за лаштунків."
             },
-            "title": ""
+            "title": "Пожертви"
         },
         "affiliates": {
-            "title": "",
+            "title": "Партнери",
             "gmg": {
-                "description": ""
+                "description": "Офіційні ключі до ігор за вигідними цінами."
             },
             "humble": {
-                "description": ""
+                "description": "Ігри, книги та набори для благодійності."
             },
-            "description": "",
+            "description": "Придбайте за нашими посиланнями, і Heroic отримає невелику комісію без жодних додаткових витрат для вас.",
             "gog": {
-                "description": ""
+                "description": "Ігри без DRM і класика."
             }
         },
         "email": {
-            "label": ""
+            "label": "Пошта"
         },
-        "title": "",
+        "title": "Підтримайте нас",
         "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
+            "gameKeys": "Ігрові ключі",
+            "tip": "Одноразові чайові",
+            "bundles": "Набори",
+            "sponsor": "Спонсор",
+            "membership": "Членство",
+            "drmFree": "Без DRM",
+            "donation": "Пожертва"
         },
-        "description": "",
+        "description": "Heroic — безплатний застосунок із відкритим вихідним кодом, і так буде завжди. Ваша підтримка дає розробникам більше часу на його вдосконалення: придбати ігри, щоб тестувати на них нові функції, виправляти помилки та створювати те, про що просить спільнота.",
         "partnerships": {
-            "title": "",
-            "description": ""
+            "title": "Партнерства та преса",
+            "description": "Щодо спонсорства, партнерства з брендами або запитів від преси — звертайтеся до нас."
         },
-        "headline": ""
+        "headline": "Допоможіть нам зробити Heroic ще кращим"
     },
     "cloudSync": {
         "back": "Назад",
@@ -1795,13 +2002,24 @@
         "per-game": "Налаштування гри",
         "platform": "Platform",
         "rollback": {
-            "saved": "Зберегти"
+            "saved": "Зберегти",
+            "run": "Відкатити останній імпорт",
+            "confirm-title": "Скасувати останній імпорт?",
+            "done": "Виконано відкат. Перезапустіть Heroic, щоб застосувати всі зміни.",
+            "hint": "Під час останнього імпорту було збережено знімок стану для відкату. Скористайтеся цією кнопкою, щоб повернутися до цього стану.",
+            "confirm-message": "Це скасує зміни налаштувань, даних для входу та бібліотеки, внесені під час останнього імпорту. Цю дію не можна буде скасувати.",
+            "failed": "Не вдалося відкатити",
+            "running": "Відкочую зміни…"
         },
         "stage": {
             "credentials": "Вхід до крамниці",
             "globalSettings": "Глобальні налаштування",
             "perGameSettings": "Налаштування гри",
-            "categories": "Власні категорії"
+            "categories": "Власні категорії",
+            "playtime": "Час гри та історія ігор",
+            "libraryCache": "Установлені ігри та бібліотека",
+            "sideloadLibrary": "Ігри додані вручну",
+            "wineMetadata": "Версії Wine / Proton"
         },
         "step3": {
             "title": "Глобальні налаштування",
@@ -1811,7 +2029,10 @@
             "playtime_one": "Імпортувати час гри та історію грання ({{count}} гра)",
             "playtime_other": "Імпортувати час гри та історію грання ({{count}} ігор)",
             "playtimeHint": "Оновлює локальну історію ігор за допомогою даних у резервній копії; інші ігри не змінюються.",
-            "toggle": "Імпортувати глобальні налаштування"
+            "toggle": "Імпортувати глобальні налаштування",
+            "categories_other": "Імпортувати власні категорії ({{count}})",
+            "categoriesHint": "Замінює поточні власні категорії на категорії з резервної копії.",
+            "categories_one": "Імпортувати власні категорії ({{count}})"
         },
         "step4": {
             "none": "Жодна гра не відповідає вибраним фільтрам.",
@@ -1826,18 +2047,37 @@
             "title": "Вхід до крамниці",
             "found": "Знайдено в резервній копії",
             "hint": "Облікові дані імпортуються як є. Якщо термін дії токена закінчився, вам буде запропоновано ввійти знову, коли ви відкриєте крамницю наступного разу.",
-            "include": "Включати"
+            "include": "Включати",
+            "missing": "Немає в резервній копії"
         },
         "step6": {
             "prefixPath": "Префікс для Wine",
             "wine-downloadable": "Завантаження",
-            "wine-unavailable": "DLC недоступні"
+            "wine-unavailable": "DLC недоступні",
+            "prefixPathsHint": "Виберіть, що робити з кожним префіксом окремо; зазвичай найпростіше рішення — перемкнутися на типовий префікс.",
+            "installedOKHint": "Ці ігри були встановлені в попередній системі, а їхні теки все ще є на цьому комп’ютері — їх повторно додадуть без змін.",
+            "prefixPathsSummary_other": "Ігри без префіксів Wine ({{count}})",
+            "prefixPathsSummary_one": "Ігри без префіксів Wine ({{count}})",
+            "installPathsHint": "Тек встановлення, які використовували ці ігри, немає в цій системі. Завантажте повторно ті, які хочете повернути; ігри, біля яких не встановлено прапорець, залишаться у списку зі своїм початковим (недійсним) шляхом.",
+            "installPathsSummary_other": "Ігри без указаних шляхів встановлення ({{count}})",
+            "wineSummary_one": "Відсутні версії Wine / Proton ({{count}})",
+            "downloadMissing": "Повторно завантажити вибрані відсутні ігри після імпорту",
+            "wineSummary_other": "Відсутні версії Wine / Proton ({{count}})",
+            "allGood": "Усі шляхи встановлення та версії Wine присутні в цій системі.",
+            "installedOKSummary_other": "Знайдено ігор і готово до запуску ({{count}})",
+            "wineHint": "Ці версії були встановлені у початковій системі, але локально відсутні. Версії, доступні для завантаження, автоматично буде додано до черги.",
+            "installPathsSummary_one": "Ігри без указаних шляхів встановлення ({{count}})",
+            "installedOKSummary_one": "Знайдено ігор і готово до запуску ({{count}})",
+            "title": "Бібліотека та система"
         },
         "steps": {
             "credentials": "Вхід до крамниці",
             "done": "Готово",
             "global-settings": "Глобальні налаштування",
-            "per-game": "Налаштування гри"
+            "per-game": "Налаштування гри",
+            "library-system": "Бібліотека та система",
+            "summary": "Підсумок",
+            "pick-file": "Виберіть файл резервної копії"
         },
         "summaryValue": "Значення",
         "version": "Версія Heroic",
@@ -1851,7 +2091,70 @@
             "done": "Збережено до",
             "failed": "Не вдалося експортувати",
             "filename": "Назва файлу",
-            "hint": "Зберіть налаштування, облікові дані й бібліотеку Heroic в один ZIP-файл, який можна буде відновити пізніше або перенести на інший комп’ютер."
+            "hint": "Зберіть налаштування, облікові дані й бібліотеку Heroic в один ZIP-файл, який можна буде відновити пізніше або перенести на інший комп’ютер.",
+            "summary_other": "Включено {{count}} із {{total}}",
+            "run": "Експортувати",
+            "summary_one": "Включено {{count}} із {{total}}",
+            "output": "Тека результатів",
+            "title": "Експортувати Heroic",
+            "output-placeholder": "Виберіть теку...",
+            "running": "Експортування…",
+            "pickDir": "Виберіть, де зберегти резервну копію"
+        },
+        "step7": {
+            "applying": "Застосування резервної копії…",
+            "wine-busy-hint": "Зачекайте, поки завершиться встановлення Wine / Proton",
+            "queued_one": "До черги завантаження додано {{count}} ігру(-и).",
+            "rollback-hint": "Резервний знімок для відкату збережено. Пізніше ви зможете скасувати цей імпорт у розділі «Налаштування» > «Імпорт/експорт».",
+            "restart-body": "Деякі налаштування кешуються в пам’яті й набувають чинності лише після перезапуску.",
+            "restart-title": "Перезапустіть Heroic, щоб застосувати всі зміни",
+            "wine-progress-title": "Встановлення версії Wine / Proton ({{current}}/{{total}})",
+            "queued_other": "До черги завантаження додано {{count}} ігор.",
+            "success": "Застосовано резервну копію",
+            "failure": "Не вдалося завершити деякі кроки",
+            "restart-btn": "Перезапустити зараз",
+            "wine-progress-body": "Зачекайте — параметри «Перезавантажити» та «Закрити» недоступні, доки не завершиться встановлення всіх вибраних версій."
+        },
+        "invalid-backup": "Цей файл не є дійсною резервною копією Heroic.",
+        "step1": {
+            "hint": "Виберіть архів резервної копії Heroic (.zip), попередньо експортований із Heroic. Нижче наведено резервні копії з типової теки.",
+            "found": "Знайдено резервні копії в {{folder}}",
+            "none": "У цій теці не знайдено резервних копій Heroic. Ви все ще можете вибрати одну вручну.",
+            "title": "Виберіть файл резервної копії для імпорту",
+            "placeholder": "Файл резервної копії не вибрано"
+        },
+        "import": {
+            "hint": "Запустіть покроковий майстер, щоб переглянути та застосувати раніше експортовану резервну копію Heroic.",
+            "row": "Відновити з файлу резервної копії",
+            "open": "Відкрити майстер імпортування",
+            "title": "Імпортувати резервну копію Heroic"
+        },
+        "platform-limitations": {
+            "paths": "Шляхи встановлення з іншої операційної системи зазвичай недійсні, тому імпортовані ігри, можливо, доведеться перевстановити або виправити для них шляхи на наступних кроках.",
+            "works": "Входи до крамниць, ігрова бібліотека, записи, додані через сторонній встановлювач, і власні категорії працюють на будь-якій платформі.",
+            "settings": "У глобальних налаштуваннях можуть бути посилання на інструменти й теки, яких тут немає, — перевірте їх, перш ніж перезаписувати поточні налаштування.",
+            "title": "Імпортування між платформами має обмеження",
+            "wine": "Версії Wine/Proton, префікси та пов’язані налаштування застосовуються лише в Linux і macOS — у Windows вони пропускаються."
+        },
+        "summaryProperty": "Властивість",
+        "validating": "Перевірка…",
+        "wizard-title": "Імпортувати резервну копію Heroic",
+        "step2": {
+            "title": "Підсумок резервної копії"
+        },
+        "sideloaded": "Додано вручну",
+        "pick-backup": "Виберіть архів резервної копії Heroic",
+        "unsupported-format": "У цій резервній копії використовується новіший формат, ніж той, який підтримує ця збірка Heroic."
+    },
+    "uncategorized": "Без категорії",
+    "zoom": {
+        "collections": {
+            "back": "Назад",
+            "extrasGroup": "Додатково",
+            "extrasSummary_one": "{{count}} файлів · {{size}}",
+            "extrasSummary_other": "{{count}} файлів · {{size}}",
+            "gameGroup": "Назва гри",
+            "close": "Закрити"
         }
     }
 }
