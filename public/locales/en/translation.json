@@ -119,6 +119,7 @@
                 "running": "Steam is running. Close Steam and try again, or restart Steam once to let Heroic manage shortcuts while Steam is running.",
                 "running-gamemode": "A one-time Steam restart is required before Heroic can manage Steam shortcuts on this device. Restart Steam and try again."
             },
+            "steam-move-no-library": "Choose a Steam library folder to move the game to.",
             "steam-running": "Steam is running. Close Steam, then try again.",
             "title": "Error",
             "uncaught-exception": {

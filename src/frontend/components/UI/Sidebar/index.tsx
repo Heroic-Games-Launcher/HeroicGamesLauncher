@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 
 import CurrentDownload from './components/CurrentDownload'
 import SidebarLinks from './components/SidebarLinks'
@@ -9,6 +9,7 @@ import { DMQueueElement, DownloadManagerState } from 'common/types'
 
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
 import { useNavigate } from 'react-router-dom'
+import ContextProvider from 'frontend/state/ContextProvider'
 import { WebviewTag } from 'electron'
 
 const defaultWidth = 240
@@ -27,6 +28,13 @@ export default React.memo(function Sidebar() {
   const [dmState, setDmState] = useState<DownloadManagerState>('idle')
 
   const navigate = useNavigate()
+
+  // A Steam move reports progress but is not in the download queue; show it in
+  // the same spot when nothing is downloading.
+  const { libraryStatus } = useContext(ContextProvider)
+  const movingGame = libraryStatus.find(
+    (game) => game.status === 'moving' && game.runner === 'steam'
+  )
 
   useEffect(() => {
     window.api
@@ -158,6 +166,14 @@ export default React.memo(function Sidebar() {
             appName={currentDMElement.params.appName}
             runner={currentDMElement.params.runner}
             state={dmState}
+          />
+        )}
+        {!currentDMElement && movingGame?.runner && (
+          <CurrentDownload
+            key={`moving-${movingGame.appName}`}
+            appName={movingGame.appName}
+            runner={movingGame.runner}
+            moving
           />
         )}
       </div>

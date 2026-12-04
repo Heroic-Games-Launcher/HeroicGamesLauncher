@@ -29,6 +29,18 @@ export function isSteamRunningError(error: unknown): boolean {
   return text.includes('Steam is running')
 }
 
+/** Aurelia found a second install in the destination library. */
+export function isDuplicateInstallError(
+  error: unknown,
+  kind?: string
+): boolean {
+  // Typed since Aurelia v0.5.3.
+  if (kind === 'already_installed') return true
+  // Text fallback for older binaries.
+  const text = error instanceof Error ? error.message : String(error)
+  return text.includes('already installed in')
+}
+
 export function steamRunningMessage(): string {
   return t(
     'box.error.steam-running',

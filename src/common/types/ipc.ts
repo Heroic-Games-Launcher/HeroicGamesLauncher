@@ -30,6 +30,7 @@ import type {
   LaunchOption,
   LaunchParams,
   MoveGameArgs,
+  MoveGameOutcome,
   RecentGame,
   Release,
   Runner,
@@ -347,7 +348,7 @@ interface AsyncIPCFunctions {
     shoudlRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
-  moveInstall: (args: MoveGameArgs) => Promise<void>
+  moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
   importGame: (args: ImportGameArgs) => StatusPromise
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>

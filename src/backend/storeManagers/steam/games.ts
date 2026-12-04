@@ -11,9 +11,11 @@ import {
   ExecResult,
   InstallArgs,
   LaunchOption,
+  MoveUnify,
   Status,
   CloudSyncResult
 } from 'common/types'
+import { sendProgressUpdate } from 'backend/utils'
 import {
   logError,
   logInfo,
@@ -78,7 +80,8 @@ import type {
   AureliaCloudConflict,
   AureliaCloudSyncResponse,
   AureliaLaunchTarget,
-  AureliaLaunchTargetsResponse
+  AureliaLaunchTargetsResponse,
+  AureliaMoveResult
 } from './aurelia_types'
 import type {
   SteamCloudFile,
@@ -550,7 +553,8 @@ export default class SteamGame implements Game {
   private async runStreamingCommand(
     commandParts: string[],
     status: Status,
-    logType: 'install' | 'update' | 'repair'
+    logType: 'install' | 'update' | 'repair',
+    onResult?: (result: unknown) => void
   ): Promise<InstallResult> {
     const logWriter = await createGameLogWriter(this.id, 'steam', logType)
     const res = await libraryManagerMap['steam'].runRunnerCommand(
@@ -567,7 +571,7 @@ export default class SteamGame implements Game {
       return { status: 'abort' }
     }
     try {
-      parseAureliaJson(res)
+      onResult?.(parseAureliaJson(res))
     } catch (error) {
       // Paused or stopped, not failed.
       if (
@@ -583,7 +587,11 @@ export default class SteamGame implements Game {
           ? res.error
           : describeError(error)
       logError([`Failed to ${status} ${this.id}`, message], LogPrefix.Steam)
-      return { status: 'error', error: message }
+      return {
+        status: 'error',
+        error: message,
+        kind: error instanceof AureliaError ? error.kind : undefined
+      }
     }
     return { status: 'done' }
   }
@@ -1240,7 +1248,10 @@ export default class SteamGame implements Game {
     return true
   }
 
-  async moveInstall(newInstallPath: string): Promise<InstallResult> {
+  async moveInstall(
+    newInstallPath: string,
+    options?: { restartSteam?: boolean; unify?: MoveUnify }
+  ): Promise<InstallResult> {
     if (!isSteamSupported()) {
       return { status: 'error', error: STEAM_UNSUPPORTED }
     }
@@ -1251,15 +1262,57 @@ export default class SteamGame implements Game {
       LogPrefix.Steam
     )
 
+    // Aurelia moves between Steam libraries only.
+    if (!newInstallPath) {
+      return {
+        status: 'error',
+        error: t(
+          'box.error.steam-move-no-library',
+          'Choose a Steam library folder to move the game to.'
+        )
+      }
+    }
+
+    // Clear progress left from an earlier install, so the page shows
+    // "Preparing" until the copy reports its own.
+    sendProgressUpdate({
+      appName: this.id,
+      runner: 'steam',
+      status: 'moving',
+      progress: { eta: '' }
+    })
+
+    let warnings: string[] = []
+    // A duplicate install comes back as an error the caller turns into a question.
     const result = await this.runStreamingCommand(
-      ['move', this.id, newInstallPath],
+      [
+        'move',
+        this.id,
+        newInstallPath,
+        // Aurelia stops Steam and starts it again afterwards.
+        ...(options?.restartSteam ? ['--restart-steam'] : []),
+        // Which copy wins when the game is installed in both libraries.
+        ...(options?.unify ? [`--unify=${options.unify}`] : [])
+      ],
       'moving',
-      'update'
+      'update',
+      (moved) => {
+        warnings = (moved as AureliaMoveResult | null)?.warnings ?? []
+      }
     )
 
     if (result.status === 'done') {
       await libraryManagerMap['steam'].refresh()
       sendFrontendMessage('refreshLibrary', 'steam')
+      // E.g. a library that cannot hold symlinks keeps the Proton prefix elsewhere.
+      if (warnings.length) {
+        logWarning(
+          [`Moved ${this.id} with warnings:`, ...warnings],
+          LogPrefix.Steam
+        )
+        // Frontend shows them.
+        return { ...result, warnings }
+      }
     }
     if (result.status === 'error' && isSteamRunningError(result.error)) {
       return { status: 'error', error: steamRunningMessage() }

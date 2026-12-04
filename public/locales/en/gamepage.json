@@ -11,7 +11,18 @@
         "move": {
             "message": "This can take a long time, are you sure?",
             "path": "Choose where you want to move",
-            "steamMessage": "Steam's Storage Manager will open to move this game to another drive. Heroic refreshes when it's done.",
+            "steam-close": "Close Steam if it is running. It only starts again if it was running.",
+            "steam-confirm": "Move",
+            "steam-destination": "Destination",
+            "steam-duplicate": {
+                "keep-destination": "Keep destination copy",
+                "keep-source": "Keep current copy",
+                "message": "{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.",
+                "title": "Game already installed"
+            },
+            "steam-no-destination": "There is no other Steam library folder to move this game to. Add a drive in Steam first.",
+            "steam-source": "Current location",
+            "steam-warning": "Be aware that this can take a long time. Steam must be closed during the move.",
             "title": "Move Game Installation"
         },
         "no": "NO",
@@ -424,7 +435,8 @@
         "installing": "Installing",
         "launching": "Launching",
         "moving": "Moving Installation, please wait",
-        "moving-files": "Moving file '{{file}}': {{percent}}%",
+        "moving-preparing": "Preparing",
+        "moving-short": "Moving",
         "notinstalled": "This game is not installed",
         "notSupported": "Not supported",
         "notSupportedGame": "Not Supported",
