@@ -38,7 +38,7 @@ function stripDeletedSuffix(path: string): string {
  * Reads the process table from /proc. Only own processes are readable, which
  * is enough: the game runs as the same user as Heroic.
  */
-function readNativeProcesses(procRoot = '/proc'): NativeProcess[] {
+export function readNativeProcesses(procRoot = '/proc'): NativeProcess[] {
   const processes: NativeProcess[] = []
 
   let entries: string[]

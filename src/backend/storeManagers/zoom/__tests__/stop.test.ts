@@ -17,6 +17,7 @@ jest.mock('node:fs', (): typeof import('node:fs') => ({
 
 import {
   findNativeGamePids,
+  readNativeProcesses,
   stoppedGameStatus,
   stopNeedsWineShutdown,
   stopNativeGame,
@@ -157,6 +158,14 @@ describePosix('findNativeGamePids', () => {
     ]
 
     expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([])
+  })
+
+  it('returns no processes when proc cannot be read', () => {
+    readdirSyncMock.mockImplementationOnce(() => {
+      throw new Error('denied')
+    })
+
+    expect(readNativeProcesses('/proc')).toEqual([])
   })
 
   it('ignores processes outside the install path', () => {
