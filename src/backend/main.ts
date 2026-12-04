@@ -37,6 +37,7 @@ import 'source-map-support/register'
 import Backend from 'i18next-fs-backend/cjs'
 import i18next from 'i18next'
 import { join } from 'path'
+import sanitizeHtml from 'sanitize-html'
 import { DXVK, Winetricks } from './tools'
 import { GameConfig } from './game_config'
 import { GlobalConfig } from './config'
@@ -847,7 +848,16 @@ addHandler('getExtraInfo', async (event, appName, runner, lang) => {
   ) {
     return null
   }
-  return libraryManagerMap[runner].getGame(appName).getExtraInfo(lang)
+  const info = await libraryManagerMap[runner]
+    .getGame(appName)
+    .getExtraInfo(lang)
+  // Sanitize here: sanitize-html needs Node
+  if (info?.changelog) {
+    info.changelog = sanitizeHtml(info.changelog, {
+      disallowedTagsMode: 'discard'
+    })
+  }
+  return info
 })
 
 addHandler('getGameSettings', async (event, appName, runner) => {

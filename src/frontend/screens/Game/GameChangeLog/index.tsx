@@ -1,6 +1,5 @@
 import { useMemo } from 'react'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
-import sanitizeHtml from 'sanitize-html'
 import { useTranslation } from 'react-i18next'
 
 interface GameChangeLogProps {
@@ -15,12 +14,8 @@ export default function GameChangeLog({
   backdropClick
 }: GameChangeLogProps) {
   const { t } = useTranslation('gamepage')
-  const santiziedChangeLog = useMemo(() => {
-    const sanitized = sanitizeHtml(changelog, {
-      disallowedTagsMode: 'discard'
-    })
-    return { __html: sanitized }
-  }, [changelog])
+  // Backend already sanitized the changelog
+  const changeLogHtml = useMemo(() => ({ __html: changelog }), [changelog])
 
   return (
     <Modal showCloseButton onClose={backdropClick}>
@@ -31,7 +26,7 @@ export default function GameChangeLog({
       </ModalHeader>
       <ModalContent className="changelogModalContent">
         <div
-          dangerouslySetInnerHTML={santiziedChangeLog}
+          dangerouslySetInnerHTML={changeLogHtml}
           className={'gameChangeLog'}
         />
       </ModalContent>

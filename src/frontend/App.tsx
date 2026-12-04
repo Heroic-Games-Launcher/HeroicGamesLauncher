@@ -149,6 +149,8 @@ const router = createHashRouter([
   {
     path: '/',
     element: <Root />,
+    // Lazy routes render nothing while loading
+    HydrateFallback: () => null,
     errorElement: <AppErrorBoundary />,
     children: [
       {
