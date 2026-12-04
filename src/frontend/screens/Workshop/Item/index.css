@@ -51,6 +51,12 @@
   color: var(--accent);
 }
 
+.workshopItem__hint {
+  margin: var(--space-xs-fixed) 0 0;
+  color: var(--hero-ink-muted, var(--text-secondary));
+  font-size: var(--text-xs);
+}
+
 .workshopItem__notice {
   margin: var(--space-sm-fixed) 0 0;
   color: var(--status-danger, #e05252);

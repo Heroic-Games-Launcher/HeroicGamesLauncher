@@ -306,15 +306,15 @@ interface AsyncIPCFunctions {
   postSteamWorkshopComment: (
     id: string,
     text: string
-  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  ) => Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }>
   voteSteamWorkshopItem: (
     id: string,
     up: boolean
-  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  ) => Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }>
   setSteamWorkshopFavorite: (
     id: string,
     favorite: boolean
-  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  ) => Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }>
   runSteamWorkshopAction: (
     appId: string,
     itemId: string,

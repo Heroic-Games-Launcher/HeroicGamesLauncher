@@ -1,5 +1,9 @@
 import { runAurelia } from '../aurelia'
-import { browseWorkshop, runWorkshopAction } from '../workshop'
+import {
+  browseWorkshop,
+  runWorkshopAction,
+  voteWorkshopItem
+} from '../workshop'
 
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 const mockPost = jest.fn<Promise<unknown>, unknown[]>()
@@ -185,5 +189,17 @@ describe('runWorkshopAction', () => {
       status: 'error',
       error: 'Error: not logged in'
     })
+  })
+})
+
+describe('voteWorkshopItem', () => {
+  it('flags Steam refusals', async () => {
+    aurelia.mockRejectedValueOnce(
+      new Error('Remote returned an error code: AccessDenied')
+    )
+    await expect(voteWorkshopItem('7', true)).resolves.toEqual(
+      expect.objectContaining({ status: 'error', denied: true })
+    )
+    expect(aurelia).toHaveBeenCalledWith(['workshop', 'rate', '7', 'up'])
   })
 })

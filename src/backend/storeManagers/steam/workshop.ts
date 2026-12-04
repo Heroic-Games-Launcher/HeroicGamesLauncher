@@ -345,16 +345,16 @@ export async function getWorkshopComments(
 async function workshopCall(
   label: string,
   args: string[]
-): Promise<{ status: 'done' | 'error'; error?: string }> {
+): Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }> {
   try {
     await runAurelia(args)
     return { status: 'done' }
   } catch (error) {
-    logError(
-      [`Workshop ${label} failed`, describeError(error)],
-      LogPrefix.Steam
-    )
-    return { status: 'error', error: describeError(error) }
+    const message = describeError(error)
+    logError([`Workshop ${label} failed`, message], LogPrefix.Steam)
+    // e.g. Family Sharing can't rate
+    const denied = /AccessDenied/i.test(message)
+    return { status: 'error', error: message, denied }
   }
 }
 

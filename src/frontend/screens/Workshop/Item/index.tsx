@@ -100,6 +100,32 @@ function WorkshopItemPage() {
 
   const { status, busy, runAction } = useWorkshopStatus(appName)
 
+  // Steam lets only owners rate
+  const [familyShared, setFamilyShared] = useState(false)
+  useEffect(() => {
+    void window.api
+      .getGameInfo(appName, 'steam')
+      .then((info) => setFamilyShared(!!info?.isFamilyShare))
+      .catch(() => setFamilyShared(false))
+  }, [appName])
+
+  const deniedMessage = (action: 'vote' | 'favorite' | 'comment') => {
+    switch (action) {
+      case 'vote':
+        return t(
+          'workshop.item.deniedVote',
+          'Steam only lets owners of the game rate Workshop items.'
+        )
+      case 'comment':
+        return t(
+          'workshop.item.deniedComment',
+          'Steam did not allow this comment. Your account may not be allowed to comment on this item.'
+        )
+      default:
+        return t('workshop.item.denied', 'Steam did not allow this action.')
+    }
+  }
+
   useEffect(() => {
     let cancelled = false
     window.api
@@ -199,7 +225,7 @@ function WorkshopItemPage() {
     setPending(null)
     if (result.status === 'error') {
       setVote(previous)
-      setNotice(result.error ?? '')
+      setNotice(result.denied ? deniedMessage('vote') : (result.error ?? ''))
     }
   }
 
@@ -212,7 +238,9 @@ function WorkshopItemPage() {
     setPending(null)
     if (result.status === 'error') {
       setFavorited(!next)
-      setNotice(result.error ?? '')
+      setNotice(
+        result.denied ? deniedMessage('favorite') : (result.error ?? '')
+      )
     }
   }
 
@@ -239,7 +267,7 @@ function WorkshopItemPage() {
     const result = await window.api.postSteamWorkshopComment(itemId, text)
     setPosting(false)
     if (result.status === 'error') {
-      setNotice(result.error ?? '')
+      setNotice(result.denied ? deniedMessage('comment') : (result.error ?? ''))
       return
     }
     setDraft('')
@@ -370,6 +398,11 @@ function WorkshopItemPage() {
     </Button>
   )
 
+  const familyShareHint = t(
+    'workshop.item.familyShareVote',
+    'Family Sharing copies cannot rate Workshop items'
+  )
+
   const background = images[0]?.src
   const downloads = item.downloads ?? item.subscriptions
 
@@ -490,8 +523,12 @@ function WorkshopItemPage() {
                   variant="ghost"
                   aria-pressed={vote === 'up'}
                   className={vote === 'up' ? 'workshopItem__voted' : ''}
-                  disabled={pending !== null}
-                  title={t('workshop.item.voteUp', 'Rate up')}
+                  disabled={pending !== null || familyShared}
+                  title={
+                    familyShared
+                      ? familyShareHint
+                      : t('workshop.item.voteUp', 'Rate up')
+                  }
                   aria-label={t('workshop.item.voteUp', 'Rate up')}
                   onClick={() => void handleVote(true)}
                   icon={
@@ -506,8 +543,12 @@ function WorkshopItemPage() {
                   variant="ghost"
                   aria-pressed={vote === 'down'}
                   className={vote === 'down' ? 'workshopItem__voted' : ''}
-                  disabled={pending !== null}
-                  title={t('workshop.item.voteDown', 'Rate down')}
+                  disabled={pending !== null || familyShared}
+                  title={
+                    familyShared
+                      ? familyShareHint
+                      : t('workshop.item.voteDown', 'Rate down')
+                  }
                   aria-label={t('workshop.item.voteDown', 'Rate down')}
                   onClick={() => void handleVote(false)}
                   icon={
@@ -550,6 +591,9 @@ function WorkshopItemPage() {
                 />
               </div>
 
+              {familyShared && (
+                <p className="workshopItem__hint">{familyShareHint}</p>
+              )}
               {notice && <p className="workshopItem__notice">{notice}</p>}
             </div>
 

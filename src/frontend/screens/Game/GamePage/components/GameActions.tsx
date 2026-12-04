@@ -18,8 +18,9 @@ function hasWorkshop(appId: string): Promise<boolean> {
   let probe = workshopProbe.get(appId)
   if (!probe) {
     probe = window.api
-      .browseSteamWorkshop(appId, { sort: 'trend', count: 1, cursor: '*' })
-      .then((page) => page.total > 0)
+      .browseSteamWorkshop(appId, { sort: 'trend', count: 10, cursor: '*' })
+      // Total counts hidden files too
+      .then((page) => page.items.length > 0)
       .catch(() => {
         // Retry later, e.g. after login
         workshopProbe.delete(appId)
