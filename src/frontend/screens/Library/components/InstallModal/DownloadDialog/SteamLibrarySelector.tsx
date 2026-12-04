@@ -30,20 +30,36 @@ export default function SteamLibrarySelector({
 
   if (!libraries.length) {
     return (
-      <SelectField
-        label={label}
-        htmlId="steamLibrarySelector"
-        value=""
-        disabled
-        onChange={() => undefined}
-      >
-        <MenuItem value="">
+      <div className="InstallModal__steamLibraryNotice">
+        <span>
           {t(
             'install.steam-no-libraries',
             'No Steam library folders found — add a drive in Steam first.'
           )}
-        </MenuItem>
-      </SelectField>
+        </span>
+      </div>
+    )
+  }
+
+  if (libraries.length === 1) {
+    const library = libraries[0]
+    return (
+      <div className="InstallModal__steamLibraryNotice">
+        <span>
+          {t(
+            'install.steam-single-library',
+            'This game will be installed on your Steam library'
+          )}
+        </span>
+        <span className="smallInputInfo">
+          {library.free_bytes !== null
+            ? `${library.path} (${size(library.free_bytes)} ${t(
+                'install.free',
+                'free'
+              )})`
+            : library.path}
+        </span>
+      </div>
     )
   }
 
@@ -58,7 +74,6 @@ export default function SteamLibrarySelector({
       label={label}
       htmlId="steamLibrarySelector"
       value={value}
-      disabled={libraries.length <= 1}
       onChange={(e) => onChange(e.target.value)}
     >
       {libraries.map((lib) => (

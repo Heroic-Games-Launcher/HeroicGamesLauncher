@@ -31,12 +31,12 @@ export interface SteamPendingDlcChange {
 /** An installed build plus how Steam runs alongside it. */
 export interface SteamLaunchTarget {
   id: string
-  platform: 'linux' | 'windows'
+  platform: 'linux' | 'macos' | 'windows'
   // Only set for Windows builds
-  steamMode: 'runtime' | 'host' | 'none' | null
+  steamMode: 'wine' | 'host' | 'none' | null
   available: boolean
-  // What must be installed first
-  missing: 'build' | 'steam-runtime' | 'host-steam' | null
+  // What must be installed or signed in first
+  missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
   // What Aurelia picks without a choice
   isDefault: boolean
 }
@@ -52,6 +52,31 @@ export interface SteamLaunchTargets {
 export interface SteamInstallLibrary {
   path: string
   free_bytes: number | null
+}
+
+/** Best-effort DRM information for an installed Steam game. */
+export interface SteamDrmInfo {
+  /** Third-party DRM declared on the Steam store, e.g. Denuvo. */
+  notice?: string
+  /** SteamStub wrapper found on the launch executable. */
+  steamDrm: boolean
+  /** Steamworks API DLLs present. Not DRM by itself. */
+  steamworks: boolean
+  /** The installed executable was read successfully. */
+  scanned: boolean
+  /** The store notice was checked (Aurelia returns the field). */
+  storeChecked: boolean
+}
+
+/** The in-Wine Windows Steam runtime used for Steam-DRM Windows games. */
+export interface SteamWindowsRuntimeStatus {
+  installed: boolean
+  loggedIn: boolean
+  savedLogin: boolean
+  running: boolean
+  supported: boolean
+  runnerConfigured: boolean
+  runnerPath?: string
 }
 
 export interface SteamInstallLanguages {

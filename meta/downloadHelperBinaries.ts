@@ -32,7 +32,7 @@ const RELEASE_TAGS = {
   gogdl: 'v1.4.1',
   nile: 'v1.2.0',
   comet: 'v0.4.1',
-  aurelia: 'v0.4.1',
+  aurelia: 'v0.5.1',
   'epic-integration': 'v0.4',
   // butler is distributed via itch.io's broth channel system rather than
   // GitHub releases; "LATEST" resolves the channel's newest version at
@@ -323,10 +323,12 @@ async function downloadAurelia() {
     {
       x64: {
         linux: 'aurelia_linux_x86_64',
+        darwin: 'aurelia_macos_x86_64',
         win32: 'aurelia_windows_x86_64.exe'
       },
       arm64: {
         linux: 'aurelia_linux_arm64',
+        darwin: 'aurelia_macos_arm64',
         win32: 'aurelia_windows_arm64.exe'
       }
     }

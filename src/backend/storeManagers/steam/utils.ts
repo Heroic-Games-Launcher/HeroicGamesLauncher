@@ -1,6 +1,8 @@
-import { sep } from 'path'
+import { join, sep } from 'path'
+import { existsSync } from 'graceful-fs'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { isFlatpak, isMac, isWindows } from 'backend/constants/environment'
+import { getAureliaBin } from 'backend/utils'
 import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
 import type { AureliaLibraryGame } from './aurelia_types'
@@ -12,9 +14,14 @@ import { AureliaError } from './aurelia'
 /** Returned by every unsupported command. */
 export const STEAM_UNSUPPORTED = 'Steam support is not available'
 
-// No macOS binaries, Flatpak unsupported
+function hasAureliaBinary(): boolean {
+  const { dir, bin } = getAureliaBin()
+  return existsSync(dir ? join(dir, bin) : bin)
+}
+
+// macOS needs the Aurelia binary; Flatpak is unsupported.
 export function isSteamSupported(): boolean {
-  return !isMac && !isFlatpak
+  return !isFlatpak && (!isMac || hasAureliaBinary())
 }
 
 export function describeError(error: unknown): string {

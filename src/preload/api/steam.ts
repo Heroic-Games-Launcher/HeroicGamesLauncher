@@ -1,6 +1,7 @@
 import { makeHandlerInvoker, makeListenerCaller, frontendListenerSlot } from '../ipc'
 
 export const getSteamUserInfo = makeHandlerInvoker('getSteamUserInfo')
+export const isSteamSupported = makeHandlerInvoker('isSteamSupported')
 export const getSteamDlcInfo = makeHandlerInvoker('getSteamDlcInfo')
 export const getSteamInstallLibraries = makeHandlerInvoker('getSteamInstallLibraries')
 export const getSteamDownloadLimit = makeHandlerInvoker('getSteamDownloadLimit')
@@ -15,7 +16,9 @@ export const setSteamLinuxRuntime = makeHandlerInvoker('setSteamLinuxRuntime')
 export const getSteamLaunchTargets = makeHandlerInvoker('getSteamLaunchTargets')
 export const setSteamLaunchTarget = makeHandlerInvoker('setSteamLaunchTarget')
 export const applySteamLaunchTarget = makeHandlerInvoker('applySteamLaunchTarget')
+export const getSteamRuntimeStatus = makeHandlerInvoker('getSteamRuntimeStatus')
 export const installSteamWineRuntime = makeHandlerInvoker('installSteamWineRuntime')
+export const loginSteamWineRuntime = makeHandlerInvoker('loginSteamWineRuntime')
 export const loginSteam = makeHandlerInvoker('loginSteam')
 export const loginSteamQr = makeHandlerInvoker('loginSteamQr')
 export const cancelSteamQrLogin = makeListenerCaller('cancelSteamQrLogin')

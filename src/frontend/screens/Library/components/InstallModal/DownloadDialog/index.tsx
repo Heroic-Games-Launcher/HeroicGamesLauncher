@@ -168,9 +168,9 @@ export default function DownloadDialog({
     (game: GameStatus) => game.appName === appName
   )[0]
 
-  const [steamLibraries, setSteamLibraries] = useState<SteamInstallLibrary[]>(
-    []
-  )
+  const [steamLibraries, setSteamLibraries] = useState<
+    SteamInstallLibrary[] | null
+  >(null)
 
   const [dlcsToInstall, setDlcsToInstall] = useState<string[]>([])
   const [sdls, setSdls] = useState<SelectiveDownload[]>([])
@@ -568,21 +568,28 @@ export default function DownloadDialog({
   useEffect(() => {
     if (!isSteam) return
     let cancelled = false
-    void window.api.getSteamInstallLibraries().then((libraries) => {
-      if (cancelled) return
-      setSteamLibraries(libraries)
-      if (!libraries.length) return
-      const configuredPath =
-        gameInstallInfo &&
-        'game' in gameInstallInfo &&
-        'path' in gameInstallInfo.game
-          ? gameInstallInfo.game.path
-          : ''
-      const preselected =
-        libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
-        libraries[0].path
-      setInstallPath(preselected)
-    })
+    void window.api
+      .getSteamInstallLibraries()
+      .then((libraries) => {
+        if (cancelled) return
+        setSteamLibraries(libraries)
+        if (!libraries.length) return
+        const configuredPath =
+          gameInstallInfo &&
+          'game' in gameInstallInfo &&
+          'path' in gameInstallInfo.game
+            ? gameInstallInfo.game.path
+            : ''
+        const preselected =
+          libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
+          libraries[0].path
+        setInstallPath(preselected)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        window.api.logError(`Could not load Steam libraries: ${error}`)
+        setSteamLibraries([])
+      })
     return () => {
       cancelled = true
     }
@@ -816,19 +823,25 @@ export default function DownloadDialog({
           'Select at least one game file to continue.'
         )
       : ''
+  const steamLibrariesReady = !isSteam || !!steamLibraries?.length
   const showInstallSpinner =
-    gettingInstallInfo || (!isZoom && !diskSize) || (isZoom && !zoomFilesLoaded)
+    gettingInstallInfo ||
+    (!isZoom && !diskSize) ||
+    (isZoom && !zoomFilesLoaded) ||
+    (isSteam && steamLibraries === null)
   const readyToInstall = isZoom
     ? !!installPath &&
       !gettingInstallInfo &&
       validFlatpakPath &&
       zoomSelectionReady &&
-      wineSelectionValid
+      wineSelectionValid &&
+      steamLibrariesReady
     : installPath &&
       !!diskSize &&
       !gettingInstallInfo &&
       validFlatpakPath &&
-      wineSelectionValid
+      wineSelectionValid &&
+      steamLibrariesReady
 
   const hasDlcs = DLCList.length > 0
   const hasWine = Boolean(wineSelector)
@@ -933,11 +946,13 @@ export default function DownloadDialog({
       )}
 
       {isSteam ? (
-        <SteamLibrarySelector
-          libraries={steamLibraries}
-          selectedPath={installPath}
-          onChange={setInstallPath}
-        />
+        steamLibraries && (
+          <SteamLibrarySelector
+            libraries={steamLibraries}
+            selectedPath={installPath}
+            onChange={setInstallPath}
+          />
+        )
       ) : (
         <PathSelectionBox
           type="directory"

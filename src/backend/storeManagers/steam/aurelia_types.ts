@@ -26,7 +26,7 @@ export interface AureliaInstallListEntry {
   total_bytes?: number
   percent?: number
   status?: string
-  /** Backlog only: `windows` or `linux`. */
+  /** Backlog only: `windows`, `linux` or `macos`. */
   platform?: string
   /** Backlog only: library root. */
   library?: string
@@ -101,6 +101,7 @@ export interface AureliaInfoResponse {
     tags?: string[]
     metacritic?: number | null
     website?: string | null
+    drm_notice?: string | null
     requirements?: {
       minimum?: string[]
       recommended?: string[]
@@ -141,7 +142,22 @@ export interface AureliaLibrariesResponse {
   libraries: Array<{ path: string; free_bytes: number | null }>
 }
 
-interface AureliaLaunchOption {
+/** Result of `aurelia steam-wine status --json`. */
+export interface AureliaSteamRuntimeStatus {
+  root_dir: string
+  wine_prefix: string
+  layout_kind: string
+  steam_exe: string | null
+  steam_exe_present: boolean
+  logged_in: boolean
+  saved_login?: boolean
+  running: boolean
+  steam_wine_runner: string | null
+  steam_wine_runner_configured: boolean
+  supported: boolean
+}
+
+export interface AureliaLaunchOption {
   id: string | number
   description?: string
   executable?: string
@@ -198,12 +214,12 @@ export interface AureliaCapabilitiesResponse {
 /** One entry from `aurelia launch-targets <id> --json`. */
 export interface AureliaLaunchTarget {
   id: string
-  platform: 'linux' | 'windows'
-  steam_mode: 'runtime' | 'host' | 'none' | null
+  platform: 'linux' | 'macos' | 'windows'
+  steam_mode: 'wine' | 'host' | 'none' | null
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean
-  missing: 'build' | 'steam-runtime' | 'host-steam' | null
+  missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
   default: boolean
 }
 

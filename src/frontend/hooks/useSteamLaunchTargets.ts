@@ -101,6 +101,7 @@ export function useSteamLaunchTargets(
 /** Platform encoded in a target id. */
 function targetIdPlatform(targetId: string): string | undefined {
   if (targetId.startsWith('linux')) return 'linux'
+  if (targetId.startsWith('macos')) return 'macos'
   if (targetId.startsWith('windows')) return 'windows'
   return undefined
 }
