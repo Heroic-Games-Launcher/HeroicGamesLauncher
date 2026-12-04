@@ -28,7 +28,7 @@ import 'frontend/screens/Discounts/index.scss'
 import 'frontend/screens/Discounts/components/DiscountFilters/index.scss'
 import './index.scss'
 
-type WorkshopTab = 'browse' | 'installed'
+type WorkshopTab = 'browse' | 'installed' | 'favourites'
 
 const DEFAULT_PAGE_SIZE = 50
 const SEARCH_DEBOUNCE_MS = 400
@@ -85,8 +85,9 @@ export default function Workshop() {
   const [error, setError] = useState<string | null>(null)
 
   const { status, busy, refreshStatus, runAction } = useWorkshopStatus(appName)
-  const [installedItems, setInstalledItems] = useState<SteamWorkshopItem[]>([])
-  const [installedLoading, setInstalledLoading] = useState(false)
+  // Installed or favourites list
+  const [listItems, setListItems] = useState<SteamWorkshopItem[]>([])
+  const [listLoading, setListLoading] = useState(false)
   const [actionError, setActionError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -180,29 +181,33 @@ export default function Workshop() {
     }
   }, [tab, appName, search, sortBy, pageSize, cursor, page, t])
 
-  // Installed tab
-  const loadInstalled = useCallback(async () => {
-    setInstalledLoading(true)
+  // Installed and favourites tabs
+  const loadList = useCallback(async () => {
+    if (tab === 'browse') return
+    setListLoading(true)
     try {
-      const rows = await refreshStatus()
-      const ids = rows
-        .filter((row) => row.installed || row.subscribed)
-        .map((row) => row.id)
-      const details = await window.api.getSteamWorkshopDetails(ids)
-      setInstalledItems(details.items)
+      if (tab === 'favourites') {
+        setListItems(await window.api.getSteamWorkshopFavorites(appName))
+      } else {
+        const rows = await refreshStatus()
+        const ids = rows
+          .filter((row) => row.installed || row.subscribed)
+          .map((row) => row.id)
+        const details = await window.api.getSteamWorkshopDetails(ids)
+        setListItems(details.items)
+      }
     } catch (err) {
-      window.api.logError(`Workshop details failed: ${String(err)}`)
-      setInstalledItems([])
+      window.api.logError(`Workshop ${tab} failed: ${String(err)}`)
+      setListItems([])
     } finally {
-      setInstalledLoading(false)
+      setListLoading(false)
     }
-  }, [refreshStatus])
+  }, [tab, appName, refreshStatus])
 
   useEffect(() => {
-    if (tab === 'installed') {
-      void loadInstalled()
-    }
-  }, [tab, loadInstalled])
+    setListItems([])
+    void loadList()
+  }, [loadList])
 
   const handleAction = async (
     item: SteamWorkshopItem,
@@ -218,28 +223,28 @@ export default function Workshop() {
         })
       )
     }
-    if (tab === 'installed') await loadInstalled()
+    if (tab === 'installed') await loadList()
   }
 
-  const installedFiltered = useMemo(() => {
+  const listFiltered = useMemo(() => {
     const query = searchInput.trim().toLowerCase()
-    return installedItems.filter((item) => {
+    return listItems.filter((item) => {
       if (query && !item.title.toLowerCase().includes(query)) return false
       if (updatesOnly && !status.get(item.id)?.updateAvailable) return false
       if (!showMature && item.mature) return false
       return true
     })
-  }, [installedItems, searchInput, updatesOnly, showMature, status])
+  }, [listItems, searchInput, updatesOnly, showMature, status])
 
   const isBrowse = tab === 'browse'
   const shown = isBrowse
     ? items.filter((item) => showMature || !item.mature)
-    : installedFiltered.slice((page - 1) * pageSize, page * pageSize)
+    : listFiltered.slice((page - 1) * pageSize, page * pageSize)
   // Only reached pages are jumpable
   const totalPages = isBrowse
     ? Math.min(cursors.length, Math.max(1, Math.ceil(total / pageSize)))
-    : Math.max(1, Math.ceil(installedFiltered.length / pageSize))
-  const isLoading = isBrowse ? loading : installedLoading
+    : Math.max(1, Math.ceil(listFiltered.length / pageSize))
+  const isLoading = isBrowse ? loading : listLoading
   const updateCount = [...status.values()].filter(
     (row) => row.updateAvailable
   ).length
@@ -314,6 +319,10 @@ export default function Workshop() {
                       n: updateCount
                     })
                   : t('workshop.tabs.installed', 'Installed')
+            },
+            {
+              value: 'favourites',
+              label: t('workshop.tabs.favourites', 'Favourites')
             }
           ]}
         />
@@ -418,10 +427,15 @@ export default function Workshop() {
             <p className="discountsScreen__message">
               {isBrowse
                 ? t('workshop.empty', 'No Workshop items found.')
-                : t(
-                    'workshop.emptyInstalled',
-                    'No installed or subscribed Workshop items.'
-                  )}
+                : tab === 'favourites'
+                  ? t(
+                      'workshop.emptyFavourites',
+                      'No favourites yet. Use the heart on an item page to add one.'
+                    )
+                  : t(
+                      'workshop.emptyInstalled',
+                      'No installed or subscribed Workshop items.'
+                    )}
             </p>
           ) : (
             <>

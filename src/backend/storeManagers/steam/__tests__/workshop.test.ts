@@ -1,6 +1,7 @@
 import { runAurelia } from '../aurelia'
 import {
   browseWorkshop,
+  getWorkshopFavorites,
   getWorkshopUserFiles,
   runWorkshopAction,
   voteWorkshopItem
@@ -273,5 +274,24 @@ describe('getWorkshopUserFiles', () => {
       getWorkshopUserFiles('../../etc', '1942280', 1, 30)
     ).rejects.toThrow('Invalid Steam profile')
     expect(aurelia).not.toHaveBeenCalled()
+  })
+})
+
+describe('getWorkshopFavorites', () => {
+  it('lists favourites for one game', async () => {
+    aurelia.mockResolvedValueOnce([
+      {
+        id: 3358859974,
+        app_id: 1942280,
+        title: 'DmgMeter',
+        kind: 'Item',
+        preview_url: 'https://img/1.jpg'
+      }
+    ])
+
+    const items = await getWorkshopFavorites('1942280')
+
+    expect(aurelia).toHaveBeenCalledWith(['workshop', 'favorites', '1942280'])
+    expect(items).toMatchObject([{ id: '3358859974', title: 'DmgMeter' }])
   })
 })

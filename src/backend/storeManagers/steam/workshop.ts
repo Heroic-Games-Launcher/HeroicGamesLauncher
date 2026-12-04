@@ -320,6 +320,19 @@ async function fetchProfile(
   }
 }
 
+/** Our favourites for a game. */
+export async function getWorkshopFavorites(
+  appId: string
+): Promise<SteamWorkshopItem[]> {
+  if (!NUMERIC_ID.test(appId)) throw new Error(`Invalid app id ${appId}`)
+  const items = await runAurelia<AureliaWorkshopItem[]>([
+    'workshop',
+    'favorites',
+    appId
+  ])
+  return toWorkshopItems(items ?? [])
+}
+
 /** One author's Workshop items for a game. */
 export async function getWorkshopUserFiles(
   profile: string,

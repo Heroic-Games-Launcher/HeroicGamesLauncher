@@ -2031,8 +2031,11 @@
         "downloads_one": "{{count}} download",
         "downloads_other": "{{count}} downloads",
         "empty": "No Workshop items found.",
+        "emptyFavourites": "No favourites yet. Use the heart on an item page to add one.",
         "emptyInstalled": "No installed or subscribed Workshop items.",
         "error": "Could not load the Workshop. Make sure you are logged in to Steam.",
+        "favourites_one": "{{count}} favourite",
+        "favourites_other": "{{count}} favourites",
         "filters": {
             "updatesOnly": "Updates only"
         },
@@ -2079,7 +2082,6 @@
             "voteUp": "Rate up"
         },
         "loading": "Loading Workshop items...",
-        "manage": "Manage ({{title}})",
         "openItem": "Open {{title}}",
         "search": "Search the Workshop",
         "sort": {
@@ -2092,6 +2094,7 @@
         },
         "tabs": {
             "browse": "Browse",
+            "favourites": "Favourites",
             "installed": "Installed",
             "installedUpdates": "Installed ({{n}})",
             "label": "Workshop view"

@@ -79,6 +79,7 @@ import type {
   SteamWorkshopAction,
   SteamWorkshopChange,
   SteamWorkshopCommentPage,
+  SteamWorkshopItem,
   SteamWorkshopItemPage,
   SteamWorkshopPage,
   SteamWorkshopProgress,
@@ -294,6 +295,7 @@ interface AsyncIPCFunctions {
   getSteamWorkshopStatus: (appId: string) => Promise<SteamWorkshopStatusEntry[]>
   getSteamWorkshopDetails: (ids: string[]) => Promise<SteamWorkshopPage>
   getSteamWorkshopItemPage: (id: string) => Promise<SteamWorkshopItemPage>
+  getSteamWorkshopFavorites: (appId: string) => Promise<SteamWorkshopItem[]>
   getSteamWorkshopUserFiles: (
     profile: string,
     appId: string,

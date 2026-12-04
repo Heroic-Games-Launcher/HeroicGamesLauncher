@@ -6,7 +6,7 @@ import {
   Clock,
   Download,
   ExternalLink,
-  MoreVertical,
+  Heart,
   RefreshCw,
   Trash2,
   X
@@ -15,8 +15,7 @@ import {
   Badge,
   CachedImage,
   GameActionButton,
-  Icon,
-  SvgButton
+  Icon
 } from 'frontend/components/UI'
 import ContextMenu, {
   type Item
@@ -232,46 +231,40 @@ const WorkshopCard = ({
             />
           </button>
 
-          {item.rating !== undefined && (
-            <span
-              className="discountCard__score workshopCard__score"
-              aria-label={t(
-                'discounts.aria.rating',
-                'Rating {{rating}} out of 10',
-                { rating: item.rating.toFixed(1) }
-              )}
-              title={t('workshop.votes', '{{count}} votes', {
-                count: item.votes ?? 0
-              })}
-            >
-              <span className="discountCard__scoreStar" aria-hidden="true">
-                ★
+          <div className="workshopCard__scores">
+            {item.rating !== undefined && (
+              <span
+                className="discountCard__score workshopCard__score"
+                aria-label={t(
+                  'discounts.aria.rating',
+                  'Rating {{rating}} out of 10',
+                  { rating: item.rating.toFixed(1) }
+                )}
+                title={t('workshop.votes', '{{count}} votes', {
+                  count: item.votes ?? 0
+                })}
+              >
+                <span className="discountCard__scoreStar" aria-hidden="true">
+                  ★
+                </span>
+                {item.rating.toFixed(1)}
               </span>
-              {item.rating.toFixed(1)}
-            </span>
-          )}
+            )}
+            {!!item.favorited && (
+              <span
+                className="discountCard__score workshopCard__score"
+                title={t('workshop.favourites', '{{count}} favourites', {
+                  count: item.favorited
+                })}
+              >
+                <Icon glyph={Heart} size="xs" />
+                {compactNumber.format(item.favorited)}
+              </span>
+            )}
+          </div>
           {statusBadge()}
 
-          <span className="workshopCard__icons">
-            <SvgButton
-              title={t('workshop.manage', 'Manage ({{title}})', {
-                title: item.title
-              })}
-              className="workshopCard__menuIcon"
-              onClick={(event) =>
-                event.currentTarget.dispatchEvent(
-                  new MouseEvent('contextmenu', {
-                    bubbles: true,
-                    clientX: event.clientX,
-                    clientY: event.clientY
-                  })
-                )
-              }
-            >
-              <Icon glyph={MoreVertical} strokeWidth={2} />
-            </SvgButton>
-            {actionButton()}
-          </span>
+          <span className="workshopCard__icons">{actionButton()}</span>
         </div>
 
         <div className="discountCard__info">

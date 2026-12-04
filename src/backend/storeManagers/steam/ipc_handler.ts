@@ -11,6 +11,7 @@ import {
   browseWorkshop,
   getWorkshopChanges,
   getWorkshopUserFiles,
+  getWorkshopFavorites,
   getWorkshopComments,
   getWorkshopDetails,
   getWorkshopItemPage,
@@ -109,6 +110,10 @@ addHandler(
   'getSteamWorkshopUserFiles',
   async (_e, profile, appId, page, count) =>
     getWorkshopUserFiles(profile, appId, page, count)
+)
+
+addHandler('getSteamWorkshopFavorites', async (_e, appId) =>
+  getWorkshopFavorites(appId)
 )
 
 addHandler('getSteamWorkshopComments', async (_e, id, start, count) =>

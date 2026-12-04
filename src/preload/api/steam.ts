@@ -32,6 +32,7 @@ export const runSteamWorkshopAction = makeHandlerInvoker('runSteamWorkshopAction
 export const handleSteamWorkshopProgress = frontendListenerSlot('steamWorkshopProgress')
 export const getSteamWorkshopItemPage = makeHandlerInvoker('getSteamWorkshopItemPage')
 export const getSteamWorkshopChanges = makeHandlerInvoker('getSteamWorkshopChanges')
+export const getSteamWorkshopFavorites = makeHandlerInvoker('getSteamWorkshopFavorites')
 export const getSteamWorkshopUserFiles = makeHandlerInvoker('getSteamWorkshopUserFiles')
 export const getSteamWorkshopComments = makeHandlerInvoker('getSteamWorkshopComments')
 export const postSteamWorkshopComment = makeHandlerInvoker('postSteamWorkshopComment')
