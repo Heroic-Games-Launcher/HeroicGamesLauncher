@@ -1,7 +1,7 @@
 import { Fragment, type ReactNode } from 'react'
 
 /** Parsed BBCode tree node. */
-export type BBNode =
+type BBNode =
   | { type: 'text'; text: string }
   | { type: 'tag'; name: string; arg?: string; children: BBNode[] }
 
@@ -117,7 +117,7 @@ function withBreaks(text: string, key: string): ReactNode {
   ))
 }
 
-export interface BBCodeOptions {
+interface BBCodeOptions {
   /** Opens a link; never navigates the app. */
   onLink: (url: string) => void
   /** Spoiler reveal label. */
