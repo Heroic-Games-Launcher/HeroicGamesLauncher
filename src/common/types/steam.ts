@@ -43,6 +43,8 @@ export interface SteamLaunchTargets {
   targets: SteamLaunchTarget[]
   // User's chosen target id
   selected?: string
+  // Play downloads a missing pick
+  pinsPlatform?: boolean
 }
 
 export interface SteamInstallLibrary {

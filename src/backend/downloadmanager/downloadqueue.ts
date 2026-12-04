@@ -42,6 +42,10 @@ interface ExternalDownload {
   // Settles once the queue recorded it.
   recorded: () => void
   whenRecorded: Promise<void>
+  // Queue loop awaits `done`.
+  claimed: boolean
+  // User cancelled; skip the history.
+  cancelled: boolean
 }
 // Downloads a backend runs itself; the queue only shows them.
 const externalDownloads = new Map<string, ExternalDownload>()
@@ -105,13 +109,30 @@ function addToFinished(element: DMQueueElement, status: DMStatus) {
  * `sendProgressUpdate`. Returns the function to call with the outcome; it
  * resolves once the element moved to the finished downloads.
  *
+ * Returns undefined, tracking nothing, while the game already has a queued
+ * download (its own or a tracked one): that one keeps its place.
+ *
  * A paused element stays queued and resumes as a normal install.
  */
 function trackExternalDownload(
   element: DMQueueElement
-): (status: DMStatus) => Promise<void> {
+): ((status: DMStatus) => Promise<void>) | undefined {
   const { appName, runner } = element.params
   const key = updateKey(appName, runner)
+
+  const elements = downloadManager.get('queue', [])
+  if (
+    externalDownloads.has(key) ||
+    elements.some(
+      (el) => updateKey(el.params.appName, el.params.runner) === key
+    )
+  ) {
+    logWarning(
+      [appName, 'already has a queued download, not tracking another'],
+      LogPrefix.DownloadManager
+    )
+    return undefined
+  }
 
   let finish: ExternalDownload['finish'] = () => undefined
   const done = new Promise<DMStatus>((resolve) => {
@@ -121,35 +142,37 @@ function trackExternalDownload(
   const whenRecorded = new Promise<void>((resolve) => {
     recorded = resolve
   })
-  externalDownloads.set(key, { finish, done, recorded, whenRecorded })
-
-  const elements = downloadManager.get('queue', [])
-  if (
-    !elements.some(
-      (el) => updateKey(el.params.appName, el.params.runner) === key
-    )
-  ) {
-    elements.push(element)
-    downloadManager.set('queue', elements)
+  const entry: ExternalDownload = {
+    finish,
+    done,
+    recorded,
+    whenRecorded,
+    claimed: false,
+    cancelled: false
   }
+  externalDownloads.set(key, entry)
+
+  elements.push(element)
+  downloadManager.set('queue', elements)
   sendFrontendMessage('changedDMQueueInformation', elements, queueState)
   if (isIdle() && !isPaused()) {
     void initQueue()
   }
 
+  let settled = false
   return async (status: DMStatus) => {
-    const external = externalDownloads.get(key)
-    if (!external) return
-    externalDownloads.delete(key)
+    if (settled) return
+    settled = true
+    if (externalDownloads.get(key) === entry) externalDownloads.delete(key)
 
-    const isCurrent =
-      currentElement?.params.appName === appName &&
-      currentElement.params.runner === runner
-    if (isCurrent) {
-      external.finish(status)
-      await external.whenRecorded
+    if (entry.claimed) {
+      // The queue loop records it.
+      entry.finish(status)
+      await entry.whenRecorded
       return
     }
+    // Cancelled before reaching the front.
+    if (entry.cancelled) return
     // Never reached the front of the queue.
     addToFinished({ ...element, endTime: Date.now() }, status)
     removeFromQueue(appName)
@@ -191,6 +214,7 @@ async function runQueue() {
     const external = externalDownloads.get(
       updateKey(element.params.appName, element.params.runner)
     )
+    if (external) external.claimed = true
     const { status } = external
       ? { status: await external.done }
       : element.type === 'install'
@@ -395,6 +419,12 @@ function cancelElement(element: DMQueueElement, removeDownloaded: boolean) {
   removeFromQueue(element.params.appName)
 
   const { appName, runner } = element.params
+  const external = externalDownloads.get(updateKey(appName, runner))
+  if (external) {
+    external.cancelled = true
+    // Queue loop stops the current one.
+    if (!external.claimed) callAbortController(appName)
+  }
   if (runner === 'steam') {
     // Aurelia knows the safe folder.
     void forgetSteamInstall(appName, removeDownloaded)

@@ -9,23 +9,29 @@ import { useTranslation } from 'react-i18next'
 const SteamPlatformSwitchInstall = () => {
   const { t } = useTranslation()
   const [mode, setMode] = useState<'play' | 'switch'>()
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     void window.api.getSteamPlatformSwitchInstall().then(setMode)
   }, [])
 
-  // Not on Linux, or an Aurelia without the setting
+  // Not on Linux, or unreadable
   if (!mode) {
     return <></>
   }
 
   const toggle = async () => {
+    // One call at a time
+    if (busy) return
     const next = mode === 'switch' ? 'play' : 'switch'
+    setBusy(true)
     setMode(next)
     try {
-      setMode((await window.api.setSteamPlatformSwitchInstall(next)) ?? next)
+      setMode(await window.api.setSteamPlatformSwitchInstall(next))
     } catch {
       setMode(mode)
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -33,10 +39,11 @@ const SteamPlatformSwitchInstall = () => {
     <ToggleSwitch
       description={t(
         'setting.steamPlatformSwitchInstall-description',
-        'Start the download when you pick the Linux or Windows version of a Steam game, instead of on its next launch'
+        'Start the download when you close the game settings after picking the Linux or Windows version of a Steam game, instead of on its next launch'
       )}
       htmlId="steamPlatformSwitchInstall"
       value={mode === 'switch'}
+      disabled={busy}
       handleChange={() => void toggle()}
       title={t(
         'setting.steamPlatformSwitchInstall',

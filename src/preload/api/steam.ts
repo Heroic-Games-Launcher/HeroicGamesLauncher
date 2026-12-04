@@ -10,6 +10,7 @@ export const setSteamPlatformSwitchInstall = makeHandlerInvoker('setSteamPlatfor
 export const setSteamDlcEnabled = makeHandlerInvoker('setSteamDlcEnabled')
 export const getSteamLaunchTargets = makeHandlerInvoker('getSteamLaunchTargets')
 export const setSteamLaunchTarget = makeHandlerInvoker('setSteamLaunchTarget')
+export const applySteamLaunchTarget = makeHandlerInvoker('applySteamLaunchTarget')
 export const installSteamWineRuntime = makeHandlerInvoker('installSteamWineRuntime')
 export const loginSteam = makeHandlerInvoker('loginSteam')
 export const loginSteamQr = makeHandlerInvoker('loginSteamQr')

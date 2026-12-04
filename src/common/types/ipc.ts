@@ -270,11 +270,12 @@ interface AsyncIPCFunctions {
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (
     mode: 'play' | 'switch'
-  ) => Promise<'play' | 'switch' | undefined>
+  ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
+  applySteamLaunchTarget: (appName: string) => void
   installSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string

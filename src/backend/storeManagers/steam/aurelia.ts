@@ -546,29 +546,29 @@ export async function aureliaSupportsLaunchOption(): Promise<boolean> {
 
 /** Feature name for the enforced per-game platform. */
 const PINNED_PLATFORM_FEATURE = 'play.pinned_platform'
-const PIN_SUPPORT_TTL_MS = 60_000
-let pinSupport: { at: number; value: Promise<boolean> } | undefined
+// Per binary; failed reads are retried
+let pinSupport: { stamp: string; value: Promise<boolean> } | undefined
 
 /**
  * Does `play` enforce `config game --platform`, reinstalling a build Steam
- * swapped away? Cached briefly: asked for every launch option list.
+ * swapped away? Cached per Aurelia binary: asked for every launch option
+ * list. A failed read is not cached, so the next call asks again.
  */
 export async function aureliaPinsPlatform(): Promise<boolean> {
-  const now = Date.now()
-  if (pinSupport && now - pinSupport.at < PIN_SUPPORT_TTL_MS) {
-    return pinSupport.value
+  const stamp = aureliaBinaryStamp()
+  if (pinSupport?.stamp === stamp) return pinSupport.value
+  const value = runAurelia<AureliaCapabilitiesResponse>(['capabilities']).then(
+    ({ features }) => (features ?? []).includes(PINNED_PLATFORM_FEATURE)
+  )
+  const entry = { stamp, value }
+  pinSupport = entry
+  try {
+    return await value
+  } catch (error) {
+    if (pinSupport === entry) pinSupport = undefined
+    logWarning(['Unable to read Aurelia capabilities', error], LogPrefix.Steam)
+    return false
   }
-  const value = runAurelia<AureliaCapabilitiesResponse>(['capabilities'])
-    .then(({ features }) => (features ?? []).includes(PINNED_PLATFORM_FEATURE))
-    .catch((error: unknown) => {
-      logWarning(
-        ['Unable to read Aurelia capabilities', error],
-        LogPrefix.Steam
-      )
-      return false
-    })
-  pinSupport = { at: now, value }
-  return value
 }
 
 /** Outcome of turning Aurelia's sync off. */
@@ -652,26 +652,18 @@ export async function setSteamDownloadLimit(kbit: number): Promise<number> {
 /** When Aurelia downloads a game version the user switched to. */
 type SteamPlatformSwitchInstall = 'play' | 'switch'
 
-/** Undefined when this Aurelia has no such setting. */
-export async function getSteamPlatformSwitchInstall(): Promise<
-  SteamPlatformSwitchInstall | undefined
-> {
-  try {
-    const result = await runAurelia<{
-      platform_switch_install?: SteamPlatformSwitchInstall
-    }>(['config', 'platform-switch-install'])
-    return result.platform_switch_install
-  } catch {
-    // Older Aurelia: unknown command
-    return undefined
-  }
+export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwitchInstall> {
+  const result = await runAurelia<{
+    platform_switch_install: SteamPlatformSwitchInstall
+  }>(['config', 'platform-switch-install'])
+  return result.platform_switch_install
 }
 
 export async function setSteamPlatformSwitchInstall(
   mode: SteamPlatformSwitchInstall
-): Promise<SteamPlatformSwitchInstall | undefined> {
+): Promise<SteamPlatformSwitchInstall> {
   const result = await runAurelia<{
-    platform_switch_install?: SteamPlatformSwitchInstall
+    platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install', mode])
   logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
   return result.platform_switch_install

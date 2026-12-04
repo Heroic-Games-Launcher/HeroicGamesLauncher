@@ -40,7 +40,6 @@ import { userHome } from 'backend/constants/paths'
 import { syncDirectionFromArg } from './sync_args'
 import { configStore, extraInfoStore } from './electronStores'
 import { getSteamBacklogEntry } from './backlog'
-import { trackExternalDownload } from 'backend/downloadmanager/downloadqueue'
 import {
   getCloudSyncStatus,
   markCloudSyncing,
@@ -212,7 +211,8 @@ export default class SteamGame implements Game {
           missing: target.missing,
           isDefault: target.default
         })),
-        selected: configStore.get('steamLaunchTarget', {})[this.id]
+        selected: configStore.get('steamLaunchTarget', {})[this.id],
+        pinsPlatform: isLinux && (await aureliaPinsPlatform())
       }
     } catch (error) {
       logWarning(
@@ -239,7 +239,21 @@ export default class SteamGame implements Game {
       delete map[this.id]
     }
     configStore.set('steamLaunchTarget', map)
-    void this.pinPlatformOnSwitch(targetId)
+  }
+
+  /**
+   * The game settings closed with a new pick: with `platform-switch-install
+   * switch`, hand it to Aurelia now so the download starts before the next
+   * launch.
+   */
+  applyLaunchTarget(): void {
+    const targetId = configStore.get('steamLaunchTarget', {})[this.id] ?? ''
+    this.pinPlatformOnSwitch(targetId).catch((error: unknown) =>
+      logError(
+        [`Platform switch failed for ${this.id}`, describeError(error)],
+        LogPrefix.Steam
+      )
+    )
   }
 
   /**
@@ -284,12 +298,13 @@ export default class SteamGame implements Game {
   /**
    * Set or clear the game's enforced platform in Aurelia. With Aurelia's
    * `platform-switch-install switch` this downloads the picked version right
-   * away, shown in the download manager. Returns the failure text, if any.
+   * away, shown in the download manager. Returns the failure text, if any;
+   * `aborted` when the user cancelled it.
    */
   private async setPinnedPlatform(
     pinned: 'linux' | 'windows' | undefined,
     logWriter?: LogWriter
-  ): Promise<string | undefined> {
+  ): Promise<{ failure?: string; aborted?: boolean }> {
     const platformInstall = this.platformInstallTracker(
       this.getGameInfo(),
       // During a launch the game starts afterwards
@@ -306,32 +321,54 @@ export default class SteamGame implements Game {
       ],
       {
         abortId: this.id,
+        fullOutput: true,
         logWriters: logWriter ? [logWriter] : [],
         onOutput: platformInstall.onOutput
       }
     )
     await platformInstall.settle()
-    if (!res.error) return undefined
-    logWarning(
-      [`Could not set the platform for ${this.id}`, res.error],
-      LogPrefix.Steam
-    )
-    return res.error
+    try {
+      // Non-zero exits resolve too
+      parseAureliaJson(res)
+      return {}
+    } catch (error) {
+      const failure = describeError(error)
+      const aborted = error instanceof AureliaError && error.aborted
+      logWarning(
+        [`Could not set the platform for ${this.id}`, failure],
+        LogPrefix.Steam
+      )
+      return { failure, aborted }
+    }
   }
 
-  /**
-   * The user picked a game version: with `platform-switch-install switch`,
-   * tell Aurelia now so the download starts before the next launch.
-   */
   private async pinPlatformOnSwitch(targetId: string): Promise<void> {
     if (!isLinux || !(await aureliaPinsPlatform())) return
-    if ((await getSteamPlatformSwitchInstall()) !== 'switch') return
+    try {
+      if ((await getSteamPlatformSwitchInstall()) !== 'switch') return
+    } catch (error) {
+      logWarning(
+        ['Unable to read the platform switch setting', describeError(error)],
+        LogPrefix.Steam
+      )
+      return
+    }
     const pinned = targetId.startsWith('linux')
       ? 'linux'
       : targetId.startsWith('windows')
         ? 'windows'
         : undefined
-    await this.setPinnedPlatform(pinned)
+    const { failure, aborted } = await this.setPinnedPlatform(pinned)
+    if (failure && !aborted) {
+      showDialogBoxModalAuto({
+        title: t(
+          'box.error.steam-platform-switch.title',
+          'Could not switch the game version'
+        ),
+        message: failure,
+        type: 'ERROR'
+      })
+    }
     try {
       await libraryManagerMap['steam'].refresh()
       sendFrontendMessage('refreshLibrary', 'steam')
@@ -356,7 +393,7 @@ export default class SteamGame implements Game {
     const selected = configStore.get('steamLaunchTarget', {})[this.id]
     // Automatic: Aurelia picks, nothing enforced
     const pinned = selected === target.id ? target.platform : undefined
-    const failure = await this.setPinnedPlatform(pinned, logWriter)
+    const { failure } = await this.setPinnedPlatform(pinned, logWriter)
     if (failure) {
       await logWriter.logWarning(`Platform not enforced: ${failure}`)
       return target.flags
@@ -398,8 +435,22 @@ export default class SteamGame implements Game {
     statusAfter: 'playing' | undefined,
     logWriter?: LogWriter
   ): { onOutput: (data: string) => void; settle: () => Promise<void> } {
-    let finish: ((status: DMStatus) => Promise<void>) | undefined
+    type Finish = ((status: DMStatus) => Promise<void>) | undefined
+    // Pending until the queue module loads
+    let tracking: Promise<Finish> | undefined
+    // Set once the queue shows it
+    let tracked = false
     const forwardProgress = makeAureliaProgressHandler(this.id, 'installing')
+
+    const end = async (status: DMStatus): Promise<boolean> => {
+      const pending = tracking
+      tracking = undefined
+      tracked = false
+      const finish = await pending
+      if (!finish) return false
+      await finish(status)
+      return true
+    }
 
     const onInstallEvent = makeAureliaPlatformInstallHandler(
       ({ state, platform }) => {
@@ -408,50 +459,55 @@ export default class SteamGame implements Game {
             `Aurelia is installing the ${platform} version`
           )
           const now = Date.now()
-          finish = trackExternalDownload({
-            type: 'install',
-            params: {
-              appName: this.id,
-              runner: 'steam',
-              gameInfo,
-              path: gameInfo.install.install_path ?? '',
-              platformToInstall: platform === 'linux' ? 'linux' : 'Windows'
-            },
-            addToQueueTime: now,
-            startTime: now,
-            endTime: 0
-          })
-          sendGameStatusUpdate({
-            appName: this.id,
-            runner: 'steam',
-            status: 'installing'
-          })
+          // Lazy: queue imports store managers
+          tracking = import('backend/downloadmanager/downloadqueue').then(
+            ({ trackExternalDownload }) => {
+              const finish = trackExternalDownload({
+                type: 'install',
+                params: {
+                  appName: this.id,
+                  runner: 'steam',
+                  gameInfo,
+                  path: gameInfo.install.install_path ?? '',
+                  platformToInstall: platform === 'linux' ? 'linux' : 'Windows'
+                },
+                addToQueueTime: now,
+                startTime: now,
+                endTime: 0
+              })
+              if (finish) {
+                tracked = true
+                sendGameStatusUpdate({
+                  appName: this.id,
+                  runner: 'steam',
+                  status: 'installing'
+                })
+              }
+              return finish
+            }
+          )
           return
         }
-        const settled = finish?.(state === 'finished' ? 'done' : 'error')
-        finish = undefined
-        if (state === 'finished' && statusAfter) {
-          // The queue reports the game as done; it starts now
-          void settled?.then(() =>
+        void end(state === 'finished' ? 'done' : 'error').then((wasTracked) => {
+          // Queue said done; game starts now
+          if (wasTracked && state === 'finished' && statusAfter) {
             sendGameStatusUpdate({
               appName: this.id,
               runner: 'steam',
               status: statusAfter
             })
-          )
-        }
+          }
+        })
       }
     )
 
     return {
       onOutput: (data: string) => {
         onInstallEvent(data)
-        if (finish) forwardProgress(data)
+        if (tracked) forwardProgress(data)
       },
       settle: async () => {
-        const pending = finish
-        finish = undefined
-        await pending?.('abort')
+        await end('abort')
       }
     }
   }

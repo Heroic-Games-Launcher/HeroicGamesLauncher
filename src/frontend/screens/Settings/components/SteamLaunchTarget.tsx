@@ -21,7 +21,7 @@ interface Props {
 const SteamLaunchTarget = ({ state }: Props) => {
   const { t } = useTranslation()
   const { appName, isDefault, gameInfo } = useContext(SettingsContext)
-  const { targets, selected, select, refresh } = state
+  const { targets, selected, select, refresh, pinsPlatform } = state
 
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -31,6 +31,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
     void window.api
       .getSteamPlatformSwitchInstall()
       .then((mode) => setDownloadsOnSwitch(mode === 'switch'))
+      .catch(() => setDownloadsOnSwitch(false))
   }, [])
 
   const installPath = gameInfo?.install?.install_path
@@ -123,8 +124,12 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const switchesPlatform =
     new Set(targets.map((target) => target.platform)).size > 1
 
+  // Pinned builds download on switch/play
+  const downloadsItself = pinsPlatform && current?.missing === 'build'
+
   const canDownload =
-    current?.missing === 'build' || current?.missing === 'steam-runtime'
+    (current?.missing === 'build' && !downloadsItself) ||
+    current?.missing === 'steam-runtime'
 
   return (
     <SelectField
@@ -170,7 +175,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
                   )}
             </button>
           )}
-          {current && !current.available && fallback && (
+          {current && !current.available && !downloadsItself && fallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
               {t('setting.steamLaunchTarget.fallback', 'Until then, Play uses')}
               {labelFor(fallback)}
@@ -182,7 +187,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
               {downloadsOnSwitch
                 ? t(
                     'setting.steamLaunchTarget.platformSwitchNoteNow',
-                    'Switching platform downloads it right away.'
+                    'Switching platform downloads it when you close the settings.'
                   )
                 : t(
                     'setting.steamLaunchTarget.platformSwitchNote',

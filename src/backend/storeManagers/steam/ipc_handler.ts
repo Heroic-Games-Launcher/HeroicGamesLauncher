@@ -29,13 +29,30 @@ addHandler('setSteamDownloadLimit', async (_e, kbit) =>
 )
 
 // Only Linux has two versions to switch between
-addHandler('getSteamPlatformSwitchInstall', async () =>
-  isLinux ? getSteamPlatformSwitchInstall() : undefined
-)
+addHandler('getSteamPlatformSwitchInstall', async () => {
+  if (!isLinux) return undefined
+  try {
+    return await getSteamPlatformSwitchInstall()
+  } catch (error) {
+    logError(
+      ['Unable to read the platform switch setting', describeError(error)],
+      LogPrefix.Steam
+    )
+    return undefined
+  }
+})
 
-addHandler('setSteamPlatformSwitchInstall', async (_e, mode) =>
-  setSteamPlatformSwitchInstall(mode)
-)
+addHandler('setSteamPlatformSwitchInstall', async (_e, mode) => {
+  try {
+    return await setSteamPlatformSwitchInstall(mode)
+  } catch (error) {
+    logError(
+      ['Unable to set the platform switch setting', describeError(error)],
+      LogPrefix.Steam
+    )
+    throw error
+  }
+})
 
 addHandler('getSteamCloudSyncStatus', (_e, appName) =>
   libraryManagerMap['steam'].getGame(appName).getCloudSyncStatus()
@@ -64,6 +81,10 @@ addHandler('getSteamLaunchTargets', async (_e, appName) =>
 
 addHandler('setSteamLaunchTarget', (_e, appName, targetId) =>
   libraryManagerMap['steam'].getGame(appName).setLaunchTarget(targetId)
+)
+
+addHandler('applySteamLaunchTarget', (_e, appName) =>
+  libraryManagerMap['steam'].getGame(appName).applyLaunchTarget()
 )
 
 // Opens the Windows Steam installer under Wine
