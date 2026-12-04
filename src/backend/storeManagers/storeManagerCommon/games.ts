@@ -354,10 +354,9 @@ export async function launchGame(
       protonVerb: 'waitforexitandrun',
       startFolder: dirname(executable),
       options: {
-        env,
         wrappers,
         logWriters: [logWriter],
-        env: presetLaunchEnv,
+        env: { ...env, ...presetLaunchEnv },
         logMessagePrefix: LogPrefix.Backend
       }
     })
