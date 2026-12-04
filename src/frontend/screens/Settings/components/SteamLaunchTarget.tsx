@@ -77,7 +77,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
   const modeLabel = (target: Target) => {
     switch (target.steamMode) {
       case 'wine':
-        return t('setting.steamLaunchTarget.runtime', 'In-Wine Steam runtime')
+        return t('setting.steamLaunchTarget.runtime', 'Windows Steam')
       case 'host':
         return t('setting.steamLaunchTarget.host', 'Host Steam')
       case 'none':
@@ -185,7 +185,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         running
           ? t(
               'setting.steamLaunchTarget.signInOpened',
-              'Sign in in the Steam window. This page will update automatically.'
+              'Sign in in the Windows Steam window. This page will update automatically.'
             )
           : t(
               'setting.steamLaunchTarget.openingFailed',
@@ -219,7 +219,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
       <li>
         {t(
           'setting.steamLaunchTarget.info.runtime',
-          'In-Wine Steam runtime: runs a separate Steam client inside Wine, for when Steam is not installed on your system.'
+          'Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system.'
         )}
       </li>
       <li>
@@ -283,7 +283,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
                       )
                     : t(
                         'setting.steamLaunchTarget.installRuntime',
-                        'Install Steam runtime'
+                        'Install Windows Steam'
                       )}
             </Button>
           )}
@@ -295,8 +295,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
         <div className="steamLaunchTarget__hints">
           {current && !current.available && fallback && (
             <span className="smallInputInfo steamLaunchTarget__label">
-              {t('setting.steamLaunchTarget.fallback', 'Until then, Play uses')}
-              {labelFor(fallback)}
+              {t('setting.steamLaunchTarget.fallback', 'Until then, Play uses')}{' '}
+              {modeLabel(fallback)}
             </span>
           )}
           {current?.missing === 'steam-sign-in' && steamRunning && (

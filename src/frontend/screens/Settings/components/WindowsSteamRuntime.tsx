@@ -125,7 +125,7 @@ export default function WindowsSteamRuntime() {
           : !status.supported
             ? t(
                 'setting.windowsSteamRuntime.unsupported',
-                'This Aurelia version does not support the Windows Steam runtime.'
+                'This Aurelia version does not support Windows Steam.'
               )
             : !status.installed
               ? t(
@@ -144,7 +144,7 @@ export default function WindowsSteamRuntime() {
                     )
                 : t(
                     'setting.windowsSteamRuntime.ready',
-                    'Windows Steam runtime is ready.'
+                    'Windows Steam is ready.'
                   )}
       </p>
       {status?.supported && !status.installed && (

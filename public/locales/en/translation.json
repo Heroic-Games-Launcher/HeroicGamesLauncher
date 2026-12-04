@@ -249,6 +249,7 @@
                 "title": "Wine not found!"
             }
         },
+        "windowsSteamPrefix": "Select Windows Steam prefix folder",
         "wineprefix": "Select WinePrefix folder",
         "yes": "YES"
     },
@@ -1569,19 +1570,19 @@
             "info": {
                 "host": "Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.",
                 "none": "No Steam: starts the game without Steam. Online features and DRM-protected games may not work.",
-                "runtime": "In-Wine Steam runtime: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
+                "runtime": "Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
             },
             "installDone": "Windows Steam installed. Sign in to it before launching.",
-            "installRuntime": "Install Steam runtime",
+            "installRuntime": "Install Windows Steam",
             "native": "Native",
             "none": "No Steam",
             "opening": "Opening Windows Steam…",
             "openingFailed": "Windows Steam did not open. Check the log and try again.",
             "platformSwitchNote": "Switching platform downloads it on next launch.",
             "platformSwitchNoteNow": "Switching platform downloads it when you close the settings.",
-            "runtime": "In-Wine Steam runtime",
+            "runtime": "Windows Steam",
             "signIn": "Sign in to Windows Steam",
-            "signInOpened": "Sign in in the Steam window. This page will update automatically.",
+            "signInOpened": "Sign in in the Windows Steam window. This page will update automatically.",
             "steamRunning": "Windows Steam is open. Sign in in that window.",
             "title": "Game version to launch"
         },
@@ -1609,6 +1610,7 @@
             "description": "Enable verbose logs",
             "hint": "Record a detailed log on every launch, useful for reporting problems"
         },
+        "windowsSteamPrefix": "Windows Steam prefix",
         "windowsSteamRuntime": {
             "checking": "Checking…",
             "install": "Install Windows Steam",
@@ -1619,10 +1621,10 @@
             "openFailed": "Could not open Windows Steam.",
             "opening": "Opening Windows Steam…",
             "openingFailed": "Windows Steam did not open. Check the log and try again.",
-            "ready": "Windows Steam runtime is ready.",
+            "ready": "Windows Steam is ready.",
             "running": "Windows Steam is open. Sign in in that window.",
             "signIn": "Sign in to Windows Steam",
-            "unsupported": "This Aurelia version does not support the Windows Steam runtime."
+            "unsupported": "This Aurelia version does not support Windows Steam."
         },
         "winecfg": {
             "description": "Open the Wine configuration panel for this prefix"
