@@ -655,7 +655,7 @@
     "game": {
         "drm": {
             "denuvo": "Denuvo",
-            "none": "No DRM detected",
+            "none": "No DRM found",
             "noneHint": "No Steam DRM or third-party DRM notice found. This does not guarantee the game runs without Steam.",
             "noSteam": "No Steam DRM",
             "noSteamHint": "No Steam DRM wrapper found. Third-party DRM was not checked.",
