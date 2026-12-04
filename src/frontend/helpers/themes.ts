@@ -1,7 +1,9 @@
 export const DEFAULT_THEME = 'midnightMirage'
 
 export const defaultThemes: Record<string, string> = {
-  midnightMirage: 'Heroic Theme',
+  heroicHexa: 'Heroic Hexa Dark',
+  heroicHexaLight: 'Heroic Hexa Light',
+  midnightMirage: 'Heroic Blue Theme',
   cyberSpaceOasis: 'Cyberspace Oasis',
   'high-contrast': 'High Contrast',
   'old-school': 'Old School Heroic',
@@ -17,7 +19,8 @@ export const defaultThemes: Record<string, string> = {
   vampyria: 'Vampyria',
   forest: 'Mint',
   onePiece: 'One Piece',
-  cyberpunk: 'Cyberpunk'
+  cyberpunk: 'Cyberpunk',
+  christmas: 'Christmas'
 }
 
 const legacyThemes: Record<string, string> = {

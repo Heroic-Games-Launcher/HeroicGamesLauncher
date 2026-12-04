@@ -1,3 +1,5 @@
+import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+
 // Data shapes
 
 /** One `{event:"progress"}` line emitted by install/update/verify/move. */
@@ -57,6 +59,8 @@ export interface AureliaLibraryGame {
   platform?: string
   // Installed bytes, Aurelia 0.3+
   size_on_disk?: number | null
+  // Store type, or "Removed"/"Delisted"
+  type?: string | null
 }
 
 interface AureliaDlcEntry {
@@ -151,6 +155,37 @@ interface AureliaLaunchOption {
 export interface AureliaLaunchOptionsResponse {
   app_id: number
   launch_options: AureliaLaunchOption[]
+}
+
+/** Result of `aurelia capabilities --json`. */
+export interface AureliaFeaturesResponse {
+  features?: string[]
+}
+
+/** Result of `aurelia config linux-runtime --json`. */
+export interface AureliaLinuxRuntimeResponse {
+  linux_runtime?: boolean
+}
+
+/** Result of `aurelia config linux-runtime-auto-install --json`. */
+export interface AureliaLinuxRuntimeAutoInstallResponse {
+  linux_runtime_auto_install?: boolean
+}
+
+/** Runtime fields of `aurelia config game <app> --json`. */
+export interface AureliaGameLinuxRuntimeResponse {
+  linux_runtime?: SteamLinuxRuntimeChoice
+  linux_runtime_effective?: string
+}
+
+/** `linux_runtime` line from `aurelia play --json`. */
+export interface AureliaLinuxRuntimeEvent {
+  event: 'linux_runtime'
+  state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
+  runtime: string
+  name: string
+  percent?: number
+  error?: string
 }
 
 /** Result of `aurelia capabilities <command> --json`. */
@@ -253,4 +288,14 @@ export interface AureliaAccount {
   country?: string
   email?: string
   email_validated?: boolean
+}
+
+/** Final line of `aurelia move --json`. */
+export interface AureliaMoveResult {
+  status: 'moved'
+  library: string
+  /** Where the Proton prefix lives after the move, if the game has one. */
+  prefix_path?: string | null
+  /** Notes the user should see, e.g. a destination without symlink support. */
+  warnings?: string[]
 }

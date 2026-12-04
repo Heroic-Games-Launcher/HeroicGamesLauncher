@@ -11,10 +11,12 @@ import {
   ExecResult,
   InstallArgs,
   LaunchOption,
+  MoveUnify,
   Status,
   CloudSyncResult,
   DMStatus
 } from 'common/types'
+import { sendProgressUpdate } from 'backend/utils'
 import {
   logError,
   logInfo,
@@ -58,6 +60,7 @@ import {
   makeAureliaPlatformInstallHandler,
   AureliaError
 } from './aurelia'
+import { applySteamLinuxRuntime } from './linux_runtime'
 import {
   aureliaPlatform,
   describeError,
@@ -72,6 +75,7 @@ import {
   withoutPlatformFlag
 } from './utils'
 import { buildReqs, stripSteamMarkup, toInstallPlatforms } from './store_info'
+import { fetchSteamScreenshots } from './store_screenshots'
 import {
   installLanguageArgs,
   isSteamLanguageName,
@@ -82,16 +86,21 @@ import type {
   AureliaCloudConflict,
   AureliaCloudSyncResponse,
   AureliaLaunchTarget,
-  AureliaLaunchTargetsResponse
+  AureliaLaunchTargetsResponse,
+  AureliaMoveResult
 } from './aurelia_types'
 import type {
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
-  SteamLaunchTargets
+  SteamLaunchTargets,
+  SteamPendingDlcChange
 } from 'common/types/steam'
 
 import type LogWriter from 'backend/logger/log_writer'
+
+// Launches before a DLC change stops
+const MAX_DLC_ATTEMPTS = 3
 
 /**
  * Steam game manager.
@@ -575,10 +584,13 @@ export default class SteamGame implements Game {
 
     return steamCall(
       async () => {
-        const [details] = await fetchAureliaInfo([this.id], {
-          extended: true,
-          language: steamLang
-        })
+        const [[details], screenshots] = await Promise.all([
+          fetchAureliaInfo([this.id], {
+            extended: true,
+            language: steamLang
+          }),
+          fetchSteamScreenshots(this.id)
+        ])
         if (!details) {
           return empty
         }
@@ -610,7 +622,8 @@ export default class SteamGame implements Game {
             typeof ext.metacritic === 'number'
               ? String(ext.metacritic)
               : undefined,
-          platforms: toInstallPlatforms(details.platforms)
+          platforms: toInstallPlatforms(details.platforms),
+          screenshots
         }
 
         extraInfoStore.set(cacheKey, extraInfo)
@@ -694,24 +707,68 @@ export default class SteamGame implements Game {
       `Applying ${pending.length} pending Steam DLC change(s) with a Steam restart`,
       LogPrefix.Steam
     )
-    for (const change of pending) {
+    // Failed batches retry, then give up
+    const remaining: typeof pending = []
+    const abandoned: typeof pending = []
+    // One Steam restart per direction.
+    for (const enable of [false, true]) {
+      const ids = pending
+        .filter((change) => change.enable === enable)
+        .map((change) => change.appId)
+      if (!ids.length) {
+        continue
+      }
       try {
         await runAurelia([
-          change.enable ? 'enable' : 'disable',
-          change.appId,
+          enable ? 'enable' : 'disable',
+          ...ids,
           '--restart-steam'
         ])
       } catch (error) {
         logWarning(
           [
-            `Unable to apply pending DLC change for ${change.appId}`,
+            `Unable to apply pending DLC change for ${ids.join(', ')}`,
             describeError(error)
           ],
           LogPrefix.Steam
         )
+        for (const change of pending) {
+          if (change.enable !== enable) continue
+          const attempts = (change.attempts ?? 0) + 1
+          if (attempts < MAX_DLC_ATTEMPTS) {
+            remaining.push({ ...change, attempts })
+          } else {
+            abandoned.push(change)
+          }
+        }
       }
     }
-    configStore.delete('pendingDlc')
+    if (abandoned.length) {
+      this.reportAbandonedDlcChanges(abandoned)
+    }
+    if (remaining.length) {
+      configStore.set('pendingDlc', remaining)
+    } else {
+      configStore.delete('pendingDlc')
+    }
+  }
+
+  /** Warn about DLC changes given up. */
+  private reportAbandonedDlcChanges(changes: SteamPendingDlcChange[]): void {
+    const ids = changes.map((change) => change.appId).join(', ')
+    logWarning(
+      `Gave up on DLC change for ${ids} after ${MAX_DLC_ATTEMPTS} attempts`,
+      LogPrefix.Steam
+    )
+    showDialogBoxModalAuto({
+      title: t('box.warning.title', 'Warning'),
+      message: t(
+        'box.warning.steam.dlcChangeFailed',
+        'Steam could not apply the DLC change for {{ids}} after {{attempts}} attempts. Toggle the DLC again to retry.',
+        { ids, attempts: MAX_DLC_ATTEMPTS }
+      ),
+      type: 'MESSAGE'
+    })
   }
 
   /**
@@ -720,7 +777,8 @@ export default class SteamGame implements Game {
   private async runStreamingCommand(
     commandParts: string[],
     status: Status,
-    logType: 'install' | 'update' | 'repair'
+    logType: 'install' | 'update' | 'repair',
+    onResult?: (result: unknown) => void
   ): Promise<InstallResult> {
     const logWriter = await createGameLogWriter(this.id, 'steam', logType)
     const res = await libraryManagerMap['steam'].runRunnerCommand(
@@ -737,7 +795,7 @@ export default class SteamGame implements Game {
       return { status: 'abort' }
     }
     try {
-      parseAureliaJson(res)
+      onResult?.(parseAureliaJson(res))
     } catch (error) {
       // Paused or stopped, not failed.
       if (
@@ -753,7 +811,11 @@ export default class SteamGame implements Game {
           ? res.error
           : describeError(error)
       logError([`Failed to ${status} ${this.id}`, message], LogPrefix.Steam)
-      return { status: 'error', error: message }
+      return {
+        status: 'error',
+        error: message,
+        kind: error instanceof AureliaError ? error.kind : undefined
+      }
     }
     return { status: 'done' }
   }
@@ -897,6 +959,30 @@ export default class SteamGame implements Game {
         [`Failed to ${action} Steam Cloud saves for ${this.id}`, message],
         LogPrefix.Steam
       )
+    }
+  }
+
+  /** Pass the runtime choice to Aurelia. */
+  private async applyLinuxRuntime(
+    gameSettings: GameSettings,
+    nativeBuild: boolean,
+    logWriter: LogWriter
+  ): Promise<void> {
+    // Proton picks its own runtime
+    if (!isLinux || !nativeBuild) return
+    const choice = gameSettings.aureliaLinuxRuntime ?? 'auto'
+    try {
+      const applied = await applySteamLinuxRuntime(this.id, choice)
+      if (applied && choice !== 'auto') {
+        await logWriter.logInfo(`Steam Linux Runtime: ${choice}`)
+      }
+    } catch (error) {
+      const message = describeError(error)
+      logWarning(
+        [`Could not set the Steam Linux Runtime for ${this.id}`, message],
+        LogPrefix.Steam
+      )
+      await logWriter.logWarning(`Steam Linux Runtime not applied: ${message}`)
     }
   }
 
@@ -1295,6 +1381,11 @@ export default class SteamGame implements Game {
       logWriter
     )
     await this.applyPrefix(gameSettings, logWriter)
+    await this.applyLinuxRuntime(
+      gameSettings,
+      gameInfo.install.platform === 'linux',
+      logWriter
+    )
 
     await this.keepAureliaFromSyncing(logWriter)
 
@@ -1388,7 +1479,10 @@ export default class SteamGame implements Game {
     return true
   }
 
-  async moveInstall(newInstallPath: string): Promise<InstallResult> {
+  async moveInstall(
+    newInstallPath: string,
+    options?: { restartSteam?: boolean; unify?: MoveUnify }
+  ): Promise<InstallResult> {
     if (!isSteamSupported()) {
       return { status: 'error', error: STEAM_UNSUPPORTED }
     }
@@ -1399,15 +1493,57 @@ export default class SteamGame implements Game {
       LogPrefix.Steam
     )
 
+    // Aurelia moves between Steam libraries only.
+    if (!newInstallPath) {
+      return {
+        status: 'error',
+        error: t(
+          'box.error.steam-move-no-library',
+          'Choose a Steam library folder to move the game to.'
+        )
+      }
+    }
+
+    // Clear progress left from an earlier install, so the page shows
+    // "Preparing" until the copy reports its own.
+    sendProgressUpdate({
+      appName: this.id,
+      runner: 'steam',
+      status: 'moving',
+      progress: { eta: '' }
+    })
+
+    let warnings: string[] = []
+    // A duplicate install comes back as an error the caller turns into a question.
     const result = await this.runStreamingCommand(
-      ['move', this.id, newInstallPath],
+      [
+        'move',
+        this.id,
+        newInstallPath,
+        // Aurelia stops Steam and starts it again afterwards.
+        ...(options?.restartSteam ? ['--restart-steam'] : []),
+        // Which copy wins when the game is installed in both libraries.
+        ...(options?.unify ? [`--unify=${options.unify}`] : [])
+      ],
       'moving',
-      'update'
+      'update',
+      (moved) => {
+        warnings = (moved as AureliaMoveResult | null)?.warnings ?? []
+      }
     )
 
     if (result.status === 'done') {
       await libraryManagerMap['steam'].refresh()
       sendFrontendMessage('refreshLibrary', 'steam')
+      // E.g. a library that cannot hold symlinks keeps the Proton prefix elsewhere.
+      if (warnings.length) {
+        logWarning(
+          [`Moved ${this.id} with warnings:`, ...warnings],
+          LogPrefix.Steam
+        )
+        // Frontend shows them.
+        return { ...result, warnings }
+      }
     }
     if (result.status === 'error' && isSteamRunningError(result.error)) {
       return { status: 'error', error: steamRunningMessage() }

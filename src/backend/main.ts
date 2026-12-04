@@ -6,7 +6,15 @@ import {
 } from './images_cache'
 import { fetchLastestReleases } from './utils/releases'
 import { getControllerBatteries } from './utils/controller_battery'
-import { DiskSpaceData, StatusPromise, WineInstallation } from 'common/types'
+import {
+  DiskSpaceData,
+  MoveGameOutcome,
+  StatusPromise,
+  WineInstallation
+} from 'common/types'
+import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
+import type { InstallResult } from 'common/types/game_manager'
+import { runnerCapabilities } from 'common/runnerCapabilities'
 import * as path from 'path'
 import {
   BrowserWindow,
@@ -43,8 +51,10 @@ import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { GOGUser } from './storeManagers/gog/user'
 import gogPresence from './storeManagers/gog/presence'
 import { NileUser } from './storeManagers/nile/user'
+import { addGameToCatalog } from './storeManagers/itchio/library'
 import { ItchioUser } from './storeManagers/itchio/user'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
+import { serializeInstallInfoError } from 'common/utils'
 import { ZoomUser } from './storeManagers/zoom/user'
 import { SteamUser } from './storeManagers/steam/user'
 import {
@@ -715,6 +725,9 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
   for (const runner of Object.keys(
     libraryManagerMap
   ) as (keyof typeof libraryManagerMap)[]) {
+    // Stores without an update flow never contribute to the update badges
+    if (!runnerCapabilities[runner].update) continue
+
     let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
     if (autoUpdateGames) {
       gamesToUpdate = autoUpdate(runner, gamesToUpdate)
@@ -881,6 +894,29 @@ addHandler(
   }
 )
 
+addHandler(
+  'getInstallInfoResult',
+  async (event, appName, runner, installPlatform, build, branch) => {
+    try {
+      const info = await libraryManagerMap[runner].getInstallInfo(
+        appName,
+        installPlatform,
+        {
+          branch,
+          build
+        }
+      )
+      return { info: info ?? null }
+    } catch (error) {
+      logError(
+        error,
+        runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
+      )
+      return { info: null, error: serializeInstallInfoError(error) }
+    }
+  }
+)
+
 addHandler('getUserInfo', async () => {
   return LegendaryUser.getUserInfo()
 })
@@ -907,6 +943,12 @@ addHandler('authItchioOAuth', async (_event, data) =>
   ItchioUser.loginWithOAuthCode(data)
 )
 addHandler('logoutItchio', async () => ItchioUser.logout())
+addHandler('itchioAddGameToCatalog', async (_event, appName) => {
+  const result = await addGameToCatalog(appName)
+  return result.error
+    ? { status: 'failed' as const, error: result.error }
+    : { status: 'done' as const }
+})
 
 addHandler('authZoom', async (event, url) => {
   const login = await ZoomUser.login(url)
@@ -1079,7 +1121,10 @@ addHandler('repair', async (event, appName, runner) => {
 
 addHandler(
   'moveInstall',
-  async (event, { appName, path, runner }): Promise<void> => {
+  async (
+    event,
+    { appName, path, runner, restartSteam, unify }
+  ): Promise<MoveGameOutcome> => {
     sendGameStatusUpdate({
       appName,
       runner,
@@ -1092,6 +1137,7 @@ addHandler(
     notify({ title, body: i18next.t('notify.moving', 'Moving game') })
 
     let validNewPath = true
+    const outcome: MoveGameOutcome = {}
 
     const onMoveError = (error: string) => {
       notify({
@@ -1125,14 +1171,24 @@ addHandler(
     }
 
     if (validNewPath) {
-      const moveRes = await libraryManagerMap[runner]
+      const moveRes: InstallResult = await libraryManagerMap[runner]
         .getGame(appName)
-        .moveInstall(path)
-      if (moveRes.status === 'error') {
+        .moveInstall(path, { restartSteam, unify })
+      if (
+        moveRes.status === 'error' &&
+        runner === 'steam' &&
+        // A retry already chose; fail then.
+        !unify &&
+        isDuplicateInstallError(moveRes.error, moveRes.kind)
+      ) {
+        // Not a failure: the frontend asks which copy to keep.
+        outcome.duplicate = true
+      } else if (moveRes.status === 'error') {
         onMoveError(moveRes.error!)
       }
 
       if (moveRes.status === 'done') {
+        outcome.warnings = moveRes.warnings
         notify({ title, body: i18next.t('notify.moved') })
         logInfo(`Finished moving ${appName} to ${path}.`, LogPrefix.Backend)
       }
@@ -1143,6 +1199,7 @@ addHandler(
       runner,
       status: 'done'
     })
+    return outcome
   }
 )
 

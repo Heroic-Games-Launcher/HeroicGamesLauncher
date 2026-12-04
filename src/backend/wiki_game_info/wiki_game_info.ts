@@ -9,6 +9,7 @@ import { getInfoFromAppleGamingWiki } from './applegamingwiki/utils'
 import { getHowLongToBeat } from './howlongtobeat/utils'
 import { fetchPCGamingWikiInfo } from './pcgamingwiki/utils'
 import { getUmuId } from './umu/utils'
+import { getGameScores } from './scores'
 import { isLinux, isMac } from 'backend/constants/environment'
 import type { Game } from 'common/types/game_manager'
 
@@ -57,6 +58,10 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
 
   try {
     const title = removeSpecialcharacters(gameInfo.title)
+    // Scores have their own providers and cache, so start them right away and
+    // only await them at the end. Otherwise a slow Metacritic lookup delays the
+    // whole wiki info (HowLongToBeat, compatibility, genres, ...).
+    const scoresPromise = getGameScores(title)
 
     // Steam titles can collide across apps
     const cacheKey = runner === 'steam' ? `steam:${appName}` : title
@@ -68,7 +73,9 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
         [`Using cached ExtraGameInfo data for ${title}`],
         LogPrefix.ExtraGameInfo
       )
-      return cachedResponse
+      // Scores are resolved on every read: they have their own cache and must
+      // not be frozen by the 30 day wiki cache.
+      return { ...cachedResponse, scores: await scoresPromise }
     }
 
     logInfo(`Getting ExtraGameInfo data for ${title}`, LogPrefix.ExtraGameInfo)
@@ -78,7 +85,7 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
       if (cacheable) {
         wikiGameInfoStore.set(cacheKey, info)
       }
-      return info
+      return { ...info, scores: await scoresPromise }
     }
 
     const [pcgwResult, gamesdb, applegamingwiki, umuId] = await Promise.all([
@@ -126,7 +133,7 @@ export async function getWikiGameInfo(game: Game): Promise<WikiInfo | null> {
       wikiGameInfoStore.set(cacheKey, wikiGameInfo)
     }
 
-    return wikiGameInfo
+    return { ...wikiGameInfo, scores: await scoresPromise }
   } catch (error) {
     logError(
       [`Was not able to get ExtraGameInfo data for ${gameInfo.title}`, error],

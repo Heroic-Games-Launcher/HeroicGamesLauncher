@@ -51,9 +51,21 @@
 }
 
 .Modal__header {
+  display: flex;
   flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-md);
   padding: var(--modal-padding-block) calc(var(--modal-padding-inline) + 24px) 0
     var(--modal-padding-inline);
+}
+
+.Modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-inline-start: auto;
 }
 
 .Modal__title {

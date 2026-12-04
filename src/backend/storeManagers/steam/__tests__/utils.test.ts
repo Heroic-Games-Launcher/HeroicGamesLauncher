@@ -1,5 +1,6 @@
 import { AureliaError } from '../aurelia'
 import {
+  isDuplicateInstallError,
   isSteamRunningError,
   pickLaunchTarget,
   reportSteamRunning,
@@ -39,6 +40,24 @@ describe('isSteamRunningError', () => {
 
   it('ignores other failures', () => {
     expect(isSteamRunningError(new AureliaError('disk full'))).toBe(false)
+  })
+})
+
+describe('isDuplicateInstallError', () => {
+  it('matches the typed kind', () => {
+    expect(isDuplicateInstallError('anything', 'already_installed')).toBe(true)
+  })
+
+  it('falls back to the text', () => {
+    expect(
+      isDuplicateInstallError(
+        'app 7 is already installed in /mnt/games. Re-run with --unify'
+      )
+    ).toBe(true)
+  })
+
+  it('ignores other failures', () => {
+    expect(isDuplicateInstallError('disk full', 'disk_full')).toBe(false)
   })
 })
 

@@ -9,6 +9,12 @@ import {
   setSteamPlatformSwitchInstall
 } from './aurelia'
 import { describeError } from './utils'
+import {
+  getSteamLinuxRuntimeSettings,
+  setSteamLinuxRuntimeSetting,
+  getSteamLinuxRuntime,
+  setSteamLinuxRuntime
+} from './linux_runtime'
 import { logError, LogPrefix } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
 
@@ -73,6 +79,22 @@ addHandler('listSteamCloudFiles', async (_e, appName) =>
 addHandler('setSteamDlcEnabled', async (_e, dlcAppId, enabled) =>
   // setDlcEnabled operates on the DLC's app id, not a specific game instance.
   libraryManagerMap['steam'].getGame(dlcAppId).setDlcEnabled(dlcAppId, enabled)
+)
+
+addHandler('getSteamLinuxRuntimeSettings', async () =>
+  getSteamLinuxRuntimeSettings()
+)
+
+addHandler('setSteamLinuxRuntimeSetting', async (_e, key, value) =>
+  setSteamLinuxRuntimeSetting(key, value)
+)
+
+addHandler('getSteamLinuxRuntime', async (_e, appName) =>
+  getSteamLinuxRuntime(appName)
+)
+
+addHandler('setSteamLinuxRuntime', async (_e, appName, choice) =>
+  setSteamLinuxRuntime(appName, choice)
 )
 
 addHandler('getSteamLaunchTargets', async (_e, appName) =>

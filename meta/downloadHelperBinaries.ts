@@ -29,10 +29,10 @@ type DownloadedBinary =
 
 const RELEASE_TAGS = {
   legendary: '0.21.1',
-  gogdl: 'v1.4.0',
+  gogdl: 'v1.4.1',
   nile: 'v1.2.0',
   comet: 'v0.4.1',
-  aurelia: 'v0.4.0',
+  aurelia: 'v0.4.1',
   'epic-integration': 'v0.4',
   // butler is distributed via itch.io's broth channel system rather than
   // GitHub releases; "LATEST" resolves the channel's newest version at

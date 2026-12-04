@@ -23,8 +23,11 @@ function ContextMenu({ children, items, className }: Props) {
     mouseX: number
     mouseY: number
   } | null>(null)
+  const hasVisibleItems = items.some((item) => item.show)
 
   const handleContextMenu = (event: React.MouseEvent) => {
+    if (!hasVisibleItems) return
+
     event.preventDefault()
     setContextMenu(
       contextMenu === null
@@ -49,7 +52,7 @@ function ContextMenu({ children, items, className }: Props) {
     <div
       className={className}
       onContextMenu={handleContextMenu}
-      style={{ cursor: 'context-menu' }}
+      style={{ cursor: hasVisibleItems ? 'context-menu' : undefined }}
     >
       {children}
       <Menu

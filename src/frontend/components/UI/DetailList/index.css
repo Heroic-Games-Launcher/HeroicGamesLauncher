@@ -91,3 +91,25 @@
   overflow-wrap: anywhere;
   transition: color 150ms ease;
 }
+
+.DetailList--inline .DetailList__row {
+  grid-template-areas: 'icon label value';
+  grid-template-columns: auto fit-content(50%) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-md-fixed);
+  padding-block: var(--space-sm-fixed);
+}
+
+.DetailList--inline:not(.DetailList--withIcons) .DetailList__row {
+  grid-template-areas: 'label value';
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+}
+
+.DetailList--inline .DetailList__value {
+  text-align: end;
+}
+
+.DetailList--inline.DetailList--cols-1 .DetailList__row:last-child {
+  border-bottom: 1px solid var(--panel-divider, var(--divider));
+  padding-bottom: var(--space-sm-fixed);
+}

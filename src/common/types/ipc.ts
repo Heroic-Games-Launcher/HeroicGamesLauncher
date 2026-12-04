@@ -30,6 +30,7 @@ import type {
   LaunchOption,
   LaunchParams,
   MoveGameArgs,
+  MoveGameOutcome,
   RecentGame,
   Release,
   Runner,
@@ -83,6 +84,9 @@ import type {
   SteamDLCInfo,
   SteamInstallLibrary,
   SteamLaunchTargets,
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame,
+  SteamLinuxRuntimeSettings,
   SteamLoginData
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
@@ -245,6 +249,13 @@ interface AsyncIPCFunctions {
     branch?: string,
     build?: string
   ) => Promise<InstallInfo | null>
+  getInstallInfoResult: (
+    appName: string,
+    runner: Runner,
+    installPlatform: InstallPlatform,
+    build?: string,
+    branch?: string
+  ) => Promise<{ info: InstallInfo | null; error?: string }>
   getUserInfo: () => Promise<UserInfo | undefined>
   getAmazonUserInfo: () => Promise<NileUserData | undefined>
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>
@@ -273,6 +284,16 @@ interface AsyncIPCFunctions {
   ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
+  getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
+  setSteamLinuxRuntimeSetting: (
+    key: 'enabled' | 'autoInstall',
+    value: boolean
+  ) => Promise<SteamLinuxRuntimeSettings>
+  getSteamLinuxRuntime: (appName: string) => Promise<SteamLinuxRuntimeGame>
+  setSteamLinuxRuntime: (
+    appName: string,
+    choice: SteamLinuxRuntimeChoice
+  ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
   applySteamLaunchTarget: (appName: string) => void
@@ -296,6 +317,10 @@ interface AsyncIPCFunctions {
   authItchio: (data: ItchioRegisterData) => Promise<{
     status: 'done' | 'failed'
     user: ItchioUserData | undefined
+  }>
+  itchioAddGameToCatalog: (appName: string) => Promise<{
+    status: 'done' | 'failed'
+    error?: string
   }>
   getItchioOAuthUrl: () => Promise<ItchioOAuthLoginData>
   authItchioOAuth: (data: ItchioOAuthCodeData) => Promise<{
@@ -328,7 +353,7 @@ interface AsyncIPCFunctions {
     shoudlRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
-  moveInstall: (args: MoveGameArgs) => Promise<void>
+  moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
   importGame: (args: ImportGameArgs) => StatusPromise
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>

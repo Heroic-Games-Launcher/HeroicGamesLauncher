@@ -1647,7 +1647,7 @@ async function runWineCommand({
       options?.logWriters?.forEach((writer) => writer.writeString(data))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stdout')
       }
 
       stdout.push(data)
@@ -1657,7 +1657,7 @@ async function runWineCommand({
       options?.logWriters?.forEach((writer) => writer.writeString(data))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stderr')
       }
 
       stderr.push(data)
@@ -1746,6 +1746,27 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
   return appNameIndex > -1 ? commandParts[appNameIndex] : ''
 }
 
+function buildPowerShellCommand(
+  commandParts: string[],
+  fullRunnerPath: string
+): string[] {
+  const argsAsString = commandParts
+    .map((part) => part.replaceAll('\\', '\\\\'))
+    .map((part) => `"\`"${part}\`""`)
+    .join(',')
+  const startProcessParts = [
+    'Start-Process',
+    `"\`"${fullRunnerPath}\`""`,
+    '-Wait',
+    '-NoNewWindow',
+    '-PassThru'
+  ]
+  let script = `$process = ${startProcessParts.join(' ')}`
+  if (argsAsString) script += ` -ArgumentList ${argsAsString}`
+  script += '; if ($null -eq $process) { exit 1 }; exit $process.ExitCode'
+  return ['-NoProfile', '-Command', script]
+}
+
 async function callRunner(
   commandParts: string[],
   runner: RunnerProps,
@@ -1768,6 +1789,14 @@ async function callRunner(
   // requires a "./"
   if (!isWindows && !isAbsolute(bin) && runner.dir) bin = './' + bin
 
+  // Build the redacted command before any PowerShell rewriting: the
+  // sensitive flags are part of the original arguments, not the wrapper.
+  const safeCommand = getRunnerCallWithoutCredentials(
+    [...commandParts],
+    options?.env,
+    fullRunnerPath
+  )
+
   // On Windows: Use PowerShell's `Start-Process` to wait for the process and
   // its children to exit, provided PowerShell is available
   if (shouldUsePowerShell === null)
@@ -1775,27 +1804,9 @@ async function callRunner(
       isWindows && !!(await searchForExecutableOnPath('powershell'))
 
   if (shouldUsePowerShell && options?.waitForChildProcesses !== false) {
-    const argsAsString = commandParts
-      .map((part) => part.replaceAll('\\', '\\\\'))
-      .map((part) => `"\`"${part}\`""`)
-      .join(',')
-    commandParts = [
-      '-NoProfile',
-      'Start-Process',
-      `"\`"${fullRunnerPath}\`""`,
-      '-Wait',
-      '-NoNewWindow'
-    ]
-    if (argsAsString) commandParts.push('-ArgumentList', argsAsString)
-
+    commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
     bin = fullRunnerPath = 'powershell'
   }
-
-  const safeCommand = getRunnerCallWithoutCredentials(
-    [...commandParts],
-    options?.env,
-    fullRunnerPath
-  )
 
   const prefix = `${options.logMessagePrefix ?? 'Running command'}:`
   logInfo([prefix, safeCommand], runner.logPrefix)
@@ -1841,7 +1852,7 @@ async function callRunner(
       options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stdout')
       }
 
       stdout.push(options?.fullOutput ? data : data.trim())
@@ -1856,7 +1867,7 @@ async function callRunner(
       options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stderr')
       }
 
       stderr.push(data.trim())
@@ -1878,7 +1889,8 @@ async function callRunner(
 
       res({
         stdout: stdout.join(),
-        stderr: stderr.join('\n')
+        stderr: stderr.join('\n'),
+        exitCode: code ?? undefined
       })
     })
 
@@ -1888,8 +1900,8 @@ async function callRunner(
   })
 
   promise = promise
-    .then(({ stdout, stderr }) => {
-      return { stdout, stderr, fullCommand: safeCommand }
+    .then(({ stdout, stderr, exitCode }) => {
+      return { stdout, stderr, fullCommand: safeCommand, exitCode }
     })
     .catch((error) => {
       if (abortController.signal.aborted) {
@@ -1944,7 +1956,13 @@ function getRunnerCallWithoutCredentials(
   const modifiedCommand = [...command]
   // Redact sensitive arguments (Authorization Code for Legendary, token for
   // GOGDL, password (`-p`)/Steam Guard code for Aurelia)
-  for (const sensitiveArg of ['--code', '--token', '-p', '--guard']) {
+  for (const sensitiveArg of [
+    '--code',
+    '--token',
+    '--password',
+    '-p',
+    '--guard'
+  ]) {
     // PowerShell's argument formatting is quite different, instead of having
     // arguments as members of `command`, they're all in one specific member
     // (the one after "-ArgumentList")
@@ -2143,6 +2161,8 @@ export {
   setupWrappers,
   runWineCommand,
   callRunner,
+  buildPowerShellCommand,
+  getRunnerCallWithoutCredentials,
   getWinePath,
   launchEventCallback,
   getKnownFixesEnvVariables

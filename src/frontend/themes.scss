@@ -111,6 +111,286 @@ body.midnightMirage {
   --secondary: var(--brand-secondary);
 }
 
+body.heroicHexa {
+  --neutral-01: var(--color-hexa-warm-900);
+  --neutral-02: var(--color-hexa-warm-800);
+  --neutral-03: var(--color-hexa-warm-700);
+  --neutral-04: var(--color-hexa-warm-600);
+  --neutral-05: var(--color-hexa-warm-300);
+  --neutral-06: var(--color-hexa-warm-200);
+  --neutral-07: var(--color-hexa-warm-50);
+  --neutral-08: var(--color-hexa-warm-50);
+
+  --background: var(--color-hexa-warm-900);
+  --background-darker: var(--color-hexa-warm-800);
+  --background-lighter: var(--color-hexa-warm-700);
+  --body-background: var(--background-darker);
+  --current-background: var(--body-background);
+  --input-background: var(--color-hexa-warm-700);
+  --search-bar-background: var(--color-hexa-warm-900);
+  --search-bar-border: var(--color-hexa-warm-700);
+  --modal-background: var(--color-hexa-warm-800);
+  --modal-border: var(--color-hexa-warm-700);
+  --eighty-percent-black: color-mix(
+    in srgb,
+    var(--color-hexa-warm-900) 80%,
+    transparent
+  );
+  --modal-backdrop: var(--eighty-percent-black);
+  --gamecard-title-color: var(--eighty-percent-black);
+  --gradient-gamecard: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-hexa-warm-900) 40%, transparent) 1.8%,
+    var(--gamecard-title-color) 45%
+  );
+  --gradient-body-background: linear-gradient(
+    90deg,
+    var(--background-darker) -32px,
+    var(--body-background) 64px,
+    var(--body-background) 100%
+  );
+  --controller-hints-background: transparent;
+  --divider: var(--color-hexa-warm-700);
+
+  --navbar-background: var(--color-hexa-warm-900);
+  --navbar-active-background: var(--color-hexa-warm-700);
+  --navbar-accent: var(--color-hexa-yellow-400);
+  --sidebar-item-hover-bg: var(--color-hexa-warm-700);
+
+  --brand-primary: var(--color-hexa-yellow-400);
+  --brand-primary-hover: var(--color-hexa-yellow-300);
+  --brand-primary-tint-01: var(--color-hexa-yellow-100);
+  --brand-primary-tint-02: var(--color-hexa-yellow-200);
+  --brand-primary-tint-03: var(--color-hexa-yellow-300);
+  --brand-secondary: var(--color-hexa-yellow-300);
+  --brand-secondary-hover: var(--color-hexa-yellow-200);
+  --accent: var(--color-hexa-yellow-400);
+  --accent-overlay: var(--color-hexa-yellow-300);
+  --primary: var(--color-hexa-yellow-400);
+  --primary-hover: var(--color-hexa-yellow-300);
+  --primary-active: var(--color-hexa-yellow-200);
+  --secondary: var(--brand-secondary);
+  --link-highlight: var(--accent);
+
+  --primary-button: var(--color-hexa-yellow-400);
+  --play-button: var(--primary-button);
+  --secondary-button: var(--bg-brand-subtle);
+  --secondary-button-overlay: color-mix(
+    in oklab,
+    var(--role-brand) 26%,
+    transparent
+  );
+  --install-button: var(--secondary-button);
+  --success-button: var(--status-success);
+  --disabled-button: var(--color-hexa-warm-700);
+  --disabled-button-overlay: var(--color-hexa-warm-500);
+
+  --status-success: var(--color-hexa-success-300);
+  --status-success-hover: color-mix(
+    in oklab,
+    var(--color-hexa-success-300) 70%,
+    var(--color-hexa-success-50)
+  );
+  --status-warning: var(--color-hexa-warning-300);
+  --status-warning-hover: color-mix(
+    in oklab,
+    var(--color-hexa-warning-300) 70%,
+    var(--color-hexa-warning-50)
+  );
+  --status-danger: var(--color-hexa-error-300);
+  --status-danger-hover: color-mix(
+    in oklab,
+    var(--color-hexa-error-300) 70%,
+    var(--color-hexa-error-50)
+  );
+  --status-info: var(--color-hexa-navy-300);
+  --status-info-hover: var(--color-hexa-navy-200);
+  --success: var(--status-success);
+  --success-hover: var(--status-success-hover);
+  --danger: var(--status-danger);
+  --danger-hover: var(--status-danger-hover);
+
+  --action-icon: var(--color-hexa-warm-300);
+  --action-icon-hover: var(--accent);
+  --action-icon-active: var(--accent-overlay);
+  --icons-background: var(--color-hexa-warm-800);
+  --icon-disabled: var(--color-hexa-warm-500);
+
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: var(--color-hexa-warm-600);
+
+  .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) {
+    background-color: var(--navbar-accent);
+    color: var(--ink-on-accent);
+
+    &:focus-visible {
+      outline-color: var(--ink-on-accent);
+    }
+
+    .Sidebar__itemBadge {
+      background: var(--ink-on-accent);
+      color: var(--navbar-accent);
+    }
+  }
+}
+
+body.heroicHexaLight {
+  --neutral-01: var(--color-hexa-warm-50);
+  --neutral-02: var(--color-hexa-warm-100);
+  --neutral-03: var(--color-hexa-warm-200);
+  --neutral-04: var(--color-hexa-warm-300);
+  --neutral-05: var(--color-hexa-warm-500);
+  --neutral-06: var(--color-hexa-warm-700);
+  --neutral-07: var(--color-hexa-warm-900);
+  --neutral-08: var(--color-hexa-warm-900);
+
+  --background: var(--navbar-background);
+  --background-darker: var(--color-hexa-warm-100);
+  --background-lighter: var(--color-hexa-warm-200);
+  --body-background: var(--background-darker);
+  --current-background: var(--body-background);
+  --panel-surface: var(--color-hexa-warm-50);
+  --input-background: var(--color-hexa-warm-100);
+  --search-bar-background: var(--color-hexa-warm-50);
+  --search-bar-border: var(--color-hexa-warm-200);
+  --modal-background: var(--color-hexa-warm-50);
+  --modal-border: var(--color-hexa-warm-200);
+  --eighty-percent-black: color-mix(
+    in srgb,
+    var(--color-hexa-warm-900) 80%,
+    transparent
+  );
+  --modal-backdrop: color-mix(
+    in srgb,
+    var(--color-hexa-warm-900) 55%,
+    transparent
+  );
+  --gamecard-title-color: var(--eighty-percent-black);
+  --gradient-gamecard: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-hexa-warm-900) 40%, transparent) 1.8%,
+    var(--gamecard-title-color) 45%
+  );
+  --gradient-body-background: var(--body-background);
+  --controller-hints-background: transparent;
+  --divider: var(--color-hexa-warm-200);
+
+  --navbar-background: var(--color-hexa-warm-200);
+  --navbar-active-background: var(--sidebar-item-hover-bg);
+  --navbar-accent: var(--color-hexa-yellow-400);
+  --on-nav-accent: var(--color-hexa-warm-900);
+  --sidebar-item-hover-bg: color-mix(
+    in oklab,
+    var(--color-hexa-warm-200) 60%,
+    var(--color-hexa-warm-300)
+  );
+
+  --brand-primary: var(--color-hexa-yellow-400);
+  --brand-primary-hover: var(--color-hexa-yellow-300);
+  --brand-primary-tint-01: var(--color-hexa-yellow-100);
+  --brand-primary-tint-02: var(--color-hexa-yellow-200);
+  --brand-primary-tint-03: var(--color-hexa-yellow-300);
+  --brand-secondary: var(--color-hexa-yellow-700);
+  --brand-secondary-hover: var(--color-hexa-yellow-800);
+  --accent: var(--color-hexa-yellow-400);
+  --accent-overlay: var(--color-hexa-yellow-300);
+  --primary: var(--color-hexa-yellow-400);
+  --primary-hover: var(--color-hexa-yellow-300);
+  --primary-active: var(--color-hexa-yellow-500);
+  --secondary: var(--brand-secondary);
+  --link-highlight: var(--color-hexa-yellow-700);
+
+  --text-brand: var(--color-hexa-yellow-700);
+  --accent-icon: var(--color-hexa-yellow-700);
+  --on-panel-link: var(--color-hexa-yellow-700);
+  --field-border-focus: var(--color-hexa-yellow-700);
+
+  --primary-button: var(--color-hexa-yellow-400);
+  --play-button: var(--primary-button);
+  --secondary-button: var(--bg-brand-subtle);
+  --secondary-button-overlay: color-mix(
+    in oklab,
+    var(--role-brand) 26%,
+    transparent
+  );
+  --install-button: var(--secondary-button);
+  --success-button: var(--status-success);
+  --disabled-button: var(--color-hexa-warm-200);
+  --disabled-button-overlay: var(--color-hexa-warm-300);
+
+  --status-success: var(--color-hexa-success-500);
+  --status-success-hover: var(--color-hexa-success-700);
+  --status-warning: var(--color-hexa-warning-500);
+  --status-warning-hover: var(--color-hexa-warning-700);
+  --status-danger: var(--color-hexa-error-500);
+  --status-danger-hover: var(--color-hexa-error-700);
+  --status-info: var(--color-hexa-navy-600);
+  --status-info-hover: var(--color-hexa-navy-700);
+  --success: var(--status-success);
+  --success-hover: var(--status-success-hover);
+  --danger: var(--status-danger);
+  --danger-hover: var(--status-danger-hover);
+
+  --action-icon: var(--color-hexa-warm-600);
+  --action-icon-hover: var(--color-hexa-yellow-700);
+  --action-icon-active: var(--color-hexa-yellow-800);
+  --icons-background: var(--color-hexa-warm-100);
+  --icon-disabled: var(--color-hexa-warm-400);
+
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: var(--color-hexa-warm-300);
+
+  .Sidebar .Sidebar__item.active:not(.SidebarLinks__subItem) {
+    background-color: color-mix(
+      in oklab,
+      var(--color-hexa-yellow-400) 26%,
+      var(--color-hexa-warm-200)
+    );
+    box-shadow: 0 1px 2px
+      color-mix(in srgb, var(--color-hexa-warm-900) 12%, transparent);
+  }
+
+  .Badge svg {
+    color: color-mix(in oklab, var(--badge-color) 62%, var(--on-panel));
+  }
+
+  #backToTopBtn {
+    --back-to-top-surface: color-mix(
+      in srgb,
+      var(--color-hexa-warm-800) 92%,
+      transparent
+    );
+
+    background: var(--back-to-top-surface);
+    color: var(--color-hexa-warm-50);
+
+    &:hover {
+      background: color-mix(
+        in oklab,
+        var(--color-hexa-warm-50) 14%,
+        var(--back-to-top-surface)
+      );
+    }
+  }
+}
+
+body.heroicHexa,
+body.heroicHexaLight {
+  .NavList__item:not(.NavList__item--active) .NavList__chevron {
+    opacity: 0.7;
+  }
+
+  .Sidebar .heroicIcon {
+    background: url('./assets/heroic-logo-hexa.svg') no-repeat center / contain;
+
+    > * {
+      visibility: hidden;
+    }
+  }
+}
+
 body.cyberSpaceOasis {
   --background: #151f3d;
   --background-darker: #0d0f1c;
@@ -781,10 +1061,10 @@ body.candy-light {
 }
 
 body.vampyria {
-  --accent: #e01f45;
+  --accent: #fc425b;
   --logo-ink: #000000;
   --accent-overlay: #ff4d6e;
-  --navbar-accent: #e01f45;
+  --navbar-accent: #fc425b;
   --background: #1a0608;
   --body-background: var(--background);
   --background-darker: var(--body-background);
@@ -800,7 +1080,7 @@ body.vampyria {
   --input-background: #2a080e;
   --modal-background: var(--body-background);
   --modal-border: #3a0c14;
-  --primary: #e01f45;
+  --primary: #fc425b;
   --primary-hover: #ff4d6e;
   --success: #5fcf84;
   --success-hover: #7ddc9b;
@@ -1110,4 +1390,146 @@ body.onePiece .Sidebar__brand::after {
 body.onePiece .Sidebar.collapsed .Sidebar__brand::after {
   width: 34px;
   top: calc(var(--space-sm) - 6px);
+}
+
+body.christmas {
+  /* Gold */
+  --accent: var(--color-christmas-gold-400);
+  --accent-overlay: var(--color-christmas-gold-300);
+  --border-brand: var(--color-christmas-gold-400);
+  --status-warning: var(--color-christmas-gold-400);
+  --status-warning-hover: var(--color-christmas-gold-300);
+
+  /* Greens: pine, fir, moss, holly */
+  --background: var(--color-christmas-pine-900);
+  --body-background: var(--background);
+  --background-darker: var(--color-christmas-pine-950);
+  --current-background: var(--body-background);
+  --gradient-body-background: var(--body-background);
+  --panel-surface: var(--color-christmas-pine-700);
+  --panel-border: var(--color-christmas-pine-500);
+  --input-background: var(--color-christmas-pine-600);
+  --modal-background: var(--color-christmas-pine-800);
+  --modal-border: var(--color-christmas-pine-500);
+  --brand-secondary: var(--color-christmas-holly-500);
+  --success: var(--color-christmas-holly-400);
+  --success-hover: var(--color-christmas-holly-300);
+  --success-button: var(--color-christmas-holly-600);
+  --secondary-button: var(--color-christmas-holly-600);
+  --secondary-button-overlay: var(--color-christmas-holly-500);
+
+  /* Red sidebar, buttons */
+  --navbar-background: var(--color-christmas-red-800);
+  --navbar-accent: var(--color-christmas-gold-400);
+  --on-nav-accent: var(--color-christmas-gold-300);
+  --role-brand: var(--color-christmas-red-600);
+  --logo-mark: var(--color-christmas-gold-400);
+  --logo-ink: var(--color-christmas-red-900);
+  --ink-on-accent: var(--color-christmas-red-950);
+  --bg-brand-subtle: color-mix(
+    in oklab,
+    var(--color-christmas-holly-500) 24%,
+    transparent
+  );
+  --text-brand: var(--color-christmas-gold-200);
+  --primary: var(--color-christmas-red-500);
+  --primary-hover: var(--color-christmas-red-400);
+  --danger: var(--color-christmas-red-300);
+  --danger-hover: var(--color-christmas-red-200);
+  --gradient-brand: linear-gradient(
+    var(--color-christmas-red-600),
+    var(--color-christmas-red-600)
+  );
+
+  --osk-background: var(--body-background);
+  --osk-button-background: var(--input-background);
+  --osk-button-border: var(--color-christmas-pine-500);
+  --action-icon: var(--text-default);
+  --action-icon-hover: var(--accent);
+  --action-icon-active: var(--accent);
+
+  /* White */
+  .Chip--active {
+    background: var(--color-christmas-snow-50);
+    border-color: var(--color-christmas-snow-50);
+    color: var(--color-christmas-red-700);
+  }
+
+  /* Gold hairline sidebar edge */
+  .Sidebar {
+    box-shadow: inset -1px 0 0
+      color-mix(in oklab, var(--color-christmas-gold-400) 45%, transparent);
+  }
+
+  .Button--secondary:hover:not(:disabled),
+  .Button--secondary:focus-visible:not(:disabled) {
+    background: color-mix(
+      in oklab,
+      var(--color-christmas-holly-500) 36%,
+      transparent
+    );
+  }
+
+  .Sidebar__brand {
+    position: relative;
+  }
+
+  /* Brim sits on shield top */
+  .Sidebar__brand::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(var(--space-sm) - 22px);
+    width: 57px;
+    aspect-ratio: 64 / 52;
+    transform: translateX(-50%) translateX(2px) rotate(23deg);
+    transform-origin: center bottom;
+    background: url('./assets/santa-hat.svg') no-repeat center / contain;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .Sidebar.collapsed .Sidebar__brand::after {
+    width: 31px;
+    top: calc(var(--space-sm) - 15.6px);
+    transform: translateX(-50%) translateX(2.5px) rotate(10deg);
+  }
+
+  /* Snow behind cards, above background */
+  .App .content {
+    isolation: isolate;
+  }
+
+  .App .content::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.35;
+    background: url('./assets/snowflakes.svg') repeat;
+    animation: christmas-snow 30s linear infinite;
+  }
+
+  /* Frosted toolbar over scrolling cards */
+  .libraryStickyTop {
+    background: color-mix(in srgb, var(--body-background) 72%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .App .content::before {
+      animation: none;
+    }
+  }
+}
+
+@keyframes christmas-snow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 320px;
+  }
 }

@@ -285,6 +285,10 @@ export interface LibraryContextType {
   setShowSupportOfflineOnly: (value: boolean) => void
   showThirdPartyManagedOnly: boolean
   setShowThirdPartyManagedOnly: (value: boolean) => void
+  showBundlesOnly: boolean
+  setShowBundlesOnly: (value: boolean) => void
+  showFreeOnly: boolean
+  setShowFreeOnly: (value: boolean) => void
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
