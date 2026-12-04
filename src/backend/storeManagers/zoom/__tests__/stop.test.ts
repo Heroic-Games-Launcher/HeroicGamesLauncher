@@ -105,6 +105,17 @@ describePosix('findNativeGamePids', () => {
     expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([101])
   })
 
+  it('finds an interpreter with cwd inside the install and no game argv', () => {
+    const processes = [
+      nativeProcess(301, 1, ['/usr/bin/python3'], {
+        cwd: install,
+        executable: '/usr/bin/python3'
+      })
+    ]
+
+    expect(findNativeGamePids(processes, 'start.sh', install)).toEqual([301])
+  })
+
   it('finds a script that is not executable when an interpreter runs it', () => {
     chmodSync(script, 0o644)
     const processes = [

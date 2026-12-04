@@ -208,6 +208,14 @@ export function findNativeGamePids(
       }
     }
 
+    if (
+      process.cwd &&
+      isInsideInstallPath(resolveExistingPath(process.cwd), installDir) &&
+      isScriptInterpreter(argv0)
+    ) {
+      return true
+    }
+
     return false
   }
 
