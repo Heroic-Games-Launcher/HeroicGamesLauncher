@@ -137,6 +137,14 @@ import {
   libraryManagerMap
 } from './storeManagers'
 import {
+  detectPresetExecutable,
+  downloadPresetInstaller,
+  getPresetArtwork,
+  getPresetStatuses,
+  runPresetInstaller
+} from './storeManagers/sideload/presets'
+import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
+import {
   setGameOverrides,
   getGameOverrides,
   getAllGameOverrides,
@@ -1623,6 +1631,32 @@ addListener('setTitleBarOverlay', (e, args) => {
 
 addListener('addNewApp', (e, args) =>
   libraryManagerMap['sideload'].addNewApp(args)
+)
+
+addHandler('getSideloadPresetArtwork', async (e, presetId) =>
+  getPresetArtwork(presetId)
+)
+
+addHandler('downloadSideloadPresetInstaller', async (e, presetId) =>
+  downloadPresetInstaller(presetId)
+)
+
+addHandler('runSideloadPresetInstaller', async (e, presetId, silent) =>
+  runPresetInstaller(presetId, silent)
+)
+
+addHandler('detectSideloadPresetExecutable', async (e, presetId) =>
+  detectPresetExecutable(presetId)
+)
+
+addHandler('getSideloadPresetStatuses', async () => getPresetStatuses())
+
+addHandler('scanSideloadPresetGames', async (e, presetId) =>
+  scanPresetGames(presetId)
+)
+
+addHandler('addScannedSideloadGames', async (e, presetId, gameIds) =>
+  addScannedGames(presetId, gameIds)
 )
 
 addListener('setGameMetadataOverride', (e, args) => {

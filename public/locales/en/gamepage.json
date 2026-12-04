@@ -1,5 +1,6 @@
 {
     "box": {
+        "cancel": "Cancel",
         "change": {
             "message": "This will change the install location of this game, are you sure?",
             "path": "Choose a new install path",
@@ -48,7 +49,8 @@
             "title": "Select Launch Option ({{seconds}}s)"
         },
         "sideload": {
-            "exe": "Select Executable"
+            "exe": "Select Executable",
+            "launcher-exe": "Select the launcher executable"
         },
         "stopInstall": {
             "keepInstalling": "Keep installing",
@@ -72,6 +74,7 @@
             "message": "Do you want to uninstall \"{{title}}\"?",
             "prefix_warning": "The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
+            "shared_prefix_warning": "This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.",
             "title": "Uninstall"
         },
         "update": {
@@ -358,6 +361,45 @@
         }
     },
     "report_problem": "Report a problem running this game",
+    "scan-games": {
+        "add-selected": "Add selected",
+        "added": "Added",
+        "adding": "Adding…",
+        "button": "Scan installed games",
+        "button-short": "Scan games",
+        "cancel": "Cancel",
+        "empty": "No installed games were found. Install a game through {{launcher}}, then use Rescan.",
+        "error": {
+            "add": "Could not add the selected games: {{error}}",
+            "generic": "Could not scan the launcher prefix: {{error}}",
+            "prefix-not-found": "The Wine prefix used by {{launcher}} was not found.",
+            "registry-not-found": "Could not read the Wine registry for this prefix.",
+            "title": "Could not add games",
+            "unsupported-platform": "Scanning installed games is only available for Wine/Proton prefixes."
+        },
+        "launch-direct": "Direct executable",
+        "launch-via": "Launches via {{launcher}}",
+        "loading": "Scanning the prefix…",
+        "missing": {
+            "banner": "Still in your Heroic library, but no longer installed by {{launcher}}:",
+            "confirm-message": "These games were removed from {{launcher}} but are still in your Heroic library:",
+            "confirm-title": "Remove from Heroic?",
+            "failed": "Could not remove the games from Heroic: {{error}}",
+            "remove": "Remove from Heroic",
+            "removing": "Removing…",
+            "title": "Games no longer installed"
+        },
+        "rescan": "Rescan",
+        "select": "Select {{title}}",
+        "subtitle": "Games installed by {{launcher}} in this prefix:",
+        "success": {
+            "message_one": "The game was added to your library.",
+            "message_other": "{{count}} games were added to your library.",
+            "none": "No new games were added; they are already in your library.",
+            "title": "Added to your library"
+        },
+        "title": "Scan installed games"
+    },
     "sdl": {
         "title": "Select components to Install"
     },
@@ -368,6 +410,15 @@
         "winecrossoverbottle": "CrossOver Bottle"
     },
     "sideload": {
+        "advanced": {
+            "hint": "Optional. Configure Wine dependencies, the UMU GAMEID and environment variables before installing.",
+            "title": "Advanced",
+            "umu-id": "UMU GAMEID",
+            "umu-info": "UMU uses GAMEID to apply Proton fixes and store metadata. Set it when the game or launcher is missing from the UMU database.",
+            "umu-placeholder": "Leave blank to use the default",
+            "winetricks": "Run winetricks",
+            "winetricks-description": "Install Wine dependencies in the selected prefix. They are used by the installer and by the app after it is added."
+        },
         "field": {
             "title": "Title"
         },
@@ -385,7 +436,13 @@
             "cover-hint": "Cover/Hero Art (click on the image to search on SteamGridDB)",
             "exe": "Select Executable",
             "fullscreen": "Launch Fullscreen (F11 to exit)",
+            "game-executable": "Game executable",
             "image-hint": "Square Art (click on the image to search on SteamGridDB)",
+            "launcher-exe": "Heroic identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.",
+            "launcher-exe-label": "Launcher executable",
+            "launcher-exe-placeholder": "Launcher executable",
+            "launcher-shortcuts-hint": "Heroic found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.",
+            "launcher-shortcuts-title": "Detected software — choose the launcher",
             "no-proton-shortcuts": {
                 "subtitle": "Heroic didn't detect any installed software. Please select the executable manually instead.",
                 "title": "No shortcuts found"
@@ -403,6 +460,99 @@
             "title": "Add a title to your Game/App",
             "url": "Paste the Game URL here",
             "useragent": "Write a custom user agent here to be used on this browser app/game"
+        },
+        "presets": {
+            "add": "Add",
+            "add-again": "Add again",
+            "badge-launcher": "Launcher",
+            "badge-web": "Web app",
+            "battlenet": {
+                "description": "Blizzard's launcher for World of Warcraft, Diablo, Overwatch and more."
+            },
+            "cancel": "Cancel",
+            "check-again": "Check again",
+            "closing": {
+                "cancel": "Keep installing",
+                "continue": "Close anyway",
+                "message": "The installer is still running. Close the window anyway? The installer may keep running in the background.",
+                "title": "Installation is still running"
+            },
+            "continue": "Continue anyway",
+            "custom": {
+                "action": "Custom",
+                "description": "Use any executable, script or web URL.",
+                "store-hint": "Epic, GOG and Amazon games should be imported from your library after logging in, not added here.",
+                "title": "Add a custom app, game or script"
+            },
+            "detecting": "Looking for the installed application…",
+            "disclaimer-short": "Presets download the official installer directly from the vendor. No third-party software is bundled.",
+            "done": "Executable found, you can finish the setup.",
+            "downloading": "Downloading the installer…",
+            "downloading-hint": "Heroic downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.",
+            "ea-app": {
+                "description": "Electronic Arts' launcher for EA games.",
+                "note": "The EA app needs a recent Wine version. If the installer fails, try a different Wine or Proton version in the setup step."
+            },
+            "error": {
+                "description": "Heroic could not finish setting up {{title}}. You can try again or select the executable manually.",
+                "title": "Something went wrong"
+            },
+            "installed": "Installed",
+            "installed-warning": {
+                "message": "Continuing will run the preset again and may reinstall or overwrite files in {{prefix}}. You can change the prefix in the next step.",
+                "no-prefix-message": "Continuing will run the preset again. You can adjust the setup in the next step.",
+                "title": "{{title}} is already installed"
+            },
+            "macos-installer-notice": "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Heroic's graphics settings. Close it, finish the setup, and start {{title}} from Heroic.",
+            "macos-requires-crossover": "macOS: this launcher needs the commercial CrossOver version. Free Wine builds can install it, but its window does not open.",
+            "next-steps": "Open {{title}}, sign in, install a game there, then return to this page and use \"Scan games\" to add it to Heroic.",
+            "not-found": {
+                "description": "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",
+                "title": "We couldn't find the installed app"
+            },
+            "or-use-presets": "Or use one of our presets",
+            "prefix-warning": {
+                "message": "Heroic found an existing prefix at {{prefix}}. Continuing will reuse it. You can change it in the next step.",
+                "title": "A Wine prefix already exists"
+            },
+            "preparing": "Preparing the installer…",
+            "retry": "Try again",
+            "retry-interactive": "Run installer interactively",
+            "running": {
+                "description": "Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Heroic can continue. You can also continue now and pick the executable manually.",
+                "title": "Complete the {{title}} installation",
+                "waiting-log": "Waiting for installer output…"
+            },
+            "scan-platform-note": "Scanning installed games is currently available on Linux and macOS only. On Windows, add games with the custom flow for now.",
+            "select-manually": "Select executable manually",
+            "silent-install": {
+                "description": "Run the installer without showing its window. Turn this off if the silent install fails.",
+                "title": "Silent installation"
+            },
+            "step": {
+                "install": "Installation",
+                "install-desc": "Download and run the installer",
+                "install-options": "Installation options",
+                "install-options-desc": "Silent installation",
+                "options": "Options",
+                "options-desc": "Executable and launch options",
+                "setup": "Setup",
+                "setup-desc": "Wine prefix and version"
+            },
+            "subtitle": "Start from a preset, or add your own executable or web URL.",
+            "title": "Add a game or app",
+            "ubisoft-connect": {
+                "description": "Ubisoft's launcher for Assassin's Creed, Far Cry and more.",
+                "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, check Heroic's wiki page for Ubisoft Connect."
+            },
+            "warning": {
+                "cancel": "Cancel",
+                "continue": "Continue anyway"
+            },
+            "xbox-cloud": {
+                "description": "Stream Xbox games from the cloud in a dedicated fullscreen window.",
+                "note": "Xbox Cloud Gaming is officially supported in Edge and Chrome on Windows and macOS. On Linux, Microsoft may block streaming, and gamepad support depends on your setup."
+            }
         },
         "step": {
             "compat": "Compatibility",

@@ -37,6 +37,7 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
   const location = useLocation()
   const { installingEpicGame, libraryStatus } = useContext(ContextProvider)
   const [gameTitle, setGameTitle] = useState('')
+  const [isScannedGame, setIsScannedGame] = useState(false)
 
   const isGameRunning = libraryStatus.find(
     (st) =>
@@ -66,6 +67,7 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
     }
 
     setGameTitle(gameInfo.overrides?.title || gameInfo.title)
+    setIsScannedGame(Boolean(gameInfo.sourcePresetId))
 
     const { install } = gameInfo
     if (install.platform?.toLowerCase() !== 'windows') {
@@ -80,7 +82,10 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
     const defaultSettings = await window.api.requestGameSettings('default')
 
     setWinePrefix(gameSettings.winePrefix)
-    setDisableDeleteWine(gameSettings.winePrefix === defaultSettings.winePrefix)
+    setDisableDeleteWine(
+      gameSettings.winePrefix === defaultSettings.winePrefix ||
+        Boolean(gameInfo.sourcePresetId)
+    )
   }
 
   useEffect(() => {
@@ -201,10 +206,15 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
             )}
             {disableDeleteWine && (
               <p className="default-wine-warning">
-                {t(
-                  'gamepage:box.uninstall.prefix_warning',
-                  'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
-                )}
+                {isScannedGame
+                  ? t(
+                      'gamepage:box.uninstall.shared_prefix_warning',
+                      'This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.'
+                    )
+                  : t(
+                      'gamepage:box.uninstall.prefix_warning',
+                      'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
+                    )}
               </p>
             )}
             {!isDlc && (

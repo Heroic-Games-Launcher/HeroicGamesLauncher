@@ -286,6 +286,14 @@ export interface GameInfo {
   dlcList?: GameMetadataInner[]
   customUserAgent?: string
   launchFullScreen?: boolean
+  /** Id of the Add Game preset this entry was created from, if any. */
+  presetId?: string
+  /** Launcher preset this game was discovered from. */
+  sourcePresetId?: string
+  /** Store-specific id (e.g. Ubisoft game id) for scanned games. */
+  storeGameId?: string
+  /** Protocol URL used to launch a game through its store client. */
+  launchUrl?: string
   overrides?: {
     title?: string
     art_cover?: string

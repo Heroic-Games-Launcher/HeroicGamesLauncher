@@ -51,6 +51,10 @@ import type {
   WineVersionInfo
 } from '../types'
 import type {
+  MissingSideloadGame,
+  ScannedSideloadGame
+} from '../sideload_presets'
+import type {
   CatalogLocaleSettings,
   CatalogProduct,
   GogDealsRegion
@@ -544,6 +548,34 @@ interface AsyncIPCFunctions {
   getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
   rollbackHeroicBackup: () => Promise<HeroicApplyResult>
   restartHeroic: () => Promise<void>
+  getSideloadPresetArtwork: (presetId: string) => Promise<{
+    square: string
+    hero: string
+  }>
+  downloadSideloadPresetInstaller: (
+    presetId: string
+  ) => Promise<{ installerPath: string }>
+  runSideloadPresetInstaller: (
+    presetId: string,
+    silent?: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
+  getSideloadPresetStatuses: () => Promise<
+    Record<
+      string,
+      { installed: boolean; prefixExists: boolean; prefix?: string }
+    >
+  >
+  scanSideloadPresetGames: (presetId: string) => Promise<{
+    games: ScannedSideloadGame[]
+    missing: MissingSideloadGame[]
+    prefix?: string
+    error?: string
+  }>
+  addScannedSideloadGames: (
+    presetId: string,
+    gameIds: string[]
+  ) => Promise<{ added: string[]; error?: string }>
 }
 
 interface FrontendMessages {
@@ -599,6 +631,10 @@ interface FrontendMessages {
     >
   ) => void
   itchioOAuthCallback: (url: string) => void
+  presetDownloadProgress: (progress: {
+    presetId: string
+    progress: number
+  }) => void
 
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void
