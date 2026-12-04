@@ -1,6 +1,12 @@
 import './index.css'
 
-import React, { useContext, useEffect, useRef, useState } from 'react'
+import React, {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState
+} from 'react'
 
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -70,6 +76,7 @@ function Settings() {
   const [isCopiedToClipboard, setCopiedToClipboard] = useState(false)
   const [searchTarget, setSearchTarget] =
     useState<ResolvedSettingsSearchEntry | null>(null)
+  const settingsWrapperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!isCopiedToClipboard) return
@@ -92,7 +99,41 @@ function Settings() {
     isGeneralSettings ||
     isGamepadSettings ||
     isRunnersSettings ||
-    isAdvancedSetting
+    isAdvancedSetting ||
+    isGamesSettings
+
+  // The sticky stack depends on real header/sidebar sizes: the header can wrap
+  // and the narrow navigation can grow to several rows.
+  useLayoutEffect(() => {
+    const wrapper = settingsWrapperRef.current
+    if (!wrapper) return
+
+    const header = wrapper.querySelector<HTMLElement>('.headerTitle')
+    const sidebar = wrapper.querySelector<HTMLElement>('.settingsSidebar')
+    const searchRow = wrapper.querySelector<HTMLElement>('.settingsSearchRow')
+
+    const update = () => {
+      const headerHeight = header?.getBoundingClientRect().height ?? 0
+      const paneOffset = isNarrow
+        ? (sidebar?.getBoundingClientRect().height ?? 0)
+        : (searchRow?.getBoundingClientRect().height ?? 0)
+
+      wrapper.style.setProperty('--settings-sticky-header', `${headerHeight}px`)
+      wrapper.style.setProperty(
+        '--settings-sticky-tabs',
+        `${headerHeight + paneOffset}px`
+      )
+    }
+
+    update()
+
+    const observer = new ResizeObserver(update)
+    if (header) observer.observe(header)
+    if (sidebar) observer.observe(sidebar)
+    if (searchRow) observer.observe(searchRow)
+
+    return () => observer.disconnect()
+  }, [isNarrow, type, currentConfig])
 
   useEffect(() => {
     if (!searchTarget || type !== searchTarget.tab) return
@@ -109,10 +150,18 @@ function Settings() {
         const title = t(searchTarget.titleKey).trim()
         const label = Array.from(
           document.querySelectorAll<HTMLElement>(
-            '.SettingRow__label, .selectFieldWrapper > label, .customCSSLabel, .SettingsCard__title'
+            '.SettingRow__label, .selectFieldWrapper > label, .customCSSLabel, .settingsSectionTitle, .SettingsCard__title'
           )
         ).find((element) => element.textContent?.trim() === title)
         row = label?.closest<HTMLElement>(rowSelector)
+      }
+
+      if (!row) {
+        const section = t(searchTarget.sectionKey).trim()
+        const cardTitle = Array.from(
+          document.querySelectorAll<HTMLElement>('.SettingsCard__title')
+        ).find((element) => element.textContent?.trim() === section)
+        row = cardTitle?.closest<HTMLElement>('.SettingsCard')
       }
 
       if (row) {
@@ -415,7 +464,7 @@ function Settings() {
     >
       <SettingsContext.Provider value={contextValues}>
         <div className={`Settings ${type}`}>
-          <div role="list" className="settingsWrapper">
+          <div role="list" className="settingsWrapper" ref={settingsWrapperRef}>
             <PageHeader
               backTo="/library"
               backLabel={t('button.backToLibrary', 'Back to library')}
@@ -457,7 +506,15 @@ function Settings() {
               >
                 {!isNarrow && settingsSearchRow}
                 {isGeneralSettings && <GeneralSettings />}
-                {isGamesSettings && <GamesSettings />}
+                {isGamesSettings && (
+                  <GamesSettings
+                    initialTab={
+                      searchTarget?.tab === 'games_settings'
+                        ? searchTarget.panel
+                        : undefined
+                    }
+                  />
+                )}
                 {isGamepadSettings && <GamepadSettings />}
                 {isRunnersSettings && <RunnersSettings />}
                 {isSyncSettings && <SyncSaves />}
