@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Jatka asentamista",
             "message": "Haluatko SÄILYTTÄÄ ladatut tiedostot?",
-            "title": "Pysäytä asennus"
+            "title": "Pysäytä asennus",
+            "removeFromQueue": "Poista jonosta",
+            "titleQueued": "Poista jonosta"
         },
         "uninstall": {
             "checkbox": "Poista prefix: {{prefix}}{{newLine}}Huom: Tätä ei voi perua ja tämä poistaa tiedostot, joita ei ole varmuuskopioitu.",
@@ -105,8 +107,14 @@
         "back": "Takaisin",
         "next": "Seuraava",
         "skip-installer": {
-            "title": "Ohita"
-        }
+            "title": "Ohita",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Ei tuettu",
     "disabled": "Pois käytöstä",
@@ -147,7 +155,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Tietoja"
+        "about": "Tietoja",
+        "detailsSection": "Yksityiskohdat",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Pysäytä asennus"
     },
     "gamecard": {
         "moving": "Siirretään",
@@ -191,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Ei DLC:tä saatavilla"
     },
     "install": {
         "disk-space-left": "Tilaa saatavilla",
@@ -214,7 +227,13 @@
         "flatpak-path-not-writtable": "Virhe: pääsy tähän polkuun on hiekkalaatikoinnin ulkopuolella ja evätty, tiedonmenetystä tulee tapahtumaan.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Pysäytä asennus",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -276,7 +295,12 @@
             "useragent": "Oma \"User Agent\"",
             "fullscreen": "Vaihda täyden ruudun näkymään (F11 poistuu)",
             "cover-hint": "Kansi/Sankaritaide (napsauta kuvan päällä etsiäksesi SteamGridDB:stä)",
-            "image-hint": "Neliötaide (napsauta kuvaa etsiäksesi SteamGridDB:stä)"
+            "image-hint": "Neliötaide (napsauta kuvaa etsiäksesi SteamGridDB:stä)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Liitä kuvan URL tähän, tai valitse kuva laitteeltasi",
@@ -289,13 +313,26 @@
             "title": "Tärkeää! Oletko lisäämässä peliä Epic/GOG/Amazon palvelusta? Klikkaa tästä!"
         },
         "images": {
-            "summary": "Kuvat"
+            "summary": "Kuvat",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Tarkista yhteensopivuus",
             "finish": "Viimeistele",
             "images": "Kuvat",
-            "install": "Pysäytä asennus"
+            "install": "Pysäytä asennus",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -332,7 +369,8 @@
         "gog-goodie": "Tämä peli ei näytä olevan asennettavissa. Tarkista ladattava sisältö osoitteessa https://gog.com/account",
         "winetricks": "Asetetaan Winetricks-korjauksia",
         "redist": "Asennetaan uudelleenjaeltavat osat ({{redist}})",
-        "importing": "Tuodaan"
+        "importing": "Tuodaan",
+        "unavailable": "Ei DLC:tä saatavilla"
     },
     "submenu": {
         "addShortcut": "Lisää pikakuvake",
@@ -423,5 +461,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Peruuta"
     }
 }

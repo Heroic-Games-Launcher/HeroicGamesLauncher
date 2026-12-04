@@ -29,9 +29,11 @@
             "exe": "Pilih Executable"
         },
         "stopInstall": {
-            "keepInstalling": "Tetap Menginstal",
+            "keepInstalling": "Tetap Memasang",
             "message": "Apakah Anda ingin MENYIMPAN berkas yang diunduh?",
-            "title": "Hentikan Pemasangan"
+            "title": "Hentikan Pemasangan",
+            "removeFromQueue": "Hapus dari Antrian",
+            "titleQueued": "Hapus dari Antrian"
         },
         "uninstall": {
             "checkbox": "Hapus prefiks: {{prefix}}{{newLine}}Catatan: Tindakan ini tidak dapat dibatalkan dan akan menghapus berkas yang belum dicadangkan.",
@@ -105,8 +107,14 @@
         "back": "Kembali",
         "next": "Berikutnya",
         "skip-installer": {
-            "title": "Lewati"
-        }
+            "title": "Lewati",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Tak Didukung",
     "disabled": "Dinonaktifkan",
@@ -147,7 +155,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Tentang"
+        "about": "Tentang",
+        "detailsSection": "Detail",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Hentikan Pemasangan"
     },
     "gamecard": {
         "moving": "Memindahkan",
@@ -191,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Tidak ada DLC yang tersedia"
     },
     "install": {
         "disk-space-left": "Ruang Penyimpanan yang Tersedia",
@@ -214,7 +227,13 @@
         "flatpak-path-not-writtable": "Kesalahan: Akses sandbox tidak diberikan ke lokasi ini, kehilangan data mungkin bisa terjadi.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Hentikan Pemasangan",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -276,7 +295,12 @@
             "useragent": "Kustomisasi User Agent",
             "fullscreen": "Luncurkan Layar Penuh (F11 untuk keluar)",
             "cover-hint": "Gambar Sampul/Hero (klik pada gambar untuk mencari di SteamGridDB)",
-            "image-hint": "Gambar Persegi (klik pada gambar untuk mencari di SteamGridDB)"
+            "image-hint": "Gambar Persegi (klik pada gambar untuk mencari di SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Tempel URL gambar atau pilih salah satu dari komputer Anda",
@@ -289,13 +313,26 @@
             "title": "Penting! Apakah Anda menambahkan game dari Epic/GOG/Amazon? Klik di sini!"
         },
         "images": {
-            "summary": "Gambar"
+            "summary": "Gambar",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Periksa Kompatibilitas",
             "finish": "Selesai",
             "images": "Gambar",
-            "install": "Hentikan Pemasangan"
+            "install": "Hentikan Pemasangan",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -332,7 +369,9 @@
         "gog-goodie": "Game ini tampaknya tidak dapat diinstal. Periksa konten yang dapat diunduh di https://gog.com/account",
         "winetricks": "Menerapkan perbaikan Winetricks",
         "redist": "Menginstal Redistributable ({{redist}})",
-        "importing": "Mengimpor"
+        "importing": "Mengimpor",
+        "removed": "Hapus",
+        "unavailable": "Tidak ada DLC yang tersedia"
     },
     "submenu": {
         "addShortcut": "Tambahkan pintasan",
@@ -423,5 +462,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Batalkan"
     }
 }

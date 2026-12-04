@@ -11,7 +11,7 @@
             "message": "Việc này có thể mất nhiều thời gian, bạn có chắc không?",
             "path": "Chọn nơi bạn muốn di chuyển",
             "title": "Di Chuyển Cài Đặt Trò Chơi",
-            "steamMessage": ""
+            "steamMessage": "Trình quản lý lưu trữ của Steam sẽ mở ra để di chuyển trò chơi này sang ổ đĩa khác. Heroic sẽ làm mới trang khi quá trình hoàn tất."
         },
         "no": "KHÔNG",
         "repair": {
@@ -31,7 +31,10 @@
         "stopInstall": {
             "keepInstalling": "Tiếp Tục Cài Đặt",
             "message": "Bạn có muốn GIỮ các tệp đã tải xuống không?",
-            "title": "Dừng Cài Đặt"
+            "title": "Dừng Cài Đặt",
+            "removeFromQueue": "Xóa khỏi hàng chờ",
+            "titleQueued": "Xóa khỏi hàng chờ",
+            "messageQueued": "Chưa có gì được tải xuống cả, vì vậy việc xóa nó khỏi hàng đợi sẽ không xóa bất cứ thứ gì."
         },
         "uninstall": {
             "checkbox": "Xóa tiền tố: {{prefix}}{{newLine}}Lưu ý: Thao tác này không thể hoàn tác và cũng sẽ xóa các tệp lưu chưa được sao lưu.",
@@ -101,13 +104,19 @@
         "edit-game": "Sửa đổi App/Game",
         "favourite": "Thêm vào mục ưa thích",
         "unfavourite": "Xóa khỏi mục ưa thích",
-        "backToLibrary": "",
+        "backToLibrary": "Trở lại thư viện",
         "steamStore": "",
         "back": "Back",
         "next": "Tiếp",
         "skip-installer": {
-            "title": "Bỏ Qua"
-        }
+            "title": "Bỏ Qua",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Không Hỗ Trợ",
     "disabled": "Tắt",
@@ -148,7 +157,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Giới thiệu"
+        "about": "Giới thiệu",
+        "detailsSection": "Chi Tiết",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Dừng quá trình cài đặt"
     },
     "gamecard": {
         "moving": "Đang Chuyển",
@@ -213,7 +226,12 @@
         "flatpak-path-not-writtable": "Lỗi: Quyền truy cập sandbox không được cấp cho đường dẫn này, mất dữ liệu sẽ xảy ra.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "Bản mở rộng",
+            "installation": "Dừng quá trình cài đặt"
+        }
     },
     "label": {
         "game": {
@@ -276,7 +294,12 @@
             "fullscreen": "Khởi Chạy Toàn Màn Hình (F11 để thoát)",
             "useragent": "Tác Nhân Người Dùng Tùy Chỉnh",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Dán URL của Hình ảnh hoặc chọn một hình ảnh từ máy tính của bạn",
@@ -289,12 +312,26 @@
             "title": "Quan trọng! Bạn có đang thêm trò chơi từ Epic/GOG/Amazon không? Bấm vào đây!"
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Kiểm tra độ tương thích",
             "finish": "Hoàn thành",
-            "install": "Dừng quá trình cài đặt"
+            "install": "Dừng quá trình cài đặt",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -422,5 +459,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Hủy"
     }
 }

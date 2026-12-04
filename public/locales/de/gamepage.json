@@ -31,7 +31,11 @@
         "stopInstall": {
             "keepInstalling": "Installation fortsetzen",
             "message": "Möchtest du die heruntergeladenen Dateien BEHALTEN?",
-            "title": "Installation abbrechen"
+            "title": "Installation abbrechen",
+            "stopDeleteFiles": "Anhalten und Dateien löschen",
+            "stopKeepFiles": "Anhalten und Dateien behalten",
+            "removeFromQueue": "Aus Warteschlange entfernen",
+            "titleQueued": "Aus Warteschlange entfernen"
         },
         "uninstall": {
             "checkbox": "Präfix entfernen: {{prefix}}{{newLine}}Hinweis: Dies kann nicht rückgängig gemacht werden und löscht auch nicht gesicherte Spielstände.",
@@ -154,7 +158,11 @@
         "tabs": "Spielinformationen",
         "overview": "Überblick",
         "hoursPlayedShort": "{{hours}} Stunden",
-        "about": "Über Heroic"
+        "about": "Über Heroic",
+        "detailsSection": "Details",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Installation abbrechen"
     },
     "gamecard": {
         "moving": "Wird verschoben",
@@ -198,7 +206,8 @@
             "enabled": "Aktiviert — klicken zum deaktivieren",
             "notBought": "Nicht im Besitz",
             "disabled": "Deaktiviert — klicken zum aktivieren"
-        }
+        },
+        "scoreNotAvailable": "Keine Spieleerweiterungen verfügbar"
     },
     "install": {
         "disk-space-left": "Verfügbarer Speicherplatz",
@@ -221,7 +230,13 @@
         "flatpak-path-not-writtable": "Fehler: Sandbox-Zugriff auf diesen Pfad nicht gewährt, Datenverlust wird eintreten.",
         "free": "kostenlos",
         "steam-no-libraries": "Keine Steam Bibliotheksordner gefunden - füge zuerst eine Festplatte in Steam hinzu.",
-        "steam-path": "Installationspfad (Steam Bibliothek)"
+        "steam-path": "Installationspfad (Steam Bibliothek)",
+        "linux-arm-native-warning": "Native Linux-Spiele sind für x86 64 gebaut und benötigen einen Emulator wie FEX um auf ARM laufen. Die Installation der Windows-Version wird empfohlen.",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Installation abbrechen",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -380,7 +395,10 @@
         "prerequisites": "Installiere Voraussetzungen",
         "winetricks": "Winetricks-Fehlerkorrekturen anwenden",
         "redist": "Installiere weiterverteilbare Komponenten ({{redist}})",
-        "importing": "Importiere"
+        "importing": "Importiere",
+        "removed": "Entfernen",
+        "unavailable": "Keine Spieleerweiterungen verfügbar",
+        "moving-short": "Wird verschoben"
     },
     "submenu": {
         "addShortcut": "Verknüpfung hinzufügen",
@@ -417,6 +435,11 @@
         "redMod": {
             "collapsible": "REDmod-Integration",
             "enable": "Mods aktivieren"
+        },
+        "steam": {
+            "noInfo": "Aurelia konnte die Sprachen dieses Spiels nicht auflisten. Überprüfe, ob Du bei Steam angemeldet bist.",
+            "noLanguages": "Um die Sprache eines Steam-Spiels zu ändern, wird eine neuere Aurelia Version benötigt.",
+            "oneLanguage": "Dieses Spiel ist nur in einer Sprache verfügbar."
         }
     },
     "third-party-managed": {
@@ -456,6 +479,9 @@
     "itchio": {
         "import": {
             "warning": "Ordner die durch die itch.io App installiert wurden sind komplett importiert, inclusive Updates. Für alle anderen Ordner kann Heroic nicht nach Update suchen, und das Deinstallieren von Spielen wird ihre Dateien nicht löschen."
+        },
+        "status": {
+            "unowned": "Nicht im Besitz"
         }
     },
     "steam": {
@@ -471,5 +497,10 @@
             "message": "Online-Funktionen funktionieren möglicherweise nicht.",
             "title": "Steam Konto ist nicht in Heroic angemeldet"
         }
+    },
+    "store_status_warning": {
+        "agree": "Ich Stimme zu",
+        "cancel": "Absagen",
+        "title": "Achtung"
     }
 }

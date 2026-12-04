@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Продолжить установку",
             "message": "Оставить установленные файлы?",
-            "title": "Прекращение установки"
+            "title": "Прекращение установки",
+            "removeFromQueue": "Удалить из очереди",
+            "titleQueued": "Удалить из очереди"
         },
         "uninstall": {
             "checkbox": "Удалить префикс: {{prefix}}{{newLine}} Примечание: Это действие нельзя отменить, и оно также приведет к удалению файлов сохранений.",
@@ -106,8 +108,14 @@
         "back": "Назад",
         "next": "Следующий",
         "skip-installer": {
-            "title": "Пропустить"
-        }
+            "title": "Пропустить",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Не поддерживается",
     "disabled": "Выключено",
@@ -148,7 +156,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "О программе"
+        "about": "О программе",
+        "detailsSection": "Подробности",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Информация",
+        "installation": "Прекращение установки"
     },
     "gamecard": {
         "moving": "Перемещение",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Нет доступных DLC"
     },
     "install": {
         "disk-space-left": "Свободное место",
@@ -215,7 +228,13 @@
         "flatpak-path-not-writtable": "Ошибка: доступ к песочнице по этому пути не предоставлен, произойдёт потеря данных.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Прекращение установки",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -299,7 +318,12 @@
             "useragent": "Пользовательский User Agent",
             "fullscreen": "Запустить полноэкранный режим (F11 для выхода)",
             "cover-hint": "Обложка/Фоновое изображение (нажмите на изображение для поиска в SteamGridDB)",
-            "image-hint": "Квадратное изображение (нажмите на изображение для поиска в SteamGridDB)"
+            "image-hint": "Квадратное изображение (нажмите на изображение для поиска в SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Вставьте сюда URL-адрес изображения или выберите его с вашего компьютера",
@@ -312,13 +336,26 @@
             "title": "Это важно! Вы добавляете игру от Epic/GOG/Amazon? Нажмите здесь!"
         },
         "images": {
-            "summary": "Изображения"
+            "summary": "Изображения",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Проверить совместимость",
             "finish": "Завершить",
             "images": "Изображения",
-            "install": "Прекращение установки"
+            "install": "Прекращение установки",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -356,7 +393,10 @@
         "prerequisites": "Установка требуемых компонентов",
         "winetricks": "Применение исправлений Winetricks",
         "redist": "Установка распространяемых файлов ({{redist}})",
-        "importing": "Импорт"
+        "importing": "Импорт",
+        "removed": "Удалить",
+        "unavailable": "Нет доступных DLC",
+        "moving-short": "Перемещение"
     },
     "submenu": {
         "addShortcut": "Создать ярлык",
@@ -447,5 +487,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Отмена"
     }
 }

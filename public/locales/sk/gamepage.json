@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Pokračujte v inštalácii",
             "message": "Prajete si PONECHAŤ stiahnuté súbory?",
-            "title": "Zastaviť inštaláciu"
+            "title": "Zastaviť inštaláciu",
+            "removeFromQueue": "Vymazať z rady",
+            "titleQueued": "Vymazať z rady"
         },
         "uninstall": {
             "checkbox": "Odstrániť predponu: {{prefix}}{{newLine}}Poznámka: Túto akciu nie je možné vrátiť späť a odstránia sa tým aj nezálohované uložené súbory.",
@@ -102,7 +104,17 @@
         "unfavourite": "Odstrániť z obľúbených",
         "backToLibrary": "",
         "steamStore": "",
-        "back": "Back"
+        "back": "Back",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Nepodporované",
     "disabled": "Zakázané",
@@ -143,7 +155,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "About"
+        "about": "About",
+        "detailsSection": "Podrobnosti",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Zastaviť inštaláciu"
     },
     "gamecard": {
         "moving": "Presúvanie",
@@ -187,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Žiadne DLC dostupné"
     },
     "install": {
         "disk-space-left": "Uložisko k dispozícii",
@@ -208,7 +225,12 @@
         "flatpak-path-not-writtable": "Chyba: Tejto ceste nebol udelený prístup do Sandboxu, dôjde k strate údajov.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Zastaviť inštaláciu"
+        }
     },
     "label": {
         "game": {
@@ -270,7 +292,12 @@
             "fullscreen": "Spustiť na celú obrazovku (ukončiť z F11)",
             "useragent": "Vlastný Useragent",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Sem prilepte adresu URL obrázka",
@@ -283,12 +310,26 @@
             "content": "Nepoužívajte túto funkciu.<br />Namiesto, <3>log do</3> obchod, hľadať hru vo vašej knižnici, otvorte inštalačný dialóg a kliknite na \"Import Game \" tlačidlo"
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Skontrolujte kompatibilitu",
             "finish": "Dokončiť",
-            "install": "Zastaviť inštaláciu"
+            "install": "Zastaviť inštaláciu",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -325,7 +366,8 @@
         "goodie": "Nedá sa nainštalovať",
         "redist": "Inštalujem Redistributables ({{redist}})",
         "winetricks": "Aplikujem opravy Winetricks",
-        "importing": ""
+        "importing": "",
+        "unavailable": "Žiadne DLC dostupné"
     },
     "submenu": {
         "addShortcut": "Pridať skratku",
@@ -416,5 +458,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Cancel"
     }
 }

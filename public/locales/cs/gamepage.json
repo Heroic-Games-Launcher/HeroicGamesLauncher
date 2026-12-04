@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Pokračovat v instalaci",
             "message": "Chcete PONECHAT stažené soubory?",
-            "title": "Zastavit instalaci"
+            "title": "Zastavit instalaci",
+            "removeFromQueue": "Odebrat z fronty",
+            "titleQueued": "Odebrat z fronty"
         },
         "uninstall": {
             "checkbox": "Odebrat prefix: {{prefix}}{{newLine}}Upozornění: tato akce je nevratná a také odstraní nezálohované uložené soubory.",
@@ -154,7 +156,11 @@
         "about": "O aplikaci",
         "hoursPlayedShort": "{{hours}} hodin",
         "overview": "Přehled",
-        "tabs": "Informace o hře"
+        "tabs": "Informace o hře",
+        "detailsSection": "Podrobnosti",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Zastavit instalaci"
     },
     "gamecard": {
         "moving": "Přesouvám",
@@ -198,7 +204,8 @@
             "enabled": "Povoleno — kliknutím zakážete",
             "notBought": "Nevlastněné",
             "disabled": "Zakázáno — kliknutím povolíte"
-        }
+        },
+        "scoreNotAvailable": "Není k dispozici"
     },
     "install": {
         "disk-space-left": "Volné místo",
@@ -221,7 +228,13 @@
         "flatpak-path-not-writtable": "Chyba: této cestě nebyl udělen přístup k sandboxu, vyskytne se ztráta dat.",
         "free": "zdarma",
         "steam-no-libraries": "Nebyly nalezeny žádné složky knihovny Steam – nejprve přidejte disk do Steamu.",
-        "steam-path": "Cesta k instalaci (knihovna Steam)"
+        "steam-path": "Cesta k instalaci (knihovna Steam)",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Zastavit instalaci",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -380,7 +393,9 @@
         "prerequisites": "Instalace závislostí",
         "winetricks": "Aplikace oprav Winetricks",
         "redist": "Instalace Redistributables ({{redist}})",
-        "importing": "Importování"
+        "importing": "Importování",
+        "removed": "Odstranit",
+        "unavailable": "Není k dispozici"
     },
     "submenu": {
         "addShortcut": "Přidat zástupce",
@@ -456,6 +471,10 @@
     "itchio": {
         "import": {
             "warning": "Složky nainstalované itch.io se importují v plném rozsahu, včetně aktualizací. U ostatních složek nemůže Heroic kontrolovat dostupnost aktualizací a jejich odinstalování nevede k odstranění herních souborů."
+        },
+        "status": {
+            "bundle": "Balíčky",
+            "unowned": "Nevlastněné"
         }
     },
     "steam": {
@@ -471,5 +490,10 @@
             "message": "Online funkce nemusí fungovat.",
             "title": "Účet Steam není přihlášen do Heroic"
         }
+    },
+    "store_status_warning": {
+        "agree": "Souhlasím",
+        "cancel": "Zrušit",
+        "title": "Upozornění"
     }
 }

@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Continuați să instalați",
             "message": "Doriți să PĂSTRAȚI fișierele descărcate?",
-            "title": "Opriți instalarea"
+            "title": "Opriți instalarea",
+            "removeFromQueue": "Eliminare din coadă",
+            "titleQueued": "Eliminare din coadă"
         },
         "uninstall": {
             "checkbox": "Eliminarea prefixului: {{prefix}}{{newLine}}Notă: Acest lucru nu poate fi anulat și se vor șterge fișierele de salvare fără backup.",
@@ -103,7 +105,17 @@
         "favourite": "",
         "unfavourite": "",
         "steamStore": "",
-        "back": "Negru"
+        "back": "Negru",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Neacceptat",
     "disabled": "Dezactivat",
@@ -144,7 +156,9 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Despre"
+        "about": "Despre",
+        "detailsSection": "Detalii",
+        "installation": "Opriți instalarea"
     },
     "gamecard": {
         "moving": "Mutare",
@@ -209,7 +223,13 @@
         "flatpak-path-not-writtable": "",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC-uri",
+            "installation": "Opriți instalarea",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -271,7 +291,12 @@
             "useragent": "",
             "fullscreen": "",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Lipește adresa URL a unei imagini sau selectează una de pe computer",
@@ -284,12 +309,26 @@
             "title": ""
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Verificați compatibilitatea",
             "finish": "Finalizare",
-            "install": "Opriți instalarea"
+            "install": "Opriți instalarea",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -326,7 +365,8 @@
         "goodie": "Nu se poate instala",
         "redist": "",
         "winetricks": "",
-        "importing": "Importă"
+        "importing": "Importă",
+        "moving-short": "Mutare"
     },
     "submenu": {
         "addShortcut": "Adaugă scurtătură",
@@ -417,5 +457,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Cancel"
     }
 }

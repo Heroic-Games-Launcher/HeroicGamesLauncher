@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Συνέχιση εγκατάστασης",
             "message": "Θέλετε να ΔΙΑΤΗΡΗΣΕΤΕ τα ληφθέντα αρχεία;",
-            "title": "Διακοπή εγκατάστασης"
+            "title": "Διακοπή εγκατάστασης",
+            "removeFromQueue": "Remove from Queue",
+            "titleQueued": "Remove from Queue"
         },
         "uninstall": {
             "checkbox": "Αφαίρεση prefix: {{prefix}}{{newLine}}Σημείωση: Αυτή η ενέργεια δεν μπορεί να αναιρεθεί και θα αφαιρέσει επίσης τα αρχεία αποθήκευσης που δεν έχουν αντίγραφα ασφαλείας.",
@@ -105,8 +107,14 @@
         "back": "Πίσω",
         "next": "Επόμενο",
         "skip-installer": {
-            "title": "Παράλειψη"
-        }
+            "title": "Παράλειψη",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Μη υποστηριζόμενο",
     "disabled": "Απενεργοποιημένο",
@@ -147,7 +155,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": ""
+        "about": "",
+        "detailsSection": "Λεπτομέριες",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Εγκατάσταση"
     },
     "gamecard": {
         "moving": "Μετακίνηση",
@@ -191,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Δεν υπάρχει διαθέσιμο DLC"
     },
     "install": {
         "disk-space-left": "Διαθέσιμος Αποθηκευτικός Χώρος",
@@ -212,7 +225,12 @@
         "flatpak-path-not-writtable": "Σφάλμα: Δεν έχει χορηγηθεί πρόσβαση στο Sandbox, Θα προκληθεί απώλεια δεδομένων.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Εγκατάσταση"
+        }
     },
     "label": {
         "game": {
@@ -273,7 +291,12 @@
             "useragent": "Προσαρμοσμένος πράκτορας χρήστη",
             "fullscreen": "Εκκίνηση πλήρους οθόνης (F11 για έξοδο)",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Επικολλήστε μια διεύθυνση URL μιας εικόνας ή επιλέξτε μία από τον υπολογιστή σας",
@@ -286,11 +309,26 @@
             "content": "ΜΗΝ χρησιμοποιείτε αυτήν τη λειτουργία για αυτό.<br />Αντίθετα, <3>συνδεθείτε</3> στο κατάστημα, αναζητήστε το παιχνίδι στη συλλογή σας, ανοίξτε το παράθυρο διαλόγου εγκατάστασης και κάντε κλικ στο κουμπί &quot;Εισαγωγή παιχνιδιού&quot;"
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "finish": "Finish",
-            "install": "Εγκατάσταση"
+            "install": "Εγκατάσταση",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": "",
+            "compat": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -327,7 +365,8 @@
         "goodie": "Δεν μπορεί να εγκατασταθεί",
         "winetricks": "Εφαρμογή των διορθώσεων του Winetricks",
         "redist": "Εγκατάσταση Αναδιανεμητών ({{redist}})",
-        "importing": "Εισαγωγή"
+        "importing": "Εισαγωγή",
+        "unavailable": "Δεν υπάρχει διαθέσιμο DLC"
     },
     "submenu": {
         "addShortcut": "Προσθήκη συντόμευσης",
@@ -418,5 +457,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Ακύρωση"
     }
 }

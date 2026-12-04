@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Instalatzen jarraitu",
             "message": "Fitxategiak deskargatuta MANTENDU nahi dituzu?",
-            "title": "Instalazioa gelditu"
+            "title": "Instalazioa gelditu",
+            "removeFromQueue": "Remove from Queue",
+            "titleQueued": "Remove from Queue"
         },
         "uninstall": {
             "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetze fitxategiak kenduko ditu ere.",
@@ -102,7 +104,18 @@
         "favourite": "Gehitu gogokoetara",
         "unfavourite": "Kendu gogokoenetik",
         "backToLibrary": "",
-        "steamStore": ""
+        "steamStore": "",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "back": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Onartu gabe",
     "disabled": "Desgaituta",
@@ -143,7 +156,9 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": ""
+        "about": "",
+        "detailsSection": "Xehetasunak",
+        "heroicLogoAlt": "Heroic Games Launcher"
     },
     "gamecard": {
         "moving": "Mugitzen",
@@ -210,7 +225,11 @@
         "flatpak-path-not-writtable": "",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCak"
+        }
     },
     "label": {
         "game": {
@@ -270,7 +289,12 @@
             "useragent": "",
             "fullscreen": "",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Paste an Image URL here",
@@ -283,10 +307,26 @@
             "title": ""
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
-            "finish": "Finish"
+            "finish": "Finish",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "install": "",
+            "compat-desc": "",
+            "images-desc": "",
+            "compat": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -323,7 +363,8 @@
         "goodie": "Ez da instalagarria",
         "redist": "",
         "winetricks": "",
-        "importing": ""
+        "importing": "",
+        "moving-short": "Mugitzen"
     },
     "submenu": {
         "addShortcut": "Sarbide zuzena gehitu",
@@ -414,5 +455,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Ezeztatu"
     }
 }

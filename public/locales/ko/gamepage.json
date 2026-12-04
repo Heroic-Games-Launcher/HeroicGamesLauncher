@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "계속 설치",
             "message": "다운로드한 파일을 유지하겠습니까?",
-            "title": "설치 중지"
+            "title": "설치 중지",
+            "removeFromQueue": "대기열에서 제거",
+            "titleQueued": "대기열에서 제거"
         },
         "uninstall": {
             "checkbox": "설치 경로 제거: {{prefix}}{{newLine}}참고: 이 작업은 실행 취소할 수 없으며 백업되지 않은 저장 파일도 제거됩니다.",
@@ -102,7 +104,17 @@
         "unfavourite": "즐겨찾기에서 제거",
         "backToLibrary": "",
         "steamStore": "",
-        "back": "뒤로"
+        "back": "뒤로",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "지원되지 않음",
     "disabled": "비활성화됨",
@@ -143,7 +155,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "정보"
+        "about": "정보",
+        "detailsSection": "세부 사항",
+        "heroicLogoAlt": "Heroic 게임 실행기",
+        "info": "Info",
+        "installation": "설치 중지"
     },
     "gamecard": {
         "moving": "이동하는 중",
@@ -187,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "사용 가능한 DLC 없음"
     },
     "install": {
         "disk-space-left": "사용 가능한 공간",
@@ -209,7 +226,12 @@
         "flatpak-path-not-writtable": "오류: 이 경로에 대한 샌드박스 접속이 허용되지 않아 데이터 손실이 발생합니다.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "설치 중지"
+        }
     },
     "label": {
         "game": {
@@ -271,7 +293,12 @@
             "useragent": "커스텀 사용자 에이전트",
             "fullscreen": "전체 화면 실행 (나가려면 F11)",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "여기에 이미지 URL 붙여넣기",
@@ -284,12 +311,26 @@
             "title": ""
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "호환성 확인",
             "finish": "완료",
-            "install": "설치 중지"
+            "install": "설치 중지",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -326,7 +367,8 @@
         "goodie": "설치할 수 없음",
         "redist": "재배포 가능 패키지 설치 ({{redist}})",
         "winetricks": "와인트릭스 수정 사항 적용",
-        "importing": "들여오기"
+        "importing": "들여오기",
+        "unavailable": "사용 가능한 DLC 없음"
     },
     "submenu": {
         "addShortcut": "바로가기 추가",
@@ -417,5 +459,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "취소"
     }
 }

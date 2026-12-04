@@ -30,11 +30,16 @@
         },
         "stopInstall": {
             "keepInstalling": "Fortsätt installationen",
-            "message": "Vill du behålla filerna som redan har hämtats?",
-            "title": "Avbryt installationen"
+            "message": "Behåll filerna som redan har hämtats om du vill fortsätta installationen senare, eller radera dem för att frigöra diskutrymme.",
+            "title": "Avbryt installationen?",
+            "stopDeleteFiles": "Avbryt och radera filer",
+            "stopKeepFiles": "Avbryt och behåll filer",
+            "removeFromQueue": "Ta bort från kön",
+            "titleQueued": "Ta bort från kön?",
+            "messageQueued": "Inga filer har hämtats än. Du kan ta bort spelet från kön utan att några filer raderas."
         },
         "uninstall": {
-            "checkbox": "Ta bort prefixet: {{prefix}}{{newLine}}Även sparfiler som inte har säkerhetskopierats tas bort. Detta går inte att ångra.",
+            "checkbox": "Ta bort Wine-prefixet: {{prefix}}{{newLine}}Även sparfiler som inte har säkerhetskopierats tas bort. Detta går inte att ångra.",
             "message": "Vill du avinstallera ”{{title}}”?",
             "settingcheckbox": "Radera inställningarna och loggen{{newLine}}Alla ändrade inställningar och loggen tas bort. Detta går inte att ångra.",
             "title": "Avinstallera",
@@ -71,11 +76,11 @@
     "button": {
         "add_to_favourites": "Lägg till i favoriter",
         "cancel": "Pausa eller avbryt",
-        "continue": "Fortsätt hämta",
+        "continue": "Fortsätt hämtningen",
         "finish": "Slutför",
         "force_update": "Tvinga fram en uppdatering om en finns",
         "force-innstall": "Tvinga fram installation",
-        "hide_game": "Dölj spel",
+        "hide_game": "Dölj spelet",
         "import": "Importera spel",
         "install": "Installera",
         "no-path-selected": "Ingen sökväg har valts",
@@ -105,8 +110,14 @@
         "back": "Bakåt",
         "next": "Nästa",
         "skip-installer": {
-            "title": "Hoppa över"
-        }
+            "title": "Hoppa över",
+            "subtitle": "Jag har redan en körbar fil som jag kan starta spelet med."
+        },
+        "run-installer": {
+            "subtitle": "Jag måste köra spelets installationsprogram innan jag kan spela.",
+            "title": "Kör installationsprogrammet"
+        },
+        "skip-waiting": "Hoppa över väntan"
     },
     "cloud_save_unsupported": "Stöds inte",
     "disabled": "Inaktiverad",
@@ -115,18 +126,18 @@
     },
     "enabled": "Aktiverad",
     "game": {
-        "downloadSize": "Storlek att hämta",
+        "downloadSize": "Hämtningsstorlek",
         "firstPlayed": "Spelades första gången",
         "getting-download-size": "Kontrollerar hur mycket som ska hämtas",
         "getting-install-size": "Kontrollerar hur mycket utrymme installationen kräver",
         "installSize": "Installationsstorlek",
         "language": "Språk",
         "lastPlayed": "Spelades senast",
-        "neverPlayed": "Aldrig spelat",
+        "neverPlayed": "Aldrig",
         "platform": "Välj vilken plattformsversion som ska installeras",
         "requirements": "Systemkrav",
         "totalPlayed": "Speltid",
-        "dlcs": "DLC",
+        "dlcs": "Speltillägg",
         "branch": {
             "disabled": "Inaktiverad",
             "password": "Ange lösenordet för den privata kanalen",
@@ -146,8 +157,20 @@
         "details": "Information om spelet",
         "tabs": "Spelinformation",
         "overview": "Översikt",
-        "hoursPlayedShort": "{{hours}} timmar",
-        "about": "Om"
+        "hoursPlayedShort": "{{hours}} h",
+        "about": "Om",
+        "detailsSection": "Detaljer",
+        "heroicLogoAlt": "Heroic Games Launchers logotyp",
+        "info": "Info",
+        "installation": "Installation",
+        "backgroundAlt": "Bakgrundsbild för {{title}}",
+        "coverAlt": "Omslag till {{title}}",
+        "logoAlt": "Logotyp för {{title}}",
+        "openStorePage": "Öppna spelets butikssida",
+        "screenshotAlt": "Skärmbild {{index}} från {{title}}",
+        "screenshots": "Skärmbilder",
+        "showLess": "Visa mindre",
+        "showMore": "Visa mer"
     },
     "gamecard": {
         "moving": "Flyttar",
@@ -166,7 +189,7 @@
     "howLongToBeat": "Tid för att klara spelet",
     "info": {
         "canRunOffline": "Internetanslutning krävs",
-        "installedPlatform": "Installerad plattform",
+        "installedPlatform": "Plattform för den installerade versionen",
         "path": "Installationssökväg",
         "size": "Storlek",
         "syncsaves": "Synkronisera sparfiler",
@@ -190,8 +213,9 @@
         "dlc": {
             "disabled": "Inaktiverat – klicka för att aktivera",
             "enabled": "Aktiverat – klicka för att inaktivera",
-            "notBought": "Ägs inte"
-        }
+            "notBought": "Du äger inte tillägget"
+        },
+        "scoreNotAvailable": "Betyg saknas"
     },
     "install": {
         "disk-space-left": "Tillgängligt utrymme",
@@ -214,7 +238,18 @@
         "flatpak-path-not-writtable": "Fel: Flatpak saknar åtkomst till den här sökvägen. Data kommer att gå förlorade.",
         "free": "ledigt",
         "steam-no-libraries": "Inga Steam-biblioteksmappar hittades – lägg först till en enhet i Steam.",
-        "steam-path": "Installationssökväg (Steam-bibliotek)"
+        "steam-path": "Installationssökväg (Steam-bibliotek)",
+        "linux-arm-native-warning": "Linuxversionen är byggd för x86_64 och behöver en emulator som FEX för att kunna köras på ARM. Vi rekommenderar att du installerar Windowsversionen.",
+        "tabs": {
+            "dlcs": "Speltillägg",
+            "installation": "Installation",
+            "wine": "Wine",
+            "ariaLabel": "Installationsflikar",
+            "components": "Komponenter"
+        },
+        "components": {
+            "required": "Obligatorisk"
+        }
     },
     "label": {
         "game": {
@@ -225,7 +260,7 @@
             "start": "Spela",
             "stop": "Spelet körs (stoppa)",
             "start_with_logs": "Spela med loggning",
-            "start_with_logs_hint": "Startar spelet och sparar en detaljerad logg som du kan använda för att rapportera problem"
+            "start_with_logs_hint": "Startar spelet och sparar en detaljerad logg som du kan använda för att rapportera problem."
         },
         "saves": {
             "syncing": "Synkroniserar sparfiler"
@@ -243,7 +278,7 @@
             "installation": "Avbryt installationen"
         },
         "releaseDate": "Utgivningsdatum",
-        "steam-family-share": "Steam Family Sharing"
+        "steam-family-share": "Familjedelning på Steam"
     },
     "launch": {
         "options": "Startalternativ...",
@@ -274,31 +309,49 @@
         "info": {
             "exe": "Välj körbar fil",
             "image": "Applikationens bild",
-            "title": "Spel-/programtitel",
+            "title": "Spelets eller programmets titel",
             "broser": "Webbadress",
             "useragent": "Anpassad användaragent",
             "fullscreen": "Starta i helskärmsläge (tryck på F11 för att lämna helskärmsläget)",
             "image-hint": "Kvadratisk bild (klicka på bilden för att söka på SteamGridDB)",
-            "cover-hint": "Omslagsbild eller bannerbild (klicka på bilden för att söka på SteamGridDB)"
+            "cover-hint": "Omslagsbild eller bannerbild (klicka på bilden för att söka på SteamGridDB)",
+            "proton-shortcuts": "Hittade program",
+            "no-proton-shortcuts": {
+                "title": "Inga genvägar hittades",
+                "subtitle": "Heroic hittade inga installerade program. Välj den körbara filen manuellt."
+            }
         },
         "placeholder": {
             "image": "Klistra in en bildadress eller välj en bild från datorn",
-            "title": "Ange en titel för spelet/programmet",
-            "url": "Klistra in spelets URL här",
+            "title": "Ange spelets eller programmets titel",
+            "url": "Klistra in spelets webbadress",
             "useragent": "Ange vilken användaragent som ska användas för det här webbaserade programmet eller spelet"
         },
         "import-hint": {
             "title": "Viktigt! Lägger du till ett spel från Epic, GOG eller Amazon?",
-            "content": "Använd inte den här funktionen för det.<br /><3>Logga in</3> i butiken, leta upp spelet i ditt bibliotek, öppna installationsdialogen och klicka på &quot;Importera spel&quot;."
+            "content": "Använd inte den här funktionen för det.<br /><3>Logga in</3> i butiken, leta upp spelet i ditt bibliotek, öppna installationsdialogen och klicka på ”Importera spel”."
         },
         "images": {
-            "summary": "Bilder"
+            "summary": "Bilder",
+            "preview": "Förhandsvisning",
+            "heading": "Välj spelomslag",
+            "subheading": "Välj en kvadratisk omslagsbild och en bannerbild, eller sök efter bilder på SteamGridDB."
         },
         "step": {
             "compat": "Kompatibilitet",
-            "finish": "Klar",
+            "finish": "Slutför",
             "images": "Bilder",
-            "install": "Installation"
+            "install": "Installation",
+            "install-desc": "Kör installationsprogrammet",
+            "finish-desc": "Körbar fil och inställningar",
+            "meta": "Metadata",
+            "meta-desc": "Namn och plattform",
+            "compat-desc": "Inställningar för Wine och Proton",
+            "images-desc": "Omslagsbild och bannerbild"
+        },
+        "install": {
+            "installing": "Installerar {{title}}…",
+            "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
         }
     },
     "specs": {
@@ -311,15 +364,15 @@
         "clickToUpdate": "Klicka för att uppdatera",
         "gameNotAvailable": "Spelet är inte tillgängligt",
         "hasUpdates": "Ny version tillgänglig!",
-        "installed": "Installerad",
+        "installed": "Installerat",
         "installing": "Installerar",
-        "moving": "Flyttar installationen. Vänta …",
+        "moving": "Flyttar installationen …",
         "notinstalled": "Spelet är inte installerat",
         "notSupported": "Stöds inte",
         "notSupportedGame": "Stöds inte",
-        "processing": "Bearbetar filer. Vänta …",
+        "processing": "Bearbetar filer …",
         "queued": "I kö",
-        "reparing": "Reparerar spelet. Vänta …",
+        "reparing": "Reparerar spelet …",
         "this-game-uses-third-party": "Spelet använder ett tredjepartsstartprogram och stöds inte ännu",
         "totalDownloaded": "Totalt hämtat",
         "uninstalling": "Avinstallerar",
@@ -336,7 +389,10 @@
         "prerequisites": "Installerar krav",
         "winetricks": "Tillämpar Winetricks-korrigeringar",
         "redist": "Installerar redistribuerbara komponenter ({{redist}})",
-        "importing": "Importerar"
+        "importing": "Importerar",
+        "removed": "Borttaget",
+        "unavailable": "Inte tillgängligt",
+        "delisted": "Säljs inte längre"
     },
     "submenu": {
         "addShortcut": "Skapa genväg",
@@ -373,7 +429,12 @@
         },
         "dlcsCollapsible": "Speltillägg",
         "versionCollapsable": "Spelversion",
-        "nodlcs": "Inga speltillägg är tillgängliga"
+        "nodlcs": "Inga speltillägg är tillgängliga",
+        "steam": {
+            "oneLanguage": "Spelet finns bara på ett språk.",
+            "noInfo": "Aurelia kunde inte visa vilka språk spelet stöder. Kontrollera att du är inloggad på Steam.",
+            "noLanguages": "Du behöver en nyare version av Aurelia för att byta språk i ett Steam-spel."
+        }
     },
     "third-party-managed": {
         "header": "Det här spelet hanteras av ett tredjepartsprogram",
@@ -389,7 +450,7 @@
             "pause": "Pausa hämtningen"
         }
     },
-    "wikiLink": "Viktig information om spelet:&nbsp;<1>Öppna sidan</1>",
+    "wikiLink": "Viktig information om spelet: <1>Öppna sidan</1>",
     "open-saves-folder": "Öppna mappen med sparfiler",
     "edit-game": {
         "advanced": "Avancerat",
@@ -412,6 +473,26 @@
     "itchio": {
         "import": {
             "warning": "Om mappen har installerats med itch.io-appen importeras hela spelet med stöd för uppdateringar. För andra mappar kan Heroic inte söka efter uppdateringar. Spelfilerna finns då kvar om du avinstallerar spelet."
+        },
+        "status": {
+            "bundle": "Paket",
+            "unowned": "Du äger inte spelet",
+            "free": "Gratis"
+        },
+        "catalog": {
+            "added": {
+                "message": "Spelet har lagts till i din samling ”heroic” på itch.io.",
+                "title": "Spelet har lagts till i din katalog"
+            },
+            "failed": {
+                "title": "Det gick inte att lägga till spelet i din katalog"
+            }
+        },
+        "locked": {
+            "add": "Lägg till i katalogen",
+            "message": "Heroic kan inte installera spelet eftersom du inte äger det och det inte är gratis på itch.io. Du kan lägga till det i din itch.io-katalog för att behålla det i det här biblioteket.",
+            "open": "Öppna på itch.io",
+            "title": "Inte tillgängligt i Heroic"
         }
     },
     "steam": {
@@ -427,5 +508,12 @@
             "message": "Onlinefunktioner kanske inte fungerar.",
             "title": "Steam-kontot är inte inloggat i Heroic"
         }
+    },
+    "store_status_warning": {
+        "agree": "Jag godkänner",
+        "cancel": "Avbryt",
+        "title": "Observera",
+        "delisted": "{{title}} säljs inte längre på Steam.\n\nSpelet bör fortfarande gå att starta, men det kan hända att det inte längre får några uppdateringar.",
+        "removed": "{{title}} har tagits bort från Steam.\n\nOnlinefunktionerna kanske inte fungerar och det är möjligt att spelet inte går att starta."
     }
 }
