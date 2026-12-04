@@ -25,8 +25,15 @@ const scoreCache = new CacheStore<GameScoreInfo>(
 
 let indexBuild: Promise<void> | null = null
 
+/**
+ * OpenCritic builds its slugs by dropping apostrophes instead of replacing them
+ * with a space, so `Baldur's Gate 3` is `baldurs-gate-3`. Normalizing first
+ * would produce `baldur-s-gate-3` and the lookup would miss.
+ */
 export function slugForTitle(title: string): string {
-  return normalizeTitle(title).replaceAll(' ', '-')
+  const withoutApostrophes = title.replaceAll(/['‘’ʼ`´]/g, '')
+
+  return normalizeTitle(withoutApostrophes).replaceAll(' ', '-')
 }
 
 /**

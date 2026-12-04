@@ -1,8 +1,11 @@
 import { GameScoreInfo, GameScores } from 'common/types'
 import { getMetacriticScore } from './metacritic/utils'
 import { getOpenCriticScore } from './opencritic/utils'
+import { withTimeout } from 'backend/utils/with_timeout'
 
 const EMPTY_SCORE: GameScoreInfo = { score: '', urlid: '' }
+// One slow provider must not hold back the other one (nor the game page).
+const PROVIDER_TIMEOUT_MS = 8000
 
 /**
  * Critic scores for a game, resolved outside PCGamingWiki.
@@ -14,8 +17,8 @@ const EMPTY_SCORE: GameScoreInfo = { score: '', urlid: '' }
  */
 export async function getGameScores(title: string): Promise<GameScores> {
   const [metacritic, opencritic] = await Promise.all([
-    getMetacriticScore(title).catch(() => EMPTY_SCORE),
-    getOpenCriticScore(title).catch(() => EMPTY_SCORE)
+    withTimeout(getMetacriticScore(title), PROVIDER_TIMEOUT_MS, EMPTY_SCORE),
+    withTimeout(getOpenCriticScore(title), PROVIDER_TIMEOUT_MS, EMPTY_SCORE)
   ])
 
   return {
