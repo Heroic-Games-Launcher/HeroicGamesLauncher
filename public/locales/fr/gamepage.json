@@ -30,8 +30,10 @@
         },
         "stopInstall": {
             "keepInstalling": "Poursuivre l’installation",
-            "message": "Souhaitez-vous CONSERVER les fichiers téléchargés ?",
-            "title": "Interrompre l’installation"
+            "message": "Garder les fichiers déjà téléchargés pour recommencer plus tard, ou les supprimer pour libérer de l'espace disque.",
+            "title": "Interrompre l’installation?",
+            "removeFromQueue": "Retirer de la file",
+            "titleQueued": "Retirer de la file"
         },
         "uninstall": {
             "checkbox": "Supprimer la bouteille : {{prefix}}{{newLine}}Avertissement : cette opération est irréversible et supprimera également les fichiers de sauvegarde du jeu.",
@@ -86,7 +88,7 @@
         "remove_from_favourites": "Retirer des favoris",
         "remove_from_recent": "Retirer de la liste des jeux récents",
         "run-exe-first": "Lancer l’installateur en premier",
-        "running-setup": "Lancer la configuration",
+        "running-setup": "Installation en cours...",
         "sideload": {
             "edit": "Modifier l’application/le jeu"
         },
@@ -97,8 +99,8 @@
         "changelog": "Afficher l'historique des mises à jour",
         "browse_files": "Parcourir les fichiers",
         "browse_wine_prefix": "Parcourir le préfixe utilisé par Wine",
-        "play": "JOUER",
-        "edit-game": "Modifier l'application/le jeu",
+        "play": "Jouer",
+        "edit-game": "Modifier le jeu",
         "favourite": "Ajouter aux favoris",
         "unfavourite": "Retirer des favoris",
         "backToLibrary": "",
@@ -106,8 +108,14 @@
         "back": "Retour",
         "next": "Suivant",
         "skip-installer": {
-            "title": "Passer"
-        }
+            "title": "Passer",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Non-compatible",
     "disabled": "Désactivé",
@@ -141,14 +149,18 @@
         },
         "changelogFor": "Changements effectués dans {{gameTitle}}",
         "modify": "Modifier l’installation",
-        "extra_info": "Informations complémentaires",
+        "extra_info": "Plus",
         "install_info": "Infos sur l'installation",
         "achievements": "Accomplissements",
         "details": "Caractéristiques du jeu",
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "À propos"
+        "about": "À propos",
+        "detailsSection": "Détails",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Arrêter l'installation"
     },
     "gamecard": {
         "moving": "Déplacement",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Aucune extension n'est disponible"
     },
     "install": {
         "disk-space-left": "Espace disponible",
@@ -215,7 +228,13 @@
         "flatpak-path-not-writtable": "Erreur : ce répertoire n’est pas accessible en mode bac-à-sable en raison d'un risque de perte de données.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Arrêter l'installation",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -298,7 +317,12 @@
             "useragent": "Compte Utilisateur Personnalisé",
             "fullscreen": "Exécuter en plein écran (F11 pour quitter)",
             "cover-hint": "Image d'arrière-plan (cliquer sur l'image pour rechercher sur SteamGridDB)",
-            "image-hint": "Image de jaquette (cliquer sur l'image pour rechercher sur SteamGridDB)"
+            "image-hint": "Image de jaquette (cliquer sur l'image pour rechercher sur SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Coller ici l'URL d'une image ou sélectionnez-en une provenant de votre ordinateur",
@@ -307,17 +331,30 @@
             "useragent": "Créer un compte utilisateur personnalisé qui sera utilisé dans ce navigateur d'application/jeu"
         },
         "import-hint": {
-            "title": "Important ! Ajoutez-vous un jeu provenant de Epic/GOG/Amazon ? Cliquez ici !",
+            "title": "Important ! Ajoutez-vous un jeu provenant de Epic/GOG/Amazon ?",
             "content": "N'utilisez PAS cette fonctionnalité pour cela. <br />À la place, <3>connectez-vous</3> à la boutique, recherchez le jeu dans votre bibliothèque, ouvrez la fenêtre d'installation, et cliquez sur le bouton &quot;Import Game&quot;"
         },
         "images": {
-            "summary": "Images"
+            "summary": "Images",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Vérifier la compatibilité",
             "finish": "Terminer",
             "images": "Images",
-            "install": "Arrêter l'installation"
+            "install": "Arrêter l'installation",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -354,7 +391,9 @@
         "gog-goodie": "Ce jeu ne semble pas être installable. Consultez les contenus téléchargeable sur https://gog.com/account",
         "winetricks": "Mise en œuvre des correctifs Winetricks",
         "redist": "Installation du paquet redistribuable {{redist}}",
-        "importing": "Importation"
+        "importing": "Importation",
+        "removed": "Supprimer",
+        "unavailable": "Aucune extension n'est disponible"
     },
     "submenu": {
         "addShortcut": "Ajouter un raccourci",
@@ -445,5 +484,9 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Annuler",
+        "title": "Attention"
     }
 }
