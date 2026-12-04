@@ -76,4 +76,11 @@ describe('slugForTitle', () => {
     )
     expect(slugForTitle('Pokémon Écarlate')).toBe('pokemon-ecarlate')
   })
+
+  it('drops apostrophes instead of splitting the word', () => {
+    expect(slugForTitle("Baldur's Gate 3")).toBe('baldurs-gate-3')
+    expect(slugForTitle('Death Stranding Director’s Cut')).toBe(
+      'death-stranding-directors-cut'
+    )
+  })
 })

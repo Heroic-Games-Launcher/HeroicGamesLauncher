@@ -20,7 +20,7 @@ import {
   ZoomInstalledInfo,
   ZoomInstallInfo
 } from './types/zoom'
-import { SteamInstallInfo } from './types/steam'
+import { SteamInstallInfo, SteamLinuxRuntimeChoice } from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
@@ -332,6 +332,8 @@ export interface GameSettings {
   targetExe: string
   useGameMode: boolean
   steamRuntime: SteamRuntimeName | false
+  // Steam games: Aurelia's runtime container
+  aureliaLinuxRuntime?: SteamLinuxRuntimeChoice
   // Steam games: custom compatdata folder
   steamPrefix?: string
   wineCrossoverBottle: string
@@ -576,13 +578,19 @@ export interface RpcClient {
   destroy(): void
 }
 
+export type OutputStream = 'stdout' | 'stderr'
+
 export interface CallRunnerOptions {
   logMessagePrefix?: string
   logWriters?: LogWriter[]
   logSanitizer?: (line: string) => string
   env?: Record<string, string> | NodeJS.ProcessEnv
   wrappers?: string[]
-  onOutput?: (output: string, child: ChildProcess) => void
+  onOutput?: (
+    output: string,
+    child: ChildProcess,
+    stream?: OutputStream
+  ) => void
   abortId?: string
   cwd?: string
   waitForChildProcesses?: boolean

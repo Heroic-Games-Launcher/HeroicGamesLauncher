@@ -49,6 +49,7 @@ import type { SteamInstallLibrary } from 'common/types/steam'
 import { join } from 'path'
 import SteamGame from './games'
 import { dryRunLanguages } from './languages'
+import { withLinuxRuntimeEvents } from './linux_runtime'
 import {
   notifyRecentGamesChanged,
   tagRecentGames
@@ -91,7 +92,10 @@ export default class SteamLibraryManager implements LibraryManager {
     commandParts: string[],
     options?: CallRunnerOptions
   ): Promise<ExecResult> {
-    return runAureliaCommand(commandParts, options)
+    return runAureliaCommand(
+      commandParts,
+      withLinuxRuntimeEvents(commandParts, options)
+    )
   }
 
   async refresh(): Promise<ExecResult | null> {
