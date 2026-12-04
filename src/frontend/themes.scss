@@ -1394,68 +1394,80 @@ body.onePiece .Sidebar.collapsed .Sidebar__brand::after {
 
 body.christmas {
   /* Gold */
-  --accent: #e8b94a;
-  --accent-overlay: #f2cc6d;
-  --border-brand: #e8b94a;
-  --status-warning: #e8b94a;
-  --status-warning-hover: #f2cc6d;
+  --accent: var(--color-christmas-gold-400);
+  --accent-overlay: var(--color-christmas-gold-300);
+  --border-brand: var(--color-christmas-gold-400);
+  --status-warning: var(--color-christmas-gold-400);
+  --status-warning-hover: var(--color-christmas-gold-300);
 
   /* Greens: pine, fir, moss, holly */
-  --background: #0e2117;
+  --background: var(--color-christmas-pine-900);
   --body-background: var(--background);
-  --background-darker: #0a1912;
+  --background-darker: var(--color-christmas-pine-950);
   --current-background: var(--body-background);
   --gradient-body-background: var(--body-background);
-  --panel-surface: #17392a;
-  --panel-border: #2b5a3e;
-  --input-background: #1f4a33;
-  --modal-background: #0f271b;
-  --modal-border: #2b5a3e;
-  --brand-secondary: #3fa66a;
-  --success: #4fbf7a;
-  --success-hover: #6fd093;
-  --success-button: #2f8f55;
-  --secondary-button: #2f8f55;
-  --secondary-button-overlay: #3fa66a;
+  --panel-surface: var(--color-christmas-pine-700);
+  --panel-border: var(--color-christmas-pine-500);
+  --input-background: var(--color-christmas-pine-600);
+  --modal-background: var(--color-christmas-pine-800);
+  --modal-border: var(--color-christmas-pine-500);
+  --brand-secondary: var(--color-christmas-holly-500);
+  --success: var(--color-christmas-holly-400);
+  --success-hover: var(--color-christmas-holly-300);
+  --success-button: var(--color-christmas-holly-600);
+  --secondary-button: var(--color-christmas-holly-600);
+  --secondary-button-overlay: var(--color-christmas-holly-500);
 
   /* Red sidebar, buttons */
-  --navbar-background: #64111b;
-  --navbar-accent: #e8b94a;
-  --on-nav-accent: #f2cc6d;
-  --role-brand: #c8202e;
-  --logo-mark: #e8b94a;
-  --logo-ink: #5c0e18;
-  --ink-on-accent: #4a0d15;
-  --bg-brand-subtle: color-mix(in oklab, #3fa66a 24%, transparent);
-  --text-brand: #f0d58a;
-  --primary: #d42a35;
-  --primary-hover: #e8444e;
-  --danger: #ff5c5c;
-  --danger-hover: #ff8080;
-  --gradient-brand: linear-gradient(#c8202e, #c8202e);
+  --navbar-background: var(--color-christmas-red-800);
+  --navbar-accent: var(--color-christmas-gold-400);
+  --on-nav-accent: var(--color-christmas-gold-300);
+  --role-brand: var(--color-christmas-red-600);
+  --logo-mark: var(--color-christmas-gold-400);
+  --logo-ink: var(--color-christmas-red-900);
+  --ink-on-accent: var(--color-christmas-red-950);
+  --bg-brand-subtle: color-mix(
+    in oklab,
+    var(--color-christmas-holly-500) 24%,
+    transparent
+  );
+  --text-brand: var(--color-christmas-gold-200);
+  --primary: var(--color-christmas-red-500);
+  --primary-hover: var(--color-christmas-red-400);
+  --danger: var(--color-christmas-red-300);
+  --danger-hover: var(--color-christmas-red-200);
+  --gradient-brand: linear-gradient(
+    var(--color-christmas-red-600),
+    var(--color-christmas-red-600)
+  );
 
   --osk-background: var(--body-background);
   --osk-button-background: var(--input-background);
-  --osk-button-border: #2b5a3e;
+  --osk-button-border: var(--color-christmas-pine-500);
   --action-icon: var(--text-default);
   --action-icon-hover: var(--accent);
   --action-icon-active: var(--accent);
 
   /* White */
   .Chip--active {
-    background: #f7f4ef;
-    border-color: #f7f4ef;
-    color: #9e1b28;
+    background: var(--color-christmas-snow-50);
+    border-color: var(--color-christmas-snow-50);
+    color: var(--color-christmas-red-700);
   }
 
   /* Gold hairline sidebar edge */
   .Sidebar {
-    box-shadow: inset -1px 0 0 color-mix(in oklab, #e8b94a 45%, transparent);
+    box-shadow: inset -1px 0 0
+      color-mix(in oklab, var(--color-christmas-gold-400) 45%, transparent);
   }
 
   .Button--secondary:hover:not(:disabled),
   .Button--secondary:focus-visible:not(:disabled) {
-    background: color-mix(in oklab, #3fa66a 36%, transparent);
+    background: color-mix(
+      in oklab,
+      var(--color-christmas-holly-500) 36%,
+      transparent
+    );
   }
 
   .Sidebar__brand {
