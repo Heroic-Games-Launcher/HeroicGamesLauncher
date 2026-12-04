@@ -663,10 +663,25 @@ export default function DownloadDialog({
           acc += languageSize + universalSize
         }
         return acc
-      }, 0 as number)
+      }, 0)
 
       return size(languageSize + universalSize + dlcSize)
     }
+
+    if (
+      gameInstallInfo?.manifest &&
+      'tag_download_size' in gameInstallInfo.manifest
+    ) {
+      let total = 0
+      for (const tag of sdlList) {
+        total +=
+          gameInstallInfo.manifest.tag_download_size.find(
+            (tds) => tds.tag === tag
+          )?.size ?? 0
+      }
+      return size(total)
+    }
+
     if (gameInstallInfo?.manifest?.download_size) {
       if (previousProgress.folder === installPath) {
         const progress = 100 - getProgress(previousProgress)
@@ -687,7 +702,8 @@ export default function DownloadDialog({
     zoomFiles,
     selectedZoomFiles,
     zoomFilesLoaded,
-    zoomFilesError
+    zoomFilesError,
+    sdlList
   ])
 
   const installSize = useMemo(() => {
@@ -720,8 +736,19 @@ export default function DownloadDialog({
       return size(languageSize + universalSize + dlcSize)
     }
 
-    if (gameInstallInfo?.manifest?.disk_size) {
-      return size(Number(gameInstallInfo?.manifest?.disk_size))
+    if (gameInstallInfo?.manifest) {
+      if ('tag_disk_size' in gameInstallInfo.manifest) {
+        let total = 0
+        for (const tag of sdlList) {
+          total +=
+            gameInstallInfo.manifest.tag_disk_size.find(
+              (tds) => tds.tag === tag
+            )?.size ?? 0
+        }
+        return size(total)
+      }
+
+      return size(gameInstallInfo.manifest.disk_size)
     }
 
     return ''
@@ -734,7 +761,8 @@ export default function DownloadDialog({
     zoomFiles,
     selectedZoomFiles,
     zoomFilesLoaded,
-    zoomFilesError
+    zoomFilesError,
+    sdlList
   ])
 
   const {
