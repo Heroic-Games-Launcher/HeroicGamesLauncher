@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Continua l'installazione",
             "message": "Desideri CONSERVARE i file scaricati?",
-            "title": "Ferma l'installazione"
+            "title": "Ferma l'installazione",
+            "removeFromQueue": "Rimuovi dalla coda",
+            "titleQueued": "Rimuovi dalla coda"
         },
         "uninstall": {
             "checkbox": "Rimuovi prefisso: {{prefix}}{{newLine}}Nota: Questa operazione è irreversibile e verranno rimossi anche i salvataggi di cui non si è effettuato il backup.",
@@ -106,8 +108,14 @@
         "back": "Indietro",
         "next": "Prossimo",
         "skip-installer": {
-            "title": "Salta"
-        }
+            "title": "Salta",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Non supportato",
     "disabled": "Disattivato",
@@ -148,7 +156,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Informazioni su"
+        "about": "Informazioni su",
+        "detailsSection": "Dettagli",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Ferma l'installazione"
     },
     "gamecard": {
         "moving": "Spostamento in corso",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Nessun DLC disponibile"
     },
     "install": {
         "disk-space-left": "Spazio Disponibile",
@@ -215,7 +228,13 @@
         "flatpak-path-not-writtable": "Errore: accesso a Sandbox non garantito su questa posizione, i dati andranno persi.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Ferma l'installazione",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -298,7 +317,12 @@
             "useragent": "Agente Utente Personalizzato",
             "fullscreen": "Apri schermo intero (F11 per uscire)",
             "cover-hint": "Grafica (clicca sull'immagine per cercare su SteamGridDB)",
-            "image-hint": "Grafica quadrata (clicca sull'immagine per cercare su SteamGridDB)"
+            "image-hint": "Grafica quadrata (clicca sull'immagine per cercare su SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Incolla qui l'URL di un'Immagine o seleziona un'immagine dal computer",
@@ -311,13 +335,26 @@
             "content": "NON utilizzare questa funzionalità per fare questo.<br />Invece, <3>accedi</3> al negozio, cerca il gioco nella tua libreria, apri la finestra d'installazione e clicca il tasto &quot;Importa Gioco&quot;"
         },
         "images": {
-            "summary": "Immagini"
+            "summary": "Immagini",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Controlla compatibilità",
             "finish": "Termina",
             "images": "Immagini",
-            "install": "Ferma l'installazione"
+            "install": "Ferma l'installazione",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -354,7 +391,8 @@
         "goodie": "Non installabile",
         "redist": "Installazione ridistribuibili ({{redist}})",
         "winetricks": "Applicazione correzioni Winetricks",
-        "importing": "Importando"
+        "importing": "Importando",
+        "unavailable": "Nessun DLC disponibile"
     },
     "submenu": {
         "addShortcut": "Aggiungi scorciatoia",
@@ -445,5 +483,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Annulla"
     }
 }
