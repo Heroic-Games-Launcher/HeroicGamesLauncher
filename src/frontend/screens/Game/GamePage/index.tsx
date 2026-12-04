@@ -839,7 +839,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   </TabPanel>
                 </Panel>
 
-                <Anticheat anticheatInfo={anticheatInfo} />
+                <Anticheat
+                  anticheatInfo={anticheatInfo}
+                  appName={gameInfo.app_name}
+                  runner={gameInfo.runner}
+                />
               </div>
             </div>
           </div>

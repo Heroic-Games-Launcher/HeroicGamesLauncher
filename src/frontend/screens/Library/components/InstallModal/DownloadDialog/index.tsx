@@ -38,6 +38,7 @@ import {
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import Anticheat from 'frontend/components/UI/Anticheat'
+import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
 import {
   ModalHeader,
   ModalFooter,
@@ -76,6 +77,7 @@ import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
+import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
 import AnticheatDisabledMessage from './AnticheatDisabledMessage'
@@ -321,14 +323,21 @@ export default function DownloadDialog({
       return
     }
 
-    if (
-      anticheatInfo &&
-      ['Denied', 'Broken', 'Unknown'].includes(anticheatInfo.status)
-    ) {
-      if (!ignoreAnticheat) {
-        confirmInstallBrokenAnticheat(path)
-        return
-      }
+    const confirmation = ignoreAnticheat
+      ? null
+      : anticheatConfirmationFor(anticheatInfo, platform, {
+          appName: gameInfo.app_name,
+          runner: gameInfo.runner
+        })
+
+    if (confirmation === 'fortnite') {
+      showDialogModal(getFortniteLinuxConfirmOptions(tr, handleInstall, path))
+      return
+    }
+
+    if (confirmation === 'generic') {
+      void confirmInstallBrokenAnticheat(path)
+      return
     }
 
     backdropClick()
@@ -1120,7 +1129,12 @@ export default function DownloadDialog({
           />
         ))}
       </ModalHeader>
-      <Anticheat anticheatInfo={anticheatInfo} compact />
+      <Anticheat
+        anticheatInfo={anticheatInfo}
+        compact
+        appName={gameInfo.app_name}
+        runner={gameInfo.runner}
+      />
       <ModalContent className="InstallModal__content">
         {installTabs.length > 1 && (
           <Tabs
