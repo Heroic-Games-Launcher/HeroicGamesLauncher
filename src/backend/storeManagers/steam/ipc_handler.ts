@@ -10,6 +10,7 @@ import { describeError } from './utils'
 import {
   browseWorkshop,
   getWorkshopChanges,
+  getWorkshopUserFiles,
   getWorkshopComments,
   getWorkshopDetails,
   getWorkshopItemPage,
@@ -102,6 +103,12 @@ addHandler('getSteamWorkshopItemPage', async (_e, id) =>
 
 addHandler('getSteamWorkshopChanges', async (_e, id, start, count) =>
   getWorkshopChanges(id, start, count)
+)
+
+addHandler(
+  'getSteamWorkshopUserFiles',
+  async (_e, profile, appId, page, count) =>
+    getWorkshopUserFiles(profile, appId, page, count)
 )
 
 addHandler('getSteamWorkshopComments', async (_e, id, start, count) =>

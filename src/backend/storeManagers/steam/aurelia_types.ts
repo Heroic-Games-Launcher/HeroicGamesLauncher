@@ -290,6 +290,8 @@ export interface AureliaWorkshopShowResponse {
   description?: string
   media?: { kind: string; url?: string; youtube_id?: string }[]
   required_items?: AureliaWorkshopItem[]
+  /** Members, when a collection */
+  collection_items?: AureliaWorkshopItem[]
   app_relationships?: { app_id: number; relationship: number }[]
   user_vote?: 'up' | 'down' | null
   favorited?: boolean

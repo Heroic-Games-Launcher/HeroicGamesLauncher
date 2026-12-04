@@ -84,6 +84,7 @@ import type {
   SteamWorkshopProgress,
   SteamWorkshopSort,
   SteamWorkshopStatusEntry,
+  SteamWorkshopUserFiles,
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
@@ -293,6 +294,12 @@ interface AsyncIPCFunctions {
   getSteamWorkshopStatus: (appId: string) => Promise<SteamWorkshopStatusEntry[]>
   getSteamWorkshopDetails: (ids: string[]) => Promise<SteamWorkshopPage>
   getSteamWorkshopItemPage: (id: string) => Promise<SteamWorkshopItemPage>
+  getSteamWorkshopUserFiles: (
+    profile: string,
+    appId: string,
+    page: number,
+    count: number
+  ) => Promise<SteamWorkshopUserFiles>
   getSteamWorkshopChanges: (
     id: string,
     start: number,

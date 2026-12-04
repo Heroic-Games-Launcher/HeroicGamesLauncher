@@ -199,6 +199,15 @@ export interface SteamWorkshopCommentPage {
   canPost: boolean
 }
 
+/** One page of an author's items. */
+export interface SteamWorkshopUserFiles {
+  steamId: string
+  author?: string
+  avatar?: string
+  total: number
+  items: SteamWorkshopItem[]
+}
+
 export interface SteamWorkshopItemPage {
   item: SteamWorkshopItem
   appId: string
@@ -206,6 +215,8 @@ export interface SteamWorkshopItemPage {
   description: string
   media: SteamWorkshopMedia[]
   requiredItems: SteamWorkshopItem[]
+  /** Members, when a collection */
+  collectionItems: SteamWorkshopItem[]
   requiredApps: { appId: string; name?: string }[]
   userVote?: 'up' | 'down'
   favorited: boolean

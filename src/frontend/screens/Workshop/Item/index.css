@@ -242,3 +242,16 @@
   padding: var(--space-3xs) var(--space-xs);
   border: 1px solid var(--panel-border);
 }
+
+.workshopItem__external {
+  text-align: start;
+}
+
+.workshopItem__externalUrl {
+  display: block;
+  margin-top: var(--space-sm, 8px);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--input-background, rgba(0, 0, 0, 0.3));
+  word-break: break-all;
+}

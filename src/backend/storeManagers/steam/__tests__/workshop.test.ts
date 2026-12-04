@@ -1,14 +1,19 @@
 import { runAurelia } from '../aurelia'
 import {
   browseWorkshop,
+  getWorkshopUserFiles,
   runWorkshopAction,
   voteWorkshopItem
 } from '../workshop'
 
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 const mockPost = jest.fn<Promise<unknown>, unknown[]>()
+const mockGet = jest.fn<Promise<unknown>, unknown[]>()
 jest.mock('backend/utils', () => ({
-  axiosClient: { post: (...args: unknown[]) => mockPost(...args) }
+  axiosClient: {
+    post: (...args: unknown[]) => mockPost(...args),
+    get: (...args: unknown[]) => mockGet(...args)
+  }
 }))
 jest.mock('backend/logger', () => ({
   logError: jest.fn(),
@@ -24,6 +29,7 @@ const post = mockPost
 beforeEach(() => {
   aurelia.mockReset()
   post.mockReset()
+  mockGet.mockReset()
 })
 
 describe('browseWorkshop', () => {
@@ -201,5 +207,71 @@ describe('voteWorkshopItem', () => {
       expect.objectContaining({ status: 'error', denied: true })
     )
     expect(aurelia).toHaveBeenCalledWith(['workshop', 'rate', '7', 'up'])
+  })
+})
+
+describe('getWorkshopUserFiles', () => {
+  const xml = `<profile><steamID64>76561198025197811</steamID64>
+<steamID><![CDATA[darkly77]]></steamID>
+<avatarMedium><![CDATA[https://avatars/a.jpg]]></avatarMedium></profile>`
+
+  it('resolves vanity names first', async () => {
+    mockGet.mockResolvedValueOnce({ data: xml })
+    aurelia.mockResolvedValueOnce({
+      total: 12,
+      items: [
+        {
+          id: 5,
+          app_id: 1942280,
+          title: 'Brotils',
+          kind: 'Item',
+          preview_url: 'https://img/5.jpg'
+        }
+      ]
+    })
+
+    const result = await getWorkshopUserFiles('darkly77', '1942280', 2, 30)
+
+    expect(mockGet.mock.calls[0][0]).toBe(
+      'https://steamcommunity.com/id/darkly77/?xml=1'
+    )
+    expect(aurelia).toHaveBeenCalledWith([
+      'workshop',
+      'user-files',
+      '76561198025197811',
+      '1942280',
+      '--page',
+      '2',
+      '--count',
+      '30'
+    ])
+    expect(result).toMatchObject({
+      steamId: '76561198025197811',
+      author: 'darkly77',
+      avatar: 'https://avatars/a.jpg',
+      total: 12
+    })
+    expect(result.items[0].title).toBe('Brotils')
+  })
+
+  it('uses SteamIDs when the lookup fails', async () => {
+    mockGet.mockRejectedValueOnce(new Error('offline'))
+    aurelia.mockResolvedValueOnce({ total: 0, items: [] })
+
+    const result = await getWorkshopUserFiles(
+      '76561198025197811',
+      '1942280',
+      1,
+      30
+    )
+
+    expect(result).toMatchObject({ steamId: '76561198025197811', total: 0 })
+  })
+
+  it('rejects unsafe profile names', async () => {
+    await expect(
+      getWorkshopUserFiles('../../etc', '1942280', 1, 30)
+    ).rejects.toThrow('Invalid Steam profile')
+    expect(aurelia).not.toHaveBeenCalled()
   })
 })

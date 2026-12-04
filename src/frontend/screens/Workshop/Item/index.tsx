@@ -26,6 +26,12 @@ import {
   Tabs,
   UpdateComponent
 } from 'frontend/components/UI'
+import {
+  Modal,
+  ModalContent,
+  ModalFooter,
+  ModalHeader
+} from 'frontend/components/UI/Modal'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
@@ -43,12 +49,14 @@ import 'frontend/screens/Game/GamePage/index.css'
 import 'frontend/screens/Discounts/index.scss'
 import './index.css'
 
-type ItemTab = 'description' | 'requirements' | 'changes' | 'comments'
+type ItemTab = 'description' | 'items' | 'requirements' | 'changes' | 'comments'
 
 const PAGE = 20
 
 const ITEM_LINK =
   /steamcommunity\.com\/(?:sharedfiles|workshop)\/filedetails\/?\?(?:[^#]*&)?id=(\d+)/i
+const AUTHOR_LINK =
+  /steamcommunity\.com\/(?:id|profiles)\/([\w-]+)\/myworkshopfiles\/?(?:\?(?:[^#]*&)?appid=(\d+))?/i
 const STEAM_LINK = /^https?:\/\/([a-z0-9-]+\.)*steam(community|powered)\.com\//i
 
 const compactNumber = new Intl.NumberFormat(undefined, {
@@ -97,6 +105,7 @@ function WorkshopItemPage() {
   const [commentsLoading, setCommentsLoading] = useState(false)
   const [draft, setDraft] = useState('')
   const [posting, setPosting] = useState(false)
+  const [pendingLink, setPendingLink] = useState<string | null>(null)
 
   const { status, busy, runAction } = useWorkshopStatus(appName)
 
@@ -200,19 +209,30 @@ function WorkshopItemPage() {
     }
   }
 
-  // Workshop links stay in Heroic
+  const openInHeroic = useCallback(
+    (url: string) =>
+      void navigate(`/store-page?store-url=${encodeURIComponent(url)}`),
+    [navigate]
+  )
+
+  // Other sites need a warning first
   const openLink = useCallback(
     (url: string) => {
       const item = ITEM_LINK.exec(url)
       if (item) {
         void navigate(`/workshop/${appName}/item/${item[1]}`)
+        return
+      }
+      const author = AUTHOR_LINK.exec(url)
+      if (author) {
+        void navigate(`/workshop/${author[2] ?? appName}/author/${author[1]}`)
       } else if (STEAM_LINK.test(url)) {
-        void navigate(`/store-page?store-url=${encodeURIComponent(url)}`)
+        openInHeroic(url)
       } else {
-        window.api.openExternalUrl(url)
+        setPendingLink(url)
       }
     },
-    [appName, navigate]
+    [appName, navigate, openInHeroic]
   )
 
   const handleVote = async (up: boolean) => {
@@ -337,6 +357,14 @@ function WorkshopItemPage() {
       label: t('workshop.item.description', 'Description')
     }
   ]
+  if (page.collectionItems.length > 0) {
+    tabs.push({
+      value: 'items',
+      label: t('workshop.item.collectionItems', 'Items ({{count}})', {
+        count: page.collectionItems.length
+      })
+    })
+  }
   if (hasRequirements) {
     tabs.push({
       value: 'requirements',
@@ -650,6 +678,25 @@ function WorkshopItemPage() {
               )}
             </TabPanel>
 
+            {page.collectionItems.length > 0 && (
+              <TabPanel value={tab} index="items">
+                <div className="discountsScreen__grid">
+                  {page.collectionItems.map((member) => (
+                    <WorkshopCard
+                      key={member.id}
+                      appId={appName}
+                      item={member}
+                      status={status.get(member.id)}
+                      busy={busy.get(member.id)}
+                      onAction={(target, action) =>
+                        void handleAction(target, action)
+                      }
+                    />
+                  ))}
+                </div>
+              </TabPanel>
+            )}
+
             {hasRequirements && (
               <TabPanel value={tab} index="requirements">
                 {page.requiredApps.length > 0 && (
@@ -830,6 +877,37 @@ function WorkshopItemPage() {
           </Panel>
         </div>
       </div>
+
+      {pendingLink && (
+        <Modal onClose={() => setPendingLink(null)} size="sm">
+          <ModalHeader>
+            {t('workshop.item.externalTitle', 'Leaving the Workshop')}
+          </ModalHeader>
+          <ModalContent className="workshopItem__external">
+            <p>
+              {t(
+                'workshop.item.externalWarning',
+                'This link redirects to an external website that is not related to Heroic. Only continue if you trust it.'
+              )}
+            </p>
+            <code className="workshopItem__externalUrl">{pendingLink}</code>
+          </ModalContent>
+          <ModalFooter>
+            <Button
+              onClick={() => {
+                const url = pendingLink
+                setPendingLink(null)
+                openInHeroic(url)
+              }}
+            >
+              {t('button.continue', 'Continue')}
+            </Button>
+            <Button variant="secondary" onClick={() => setPendingLink(null)}>
+              {t('button.cancel', 'Cancel')}
+            </Button>
+          </ModalFooter>
+        </Modal>
+      )}
     </div>
   )
 }

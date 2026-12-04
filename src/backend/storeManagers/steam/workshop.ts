@@ -10,7 +10,8 @@ import type {
   SteamWorkshopMedia,
   SteamWorkshopPage,
   SteamWorkshopSort,
-  SteamWorkshopStatusEntry
+  SteamWorkshopStatusEntry,
+  SteamWorkshopUserFiles
 } from 'common/types/steam'
 import { fetchAureliaInfo, runAurelia } from './aurelia'
 import type {
@@ -260,10 +261,14 @@ export async function getWorkshopItemPage(
     'show',
     id
   ])
-  const [item, ...requiredItems] = await toWorkshopItems([
+  const required = page.required_items ?? []
+  const [item, ...children] = await toWorkshopItems([
     page.item,
-    ...(page.required_items ?? [])
+    ...required,
+    ...(page.collection_items ?? [])
   ])
+  const requiredItems = children.slice(0, required.length)
+  const collectionItems = children.slice(required.length)
   const appIds = [
     ...new Set((page.app_relationships ?? []).map((r) => String(r.app_id)))
   ].filter((appId) => appId !== String(page.item.app_id))
@@ -280,12 +285,84 @@ export async function getWorkshopItemPage(
       return []
     }),
     requiredItems,
+    collectionItems,
     requiredApps: appIds.map((appId) => ({ appId, name: names.get(appId) })),
     userVote: page.user_vote ?? undefined,
     favorited: !!page.favorited,
     changes: page.changes ?? [],
     changesTotal: page.changes_total ?? 0,
     commentsTotal: page.comments_total ?? 0
+  }
+}
+
+const STEAM_ID64 = /^7656\d{13}$/
+const VANITY = /^[\w-]{2,64}$/
+
+/** Public profile XML: id, name, avatar. */
+async function fetchProfile(
+  profile: string
+): Promise<{ steamId?: string; name?: string; avatar?: string }> {
+  const path = STEAM_ID64.test(profile)
+    ? `profiles/${profile}`
+    : `id/${encodeURIComponent(profile)}`
+  const { data } = await axiosClient.get<string>(
+    `https://steamcommunity.com/${path}/?xml=1`,
+    { responseType: 'text', timeout: 10000 }
+  )
+  const field = (tag: string) =>
+    new RegExp(`<${tag}>(?:<!\\[CDATA\\[)?([^<\\]]*)(?:\\]\\]>)?</${tag}>`)
+      .exec(data)?.[1]
+      ?.trim() || undefined
+  return {
+    steamId: field('steamID64'),
+    name: field('steamID'),
+    avatar: field('avatarMedium')
+  }
+}
+
+/** One author's Workshop items for a game. */
+export async function getWorkshopUserFiles(
+  profile: string,
+  appId: string,
+  page: number,
+  count: number
+): Promise<SteamWorkshopUserFiles> {
+  if (!NUMERIC_ID.test(appId)) throw new Error(`Invalid app id ${appId}`)
+  if (!STEAM_ID64.test(profile) && !VANITY.test(profile)) {
+    throw new Error(`Invalid Steam profile ${profile}`)
+  }
+  // Names and vanity ids are best effort
+  const info = await fetchProfile(profile).catch((error) => {
+    logWarning(
+      [`Steam profile ${profile} lookup failed`, describeError(error)],
+      LogPrefix.Steam
+    )
+    return {} as Awaited<ReturnType<typeof fetchProfile>>
+  })
+  const steamId = STEAM_ID64.test(profile) ? profile : info.steamId
+  if (!steamId || !STEAM_ID64.test(steamId)) {
+    throw new Error(`Could not find Steam profile ${profile}`)
+  }
+  const result = await runAurelia<{
+    total?: number
+    items?: AureliaWorkshopItem[]
+  }>([
+    'workshop',
+    'user-files',
+    steamId,
+    appId,
+    '--page',
+    String(Math.max(1, Math.floor(page))),
+    '--count',
+    String(Math.min(100, Math.max(1, Math.floor(count))))
+  ])
+  const items = await toWorkshopItems(result.items ?? [])
+  return {
+    steamId,
+    author: info.name ?? items[0]?.author,
+    avatar: info.avatar,
+    total: result.total ?? items.length,
+    items
   }
 }
 

@@ -2011,6 +2011,10 @@
             "update": "Update"
         },
         "actionError": "{{title}}: {{error}}",
+        "author": {
+            "empty": "No Workshop items for this game.",
+            "title": "Workshop items by {{author}}"
+        },
         "back": "Back to game",
         "badge": {
             "collection": "Collection",
@@ -2036,6 +2040,8 @@
             "back": "Back to Workshop",
             "changes_one": "Change notes ({{count}})",
             "changes_other": "Change notes ({{count}})",
+            "collectionItems_one": "Items ({{count}})",
+            "collectionItems_other": "Items ({{count}})",
             "commentPlaceholder": "Add a comment",
             "comments_one": "Comments ({{count}})",
             "comments_other": "Comments ({{count}})",
@@ -2046,6 +2052,8 @@
             "deniedVote": "Steam only lets owners of the game rate Workshop items.",
             "description": "Description",
             "error": "Could not load this Workshop item. Make sure you are logged in to Steam.",
+            "externalTitle": "Leaving the Workshop",
+            "externalWarning": "This link redirects to an external website that is not related to Heroic. Only continue if you trust it.",
             "familyShareVote": "Family Sharing copies cannot rate Workshop items",
             "favorite": "Add to favourites",
             "favorites_one": "{{count}} favourite",
