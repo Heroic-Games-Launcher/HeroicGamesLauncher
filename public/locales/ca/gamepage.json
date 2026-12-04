@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Continua amb la instal·lació",
             "message": "Vols MANTENIR els fitxers baixats?",
-            "title": "Atura la instal·lació"
+            "title": "Atura la instal·lació",
+            "removeFromQueue": "Suprimeix de la cua",
+            "titleQueued": "Suprimeix de la cua"
         },
         "uninstall": {
             "checkbox": "Suprimeix el prefix: {{prefix}}{{newLine}}Avís: No es pot desfer i també suprimirà les partides desades de les quals no s'hagin fet còpies de seguretat.",
@@ -106,8 +108,14 @@
         "back": "Enrere",
         "next": "Següent",
         "skip-installer": {
-            "title": "Salta"
-        }
+            "title": "Salta",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "No compatible",
     "disabled": "Desactivat",
@@ -148,7 +156,10 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Quant a"
+        "about": "Quant a",
+        "heroicLogoAlt": "Llançador de jocs Heroic",
+        "info": "Info",
+        "installation": "Atura la instal·lació"
     },
     "gamecard": {
         "moving": "S'està movent",
@@ -192,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "No hi ha DLC disponibles"
     },
     "install": {
         "disk-space-left": "Espai disponible",
@@ -215,7 +227,13 @@
         "flatpak-path-not-writtable": "Error: L'accés lliure a aquest camí no està garantit. Potser es perden dades.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Atura la instal·lació",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -299,7 +317,12 @@
             "useragent": "Agent d'usuari personalitzat",
             "fullscreen": "Executa a pantalla completa (F11 per a sortir)",
             "cover-hint": "Art de la caràtula/principal (fes clic en la imatge per a cercar al SteamGridDB)",
-            "image-hint": "Art quadrada (fes clic en la imatge per a cercar al SteamGridDB)"
+            "image-hint": "Art quadrada (fes clic en la imatge per a cercar al SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Enganxa l'URL d'una imatge o selecciona'n una del teu ordinador",
@@ -312,12 +335,26 @@
             "content": "No facis servir aquesta funció per a això.<br />En el seu lloc, <3>inicia la sessió</3> a la botiga, cerca el joc a la teva biblioteca, obre el diàleg d'instal·lació i fes clic al botó &quot;Importa un joc&quot;."
         },
         "images": {
-            "summary": "Imatges"
+            "summary": "Imatges",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "finish": "Finalitza",
             "images": "Imatges",
-            "install": "Atura la instal·lació"
+            "install": "Atura la instal·lació",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": "",
+            "compat": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -355,7 +392,9 @@
         "prerequisites": "S'estan instal·lant els prerequisits",
         "winetricks": "S'estan aplicant les correccions del Winetricks",
         "redist": "S'instal·len els redistribuïbles ({{redist}})",
-        "importing": "S'està important"
+        "importing": "S'està important",
+        "removed": "Suprimeix",
+        "unavailable": "No hi ha DLC disponibles"
     },
     "submenu": {
         "addShortcut": "Afegeix una drecera",
@@ -446,5 +485,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Cancel·la"
     }
 }
