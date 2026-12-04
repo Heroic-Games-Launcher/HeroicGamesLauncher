@@ -23,8 +23,15 @@ github:
     actionsMustNotBeArchived:
       enabled: false
 
-    # Off for now: the flatpak build and AUR release containers track
-    # distro tags (gnome-48, archlinux) by design. Worth revisiting if
-    # those move to digest pins.
+    # Off for now: the flatpak build, AUR release and storybook jobs run
+    # their containers by tag (gnome-48, archlinux, a Playwright version)
+    # by design. Worth revisiting if those move to digest pins.
     containerImageMustNotUseForbiddenTags:
+      enabled: false
+
+    # Plumber v0.7.24 added this check: every tag must be covered by a tag
+    # ruleset. This repository has none, a setting only an admin can add,
+    # so the check is off here. Delete these lines once the tags are
+    # protected. https://getplumber.io/docs/cli/issues/ISSUE-510
+    tagMustBeProtected:
       enabled: false
