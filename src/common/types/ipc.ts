@@ -76,6 +76,14 @@ import type {
 } from './importExport'
 import type {
   SteamAccount,
+  SteamWorkshopAction,
+  SteamWorkshopChange,
+  SteamWorkshopCommentPage,
+  SteamWorkshopItemPage,
+  SteamWorkshopPage,
+  SteamWorkshopProgress,
+  SteamWorkshopSort,
+  SteamWorkshopStatusEntry,
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
@@ -273,6 +281,45 @@ interface AsyncIPCFunctions {
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
+  browseSteamWorkshop: (
+    appId: string,
+    options: {
+      search?: string
+      sort: SteamWorkshopSort
+      count: number
+      cursor: string
+    }
+  ) => Promise<SteamWorkshopPage>
+  getSteamWorkshopStatus: (appId: string) => Promise<SteamWorkshopStatusEntry[]>
+  getSteamWorkshopDetails: (ids: string[]) => Promise<SteamWorkshopPage>
+  getSteamWorkshopItemPage: (id: string) => Promise<SteamWorkshopItemPage>
+  getSteamWorkshopChanges: (
+    id: string,
+    start: number,
+    count: number
+  ) => Promise<{ changes: SteamWorkshopChange[]; total: number }>
+  getSteamWorkshopComments: (
+    id: string,
+    start: number,
+    count: number
+  ) => Promise<SteamWorkshopCommentPage>
+  postSteamWorkshopComment: (
+    id: string,
+    text: string
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  voteSteamWorkshopItem: (
+    id: string,
+    up: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  setSteamWorkshopFavorite: (
+    id: string,
+    favorite: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  runSteamWorkshopAction: (
+    appId: string,
+    itemId: string,
+    action: SteamWorkshopAction
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
@@ -565,6 +612,7 @@ interface FrontendMessages {
   steamGuardRequired: (type: string) => void
   steamLoginStatus: (status: { state: string; message?: string }) => void
   steamCloudSyncStatusChanged: (status: SteamCloudSyncStatus) => void
+  steamWorkshopProgress: (progress: SteamWorkshopProgress) => void
   steamDataFetchFailed: (failure: SteamDataFetchFailure) => void
   metadataChanged: (
     overrides: Record<

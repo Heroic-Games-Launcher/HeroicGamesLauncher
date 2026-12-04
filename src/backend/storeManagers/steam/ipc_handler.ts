@@ -7,6 +7,18 @@ import {
   setSteamDownloadLimit
 } from './aurelia'
 import { describeError } from './utils'
+import {
+  browseWorkshop,
+  getWorkshopChanges,
+  getWorkshopComments,
+  getWorkshopDetails,
+  getWorkshopItemPage,
+  getWorkshopStatus,
+  postWorkshopComment,
+  runWorkshopAction,
+  setWorkshopFavorite,
+  voteWorkshopItem
+} from './workshop'
 import { logError, LogPrefix } from 'backend/logger'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
@@ -67,6 +79,46 @@ addHandler('installSteamWineRuntime', async () => {
     return { status: 'error' as const, error: describeError(error) }
   }
 })
+
+addHandler('browseSteamWorkshop', async (_e, appId, options) =>
+  browseWorkshop(appId, options)
+)
+
+addHandler('getSteamWorkshopStatus', async (_e, appId) =>
+  getWorkshopStatus(appId)
+)
+
+addHandler('getSteamWorkshopDetails', async (_e, ids) =>
+  getWorkshopDetails(ids)
+)
+
+addHandler('runSteamWorkshopAction', async (_e, appId, itemId, action) =>
+  runWorkshopAction(appId, itemId, action)
+)
+
+addHandler('getSteamWorkshopItemPage', async (_e, id) =>
+  getWorkshopItemPage(id)
+)
+
+addHandler('getSteamWorkshopChanges', async (_e, id, start, count) =>
+  getWorkshopChanges(id, start, count)
+)
+
+addHandler('getSteamWorkshopComments', async (_e, id, start, count) =>
+  getWorkshopComments(id, start, count)
+)
+
+addHandler('postSteamWorkshopComment', async (_e, id, text) =>
+  postWorkshopComment(id, text)
+)
+
+addHandler('voteSteamWorkshopItem', async (_e, id, up) =>
+  voteWorkshopItem(id, up)
+)
+
+addHandler('setSteamWorkshopFavorite', async (_e, id, favorite) =>
+  setWorkshopFavorite(id, favorite)
+)
 
 addListener('logoutSteamAccount', (_e, steamId) => {
   void SteamUser.logoutAccount(steamId)

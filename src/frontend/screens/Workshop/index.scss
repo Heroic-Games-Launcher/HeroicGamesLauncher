@@ -1,0 +1,21 @@
+/* Layout comes from the Deals screen */
+.workshopScreen__header {
+  align-items: center;
+}
+
+.workshopScreen__game {
+  font-size: var(--text-lg);
+  font-weight: var(--semibold);
+  color: var(--text-secondary);
+}
+
+.workshopScreen__count {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.workshopScreen__error {
+  margin: 0;
+  color: var(--danger, #e05252);
+}

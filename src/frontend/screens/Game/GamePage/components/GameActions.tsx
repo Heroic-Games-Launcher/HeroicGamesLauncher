@@ -1,6 +1,7 @@
-import { useContext, useMemo } from 'react'
+import { useContext, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Heart, RefreshCw } from 'lucide-react'
+import { Heart, Puzzle, RefreshCw } from 'lucide-react'
 import { GameInfo } from 'common/types'
 import { Button, Icon, Tooltip } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -9,6 +10,25 @@ import DotsMenu from './DotsMenu'
 import MainButton from './MainButton'
 import SettingsButton from './SettingsButton'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
+
+// Per session: does the game have a Workshop
+const workshopProbe = new Map<string, Promise<boolean>>()
+
+function hasWorkshop(appId: string): Promise<boolean> {
+  let probe = workshopProbe.get(appId)
+  if (!probe) {
+    probe = window.api
+      .browseSteamWorkshop(appId, { sort: 'trend', count: 1, cursor: '*' })
+      .then((page) => page.total > 0)
+      .catch(() => {
+        // Retry later, e.g. after login
+        workshopProbe.delete(appId)
+        return false
+      })
+    workshopProbe.set(appId, probe)
+  }
+  return probe
+}
 
 interface Props {
   gameInfo: GameInfo
@@ -42,6 +62,20 @@ const GameActions = ({
 
   const isBrowserGame = gameInfo.install.platform === 'Browser'
 
+  const navigate = useNavigate()
+  const isSteam = gameInfo.runner === 'steam'
+  const [workshopAvailable, setWorkshopAvailable] = useState(false)
+  useEffect(() => {
+    if (!isSteam) return
+    let cancelled = false
+    void hasWorkshop(appName).then((available) => {
+      if (!cancelled) setWorkshopAvailable(available)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [isSteam, appName])
+
   return (
     <div className="gameActions">
       {!hideMainButton && (
@@ -55,6 +89,17 @@ const GameActions = ({
       <DotsMenu gameInfo={gameInfo} handleUpdate={handleUpdate} />
 
       {!isBrowserGame && <SettingsButton gameInfo={gameInfo} />}
+
+      {isSteam && workshopAvailable && (
+        <Button
+          variant="secondary"
+          className="gameActions__workshop"
+          onClick={() => navigate(`/workshop/${appName}`)}
+          icon={<Icon glyph={Puzzle} size="lg" />}
+        >
+          {t('button.workshop', 'Workshop')}
+        </Button>
+      )}
 
       <Tooltip
         content={

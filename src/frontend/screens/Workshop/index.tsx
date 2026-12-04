@@ -1,0 +1,459 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { MenuItem } from '@mui/material'
+import { Eye, RefreshCw } from 'lucide-react'
+import {
+  BackButton,
+  Button,
+  Chip,
+  FilterSection,
+  Icon,
+  UpdateComponent
+} from 'frontend/components/UI'
+import SearchBar from 'frontend/components/UI/SearchBar'
+import SelectField from 'frontend/components/UI/SelectField'
+import SegmentedControl from 'frontend/components/UI/SegmentedControl'
+import type { GameInfo } from 'common/types'
+import type {
+  SteamWorkshopAction,
+  SteamWorkshopItem,
+  SteamWorkshopSort
+} from 'common/types/steam'
+import DiscountPagination from 'frontend/screens/Discounts/components/DiscountPagination'
+import { PAGE_SIZE_OPTIONS } from 'frontend/screens/Discounts/helpers'
+import WorkshopCard from './components/WorkshopCard'
+import useWorkshopStatus from './useWorkshopStatus'
+import 'frontend/screens/Discounts/index.scss'
+import 'frontend/screens/Discounts/components/DiscountFilters/index.scss'
+import './index.scss'
+
+type WorkshopTab = 'browse' | 'installed'
+
+const DEFAULT_PAGE_SIZE = 50
+const SEARCH_DEBOUNCE_MS = 400
+
+/** View state kept across store-page visits. */
+interface StoredView {
+  tab: WorkshopTab
+  searchInput: string
+  sortBy: SteamWorkshopSort
+  pageSize: number
+  updatesOnly: boolean
+  showMature: boolean
+  cursors: string[]
+  page: number
+}
+
+const viewKey = (appName: string) => `workshop-view-${appName}`
+
+function loadView(appName: string): Partial<StoredView> {
+  try {
+    const raw = sessionStorage.getItem(viewKey(appName))
+    return raw ? (JSON.parse(raw) as Partial<StoredView>) : {}
+  } catch {
+    return {}
+  }
+}
+
+export default function Workshop() {
+  const { t } = useTranslation()
+  const { appName = '' } = useParams()
+
+  const navigate = useNavigate()
+  const [gameInfo, setGameInfo] = useState<GameInfo | null>(null)
+  const title = gameInfo?.title ?? ''
+  const stored = useMemo(() => loadView(appName), [appName])
+  const [tab, setTab] = useState<WorkshopTab>(stored.tab ?? 'browse')
+  const [searchInput, setSearchInput] = useState(stored.searchInput ?? '')
+  const [search, setSearch] = useState(stored.searchInput ?? '')
+  const [sortBy, setSortBy] = useState<SteamWorkshopSort>(
+    stored.sortBy ?? 'trend'
+  )
+  const [pageSize, setPageSize] = useState(stored.pageSize ?? DEFAULT_PAGE_SIZE)
+  const [updatesOnly, setUpdatesOnly] = useState(stored.updatesOnly ?? false)
+  const [showMature, setShowMature] = useState(stored.showMature ?? false)
+
+  // Browse pages are cursor based
+  const [cursors, setCursors] = useState<string[]>(
+    stored.cursors?.length ? stored.cursors : ['*']
+  )
+  const [page, setPage] = useState(stored.page ?? 1)
+  const [items, setItems] = useState<SteamWorkshopItem[]>([])
+  const [total, setTotal] = useState(0)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const { status, busy, refreshStatus, runAction } = useWorkshopStatus(appName)
+  const [installedItems, setInstalledItems] = useState<SteamWorkshopItem[]>([])
+  const [installedLoading, setInstalledLoading] = useState(false)
+  const [actionError, setActionError] = useState<string | null>(null)
+
+  useEffect(() => {
+    void window.api
+      .getGameInfo(appName, 'steam')
+      .then((info) => setGameInfo(info ?? null))
+      .catch(() => setGameInfo(null))
+  }, [appName])
+
+  useEffect(() => {
+    const timer = setTimeout(() => setSearch(searchInput), SEARCH_DEBOUNCE_MS)
+    return () => clearTimeout(timer)
+  }, [searchInput])
+
+  // New query restarts at page one
+  const queryKey = JSON.stringify([appName, search, sortBy, pageSize])
+  const lastQueryKey = useRef(queryKey)
+  useEffect(() => {
+    if (lastQueryKey.current === queryKey) return
+    lastQueryKey.current = queryKey
+    setCursors(['*'])
+    setPage(1)
+  }, [queryKey])
+
+  useEffect(() => {
+    const view: StoredView = {
+      tab,
+      searchInput,
+      sortBy,
+      pageSize,
+      updatesOnly,
+      showMature,
+      cursors,
+      page
+    }
+    sessionStorage.setItem(viewKey(appName), JSON.stringify(view))
+  }, [
+    appName,
+    tab,
+    searchInput,
+    sortBy,
+    pageSize,
+    updatesOnly,
+    showMature,
+    cursors,
+    page
+  ])
+
+  // Browse tab
+  const cursor = cursors[page - 1] ?? '*'
+  useEffect(() => {
+    if (tab !== 'browse') return
+    let cancelled = false
+    setLoading(true)
+    setError(null)
+    window.api
+      .browseSteamWorkshop(appName, {
+        search,
+        // Relevance fits text search best
+        sort: search && sortBy === 'trend' ? 'text' : sortBy,
+        count: pageSize,
+        cursor
+      })
+      .then((result) => {
+        if (cancelled) return
+        setItems(result.items)
+        setTotal(result.total)
+        setCursors((prev) => {
+          if (!result.nextCursor || result.nextCursor === cursor) return prev
+          const next = prev.slice(0, page)
+          next[page] = result.nextCursor
+          return next
+        })
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return
+        window.api.logError(`Workshop browse failed: ${String(err)}`)
+        setItems([])
+        setError(
+          t(
+            'workshop.error',
+            'Could not load the Workshop. Make sure you are logged in to Steam.'
+          )
+        )
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [tab, appName, search, sortBy, pageSize, cursor, page, t])
+
+  // Installed tab
+  const loadInstalled = useCallback(async () => {
+    setInstalledLoading(true)
+    try {
+      const rows = await refreshStatus()
+      const ids = rows
+        .filter((row) => row.installed || row.subscribed)
+        .map((row) => row.id)
+      const details = await window.api.getSteamWorkshopDetails(ids)
+      setInstalledItems(details.items)
+    } catch (err) {
+      window.api.logError(`Workshop details failed: ${String(err)}`)
+      setInstalledItems([])
+    } finally {
+      setInstalledLoading(false)
+    }
+  }, [refreshStatus])
+
+  useEffect(() => {
+    if (tab === 'installed') {
+      void loadInstalled()
+    }
+  }, [tab, loadInstalled])
+
+  const handleAction = async (
+    item: SteamWorkshopItem,
+    action: SteamWorkshopAction
+  ) => {
+    setActionError(null)
+    const error = await runAction(item, action)
+    if (error !== null) {
+      setActionError(
+        t('workshop.actionError', '{{title}}: {{error}}', {
+          title: item.title,
+          error
+        })
+      )
+    }
+    if (tab === 'installed') await loadInstalled()
+  }
+
+  const installedFiltered = useMemo(() => {
+    const query = searchInput.trim().toLowerCase()
+    return installedItems.filter((item) => {
+      if (query && !item.title.toLowerCase().includes(query)) return false
+      if (updatesOnly && !status.get(item.id)?.updateAvailable) return false
+      if (!showMature && item.mature) return false
+      return true
+    })
+  }, [installedItems, searchInput, updatesOnly, showMature, status])
+
+  const isBrowse = tab === 'browse'
+  const shown = isBrowse
+    ? items.filter((item) => showMature || !item.mature)
+    : installedFiltered.slice((page - 1) * pageSize, page * pageSize)
+  // Only reached pages are jumpable
+  const totalPages = isBrowse
+    ? Math.min(cursors.length, Math.max(1, Math.ceil(total / pageSize)))
+    : Math.max(1, Math.ceil(installedFiltered.length / pageSize))
+  const isLoading = isBrowse ? loading : installedLoading
+  const updateCount = [...status.values()].filter(
+    (row) => row.updateAvailable
+  ).length
+
+  const hasActiveFilters =
+    searchInput !== '' ||
+    sortBy !== 'trend' ||
+    updatesOnly ||
+    showMature ||
+    pageSize !== DEFAULT_PAGE_SIZE
+
+  const handleReset = () => {
+    setSearchInput('')
+    setSortBy('trend')
+    setUpdatesOnly(false)
+    setShowMature(false)
+    setPageSize(DEFAULT_PAGE_SIZE)
+  }
+
+  const sortOptions: { value: SteamWorkshopSort; label: string }[] = [
+    { value: 'trend', label: t('workshop.sort.trend', 'Trending') },
+    { value: 'popular', label: t('workshop.sort.popular', 'Most popular') },
+    {
+      value: 'subscriptions',
+      label: t('workshop.sort.subscriptions', 'Most subscribed')
+    },
+    { value: 'recent', label: t('workshop.sort.recent', 'Most recent') },
+    {
+      value: 'updated',
+      label: t('workshop.sort.updated', 'Recently updated')
+    },
+    { value: 'text', label: t('workshop.sort.text', 'Relevance') }
+  ]
+
+  return (
+    <div className="discountsScreen workshopScreen">
+      <div className="discountsScreen__topbar">
+        <h2 className="discountsScreen__header workshopScreen__header">
+          <BackButton
+            to={gameInfo ? `/gamepage/steam/${appName}` : '/'}
+            label={t('workshop.back', 'Back to game')}
+            iconOnly
+            // GamePage needs gameInfo state
+            state={gameInfo ? { gameInfo } : undefined}
+            onClick={(event) => {
+              const idx = (window.history.state as { idx?: number } | null)?.idx
+              if (idx) {
+                event.preventDefault()
+                void navigate(-1)
+              }
+            }}
+          />
+          {t('workshop.title', 'Workshop')}
+          {title && <span className="workshopScreen__game">{title}</span>}
+        </h2>
+
+        <SegmentedControl
+          className="discountsScreen__storeTabs"
+          aria-label={t('workshop.tabs.label', 'Workshop view')}
+          value={tab}
+          onChange={(value) => {
+            setTab(value)
+            setPage(1)
+          }}
+          items={[
+            { value: 'browse', label: t('workshop.tabs.browse', 'Browse') },
+            {
+              value: 'installed',
+              label:
+                updateCount > 0
+                  ? t('workshop.tabs.installedUpdates', 'Installed ({{n}})', {
+                      n: updateCount
+                    })
+                  : t('workshop.tabs.installed', 'Installed')
+            }
+          ]}
+        />
+      </div>
+
+      <div className="discountsScreen__body">
+        <aside
+          className="discountFilters"
+          aria-label={t('header.filters', 'Filters')}
+        >
+          <div className="discountFilters__sticky">
+            <div className="discountFilters__head">
+              <h3 className="discountFilters__title">
+                {t('header.filters', 'Filters')}
+              </h3>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                disabled={!hasActiveFilters}
+              >
+                {t('header.reset', 'Reset')}
+              </Button>
+            </div>
+
+            <SearchBar
+              value={searchInput}
+              onInputChanged={setSearchInput}
+              placeholder={t('workshop.search', 'Search the Workshop')}
+            />
+          </div>
+
+          <div className="discountFilters__sections">
+            {isBrowse && (
+              <FilterSection label={t('discounts.filters.sort', 'Sort by')}>
+                <SelectField
+                  htmlId="workshopFilters__sort"
+                  value={sortBy}
+                  onChange={(e) =>
+                    setSortBy(e.target.value as SteamWorkshopSort)
+                  }
+                  extraClass="discountFilters__dropdown"
+                >
+                  {sortOptions.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </SelectField>
+              </FilterSection>
+            )}
+
+            <FilterSection label={t('discounts.filters.pageSize', 'Per page')}>
+              <SelectField
+                htmlId="workshopFilters__pageSize"
+                value={String(pageSize)}
+                onChange={(e) => setPageSize(Number(e.target.value))}
+                extraClass="discountFilters__dropdown"
+              >
+                {PAGE_SIZE_OPTIONS.map((n) => (
+                  <MenuItem key={n} value={String(n)}>
+                    {n}
+                  </MenuItem>
+                ))}
+              </SelectField>
+            </FilterSection>
+
+            <FilterSection label={t('header.display', 'Display')}>
+              {!isBrowse && (
+                <Chip
+                  active={updatesOnly}
+                  icon={<Icon glyph={RefreshCw} size="md" />}
+                  onClick={() => setUpdatesOnly(!updatesOnly)}
+                >
+                  {t('workshop.filters.updatesOnly', 'Updates only')}
+                </Chip>
+              )}
+              <Chip
+                active={showMature}
+                icon={<Icon glyph={Eye} size="md" />}
+                onClick={() => setShowMature(!showMature)}
+              >
+                {t('discounts.filters.showMature', 'Show NSFW')}
+              </Chip>
+            </FilterSection>
+          </div>
+        </aside>
+
+        <div className="discountsScreen__main">
+          {actionError && (
+            <p className="discountsScreen__message workshopScreen__error">
+              {actionError}
+            </p>
+          )}
+          {isLoading ? (
+            <UpdateComponent
+              message={t('workshop.loading', 'Loading Workshop items...')}
+            />
+          ) : isBrowse && error ? (
+            <p className="discountsScreen__message">{error}</p>
+          ) : shown.length === 0 ? (
+            <p className="discountsScreen__message">
+              {isBrowse
+                ? t('workshop.empty', 'No Workshop items found.')
+                : t(
+                    'workshop.emptyInstalled',
+                    'No installed or subscribed Workshop items.'
+                  )}
+            </p>
+          ) : (
+            <>
+              {isBrowse && total > 0 && (
+                <p className="workshopScreen__count">
+                  {t('workshop.total', '{{count}} items', { count: total })}
+                </p>
+              )}
+              <div className="discountsScreen__grid">
+                {shown.map((item) => (
+                  <WorkshopCard
+                    key={item.id}
+                    appId={appName}
+                    item={item}
+                    status={status.get(item.id)}
+                    busy={busy.get(item.id)}
+                    onAction={(target, action) =>
+                      void handleAction(target, action)
+                    }
+                  />
+                ))}
+              </div>
+
+              <DiscountPagination
+                page={Math.min(page, totalPages)}
+                totalPages={totalPages}
+                onChange={setPage}
+              />
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -177,6 +177,14 @@ const router = createHashRouter([
             lazy: makeLazyFunc(import('./screens/Game/GamePage'))
           },
           {
+            path: 'workshop/:appName',
+            lazy: makeLazyFunc(import('./screens/Workshop'))
+          },
+          {
+            path: 'workshop/:appName/item/:itemId',
+            lazy: makeLazyFunc(import('./screens/Workshop/Item'))
+          },
+          {
             path: 'store-page',
             lazy: makeLazyFunc(import('./screens/WebView'))
           },

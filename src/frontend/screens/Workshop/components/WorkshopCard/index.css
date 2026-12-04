@@ -1,0 +1,229 @@
+/* Deals card frame, library card controls */
+.workshopCard {
+  cursor: default;
+  --card-action-size: 40px;
+  --card-button-surface: color-mix(
+    in srgb,
+    var(--color-neutral-700) 92%,
+    transparent
+  );
+}
+
+.workshopCard__menu {
+  height: 100%;
+}
+
+.workshopCard__coverButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.workshopCard__coverButton:focus-visible {
+  outline: 2px solid var(--navbar-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+/* Workshop previews are mostly square */
+.workshopCard .discountCard__image {
+  aspect-ratio: 1 / 1;
+}
+
+/* Library card's install reveal */
+.workshopCard__image {
+  filter: grayscale(var(--installing-effect, 0%));
+  transition: filter 0.3s ease;
+}
+
+.workshopCard__status {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  right: 10px;
+  max-width: calc(100% - 64px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.workshopCard__status--pending::after {
+  content: '...' / '';
+  display: inline-block;
+  width: 1.1em;
+  text-align: start;
+  animation: workshopCardEllipsis 1.2s steps(1, end) infinite;
+}
+
+@keyframes workshopCardEllipsis {
+  0% {
+    content: '' / '';
+  }
+  25% {
+    content: '.' / '';
+  }
+  50% {
+    content: '..' / '';
+  }
+  75% {
+    content: '...' / '';
+  }
+}
+
+/* Overlay passes clicks to the cover */
+.workshopCard__icons {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.workshopCard__icons > * {
+  pointer-events: auto;
+}
+
+/* Action buttons keep the theme's look */
+.workshopCard__menuIcon,
+.workshopCard__icons > .GameActionButton {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+.workshopCard__menuIcon {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.workshopCard__menuIcon {
+  top: 10px;
+  left: 10px;
+  width: 36px;
+  height: 36px;
+  background: var(--card-button-surface);
+  color: var(--ink-on-overlay, var(--text-default));
+}
+
+.workshopCard__icons > .GameActionButton {
+  bottom: 10px;
+  right: 10px;
+  width: var(--card-action-size);
+  height: var(--card-action-size);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background-color 150ms ease;
+}
+
+.workshopCard__icons > .GameActionButton > svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hidden until hover */
+.workshopCard__menuIcon,
+.workshopCard__icons > .downIcon,
+.workshopCard__icons > .uninstallIcon {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background-color 150ms ease;
+}
+
+.workshopCard__menuIcon {
+  transform: translateY(-4px);
+}
+
+.workshopCard:hover .workshopCard__menuIcon,
+.workshopCard:hover .workshopCard__icons > .downIcon,
+.workshopCard:hover .workshopCard__icons > .uninstallIcon,
+.workshopCard:focus-within .workshopCard__menuIcon,
+.workshopCard:focus-within .workshopCard__icons > .downIcon,
+.workshopCard:focus-within .workshopCard__icons > .uninstallIcon {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* Menu button takes the score's spot */
+.workshopCard__score {
+  transition: opacity 180ms ease;
+}
+
+.workshopCard:hover .workshopCard__score,
+.workshopCard:focus-within .workshopCard__score {
+  opacity: 0;
+}
+
+.workshopCard__menuIcon:hover,
+.workshopCard__menuIcon:focus-visible {
+  background: color-mix(
+    in oklab,
+    var(--ink-on-overlay, #ffffff) 14%,
+    var(--card-button-surface)
+  );
+}
+
+.workshopCard__menuIcon:focus-visible,
+.workshopCard__icons > .GameActionButton:focus-visible {
+  outline: 2px solid var(--ink-on-overlay, #ffffff);
+  outline-offset: 2px;
+}
+
+@media (hover: none) {
+  .workshopCard__menuIcon,
+  .workshopCard__icons > .downIcon,
+  .workshopCard__icons > .uninstallIcon {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .workshopCard__score {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshopCard__menuIcon,
+  .workshopCard__icons > .GameActionButton,
+  .workshopCard__image {
+    transition: none;
+    transform: none;
+  }
+
+  .workshopCard__status--pending::after {
+    animation: none;
+  }
+}
+
+.workshopCard__meta {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workshopCard__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.workshopCard__author {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

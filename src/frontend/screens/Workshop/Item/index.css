@@ -1,0 +1,238 @@
+/* Game page layout, Workshop bits */
+/* .App centres all text */
+.workshopItem {
+  text-align: start;
+}
+
+.workshopItem__background {
+  filter: blur(24px) saturate(1.1);
+  transform: scale(1.1);
+}
+
+.workshopItem__author {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hero-ink-soft, var(--text-secondary));
+  font: inherit;
+  cursor: pointer;
+}
+
+.workshopItem__author:hover {
+  text-decoration: underline;
+}
+
+.workshopItem__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md-fixed);
+  margin: var(--space-sm-fixed) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--hero-ink-soft, var(--text-secondary));
+}
+
+.workshopItem__stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-weight: var(--semibold);
+}
+
+.workshopItem__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-sm-fixed);
+}
+
+.workshopItem__voted {
+  color: var(--accent);
+}
+
+.workshopItem__notice {
+  margin: var(--space-sm-fixed) 0 0;
+  color: var(--status-danger, #e05252);
+}
+
+.workshopItem__empty {
+  color: var(--text-secondary);
+}
+
+.workshopItem__heading {
+  margin: var(--space-md-fixed) 0 var(--space-sm-fixed);
+  font-size: var(--text-md);
+}
+
+.workshopItem__dlcs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.workshopItem__dlcs button {
+  padding: var(--space-3xs) var(--space-sm);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-default);
+  cursor: pointer;
+}
+
+.workshopItem__videos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md-fixed);
+}
+
+.workshopItem__video {
+  width: 240px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.workshopItem__video img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.workshopItem__changes,
+.workshopItem__comments {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md-fixed);
+  margin: 0 0 var(--space-md-fixed);
+  padding: 0;
+  list-style: none;
+}
+
+.workshopItem__changes time,
+.workshopItem__commentMeta time {
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+.workshopItem__changes li {
+  padding-block-end: var(--space-md-fixed);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.workshopItem__compose {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  margin-block-end: var(--space-lg-fixed, 24px);
+}
+
+/* Matches TextInputField */
+.workshopItem__textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-xs) var(--field-padding-inline);
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--field-background);
+  color: var(--field-color);
+  font-family: var(--primary-font-family), 'Noto Color Emoji';
+  font-size: var(--body-md);
+  resize: vertical;
+}
+
+.workshopItem__textarea:focus {
+  outline: none;
+  border-color: var(--field-border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.workshopItem__comment {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+
+.workshopItem__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--panel-border);
+  object-fit: cover;
+}
+
+.workshopItem__commentMeta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.workshopItem__commentAuthor {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-default);
+  font: inherit;
+  font-weight: var(--bold);
+  cursor: pointer;
+}
+
+.workshopItem__upvotes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+}
+
+/* BBCode content */
+.bbcode {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.bbcode img {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.bbcode a {
+  color: var(--accent);
+}
+
+.bbcode blockquote {
+  margin: var(--space-xs) 0;
+  padding: var(--space-xs) var(--space-sm);
+  border-inline-start: 3px solid var(--panel-border);
+  background: color-mix(in oklab, var(--on-panel) 5%, transparent);
+}
+
+.bbcode blockquote cite {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.bbcode pre {
+  overflow-x: auto;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  background: var(--background-darker, rgba(0, 0, 0, 0.3));
+}
+
+.bbcode table {
+  border-collapse: collapse;
+}
+
+.bbcode th,
+.bbcode td {
+  padding: var(--space-3xs) var(--space-xs);
+  border: 1px solid var(--panel-border);
+}

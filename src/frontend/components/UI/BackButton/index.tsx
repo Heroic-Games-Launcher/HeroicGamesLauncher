@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import classNames from 'classnames'
 import { NavLink } from 'react-router-dom'
@@ -9,17 +10,24 @@ interface BackButtonProps {
   label: string
   iconOnly?: boolean
   className?: string
+  /** Router state for the target */
+  state?: unknown
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void
 }
 
 export default function BackButton({
   to,
   label,
   iconOnly = false,
-  className
+  className,
+  state,
+  onClick
 }: BackButtonProps) {
   return (
     <NavLink
       to={to}
+      state={state}
+      onClick={onClick}
       title={label}
       aria-label={iconOnly ? label : undefined}
       className={classNames(

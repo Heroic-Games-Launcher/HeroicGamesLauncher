@@ -6,6 +6,7 @@ import {
   Play,
   RefreshCw,
   Square,
+  Trash2,
   X
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
@@ -17,6 +18,7 @@ import './index.css'
 type GameAction =
   | 'play'
   | 'install'
+  | 'uninstall'
   | 'update'
   | 'stop'
   | 'cancel'
@@ -33,6 +35,11 @@ type ActionStyle = {
 const ACTIONS: Record<GameAction, ActionStyle> = {
   play: { glyph: Play, variant: 'primary', legacyClass: 'playIcon' },
   install: { glyph: Download, variant: 'secondary', legacyClass: 'downIcon' },
+  uninstall: {
+    glyph: Trash2,
+    variant: 'secondary',
+    legacyClass: 'uninstallIcon'
+  },
   update: { glyph: RefreshCw, variant: 'ghost', legacyClass: 'updateIcon' },
   stop: { glyph: Square, variant: 'dangerSubtle', legacyClass: 'cancelIcon' },
   cancel: { glyph: X, variant: 'dangerSubtle', legacyClass: 'cancelIcon' },
