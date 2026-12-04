@@ -58,6 +58,7 @@ export default function SteamLibrarySelector({
       label={label}
       htmlId="steamLibrarySelector"
       value={value}
+      disabled={libraries.length <= 1}
       onChange={(e) => onChange(e.target.value)}
     >
       {libraries.map((lib) => (

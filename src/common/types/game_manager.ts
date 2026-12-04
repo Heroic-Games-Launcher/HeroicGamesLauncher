@@ -17,6 +17,10 @@ import type LogWriter from 'backend/logger/log_writer'
 export interface InstallResult {
   status: 'done' | 'error' | 'abort'
   error?: string
+  /** Aurelia's error type, e.g. `disk_full`. */
+  kind?: string
+  /** Steam move notes for the user. */
+  warnings?: string[]
 }
 
 export type RemoveArgs = {

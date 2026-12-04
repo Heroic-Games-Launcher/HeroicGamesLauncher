@@ -850,8 +850,13 @@ export interface MoveGameArgs {
 /** `destination`: delete the copy being moved. `source`: replace the other one. */
 export type MoveUnify = 'destination' | 'source'
 
-/** `duplicate`: the game is already installed at the destination. */
-export type MoveGameOutcome = 'duplicate' | undefined
+/** Steam move result for the frontend. */
+export interface MoveGameOutcome {
+  /** Already installed at the destination. */
+  duplicate?: boolean
+  /** Notes from a finished move. */
+  warnings?: string[]
+}
 
 export interface DiskSpaceData {
   free: number

@@ -17,7 +17,7 @@ interface SteamMoveModalProps {
   /** `<library>/steamapps/common/<dir>` of the installed game. */
   installPath?: string
   /** Starts the move; the modal closes itself. */
-  onMove: (destination: string, restartSteam: boolean) => void
+  onMove: (destination: string) => void
   onClose: () => void
 }
 
@@ -70,7 +70,7 @@ export default function SteamMoveModal({
 
   const confirm = () => {
     if (!destination || !closeSteam) return
-    onMove(destination, closeSteam)
+    onMove(destination)
     onClose()
   }
 
@@ -128,7 +128,7 @@ export default function SteamMoveModal({
               <span>
                 {t(
                   'box.move.steam-close',
-                  'Close Steam if it is running. It starts again after the move.'
+                  'Close Steam if it is running. It only starts again if it was running.'
                 )}
               </span>
             </label>

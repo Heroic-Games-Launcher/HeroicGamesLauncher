@@ -11,7 +11,7 @@
         "move": {
             "message": "This can take a long time, are you sure?",
             "path": "Choose where you want to move",
-            "steam-close": "Close Steam if it is running. It starts again after the move.",
+            "steam-close": "Close Steam if it is running. It only starts again if it was running.",
             "steam-confirm": "Move",
             "steam-destination": "Destination",
             "steam-duplicate": {

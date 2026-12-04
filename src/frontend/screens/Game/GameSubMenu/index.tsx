@@ -109,27 +109,41 @@ export default function GamesSubmenu({
   }
 
   // Progress and errors arrive through the game status, like other moves.
-  async function moveSteamGame(
-    path: string,
-    restartSteam: boolean,
-    unify?: MoveUnify
-  ) {
+  async function moveSteamGame(path: string, unify?: MoveUnify) {
     const outcome = await window.api.moveInstall({
       appName,
       path,
       runner,
-      restartSteam,
+      // Required by the modal; only restarts a running Steam.
+      restartSteam: true,
       unify
     })
-    if (outcome !== 'duplicate') return
+    if (outcome?.warnings?.length) {
+      showDialogModal({
+        showDialog: true,
+        title: t('box.warning.title', 'Warning'),
+        message: (
+          <div className="steamMoveMessage">
+            {outcome.warnings.join('\n\n')}
+          </div>
+        ),
+        buttons: [{ text: t('box.ok', 'OK') }]
+      })
+      return
+    }
+    if (!outcome?.duplicate) return
     // Installed in both libraries: offer to keep the destination's copy.
     showDialogModal({
       showDialog: true,
       title: t('box.move.steam-duplicate.title', 'Game already installed'),
-      message: t(
-        'box.move.steam-duplicate.message',
-        '{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.',
-        { game: title, destination: path }
+      message: (
+        <div className="steamMoveMessage">
+          {t(
+            'box.move.steam-duplicate.message',
+            '{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.',
+            { game: title, destination: path }
+          )}
+        </div>
       ),
       buttons: [
         {
@@ -137,11 +151,11 @@ export default function GamesSubmenu({
             'box.move.steam-duplicate.keep-destination',
             'Keep destination copy'
           ),
-          onClick: () => void moveSteamGame(path, restartSteam, 'destination')
+          onClick: () => void moveSteamGame(path, 'destination')
         },
         {
           text: t('box.move.steam-duplicate.keep-source', 'Keep current copy'),
-          onClick: () => void moveSteamGame(path, restartSteam, 'source')
+          onClick: () => void moveSteamGame(path, 'source')
         },
         { text: t('box.cancel', { ns: 'translation', defaultValue: 'Cancel' }) }
       ]
@@ -357,9 +371,7 @@ export default function GamesSubmenu({
         {showSteamMoveModal && (
           <SteamMoveModal
             installPath={gameInfo.install.install_path}
-            onMove={(destination, restartSteam) =>
-              void moveSteamGame(destination, restartSteam)
-            }
+            onMove={(destination) => void moveSteamGame(destination)}
             onClose={() => setShowSteamMoveModal(false)}
           />
         )}

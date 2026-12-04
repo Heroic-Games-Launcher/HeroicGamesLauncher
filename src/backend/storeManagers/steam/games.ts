@@ -537,7 +537,11 @@ export default class SteamGame implements Game {
           ? res.error
           : describeError(error)
       logError([`Failed to ${status} ${this.id}`, message], LogPrefix.Steam)
-      return { status: 'error', error: message }
+      return {
+        status: 'error',
+        error: message,
+        kind: error instanceof AureliaError ? error.kind : undefined
+      }
     }
     return { status: 'done' }
   }
@@ -1227,11 +1231,8 @@ export default class SteamGame implements Game {
           [`Moved ${this.id} with warnings:`, ...warnings],
           LogPrefix.Steam
         )
-        showDialogBoxModalAuto({
-          title: t('box.warning.title', 'Warning'),
-          message: warnings.join('\n\n'),
-          type: 'MESSAGE'
-        })
+        // Frontend shows them.
+        return { ...result, warnings }
       }
     }
     if (result.status === 'error' && isSteamRunningError(result.error)) {
