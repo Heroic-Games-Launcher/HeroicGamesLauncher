@@ -319,7 +319,22 @@ async function addToQueue(
         }
       )
 
-      element.params.sizeBytes = installInfo?.manifest?.download_size
+      let size = installInfo?.manifest?.download_size
+      if (
+        installInfo?.manifest &&
+        'tag_download_size' in installInfo.manifest &&
+        element.params.sdlList
+      ) {
+        size = 0
+        for (const tag of element.params.sdlList) {
+          size +=
+            installInfo.manifest.tag_download_size.find(
+              (tds) => tds.tag === tag
+            )?.size ?? 0
+        }
+      }
+
+      element.params.sizeBytes = size
 
       if (
         element.params.runner === 'gog' &&
