@@ -451,9 +451,9 @@ function Settings() {
               </div>
               <div
                 className="settingsPane"
-                id={isNarrow ? `tabpanel-${type}` : undefined}
+                id={isNarrow ? `settings-navpanel-${type}` : undefined}
                 role={isNarrow ? 'tabpanel' : undefined}
-                aria-labelledby={isNarrow ? `tab-${type}` : undefined}
+                aria-labelledby={isNarrow ? `settings-nav-${type}` : undefined}
               >
                 {!isNarrow && settingsSearchRow}
                 {isGeneralSettings && <GeneralSettings />}

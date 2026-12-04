@@ -1063,6 +1063,7 @@ export default function DownloadDialog({
             aria-label={t('install.tabs.ariaLabel', 'Install sections')}
             idPrefix="install-tab"
             className="InstallModal__tabs"
+            gamepadNavigation
           />
         )}
         <div className="InstallModal__panelArea" ref={panelAreaRef}>
