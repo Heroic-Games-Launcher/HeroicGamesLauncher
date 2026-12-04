@@ -11,7 +11,7 @@
             "message": "Dit kan lang duren, weet u het zeker?",
             "path": "Selecteer de locatie waarnaar u het wilt verplaatsen",
             "title": "Spel installatie verplaatsen",
-            "steamMessage": ""
+            "steamMessage": "De opslagbeheer van Steam zal deze game verplaatsen naar een andere schijf. Heroic vernieuwd zich wanneer het klaar is."
         },
         "no": "NEE",
         "repair": {
@@ -23,15 +23,20 @@
         },
         "select": {
             "button": "Selecteer",
-            "image": "Selecteer prent"
+            "image": "Selecteer afbeelding"
         },
         "sideload": {
             "exe": "Selecteer uitvoerbaar bestand"
         },
         "stopInstall": {
             "keepInstalling": "Doorgaan met installeren",
-            "message": "Wilt u de gedownloade bestanden bewaren?",
-            "title": "Installatie stoppen"
+            "message": "Bewaar de bestanden die zijn gedownload om later te hervatten, of verwijder ze voor meer opslagruimte.",
+            "title": "Installeren stoppen?",
+            "removeFromQueue": "Verwijder van wachtrij",
+            "titleQueued": "Verwijder van wachtrij",
+            "messageQueued": "Er is nog niks gedownload, dus het verwijderen uit de wachtrij zal niks verwijderen.",
+            "stopDeleteFiles": "Stop en verwijder bestanden",
+            "stopKeepFiles": "Stop en behoud bestanden"
         },
         "uninstall": {
             "checkbox": "Verwijder prefix: {{prefix}}{{newLine}}Note: Dit kan niet terug gedraaid worden, en zal ook opslagbestanden verwijderen welke niet gebackupped zijn.",
@@ -56,16 +61,16 @@
         "ok": "OK",
         "offline_warning": {
             "message": "Dit spel zal waarschijnlijk niet werken zonder internetverbinding. Wil je toch proberen te spelen ?",
-            "playAnyway": "Toch Spelen ?",
+            "playAnyway": "Toch spelen?",
             "title": "Geen Internetverbinding"
         },
         "selectLaunchOption": {
-            "title": "",
-            "body": ""
+            "title": "Selecteer lanceeroptie ({{seconds}})",
+            "body": "Selecteer een lanceeroptie voor deze game (kan later worden veranderd bij de game-instellingen):"
         },
         "sync": {
-            "force_download_warning": "",
-            "force_upload_warning": ""
+            "force_download_warning": "Lokale spelbestanden worden verwijderd. Wilt u doorgaan?",
+            "force_upload_warning": "Cloudbestanden zullen overschreven worden. Wilt u doorgaan?"
         }
     },
     "button": {
@@ -85,9 +90,9 @@
         "remove_from_favourites": "Verwijder uit favorieten",
         "remove_from_recent": "Verwijder uit recent",
         "run-exe-first": "Run Installer First",
-        "running-setup": "Running Setup",
+        "running-setup": "Installeerder uit aan het voeren...",
         "sideload": {
-            "edit": "Bewerk App/Game"
+            "edit": "Bewerk app/game"
         },
         "unhide_game": "Zet Game terug",
         "uninstall": "Verwijderen",
@@ -96,17 +101,23 @@
         "changelog": "Toon Changelog",
         "browse_files": "Blader door Bestanden",
         "browse_wine_prefix": "Blader Wineprefix",
-        "play": "",
-        "edit-game": "Bewerk App/Game",
+        "play": "Spelen",
+        "edit-game": "Bewerk game",
         "favourite": "Voeg toe aan favorieten",
         "unfavourite": "Verwijder uit favorieten",
-        "backToLibrary": "",
-        "steamStore": "",
+        "backToLibrary": "Terug naar Bibliotheek",
+        "steamStore": "Open de Steampagina",
         "back": "Back",
         "next": "Volgende",
         "skip-installer": {
-            "title": "Overslaan"
-        }
+            "title": "Overslaan",
+            "subtitle": "Ik heb al een uitvoerbaar gamebestand die ik uit kan voeren om de game te spelen"
+        },
+        "run-installer": {
+            "subtitle": "De game bevat een installeerder die eerst uitgevoerd moet worden voor het spelen",
+            "title": "Voer installeerder uit"
+        },
+        "skip-waiting": "Sla het wachten over"
     },
     "cloud_save_unsupported": "Niet ondersteund",
     "disabled": "Uitgeschakeld",
@@ -140,14 +151,26 @@
         },
         "modify": "Pas installatie aan",
         "changelogFor": "Changelog van {{gameTitle}}",
-        "extra_info": "Extra info",
+        "extra_info": "Extra",
         "install_info": "Installatie-info",
         "achievements": "",
         "details": "Game details",
-        "tabs": "",
+        "tabs": "Game-informatie",
         "overview": "",
-        "hoursPlayedShort": "",
-        "about": "Over"
+        "hoursPlayedShort": "{{hours}} uren",
+        "about": "Over",
+        "detailsSection": "Details",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Installatie stoppen",
+        "backgroundAlt": "{{title}} kunstwerk",
+        "coverAlt": "{{title}} cover art",
+        "logoAlt": "{{title}} logo",
+        "openStorePage": "Open de gamepagina",
+        "screenshotAlt": "{{title}} schermafbeelding {{index}}",
+        "screenshots": "Schermafbeeldingen",
+        "showLess": "Laat minder zien",
+        "showMore": "Laat meer zien"
     },
     "gamecard": {
         "moving": "Aan het verplaatsen",
@@ -180,24 +203,25 @@
         "third-party-app": "Beheerder van derden",
         "steamdeck": {
             "unsupported": "Niet ondersteund",
-            "verified": "",
-            "unknown": "",
-            "playable": ""
+            "verified": "Geverifieerd",
+            "unknown": "Onbekend",
+            "playable": "Speelbaar"
         },
-        "developer": "",
+        "developer": "Ontwikkelaar",
         "genres": "",
         "dlcs": "DLCs",
         "dlc": {
-            "enabled": "",
-            "notBought": "",
-            "disabled": ""
-        }
+            "enabled": "Ingeschakeld — klik om het uit te schakelen",
+            "notBought": "Geen eigenaar",
+            "disabled": "Uitgeschakeld — klik om het in te schakelen"
+        },
+        "scoreNotAvailable": "Geen DLC beschikbaar"
     },
     "install": {
         "disk-space-left": "Beschikbare ruimte",
         "not-enough-disk-space": "Niet genoeg schijfruimte",
         "path": "Selecteer installatiepad",
-        "path-not-writtable": "Waarschuwing: pad mogelijk niet schrijfbaar",
+        "path-not-writtable": "Waarschuwing: pad mogelijk niet schrijfbaar.",
         "space-after-install": "Na installatie",
         "wineprefix": "WinePrefix",
         "wineversion": "Wine Versie",
@@ -209,12 +233,23 @@
             "ok": "Ok",
             "install_anyway": "Ja (Ik begrijp dat de multiplayeronderdelen niet zullen werken)",
             "multiplayer_message": "De anticheatondersteuning is kapot of verworpen. Het spel opent mogelijks wel, maal multiplayeronderdelen werken niet. Toch installeren?",
-            "disabled_installation": "De anticheatondersteuning is kapot of verworpen en multiplayeronderdelen werken niet. Het spel kan niet geïnstalleerd worden. Om het spel toch te installeren, zet de check in de geavanceerde instellingen uit."
+            "disabled_installation": "De anticheatondersteuning is kapot of verworpen en multiplayeronderdelen werken niet. Het spel kan niet geïnstalleerd worden. Om het spel op eigen risico toch te installeren, zet de check in de geavanceerde instellingen uit."
         },
         "flatpak-path-not-writtable": "Fout: Sandboxtoegang werd niet toegestaan naar dit pad, er zal data verloren gaan.",
-        "free": "",
-        "steam-no-libraries": "",
-        "steam-path": ""
+        "free": "gratis",
+        "steam-no-libraries": "Geen Steambibliotheek mappen gevonden — voeg eerst een schijf toe in Steam.",
+        "steam-path": "Installeerpad (Steambibliotheek)",
+        "linux-arm-native-warning": "Native Linux games zijn gemaakt voor x86_64 en vereisen een emulator, zoals FEX, om te spelen op ARM-architectuur. De Windows versie installeren wordt aangeraden.",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Installatie stoppen",
+            "ariaLabel": "Installatieonderdelen",
+            "components": "Componenten",
+            "wine": "Wine"
+        },
+        "components": {
+            "required": "Vereist"
+        }
     },
     "label": {
         "game": {
@@ -247,12 +282,12 @@
         "default": ""
     },
     "not_logged_in": {
-        "epic": "Je bent niet ingelogd met een Epic account in Heroic. Gebruik de winkel pagina NIET om in te loggen,  Klik in plaats op de volgende knop:",
-        "gog": "Je bent niet ingelogd met een GOG account in Heroic. Gebruik de winkel pagina NIET om in te loggen,  Klik in plaats op de volgende knop:",
+        "epic": "Je bent niet ingelogd met een Epic account in Heroic. Gebruik de winkel pagina NIET om in te loggen, maar druk op de volgende knop:",
+        "gog": "Je bent niet ingelogd met een GOG account in Heroic. Gebruik de winkel pagina NIET om in te loggen, maar druk op de volgende knop:",
         "login": "Log in",
         "title": "Je bent NIET ingelogd",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+        "zoom": "Je bent niet ingelogd met een Zoom account in Heroic. Gebruik de winkelpagina NIET om in te loggen, maar druk op deze knop:"
     },
     "report_problem": "Rapporteer een probleem met deze game",
     "sdl": {
@@ -276,7 +311,12 @@
             "fullscreen": "Start volledig scherm (F11 om af te sluiten)",
             "useragent": "Aangepaste User Agent",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Plak een foto URL hier",
@@ -289,12 +329,26 @@
             "title": "Belangrijk! Voeg je een spel toe vanaf Epic/GOG/Amazon? Klik hier!"
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Compatibiliteit controleren",
             "finish": "Gereed",
-            "install": "Installatie stoppen"
+            "install": "Installatie stoppen",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -313,7 +367,7 @@
         "notinstalled": "Dit spel is niet geïnstalleerd",
         "notSupported": "Niet ondersteund",
         "notSupportedGame": "Niet ondersteund",
-        "processing": "Bestanden verwerken, een ogenblik geduld a.u.b.",
+        "processing": "Bestanden aan het verwerken, een ogenblik geduld a.u.b.",
         "queued": "In wachtrij",
         "reparing": "Spel aan het repareren, even geduld",
         "this-game-uses-third-party": "Deze game gebruikt een launcher van een derde partij en is nog niet beschikbaar",
@@ -331,7 +385,8 @@
         "goodie": "Niet installeerbaar",
         "redist": "Herverdelers installeren {{redist}}",
         "winetricks": "Winetricks verbeteringen toepassen",
-        "importing": "Importeren"
+        "importing": "Importeren",
+        "unavailable": "Niet beschikbaar"
     },
     "submenu": {
         "addShortcut": "Snelkoppeling toevoegen",
@@ -353,7 +408,7 @@
         "options": "Options"
     },
     "help": {
-        "cloud_save_unsupported": "Deze game ondersteunt geen opslag in de cloud. Deze informatie wordt verstrekt door de game-ontwikkelaars. Sommige games implementeren hun eigen cloudopslagsysteem",
+        "cloud_save_unsupported": "Deze game ondersteunt geen opslag in de cloud. Deze informatie wordt verstrekt door de game-ontwikkelaars. Sommige games implementeren hun eigen cloudopslagsysteem.",
         "content": {
             "gamePage": "Toon alle game details en acties. Gebruik het \"3 dot\" menu voor meer opties."
         },
@@ -391,22 +446,34 @@
         "placeholder": {
             "image": "Plak een foto URL hier"
         },
-        "title": "Bewerk App/Game",
+        "title": "Bewerk game",
         "sgdb": {
-            "no-key-prefix": "",
-            "no-key-link": ""
+            "no-key-prefix": "Om SteamGridDB te zoeken voor cover art, voeg hier een API-sleutel toe",
+            "no-key-link": "Instellingen → Geavanceerd"
         },
-        "square": "",
+        "square": "Vierkante cover art",
         "info": {
-            "cover": "",
-            "square": ""
+            "cover": "Cover afbeelding",
+            "square": "Vierkante afbeelding"
         },
-        "reset": "",
-        "cover": ""
+        "reset": "Reset naar standaard",
+        "cover": "Cover art"
     },
     "itchio": {
         "import": {
-            "warning": ""
+            "warning": "Mappen geïnstalleerd door de itch.io app zijn volledig geïmporteerd. Heroic kan voor andere mappen niet controleren voor updates en het verwijderen van games zal de bijbehorende gamebestanden niet verwijderen."
+        },
+        "catalog": {
+            "added": {
+                "message": "De game was toegevoegd aan je \"heroic\" collectie op itch.io.",
+                "title": "Toegevoegd aan je catalogus"
+            },
+            "failed": {
+                "title": "Kon het niet toevoegen aan je catalogus"
+            }
+        },
+        "locked": {
+            "add": "Voeg toe aan catalogus"
         }
     },
     "steam": {
@@ -422,5 +489,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Annuleren"
     }
 }
