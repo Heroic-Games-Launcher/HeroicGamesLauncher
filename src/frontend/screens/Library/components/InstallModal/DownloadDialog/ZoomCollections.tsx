@@ -1,22 +1,30 @@
 import { useTranslation } from 'react-i18next'
+import { ChevronDown } from 'lucide-react'
 import { ZoomDownloadFile } from 'common/types/zoom'
 import {
-  hasSelectedGameFile,
   selectedZoomFileGroups,
   ZoomFileGroups,
   zoomFilesBytes
 } from 'common/zoomFiles'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
+import Alert from 'frontend/components/UI/Alert'
 import Button from 'frontend/components/UI/Button'
+import Icon from 'frontend/components/UI/Icon'
+import SettingsCard from 'frontend/components/UI/SettingsCard'
+
+export type ZoomCollectionsStatus = 'loading' | 'error' | 'empty' | 'ready'
 
 interface Props {
   files: ZoomFileGroups
   selectedIds: string[]
+  status: ZoomCollectionsStatus
+  error?: string | null
   onToggle: (fileId: string) => void
+  onRetry: () => void
   canChangePlatform: boolean
   onChangePlatform: () => void
-  onBack: () => void
+  onClose: () => void
 }
 
 function FileRow({
@@ -55,27 +63,64 @@ function FileRow({
 export default function ZoomCollections({
   files,
   selectedIds,
+  status,
+  error,
   onToggle,
+  onRetry,
   canChangePlatform,
   onChangePlatform,
-  onBack
+  onClose
 }: Props) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
+  const title = t('zoom.collections.title', 'Select files to install')
+  const description = t(
+    'zoom.collections.description',
+    'This product includes more than one file. Pick what you want to install.'
+  )
 
-  if (!files.game.length && !files.extras.length) {
+  if (status === 'loading') {
     return (
-      <section className="ZoomCollections">
+      <SettingsCard className="ZoomCollections" title={title}>
+        <p className="ZoomCollections__loading" role="status">
+          {t('zoom.collections.loading', 'Loading files…')}
+        </p>
+      </SettingsCard>
+    )
+  }
+
+  if (status === 'error') {
+    return (
+      <SettingsCard className="ZoomCollections" title={title}>
+        <Alert variant="error">
+          {error ||
+            t('zoom.collections.loadError', 'Could not load the files.')}
+        </Alert>
+        <div className="ZoomCollections__stateActions">
+          <Button onClick={onRetry}>
+            {t('zoom.collections.retry', 'Try again')}
+          </Button>
+          <Button variant="secondary" onClick={onClose}>
+            {t('zoom.collections.close', 'Close')}
+          </Button>
+        </div>
+      </SettingsCard>
+    )
+  }
+
+  if (status === 'empty' || (!files.game.length && !files.extras.length)) {
+    return (
+      <SettingsCard className="ZoomCollections" title={title}>
         <p className="ZoomCollections__empty">
           {t(
             'zoom.collections.noFiles',
             'This product has no files to install.'
           )}
         </p>
-        <Button variant="secondary" onClick={onBack}>
-          {t('zoom.collections.back', 'Back')}
+        <Button variant="secondary" onClick={onClose}>
+          {t('zoom.collections.close', 'Close')}
         </Button>
-      </section>
+      </SettingsCard>
     )
   }
 
@@ -84,17 +129,11 @@ export default function ZoomCollections({
   const extrasBytes = zoomFilesBytes(files.extras)
 
   return (
-    <section className="ZoomCollections">
-      <h3 className="ZoomCollections__title">
-        {t('zoom.collections.title', 'Select files to install')}
-      </h3>
-      <p className="ZoomCollections__description">
-        {t(
-          'zoom.collections.description',
-          'This product includes more than one file. Pick what you want to install.'
-        )}
-      </p>
-
+    <SettingsCard
+      className="ZoomCollections"
+      title={title}
+      description={description}
+    >
       <fieldset className="ZoomCollections__group">
         <legend>{t('zoom.collections.gameGroup', 'Game files')}</legend>
 
@@ -119,8 +158,8 @@ export default function ZoomCollections({
                 </Button>
               </>
             ) : (
-              <Button variant="secondary" onClick={onBack}>
-                {t('zoom.collections.back', 'Back')}
+              <Button variant="secondary" onClick={onClose}>
+                {t('zoom.collections.close', 'Close')}
               </Button>
             )}
           </div>
@@ -139,6 +178,11 @@ export default function ZoomCollections({
       {files.extras.length > 0 && (
         <details className="ZoomCollections__extras">
           <summary className="ZoomCollections__summaryRow">
+            <Icon
+              glyph={ChevronDown}
+              size="sm"
+              className="ZoomCollections__chevron"
+            />
             <span className="ZoomCollections__summaryLabel">
               {t('zoom.collections.extrasGroup', 'Extras')}
             </span>
@@ -172,15 +216,6 @@ export default function ZoomCollections({
           size: formatSize(selectedBytes, units)
         })}
       </p>
-
-      {files.game.length > 0 && !hasSelectedGameFile(files, selectedIds) && (
-        <p className="ZoomCollections__hint">
-          {t(
-            'zoom.collections.selectOne',
-            'Select at least one game file to continue.'
-          )}
-        </p>
-      )}
-    </section>
+    </SettingsCard>
   )
 }

@@ -969,6 +969,16 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         }
     },
+    "install": {
+        "anticheat": {
+            "details": "Details",
+            "hideDetails": "Hide details"
+        },
+        "dlc": {
+            "selectAllDescription": "Select every DLC available for this game.",
+            "title": "Select to install"
+        }
+    },
     "label": {
         "loading": "Loading"
     },
@@ -1994,16 +2004,19 @@
     },
     "zoom": {
         "collections": {
-            "back": "Back",
             "changePlatform": "Change platform",
+            "close": "Close",
             "description": "This product includes more than one file. Pick what you want to install.",
             "extrasGroup": "Extras",
             "extrasSummary_one": "{{count}} files · {{size}}",
             "extrasSummary_other": "{{count}} files · {{size}}",
             "gameGroup": "Game files",
+            "loadError": "Could not load the files.",
+            "loading": "Loading files…",
             "noBuild": "No game files are available for this platform.",
             "noBuildHint": "Choose another platform to see its files.",
             "noFiles": "This product has no files to install.",
+            "retry": "Try again",
             "selectedTotal": "Selected: {{size}}",
             "selectOne": "Select at least one game file to continue.",
             "title": "Select files to install"
