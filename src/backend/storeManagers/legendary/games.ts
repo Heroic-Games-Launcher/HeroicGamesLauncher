@@ -636,12 +636,18 @@ export default class LegendaryGame implements Game {
       command.sdlList = sdlList.map((tag) => NonEmptyString.parse(tag))
     else command['--skip-sdl'] = true
 
+    let downloadSize = info.manifest.download_size
+    if ('tag_download_size' in info.manifest && sdlList?.length) {
+      downloadSize = 0
+      for (const tag of sdlList) {
+        downloadSize +=
+          info.manifest.tag_download_size.find((tds) => tds.tag === tag)
+            ?.size ?? 0
+      }
+    }
+
     const onOutput = (data: string) => {
-      this.onInstallOrUpdateOutput(
-        'installing',
-        data,
-        info.manifest?.download_size
-      )
+      this.onInstallOrUpdateOutput('installing', data, downloadSize)
     }
 
     const installLogWriter = await createGameLogWriter(

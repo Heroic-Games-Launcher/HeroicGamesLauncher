@@ -1646,7 +1646,7 @@ async function runWineCommand({
       options?.logWriters?.forEach((writer) => writer.writeString(data))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stdout')
       }
 
       stdout.push(data)
@@ -1656,7 +1656,7 @@ async function runWineCommand({
       options?.logWriters?.forEach((writer) => writer.writeString(data))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stderr')
       }
 
       stderr.push(data)
@@ -1851,7 +1851,7 @@ async function callRunner(
       options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stdout')
       }
 
       stdout.push(options?.fullOutput ? data : data.trim())
@@ -1866,7 +1866,7 @@ async function callRunner(
       options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stderr')
       }
 
       stderr.push(data.trim())

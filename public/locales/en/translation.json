@@ -46,6 +46,14 @@
     },
     "anticheat": {
         "anticheats": "Anticheats",
+        "fortnite_linux": {
+            "body": "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs in Heroic through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled.",
+            "caveat": "Steam Deck and SteamOS are not supported for Fortnite yet.",
+            "continue_installation": "Continue installation",
+            "guide": "Read Epic's Linux setup guide",
+            "title": "Fortnite on Linux (beta)",
+            "tracker_note": "AreWeAntiCheatYet may still list Fortnite as unsupported."
+        },
         "multiplayer_may_not_work": "Multiplayer features may not work due to denied or broken anticheat support.",
         "reference": "Reference",
         "removed": "Anticheat removed",
@@ -114,10 +122,17 @@
                 }
             },
             "steam": {
+                "exe-not-found": "The game executable was not found at {{path}}",
                 "language-change": "Could not change the language of {{game}}",
                 "language-change-unknown": "Aurelia gave no reason. The Steam log has details.",
+                "no-windows-build": "This Steam game has no Windows launch entry to start.",
                 "running": "Steam is running. Close Steam and try again, or restart Steam once to let Heroic manage shortcuts while Steam is running.",
-                "running-gamemode": "A one-time Steam restart is required before Heroic can manage Steam shortcuts on this device. Restart Steam and try again."
+                "running-gamemode": "A one-time Steam restart is required before Heroic can manage Steam shortcuts on this device. Restart Steam and try again.",
+                "wine-not-ready": "Wine is not configured correctly for this game."
+            },
+            "steam-move-no-library": "Choose a Steam library folder to move the game to.",
+            "steam-platform-switch": {
+                "title": "Could not switch the game version"
             },
             "steam-running": "Steam is running. Close Steam, then try again.",
             "title": "Error",
@@ -233,12 +248,16 @@
                     "title": "Are you sure you want to quit?"
                 }
             },
+            "steam": {
+                "dlcChangeFailed": "Steam could not apply the DLC change for {{ids}} after {{attempts}} attempts. Toggle the DLC again to retry."
+            },
             "title": "Warning",
             "wine-change": {
                 "message": "We could not find the selected wine version to launch this title ({{selectedWine}}). {{newline}} We found another one, do you want to continue launching using {{foundWine}} ?",
                 "title": "Wine not found!"
             }
         },
+        "windowsSteamPrefix": "Select Windows Steam prefix folder",
         "wineprefix": "Select WinePrefix folder",
         "yes": "YES"
     },
@@ -438,6 +457,8 @@
             "search": "Search",
             "select": "Select",
             "space": "Space",
+            "switch_tab": "Switch tab",
+            "toggle": "Toggle",
             "update_game": "Update game",
             "url_bar": "URL bar"
         }
@@ -643,6 +664,18 @@
     },
     "favourites": "Favourites",
     "game": {
+        "drm": {
+            "denuvo": "Denuvo",
+            "none": "No DRM found",
+            "noneHint": "No Steam DRM or third-party DRM notice found. This does not guarantee the game runs without Steam.",
+            "noSteam": "No Steam DRM",
+            "noSteamHint": "No Steam DRM wrapper found. Third-party DRM was not checked.",
+            "steam": "Steam DRM",
+            "steamHint": "Steam DRM wrapper detected. This game needs the Steam client.",
+            "steamworks": "Needs Steam",
+            "steamworksHint": "Steamworks API detected. This game may need the Steam client.",
+            "thirdParty": "Third-party DRM"
+        },
         "modify": "Modify installation",
         "settings": "Game settings",
         "store": "Store",
@@ -689,6 +722,7 @@
         "advertiseAvxForRosetta": "Enables AVX instruction set support when running windows games through Rosetta on Apple Silicon macs. This may be required for some games like Death Stranding that need AVX support.",
         "amdfsr": "AMD's FSR 1.0 fullscreen hack only works with GE-Proton/TKG under X11. It is not available in Valve Proton or upstream Wine and is incompatible with Wine-Wayland.",
         "analytics": "Enables Heroic to collect 100% anonymous usage data to help improve the application. Needs restart to take effect.",
+        "aureliaLinuxRuntime": "Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.",
         "backupSaves": "Backups are incremental and stored in the Saves_Backup folder inside your default install path",
         "button": {
             "close": "Close help",
@@ -1233,6 +1267,13 @@
             "description": "Share anonymous usage data to help improve Heroic"
         },
         "analyticsOptIn": "Send anonymous data to help Heroic development",
+        "aureliaLinuxRuntime": {
+            "auto": "Auto",
+            "autoNative": "Auto ({{name}})",
+            "host": "no container",
+            "label": "Steam Linux Runtime",
+            "none": "None (run on host)"
+        },
         "autodxvk": "Auto install/update DXVK on prefix",
         "autodxvk-description": "Translate DirectX 9, 10 and 11 calls to Vulkan for better performance",
         "autodxvknvapi": "Auto install/update DXVK-NVAPI on prefix",
@@ -1525,6 +1566,12 @@
         "start-in-console-mode": "Start in console mode",
         "start-in-console-mode-description": "Open Heroic in the big-picture interface built for controllers",
         "start-in-tray": "Start minimized",
+        "steam_linux_runtime": {
+            "auto-install": "Download missing Steam Linux Runtimes before launching",
+            "auto-install-description": "When off, a game whose runtime is missing runs without it.",
+            "enabled": "Run Steam games in the Steam Linux Runtime",
+            "enabled-description": "Like Steam: native games use the runtime Steam picks for them, Proton runs in the runtime it requires. Games can override this in their settings."
+        },
         "steamLaunchTarget": {
             "automatic": "Automatic",
             "downloadBuild": "Download",
@@ -1533,16 +1580,24 @@
             "info": {
                 "host": "Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.",
                 "none": "No Steam: starts the game without Steam. Online features and DRM-protected games may not work.",
-                "runtime": "In-Wine Steam runtime: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
+                "runtime": "Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
             },
-            "installRuntime": "Install Steam runtime",
-            "missingBuild": "not downloaded",
-            "missingRuntime": "Steam runtime not installed",
+            "installDone": "Windows Steam installed. Sign in to it before launching.",
+            "installRuntime": "Install Windows Steam",
             "native": "Native",
             "none": "No Steam",
-            "runtime": "In-Wine Steam runtime",
+            "opening": "Opening Windows Steam…",
+            "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "platformSwitchNote": "Switching platform downloads it on next launch.",
+            "platformSwitchNoteNow": "Switching platform downloads it when you close the settings.",
+            "runtime": "Windows Steam",
+            "signIn": "Sign in to Windows Steam",
+            "signInOpened": "Sign in in the Windows Steam window. This page will update automatically.",
+            "steamRunning": "Windows Steam is open. Sign in in that window.",
             "title": "Game version to launch"
         },
+        "steamPlatformSwitchInstall": "Download Steam game versions when switching",
+        "steamPlatformSwitchInstall-description": "Start the download when you close the game settings after picking the Linux or Windows version of a Steam game, instead of on its next launch",
         "steamRuntime": {
             "defaultLabel": "Default Steam runtime (native Linux games)",
             "label": "Steam runtime (native Linux games)",
@@ -1564,6 +1619,22 @@
         "verboseLogs": {
             "description": "Enable verbose logs",
             "hint": "Record a detailed log on every launch, useful for reporting problems"
+        },
+        "windowsSteamPrefix": "Windows Steam prefix",
+        "windowsSteamRuntime": {
+            "checking": "Checking…",
+            "install": "Install Windows Steam",
+            "installDone": "Windows Steam installed. Sign in to it before launching.",
+            "loginOpened": "Sign in in the Windows Steam window, then refresh this page.",
+            "notInstalled": "Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.",
+            "notSignedIn": "Windows Steam is installed but not signed in.",
+            "openFailed": "Could not open Windows Steam.",
+            "opening": "Opening Windows Steam…",
+            "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "ready": "Windows Steam is ready.",
+            "running": "Windows Steam is open. Sign in in that window.",
+            "signIn": "Sign in to Windows Steam",
+            "unsupported": "This Aurelia version does not support Windows Steam."
         },
         "winecfg": {
             "description": "Open the Wine configuration panel for this prefix"
@@ -1651,7 +1722,9 @@
                 "guide": "Console mode",
                 "main": "Confirm / select",
                 "nextPage": "Page down",
+                "nextTab": "Next tab",
                 "prevPage": "Page up",
+                "prevTab": "Previous tab",
                 "reset": "Reset to defaults",
                 "unbound": "Not bound"
             },

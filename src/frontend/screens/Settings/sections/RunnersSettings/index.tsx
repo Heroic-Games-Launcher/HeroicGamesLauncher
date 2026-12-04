@@ -12,7 +12,9 @@ import {
   DisableGOGPresence,
   EgsSettings,
   LegendaryApiTimeout,
-  ShowValveProton
+  ShowValveProton,
+  SteamLinuxRuntimeSettings,
+  WindowsSteamRuntime
 } from '../../components'
 
 export default function RunnersSettings() {
@@ -46,7 +48,9 @@ export default function RunnersSettings() {
       <SettingsCard glyph={Boxes} title={t('settings.section.steam', 'Steam')}>
         <AltAureliaBin />
         <DefaultSteamPath />
+        <WindowsSteamRuntime />
         {isLinux && <ShowValveProton />}
+        {isLinux && <SteamLinuxRuntimeSettings />}
       </SettingsCard>
     </div>
   )

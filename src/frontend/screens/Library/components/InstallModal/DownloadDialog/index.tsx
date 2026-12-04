@@ -38,6 +38,7 @@ import {
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import Anticheat from 'frontend/components/UI/Anticheat'
+import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
 import {
   ModalHeader,
   ModalFooter,
@@ -52,6 +53,11 @@ import {
   getPreferredInstallLanguage
 } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'
+import { isUsingGamepad } from 'frontend/helpers/gamepad'
+import {
+  GAMEPAD_TABLIST_EVENT,
+  rememberGamepadTabListForFocus
+} from 'frontend/helpers/settingsFocus'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { InstallProgress } from 'frontend/types'
 import React, {
@@ -71,6 +77,7 @@ import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
 import { SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
+import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
 import AnticheatDisabledMessage from './AnticheatDisabledMessage'
@@ -168,9 +175,9 @@ export default function DownloadDialog({
     (game: GameStatus) => game.appName === appName
   )[0]
 
-  const [steamLibraries, setSteamLibraries] = useState<SteamInstallLibrary[]>(
-    []
-  )
+  const [steamLibraries, setSteamLibraries] = useState<
+    SteamInstallLibrary[] | null
+  >(null)
 
   const [dlcsToInstall, setDlcsToInstall] = useState<string[]>([])
   const [sdls, setSdls] = useState<SelectiveDownload[]>([])
@@ -316,14 +323,21 @@ export default function DownloadDialog({
       return
     }
 
-    if (
-      anticheatInfo &&
-      ['Denied', 'Broken', 'Unknown'].includes(anticheatInfo.status)
-    ) {
-      if (!ignoreAnticheat) {
-        confirmInstallBrokenAnticheat(path)
-        return
-      }
+    const confirmation = ignoreAnticheat
+      ? null
+      : anticheatConfirmationFor(anticheatInfo, platform, {
+          appName: gameInfo.app_name,
+          runner: gameInfo.runner
+        })
+
+    if (confirmation === 'fortnite') {
+      showDialogModal(getFortniteLinuxConfirmOptions(tr, handleInstall, path))
+      return
+    }
+
+    if (confirmation === 'generic') {
+      void confirmInstallBrokenAnticheat(path)
+      return
     }
 
     backdropClick()
@@ -568,21 +582,28 @@ export default function DownloadDialog({
   useEffect(() => {
     if (!isSteam) return
     let cancelled = false
-    void window.api.getSteamInstallLibraries().then((libraries) => {
-      if (cancelled) return
-      setSteamLibraries(libraries)
-      if (!libraries.length) return
-      const configuredPath =
-        gameInstallInfo &&
-        'game' in gameInstallInfo &&
-        'path' in gameInstallInfo.game
-          ? gameInstallInfo.game.path
-          : ''
-      const preselected =
-        libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
-        libraries[0].path
-      setInstallPath(preselected)
-    })
+    void window.api
+      .getSteamInstallLibraries()
+      .then((libraries) => {
+        if (cancelled) return
+        setSteamLibraries(libraries)
+        if (!libraries.length) return
+        const configuredPath =
+          gameInstallInfo &&
+          'game' in gameInstallInfo &&
+          'path' in gameInstallInfo.game
+            ? gameInstallInfo.game.path
+            : ''
+        const preselected =
+          libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
+          libraries[0].path
+        setInstallPath(preselected)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        window.api.logError(`Could not load Steam libraries: ${error}`)
+        setSteamLibraries([])
+      })
     return () => {
       cancelled = true
     }
@@ -663,10 +684,25 @@ export default function DownloadDialog({
           acc += languageSize + universalSize
         }
         return acc
-      }, 0 as number)
+      }, 0)
 
       return size(languageSize + universalSize + dlcSize)
     }
+
+    if (
+      gameInstallInfo?.manifest &&
+      'tag_download_size' in gameInstallInfo.manifest
+    ) {
+      let total = 0
+      for (const tag of sdlList) {
+        total +=
+          gameInstallInfo.manifest.tag_download_size.find(
+            (tds) => tds.tag === tag
+          )?.size ?? 0
+      }
+      return size(total)
+    }
+
     if (gameInstallInfo?.manifest?.download_size) {
       if (previousProgress.folder === installPath) {
         const progress = 100 - getProgress(previousProgress)
@@ -687,7 +723,8 @@ export default function DownloadDialog({
     zoomFiles,
     selectedZoomFiles,
     zoomFilesLoaded,
-    zoomFilesError
+    zoomFilesError,
+    sdlList
   ])
 
   const installSize = useMemo(() => {
@@ -720,8 +757,19 @@ export default function DownloadDialog({
       return size(languageSize + universalSize + dlcSize)
     }
 
-    if (gameInstallInfo?.manifest?.disk_size) {
-      return size(Number(gameInstallInfo?.manifest?.disk_size))
+    if (gameInstallInfo?.manifest) {
+      if ('tag_disk_size' in gameInstallInfo.manifest) {
+        let total = 0
+        for (const tag of sdlList) {
+          total +=
+            gameInstallInfo.manifest.tag_disk_size.find(
+              (tds) => tds.tag === tag
+            )?.size ?? 0
+        }
+        return size(total)
+      }
+
+      return size(gameInstallInfo.manifest.disk_size)
     }
 
     return ''
@@ -734,7 +782,8 @@ export default function DownloadDialog({
     zoomFiles,
     selectedZoomFiles,
     zoomFilesLoaded,
-    zoomFilesError
+    zoomFilesError,
+    sdlList
   ])
 
   const {
@@ -788,19 +837,25 @@ export default function DownloadDialog({
           'Select at least one game file to continue.'
         )
       : ''
+  const steamLibrariesReady = !isSteam || !!steamLibraries?.length
   const showInstallSpinner =
-    gettingInstallInfo || (!isZoom && !diskSize) || (isZoom && !zoomFilesLoaded)
+    gettingInstallInfo ||
+    (!isZoom && !diskSize) ||
+    (isZoom && !zoomFilesLoaded) ||
+    (isSteam && steamLibraries === null)
   const readyToInstall = isZoom
     ? !!installPath &&
       !gettingInstallInfo &&
       validFlatpakPath &&
       zoomSelectionReady &&
-      wineSelectionValid
+      wineSelectionValid &&
+      steamLibrariesReady
     : installPath &&
       !!diskSize &&
       !gettingInstallInfo &&
       validFlatpakPath &&
-      wineSelectionValid
+      wineSelectionValid &&
+      steamLibrariesReady
 
   const hasDlcs = DLCList.length > 0
   const hasWine = Boolean(wineSelector)
@@ -816,6 +871,25 @@ export default function DownloadDialog({
       setActiveTab('installation')
     }
   }, [activeTab, installTabs])
+
+  // Hand the install tabs to the controller when the dialog opens with one in
+  // use. Focus may sit on the close button, so seed the tablist instead of
+  // moving focus: the first L2/R2 works and the hint shows right away.
+  useEffect(() => {
+    if (installTabs.length <= 1 || !isUsingGamepad()) return
+
+    const frame = requestAnimationFrame(() => {
+      const tablist = document.querySelector<HTMLElement>(
+        '.InstallModal__tabs[role="tablist"]'
+      )
+      if (!tablist) return
+
+      rememberGamepadTabListForFocus(tablist)
+      window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [installTabs.length])
 
   const changeTab = (value: InstallTab) => {
     setActiveTab(value)
@@ -905,11 +979,13 @@ export default function DownloadDialog({
       )}
 
       {isSteam ? (
-        <SteamLibrarySelector
-          libraries={steamLibraries}
-          selectedPath={installPath}
-          onChange={setInstallPath}
-        />
+        steamLibraries && (
+          <SteamLibrarySelector
+            libraries={steamLibraries}
+            selectedPath={installPath}
+            onChange={setInstallPath}
+          />
+        )
       ) : (
         <PathSelectionBox
           type="directory"
@@ -1053,7 +1129,12 @@ export default function DownloadDialog({
           />
         ))}
       </ModalHeader>
-      <Anticheat anticheatInfo={anticheatInfo} compact />
+      <Anticheat
+        anticheatInfo={anticheatInfo}
+        compact
+        appName={gameInfo.app_name}
+        runner={gameInfo.runner}
+      />
       <ModalContent className="InstallModal__content">
         {installTabs.length > 1 && (
           <Tabs
@@ -1063,6 +1144,7 @@ export default function DownloadDialog({
             aria-label={t('install.tabs.ariaLabel', 'Install sections')}
             idPrefix="install-tab"
             className="InstallModal__tabs"
+            gamepadNavigation
           />
         )}
         <div className="InstallModal__panelArea" ref={panelAreaRef}>

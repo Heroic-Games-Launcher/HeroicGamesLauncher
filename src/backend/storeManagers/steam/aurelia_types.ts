@@ -1,3 +1,5 @@
+import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+
 // Data shapes
 
 /** One `{event:"progress"}` line emitted by install/update/verify/move. */
@@ -24,7 +26,7 @@ export interface AureliaInstallListEntry {
   total_bytes?: number
   percent?: number
   status?: string
-  /** Backlog only: `windows` or `linux`. */
+  /** Backlog only: `windows`, `linux` or `macos`. */
   platform?: string
   /** Backlog only: library root. */
   library?: string
@@ -99,6 +101,7 @@ export interface AureliaInfoResponse {
     tags?: string[]
     metacritic?: number | null
     website?: string | null
+    drm_notice?: string | null
     requirements?: {
       minimum?: string[]
       recommended?: string[]
@@ -139,7 +142,22 @@ export interface AureliaLibrariesResponse {
   libraries: Array<{ path: string; free_bytes: number | null }>
 }
 
-interface AureliaLaunchOption {
+/** Result of `aurelia steam-wine status --json`. */
+export interface AureliaSteamRuntimeStatus {
+  root_dir: string
+  wine_prefix: string
+  layout_kind: string
+  steam_exe: string | null
+  steam_exe_present: boolean
+  logged_in: boolean
+  saved_login?: boolean
+  running: boolean
+  steam_wine_runner: string | null
+  steam_wine_runner_configured: boolean
+  supported: boolean
+}
+
+export interface AureliaLaunchOption {
   id: string | number
   description?: string
   executable?: string
@@ -155,20 +173,53 @@ export interface AureliaLaunchOptionsResponse {
   launch_options: AureliaLaunchOption[]
 }
 
+/** Result of `aurelia capabilities --json`. */
+export interface AureliaFeaturesResponse {
+  features?: string[]
+}
+
+/** Result of `aurelia config linux-runtime --json`. */
+export interface AureliaLinuxRuntimeResponse {
+  linux_runtime?: boolean
+}
+
+/** Result of `aurelia config linux-runtime-auto-install --json`. */
+export interface AureliaLinuxRuntimeAutoInstallResponse {
+  linux_runtime_auto_install?: boolean
+}
+
+/** Runtime fields of `aurelia config game <app> --json`. */
+export interface AureliaGameLinuxRuntimeResponse {
+  linux_runtime?: SteamLinuxRuntimeChoice
+  linux_runtime_effective?: string
+}
+
+/** `linux_runtime` line from `aurelia play --json`. */
+export interface AureliaLinuxRuntimeEvent {
+  event: 'linux_runtime'
+  state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
+  runtime: string
+  name: string
+  percent?: number
+  error?: string
+}
+
 /** Result of `aurelia capabilities <command> --json`. */
 export interface AureliaCapabilitiesResponse {
   flags?: Array<{ long: string }>
+  // Behaviours, listed by the root command only
+  features?: string[]
 }
 
 /** One entry from `aurelia launch-targets <id> --json`. */
 export interface AureliaLaunchTarget {
   id: string
-  platform: 'linux' | 'windows'
-  steam_mode: 'runtime' | 'host' | 'none' | null
+  platform: 'linux' | 'macos' | 'windows'
+  steam_mode: 'wine' | 'host' | 'none' | null
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean
-  missing: 'build' | 'steam-runtime' | 'host-steam' | null
+  missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
   default: boolean
 }
 
@@ -253,4 +304,14 @@ export interface AureliaAccount {
   country?: string
   email?: string
   email_validated?: boolean
+}
+
+/** Final line of `aurelia move --json`. */
+export interface AureliaMoveResult {
+  status: 'moved'
+  library: string
+  /** Where the Proton prefix lives after the move, if the game has one. */
+  prefix_path?: string | null
+  /** Notes the user should see, e.g. a destination without symlink support. */
+  warnings?: string[]
 }

@@ -30,6 +30,7 @@ import type {
   LaunchOption,
   LaunchParams,
   MoveGameArgs,
+  MoveGameOutcome,
   RecentGame,
   Release,
   Runner,
@@ -87,7 +88,11 @@ import type {
   SteamDLCInfo,
   SteamInstallLibrary,
   SteamLaunchTargets,
-  SteamLoginData
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame,
+  SteamLinuxRuntimeSettings,
+  SteamLoginData,
+  SteamWindowsRuntimeStatus
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
 
@@ -261,6 +266,7 @@ interface AsyncIPCFunctions {
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>
   getZoomUserInfo: () => Promise<{ username: string } | undefined>
   getSteamUserInfo: () => Promise<{ username: string } | undefined>
+  isSteamSupported: () => Promise<boolean>
   getSteamDlcInfo: (
     appName: string,
     noCache?: boolean
@@ -278,11 +284,31 @@ interface AsyncIPCFunctions {
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
+  getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
+  setSteamPlatformSwitchInstall: (
+    mode: 'play' | 'switch'
+  ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
+  getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
+  setSteamLinuxRuntimeSetting: (
+    key: 'enabled' | 'autoInstall',
+    value: boolean
+  ) => Promise<SteamLinuxRuntimeSettings>
+  getSteamLinuxRuntime: (appName: string) => Promise<SteamLinuxRuntimeGame>
+  setSteamLinuxRuntime: (
+    appName: string,
+    choice: SteamLinuxRuntimeChoice
+  ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
+  applySteamLaunchTarget: (appName: string) => void
+  getSteamRuntimeStatus: () => Promise<SteamWindowsRuntimeStatus>
   installSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  loginSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string
   }>
@@ -338,7 +364,7 @@ interface AsyncIPCFunctions {
     shoudlRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
-  moveInstall: (args: MoveGameArgs) => Promise<void>
+  moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
   importGame: (args: ImportGameArgs) => StatusPromise
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>

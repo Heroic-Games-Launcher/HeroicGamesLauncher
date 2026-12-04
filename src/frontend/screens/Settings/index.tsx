@@ -1,6 +1,6 @@
 import './index.css'
 
-import React, { useContext, useEffect, useState } from 'react'
+import React, { useContext, useEffect, useRef, useState } from 'react'
 
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -34,6 +34,12 @@ import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import {
+  beginSettingsGamepadFocus,
+  focusFirstSettingsControl,
+  isSettingsFocusTakeover
+} from 'frontend/helpers/settingsFocus'
+import { isGamepadConnected } from 'frontend/helpers/gamepad'
+import {
   ArchiveRestore,
   Boxes,
   Copy,
@@ -55,6 +61,8 @@ function Settings() {
   const { platform } = useContext(ContextProvider)
   const navigate = useNavigate()
   const isNarrow = useMediaQuery('(max-width: 1100px)')
+  const userTookOverFocus = useRef(false)
+  const lastEntryKey = useRef('')
   const isWin = platform === 'win32'
 
   const [currentConfig, setCurrentConfig] =
@@ -148,6 +156,76 @@ function Settings() {
     t('help.title.settings', 'Settings'),
     <p>{helpContent}</p>
   )
+
+  useEffect(() => {
+    let cancelFocus: (() => void) | undefined
+
+    // A new route or app is a new entry: the takeover only silences the entry
+    // the user interrupted, not the next one.
+    const entryKey = `${type}:${appName}`
+    if (lastEntryKey.current !== entryKey) {
+      lastEntryKey.current = entryKey
+      userTookOverFocus.current = false
+    }
+
+    const focusOnGamepadEntry = () => {
+      const active = document.activeElement as HTMLElement | null
+      const gamepadActive = document.body.classList.contains('gamepad-active')
+      const bodyFocused =
+        !active ||
+        active === document.body ||
+        active === document.documentElement ||
+        active.id === 'app'
+      const start = beginSettingsGamepadFocus({
+        gamepadActive,
+        gamepadConnected: isGamepadConnected(),
+        bodyFocused,
+        userTookOver: userTookOverFocus.current,
+        clearTakeOver: () => {
+          userTookOverFocus.current = false
+        },
+        isTakenOver: () => userTookOverFocus.current,
+        focusFirst: focusFirstSettingsControl,
+        getActiveElement: () => document.activeElement as HTMLElement | null,
+        isGamepadActive: () =>
+          document.body.classList.contains('gamepad-active'),
+        beforeRetry: () => {
+          cancelFocus?.()
+          document.body.classList.add('gamepad-active')
+        }
+      })
+      if (!start) return
+      cancelFocus = start
+    }
+
+    const markTakeover = (source: 'pointer' | 'keyboard') => {
+      if (
+        isSettingsFocusTakeover(
+          source,
+          document.body.classList.contains('gamepad-active')
+        )
+      ) {
+        userTookOverFocus.current = true
+      }
+    }
+
+    const markPointerTakeover = () => markTakeover('pointer')
+    const markKeyboardTakeover = () => markTakeover('keyboard')
+
+    focusOnGamepadEntry()
+    // A controller connected after this screen loaded still gets the same
+    // behaviour, as long as the user has not focused something else.
+    window.addEventListener('gamepadconnected', focusOnGamepadEntry)
+    window.addEventListener('pointerdown', markPointerTakeover, true)
+    window.addEventListener('keydown', markKeyboardTakeover, true)
+
+    return () => {
+      cancelFocus?.()
+      window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
+      window.removeEventListener('pointerdown', markPointerTakeover, true)
+      window.removeEventListener('keydown', markKeyboardTakeover, true)
+    }
+  }, [type, appName, currentConfig])
 
   // Load Heroic's or game's config, only if not loaded already
   useEffect(() => {
@@ -359,6 +437,7 @@ function Settings() {
                       className="settingsNav settingsNav--tabs"
                       idPrefix="settings-nav"
                       activation="manual"
+                      gamepadNavigation
                     />
                     {settingsSearchRow}
                   </>
@@ -370,7 +449,12 @@ function Settings() {
                   />
                 )}
               </div>
-              <div className="settingsPane">
+              <div
+                className="settingsPane"
+                id={isNarrow ? `settings-navpanel-${type}` : undefined}
+                role={isNarrow ? 'tabpanel' : undefined}
+                aria-labelledby={isNarrow ? `settings-nav-${type}` : undefined}
+              >
                 {!isNarrow && settingsSearchRow}
                 {isGeneralSettings && <GeneralSettings />}
                 {isGamesSettings && <GamesSettings />}

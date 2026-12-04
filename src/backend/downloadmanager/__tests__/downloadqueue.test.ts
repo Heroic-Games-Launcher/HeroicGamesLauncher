@@ -220,6 +220,122 @@ describe('auto-updates', () => {
   })
 })
 
+describe('a download a backend runs itself', () => {
+  it('is the current element until it finishes, then history', async () => {
+    const finish = dm.trackExternalDownload(element('factorio'))!
+    await flush()
+
+    expect(queued()).toEqual(['factorio'])
+    expect(dm.isRunning()).toBe(true)
+    // The queue never starts its own install for it
+    expect(install).not.toHaveBeenCalled()
+
+    await finish('done')
+
+    expect(queued()).toEqual([])
+    expect(dm.getQueueInformation().finished).toEqual([
+      expect.objectContaining({
+        status: 'done',
+        params: expect.objectContaining({ appName: 'factorio' })
+      })
+    ])
+  })
+
+  it('goes to history when it ends while waiting behind another', async () => {
+    await dm.addToQueue(element('other'))
+    await flush()
+    const finish = dm.trackExternalDownload(element('factorio'))!
+    await flush()
+    expect(queued()).toEqual(['other', 'factorio'])
+
+    await finish('error')
+
+    expect(queued()).toEqual(['other'])
+    expect(dm.getQueueInformation().finished).toEqual([
+      expect.objectContaining({ status: 'error' })
+    ])
+    expect(dm.isRunning()).toBe(true)
+  })
+
+  it('resumes as a normal install after a pause', async () => {
+    const finish = dm.trackExternalDownload(element('factorio'))!
+    await flush()
+    dm.pauseCurrentDownload()
+    await finish('abort')
+    await flush()
+
+    expect(dm.isPaused()).toBe(true)
+    expect(queued()).toEqual(['factorio'])
+
+    await dm.resumeCurrentDownload()
+    await flush()
+    expect(install).toHaveBeenLastCalledWith(
+      expect.objectContaining({ appName: 'factorio' })
+    )
+  })
+
+  it('refuses a second one while the first is pending', async () => {
+    const first = dm.trackExternalDownload(element('factorio'))!
+    await flush()
+
+    expect(dm.trackExternalDownload(element('factorio'))).toBeUndefined()
+
+    await dm.addToQueue(element('next'))
+    await first('done')
+    await flush()
+    // The queue moved on
+    expect(queued()).toEqual(['next'])
+    expect(install).toHaveBeenLastCalledWith(
+      expect.objectContaining({ appName: 'next' })
+    )
+  })
+
+  it('leaves a queued install or update of the game alone', async () => {
+    await dm.addToQueue(element('other'))
+    await dm.addToQueue(element('factorio', 'update'))
+    await flush()
+
+    expect(dm.trackExternalDownload(element('factorio'))).toBeUndefined()
+
+    pending.get('other')!('done')
+    await flush()
+    // The real update still runs
+    expect(update).toHaveBeenLastCalledWith(
+      expect.objectContaining({ appName: 'factorio' })
+    )
+  })
+
+  it('keeps a cancelled one out of the history', async () => {
+    const { callAbortController } =
+      await import('backend/utils/aborthandler/aborthandler')
+    await dm.addToQueue(element('other'))
+    await flush()
+    const finish = dm.trackExternalDownload(element('factorio'))!
+    await flush()
+
+    dm.cancelQueuedDownload('factorio')
+    expect(callAbortController).toHaveBeenCalledWith('factorio')
+    await finish('abort')
+
+    expect(queued()).toEqual(['other'])
+    expect(dm.getQueueInformation().finished).toEqual([])
+  })
+
+  it('does not stall the queue when cancelled while running', async () => {
+    const finish = dm.trackExternalDownload(element('factorio'))!
+    await flush()
+    await dm.addToQueue(element('next'))
+
+    dm.cancelCurrentDownload({})
+    await finish('abort')
+    await flush()
+
+    expect(install).toHaveBeenLastCalledWith(
+      expect.objectContaining({ appName: 'next' })
+    )
+  })
+})
+
 describe('queue size bookkeeping', () => {
   it('stores the numeric download size for the row', async () => {
     const { libraryManagerMap } = await import('backend/storeManagers')

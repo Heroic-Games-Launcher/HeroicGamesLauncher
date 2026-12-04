@@ -24,17 +24,19 @@ export interface SteamDLCInfo {
 export interface SteamPendingDlcChange {
   appId: string
   enable: boolean
+  // Failed apply attempts so far
+  attempts?: number
 }
 
 /** An installed build plus how Steam runs alongside it. */
 export interface SteamLaunchTarget {
   id: string
-  platform: 'linux' | 'windows'
+  platform: 'linux' | 'macos' | 'windows'
   // Only set for Windows builds
-  steamMode: 'runtime' | 'host' | 'none' | null
+  steamMode: 'wine' | 'host' | 'none' | null
   available: boolean
-  // What must be installed first
-  missing: 'build' | 'steam-runtime' | 'host-steam' | null
+  // What must be installed or signed in first
+  missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
   // What Aurelia picks without a choice
   isDefault: boolean
 }
@@ -43,11 +45,38 @@ export interface SteamLaunchTargets {
   targets: SteamLaunchTarget[]
   // User's chosen target id
   selected?: string
+  // Play downloads a missing pick
+  pinsPlatform?: boolean
 }
 
 export interface SteamInstallLibrary {
   path: string
   free_bytes: number | null
+}
+
+/** Best-effort DRM information for an installed Steam game. */
+export interface SteamDrmInfo {
+  /** Third-party DRM declared on the Steam store, e.g. Denuvo. */
+  notice?: string
+  /** SteamStub wrapper found on the launch executable. */
+  steamDrm: boolean
+  /** Steamworks API DLLs present. Not DRM by itself. */
+  steamworks: boolean
+  /** The installed executable was read successfully. */
+  scanned: boolean
+  /** The store notice was checked (Aurelia returns the field). */
+  storeChecked: boolean
+}
+
+/** The in-Wine Windows Steam runtime used for Steam-DRM Windows games. */
+export interface SteamWindowsRuntimeStatus {
+  installed: boolean
+  loggedIn: boolean
+  savedLogin: boolean
+  running: boolean
+  supported: boolean
+  runnerConfigured: boolean
+  runnerPath?: string
 }
 
 export interface SteamInstallLanguages {
@@ -135,4 +164,29 @@ export interface SteamDataFetchFailure {
   data: SteamDataKind
   /** Aurelia reported no login. */
   authRequired: boolean
+}
+
+/** Steam Linux Runtime for one Steam game. */
+export type SteamLinuxRuntimeChoice =
+  | 'auto'
+  | 'none'
+  | 'scout'
+  | 'soldier'
+  | 'sniper'
+  | 'steamrt4'
+
+/** One game's runtime as Aurelia stores it. */
+export interface SteamLinuxRuntimeGame {
+  supported: boolean
+  choice?: SteamLinuxRuntimeChoice
+  // Runtime a native launch uses
+  effective?: string
+}
+
+/** Aurelia's global Steam Linux Runtime switches. */
+export interface SteamLinuxRuntimeSettings {
+  // Aurelia supports runtime containers
+  supported: boolean
+  enabled: boolean
+  autoInstall: boolean
 }

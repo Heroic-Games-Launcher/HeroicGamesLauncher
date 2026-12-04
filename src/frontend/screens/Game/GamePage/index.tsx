@@ -693,7 +693,12 @@ export default React.memo(function GamePage(): JSX.Element | null {
                 <section className="gamePage__hero">
                   <div className="gamePage__heroMain">
                     <h1 className="gamePage__title">{title}</h1>
-                    <GameBadges gameInfo={gameInfo} genres={genres} />
+                    <GameBadges
+                      gameInfo={gameInfo}
+                      genres={genres}
+                      runner={runner}
+                      extraInfo={extraInfo}
+                    />
                     <Description />
 
                     {showInstallInfoError && (
@@ -776,6 +781,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                     value={activeTab}
                     onChange={setCurrentTab}
                     aria-label={t('game.tabs', 'Game information')}
+                    gamepadNavigation
                   />
 
                   <TabPanel
@@ -833,7 +839,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   </TabPanel>
                 </Panel>
 
-                <Anticheat anticheatInfo={anticheatInfo} />
+                <Anticheat
+                  anticheatInfo={anticheatInfo}
+                  appName={gameInfo.app_name}
+                  runner={gameInfo.runner}
+                />
               </div>
             </div>
           </div>

@@ -67,6 +67,12 @@ import {
   ItchioUpload
 } from 'common/types/itchio'
 import { getItchioScreenshots } from './screenshots'
+import { withTimeout } from 'backend/utils/with_timeout'
+
+// The description comes from the library and should show right away. The
+// gallery needs an extra request to the game page, so wait only a moment for
+// it and let the fetch finish in the background (it caches the result).
+const SCREENSHOTS_TIMEOUT_MS = 1200
 
 interface InstallQueueResult {
   id: string
@@ -401,9 +407,15 @@ function getGameInfo(appName: string): GameInfo {
   }
 }
 
-function getExtraInfo(appName: string): Promise<ExtraInfo> {
+async function getExtraInfo(appName: string): Promise<ExtraInfo> {
   const game = getItchioLibraryGameInfo(appName)
-  return getItchioScreenshots(game?.store_url).then((screenshots) => ({
+  const screenshots = await withTimeout(
+    getItchioScreenshots(game?.store_url),
+    SCREENSHOTS_TIMEOUT_MS,
+    []
+  )
+
+  return {
     about: {
       description: game?.description ?? '',
       shortDescription: game?.description ?? ''
@@ -413,7 +425,7 @@ function getExtraInfo(appName: string): Promise<ExtraInfo> {
     storeUrl: game?.store_url,
     changelog: undefined,
     screenshots
-  }))
+  }
 }
 
 interface InstallLocationsScanResult {

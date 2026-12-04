@@ -17,12 +17,15 @@
 
 .InstallModal__dialog > .anticheatInfo {
   display: flex;
+  box-sizing: border-box;
+  align-self: stretch;
+  width: auto;
+  min-width: 0;
   padding: var(--space-xs) var(--space-md);
   gap: 0.4rem;
   margin: var(--space-md) var(--modal-padding-inline) 0;
   border-radius: var(--radius-sm);
   background-color: var(--current-background);
-  min-width: min-content;
   max-width: 560px;
 }
 
@@ -69,6 +72,14 @@
 }
 
 .InstallModal__sectionHeader {
+  margin: var(--space-md) 0;
+  color: var(--text-secondary);
+}
+
+.InstallModal__steamLibraryNotice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
   margin: var(--space-md) 0;
   color: var(--text-secondary);
 }

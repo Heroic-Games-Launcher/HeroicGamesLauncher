@@ -26,6 +26,7 @@ export default function InfoTooltip({
     >
       <span
         className={classNames('InfoTooltip', className)}
+        data-gamepad-skip="true"
         tabIndex={0}
         role="note"
         aria-label={label}
