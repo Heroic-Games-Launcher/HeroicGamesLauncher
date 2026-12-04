@@ -2,10 +2,10 @@ import { GameConfig } from '../../game_config'
 import {
   errorHandler,
   getFileSize,
-  parseSize,
   spawnAsync,
   sendGameStatusUpdate,
-  sendProgressUpdate
+  sendProgressUpdate,
+  shutdownWine
 } from '../../utils'
 import { join, relative, dirname, basename, isAbsolute } from 'node:path'
 import * as fs from 'fs'
@@ -43,13 +43,22 @@ import {
   prepareWineLaunch,
   runWineCommand
 } from '../../launcher'
+import { moveOnUnix, moveOnWindows } from '../../utils'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
-import { ZoomInstallPlatform, ZoomDownloadFile } from 'common/types/zoom'
+import { ZoomInstallPlatform } from 'common/types/zoom'
+import { steamRuntimeForWrappers } from './launch'
+import { linuxInstallerPath, resolveCaseInsensitivePath } from './install'
+import { applyLinuxGameFiles } from './linuxInstall'
+import { findBatchLauncher, parseBatchLauncher } from './install'
+import { missingInstallersError } from './errors'
+import { resolveZoomInstallSelection } from './selection'
+import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
+import { stoppedGameStatus, stopNeedsWineShutdown } from './stop'
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
@@ -58,6 +67,7 @@ import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
+import { getZoomScreenshots } from './screenshots'
 
 import type LogWriter from 'backend/logger/log_writer'
 import { rm, writeFile } from 'node:fs/promises'
@@ -117,12 +127,15 @@ export default class ZoomGame implements Game {
   async getExtraInfo(): Promise<ExtraInfo> {
     // Zoom.py doesn't have direct equivalents for reqs, changelog, etc.
     // This part would need to be implemented if the Zoom API provides such data.
+    const title = this.getGameInfo().title
+    const screenshots = await getZoomScreenshots(this.id, title)
     const extra: ExtraInfo = {
       about: { description: '', shortDescription: '' },
       reqs: [],
       releaseDate: undefined,
       storeUrl: undefined,
-      changelog: undefined
+      changelog: undefined,
+      screenshots
     }
     return extra
   }
@@ -216,7 +229,8 @@ export default class ZoomGame implements Game {
   async install({
     path,
     platformToInstall,
-    installLanguage
+    installLanguage,
+    zoomFileIds
   }: InstallArgs): Promise<{
     status: 'done' | 'error' | 'abort'
     error?: string
@@ -237,51 +251,70 @@ export default class ZoomGame implements Game {
       platformToInstall.toLowerCase() as ZoomInstallPlatform
     let finalInstallPlatform = installPlatform
 
-    // Fetch installer URL
-    const installers: ZoomDownloadFile[] = await libraryManagerMap[
-      'zoom'
-    ].getInstallers(installPlatform, this.id)
-    if (installers.length === 0 || !installers[0].url) {
-      logError(
-        `No installer found for ${this.id} on ${installPlatform}`,
-        LogPrefix.Zoom
-      )
-      return { status: 'error', error: 'No installer found' }
+    let files: ZoomFileGroups
+    try {
+      files = await libraryManagerMap['zoom'].getFiles(this.id, installPlatform)
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      logError([`File lookup failed for ${this.id}:`, message], LogPrefix.Zoom)
+      return { status: 'error', error: message }
     }
+
+    if (!files.game.length && !files.extras.length) {
+      const error = missingInstallersError(installPlatform)
+      logError(`${error} (${this.id})`, LogPrefix.Zoom)
+      return { status: 'error', error }
+    }
+
+    const selectionResult = resolveZoomInstallSelection(
+      files,
+      zoomFileIds,
+      t(
+        'zoom.collections.selectOne',
+        'Select at least one game file to continue.'
+      )
+    )
+    if ('error' in selectionResult) {
+      logError(`${selectionResult.error} (${this.id})`, LogPrefix.Zoom)
+      return { status: 'error', error: selectionResult.error }
+    }
+
+    const { selection, ids: selectedFileIds } = selectionResult
+    const selectedFiles = [...selection.game, ...selection.extras]
 
     const installPath = join(path, gameInfo.folder_name)
     const downloadRoot = join(path, '.zoom-download')
     const infFilePath = join(downloadRoot, 'zoom_installer.inf')
 
-    const totalSize = installers
-      .map((file) => parseSize(file.size))
-      .reduce((acc, num) => acc + num, 0)
+    let totalSize = zoomFilesBytes(selectedFiles)
     let downloaded = 0
 
-    for (const file of installers) {
+    for (const file of selectedFiles) {
       const downloadPath = join(downloadRoot, file.filename)
       let fileDownloaded = 0
 
       // Create game directory
       fs.mkdirSync(downloadRoot, { recursive: true })
 
-      // Download the installer
-      logInfo(
-        `Downloading installer from ${file.url} to ${downloadPath}`,
-        LogPrefix.Zoom
-      )
+      // Download the file
+      logInfo(`Downloading ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
       if (!existsSync(downloadPath)) {
         try {
-          const response = await axios.get(file.url!, {
+          const url =
+            file.url ||
+            (await libraryManagerMap['zoom'].getDownloadUrl(file.id))
+          const response = await axios.get(url, {
             responseType: 'stream',
             onDownloadProgress: (progressEvent: AxiosProgressEvent) => {
               let percent: undefined | number
               if (progressEvent.bytes) {
                 fileDownloaded = fileDownloaded + progressEvent.bytes
-                percent = Math.round(
-                  ((downloaded + fileDownloaded) * 100) / totalSize
-                )
+                percent = totalSize
+                  ? Math.round(
+                      ((downloaded + fileDownloaded) * 100) / totalSize
+                    )
+                  : 0
               }
 
               this.onInstallOrUpdateOutput(
@@ -292,68 +325,85 @@ export default class ZoomGame implements Game {
             }
           })
 
-          await pipeline(response.data, createWriteStream(downloadPath)) // Use pipeline for robust stream handling
-          logInfo(`Installer downloaded to ${downloadPath}`, LogPrefix.Zoom)
+          // Download beside the target and rename only when complete, so a
+          // dropped connection cannot leave a truncated file that the next
+          // attempt would trust as already downloaded.
+          const partialPath = `${downloadPath}.partial`
+          await pipeline(response.data, createWriteStream(partialPath))
+          await fs.promises.rename(partialPath, downloadPath)
+          logInfo(`Downloaded ${file.name} to ${downloadPath}`, LogPrefix.Zoom)
 
-          downloaded = downloaded + parseSize(file.size)
+          downloaded = downloaded + file.total_size
         } catch (error) {
-          logError(['Failed to download installer:', error], LogPrefix.Zoom)
+          await fs.promises
+            .rm(`${downloadPath}.partial`, { force: true })
+            .catch(() => {
+              // The original failure is the one worth reporting.
+            })
+
+          if (selection.extras.some((extra) => extra.id === file.id)) {
+            logWarning(
+              [`Failed to download extra ${file.name}:`, error],
+              LogPrefix.Zoom
+            )
+            totalSize -= file.total_size
+            continue
+          }
+
+          logError(['Failed to download file:', error], LogPrefix.Zoom)
           return {
             status: 'error',
-            error: `Failed to download installer: ${error}`
+            error: `Failed to download ${file.name}: ${error}`
           }
         }
       } else {
+        downloaded = downloaded + file.total_size
         logDebug(`File already exists ${downloadPath}, skipping`)
       }
     }
 
-    // Execute the installer
-    let installResult: ExecResult
+    // Execute the selected game files in the order the API lists them
+    let installResult: ExecResult = { stdout: '', stderr: '' }
     let confFilesBefore: string[] = []
     let executable: string = ''
 
     if (installPlatform === 'linux') {
-      const downloadPath = join(installPath, installers[0].filename)
+      fs.mkdirSync(installPath, { recursive: true })
+      const linuxResult = await applyLinuxGameFiles(
+        selection.game,
+        installPath,
+        async (file) => {
+          const downloadPath = linuxInstallerPath(downloadRoot, file.filename)
 
-      if (downloadPath.endsWith('.tar.xz')) {
-        logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
-        installResult = await spawnAsync('tar', [
-          '-xf',
-          downloadPath,
-          '-C',
-          installPath
-        ])
-        let gamePath = installPath
-        const files = await fs.promises.readdir(installPath)
-        const gameDir = files.find((f) =>
-          fs.statSync(join(path, gameInfo.folder_name!, f)).isDirectory()
-        )
-        if (gameDir) {
-          gamePath = join(installPath, gameDir)
-        }
+          if (downloadPath.endsWith('.tar.xz')) {
+            logInfo(`Extracting ${downloadPath}...`, LogPrefix.Zoom)
+            return spawnAsync('tar', ['-xf', downloadPath, '-C', installPath])
+          }
 
-        const exe = join(gamePath, 'start.sh')
-        if (existsSync(exe)) {
-          executable = exe
-          await fs.promises.chmod(executable, '755')
+          await fs.promises.chmod(downloadPath, '755')
+          return spawnAsync(downloadPath, [], { cwd: installPath })
+        },
+        (message) => logInfo(message, LogPrefix.Zoom)
+      )
+
+      if (linuxResult.error) {
+        return {
+          status: 'error',
+          error: `Installer execution failed: ${linuxResult.error}`
         }
-      } else {
-        await fs.promises.chmod(executable, '755')
-        installResult = await spawnAsync(executable, [], {
-          cwd: installPath
-        })
       }
+
+      executable = linuxResult.executable ?? ''
+      if (!executable) {
+        const error =
+          'Could not find start.sh after installing the selected files'
+        logError(error, LogPrefix.Zoom)
+        return { status: 'error', error }
+      }
+
+      installResult = { stdout: '', stderr: '' }
     } else {
       // windows
-
-      // Determine executable based on platform (similar to zoom.py's AUTO_ELF_EXE, AUTO_WIN32_EXE)
-      // eslint-disable-next-line @typescript-eslint/no-non-null-asserted-optional-chain
-      executable = installers.find((file) =>
-        file.filename.endsWith('.exe')
-      )?.filename!
-
-      logInfo(`Executing installer: ${executable}`, LogPrefix.Zoom)
 
       const gameSettings = await this.getSettings()
       await writeFile(
@@ -368,25 +418,38 @@ export default class ZoomGame implements Game {
         fs.mkdirSync(installPath, { recursive: true })
       }
 
-      installResult = await runWineCommand({
-        commandParts: [
-          join(downloadRoot, executable),
-          '/NORESTART',
-          '/NOICONS',
-          '/SP-',
-          `/DIR=Z:${installPath.replaceAll('/', '\\')}`,
-          `/LOADINF=Z:${infFilePath.replaceAll('/', '\\')}`,
-          '/LOG=C:\\zoom_installer.log'
-        ],
-        gameSettings,
-        gameInstallPath: path,
-        wait: true,
-        options: {
-          logMessagePrefix: `Installing ${this.id}`,
-          logWriters: [await createGameLogWriter(this.id, 'zoom', 'install')],
-          abortId: this.id
+      for (const file of selection.game) {
+        if (!file.filename.endsWith('.exe')) {
+          continue
         }
-      })
+
+        const installerPath = join(downloadRoot, file.filename)
+        logInfo(`Executing installer: ${installerPath}`, LogPrefix.Zoom)
+
+        installResult = await runWineCommand({
+          commandParts: [
+            installerPath,
+            '/NORESTART',
+            '/NOICONS',
+            '/SP-',
+            `/DIR=Z:${installPath.replaceAll('/', '\\')}`,
+            `/LOADINF=Z:${infFilePath.replaceAll('/', '\\')}`,
+            '/LOG=C:\\zoom_installer.log'
+          ],
+          gameSettings,
+          gameInstallPath: path,
+          wait: true,
+          options: {
+            logMessagePrefix: `Installing ${this.id}`,
+            logWriters: [await createGameLogWriter(this.id, 'zoom', 'install')],
+            abortId: this.id
+          }
+        })
+
+        if (installResult.error) {
+          break
+        }
+      }
     }
 
     if (installResult.error) {
@@ -444,55 +507,77 @@ export default class ZoomGame implements Game {
       }
 
       if (!isDosbox) {
-        const findExes = async (dir: string): Promise<string[]> => {
-          let exes: string[] = []
+        // DOS/ScummVM packages ship .bat launchers (often with the game id as
+        // an argument). Running the raw scummvm.exe opens the launcher instead
+        // of the game, so prefer a top-level batch launcher when present.
+        // Native Windows spawns the stored executable directly, so a .bat
+        // there would only break the launch. The launcher preference is for
+        // games running through Wine.
+        let launcher: string | undefined
+        if (!this.isNative()) {
           try {
-            const list = await fs.promises.readdir(dir, { withFileTypes: true })
-            for (const file of list) {
-              const fullPath = join(dir, file.name)
-              if (file.isDirectory()) {
-                exes = exes.concat(await findExes(fullPath))
-              } else if (file.name.toLowerCase().endsWith('.exe')) {
-                exes.push(fullPath)
-              }
-            }
+            launcher = findBatchLauncher(installPath)
           } catch (error) {
-            logError(
-              `Error finding .exe files in ${dir}: ${error}`,
-              LogPrefix.Zoom
-            )
+            logError(`Error reading install dir: ${error}`, LogPrefix.Zoom)
           }
-          return exes
         }
-        const exes = (await findExes(installPath))
-          .map((f) => relative(installPath, f))
-          .filter((name) => !/setup|unins|redist/i.test(name))
 
-        if (exes.length === 1) {
-          finalExecutable = exes[0]
-        } else if (exes.length > 1) {
-          // Try to find an exe with the game's name in it
-          const gameInfo = this.getGameInfo()
-          const gameName = gameInfo.title
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, '')
-          const bestMatch = exes.find((exe) =>
-            exe
+        if (launcher) {
+          finalExecutable = launcher
+          logInfo(`Using launcher: ${launcher}`, LogPrefix.Zoom)
+        } else {
+          const findExes = async (dir: string): Promise<string[]> => {
+            let exes: string[] = []
+            try {
+              const list = await fs.promises.readdir(dir, {
+                withFileTypes: true
+              })
+              for (const file of list) {
+                const fullPath = join(dir, file.name)
+                if (file.isDirectory()) {
+                  exes = exes.concat(await findExes(fullPath))
+                } else if (file.name.toLowerCase().endsWith('.exe')) {
+                  exes.push(fullPath)
+                }
+              }
+            } catch (error) {
+              logError(
+                `Error finding .exe files in ${dir}: ${error}`,
+                LogPrefix.Zoom
+              )
+            }
+            return exes
+          }
+          const exes = (await findExes(installPath))
+            .map((f) => relative(installPath, f))
+            .filter((name) => !/setup|unins|redist/i.test(name))
+
+          if (exes.length === 1) {
+            finalExecutable = exes[0]
+          } else if (exes.length > 1) {
+            // Try to find an exe with the game's name in it
+            const gameInfo = this.getGameInfo()
+            const gameName = gameInfo.title
               .toLowerCase()
               .replace(/[^a-z0-9]/g, '')
-              .includes(gameName)
-          )
-          if (bestMatch) {
-            finalExecutable = bestMatch
-          } else {
-            // As a fallback, pick the largest exe
-            let largestSize = 0
-            for (const exe of exes) {
-              const exePath = join(installPath, exe)
-              const stats = fs.statSync(exePath)
-              if (stats.size > largestSize) {
-                largestSize = stats.size
-                finalExecutable = exe
+            const bestMatch = exes.find((exe) =>
+              exe
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, '')
+                .includes(gameName)
+            )
+            if (bestMatch) {
+              finalExecutable = bestMatch
+            } else {
+              // As a fallback, pick the largest exe
+              let largestSize = 0
+              for (const exe of exes) {
+                const exePath = join(installPath, exe)
+                const stats = fs.statSync(exePath)
+                if (stats.size > largestSize) {
+                  largestSize = stats.size
+                  finalExecutable = exe
+                }
               }
             }
           }
@@ -501,6 +586,26 @@ export default class ZoomGame implements Game {
     } else {
       finalExecutable = executable
     }
+
+    // Extras are not installers: keep them next to the game files
+    if (selection.extras.length) {
+      const extrasDir = join(installPath, 'extras')
+      await fs.promises.mkdir(extrasDir, { recursive: true })
+
+      for (const extra of selection.extras) {
+        const source = join(downloadRoot, extra.filename)
+        if (existsSync(source)) {
+          await fs.promises.copyFile(source, join(extrasDir, extra.filename))
+        }
+      }
+    }
+
+    libraryManagerMap['zoom'].saveInstalledFileIds(
+      this.id,
+      installPlatform,
+      selectedFileIds
+    )
+
     await rm(downloadRoot, { recursive: true, force: true })
     if (!finalExecutable) {
       logError(['Could not find executable for', this.id], LogPrefix.Zoom)
@@ -632,7 +737,7 @@ export default class ZoomGame implements Game {
       mangoHudCommand,
       gameModeBin,
       gameScopeCommand,
-      steamRuntime?.length ? [...steamRuntime] : undefined
+      steamRuntimeForWrappers(this.isNative(), steamRuntime)
     )
 
     const launchArgumentsArgs =
@@ -705,10 +810,72 @@ export default class ZoomGame implements Game {
         return false
       }
 
-      const executable = gameSettings.targetExe || gameInfo.install.executable
-      const startFolder = isAbsolute(executable)
-        ? dirname(executable)
-        : dirname(join(gameInfo.install.install_path, executable))
+      let executable = gameSettings.targetExe || gameInfo.install.executable
+      let batchArgs: string[] = []
+      let batchFolder: string | undefined
+
+      // Installs made before the launcher preference stored scummvm.exe
+      // directly; prefer the packaged .bat launcher when one exists.
+      if (
+        !gameSettings.targetExe &&
+        /scummvm(\.exe)?$/i.test(basename(executable))
+      ) {
+        try {
+          const launcher = findBatchLauncher(gameInfo.install.install_path)
+          if (launcher) {
+            executable = launcher
+          }
+        } catch (error) {
+          logWarning(`Could not read launchers: ${error}`, LogPrefix.Zoom)
+        }
+      }
+
+      // Archives sometimes ship a launcher whose case does not match the
+      // extracted folders (ScummVM/ vs scummvm/). Resolve it before any path
+      // is used as cwd; Linux lookups are case-sensitive.
+      if (!isAbsolute(executable)) {
+        executable =
+          resolveCaseInsensitivePath(
+            gameInfo.install.install_path,
+            executable
+          ) ?? executable
+      }
+
+      // Batch launchers contain spaces and quote their own arguments, so
+      // parse them and run the real target instead of going through cmd. The
+      // batch folder stays the working directory, matching cmd semantics for
+      // relative paths passed by the launcher.
+      if (executable.toLowerCase().endsWith('.bat')) {
+        const launcherPath = isAbsolute(executable)
+          ? executable
+          : join(gameInfo.install.install_path, executable)
+        batchFolder = dirname(launcherPath)
+        try {
+          const content = await fs.promises.readFile(launcherPath, 'utf8')
+          const parsed = parseBatchLauncher(content)
+          if (parsed) {
+            executable = isAbsolute(parsed.executable)
+              ? parsed.executable
+              : (resolveCaseInsensitivePath(
+                  gameInfo.install.install_path,
+                  parsed.executable
+                ) ?? parsed.executable)
+            batchArgs = parsed.args
+          } else {
+            logWarning(
+              'Could not parse the batch launcher, running it directly',
+              LogPrefix.Zoom
+            )
+          }
+        } catch (error) {
+          logWarning(`Could not read launcher: ${error}`, LogPrefix.Zoom)
+        }
+      }
+      const startFolder =
+        batchFolder ??
+        (isAbsolute(executable)
+          ? dirname(executable)
+          : dirname(join(gameInfo.install.install_path, executable)))
 
       if (await isUmuSupported(gameSettings)) {
         const gameId =
@@ -719,8 +886,14 @@ export default class ZoomGame implements Game {
         }
       }
 
+      // A parsed launcher keeps its relative path so subfolders resolve. An
+      // unparsed batch is handed to Wine as-is, never through cmd.
+      const executableParts = batchFolder
+        ? [executable, ...batchArgs, ...commandParts]
+        : [basename(executable), ...commandParts]
+
       const result = await runWineCommand({
-        commandParts: [basename(executable), ...commandParts],
+        commandParts: executableParts,
         gameSettings,
         gameInstallPath: gameInfo.install.install_path,
         installFolderName: gameInfo.folder_name,
@@ -745,14 +918,34 @@ export default class ZoomGame implements Game {
     }
   }
 
-  async moveInstall(): Promise<
-    { status: 'done' } | { status: 'error'; error: string }
-  > {
-    logWarning(
-      `Move install not implemented for Zoom: ${this.id}`,
-      LogPrefix.Zoom
+  async moveInstall(
+    newInstallPath: string
+  ): Promise<{ status: 'done' } | { status: 'error'; error: string }> {
+    const gameInfo = this.getGameInfo()
+    logInfo(`Moving ${gameInfo.title} to ${newInstallPath}`, LogPrefix.Zoom)
+
+    const moveImpl = isWindows ? moveOnWindows : moveOnUnix
+    const moveResult = await moveImpl(newInstallPath, gameInfo)
+
+    if (moveResult.status === 'error') {
+      logError(
+        [
+          'Error moving',
+          gameInfo.title,
+          'to',
+          newInstallPath,
+          moveResult.error
+        ],
+        LogPrefix.Zoom
+      )
+      return { status: 'error', error: moveResult.error }
+    }
+
+    await libraryManagerMap['zoom'].changeGameInstallPath(
+      this.id,
+      moveResult.installPath
     )
-    return { status: 'error', error: 'Move install not implemented' }
+    return { status: 'done' }
   }
 
   async repair(): Promise<ExecResult> {
@@ -815,12 +1008,18 @@ export default class ZoomGame implements Game {
   }
 
   async stop(): Promise<void> {
-    logWarning(
-      `Stop not fully implemented for Zoom: ${this.id}`,
-      LogPrefix.Zoom
-    )
-    // For now, we don't have a specific process to stop for Zoom games
-    // If wine is used, it will be handled by the launcher's wine cleanup.
+    logInfo(`Stopping ${this.id}`, LogPrefix.Zoom)
+
+    if (stopNeedsWineShutdown(this.isNative())) {
+      const gameSettings = await this.getSettings()
+      try {
+        await shutdownWine(gameSettings)
+      } catch (error) {
+        logError(['Error shutting down Wine:', error], LogPrefix.Zoom)
+      }
+    }
+
+    sendGameStatusUpdate(stoppedGameStatus(this.id))
   }
 
   async isGameAvailable(): Promise<boolean> {

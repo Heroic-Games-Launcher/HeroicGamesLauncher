@@ -4,6 +4,7 @@ import { GameInfo } from 'common/types'
 import { Carousel, StoreBadge } from 'frontend/components/UI'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import { createNewWindow } from 'frontend/helpers'
 import GameContext from '../../GameContext'
 
 interface Props {
@@ -29,6 +30,8 @@ const GameMedia = ({ gameInfo }: Props) => {
   const cover =
     gameInfo.overrides?.art_cover || gameInfo.art_cover || gameExtraInfo?.cover
   const logo = gameInfo.art_logo
+  const storeUrl = gameExtraInfo?.storeUrl || gameInfo.store_url
+  const openStorePage = t('game.openStorePage', 'Open game page')
 
   const images = useMemo<CarouselImage[]>(() => {
     if (screenshots?.length) {
@@ -71,6 +74,20 @@ const GameMedia = ({ gameInfo }: Props) => {
     return artwork
   }, [screenshots, background, cover, logo, title, t])
 
+  const storeBadge = storeUrl ? (
+    <button
+      type="button"
+      className="gamePage__storeLink"
+      title={openStorePage}
+      aria-label={openStorePage}
+      onClick={() => createNewWindow(storeUrl)}
+    >
+      <StoreBadge runner={runner} />
+    </button>
+  ) : (
+    <StoreBadge runner={runner} title={STORE_NAMES[runner] ?? runner} />
+  )
+
   return (
     <Carousel
       className="gamePage__media"
@@ -82,9 +99,7 @@ const GameMedia = ({ gameInfo }: Props) => {
           aria-label={t('game.heroicLogoAlt', 'Heroic Games Launcher logo')}
         />
       }
-      badge={
-        <StoreBadge runner={runner} title={STORE_NAMES[runner] ?? runner} />
-      }
+      badge={storeBadge}
     />
   )
 }

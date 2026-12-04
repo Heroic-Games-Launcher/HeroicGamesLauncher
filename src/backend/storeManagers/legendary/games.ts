@@ -25,11 +25,14 @@ import {
   spawnAsync
 } from '../../utils'
 import {
+  logDebug,
   logError,
   logInfo,
+  logWarning,
   LogPrefix,
   createGameLogWriter
 } from 'backend/logger'
+import { httpStatus, summarizeError } from 'backend/utils/error_summary'
 import {
   prepareLaunch,
   prepareWineLaunch,
@@ -150,7 +153,10 @@ export default class LegendaryGame implements Game {
       )
 
       const res = result.data.data.Catalog as Catalog
-      const slugMapping = res.catalogNs.mappings.find(
+      // Epic returns `null` for namespaces it does not know (DLCs, delisted
+      // games, bundles), so this cannot assume the mapping list exists.
+      const mappings = res.catalogNs?.mappings ?? []
+      const slugMapping = mappings.find(
         (mapping) => mapping.pageType === 'productHome'
       )
 
@@ -160,7 +166,10 @@ export default class LegendaryGame implements Game {
         return this.slugFromTitle(title)
       }
     } catch (error) {
-      logError(error, LogPrefix.Legendary)
+      logWarning(
+        `Could not resolve the Epic product slug for ${title}: ${summarizeError(error)}`,
+        LogPrefix.Legendary
+      )
       return this.slugFromTitle(title)
     }
   }
@@ -200,10 +209,18 @@ export default class LegendaryGame implements Game {
         return null
       }
     } catch (error) {
-      logError(
-        ['Failed to get info from Epic API:', error],
-        LogPrefix.Legendary
-      )
+      if (httpStatus(error) === 404) {
+        // Normal for DLCs and games Epic no longer lists on the store page.
+        logDebug(
+          `Epic API has no content page for ${slug} (HTTP 404)`,
+          LogPrefix.Legendary
+        )
+      } else {
+        logWarning(
+          `Failed to get info from Epic API for ${slug}: ${summarizeError(error)}`,
+          LogPrefix.Legendary
+        )
+      }
       return null
     }
   }
@@ -328,7 +345,10 @@ export default class LegendaryGame implements Game {
       gameInfoStore.set(namespace, extraData)
       return extraData
     } else {
-      logError('Error Getting Info from Epic API', LogPrefix.Legendary)
+      logDebug(
+        `No extra info available for ${title} from the Epic API`,
+        LogPrefix.Legendary
+      )
       return {
         about: {
           description: '',

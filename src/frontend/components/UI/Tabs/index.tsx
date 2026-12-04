@@ -1,3 +1,4 @@
+import { KeyboardEvent, useRef } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import classNames from 'classnames'
 import Icon from '../Icon'
@@ -9,12 +10,18 @@ export interface TabItem<T extends string> {
   glyph?: LucideIcon
 }
 
+type TabActivation = 'auto' | 'manual'
+
 interface TabsProps<T extends string> {
   items: TabItem<T>[]
   value: T
   onChange: (value: T) => void
   className?: string
   'aria-label'?: string
+  // Prefix for the tab and tabpanel ids. The default keeps the historical ids.
+  idPrefix?: string
+  // `auto` activates a tab when arrowing to it; `manual` only moves focus.
+  activation?: TabActivation
 }
 
 export default function Tabs<T extends string>({
@@ -22,31 +29,89 @@ export default function Tabs<T extends string>({
   value,
   onChange,
   className,
+  idPrefix = 'tab',
+  activation = 'auto',
   'aria-label': ariaLabel
 }: TabsProps<T>) {
+  const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
+
+  const focusTab = (index: number) => {
+    const next = items[index]
+    if (!next) return
+
+    tabsRef.current[index]?.focus()
+    if (activation === 'auto') {
+      onChange(next.value)
+    }
+  }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // In manual mode `value` does not follow focus, so start from the tab that
+    // actually has focus. The event target and selected value are fallbacks.
+    const focused = tabsRef.current.findIndex(
+      (tab) => tab === document.activeElement
+    )
+    const target = (event.target as HTMLElement).closest('[role="tab"]')
+    const targetIndex = tabsRef.current.findIndex((tab) => tab === target)
+    const selected = items.findIndex((item) => item.value === value)
+    const current =
+      focused !== -1 ? focused : targetIndex !== -1 ? targetIndex : selected
+    if (current === -1) return
+
+    let next = current
+    switch (event.key) {
+      case 'ArrowRight':
+        next = (current + 1) % items.length
+        break
+      case 'ArrowLeft':
+        next = (current - 1 + items.length) % items.length
+        break
+      case 'Home':
+        next = 0
+        break
+      case 'End':
+        next = items.length - 1
+        break
+      default:
+        return
+    }
+
+    event.preventDefault()
+    focusTab(next)
+  }
+
   return (
     <div
       className={classNames('Tabs', 'scrollbar--none', className)}
       role="tablist"
       aria-label={ariaLabel}
+      onKeyDown={onKeyDown}
     >
-      {items.map((item) => (
-        <button
-          key={item.value}
-          type="button"
-          role="tab"
-          id={`tab-${item.value}`}
-          aria-selected={item.value === value}
-          aria-controls={`tabpanel-${item.value}`}
-          className={classNames('Tabs__tab', {
-            'Tabs__tab--active': item.value === value
-          })}
-          onClick={() => onChange(item.value)}
-        >
-          {item.glyph && <Icon glyph={item.glyph} size="sm" />}
-          {item.label}
-        </button>
-      ))}
+      {items.map((item, index) => {
+        const selected = item.value === value
+
+        return (
+          <button
+            key={item.value}
+            ref={(element) => {
+              tabsRef.current[index] = element
+            }}
+            type="button"
+            role="tab"
+            id={`${idPrefix}-${item.value}`}
+            aria-selected={selected}
+            aria-controls={`${idPrefix}panel-${item.value}`}
+            tabIndex={selected ? 0 : -1}
+            className={classNames('Tabs__tab', {
+              'Tabs__tab--active': selected
+            })}
+            onClick={() => onChange(item.value)}
+          >
+            {item.glyph && <Icon glyph={item.glyph} size="sm" />}
+            {item.label}
+          </button>
+        )
+      })}
     </div>
   )
 }

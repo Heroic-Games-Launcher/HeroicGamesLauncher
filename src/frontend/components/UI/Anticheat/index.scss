@@ -32,3 +32,19 @@
 .fortniteLinuxCopy__guide {
   margin-top: var(--space-xs);
 }
+
+.anticheatInfo--compact {
+  padding-block: var(--space-sm);
+}
+
+.anticheatInfo--compact .anticheatInfo__summary {
+  display: block;
+}
+
+.anticheatInfo__detailsToggle {
+  margin-top: var(--space-xs);
+}
+
+.anticheatInfo__details {
+  margin-top: var(--space-sm);
+}

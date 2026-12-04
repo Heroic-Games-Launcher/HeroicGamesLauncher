@@ -8,6 +8,7 @@ import { sendFrontendMessage } from '../ipc'
 import { callAbortController } from 'backend/utils/aborthandler/aborthandler'
 import { notify } from '../dialog/dialog'
 import i18next from 'i18next'
+import { runnerCapabilities } from 'common/runnerCapabilities'
 import { createRedistDMQueueElement } from 'backend/storeManagers/gog/redist'
 import {
   forgetSteamInstall,
@@ -164,6 +165,19 @@ async function addToQueue(
   if (!element) {
     logError(
       'Can not add undefined element to queue!',
+      LogPrefix.DownloadManager
+    )
+    return
+  }
+
+  // Stores without an update flow never get update items in the queue, no
+  // matter who asked: game page, menu, bulk action or auto-update.
+  if (
+    element.type === 'update' &&
+    !runnerCapabilities[element.params.runner].update
+  ) {
+    logWarning(
+      `Skipping update for ${element.params.appName}: ${element.params.runner} has no update flow`,
       LogPrefix.DownloadManager
     )
     return

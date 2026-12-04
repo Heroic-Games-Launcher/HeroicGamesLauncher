@@ -5,6 +5,7 @@ import { Pause, Play } from 'lucide-react'
 import Button from '../Button'
 import CachedImage from '../CachedImage'
 import Icon from '../Icon'
+import { resolveThumbnailSource } from './thumbnail'
 import './index.css'
 
 export interface CarouselImage {
@@ -185,35 +186,39 @@ const Carousel = ({
 
       {hasMany && (
         <div className="Carousel__thumbnails" ref={thumbnailsRef}>
-          {images.map((item, index) => (
-            <button
-              key={item.src}
-              type="button"
-              className={classNames('Carousel__thumbnail', {
-                'Carousel__thumbnail--active': index === activeIndex
-              })}
-              aria-label={t('carousel.show', 'Show image {{index}}', {
-                index: index + 1
-              })}
-              aria-current={index === activeIndex ? 'true' : undefined}
-              onClick={() => setCurrent(index)}
-            >
-              {showsPlaceholder(item.thumbnail ?? item.src) ? (
-                <div className="Carousel__placeholder" aria-hidden="true">
-                  {placeholder}
-                </div>
-              ) : (
-                <CachedImage
-                  src={item.thumbnail ?? item.src}
-                  alt=""
-                  onError={markFailed(item.thumbnail ?? item.src)}
-                  className={classNames('Carousel__thumbnailImage', {
-                    'Carousel__image--contain': item.fit === 'contain'
-                  })}
-                />
-              )}
-            </button>
-          ))}
+          {images.map((item, index) => {
+            const thumbnailSrc = resolveThumbnailSource(item, failedSources)
+
+            return (
+              <button
+                key={item.src}
+                type="button"
+                className={classNames('Carousel__thumbnail', {
+                  'Carousel__thumbnail--active': index === activeIndex
+                })}
+                aria-label={t('carousel.show', 'Show image {{index}}', {
+                  index: index + 1
+                })}
+                aria-current={index === activeIndex ? 'true' : undefined}
+                onClick={() => setCurrent(index)}
+              >
+                {showsPlaceholder(thumbnailSrc) ? (
+                  <div className="Carousel__placeholder" aria-hidden="true">
+                    {placeholder}
+                  </div>
+                ) : (
+                  <CachedImage
+                    src={thumbnailSrc}
+                    alt=""
+                    onError={markFailed(thumbnailSrc)}
+                    className={classNames('Carousel__thumbnailImage', {
+                      'Carousel__image--contain': item.fit === 'contain'
+                    })}
+                  />
+                )}
+              </button>
+            )
+          })}
         </div>
       )}
     </section>

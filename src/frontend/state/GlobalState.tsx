@@ -253,7 +253,8 @@ class GlobalState extends PureComponent<Props> {
     zoom: {
       library: this.loadZoomLibrary(),
       username: zoomConfigStore.get_nodefault('username'),
-      enabled: !!globalSettings?.experimentalFeatures?.zoomPlatform
+      // Zoom is a regular store now; the login card and filters key on username
+      enabled: true
     },
     itchio: {
       library: this.loadItchioLibrary(),
@@ -321,7 +322,6 @@ class GlobalState extends PureComponent<Props> {
     experimentalFeatures: {
       enableHelp: false,
       cometSupport: true,
-      zoomPlatform: false,
       ...(globalSettings?.experimentalFeatures || {})
     },
     disableDialogBackdropClose: configStore.get(
@@ -1078,8 +1078,8 @@ class GlobalState extends PureComponent<Props> {
 
     // when error or done we remove it from the status info
     if (['error', 'done'].includes(status)) {
-      // also remove from updates if it was updating
-      if (currentApp.status === 'updating') {
+      // also remove from updates if it was updating; GOG updates end with a redist setup step
+      if (['updating', 'redist'].includes(currentApp.status)) {
         const updatedGamesUpdates = gameUpdates.filter(
           (game) => game !== appName
         )
