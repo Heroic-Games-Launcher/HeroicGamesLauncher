@@ -24,6 +24,9 @@ const scoreCache = new CacheStore<GameScoreInfo>(
   'metacritic_scores',
   60 * 24 * 30
 )
+// Games without a Metacritic page would otherwise be looked up on every game
+// page open, since there is no score to cache.
+const missCache = new CacheStore<true>('metacritic_misses', 60 * 24)
 
 export function parseMetacriticScore(
   items: MetacriticSearchItem[],
@@ -68,6 +71,10 @@ export async function getMetacriticScore(
     return cached
   }
 
+  if (missCache.get(title)) {
+    return EMPTY_SCORE
+  }
+
   try {
     const { data } = await axiosClient.get<SearchResponse>(
       `${BASE_URL}/finder/metacritic/search/${encodeURIComponent(title)}/web`,
@@ -78,6 +85,8 @@ export async function getMetacriticScore(
 
     if (result.score) {
       scoreCache.set(title, result)
+    } else {
+      missCache.set(title, true)
     }
 
     return result
