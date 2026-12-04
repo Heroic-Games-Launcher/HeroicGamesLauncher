@@ -1,5 +1,9 @@
 import { app } from 'electron'
-import { isAxiosError, type AxiosResponse } from 'axios'
+import {
+  isAxiosError,
+  type AxiosRequestConfig,
+  type AxiosResponse
+} from 'axios'
 import { axiosClient } from 'backend/utils'
 
 const WEBSITE_URL = 'https://heroicgameslauncher.com'
@@ -100,22 +104,44 @@ export function pcgamingWikiUserAgent(
 }
 
 const limiter = new RequestLimiter()
+// AppleGamingWiki is a separate MediaWiki install with its own limits, but the
+// same etiquette applies: identify the app and stay well below their cap.
+const appleGamingWikiLimiter = new RequestLimiter()
 
-export async function pcgwGet<T>(url: string): Promise<AxiosResponse<T>> {
-  await limiter.acquire()
+async function throttledGet<T>(
+  requestLimiter: RequestLimiter,
+  url: string,
+  config?: AxiosRequestConfig
+): Promise<AxiosResponse<T>> {
+  await requestLimiter.acquire()
 
   try {
     return await axiosClient.get<T>(url, {
-      headers: { 'User-Agent': pcgamingWikiUserAgent() }
+      ...config,
+      headers: { 'User-Agent': pcgamingWikiUserAgent(), ...config?.headers }
     })
   } catch (error) {
     if (isAxiosError(error) && error.response?.status === 429) {
       const now = Date.now()
-      limiter.blockUntil(
+      requestLimiter.blockUntil(
         parseRetryAfter(error.response.headers['retry-after'], now) ??
           now + DEFAULT_RETRY_AFTER_MS
       )
     }
     throw error
   }
+}
+
+export async function pcgwGet<T>(
+  url: string,
+  config?: AxiosRequestConfig
+): Promise<AxiosResponse<T>> {
+  return throttledGet<T>(limiter, url, config)
+}
+
+export async function agwGet<T>(
+  url: string,
+  config?: AxiosRequestConfig
+): Promise<AxiosResponse<T>> {
+  return throttledGet<T>(appleGamingWikiLimiter, url, config)
 }

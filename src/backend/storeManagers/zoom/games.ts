@@ -67,6 +67,7 @@ import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
+import { getZoomScreenshots } from './screenshots'
 
 import type LogWriter from 'backend/logger/log_writer'
 import { rm, writeFile } from 'node:fs/promises'
@@ -126,12 +127,15 @@ export default class ZoomGame implements Game {
   async getExtraInfo(): Promise<ExtraInfo> {
     // Zoom.py doesn't have direct equivalents for reqs, changelog, etc.
     // This part would need to be implemented if the Zoom API provides such data.
+    const title = this.getGameInfo().title
+    const screenshots = await getZoomScreenshots(this.id, title)
     const extra: ExtraInfo = {
       about: { description: '', shortDescription: '' },
       reqs: [],
       releaseDate: undefined,
       storeUrl: undefined,
-      changelog: undefined
+      changelog: undefined,
+      screenshots
     }
     return extra
   }

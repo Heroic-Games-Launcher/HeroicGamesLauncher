@@ -66,6 +66,7 @@ import {
   ItchioInstallInfo,
   ItchioUpload
 } from 'common/types/itchio'
+import { getItchioScreenshots } from './screenshots'
 
 interface InstallQueueResult {
   id: string
@@ -402,7 +403,7 @@ function getGameInfo(appName: string): GameInfo {
 
 function getExtraInfo(appName: string): Promise<ExtraInfo> {
   const game = getItchioLibraryGameInfo(appName)
-  return Promise.resolve({
+  return getItchioScreenshots(game?.store_url).then((screenshots) => ({
     about: {
       description: game?.description ?? '',
       shortDescription: game?.description ?? ''
@@ -410,8 +411,9 @@ function getExtraInfo(appName: string): Promise<ExtraInfo> {
     reqs: [],
     releaseDate: undefined,
     storeUrl: game?.store_url,
-    changelog: undefined
-  })
+    changelog: undefined,
+    screenshots
+  }))
 }
 
 interface InstallLocationsScanResult {

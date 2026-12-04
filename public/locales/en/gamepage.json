@@ -173,10 +173,13 @@
         "logoAlt": "{{title}} logo",
         "modify": "Modify installation",
         "neverPlayed": "Never",
+        "openStorePage": "Open game page",
         "platform": "Select Platform Version to Install",
         "requirements": "System requirements",
         "screenshotAlt": "{{title}} screenshot {{index}}",
         "screenshots": "Screenshots",
+        "showLess": "Show less",
+        "showMore": "Show more",
         "tabs": "Game information",
         "totalPlayed": "Time played"
     },
