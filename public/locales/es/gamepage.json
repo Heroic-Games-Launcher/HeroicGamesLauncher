@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Continuar con la instalación",
             "message": "¿Deseas MANTENER los archivos descargados?",
-            "title": "Detener la instalación"
+            "title": "Detener la instalación",
+            "removeFromQueue": "Quitar de la cola",
+            "titleQueued": "Quitar de la cola"
         },
         "uninstall": {
             "checkbox": "Eliminar prefijo: {{prefix}}{{newLine}}Nota: Esto no se puede deshacer y también eliminará los archivos de guardado que no se hayan respaldado.",
@@ -106,8 +108,14 @@
         "back": "Volver",
         "next": "Siguiente",
         "skip-installer": {
-            "title": "Saltar"
-        }
+            "title": "Saltar",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "No compatible",
     "disabled": "Deshabilitado",
@@ -148,7 +156,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Acerca"
+        "about": "Acerca",
+        "detailsSection": "Detalles",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Detener la instalación"
     },
     "gamecard": {
         "moving": "Moviendo",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Ningún DLC disponible"
     },
     "install": {
         "disk-space-left": "Espacio disponible",
@@ -215,7 +228,12 @@
         "flatpak-path-not-writtable": "Error: No se ha concedido acceso al Sandbox a esta ruta, se perderán los datos.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Detener la instalación"
+        }
     },
     "label": {
         "game": {
@@ -299,7 +317,12 @@
             "fullscreen": "Iniciar a pantalla completa (F11 para salir)",
             "useragent": "Agente de usuario personalizado",
             "cover-hint": "Portada/Hero Art (Haz click en la imagen para buscar en SteamGridDB)",
-            "image-hint": "Arte Cuadrada (haz click en la imagen para buscar en SteamGridDB)"
+            "image-hint": "Arte Cuadrada (haz click en la imagen para buscar en SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Pega la URL de una imagen o selecciona una de tu ordenador",
@@ -312,13 +335,26 @@
             "title": "¡Importante! ¿Estás añadiendo un juego de Epic/GOG/Amazon? ¡Presiona aquí!"
         },
         "images": {
-            "summary": "Imágenes"
+            "summary": "Imágenes",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Verificar compatibilidad",
             "finish": "Finalizar",
             "images": "Imágenes",
-            "install": "Detener la instalación"
+            "install": "Detener la instalación",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -356,7 +392,8 @@
         "prerequisites": "Instalación de los equisitos previos",
         "winetricks": "Aplicación de las correcciones de Winetricks",
         "redist": "Instalación de redistribuibles ({{redist}})",
-        "importing": "Importando"
+        "importing": "Importando",
+        "unavailable": "Ningún DLC disponible"
     },
     "submenu": {
         "addShortcut": "Añadir acceso directo",
@@ -447,5 +484,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Cancelar"
     }
 }
