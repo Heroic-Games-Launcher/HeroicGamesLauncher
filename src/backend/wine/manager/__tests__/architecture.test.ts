@@ -135,6 +135,21 @@ test('cached reads omit incompatible uninstalled downloads', async () => {
   expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([])
 })
 
+test('cached reads drop uninstalled macOS releases without a download URL', async () => {
+  // Shape of a stale entry seen in the wild: no download, no downsize
+  const stale = {
+    version: 'Wine-11.0_1',
+    type: 'Wine-Staging-macOS' as const,
+    date: '2026-04-16',
+    disksize: 0,
+    release_notes_link: 'https://example.invalid/release'
+  } as WineVersionInfo
+  const valid = { ...entry('arm64'), type: 'Wine-Staging-macOS' as const }
+  wineDownloaderInfoStore.set('wine-releases', [stale, valid])
+  await expect(updateWineVersionInfos()).resolves.toEqual([valid])
+  expect(wineDownloaderInfoStore.get('wine-releases', [])).toEqual([valid])
+})
+
 const currentReleases = {
   'ge-proton': { tag: 'GE-Proton11-6', published_at: '2026-09-01T00:00:00Z' },
   'proton-cachyos': {
