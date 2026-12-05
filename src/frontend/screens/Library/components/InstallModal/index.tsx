@@ -153,6 +153,12 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
       return 'Mac'
     }
 
+    // When an itch.io game has a Linux upload, prefer it on Linux. Windows
+    // stays selectable through Wine, like other stores' Windows default.
+    if (runner === 'itchio' && isLinux && gameInfo?.is_linux_native) {
+      return 'linux'
+    }
+
     return 'Windows'
   }
 
