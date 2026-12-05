@@ -32,7 +32,11 @@
         "removed": "反作弊组件已被移除",
         "fortnite_linux": {
             "continue_installation": "继续安装",
-            "guide": "阅读 Linux 平台上的 Epic 安装指南"
+            "guide": "阅读 Linux 平台上的 Epic 安装指南",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": ""
         }
     },
     "box": {
@@ -109,7 +113,12 @@
                 "message": "Steam 安装失败！请仔细阅读说明并重试！ {{paragraph}} {{error}}",
                 "title": "Steam 错误",
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "未找到可执行文件",
             "executableNotFoundMessage": "Heroic 找不到这个游戏的可执行文件。请在游戏设置中手动指定。",
@@ -123,7 +132,11 @@
                     "title": ""
                 }
             },
-            "steam-running": "Steam 正在运行中，请退出 Steam 后重试。"
+            "steam-running": "Steam 正在运行中，请退出 Steam 后重试。",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -184,9 +197,9 @@
         },
         "warning": {
             "epic": {
-                "import": "Epic 服务器出现了大故障，不能导入游戏！",
-                "install": "Epic 服务器出现了大故障，不能安装游戏！",
-                "update": "Epic 服务器出现了大故障，不能升级游戏！"
+                "import": "Epic 服务器正在经历严重服务中断，无法导入游戏！",
+                "install": "Epic 服务器正在经历严重服务中断，无法安装游戏！",
+                "update": "Epic 服务器正在经历严重服务中断，无法更新游戏！"
             },
             "title": "警告",
             "wine-change": {
@@ -208,6 +221,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "选择 Wine 前缀文件夹",
@@ -241,7 +257,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "取消",
@@ -277,7 +294,9 @@
             "next_page": "下一页",
             "previous_page": "上一页",
             "search": "搜索",
-            "url_bar": "地址栏"
+            "url_bar": "地址栏",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "文档",
@@ -289,7 +308,8 @@
         "label": {
             "disk": "磁盘",
             "speed": "下载",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "下载",
         "queue": {
@@ -311,7 +331,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -336,9 +358,47 @@
         "context": {
             "error": "Error",
             "game": "游戏",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "未知错误"
+        "unknown-error": "未知错误",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "您的收藏",
     "game": {
@@ -346,7 +406,19 @@
         "store": "商店",
         "title": "游戏标题",
         "modify": "修改安装",
-        "settings": "游戏设置"
+        "settings": "游戏设置",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -392,7 +464,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD 的 FSR 通过在全屏模式下提高较低分辨率来提高帧率。图像质量从 5 提高到 1，但代价是性能稍有下降。启用可能会提高性能。",
@@ -494,7 +568,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -522,13 +597,18 @@
             "message": "Wine 使用所谓的 WINEPREFIX 来封装 Windows 应用程序。这个前缀包含 Wine 配置文件和 C:(Windows操作系统上的主磁盘) 文件层次结构的副本。你的游戏保存文件和通过 winetricks 安装的依赖项存储在这个复制的 C:驱动器中。"
         },
         "wine-path-invalid": "Wine 路径无效，请选择另一个。",
-        "wine-path-none-found": "未找到 Wine 版本，从 Wine 管理器下载一个"
+        "wine-path-none-found": "未找到 Wine 版本，从 Wine 管理器下载一个",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "选择安装路径",
         "anticheat": {
             "details": "详情",
             "hideDetails": "折叠"
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -547,7 +627,9 @@
         "hideAlphabetFilter": "隐藏字母表筛选器",
         "showAlphabetFilter": "显示字母表筛选器",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "游戏库",
     "loading": {
@@ -590,7 +672,12 @@
         "logged_in": "登录",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "同步完成",
@@ -1099,7 +1186,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1156,7 +1251,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1348,7 +1481,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1774,7 +1909,8 @@
             "navigate": "导航",
             "quit": "退出",
             "change_store": "切换商店",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "启动中",
         "card": {
@@ -2127,7 +2263,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "游戏标题",
-            "close": "关闭"
+            "close": "关闭",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

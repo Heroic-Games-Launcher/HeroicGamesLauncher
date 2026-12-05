@@ -29,7 +29,15 @@
         "status": "Status",
         "title": "Ta gra wykorzystuje system antycheat",
         "multiplayer_may_not_work": "Funkcje wieloosobowe mogą nie działać z powodu odmowy lub uszkodzenia wsparcia systemu antycheat.",
-        "removed": "Usunięto antycheat"
+        "removed": "Usunięto antycheat",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Heroicowi na zarządzanie skrótami, gdy Steam jest uruchomiony.",
                 "running-gamemode": "Zanim Heroic będzie w stanie zarządzać skrótami Steama na tym urządzeniu, konieczny jest jednorazowy restart Steama. Wykonaj tę czynność i spróbuj ponownie.",
                 "language-change": "Nie udało się zmienić języka: {{game}}",
-                "language-change-unknown": "Aurelia nie przekazała powodu. Szczegóły znajdują się w logu Steam."
+                "language-change-unknown": "Aurelia nie przekazała powodu. Szczegóły znajdują się w logu Steam.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Nie znaleziono pliku wykonywalnego",
             "executableNotFoundMessage": "Heroic nie mógł znaleźć pliku wykonywalnego tej gry. Wybierz go ręcznie w ustawieniach gry.",
@@ -121,7 +132,11 @@
                     "title": "Błąd podczas usuwania gry ze Steama"
                 }
             },
-            "steam-running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie."
+            "steam-running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "Heroic wykrył, że plikiem wykonywalnym dla \"{{title}}\" jest instalator ({{exe}}).\n\nHeroic spróbuje uruchomić go dyskretnie i zainstalować grę w folderze:\n{{path}}\n\nJeśli potem gra się nie uruchomi, otwórz ustawienia gry > Zaawansowane > Alternatywny plik exe i wybierz konkretny plik wykonywalny gry.\n\nKontynuować uruchamianie?",
                     "title": "Wykryto instalator"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Wybierz folder z prefiksem Wine",
@@ -239,7 +257,8 @@
             "cancel": "Anuluj",
             "keepCloud": "Użyj zapisów z chmury",
             "message": "Zapisy w chmurze i na dysku dla gry {{game}} się różnią. Wybierz kopię, którą chcesz zachować."
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Anuluj",
@@ -275,7 +294,9 @@
             "previous_page": "Poprzednia strona",
             "search": "Wyszukaj",
             "url_bar": "Pasek URL",
-            "move_focus": "Oznacz element"
+            "move_focus": "Oznacz element",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentacja",
@@ -385,7 +406,19 @@
         "store": "Sklep",
         "title": "Tytuł gry",
         "modify": "Modyfikuj instalację",
-        "settings": "Ustawienia gry"
+        "settings": "Ustawienia gry",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -534,7 +567,8 @@
         "useOptiScaler": "Wymaga GE-Proton, Proton-CachyOS lub umu-protonfixes. Przydatne na kartach graficznych AMD, gdy chcesz uruchomić FSR 4 w grach, które informują tylko o DLSS.",
         "umuGameId": "UMU używa GAMEID, aby zastosować poprawki Protona i metadane ze sklepu. Ustaw tę opcję, tylko gdy gry nie ma w bazie danych UMU lub zastosowane zostały złe poprawki.",
         "disableNTSync": "NTSync jest włączony automatycznie na jądrach w wersji 6.14 i nowszej. Jego wyłączenie jest przydatne tylko w przypadku rozwiązywania problemów z regresjami w konkretnych tytułach.",
-        "hdrMode": "Opcja Automatycznie pozwala grze i menedżerowi okien negocjować ustawienia HDR. Opcja Wymuś jest przydatna w menedżerach okien, które nie zgłaszają przestrzeni HDR (np. KDE Plasma lub Hyprland). Opcja Wyłączone wyłącza HDR w grach z wyblakłym lub uszkodzonym sygnałem."
+        "hdrMode": "Opcja Automatycznie pozwala grze i menedżerowi okien negocjować ustawienia HDR. Opcja Wymuś jest przydatna w menedżerach okien, które nie zgłaszają przestrzeni HDR (np. KDE Plasma lub Hyprland). Opcja Wyłączone wyłącza HDR w grach z wyblakłym lub uszkodzonym sygnałem.",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -1151,7 +1185,15 @@
             "native": "Natywnie",
             "none": "Bez Steam",
             "runtime": "Środowisko Steam w Wine",
-            "title": "Wariant gry do uruchomienia"
+            "title": "Wariant gry do uruchomienia",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "addgamestoapplications-description": "Twórz skrót do aplikacji po zainstalowaniu gry.",
         "addgamestosteam-real-description": "Dodaj każdą z zainstalowanych gier do swojej biblioteki Steam jako jej skrót.",
@@ -1217,8 +1259,36 @@
         "legendary-api-timeout": "Czas oczekiwania na odpowiedź API Epic (w sekundach)",
         "legendary-api-timeout-description": "Jak długo narzędzie Legendary ma czekać na odpowiedź serwerów Epic, zanim zakończy działanie. Zwiększ tę wartość, jeśli ładowanie Twojej biblioteki Epic kończy się niepowodzeniem z powodu przekroczenia czasu żądania (tak może się dziać, gdy w bibliotece masz dużo gier).",
         "aureliaLinuxRuntime": {
-            "none": "Brak (uruchom na hoście)"
-        }
+            "none": "Brak (uruchom na hoście)",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "steamPlatformSwitchInstall-description": "",
+        "windowsSteamPrefix": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1419,7 +1489,9 @@
                 "nextPage": "Przewiń w dół",
                 "reset": "Zresetuj do ustawień domyślnych",
                 "back": "Wróć",
-                "guide": "Tryb konsolowy"
+                "guide": "Tryb konsolowy",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "Nie wykryto kontrolera. Naciśnij na nim jakiś przycisk, dzięki czemu poinformuje o nim system.",

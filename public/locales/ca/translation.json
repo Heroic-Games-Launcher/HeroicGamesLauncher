@@ -29,7 +29,15 @@
         "status": "Estat",
         "title": "Aquest joc inclou programari antitrampes",
         "multiplayer_may_not_work": "Les funcions multijugador potser no funcionen perquè el suport antitrampes està trencat o s'ha denegat.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -105,7 +113,12 @@
                 "message": "Ha fallat la instal·lació del Steam. Llegeix amb compte les instruccions i torna a provar-ho. {{paragraph}} {{error}}",
                 "title": "Error del Steam",
                 "running": "Steam s'està executant. Tanca'l i torna a provar-ho, o reinicia'l una vegada per a permetre que l'Heroic gestioni les dreceres mentre Steam s'executa.",
-                "running-gamemode": "Cal un reinici puntual del Steam abans que l'Heroic pugui gestionar les dreceres de Steam en el dispositiu. Reinicia Steam i torna a provar-ho."
+                "running-gamemode": "Cal un reinici puntual del Steam abans que l'Heroic pugui gestionar les dreceres de Steam en el dispositiu. Reinicia Steam i torna a provar-ho.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "No s'ha trobat l'executable",
             "executableNotFoundMessage": "L'Heroic no pot trobar l'executable d'aquest joc. Configura'l manualment a la configuració del joc.",
@@ -119,7 +132,11 @@
                     "title": "Error en suprimir el joc de Steam"
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -204,6 +221,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Tria la carpeta del WinePrefix",
@@ -237,7 +257,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Cancel·la",
@@ -273,7 +294,9 @@
             "next_page": "Pàgina següent",
             "previous_page": "Pàgina anterior",
             "search": "Cerca",
-            "url_bar": "Barra d'URL"
+            "url_bar": "Barra d'URL",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Documentació",
@@ -285,7 +308,8 @@
         "label": {
             "disk": "Disc",
             "speed": "Baixada",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Baixades",
         "queue": {
@@ -307,7 +331,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -332,9 +358,47 @@
         "context": {
             "error": "Error",
             "game": "Jocs",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "Error desconegut"
+        "unknown-error": "Error desconegut",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Preferits",
     "game": {
@@ -342,7 +406,19 @@
         "store": "Botiga",
         "title": "Títol del joc",
         "modify": "Modifica la instal·lació",
-        "settings": "Configuració del joc"
+        "settings": "Configuració del joc",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "No s'ha trobat cap DLC"
+        }
     },
     "generic": {
         "error": {
@@ -388,7 +464,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "L'FSR d'AMD ajuda a augmentar els fotogrames per segon emprant resolucions més baixes en el mode de pantalla completa i després escalant-les. La qualitat d'imatge augmenta de 5 a 1 a costa d'un petit increment de rendiment. Si s'activa, podria millorar el rendiment.",
@@ -490,7 +568,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -518,10 +597,19 @@
             "message": "El Wine fa servir el que s'anomena WINEPREFIX per a encapsular les aplicacions de Windows. El prefix conté els fitxers de la configuració del Wine i una reproducció de la jerarquia de fitxers a la unitat C: (el disc principal del SO Windows). En aquesta reproducció del disc és on es desen les partides i s'instal·len les dependències a través del winetricks."
         },
         "wine-path-invalid": "La ruta del Wine no és vàlida. Selecciona'n una altra.",
-        "wine-path-none-found": "No s'ha trobat cap versió del Wine, baixa'n una des del Gestor del Wine"
+        "wine-path-none-found": "No s'ha trobat cap versió del Wine, baixa'n una des del Gestor del Wine",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "Selecciona la ruta d'instal·lació"
+        "path": "Selecciona la ruta d'instal·lació",
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        },
+        "anticheat": {
+            "hideDetails": "",
+            "details": ""
+        }
     },
     "label": {
         "loading": "Es carrega",
@@ -539,7 +627,9 @@
         "hideAlphabetFilter": "Amaga el filtre d'alfabet",
         "showAlphabetFilter": "Mostra el filtre d'alfabet",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Biblioteca",
     "loading": {
@@ -582,7 +672,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "S'ha completat la sincronització",
@@ -1084,7 +1179,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1141,7 +1244,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1337,7 +1478,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1759,7 +1902,8 @@
             "navigate": "Navega",
             "quit": "Surt",
             "change_store": "Canvia la botiga",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "S'està executant",
         "card": {
@@ -2112,7 +2256,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "Títol del joc",
-            "close": "Tanca"
+            "close": "Tanca",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

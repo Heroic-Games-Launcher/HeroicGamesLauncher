@@ -11,7 +11,19 @@
             "message": "Isto pode demorar, tem certeza disso?",
             "path": "Selecione a pasta para onde deseja mover",
             "title": "Mover a pasta de instalação do jogo",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NÃO",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Selecionar Imagem"
         },
         "sideload": {
-            "exe": "Selecionar executável"
+            "exe": "Selecionar executável",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Continuar a Instalação",
             "message": "Deseja MANTER os arquivos baixados?",
             "title": "Parar a Instalação",
             "removeFromQueue": "Remover da fila",
-            "titleQueued": "Remover da fila"
+            "titleQueued": "Remover da fila",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Remover prefixo: {{prefix}}{{newLine}}Obs.: Isso não pode ser desfeito e também removerá jogos salvos sem backup.",
@@ -43,7 +59,8 @@
             "prefix_warning": "O prefixo Wine para este jogo é o prefixo padrão. Se realmente deseja excluí-lo, faça-o manualmente.",
             "dlc": "Deseja desinstalar \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Não é possível desinstalar jogo(s) da Epic Games quando algum jogo de lá estiver sendo instalado.",
-            "gameIsRunning": "{{title}}está rodando. Feche-o para desinstalar."
+            "gameIsRunning": "{{title}}está rodando. Feche-o para desinstalar.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Este jogo possui uma atualização, atualizar agora?",
@@ -69,7 +86,8 @@
             "message": "Este jogo pode não funcionar adequadamente offline. Gostaria de jogar mesmo assim?",
             "playAnyway": "Jogar mesmo assim",
             "title": "Aviso Offline"
-        }
+        },
+        "cancel": "Cancelar"
     },
     "button": {
         "add_to_favourites": "Adicionar aos favoritos",
@@ -160,7 +178,15 @@
         "detailsSection": "Detalhes",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Informações",
-        "installation": "Parar a Instalação"
+        "installation": "Parar a Instalação",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Movendo",
@@ -233,8 +259,14 @@
         "tabs": {
             "dlcs": "DLCs",
             "installation": "Parar a Instalação",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -323,7 +355,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Cole uma URL de uma imagem ou selecione uma do seu computador",
@@ -356,6 +394,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Parar a Instalação",
+                "options": "Opções"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Continuar a Instalação"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Cancelar"
+            },
+            "downloading": "",
+            "cancel": "Cancelar",
+            "installed": "Instalado",
+            "add": "Adicionar",
+            "badge-launcher": "Jogar"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avançado"
         }
     },
     "specs": {
@@ -395,7 +535,10 @@
         "redist": "Instalando redistribuíveis {{redist}}",
         "importing": "Importando",
         "unavailable": "Nenhuma DLC disponível",
-        "moving-short": "Movendo"
+        "moving-short": "Movendo",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": ""
     },
     "submenu": {
         "addShortcut": "Adicionar atalho",
@@ -432,6 +575,11 @@
         "redMod": {
             "collapsible": "Integração REDmod",
             "enable": "Permitir mods"
+        },
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
         }
     },
     "third-party-managed": {
@@ -471,6 +619,26 @@
     "itchio": {
         "import": {
             "warning": "Pastas instaladas pelo app do itch.io são totalmente importadas, incluindo atualizações. Para qualquer outra pasta, o Heroic não pode procurar atualizações e desinstalar não vai deletar os arquivos do jogo."
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -488,6 +656,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Jogos instalados",
+        "cancel": "Cancelar",
+        "title": "Jogos instalados"
     }
 }

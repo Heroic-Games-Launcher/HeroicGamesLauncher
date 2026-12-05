@@ -71,7 +71,12 @@
             "executableNotFoundMessage": "",
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "remove": {
                 "steam": {
@@ -79,7 +84,11 @@
                     "title": ""
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "choose": "Tanlang",
         "warning": {
@@ -108,6 +117,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "info": {
@@ -194,7 +206,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "accessibility": {
         "actions_font_family_no_default": "Harakatlar shriftlari oilasi (standart: ",
@@ -226,7 +239,15 @@
         "status": "Holat",
         "title": "Ushbu o'yin anticheat dasturini o'z ichiga oladi",
         "multiplayer_may_not_work": "",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "externalLink": {
         "dontAskAgain": "Yana so'ramang",
@@ -328,7 +349,9 @@
             "search": "",
             "exit": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Hujjatlar",
@@ -340,7 +363,8 @@
         "label": {
             "disk": "Disk",
             "speed": "Yuklab olish",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Yuklashlar",
         "queue": {
@@ -362,7 +386,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -382,7 +408,52 @@
     },
     "Epic Games": "Epik o'yinlar",
     "error": {
-        "recovery": ""
+        "recovery": "",
+        "download-report": "",
+        "context": {
+            "error": "",
+            "game": "",
+            "store": "",
+            "runner": ""
+        },
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "version-caption": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "unknown-error": "",
+        "preparing-report": ""
     },
     "favourites": "Sevimlilar",
     "game": {
@@ -390,7 +461,19 @@
         "store": "Do'kon",
         "title": "O'yin nomi",
         "modify": "",
-        "settings": ""
+        "settings": "",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -435,7 +518,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD ning FSR to'liq ekran rejimida pastroq piksellar sonini oshirish orqali kadrlar tezligini oshirishga yordam beradi. Tasvir sifati unchalik katta bo'lmagan samaradorlik evaziga 5 dan 1 gacha oshadi. Yoqish unumdorlikni oshirishi mumkin.",
@@ -537,7 +622,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -565,10 +651,19 @@
         "wine-repfix": {
             "message": "Wine Windows ilovalarini qamrab olish uchun WINEPREFIX deb ataladigan narsadan foydalanadi. Ushbu prefiks Wine konfiguratsiya fayllarini va C: fayl ierarxiyasining takrorlanishini o'z ichiga oladi (Windows operatsion tizimidagi asosiy disk). C: diskining ushbu reproduktsiyasida o'yinni saqlash fayllari va winetricks orqali o'rnatilgan bog'liqliklar saqlanadi."
         },
-        "wine-path-none-found": "Hech qanday sharob versiyasi topilmadi, Wine menejeridan birini yuklab oling"
+        "wine-path-none-found": "Hech qanday sharob versiyasi topilmadi, Wine menejeridan birini yuklab oling",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "O'rnatish yo'lini tanlang"
+        "path": "O'rnatish yo'lini tanlang",
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        },
+        "anticheat": {
+            "hideDetails": "",
+            "details": ""
+        }
     },
     "label": {
         "loading": "Yuklanmoqda",
@@ -586,7 +681,9 @@
         "hideAlphabetFilter": "",
         "showAlphabetFilter": "",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Kutubxona",
     "loading": {
@@ -629,7 +726,12 @@
         "button": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Sinxronizatsiya tugallandi",
@@ -1115,7 +1217,15 @@
             "title": "",
             "downloadBuild": "",
             "host": "",
-            "missingRuntime": ""
+            "missingRuntime": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "alt-aurelia-bin": "",
         "disableGOGAffiliateDescription": "",
@@ -1173,7 +1283,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1363,7 +1511,9 @@
                 "back": "",
                 "context": "",
                 "guide": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1717,7 +1867,8 @@
             "navigate": "",
             "quit": "",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "",
         "card": {
@@ -2069,5 +2220,34 @@
         "unsupported-format": "",
         "different-platform": "",
         "back": ""
-    }
+    },
+    "zoom": {
+        "collections": {
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "close": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "gameGroup": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
+        }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
+    },
+    "uncategorized": ""
 }
