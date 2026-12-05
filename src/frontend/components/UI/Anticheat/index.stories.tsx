@@ -82,3 +82,12 @@ export const UsesTheAlertComponent: Story = {
     await expect(canvasElement.querySelector('.Alert')).not.toBeNull()
   }
 }
+
+export const FortniteOnLinux: Story = {
+  args: {
+    anticheatInfo: { ...base, status: 'Denied' },
+    appName: 'Fortnite',
+    runner: 'legendary',
+    platform: 'linux'
+  }
+}

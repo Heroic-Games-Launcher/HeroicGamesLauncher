@@ -15,9 +15,13 @@ import type {
   AureliaFeaturesResponse,
   AureliaInfoResponse,
   AureliaLibrariesResponse,
-  AureliaProgressEvent
+  AureliaProgressEvent,
+  AureliaSteamRuntimeStatus
 } from './aurelia_types'
-import type { SteamInstallLibrary } from 'common/types/steam'
+import type {
+  SteamInstallLibrary,
+  SteamWindowsRuntimeStatus
+} from 'common/types/steam'
 
 export class AureliaError extends Error {
   readonly aborted: boolean
@@ -417,6 +421,43 @@ export function makeAureliaProgressHandler(
   }
 }
 
+/** `platform_install` event of `aurelia play --json`. */
+interface AureliaPlatformInstallEvent {
+  state: 'started' | 'finished' | 'failed'
+  platform: string
+}
+
+/**
+ * Builds an `onOutput` handler reporting the game version Aurelia installs
+ * before a launch, when Steam had swapped it for the other platform's.
+ */
+export function makeAureliaPlatformInstallHandler(
+  onEvent: (event: AureliaPlatformInstallEvent) => void
+): (data: string) => void {
+  return (data: string) => {
+    for (const rawLine of stripAnsi(data).split('\n')) {
+      const line = rawLine.trim()
+      if (!line.startsWith('{')) continue
+
+      let evt: { event?: string; state?: string; platform?: string }
+      try {
+        evt = JSON.parse(line)
+      } catch {
+        continue
+      }
+      if (evt.event !== 'platform_install') continue
+      if (
+        (evt.state === 'started' ||
+          evt.state === 'finished' ||
+          evt.state === 'failed') &&
+        typeof evt.platform === 'string'
+      ) {
+        onEvent({ state: evt.state, platform: evt.platform })
+      }
+    }
+  }
+}
+
 export function makeAureliaQrHandler(
   onUrl: (url: string) => void,
   onScanned?: () => void
@@ -508,6 +549,33 @@ export async function aureliaSupportsLaunchOption(): Promise<boolean> {
   }
 }
 
+/** Feature name for the enforced per-game platform. */
+const PINNED_PLATFORM_FEATURE = 'play.pinned_platform'
+// Per binary; failed reads are retried
+let pinSupport: { stamp: string; value: Promise<boolean> } | undefined
+
+/**
+ * Does `play` enforce `config game --platform`, reinstalling a build Steam
+ * swapped away? Cached per Aurelia binary: asked for every launch option
+ * list. A failed read is not cached, so the next call asks again.
+ */
+export async function aureliaPinsPlatform(): Promise<boolean> {
+  const stamp = aureliaBinaryStamp()
+  if (pinSupport?.stamp === stamp) return pinSupport.value
+  const value = runAurelia<AureliaCapabilitiesResponse>(['capabilities']).then(
+    ({ features }) => (features ?? []).includes(PINNED_PLATFORM_FEATURE)
+  )
+  const entry = { stamp, value }
+  pinSupport = entry
+  try {
+    return await value
+  } catch (error) {
+    if (pinSupport === entry) pinSupport = undefined
+    logWarning(['Unable to read Aurelia capabilities', error], LogPrefix.Steam)
+    return false
+  }
+}
+
 /** Outcome of turning Aurelia's sync off. */
 type AureliaCloudSyncOff = 'off' | 'game-override' | 'unsupported'
 
@@ -584,6 +652,58 @@ export async function setSteamDownloadLimit(kbit: number): Promise<number> {
   ])
   logInfo(['Steam download limit set to', value], LogPrefix.Steam)
   return result.download_limit_kbit ?? 0
+}
+
+/** When Aurelia downloads a game version the user switched to. */
+type SteamPlatformSwitchInstall = 'play' | 'switch'
+
+export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwitchInstall> {
+  const result = await runAurelia<{
+    platform_switch_install: SteamPlatformSwitchInstall
+  }>(['config', 'platform-switch-install'])
+  return result.platform_switch_install
+}
+
+export async function setSteamPlatformSwitchInstall(
+  mode: SteamPlatformSwitchInstall
+): Promise<SteamPlatformSwitchInstall> {
+  const result = await runAurelia<{
+    platform_switch_install: SteamPlatformSwitchInstall
+  }>(['config', 'platform-switch-install', mode])
+  logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
+  return result.platform_switch_install
+}
+
+/** The in-Wine Windows Steam runtime status. */
+export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus> {
+  try {
+    const status = await runAurelia<AureliaSteamRuntimeStatus>([
+      'steam-wine',
+      'status'
+    ])
+    return {
+      installed: status.steam_exe_present,
+      loggedIn: status.logged_in,
+      savedLogin: status.saved_login ?? false,
+      running: status.running,
+      supported: status.supported,
+      runnerConfigured: status.steam_wine_runner_configured,
+      runnerPath: status.steam_wine_runner ?? undefined
+    }
+  } catch (error) {
+    logWarning(
+      ['Unable to read the Windows Steam runtime status', error],
+      LogPrefix.Steam
+    )
+    return {
+      installed: false,
+      loggedIn: false,
+      savedLogin: false,
+      running: false,
+      supported: false,
+      runnerConfigured: false
+    }
+  }
 }
 
 /**

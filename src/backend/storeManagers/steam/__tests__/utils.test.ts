@@ -1,10 +1,16 @@
 import { AureliaError } from '../aurelia'
-import { isSteamRunningError, reportSteamRunning } from '../utils'
+import {
+  isDuplicateInstallError,
+  isSteamRunningError,
+  pickLaunchTarget,
+  reportSteamRunning,
+  withoutPlatformFlag
+} from '../utils'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('backend/utils', () => ({
-  getAureliaBin: jest.fn(() => ({ dir: '', bin: 'aurelia' }))
+  getAureliaBin: () => ({ dir: '', bin: 'aurelia' })
 }))
 jest.mock('backend/logger', () => ({
   logError: jest.fn(),
@@ -37,6 +43,24 @@ describe('isSteamRunningError', () => {
   })
 })
 
+describe('isDuplicateInstallError', () => {
+  it('matches the typed kind', () => {
+    expect(isDuplicateInstallError('anything', 'already_installed')).toBe(true)
+  })
+
+  it('falls back to the text', () => {
+    expect(
+      isDuplicateInstallError(
+        'app 7 is already installed in /mnt/games. Re-run with --unify'
+      )
+    ).toBe(true)
+  })
+
+  it('ignores other failures', () => {
+    expect(isDuplicateInstallError('disk full', 'disk_full')).toBe(false)
+  })
+})
+
 describe('reportSteamRunning', () => {
   beforeEach(() => jest.mocked(showDialogBoxModalAuto).mockClear())
 
@@ -51,13 +75,59 @@ describe('reportSteamRunning', () => {
   })
 })
 
+describe('withoutPlatformFlag', () => {
+  it('drops the flag and its value', () => {
+    expect(
+      withoutPlatformFlag(['--platform', 'windows', '--steam-mode', 'host'])
+    ).toEqual(['--steam-mode', 'host'])
+    expect(withoutPlatformFlag(['--platform', 'linux'])).toEqual([])
+  })
+
+  it('leaves other flags alone', () => {
+    expect(withoutPlatformFlag(['--steam'])).toEqual(['--steam'])
+  })
+})
+
+describe('pickLaunchTarget', () => {
+  const targets = [
+    { id: 'linux', available: true, missing: null },
+    { id: 'windows-host', available: false, missing: 'build' },
+    { id: 'windows-runtime', available: false, missing: 'steam-runtime' }
+  ]
+
+  it('returns an available pick', () => {
+    expect(pickLaunchTarget(targets, 'linux', false)?.id).toBe('linux')
+  })
+
+  it('keeps a pick whose build is missing only when Aurelia installs it', () => {
+    expect(pickLaunchTarget(targets, 'windows-host', false)).toBeUndefined()
+    expect(pickLaunchTarget(targets, 'windows-host', true)?.id).toBe(
+      'windows-host'
+    )
+  })
+
+  it('never keeps a pick missing its Steam runtime', () => {
+    expect(pickLaunchTarget(targets, 'windows-runtime', true)).toBeUndefined()
+  })
+
+  it('returns nothing without a pick', () => {
+    expect(pickLaunchTarget(targets, undefined, true)).toBeUndefined()
+  })
+})
+
 describe('isSteamSupported', () => {
-  const load = async (env: { isMac: boolean; isFlatpak: boolean }) => {
+  const load = async (
+    env: { isMac: boolean; isFlatpak: boolean },
+    aureliaExists = false
+  ) => {
     let mod: typeof import('../utils') | undefined
     await jest.isolateModulesAsync(async () => {
       jest.doMock('backend/constants/environment', () => ({
         isWindows: false,
         ...env
+      }))
+      jest.doMock('graceful-fs', () => ({
+        existsSync: () => aureliaExists
       }))
       mod = await import('../utils')
     })
@@ -74,8 +144,13 @@ describe('isSteamSupported', () => {
     expect(utils.isSteamSupported()).toBe(false)
   })
 
-  it('is disabled on macOS', async () => {
+  it('is disabled on macOS without an Aurelia binary', async () => {
     const utils = await load({ isMac: true, isFlatpak: false })
     expect(utils.isSteamSupported()).toBe(false)
+  })
+
+  it('is supported on macOS when Aurelia is available', async () => {
+    const utils = await load({ isMac: true, isFlatpak: false }, true)
+    expect(utils.isSteamSupported()).toBe(true)
   })
 })

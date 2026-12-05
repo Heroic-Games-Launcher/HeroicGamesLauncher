@@ -1,4 +1,9 @@
 import { GameSettings } from 'common/types'
+import {
+  getSideloadPreset,
+  getSideloadPresetLaunchArgs,
+  getSideloadPresetLaunchEnv
+} from 'common/sideload_presets'
 import { GameConfig } from '../../game_config'
 import { logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { basename, dirname } from 'path'
@@ -22,9 +27,9 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
-import { BrowserWindow, dialog, Menu } from 'electron'
+import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate } from 'backend/utils'
-import { isLinux, isMac } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
@@ -58,9 +63,48 @@ const openNewBrowserGameWindow = async ({
       fullscreen: launchFullScreen ?? false,
       autoHideMenuBar: true,
       webPreferences: {
-        partition: `persist:${hostname}`
+        partition: `persist:${hostname}`,
+        contextIsolation: true,
+        nodeIntegration: false,
+        sandbox: true,
+        spellcheck: false
       }
     })
+
+    // Remote web apps should never be able to open arbitrary native windows or
+    // request sensitive permissions. Login popups are kept inside Electron so
+    // that the session (and therefore the login) is shared with the app.
+    browserGame.webContents.setWindowOpenHandler(({ url }) => {
+      if (!/^https?:\/\//i.test(url)) {
+        return { action: 'deny' }
+      }
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          autoHideMenuBar: true,
+          webPreferences: {
+            partition: `persist:${hostname}`,
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+          }
+        }
+      }
+    })
+
+    const allowedPermissions = new Set([
+      'fullscreen',
+      'pointerLock',
+      'clipboard-sanitized-write'
+    ])
+    browserGame.webContents.session.setPermissionRequestHandler(
+      (_contents, permission, callback) => {
+        callback(allowedPermissions.has(permission))
+      }
+    )
+    browserGame.webContents.session.setPermissionCheckHandler(
+      (_contents, permission) => allowedPermissions.has(permission)
+    )
 
     browserGame.setMenu(
       Menu.buildFromTemplate([
@@ -126,7 +170,7 @@ export async function launchGame(
     install: { executable }
   } = gameInfo
 
-  const { browserUrl, customUserAgent, launchFullScreen } = gameInfo
+  const { browserUrl, customUserAgent, launchFullScreen, launchUrl } = gameInfo
 
   const gameSettingsOverrides = await GameConfig.get(appName).getSettings()
   if (
@@ -137,17 +181,67 @@ export async function launchGame(
   }
 
   if (browserUrl) {
-    return openNewBrowserGameWindow({
-      browserUrl,
-      abortId: appName,
-      customUserAgent,
-      launchFullScreen
+    sendGameStatusUpdate({
+      appName,
+      runner: gameInfo.runner,
+      status: 'playing'
     })
+
+    try {
+      return await openNewBrowserGameWindow({
+        browserUrl,
+        abortId: appName,
+        customUserAgent,
+        launchFullScreen
+      })
+    } finally {
+      sendGameStatusUpdate({
+        appName,
+        runner: gameInfo.runner,
+        status: 'done'
+      })
+    }
   }
+
+  // Scanned store games can be launched through the store client via its URL
+  // protocol, but an executable (including one chosen while editing the game)
+  // takes precedence so edits are respected.
+  if (launchUrl && !executable) {
+    logInfo(
+      `launching ${appName} through protocol: ${launchUrl}`,
+      LogPrefix.Backend
+    )
+    if (isWindows) {
+      await shell.openExternal(launchUrl)
+      return true
+    }
+
+    const gameSettings = await getAppSettings(appName)
+    await runWineCommand({
+      gameSettings,
+      commandParts: ['start', launchUrl],
+      wait: false,
+      protonVerb: 'run'
+    })
+    return true
+  }
+
+  const preset =
+    runner === 'sideload' && gameInfo.presetId
+      ? getSideloadPreset(gameInfo.presetId)
+      : undefined
+  const presetLaunchArgs = preset
+    ? getSideloadPresetLaunchArgs(preset, process.platform)
+    : []
+  const presetLaunchEnv = preset ? getSideloadPresetLaunchEnv(preset) : {}
 
   const gameSettings = await getAppSettings(appName)
   const { launcherArgs } = gameSettings
-  const extraArgs = [...shlex.split(launcherArgs ?? ''), ...args]
+  const extraArgs = [
+    ...shlex.split(launcherArgs ?? ''),
+    ...presetLaunchArgs,
+    ...args
+  ]
   const extraArgsJoined = extraArgs.join(' ')
 
   if (executable) {
@@ -260,9 +354,9 @@ export async function launchGame(
       protonVerb: 'waitforexitandrun',
       startFolder: dirname(executable),
       options: {
-        env,
         wrappers,
         logWriters: [logWriter],
+        env: { ...env, ...presetLaunchEnv },
         logMessagePrefix: LogPrefix.Backend
       }
     })

@@ -53,6 +53,22 @@ const defaults: Record<string, unknown> = {
   readFile: () => Promise.resolve(''),
   winetricksListInstalled: () => Promise.resolve([]),
   winetricksListAvailable: () => Promise.resolve([]),
+  getSideloadPresetStatuses: () => Promise.resolve({}),
+  scanSideloadPresetGames: () => Promise.resolve({ games: [] }),
+  addScannedSideloadGames: () => Promise.resolve({ added: [] }),
+  getSideloadPresetArtwork: (presetId: string) => {
+    const artwork: Record<string, string> = {
+      battlenet: 'battlenet',
+      'ea-app': 'ea',
+      'ubisoft-connect': 'ubisoft',
+      'xbox-cloud': 'xbox'
+    }
+    const file = artwork[presetId]
+    return Promise.resolve({
+      square: file ? `/presets/${file}-square.jpg` : '',
+      hero: file ? `/presets/${file}-hero.jpg` : ''
+    })
+  },
   steamgriddb: {
     hasApiKey: () => Promise.resolve(false),
     setApiKey: () => Promise.resolve(),

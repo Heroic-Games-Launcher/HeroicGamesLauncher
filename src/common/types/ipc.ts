@@ -30,6 +30,7 @@ import type {
   LaunchOption,
   LaunchParams,
   MoveGameArgs,
+  MoveGameOutcome,
   RecentGame,
   Release,
   Runner,
@@ -49,6 +50,10 @@ import type {
   WineManagerStatus,
   WineVersionInfo
 } from '../types'
+import type {
+  MissingSideloadGame,
+  ScannedSideloadGame
+} from '../sideload_presets'
 import type {
   CatalogLocaleSettings,
   CatalogProduct,
@@ -96,9 +101,11 @@ import type {
   SteamLinuxRuntimeChoice,
   SteamLinuxRuntimeGame,
   SteamLinuxRuntimeSettings,
-  SteamLoginData
+  SteamLoginData,
+  SteamWindowsRuntimeStatus
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
+import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
@@ -270,6 +277,7 @@ interface AsyncIPCFunctions {
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>
   getZoomUserInfo: () => Promise<{ username: string } | undefined>
   getSteamUserInfo: () => Promise<{ username: string } | undefined>
+  isSteamSupported: () => Promise<boolean>
   getSteamDlcInfo: (
     appName: string,
     noCache?: boolean
@@ -333,6 +341,10 @@ interface AsyncIPCFunctions {
     action: SteamWorkshopAction
   ) => Promise<{ status: 'done' | 'error'; error?: string }>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
+  getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
+  setSteamPlatformSwitchInstall: (
+    mode: 'play' | 'switch'
+  ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
@@ -347,7 +359,13 @@ interface AsyncIPCFunctions {
   ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
+  applySteamLaunchTarget: (appName: string) => void
+  getSteamRuntimeStatus: () => Promise<SteamWindowsRuntimeStatus>
   installSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  loginSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string
   }>
@@ -403,7 +421,7 @@ interface AsyncIPCFunctions {
     shoudlRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
-  moveInstall: (args: MoveGameArgs) => Promise<void>
+  moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
   importGame: (args: ImportGameArgs) => StatusPromise
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>
@@ -554,6 +572,7 @@ interface AsyncIPCFunctions {
   getGogWishlist: () => Promise<string[]>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
+  sanitizeHtml: (input: string, options?: SanitizeHtmlOptions) => string
   'steamgriddb.hasApiKey': () => Promise<boolean>
   'steamgriddb.setApiKey': (key: string) => Promise<void>
   'steamgriddb.searchGame': (
@@ -587,6 +606,34 @@ interface AsyncIPCFunctions {
   getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
   rollbackHeroicBackup: () => Promise<HeroicApplyResult>
   restartHeroic: () => Promise<void>
+  getSideloadPresetArtwork: (presetId: string) => Promise<{
+    square: string
+    hero: string
+  }>
+  downloadSideloadPresetInstaller: (
+    presetId: string
+  ) => Promise<{ installerPath: string }>
+  runSideloadPresetInstaller: (
+    presetId: string,
+    silent?: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
+  getSideloadPresetStatuses: () => Promise<
+    Record<
+      string,
+      { installed: boolean; prefixExists: boolean; prefix?: string }
+    >
+  >
+  scanSideloadPresetGames: (presetId: string) => Promise<{
+    games: ScannedSideloadGame[]
+    missing: MissingSideloadGame[]
+    prefix?: string
+    error?: string
+  }>
+  addScannedSideloadGames: (
+    presetId: string,
+    gameIds: string[]
+  ) => Promise<{ added: string[]; error?: string }>
 }
 
 interface FrontendMessages {
@@ -643,6 +690,10 @@ interface FrontendMessages {
     >
   ) => void
   itchioOAuthCallback: (url: string) => void
+  presetDownloadProgress: (progress: {
+    presetId: string
+    progress: number
+  }) => void
 
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void

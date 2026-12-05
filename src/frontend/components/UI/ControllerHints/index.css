@@ -162,3 +162,26 @@
 .controller-hints .buttonImage.right-stick {
   --imageUrl: var(--right-stick);
 }
+
+/* Narrow bar: let the hints shrink and wrap instead of overflowing. The
+   d-pad block is already hidden when the tab hint is shown. */
+@media (max-width: 700px) {
+  .controller-hints {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: var(--space-2xs-fixed) var(--space-xs-fixed);
+    overflow: visible;
+  }
+
+  .controller-hints .hint {
+    flex-basis: auto;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .controller-hints .buttonImage {
+    width: 28px;
+    height: 28px;
+  }
+}

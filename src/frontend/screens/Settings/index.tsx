@@ -1,6 +1,12 @@
 import './index.css'
 
-import React, { useContext, useEffect, useState } from 'react'
+import React, {
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState
+} from 'react'
 
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -34,6 +40,12 @@ import type { NavListItem } from 'frontend/components/UI/NavList'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import useMediaQuery from 'frontend/hooks/useMediaQuery'
 import {
+  beginSettingsGamepadFocus,
+  focusFirstSettingsControl,
+  isSettingsFocusTakeover
+} from 'frontend/helpers/settingsFocus'
+import { isGamepadConnected } from 'frontend/helpers/gamepad'
+import {
   ArchiveRestore,
   Boxes,
   Copy,
@@ -55,6 +67,8 @@ function Settings() {
   const { platform } = useContext(ContextProvider)
   const navigate = useNavigate()
   const isNarrow = useMediaQuery('(max-width: 1100px)')
+  const userTookOverFocus = useRef(false)
+  const lastEntryKey = useRef('')
   const isWin = platform === 'win32'
 
   const [currentConfig, setCurrentConfig] =
@@ -62,6 +76,7 @@ function Settings() {
   const [isCopiedToClipboard, setCopiedToClipboard] = useState(false)
   const [searchTarget, setSearchTarget] =
     useState<ResolvedSettingsSearchEntry | null>(null)
+  const settingsWrapperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!isCopiedToClipboard) return
@@ -84,7 +99,41 @@ function Settings() {
     isGeneralSettings ||
     isGamepadSettings ||
     isRunnersSettings ||
-    isAdvancedSetting
+    isAdvancedSetting ||
+    isGamesSettings
+
+  // The sticky stack depends on real header/sidebar sizes: the header can wrap
+  // and the narrow navigation can grow to several rows.
+  useLayoutEffect(() => {
+    const wrapper = settingsWrapperRef.current
+    if (!wrapper) return
+
+    const header = wrapper.querySelector<HTMLElement>('.headerTitle')
+    const sidebar = wrapper.querySelector<HTMLElement>('.settingsSidebar')
+    const searchRow = wrapper.querySelector<HTMLElement>('.settingsSearchRow')
+
+    const update = () => {
+      const headerHeight = header?.getBoundingClientRect().height ?? 0
+      const paneOffset = isNarrow
+        ? (sidebar?.getBoundingClientRect().height ?? 0)
+        : (searchRow?.getBoundingClientRect().height ?? 0)
+
+      wrapper.style.setProperty('--settings-sticky-header', `${headerHeight}px`)
+      wrapper.style.setProperty(
+        '--settings-sticky-tabs',
+        `${headerHeight + paneOffset}px`
+      )
+    }
+
+    update()
+
+    const observer = new ResizeObserver(update)
+    if (header) observer.observe(header)
+    if (sidebar) observer.observe(sidebar)
+    if (searchRow) observer.observe(searchRow)
+
+    return () => observer.disconnect()
+  }, [isNarrow, type, currentConfig])
 
   useEffect(() => {
     if (!searchTarget || type !== searchTarget.tab) return
@@ -101,10 +150,18 @@ function Settings() {
         const title = t(searchTarget.titleKey).trim()
         const label = Array.from(
           document.querySelectorAll<HTMLElement>(
-            '.SettingRow__label, .selectFieldWrapper > label, .customCSSLabel, .SettingsCard__title'
+            '.SettingRow__label, .selectFieldWrapper > label, .customCSSLabel, .settingsSectionTitle, .SettingsCard__title'
           )
         ).find((element) => element.textContent?.trim() === title)
         row = label?.closest<HTMLElement>(rowSelector)
+      }
+
+      if (!row) {
+        const section = t(searchTarget.sectionKey).trim()
+        const cardTitle = Array.from(
+          document.querySelectorAll<HTMLElement>('.SettingsCard__title')
+        ).find((element) => element.textContent?.trim() === section)
+        row = cardTitle?.closest<HTMLElement>('.SettingsCard')
       }
 
       if (row) {
@@ -148,6 +205,76 @@ function Settings() {
     t('help.title.settings', 'Settings'),
     <p>{helpContent}</p>
   )
+
+  useEffect(() => {
+    let cancelFocus: (() => void) | undefined
+
+    // A new route or app is a new entry: the takeover only silences the entry
+    // the user interrupted, not the next one.
+    const entryKey = `${type}:${appName}`
+    if (lastEntryKey.current !== entryKey) {
+      lastEntryKey.current = entryKey
+      userTookOverFocus.current = false
+    }
+
+    const focusOnGamepadEntry = () => {
+      const active = document.activeElement as HTMLElement | null
+      const gamepadActive = document.body.classList.contains('gamepad-active')
+      const bodyFocused =
+        !active ||
+        active === document.body ||
+        active === document.documentElement ||
+        active.id === 'app'
+      const start = beginSettingsGamepadFocus({
+        gamepadActive,
+        gamepadConnected: isGamepadConnected(),
+        bodyFocused,
+        userTookOver: userTookOverFocus.current,
+        clearTakeOver: () => {
+          userTookOverFocus.current = false
+        },
+        isTakenOver: () => userTookOverFocus.current,
+        focusFirst: focusFirstSettingsControl,
+        getActiveElement: () => document.activeElement as HTMLElement | null,
+        isGamepadActive: () =>
+          document.body.classList.contains('gamepad-active'),
+        beforeRetry: () => {
+          cancelFocus?.()
+          document.body.classList.add('gamepad-active')
+        }
+      })
+      if (!start) return
+      cancelFocus = start
+    }
+
+    const markTakeover = (source: 'pointer' | 'keyboard') => {
+      if (
+        isSettingsFocusTakeover(
+          source,
+          document.body.classList.contains('gamepad-active')
+        )
+      ) {
+        userTookOverFocus.current = true
+      }
+    }
+
+    const markPointerTakeover = () => markTakeover('pointer')
+    const markKeyboardTakeover = () => markTakeover('keyboard')
+
+    focusOnGamepadEntry()
+    // A controller connected after this screen loaded still gets the same
+    // behaviour, as long as the user has not focused something else.
+    window.addEventListener('gamepadconnected', focusOnGamepadEntry)
+    window.addEventListener('pointerdown', markPointerTakeover, true)
+    window.addEventListener('keydown', markKeyboardTakeover, true)
+
+    return () => {
+      cancelFocus?.()
+      window.removeEventListener('gamepadconnected', focusOnGamepadEntry)
+      window.removeEventListener('pointerdown', markPointerTakeover, true)
+      window.removeEventListener('keydown', markKeyboardTakeover, true)
+    }
+  }, [type, appName, currentConfig])
 
   // Load Heroic's or game's config, only if not loaded already
   useEffect(() => {
@@ -337,7 +464,7 @@ function Settings() {
     >
       <SettingsContext.Provider value={contextValues}>
         <div className={`Settings ${type}`}>
-          <div role="list" className="settingsWrapper">
+          <div role="list" className="settingsWrapper" ref={settingsWrapperRef}>
             <PageHeader
               backTo="/library"
               backLabel={t('button.backToLibrary', 'Back to library')}
@@ -359,6 +486,7 @@ function Settings() {
                       className="settingsNav settingsNav--tabs"
                       idPrefix="settings-nav"
                       activation="manual"
+                      gamepadNavigation
                     />
                     {settingsSearchRow}
                   </>
@@ -370,10 +498,23 @@ function Settings() {
                   />
                 )}
               </div>
-              <div className="settingsPane">
+              <div
+                className="settingsPane"
+                id={isNarrow ? `settings-navpanel-${type}` : undefined}
+                role={isNarrow ? 'tabpanel' : undefined}
+                aria-labelledby={isNarrow ? `settings-nav-${type}` : undefined}
+              >
                 {!isNarrow && settingsSearchRow}
                 {isGeneralSettings && <GeneralSettings />}
-                {isGamesSettings && <GamesSettings />}
+                {isGamesSettings && (
+                  <GamesSettings
+                    initialTab={
+                      searchTarget?.tab === 'games_settings'
+                        ? searchTarget.panel
+                        : undefined
+                    }
+                  />
+                )}
                 {isGamepadSettings && <GamepadSettings />}
                 {isRunnersSettings && <RunnersSettings />}
                 {isSyncSettings && <SyncSaves />}

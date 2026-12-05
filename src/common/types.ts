@@ -20,7 +20,11 @@ import {
   ZoomInstalledInfo,
   ZoomInstallInfo
 } from './types/zoom'
-import { SteamInstallInfo, SteamLinuxRuntimeChoice } from './types/steam'
+import {
+  SteamDrmInfo,
+  SteamInstallInfo,
+  SteamLinuxRuntimeChoice
+} from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
@@ -214,6 +218,7 @@ export interface ExtraInfo {
   score?: string
   platforms?: InstallPlatform[]
   screenshots?: GameScreenshot[]
+  steamDrm?: SteamDrmInfo
 }
 
 export interface GameScreenshot {
@@ -281,6 +286,14 @@ export interface GameInfo {
   dlcList?: GameMetadataInner[]
   customUserAgent?: string
   launchFullScreen?: boolean
+  /** Id of the Add Game preset this entry was created from, if any. */
+  presetId?: string
+  /** Launcher preset this game was discovered from. */
+  sourcePresetId?: string
+  /** Store-specific id (e.g. Ubisoft game id) for scanned games. */
+  storeGameId?: string
+  /** Protocol URL used to launch a game through its store client. */
+  launchUrl?: string
   overrides?: {
     title?: string
     art_cover?: string
@@ -707,6 +720,8 @@ export type RemappableGamepadAction =
   | 'rightClick'
   | 'prevPage'
   | 'nextPage'
+  | 'prevTab'
+  | 'nextTab'
   | 'enter'
   | 'guide'
 
@@ -751,6 +766,8 @@ interface GamepadActionArgsWithoutMetadata {
     | 'rightStickDown'
     | 'rightStickLeft'
     | 'rightStickRight'
+    | 'prevTab'
+    | 'nextTab'
     | 'mainAction'
     | 'back'
     | 'altAction'
@@ -849,6 +866,21 @@ export interface MoveGameArgs {
   appName: string
   path: string
   runner: Runner
+  /** Steam only: close a running Steam for the move and start it again after. */
+  restartSteam?: boolean
+  /** Steam only: which copy to keep when the destination has one too. */
+  unify?: MoveUnify
+}
+
+/** `destination`: delete the copy being moved. `source`: replace the other one. */
+export type MoveUnify = 'destination' | 'source'
+
+/** Steam move result for the frontend. */
+export interface MoveGameOutcome {
+  /** Already installed at the destination. */
+  duplicate?: boolean
+  /** Notes from a finished move. */
+  warnings?: string[]
 }
 
 export interface DiskSpaceData {

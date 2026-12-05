@@ -47,7 +47,9 @@
         "stopInstall": {
             "keepInstalling": "Tęsti įdiegimo procesą",
             "message": "Ar Jūs norite LAIKYTI atsisiųstus failus?",
-            "title": "Stabdyti įdiegimą"
+            "title": "Stabdyti įdiegimą",
+            "removeFromQueue": "Pašalinti iš eilės",
+            "titleQueued": "Pašalinti iš eilės"
         },
         "wineprefix": "Pasirinkti „Wine“ prielinksnio/priešdėlio aplanką",
         "select-install-path": "Pasirinkite „Steam“ įdiegties kelią",
@@ -106,8 +108,14 @@
         "back": "Atgal",
         "next": "Sekantis",
         "skip-installer": {
-            "title": "Praleisti"
-        }
+            "title": "Praleisti",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Nepalaikoma/-s",
     "game": {
@@ -142,7 +150,10 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Apie"
+        "about": "Apie",
+        "detailsSection": "Išsamumas",
+        "heroicLogoAlt": "„Heroic“ žaidimų paleidiklis/-ė",
+        "installation": "Stabdyti įdiegimą"
     },
     "gamecard": {
         "repairing": "Taisoma/-s",
@@ -172,7 +183,13 @@
         "flatpak-path-not-writtable": "Klaida: „Smėlio dėžės“ prieiga nebuvo suteikta šiam keliui, duomenų praradimas įvyks.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "„DLC“",
+            "installation": "Stabdyti įdiegimą",
+            "wine": "„Wine“"
+        }
     },
     "label": {
         "launching": "Paleidžiama",
@@ -249,7 +266,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Nėra pasiekiamų „DLC“"
     },
     "howLongToBeat": "Laikas įveikti",
     "sideload": {
@@ -261,7 +279,12 @@
             "title": "Žaidimo/Programos antraštė/pavadinimas",
             "useragent": "Pasirinktinis naudotojo/vartotojo agentas",
             "cover-hint": "Viršelio/„Hero“ menas (spustelėkite ant atvaizdo, kad jį ieškotumėte „SteamGridDB“)",
-            "image-hint": "Kvadratinis menas (spustelėkite ant atvaizdo, kad jį ieškotumėte „SteamGridDB“)"
+            "image-hint": "Kvadratinis menas (spustelėkite ant atvaizdo, kad jį ieškotumėte „SteamGridDB“)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "field": {
             "title": "Antraštė/Pavadinimas"
@@ -277,13 +300,26 @@
             "title": "Svarbu! Ar Jūs pridedate žaidimą iš „Epic“/„GOG“/„Amazon“? Spauskite/Spustelėkite čia!"
         },
         "images": {
-            "summary": "Atvaizdai"
+            "summary": "Atvaizdai",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Patikrinti palaikymą",
             "finish": "Užbaigti",
             "images": "Atvaizdai",
-            "install": "Stabdyti įdiegimą"
+            "install": "Stabdyti įdiegimą",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -319,7 +355,9 @@
         "gog-goodie": "Šis žaidimas neatrodo įdiegiamas. Patikrinkite/Peržiūrėkite atsisiunčiama turinį – https://gog.com/account",
         "this-game-uses-third-party": "Šis žaidimas naudoja trečios šalies paleidiklį, o jis nėra palaikomas (kol kas)",
         "redist": "Įdiegiami įterptiniai taikomieji komponentai („{{redist}}“)",
-        "importing": "Importuoti"
+        "importing": "Importuoti",
+        "unavailable": "Nėra pasiekiamų „DLC“",
+        "moving-short": "Perkeliama"
     },
     "not_logged_in": {
         "login": "Prisijungti",
@@ -415,5 +453,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Atšaukti"
     }
 }

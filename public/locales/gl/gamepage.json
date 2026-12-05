@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "Continuar coa instalación",
             "message": "Desexa MANTER os ficheiros descargados?",
-            "title": "Deter a instalación"
+            "title": "Deter a instalación",
+            "removeFromQueue": "Eliminar da cola",
+            "titleQueued": "Eliminar da cola"
         },
         "uninstall": {
             "checkbox": "Eliminar prefixo: {{prefix}}{{newLine}}Nota: Esta acción non se pode reverter e tamén eliminará os arquivos de gardado sen copia de seguridade.",
@@ -106,8 +108,14 @@
         "back": "Volver",
         "next": "Seguinte",
         "skip-installer": {
-            "title": "Saltar"
-        }
+            "title": "Saltar",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Non compatible",
     "disabled": "Deshabilitar",
@@ -148,7 +156,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Sobre"
+        "about": "Sobre",
+        "detailsSection": "Detalles",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Deter a instalación"
     },
     "gamecard": {
         "moving": "Movendo",
@@ -192,7 +204,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Ningún DLC dispoñible"
     },
     "install": {
         "disk-space-left": "Espazo dispoñible",
@@ -213,7 +226,13 @@
         "flatpak-path-not-writtable": "Erro: Non foi concedido o acceso ao Sandbox nesta ruta, perderanse os datos.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "Deter a instalación",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -296,7 +315,12 @@
             "fullscreen": "Iniciar a pantalla completa (F11 para saír)",
             "useragent": "Axente de usuario personalizado",
             "cover-hint": "Portada/Hero Art (faga clic na imaxe para buscar en SteamGridDB)",
-            "image-hint": "Arte Cadrada (faga clic na imaxe para buscar en SteamGridDB)"
+            "image-hint": "Arte Cadrada (faga clic na imaxe para buscar en SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Inserta a URL dunha imaxe ou selecciona unha do teu ordenador",
@@ -309,13 +333,26 @@
             "title": "Importante! Estás engadindo un xogo de Epic/GOG/Amazon? Fai clic aquí!"
         },
         "images": {
-            "summary": "Abrir cartafol de gardados"
+            "summary": "Abrir cartafol de gardados",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Verificar compatibilidade",
             "finish": "Rematar",
             "images": "Abrir cartafol de gardados",
-            "install": "Deter a instalación"
+            "install": "Deter a instalación",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -352,7 +389,10 @@
         "gog-goodie": "Este xogo non parece ser instalable. Consulta o contido descargable en https://gog.com/account",
         "importing": "Importando",
         "redist": "Instalando redistribuíbles ({{redist}})",
-        "winetricks": "Aplicando as correccións de Winetricks"
+        "winetricks": "Aplicando as correccións de Winetricks",
+        "removed": "Eliminar",
+        "unavailable": "Ningún DLC dispoñible",
+        "moving-short": "Movendo"
     },
     "submenu": {
         "addShortcut": "Engadir acceso directo",
@@ -443,5 +483,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Cancelar"
     }
 }

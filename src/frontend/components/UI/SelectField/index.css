@@ -128,6 +128,14 @@
   cursor: not-allowed;
 }
 
+/* MUI's disabled text is unreadable */
+.selectFieldWrapper .MuiOutlinedInput-root.Mui-disabled,
+.selectFieldWrapper .MuiSelect-select.Mui-disabled {
+  color: var(--text-secondary);
+  -webkit-text-fill-color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
 .selectFieldWrapper.small select {
   width: clamp(150px, 10rem, 372px);
 }

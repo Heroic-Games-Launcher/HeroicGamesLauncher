@@ -35,31 +35,31 @@
     },
     "steam": {
         "notice": {
-            "text": "",
-            "title": "",
-            "agree": ""
+            "text": "Steami klient peab olema paigaldatud, et seda funktsiooni kasutada.\n\nSteami tugi on uus, nii et mõned mängud ei pruugi käivituda, sealhulgas Valve'i poolt arendatud mängud, näiteks Half-Life 2.\n\nOnline-mängude puhul võib olla vajalik Steami taustal töötamine, ning sohivastaste meetmetega mängud ilmselt ei tööta.\n\nPalun andke probleemidest teada Discordis või GitHubis.",
+            "title": "Tähelepanu",
+            "agree": "Nõustun"
         },
         "qr": {
-            "denied": "",
-            "scanned": "",
-            "offline": "",
-            "expired": "",
-            "caption": "",
-            "title": "",
-            "error": ""
+            "denied": "Sisselogimisest keelduti Steam Mobile äpis.",
+            "scanned": "Skaneeritud — kinnitage sisselogimine oma Steam Mobile äpis.",
+            "offline": "Ei saanud Steamiga ühendust. Kontrollige oma netiühendust.",
+            "expired": "QR-kood aegus enne kinnitamist. Palun proovige uuesti.",
+            "caption": "Kasutage Steam Mobile äppi, et QR-koodiga sisse logida",
+            "title": "Või logige QR-koodiga sisse",
+            "error": "QR-koodiga sisselogimine ebaõnnestus. Palun proovige uuesti."
         },
-        "error": "",
-        "username": "",
+        "error": "Sisselogimine ebaõnnestus. Kontrollige oma andmeid ja Steam Guard koodi.",
+        "username": "Kasutajanimi",
         "guard": {
-            "email": "",
-            "device": "",
-            "placeholder": "",
-            "deviceConfirmation": ""
+            "email": "Sisestage kood, mis saadeti teie e-mailile",
+            "device": "Sisestage oma Steam Guard kood",
+            "placeholder": "Steam Guard kood",
+            "deviceConfirmation": "Kinnitage see sisselogimine oma Steam Mobile äpist."
         },
-        "submitCode": "",
-        "accountName": "",
-        "signingIn": "",
-        "password": "",
-        "welcome": ""
+        "submitCode": "Kinnita kood",
+        "accountName": "Logige sisse konto nimega",
+        "signingIn": "Sisselogimine…",
+        "password": "Parool",
+        "welcome": "Logi sisse Steami"
     }
 }

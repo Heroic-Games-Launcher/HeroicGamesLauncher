@@ -323,10 +323,12 @@ async function downloadAurelia() {
     {
       x64: {
         linux: 'aurelia_linux_x86_64',
+        darwin: 'aurelia_macos_x86_64',
         win32: 'aurelia_windows_x86_64.exe'
       },
       arm64: {
         linux: 'aurelia_linux_arm64',
+        darwin: 'aurelia_macos_arm64',
         win32: 'aurelia_windows_arm64.exe'
       }
     }

@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "നടീല് തുടര്ന്നുകൊള്ളൂ",
             "message": "ഇറക്കിയെടുത്ത രേഖകള് സുക്ഷിക്കണോ?",
-            "title": "നടീല് നിര്ത്തൂ"
+            "title": "നടീല് നിര്ത്തൂ",
+            "removeFromQueue": "Remove from Queue",
+            "titleQueued": "Remove from Queue"
         },
         "uninstall": {
             "checkbox": "Remove prefix: {{prefix}}{{newLine}}Note: This can't be undone and will also remove not backed up save files.",
@@ -102,7 +104,17 @@
         "unfavourite": "Remove From Favourites",
         "backToLibrary": "",
         "steamStore": "",
-        "back": "പുറകോട്ട്"
+        "back": "പുറകോട്ട്",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "പ്രവര്ത്തനരഹിതം",
@@ -143,7 +155,10 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "ഇതിനെക്കിറിച്ച്"
+        "about": "ഇതിനെക്കിറിച്ച്",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "നടീല് നിര്ത്തൂ"
     },
     "gamecard": {
         "moving": "മാറ്റുന്നു",
@@ -208,7 +223,12 @@
         "flatpak-path-not-writtable": "",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "നടീല് നിര്ത്തൂ"
+        }
     },
     "label": {
         "game": {
@@ -270,7 +290,12 @@
             "useragent": "",
             "fullscreen": "",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Paste an Image URL here",
@@ -283,12 +308,26 @@
             "title": ""
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "പറ്റുമോന്നു നോക്കൂ",
             "finish": "Finish",
-            "install": "നടീല് നിര്ത്തൂ"
+            "install": "നടീല് നിര്ത്തൂ",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -416,5 +455,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Cancel"
     }
 }

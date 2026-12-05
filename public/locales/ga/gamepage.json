@@ -32,7 +32,11 @@
         "about": "Maidir",
         "hoursPlayedShort": "{{hours}} uair an chloig",
         "overview": "Forléargas",
-        "tabs": "Eolas faoin gcluiche"
+        "tabs": "Eolas faoin gcluiche",
+        "dlcs": "Ábhar In-íoslódáilte",
+        "detailsSection": "Sonraí",
+        "heroicLogoAlt": "Tosaitheoir Cluichí Heroic",
+        "installation": "Suiteáil"
     },
     "box": {
         "change": {
@@ -77,8 +81,12 @@
         },
         "stopInstall": {
             "keepInstalling": "Lean ort ag Suiteáil",
-            "message": "Ar mhaith leat comhaid íoslódáilte a COIMÉAD?",
-            "title": "Stop a Shuiteáil"
+            "message": "Coinnigh na comhaid atá íoslódáilte go dtí seo chun leanúint ar aghaidh níos déanaí, nó scrios iad chun spás a shaoradh ar an diosca.",
+            "title": "Stop an tsuiteáil?",
+            "stopDeleteFiles": "Stad agus scrios comhaid",
+            "stopKeepFiles": "Stad agus coinnigh comhaid",
+            "removeFromQueue": "Bain den Scuaine",
+            "titleQueued": "Bain den Scuaine"
         },
         "update": {
             "message": "Tá nuashonrú ar an gcluiche seo, an bhfuil tú ag iarraidh an nuashonrú a chur i bhfeidhm anois?",
@@ -203,7 +211,8 @@
             "enabled": "Cumasaithe — cliceáil chun díchumasú",
             "notBought": "Gan úinéir",
             "disabled": "Díchumasaithe — cliceáil chun a chumasú"
-        }
+        },
+        "scoreNotAvailable": "Níl ar fáil"
     },
     "install": {
         "anticheat-warning": {
@@ -224,7 +233,13 @@
         "wineversion": "Leagan Wine",
         "free": "saor in aisce",
         "steam-no-libraries": "Níor aimsíodh aon fhillteáin leabharlainne Steam — cuir tiomántán leis i Steam ar dtús.",
-        "steam-path": "Conair Suiteála (leabharlann Steam)"
+        "steam-path": "Conair Suiteála (leabharlann Steam)",
+        "linux-arm-native-warning": "Tá cluichí dúchasacha Linux tógtha le haghaidh x86_64 agus teastaíonn aithriseoir, ar nós FEX, uathu chun rith ar ARM. Moltar an leagan Windows a shuiteáil.",
+        "tabs": {
+            "dlcs": "Ábhar In-íoslódáilte",
+            "installation": "Suiteáil",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -283,7 +298,12 @@
             "collapsible": "Comhtháthú REDmod",
             "enable": "Cumasaigh mods"
         },
-        "versionCollapsable": "Leagan Cluiche"
+        "versionCollapsable": "Leagan Cluiche",
+        "steam": {
+            "noInfo": "Níorbh fhéidir le Aurelia teangacha an chluiche seo a liostú. Deimhnigh go bhfuil tú logáilte isteach i Steam.",
+            "noLanguages": "Teastaíonn Aurelia níos nuaí chun teanga cluiche Steam a athrú.",
+            "oneLanguage": "Níl an cluiche seo ar fáil ach i dteanga amháin."
+        }
     },
     "not_logged_in": {
         "amazon": "Níl tú logáilte isteach le cuntas Amazon i Heroic. Ná húsáid leathanach an tsiopa chun logáil isteach, cliceáil an cnaipe seo a leanas ina ionad:",
@@ -317,7 +337,7 @@
             "title": "Teideal"
         },
         "import-hint": {
-            "title": "Tábhachtach! An bhfuil cluiche ó Epic/GOG/Amazon á chur leis agat? Cliceáil anseo!",
+            "title": "Tábhachtach! An bhfuil cluiche ó Epic/GOG/Amazon á chur agat?",
             "content": "NÁ húsáid an ghné seo chuige sin.<br />Ina áit sin, <3>logáil isteach</3> sa siopa, cuardaigh an cluiche i do leabharlann, oscail an dialóg suiteála, agus cliceáil an cnaipe &quot;Iompórtáil Cluiche&quot;"
         },
         "info": {
@@ -397,7 +417,11 @@
         "totalDownloaded": "Iomlán Íoslódáilte",
         "uninstalling": "Ag Díshuiteáil",
         "updating": "Nuashonrú Cluiche",
-        "winetricks": "Ag cur socruithe Winetricks i bhfeidhm"
+        "winetricks": "Ag cur socruithe Winetricks i bhfeidhm",
+        "removed": "Bain",
+        "unavailable": "Níl ar fáil",
+        "moving-preparing": "Ag ullmhú…",
+        "moving-short": "Ag Bogadh"
     },
     "submenu": {
         "addShortcut": "Cuir aicearra leis",
@@ -445,6 +469,9 @@
     "itchio": {
         "import": {
             "warning": "Déantar fillteáin a shuiteáiltear tríd an aip itch.io a iompórtáil go hiomlán, nuashonruithe san áireamh. I gcás aon fhillteáin eile, ní féidir le Heroic seiceáil an bhfuil nuashonruithe ar fáil, agus ní scriosfar comhaid an chluiche má dhéantar an clár a dhíshuiteáil."
+        },
+        "status": {
+            "unowned": "Gan úinéir"
         }
     },
     "steam": {
@@ -460,5 +487,10 @@
             "message": "D’fhéadfadh sé nach n-oibreoidh gnéithe ar líne.",
             "title": "Níl cuntas Steam logáilte isteach i Heroic"
         }
+    },
+    "store_status_warning": {
+        "agree": "Aontaím",
+        "cancel": "Cealaigh",
+        "title": "Aird"
     }
 }

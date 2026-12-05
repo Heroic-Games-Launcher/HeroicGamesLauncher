@@ -1,6 +1,6 @@
-import { useMemo } from 'react'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { useTranslation } from 'react-i18next'
+import { useAwaited } from '../../../hooks/useAwaited'
 
 interface GameChangeLogProps {
   title: string
@@ -14,8 +14,9 @@ export default function GameChangeLog({
   backdropClick
 }: GameChangeLogProps) {
   const { t } = useTranslation('gamepage')
-  // Backend already sanitized the changelog
-  const changeLogHtml = useMemo(() => ({ __html: changelog }), [changelog])
+  const sanitizedChangelog = useAwaited(window.api.sanitizeHtml, changelog)
+
+  if (!sanitizedChangelog) return <></>
 
   return (
     <Modal showCloseButton onClose={backdropClick}>
@@ -26,7 +27,7 @@ export default function GameChangeLog({
       </ModalHeader>
       <ModalContent className="changelogModalContent">
         <div
-          dangerouslySetInnerHTML={changeLogHtml}
+          dangerouslySetInnerHTML={{ __html: sanitizedChangelog }}
           className={'gameChangeLog'}
         />
       </ModalContent>

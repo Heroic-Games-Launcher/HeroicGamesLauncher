@@ -147,7 +147,7 @@ const preview: Preview = {
       storySort: {
         order: [
           'Foundations',
-          ['Colors', 'Typography', 'Spacing', 'Radius'],
+          ['Colors', 'Typography', 'Spacing', 'Radius', 'App icon'],
           'Atoms',
           'Forms',
           'Feedback',

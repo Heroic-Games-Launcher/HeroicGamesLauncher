@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "インストールを続ける",
             "message": "ダウンロードしたファイルを保持しますか?",
-            "title": "インストールを中止"
+            "title": "インストールを中止",
+            "removeFromQueue": "キューから削除",
+            "titleQueued": "キューから削除"
         },
         "uninstall": {
             "checkbox": "プレフィックスを削除: {{prefix}}{{newLine}}注意: これは元に戻すことができず、バックアップされていない保存ファイルも削除されます。",
@@ -105,8 +107,14 @@
         "back": "戻る",
         "next": "進む",
         "skip-installer": {
-            "title": "スキップ"
-        }
+            "title": "スキップ",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "非対応",
     "disabled": "無効",
@@ -147,7 +155,11 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Heroicについて"
+        "about": "Heroicについて",
+        "detailsSection": "詳細",
+        "heroicLogoAlt": "Heroicゲームランチャー",
+        "info": "Info",
+        "installation": "インストールを中止"
     },
     "gamecard": {
         "moving": "移動中",
@@ -191,7 +203,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "DLCはありません"
     },
     "install": {
         "disk-space-left": "空き領域",
@@ -214,7 +227,13 @@
         "flatpak-path-not-writtable": "エラー：このパスにサンドボックスへのアクセスが許可されていないため、データの損失が発生します。",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC一覧",
+            "installation": "インストールを中止",
+            "wine": "Wine"
+        }
     },
     "label": {
         "game": {
@@ -277,7 +296,12 @@
             "useragent": "カスタムユーザーエージェント",
             "fullscreen": "フルスクリーンで起動（F11で終了）",
             "cover-hint": "カバー／ヒーローアート (画像をクリックすると SteamGridDB で検索できます)",
-            "image-hint": "正方形アート (画像をクリックすると SteamGridDB で検索できます)"
+            "image-hint": "正方形アート (画像をクリックすると SteamGridDB で検索できます)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "画像のURLを貼り付けるか、お使いのコンピュータから画像を選択してください",
@@ -290,13 +314,26 @@
             "title": "重要! Epic/GOG/Amazonからゲームを追加しますか? ここをクリックしてください!"
         },
         "images": {
-            "summary": "画像"
+            "summary": "画像",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "互換性を確認",
             "finish": "終了",
             "images": "画像",
-            "install": "インストールを中止"
+            "install": "インストールを中止",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -334,7 +371,9 @@
         "prerequisites": "前提条件のインストール",
         "winetricks": "Winetricksの修正を適用する",
         "redist": "再頒布可能ファイルのインストール ({{redist}})",
-        "importing": "インポート中"
+        "importing": "インポート中",
+        "removed": "削除",
+        "unavailable": "DLCはありません"
     },
     "submenu": {
         "addShortcut": "ショートカットを追加",
@@ -425,5 +464,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "キャンセル"
     }
 }

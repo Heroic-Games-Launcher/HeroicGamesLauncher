@@ -21,7 +21,7 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     notAvailable?: boolean,
     statusContext?: string
   ): React.ReactNode {
-    const { eta, bytes, percent, file } = progress
+    const { eta, bytes, percent } = progress
 
     if (runner === 'gog' && is.notInstallable) {
       return t(
@@ -56,15 +56,18 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     }
 
     if (is.moving) {
-      if (file && percent !== undefined) {
-        return t(
-          'status.moving-files',
-          `Moving file '{{file}}': {{percent}}%`,
-          { file, percent: percent.toFixed(0) }
-        )
+      // Same shape as an install: amount done and time left, next to the bar.
+      if (percent !== undefined && bytes) {
+        return `${t('status.moving-short', 'Moving')} ${bytes}${
+          eta ? ` \u00b7 ETA ${eta}` : ''
+        }`
       }
 
-      return `${t('status.moving', 'Moving Installation, please wait')} ...`
+      // Steam: sizing the install and closing Steam come before the copy.
+      // Other stores report no progress, so they keep the long-running text.
+      return runner === 'steam'
+        ? `${t('status.moving-preparing', 'Preparing')} ...`
+        : `${t('status.moving', 'Moving Installation, please wait')} ...`
     }
 
     const currentProgress =
@@ -112,7 +115,13 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     is.notAvailable,
     statusContext
   )
-  const showProgress = is.installing || is.updating
+  const moveHasProgress = progress.percent !== undefined && !!progress.bytes
+  // A Steam move shows the animated "preparing" bar until the copy reports.
+  const preparingMove = is.moving && runner === 'steam' && !moveHasProgress
+  const showProgress =
+    is.installing ||
+    is.updating ||
+    (is.moving && (moveHasProgress || preparingMove))
 
   if (!label && !showProgress) {
     return null
@@ -122,12 +131,16 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     <div className="gameStatus">
       {showProgress && (
         <ProgressBar
-          tone="success"
+          tone={preparingMove ? 'warning' : 'success'}
           size="md"
           showValue
           className="installProgress"
-          value={getProgress(progress)}
-          label={t('status.installing', 'Installing')}
+          value={preparingMove ? undefined : getProgress(progress)}
+          label={
+            is.moving
+              ? t('status.moving-short', 'Moving')
+              : t('status.installing', 'Installing')
+          }
         />
       )}
       <p

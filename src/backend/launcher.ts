@@ -1172,8 +1172,10 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
 
       // Disable Winemenubuilder to not mess with file associations
       const wmbDisableString = 'winemenubuilder.exe=d'
-      // If the user already set WINEDLLOVERRIDES, append to the end
-      const dllOverridesVar = gameSettings.enviromentOptions.find(
+      // If the user already set WINEDLLOVERRIDES, append to the end. A partial
+      // config (a preset that was just created, for example) may not carry the
+      // list at all, and that used to crash before the prefix existed.
+      const dllOverridesVar = (gameSettings.enviromentOptions ?? []).find(
         ({ key }) => key.toLowerCase() === 'winedlloverrides'
       )
       if (dllOverridesVar) {
@@ -1327,21 +1329,12 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     }
     // add back default wine/dxvk debug logging
     if (gameSettings?.verboseLogs) {
-      if (
-        !gameSettings?.enviromentOptions.find((env) => env.key === 'WINEDEBUG')
-      )
+      const envOptions = gameSettings.enviromentOptions ?? []
+      if (!envOptions.find((env) => env.key === 'WINEDEBUG'))
         ret.WINEDEBUG = '+fixme'
-      if (
-        !gameSettings?.enviromentOptions.find(
-          (env) => env.key === 'DXVK_LOG_LEVEL'
-        )
-      )
+      if (!envOptions.find((env) => env.key === 'DXVK_LOG_LEVEL'))
         ret.DXVK_LOG_LEVEL = 'info'
-      if (
-        !gameSettings?.enviromentOptions.find(
-          (env) => env.key === 'VKD3D_DEBUG'
-        )
-      )
+      if (!envOptions.find((env) => env.key === 'VKD3D_DEBUG'))
         ret.VKD3D_DEBUG = 'fixme'
     }
   }
@@ -1600,6 +1593,12 @@ async function runWineCommand({
     ...setupEnvVars(settings, gameInstallPath),
     ...setupWineEnvVars(settings, installFolderName),
     PROTON_VERB: protonVerb
+  }
+
+  // UMU uses GAMEID to pick Proton fixes and store metadata. Sideloaded apps
+  // (and installers) have no store-provided id, so allow overriding it.
+  if (settings.umuGameId?.trim()) {
+    env_vars.GAMEID = settings.umuGameId.trim()
   }
 
   if (ignoreLogging) {

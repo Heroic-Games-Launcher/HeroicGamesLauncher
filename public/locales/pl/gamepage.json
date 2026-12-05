@@ -30,8 +30,13 @@
         },
         "stopInstall": {
             "keepInstalling": "Kontynuuj instalację",
-            "message": "Czy chcesz ZACHOWAĆ pobrane pliki?",
-            "title": "Zatrzymaj instalację"
+            "message": "Zachowaj pobrane do tej pory pliki, aby wznowić proces później, lub je usuń, aby zwolnić miejsce na dysku.",
+            "title": "Zatrzymać instalację?",
+            "stopDeleteFiles": "Zatrzymaj i usuń pliki",
+            "stopKeepFiles": "Zatrzymaj i zachowaj pliki",
+            "removeFromQueue": "Usuń z kolejki",
+            "titleQueued": "Usuń z kolejki",
+            "messageQueued": "Zawartość jeszcze nie została pobrana, zatem usunięcie tej pozycji z kolejki nie usunie żadnych danych."
         },
         "uninstall": {
             "checkbox": "Usuń prefiks: {{prefix}}{{newLine}}Uwaga: Ta operacja nie może zostać cofnięta, zostaną usunięte również zapisy gry.",
@@ -154,7 +159,19 @@
         "about": "O grze",
         "hoursPlayedShort": "{{hours}} godz.",
         "overview": "Przegląd",
-        "tabs": "Informacje dot. gry"
+        "tabs": "Informacje dot. gry",
+        "detailsSection": "Szczegóły",
+        "heroicLogoAlt": "Logo Heroic Games Launcher",
+        "info": "Informacje",
+        "installation": "Instalacja",
+        "backgroundAlt": "Grafika {{title}}",
+        "coverAlt": "Okładka {{title}}",
+        "logoAlt": "Logo {{title}}",
+        "screenshotAlt": "Zrzut ekranu {{title}} {{index}}",
+        "screenshots": "Zrzuty ekranu",
+        "openStorePage": "Otwórz stronę gry",
+        "showLess": "Pokaż mniej",
+        "showMore": "Pokaż więcej"
     },
     "gamecard": {
         "moving": "Przenoszenie",
@@ -180,7 +197,7 @@
         "version": "Wersja",
         "apple-gaming-wiki": "Ocena AppleGamingWiki",
         "clickToOpen": "Kliknij, aby otworzyć",
-        "game-scores": "Wyniki gier",
+        "game-scores": "Oceny gier",
         "installedInfo": "Zainstalowane informacje",
         "protondb-compatibility-info": "Poziom zgodności Proton",
         "steamdeck-compatibility-info": "Zgodność ze SteamDeck",
@@ -198,7 +215,8 @@
             "disabled": "Wyłączone — kliknij, aby włączyć",
             "enabled": "Aktywne — kliknij, aby wyłączyć",
             "notBought": "Nie posiadasz"
-        }
+        },
+        "scoreNotAvailable": "Niedostępna"
     },
     "install": {
         "disk-space-left": "Dostępne miejsce",
@@ -221,7 +239,18 @@
         "flatpak-path-not-writtable": "Błąd: Brak dostępu do tej ścieżki, spowoduje to utratę danych.",
         "free": "darmowe",
         "steam-no-libraries": "Nie znaleziono folderów biblioteki Steama — najpierw dodaj dysk na Steamie.",
-        "steam-path": "Ścieżka instalacji (biblioteka Steam)"
+        "steam-path": "Ścieżka instalacji (biblioteka Steam)",
+        "linux-arm-native-warning": "Gry w wersji natywnej na Linuksa są budowane dla architektury x86_64. Aby je uruchomić na układach ARM, konieczny jest emulator (np. FEX). Zalecamy instalację wersji pod Windowsa.",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Instalacja",
+            "wine": "Wine",
+            "ariaLabel": "Sekcje instalacji",
+            "components": "Komponenty"
+        },
+        "components": {
+            "required": "Wymagane"
+        }
     },
     "label": {
         "game": {
@@ -380,7 +409,10 @@
         "prerequisites": "Status instalacji wstępnych wymagań",
         "winetricks": "Zastosowywanie poprawek Winetricks",
         "redist": "Instalowanie pakietów redystrybucyjnych ({{redist}})",
-        "importing": "Importowanie"
+        "importing": "Importowanie",
+        "removed": "Usunięta",
+        "unavailable": "Niedostępna",
+        "delisted": "Wycofana"
     },
     "submenu": {
         "addShortcut": "Dodaj skrót",
@@ -417,7 +449,12 @@
             "collapsible": "Integracja REDmod",
             "enable": "Włącz mody"
         },
-        "versionCollapsable": "Wersja gry"
+        "versionCollapsable": "Wersja gry",
+        "steam": {
+            "noInfo": "Aurelia nie mogła przedstawić listy języków dla tej gry. Sprawdź, czy jesteś zalogowany do Steam.",
+            "noLanguages": "Zmiana języka gry na Steam wymaga nowszej wersji Aurelia.",
+            "oneLanguage": "Ta gra jest dostępna tylko w jednym języku."
+        }
     },
     "third-party-managed": {
         "header": "Ta gra jest zarządzana poprzez zewnętrzną aplikację",
@@ -456,6 +493,26 @@
     "itchio": {
         "import": {
             "warning": "Foldery instalowane przez aplikację itch.io są importowane w całości (włącznie z aktualizacjami). W innych przypadkach Heroic nie może sprawdzać dostępności aktualizacji i odinstalowanie nie spowoduje usunięcia plików gry."
+        },
+        "catalog": {
+            "added": {
+                "message": "Gra została dodana do Twojej kolekcji \"heroic\" na itch.io.",
+                "title": "Dodano do Twojego katalogu"
+            },
+            "failed": {
+                "title": "Nie udało się dodać do Twojego katalogu"
+            }
+        },
+        "locked": {
+            "add": "Dodaj do katalogu",
+            "message": "Heroic nie może zainstalować tej gry, ponieważ jej nie posiadasz i nie jest ona darmowa na itch.io. Aby zachować ją w tej bibliotece, możesz ją dodać do swojego katalogu na itch.io.",
+            "open": "Otwórz na itch.io",
+            "title": "Niedostępna w Heroic"
+        },
+        "status": {
+            "bundle": "Zestaw",
+            "free": "Darmowa",
+            "unowned": "Nie posiadasz"
         }
     },
     "steam": {
@@ -471,5 +528,12 @@
             "message": "Funkcje online mogą nie działać.",
             "title": "Nie zalogowano się kontem Steam do Heroic"
         }
+    },
+    "store_status_warning": {
+        "agree": "Zgadzam się",
+        "cancel": "Anuluj",
+        "title": "Uwaga",
+        "delisted": "Gra {{title}} została wycofana ze Steama.\n\nPowinna ona nadal działać, ale może już nie otrzymywać aktualizacji.",
+        "removed": "Gra {{title}} została usunięta ze Steama.\n\nFunkcje online mogą nie działać, zaś sama gra może się już nie uruchomić."
     }
 }

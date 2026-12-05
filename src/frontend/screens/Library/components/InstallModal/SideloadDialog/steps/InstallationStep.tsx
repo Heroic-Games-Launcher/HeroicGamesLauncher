@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LoaderCircle, MonitorDown, SkipForward } from 'lucide-react'
 import Button from 'frontend/components/UI/Button'
 import { Icon, LogPanel } from 'frontend/components/UI'
 import HorizontalSelector from 'frontend/components/UI/HorizontalSelector'
+import useInstallerLog from '../hooks/useInstallerLog'
 
 type Props = {
   appName: string
@@ -23,28 +23,7 @@ export default function InstallationStep({
   runningSetup
 }: Props) {
   const { t } = useTranslation('gamepage')
-  const [logContent, setLogContent] = useState('')
-  const fetching = useRef(false)
-
-  useEffect(() => {
-    if (!runningSetup) return
-
-    const fetchLog = () => {
-      if (fetching.current) return
-      fetching.current = true
-      window.api
-        .getLogContent({ appName, runner: 'sideload', type: 'install' })
-        .then((content) => setLogContent(content || ''))
-        .catch(() => {})
-        .finally(() => {
-          fetching.current = false
-        })
-    }
-
-    fetchLog()
-    const interval = setInterval(fetchLog, 1000)
-    return () => clearInterval(interval)
-  }, [runningSetup, appName])
+  const logContent = useInstallerLog(appName, runningSetup)
 
   if (runningSetup) {
     return (

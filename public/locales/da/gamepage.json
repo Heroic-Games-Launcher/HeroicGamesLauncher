@@ -19,7 +19,9 @@
         "stopInstall": {
             "keepInstalling": "Fortsæt installationen",
             "message": "Ønsker du at BEHOLDE hentede filer?",
-            "title": "Afbryd installation"
+            "title": "Afbryd installation",
+            "removeFromQueue": "Fjern fra Kø",
+            "titleQueued": "Fjern fra Kø"
         },
         "uninstall": {
             "checkbox": "Fjern præfiks: {{prefix}}{{newLine}}Bemærk: Dette kan ikke fortrydes og vil også fjerne ikke sikkerhedskopierede gemte data.",
@@ -106,8 +108,14 @@
         "back": "Tilbage",
         "next": "Næste",
         "skip-installer": {
-            "title": "Spring over"
-        }
+            "title": "Spring over",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "disabled": "Deaktiveret",
     "dlc": {
@@ -150,7 +158,10 @@
         "overview": "",
         "details": "",
         "hoursPlayedShort": "",
-        "about": ""
+        "about": "",
+        "detailsSection": "Oplysninger",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "installation": "Stop installationen"
     },
     "gamecard": {
         "moving": "Flytter",
@@ -183,7 +194,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Ingen DLC tilgængelig"
     },
     "install": {
         "path": "Vælg Installations Sti",
@@ -204,7 +216,12 @@
         "flatpak-path-not-writtable": "Fejl: Sandboxens tilgang til denne sti er ikke givet. Tab af data vil forkomme.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC'er",
+            "installation": "Stop installationen"
+        }
     },
     "label": {
         "playing": {
@@ -272,7 +289,9 @@
         "goodie": "Kan ikke installeres",
         "winetricks": "Tilføjer Winetricks løsninger",
         "redist": "Installerer Redistributables ({{redist}})",
-        "importing": "Importerer"
+        "importing": "Importerer",
+        "unavailable": "Ingen DLC tilgængelig",
+        "moving-short": "Flytter"
     },
     "submenu": {
         "addShortcut": "Opret genvej",
@@ -291,7 +310,8 @@
         "extraInfo": "Ekstra info",
         "logs": "Logger",
         "categories": "Kategorier",
-        "more": ""
+        "more": "",
+        "options": ""
     },
     "generic": {
         "error": "Ukendt fejl",
@@ -327,7 +347,12 @@
             "fullscreen": "Start Fuld Skærm (F11 for at forlade)",
             "useragent": "Brugerdefineret User Agent",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "image": "Indsæt en billed-URL her, eller vælg en fra din computer",
@@ -340,12 +365,26 @@
             "title": "Vigtigt! Vil du tilfølge et spil fra Epic/GOG/Amazon? Klik her!"
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Check Compatabilitet",
             "finish": "Afslut",
-            "install": "Stop installationen"
+            "install": "Stop installationen",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "setting": {
@@ -423,5 +462,8 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Afbryd"
     }
 }

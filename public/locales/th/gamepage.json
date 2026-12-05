@@ -31,7 +31,9 @@
         "stopInstall": {
             "keepInstalling": "ติดตั้งต่อไป",
             "message": "คุณต้องการที่จะเก็บไฟล์ที่ดาวน์โหลดไว้หรือไม่?",
-            "title": "หยุดการติดตั้ง"
+            "title": "หยุดการติดตั้ง",
+            "removeFromQueue": "ลบออกจากคิว",
+            "titleQueued": "ลบออกจากคิว"
         },
         "uninstall": {
             "cannotUninstallEpic": "เกม Epic ไม่สามารถถอนการติดตั้งได้ ในขณะที่กำลังติดตั้งเกม Epic อื่นอยู่.",
@@ -101,7 +103,18 @@
         "unfavourite": "ลบออกจากรายการโปรด",
         "edit-game": "",
         "backToLibrary": "",
-        "steamStore": ""
+        "steamStore": "",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "back": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "ไม่ได้สนับสนุน",
     "disabled": "ปิดใช้งานแล้ว",
@@ -138,7 +151,9 @@
         "overview": "",
         "details": "",
         "hoursPlayedShort": "",
-        "about": ""
+        "about": "",
+        "detailsSection": "รายละเอียด",
+        "installation": "หยุดการติดตั้ง"
     },
     "gamecard": {
         "moving": "กำลังย้าย",
@@ -234,7 +249,12 @@
             "useragent": "",
             "fullscreen": "",
             "image-hint": "",
-            "cover-hint": ""
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            }
         },
         "placeholder": {
             "url": "",
@@ -250,12 +270,26 @@
             "title": ""
         },
         "images": {
-            "summary": ""
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "ตรวจสอบความเข้ากันได้",
             "finish": "เสร็จสิ้น",
-            "install": "หยุดการติดตั้ง"
+            "install": "หยุดการติดตั้ง",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
         }
     },
     "specs": {
@@ -291,7 +325,8 @@
         "queued": "",
         "gog-goodie": "",
         "goodie": "",
-        "notSupportedGame": ""
+        "notSupportedGame": "",
+        "moving-short": "กำลังย้าย"
     },
     "submenu": {
         "addShortcut": "เพิ่มชอร์ตคัท",
@@ -308,7 +343,8 @@
         "logs": "",
         "enableEosOverlay": "",
         "disableEosOverlay": "",
-        "more": ""
+        "more": "",
+        "options": ""
     },
     "third-party-managed": {
         "header": "",
@@ -349,7 +385,11 @@
         "wineversion": "",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "installation": "หยุดการติดตั้ง"
+        }
     },
     "sdl": {
         "title": ""
