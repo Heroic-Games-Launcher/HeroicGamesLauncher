@@ -7,6 +7,7 @@ import useGlobalState from 'frontend/state/GlobalStateV2'
 import Tooltip from '../Tooltip'
 import { CLOUD_SYNC_ICONS, issueLevel, useCloudSyncStateLabels } from './state'
 import './index.css'
+import { subscribeCloudSyncStatus } from './statusEvents'
 
 interface Props {
   gameInfo: GameInfo
@@ -33,13 +34,9 @@ export default function CloudSyncStatus({ gameInfo, className }: Props) {
     })
 
     // Pick up syncs triggered
-    const removeListener = window.api.handleSteamCloudSyncStatusChanged(
-      (_e, incoming) => {
-        if (!cancelled && incoming.appId === appName) {
-          setStatus(incoming)
-        }
-      }
-    )
+    const removeListener = subscribeCloudSyncStatus(appName, (incoming) => {
+      if (!cancelled) setStatus(incoming)
+    })
     return () => {
       cancelled = true
       removeListener()

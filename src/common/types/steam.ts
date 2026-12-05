@@ -166,6 +166,127 @@ export interface SteamDataFetchFailure {
   authRequired: boolean
 }
 
+/** Sort orders `aurelia workshop browse` accepts. */
+export type SteamWorkshopSort =
+  | 'trend'
+  | 'popular'
+  | 'recent'
+  | 'updated'
+  | 'subscriptions'
+  | 'text'
+
+export interface SteamWorkshopItem {
+  id: string
+  title: string
+  previewUrl?: string
+  previews: string[]
+  description?: string
+  fileSize: number
+  timeCreated?: number
+  timeUpdated: number
+  subscriptions?: number
+  /** Lifetime subscriptions */
+  downloads?: number
+  author?: string
+  authorId?: string
+  favorited?: number
+  /** Votes, 0..10 */
+  rating?: number
+  votes?: number
+  mature: boolean
+  tags: string[]
+  isCollection: boolean
+}
+
+export interface SteamWorkshopMedia {
+  kind: 'image' | 'video'
+  /** Image URL */
+  url?: string
+  youtubeId?: string
+}
+
+export interface SteamWorkshopChange {
+  timestamp: number
+  /** Raw BBCode */
+  description: string
+}
+
+export interface SteamWorkshopComment {
+  id: string
+  authorId: string
+  authorName?: string
+  authorAvatar?: string
+  timestamp: number
+  /** Raw BBCode */
+  text: string
+  upvotes: number
+}
+
+export interface SteamWorkshopCommentPage {
+  comments: SteamWorkshopComment[]
+  total: number
+  canPost: boolean
+}
+
+/** One page of an author's items. */
+export interface SteamWorkshopUserFiles {
+  steamId: string
+  author?: string
+  avatar?: string
+  total: number
+  items: SteamWorkshopItem[]
+}
+
+export interface SteamWorkshopItemPage {
+  item: SteamWorkshopItem
+  appId: string
+  /** Raw BBCode */
+  description: string
+  media: SteamWorkshopMedia[]
+  requiredItems: SteamWorkshopItem[]
+  /** Members, when a collection */
+  collectionItems: SteamWorkshopItem[]
+  requiredApps: { appId: string; name?: string }[]
+  userVote?: 'up' | 'down'
+  favorited: boolean
+  changes: SteamWorkshopChange[]
+  changesTotal: number
+  commentsTotal: number
+}
+
+/** One category group, e.g. "Craft Type". */
+export interface SteamWorkshopTagGroup {
+  // Empty for the unnamed group
+  name: string
+  tags: { name: string; label: string }[]
+}
+
+export interface SteamWorkshopPage {
+  items: SteamWorkshopItem[]
+  total: number
+  nextCursor: string
+}
+
+export interface SteamWorkshopStatusEntry {
+  id: string
+  title: string
+  installed: boolean
+  subscribed: boolean
+  updateAvailable: boolean
+}
+
+export type SteamWorkshopAction =
+  | 'install'
+  | 'uninstall'
+  | 'subscribe'
+  | 'unsubscribe'
+
+export interface SteamWorkshopProgress {
+  appId: string
+  itemId: string
+  percent?: number
+}
+
 /** Steam Linux Runtime for one Steam game. */
 export type SteamLinuxRuntimeChoice =
   | 'auto'

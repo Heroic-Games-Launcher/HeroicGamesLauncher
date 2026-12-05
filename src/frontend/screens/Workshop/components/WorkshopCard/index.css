@@ -1,0 +1,201 @@
+/* Deals card frame, library card controls */
+.workshopCard {
+  cursor: default;
+  --card-action-size: 40px;
+}
+
+.workshopCard__menu {
+  height: 100%;
+}
+
+.workshopCard__coverButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.workshopCard__coverButton:focus-visible {
+  outline: 2px solid var(--navbar-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+/* Workshop previews are mostly square */
+.workshopCard .discountCard__image {
+  aspect-ratio: 1 / 1;
+}
+
+/* Rating and hearts side by side */
+.workshopCard__scores {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  display: flex;
+  gap: var(--space-3xs);
+  pointer-events: none;
+}
+
+.workshopCard__scores .workshopCard__score {
+  position: static;
+}
+
+/* Library card's install reveal */
+.workshopCard__image {
+  filter: grayscale(var(--installing-effect, 0%));
+  transition: filter 0.3s ease;
+}
+
+.workshopCard__status {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  right: 10px;
+  max-width: calc(100% - 64px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.workshopCard__status--pending::after {
+  content: '...' / '';
+  display: inline-block;
+  width: 1.1em;
+  text-align: start;
+  animation: workshopCardEllipsis 1.2s steps(1, end) infinite;
+}
+
+@keyframes workshopCardEllipsis {
+  0% {
+    content: '' / '';
+  }
+  25% {
+    content: '.' / '';
+  }
+  50% {
+    content: '..' / '';
+  }
+  75% {
+    content: '...' / '';
+  }
+}
+
+/* Overlay passes clicks to the cover */
+.workshopCard__icons {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.workshopCard__icons > * {
+  pointer-events: auto;
+}
+
+/* Action buttons keep the theme's look */
+.workshopCard__icons > .GameActionButton {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: var(--radius-sm);
+}
+
+.workshopCard__icons > .GameActionButton {
+  bottom: 10px;
+  right: 10px;
+  width: var(--card-action-size);
+  height: var(--card-action-size);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background-color 150ms ease;
+}
+
+.workshopCard__icons > .GameActionButton > svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Hidden until hover */
+.workshopCard__icons > .downIcon,
+.workshopCard__icons > .uninstallIcon {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background-color 150ms ease;
+}
+
+.workshopCard:hover .workshopCard__icons > .downIcon,
+.workshopCard:hover .workshopCard__icons > .uninstallIcon,
+.workshopCard:focus-within .workshopCard__icons > .downIcon,
+.workshopCard:focus-within .workshopCard__icons > .uninstallIcon {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.workshopCard__icons > .GameActionButton:focus-visible {
+  outline: 2px solid var(--ink-on-overlay, #ffffff);
+  outline-offset: 2px;
+}
+
+@media (hover: none) {
+  .workshopCard__icons > .downIcon,
+  .workshopCard__icons > .uninstallIcon {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshopCard__icons > .GameActionButton,
+  .workshopCard__image {
+    transition: none;
+    transform: none;
+  }
+
+  .workshopCard__status--pending::after {
+    animation: none;
+  }
+}
+
+.workshopCard__meta {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workshopCard__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.workshopCard__author {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Two lines, keeps cards aligned */
+.workshopCard .discountCard__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  min-height: 2.6em;
+}

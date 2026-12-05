@@ -1,6 +1,7 @@
-import { useContext, useMemo } from 'react'
+import { useContext, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Heart, RefreshCw } from 'lucide-react'
+import { Heart, Puzzle, RefreshCw } from 'lucide-react'
 import { GameInfo } from 'common/types'
 import {
   SIDELOAD_PRESETS,
@@ -15,6 +16,26 @@ import MainButton from './MainButton'
 import SettingsButton from './SettingsButton'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import ScanGamesButton from './ScanGames'
+
+// Per session: does the game have a Workshop
+const workshopProbe = new Map<string, Promise<boolean>>()
+
+function hasWorkshop(appId: string): Promise<boolean> {
+  let probe = workshopProbe.get(appId)
+  if (!probe) {
+    probe = window.api
+      .browseSteamWorkshop(appId, { sort: 'trend', count: 10, cursor: '*' })
+      // Total counts hidden files too
+      .then((page) => page.items.length > 0)
+      .catch(() => {
+        // Retry later, e.g. after login
+        workshopProbe.delete(appId)
+        return false
+      })
+    workshopProbe.set(appId, probe)
+  }
+  return probe
+}
 
 interface Props {
   gameInfo: GameInfo
@@ -59,6 +80,20 @@ const GameActions = ({
     preset?.kind === 'launcher' &&
     platform !== 'win32'
 
+  const navigate = useNavigate()
+  const isSteam = gameInfo.runner === 'steam'
+  const [workshopAvailable, setWorkshopAvailable] = useState(false)
+  useEffect(() => {
+    if (!isSteam) return
+    let cancelled = false
+    void hasWorkshop(appName).then((available) => {
+      if (!cancelled) setWorkshopAvailable(available)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [isSteam, appName])
+
   return (
     <div className="gameActions">
       {!hideMainButton && (
@@ -76,6 +111,17 @@ const GameActions = ({
       )}
 
       {!isBrowserGame && <SettingsButton gameInfo={gameInfo} />}
+
+      {isSteam && workshopAvailable && (
+        <Button
+          variant="secondary"
+          className="gameActions__workshop"
+          onClick={() => navigate(`/workshop/${appName}`)}
+          icon={<Icon glyph={Puzzle} size="lg" />}
+        >
+          {t('button.workshop', 'Workshop')}
+        </Button>
+      )}
 
       <Tooltip
         content={

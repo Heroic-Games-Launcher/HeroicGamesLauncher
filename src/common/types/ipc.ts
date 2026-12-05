@@ -81,6 +81,17 @@ import type {
 } from './importExport'
 import type {
   SteamAccount,
+  SteamWorkshopAction,
+  SteamWorkshopChange,
+  SteamWorkshopCommentPage,
+  SteamWorkshopItem,
+  SteamWorkshopItemPage,
+  SteamWorkshopPage,
+  SteamWorkshopProgress,
+  SteamWorkshopSort,
+  SteamWorkshopStatusEntry,
+  SteamWorkshopTagGroup,
+  SteamWorkshopUserFiles,
   SteamCloudFile,
   SteamCloudSyncDirection,
   SteamCloudSyncStatus,
@@ -284,6 +295,54 @@ interface AsyncIPCFunctions {
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
+  browseSteamWorkshop: (
+    appId: string,
+    options: {
+      search?: string
+      sort: SteamWorkshopSort
+      count: number
+      cursor: string
+      tags?: string[]
+    }
+  ) => Promise<SteamWorkshopPage>
+  getSteamWorkshopTags: (appId: string) => Promise<SteamWorkshopTagGroup[]>
+  getSteamWorkshopStatus: (appId: string) => Promise<SteamWorkshopStatusEntry[]>
+  getSteamWorkshopDetails: (ids: string[]) => Promise<SteamWorkshopPage>
+  getSteamWorkshopItemPage: (id: string) => Promise<SteamWorkshopItemPage>
+  getSteamWorkshopFavorites: (appId: string) => Promise<SteamWorkshopItem[]>
+  getSteamWorkshopUserFiles: (
+    profile: string,
+    appId: string,
+    page: number,
+    count: number
+  ) => Promise<SteamWorkshopUserFiles>
+  getSteamWorkshopChanges: (
+    id: string,
+    start: number,
+    count: number
+  ) => Promise<{ changes: SteamWorkshopChange[]; total: number }>
+  getSteamWorkshopComments: (
+    id: string,
+    start: number,
+    count: number
+  ) => Promise<SteamWorkshopCommentPage>
+  postSteamWorkshopComment: (
+    id: string,
+    text: string
+  ) => Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }>
+  voteSteamWorkshopItem: (
+    id: string,
+    up: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }>
+  setSteamWorkshopFavorite: (
+    id: string,
+    favorite: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string; denied?: boolean }>
+  runSteamWorkshopAction: (
+    appId: string,
+    itemId: string,
+    action: SteamWorkshopAction
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (
@@ -625,6 +684,7 @@ interface FrontendMessages {
   steamGuardRequired: (type: string) => void
   steamLoginStatus: (status: { state: string; message?: string }) => void
   steamCloudSyncStatusChanged: (status: SteamCloudSyncStatus) => void
+  steamWorkshopProgress: (progress: SteamWorkshopProgress) => void
   steamDataFetchFailed: (failure: SteamDataFetchFailure) => void
   metadataChanged: (
     overrides: Record<

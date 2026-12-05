@@ -2075,6 +2075,112 @@
         "openGUI": "Open winetricks GUI",
         "search": "Search fonts or components"
     },
+    "workshop": {
+        "action": {
+            "install": "Install",
+            "openOnSteam": "Open Workshop page",
+            "uninstall": "Uninstall",
+            "unsubscribe": "Unsubscribe",
+            "update": "Update"
+        },
+        "actionError": "{{title}}: {{error}}",
+        "author": {
+            "empty": "No Workshop items for this game.",
+            "title": "Workshop items by {{author}}"
+        },
+        "back": "Back to game",
+        "badge": {
+            "collection": "Collection",
+            "installed": "Installed",
+            "update": "Update"
+        },
+        "busy": {
+            "install": "Installing",
+            "installPercent": "Installing {{percent}}%",
+            "uninstall": "Removing",
+            "unsubscribe": "Unsubscribing"
+        },
+        "byAuthor": "by {{author}}",
+        "downloads_one": "{{count}} download",
+        "downloads_other": "{{count}} downloads",
+        "empty": "No Workshop items found.",
+        "emptyFavourites": "No favourites yet. Use the heart on an item page to add one.",
+        "emptyInstalled": "No installed or subscribed Workshop items.",
+        "error": "Could not load the Workshop. Make sure you are logged in to Steam.",
+        "favourites_one": "{{count}} favourite",
+        "favourites_other": "{{count}} favourites",
+        "filters": {
+            "categories": "Categories",
+            "updatesOnly": "Updates only"
+        },
+        "item": {
+            "back": "Back to Workshop",
+            "changes_one": "Change notes ({{count}})",
+            "changes_other": "Change notes ({{count}})",
+            "collectionItems_one": "Items ({{count}})",
+            "collectionItems_other": "Items ({{count}})",
+            "commentPlaceholder": "Add a comment",
+            "comments_one": "Comments ({{count}})",
+            "comments_other": "Comments ({{count}})",
+            "commentsError": "Could not load comments.",
+            "created": "Posted {{date}}",
+            "denied": "Steam did not allow this action.",
+            "deniedComment": "Steam did not allow this comment. Your account may not be allowed to comment on this item.",
+            "deniedVote": "Steam only lets owners of the game rate Workshop items.",
+            "description": "Description",
+            "error": "Could not load this Workshop item. Make sure you are logged in to Steam.",
+            "externalTitle": "Leaving the Workshop",
+            "externalWarning": "This link redirects to an external website that is not related to Heroic. Only continue if you trust it.",
+            "familyShareVote": "Family Sharing copies cannot rate Workshop items",
+            "favorite": "Add to favourites",
+            "favorites_one": "{{count}} favourite",
+            "favorites_other": "{{count}} favourites",
+            "loadMore": "Load more",
+            "media": "Screenshots",
+            "noChanges": "No change notes.",
+            "noChangeText": "No notes.",
+            "noComments": "No comments yet.",
+            "noDescription": "No description.",
+            "openOnSteam": "Open on Steam",
+            "playVideo": "Play video",
+            "postComment": "Post comment",
+            "requiredDlc": "Required DLC",
+            "requiredItems": "Required items",
+            "requirements": "Requirements",
+            "screenshot": "Screenshot {{index}}",
+            "spoiler": "Spoiler",
+            "steamUser": "Steam user",
+            "tabs": "Workshop item",
+            "unfavorite": "Remove from favourites",
+            "voteDown": "Rate down",
+            "voteUp": "Rate up"
+        },
+        "loading": "Loading Workshop items...",
+        "openItem": "Open {{title}}",
+        "search": "Search the Workshop",
+        "sort": {
+            "popular": "Most popular",
+            "recent": "Most recent",
+            "subscriptions": "Most subscribed",
+            "text": "Relevance",
+            "title": "Title (A-Z)",
+            "trend": "Trending",
+            "updated": "Recently updated"
+        },
+        "tabs": {
+            "browse": "Browse",
+            "favourites": "Favourites",
+            "installed": "Installed",
+            "installedUpdates": "Installed ({{n}})",
+            "label": "Workshop view"
+        },
+        "title": "Workshop",
+        "total_one": "{{count}} item",
+        "total_other": "{{count}} items",
+        "updated": "Updated {{date}}",
+        "votes_one": "{{count}} vote",
+        "votes_other": "{{count}} votes"
+    },
     "zoom": {
         "collections": {
             "changePlatform": "Change platform",

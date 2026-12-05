@@ -130,7 +130,8 @@
         "unfavourite": "Remove from Favourites",
         "unhide_game": "Unhide Game",
         "uninstall": "Uninstall",
-        "update": "Update"
+        "update": "Update",
+        "workshop": "Workshop"
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Disabled",

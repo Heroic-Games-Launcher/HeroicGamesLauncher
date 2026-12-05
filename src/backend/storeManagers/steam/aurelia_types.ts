@@ -306,6 +306,86 @@ export interface AureliaAccount {
   email_validated?: boolean
 }
 
+/** One `aurelia workshop browse/info --json` item. */
+export interface AureliaWorkshopItem {
+  id: number
+  app_id: number
+  title: string
+  file_size?: number
+  time_created?: number
+  time_updated?: number
+  kind?: 'Item' | 'Collection'
+  children?: number[]
+  /** Newer Aurelia only */
+  preview_url?: string
+  previews?: string[]
+  short_description?: string
+  tags?: string[]
+  subscriptions?: number
+  lifetime_subscriptions?: number
+  /** String: u64 exceeds JS numbers */
+  creator_id?: string
+  creator_name?: string
+  favorited?: number
+  views?: number
+  votes_up?: number
+  votes_down?: number
+  /** 0..1 */
+  vote_score?: number
+  mature?: boolean
+}
+
+/** `aurelia workshop show --json`. */
+export interface AureliaWorkshopShowResponse {
+  item: AureliaWorkshopItem
+  description?: string
+  media?: { kind: string; url?: string; youtube_id?: string }[]
+  required_items?: AureliaWorkshopItem[]
+  /** Members, when a collection */
+  collection_items?: AureliaWorkshopItem[]
+  app_relationships?: { app_id: number; relationship: number }[]
+  user_vote?: 'up' | 'down' | null
+  favorited?: boolean
+  changes?: { timestamp: number; description: string }[]
+  changes_total?: number
+  comments_total?: number
+}
+
+/** `aurelia workshop comments --json`. */
+export interface AureliaWorkshopCommentsResponse {
+  total?: number
+  can_post?: boolean
+  comments?: {
+    id: number
+    author_id?: string
+    author_name?: string
+    author_avatar?: string
+    timestamp: number
+    text: string
+    upvotes?: number
+  }[]
+}
+
+/** `aurelia workshop browse --json`. */
+export interface AureliaWorkshopBrowseResponse {
+  app_id?: number
+  total?: number
+  next_cursor?: string
+  items?: AureliaWorkshopItem[]
+}
+
+/** `aurelia workshop status --json`. */
+export interface AureliaWorkshopStatusResponse {
+  app_id?: number
+  items?: {
+    id: number
+    title: string
+    installed?: boolean
+    subscribed?: boolean
+    update_available?: boolean
+  }[]
+}
+
 /** Final line of `aurelia move --json`. */
 export interface AureliaMoveResult {
   status: 'moved'

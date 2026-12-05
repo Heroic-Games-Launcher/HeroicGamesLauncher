@@ -3,7 +3,7 @@ import classNames from 'classnames'
 import './index.css'
 
 interface FilterSectionProps {
-  label?: string
+  label?: ReactNode
   children: ReactNode
   className?: string
 }
