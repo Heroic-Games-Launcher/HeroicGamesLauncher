@@ -521,6 +521,8 @@ export interface InstallArgs {
   path: string
   platformToInstall: InstallPlatform
   installDlcs?: Array<string>
+  // DLCs left out, Steam only
+  skippedDlcs?: Array<string>
   sdlList?: string[]
   installLanguage?: string
   branch?: string

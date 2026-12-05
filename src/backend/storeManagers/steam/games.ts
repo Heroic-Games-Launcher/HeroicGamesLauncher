@@ -94,6 +94,7 @@ import {
   isSteamLanguageName,
   toSteamApiLanguage
 } from './languages'
+import { dlcSelectionArgs } from './install_dlcs'
 import { GlobalConfig } from 'backend/config'
 import type {
   AureliaAchievementsResponse,
@@ -1158,7 +1159,9 @@ export default class SteamGame implements Game {
   async install({
     platformToInstall,
     path,
-    installLanguage
+    installLanguage,
+    installDlcs,
+    skippedDlcs
   }: InstallArgs): Promise<InstallResult> {
     if (!isSteamSupported()) {
       logWarning(
@@ -1187,7 +1190,8 @@ export default class SteamGame implements Game {
           ...(platformArg ? ['-p', platformArg] : []),
           // Install into the chosen Steam library folder
           ...(libraryRoot ? ['--library', libraryRoot] : []),
-          ...installLanguageArgs(installLanguage)
+          ...installLanguageArgs(installLanguage),
+          ...dlcSelectionArgs(installDlcs, skippedDlcs)
         ]
 
     const result = await this.runStreamingCommand(

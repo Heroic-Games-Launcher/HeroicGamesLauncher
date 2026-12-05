@@ -1,6 +1,7 @@
 import {
   getDlcMasterState,
   getVisibleInstallTabs,
+  selectedInstallSize,
   toggleAllDlcs
 } from '../installTabs'
 
@@ -61,5 +62,25 @@ describe('DLC master state', () => {
 
   it('clears the selection when everything is selected', () => {
     expect(toggleAllDlcs('all', all)).toEqual([])
+  })
+})
+
+describe('selectedInstallSize', () => {
+  const base = { download_size: 10, disk_size: 20 }
+  const dlcs = [
+    { app_name: '2', download_size: 1, disk_size: 2 },
+    { app_name: '3', download_size: 4, disk_size: 8 },
+    { app_name: '4' }
+  ]
+
+  it('adds only the picked DLCs', () => {
+    expect(selectedInstallSize(base, dlcs, ['3', '4'])).toEqual({
+      download_size: 14,
+      disk_size: 28
+    })
+  })
+
+  it('is the base size with no DLCs', () => {
+    expect(selectedInstallSize(base, dlcs, [])).toEqual(base)
   })
 })

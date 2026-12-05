@@ -35,3 +35,25 @@ export function getDlcMasterState(
 export function toggleAllDlcs(state: DlcMasterState, all: string[]): string[] {
   return state === 'all' ? [] : [...all]
 }
+
+export interface InstallSize {
+  download_size: number
+  disk_size: number
+}
+
+// Base plus picked DLC sizes
+export function selectedInstallSize(
+  base: InstallSize,
+  dlcs: Array<{ app_name: string } & Partial<InstallSize>>,
+  selected: string[]
+): InstallSize {
+  return dlcs
+    .filter((dlc) => selected.includes(dlc.app_name))
+    .reduce(
+      (total, dlc) => ({
+        download_size: total.download_size + (dlc.download_size ?? 0),
+        disk_size: total.disk_size + (dlc.disk_size ?? 0)
+      }),
+      { ...base }
+    )
+}
