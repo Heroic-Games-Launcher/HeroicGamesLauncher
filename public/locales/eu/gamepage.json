@@ -11,7 +11,19 @@
             "message": "Honek denbora luzea eraman dezake, ziur zaude?",
             "path": "Aukeratu nora mugitu nahi duzun",
             "title": "Mugitu jokoaren instalazioa",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "EZ",
         "repair": {
@@ -26,14 +38,18 @@
             "image": ""
         },
         "sideload": {
-            "exe": "Select Executable"
+            "exe": "Select Executable",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Instalatzen jarraitu",
             "message": "Fitxategiak deskargatuta MANTENDU nahi dituzu?",
             "title": "Instalazioa gelditu",
             "removeFromQueue": "Remove from Queue",
-            "titleQueued": "Remove from Queue"
+            "titleQueued": "Remove from Queue",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Kendu aurrizkia: {{prefix}}{{newLine}}Oharra: Hau ezin da desegin eta babeskopiarik ez duten gordetze fitxategiak kenduko ditu ere.",
@@ -44,7 +60,8 @@
             "prefix_warning": "Joko honen Wine aurrizkia lehenetsitako aurrizkia da. Benetan ezabatu nahi baduzu, eskuz egin behar duzu.",
             "dlc": "DLC hau desinstalatu nahi duzu?",
             "cannotUninstallEpic": "Epic games ezin da desinstalatu beste Epic joku bat instalatzen ari den bitartean.",
-            "gameIsRunning": ""
+            "gameIsRunning": "",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Joko honek eguneraketa bat du, orain eguneratu?",
@@ -69,7 +86,8 @@
         "sync": {
             "force_download_warning": "",
             "force_upload_warning": ""
-        }
+        },
+        "cancel": "Ezeztatu"
     },
     "button": {
         "add_to_favourites": "Gehitu gogokoetara",
@@ -158,7 +176,17 @@
         "hoursPlayedShort": "",
         "about": "",
         "detailsSection": "Xehetasunak",
-        "heroicLogoAlt": "Heroic Games Launcher"
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "installation": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Mugitzen",
@@ -202,7 +230,8 @@
             "notBought": "",
             "disabled": ""
         },
-        "dlcs": ""
+        "dlcs": "",
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "Espazio erabilgarria",
@@ -228,8 +257,16 @@
         "steam-path": "",
         "linux-arm-native-warning": "",
         "tabs": {
-            "dlcs": "DLCak"
-        }
+            "dlcs": "DLCak",
+            "installation": "",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -294,7 +331,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Paste an Image URL here",
@@ -327,6 +370,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "closing": {
+                "cancel": "",
+                "title": "",
+                "message": "",
+                "continue": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Ezeztatu"
+            },
+            "downloading": "",
+            "cancel": "Ezeztatu",
+            "installed": "Install"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "title": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         }
     },
     "specs": {
@@ -364,7 +509,11 @@
         "redist": "",
         "winetricks": "",
         "importing": "",
-        "moving-short": "Mugitzen"
+        "moving-short": "Mugitzen",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": ""
     },
     "submenu": {
         "addShortcut": "Sarbide zuzena gehitu",
@@ -414,7 +563,12 @@
         },
         "nodlcs": "",
         "dlcsCollapsible": "",
-        "versionCollapsable": ""
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "open-saves-folder": "",
     "Open": "",
@@ -440,6 +594,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -457,6 +631,49 @@
         }
     },
     "store_status_warning": {
+        "cancel": "Ezeztatu",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": "",
         "cancel": "Ezeztatu"
     }
 }
