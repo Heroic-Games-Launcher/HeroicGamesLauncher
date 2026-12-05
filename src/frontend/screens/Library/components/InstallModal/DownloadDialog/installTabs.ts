@@ -36,7 +36,7 @@ export function toggleAllDlcs(state: DlcMasterState, all: string[]): string[] {
   return state === 'all' ? [] : [...all]
 }
 
-export interface InstallSize {
+interface InstallSize {
   download_size: number
   disk_size: number
 }

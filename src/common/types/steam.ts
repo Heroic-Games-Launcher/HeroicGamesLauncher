@@ -88,7 +88,7 @@ export interface SteamInstallLanguages {
   language_locales: Record<string, string>
 }
 
-export interface SteamInstallSize {
+interface SteamInstallSize {
   download_size: number
   disk_size: number
 }
