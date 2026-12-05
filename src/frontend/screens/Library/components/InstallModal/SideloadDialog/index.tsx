@@ -109,6 +109,9 @@ export default function SideloadDialog({
   const [presetDownloadProgress, setPresetDownloadProgress] = useState(0)
   const [presetError, setPresetError] = useState('')
   const editMode = Boolean(appName)
+  // An edit keeps the Wine setup the app was added with, and the dialog has no
+  // Wine selector for it, so the pick made during an install is not required.
+  const wineReady = editMode || wineSelectionValid
   const presetStarted = useRef(false)
   const presetRunId = useRef(0)
 
@@ -268,7 +271,7 @@ export default function SideloadDialog({
   )
 
   async function handleInstall(): Promise<void> {
-    if (!wineSelectionValid) return
+    if (!wineReady) return
 
     setAddingApp(true)
     window.api.addNewApp({
@@ -510,15 +513,14 @@ export default function SideloadDialog({
   }
 
   function platformIcon() {
-    const platformIcon = availablePlatforms.filter(
-      (p) => p.name === appPlatform.replace('Mac', 'macOS')
-    )[0]?.icon
+    const icon = availablePlatforms.find((p) => p.value === appPlatform)?.icon
+
+    if (!icon) {
+      return null
+    }
 
     return (
-      <FontAwesomeIcon
-        className="InstallModal__platformIcon"
-        icon={platformIcon}
-      />
+      <FontAwesomeIcon className="InstallModal__platformIcon" icon={icon} />
     )
   }
 
@@ -918,7 +920,7 @@ export default function SideloadDialog({
               variant="primary"
               onClick={handleNextStepClick}
               disabled={
-                (lastStep && (noAppEntryPoint || !wineSelectionValid)) ||
+                (lastStep && (noAppEntryPoint || !wineReady)) ||
                 addingApp ||
                 runningSetup ||
                 presetBusy
