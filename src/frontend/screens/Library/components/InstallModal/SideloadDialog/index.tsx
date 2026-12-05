@@ -526,15 +526,14 @@ export default function SideloadDialog({
   }
 
   function platformIcon() {
-    const platformIcon = availablePlatforms.filter(
-      (p) => p.name === appPlatform.replace('Mac', 'macOS')
-    )[0]?.icon
+    const icon = availablePlatforms.find((p) => p.value === appPlatform)?.icon
+
+    if (!icon) {
+      return null
+    }
 
     return (
-      <FontAwesomeIcon
-        className="InstallModal__platformIcon"
-        icon={platformIcon}
-      />
+      <FontAwesomeIcon className="InstallModal__platformIcon" icon={icon} />
     )
   }
 
