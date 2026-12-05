@@ -95,6 +95,7 @@ import type {
   SteamWindowsRuntimeStatus
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
+import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
@@ -515,6 +516,7 @@ interface AsyncIPCFunctions {
   getGogWishlist: () => Promise<string[]>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
+  sanitizeHtml: (input: string, options?: SanitizeHtmlOptions) => string
   'steamgriddb.hasApiKey': () => Promise<boolean>
   'steamgriddb.setApiKey': (key: string) => Promise<void>
   'steamgriddb.searchGame': (
