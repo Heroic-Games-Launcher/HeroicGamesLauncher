@@ -1,0 +1,37 @@
+# Plumber overlay: inherits every control from the CLI's built-in
+# baseline, only the differences for this repo are written here.
+# Run 'plumber config resolve' to see the full effective config.
+extends: plumber:default
+version: '2.0'
+
+github:
+  controls:
+    githubActionMustComeFromAuthorizedSources:
+      # Keep the curated default list and trust the actions this repo
+      # already uses on top of it.
+      includePlumberDefaults: true
+      trustedGithubActions:
+        - peter-evans/create-pull-request
+        - flatpak/flatpak-github-actions
+        - KSXGitHub/github-actions-deploy-aur
+        - ad-m/github-push-action
+        - contributor-assistant/github-action
+
+    # Off for now: the CLA workflow depends on contributor-assistant,
+    # archived upstream. It is pinned to a commit in the meantime;
+    # enable this once the CLA flow moves to a maintained action.
+    actionsMustNotBeArchived:
+      enabled: false
+
+    # Off for now: the flatpak build, AUR release and storybook jobs run
+    # their containers by tag (gnome-48, archlinux, a Playwright version)
+    # by design. Worth revisiting if those move to digest pins.
+    containerImageMustNotUseForbiddenTags:
+      enabled: false
+
+    # Plumber v0.7.24 added this check: every tag must be covered by a tag
+    # ruleset. This repository has none, a setting only an admin can add,
+    # so the check is off here. Delete these lines once the tags are
+    # protected. https://getplumber.io/docs/cli/issues/ISSUE-510
+    tagMustBeProtected:
+      enabled: false
