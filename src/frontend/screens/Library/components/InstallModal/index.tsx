@@ -135,9 +135,14 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     }
   ]
 
-  const availablePlatforms: AvailablePlatforms = platforms.filter(
-    (p) => p.available
+  const sideloadedPlatforms = platforms.filter(
+    (p) => p.value === sideloadedPlatform
   )
+  // While editing, the platform cannot be changed, so only the platform the
+  // entry was added with is listed.
+  const availablePlatforms: AvailablePlatforms = sideloadedPlatforms.length
+    ? sideloadedPlatforms
+    : platforms.filter((p) => p.available)
 
   const getDefaultplatform = (): InstallPlatform => {
     if (sideloadedPlatform) {
@@ -202,7 +207,8 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   }, [hasWine])
 
   function platformSelection() {
-    const showPlatformSelection = availablePlatforms.length > 1
+    const showPlatformSelection =
+      availablePlatforms.length > 1 || Boolean(sideloadedPlatform)
 
     if (!showPlatformSelection) {
       return null
