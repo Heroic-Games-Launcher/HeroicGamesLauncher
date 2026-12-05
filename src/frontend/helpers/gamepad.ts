@@ -213,7 +213,7 @@ let guideButtonDisabled = false
 
 export const GAMEPAD_MAPPING_CHANGED_EVENT = 'gamepad-mapping-changed'
 
-export type Gamepad =
+export type GamepadLayout =
   | 'standard'
   | 'nintendo'
   | 'gamecube'
