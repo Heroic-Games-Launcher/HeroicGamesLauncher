@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { GameInfo, InstallPlatform, Runner } from 'common/types'
 import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import { DLCInfo as LegendaryDLCInfo } from 'common/types/legendary'
+import { SteamInstallDlcInfo } from 'common/types/steam'
 import type { DLCListItem } from 'frontend/components/UI/DLCList'
 import { getGameInfo, getInstallInfo } from 'frontend/helpers'
 
-export type StoreDlc = GOGDLCInfo | LegendaryDLCInfo
+export type StoreDlc = GOGDLCInfo | LegendaryDLCInfo | SteamInstallDlcInfo
 
 export interface DlcDetails {
   imageUrl?: string
@@ -97,13 +98,18 @@ export function useDlcRows(
   const rows: DlcRow[] = dlcs.map((dlc) => {
     const entry = details[dlc.app_name]
     const hasGogSize = 'perLangSize' in dlc && Boolean(dlc.perLangSize)
+    // Steam sizes come with the list
+    const steamSize = 'download_size' in dlc ? dlc.download_size : undefined
+    const knownSize = hasGogSize || runner === 'steam'
     return {
       id: dlc.app_name,
       title: dlc.title,
       imageUrl: entry?.imageUrl || undefined,
       storeUrl: entry?.storeUrl,
-      size: hasGogSize ? gogSize(dlc, language) : entry?.size,
-      sizeLoading: !hasGogSize && !loaded
+      size: hasGogSize
+        ? gogSize(dlc as GOGDLCInfo, language)
+        : (steamSize ?? entry?.size),
+      sizeLoading: !knownSize && !loaded
     }
   })
 

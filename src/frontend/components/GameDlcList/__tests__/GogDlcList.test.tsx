@@ -120,7 +120,7 @@ describe('GOG DLC list', () => {
     )
 
     expect(screen.getByText('Shop DLC')).toBeTruthy()
-    expect(screen.getByLabelText('Shop DLC').disabled).toBe(true)
+    expect(screen.getByLabelText('Shop DLC')).toHaveProperty('disabled', true)
     screen.getByLabelText('Install all DLCs').click()
     expect(onChange).toHaveBeenCalledWith(['owned'])
   })
