@@ -75,13 +75,17 @@ import DLCDownloadListing from './DLCDownloadListing'
 import BuildSelector from './BuildSelector'
 import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
-import { SteamInstallLibrary } from 'common/types/steam'
+import { SteamInstallDlcInfo, SteamInstallLibrary } from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
 import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
 import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
 import AnticheatDisabledMessage from './AnticheatDisabledMessage'
-import { getVisibleInstallTabs, InstallTab } from './installTabs'
+import {
+  getVisibleInstallTabs,
+  InstallTab,
+  selectedInstallSize
+} from './installTabs'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Props {
@@ -368,6 +372,11 @@ export default function DownloadDialog({
       t,
       sdlList,
       installDlcs: dlcsToInstall,
+      skippedDlcs: isSteam
+        ? DLCList.map(({ app_name }) => app_name).filter(
+            (id) => !dlcsToInstall.includes(id)
+          )
+        : undefined,
       installLanguage,
       platformToInstall,
       build: selectedBuild,
@@ -650,11 +659,41 @@ export default function DownloadDialog({
     getSpace()
   }, [installPath, diskSize])
 
-  const DLCList: Array<GOGDLCInfo | LegendaryDLCInfo> =
+  const DLCList: Array<GOGDLCInfo | LegendaryDLCInfo | SteamInstallDlcInfo> =
     (gameInstallInfo &&
       'game' in gameInstallInfo &&
       gameInstallInfo?.game?.owned_dlc) ||
     []
+
+  // Steam: base plus picked DLCs
+  const steamBase =
+    isSteam && gameInstallInfo?.manifest && 'base' in gameInstallInfo.manifest
+      ? gameInstallInfo.manifest.base
+      : undefined
+  const steamSize = useMemo(
+    () =>
+      steamBase
+        ? selectedInstallSize(
+            steamBase,
+            DLCList as SteamInstallDlcInfo[],
+            dlcsToInstall
+          )
+        : undefined,
+    [gameInstallInfo, dlcsToInstall]
+  )
+
+  useEffect(() => {
+    if (steamSize) setDiskSize(steamSize.disk_size)
+  }, [steamSize])
+
+  const dlcSizes = useMemo(() => {
+    if (!isSteam) return undefined
+    const sizes: Record<string, string> = {}
+    for (const dlc of DLCList as SteamInstallDlcInfo[]) {
+      if (dlc.download_size) sizes[dlc.app_name] = size(dlc.download_size)
+    }
+    return sizes
+  }, [gameInstallInfo])
 
   const downloadSize = useMemo(() => {
     if (isZoom) {
@@ -663,6 +702,9 @@ export default function DownloadDialog({
       if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
       const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
       return size(zoomFilesBytes([...selected.game, ...selected.extras]))
+    }
+    if (steamSize && previousProgress.folder !== installPath) {
+      return size(steamSize.download_size)
     }
     if (
       gameInstallInfo &&
@@ -724,7 +766,8 @@ export default function DownloadDialog({
     selectedZoomFiles,
     zoomFilesLoaded,
     zoomFilesError,
-    sdlList
+    sdlList,
+    steamSize
   ])
 
   const installSize = useMemo(() => {
@@ -734,6 +777,9 @@ export default function DownloadDialog({
       if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
       const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
       return size(zoomFilesBytes([...selected.game, ...selected.extras]))
+    }
+    if (steamSize) {
+      return size(steamSize.disk_size)
     }
     if (
       gameInstallInfo &&
@@ -783,7 +829,8 @@ export default function DownloadDialog({
     selectedZoomFiles,
     zoomFilesLoaded,
     zoomFilesError,
-    sdlList
+    sdlList,
+    steamSize
   ])
 
   const {
@@ -1174,6 +1221,7 @@ export default function DownloadDialog({
                 DLCList={DLCList}
                 dlcsToInstall={dlcsToInstall}
                 setDlcsToInstall={setDlcsToInstall}
+                dlcSizes={dlcSizes}
               />
             </TabPanel>
           )}

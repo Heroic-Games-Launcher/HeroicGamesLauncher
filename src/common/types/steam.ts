@@ -88,12 +88,18 @@ export interface SteamInstallLanguages {
   language_locales: Record<string, string>
 }
 
-interface SteamInstallManifest extends Partial<SteamInstallLanguages> {
+interface SteamInstallSize {
   download_size: number
   disk_size: number
 }
 
-interface SteamInstallDlcInfo {
+interface SteamInstallManifest
+  extends Partial<SteamInstallLanguages>, SteamInstallSize {
+  // Without DLCs, set when Aurelia lists them
+  base?: SteamInstallSize
+}
+
+export interface SteamInstallDlcInfo extends Partial<SteamInstallSize> {
   app_name: string
   title: string
 }

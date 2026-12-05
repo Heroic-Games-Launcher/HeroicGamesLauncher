@@ -49,6 +49,7 @@ import type { SteamInstallLibrary } from 'common/types/steam'
 import { join } from 'path'
 import SteamGame from './games'
 import { dryRunLanguages } from './languages'
+import { dryRunDlcs } from './install_dlcs'
 import { withLinuxRuntimeEvents } from './linux_runtime'
 import {
   notifyRecentGamesChanged,
@@ -356,6 +357,7 @@ export default class SteamLibraryManager implements LibraryManager {
           manifest: {
             download_size: dryRun.download_size,
             disk_size: dryRun.disk_size,
+            ...(dryRun.base ? { base: dryRun.base } : {}),
             ...dryRunLanguages(dryRun)
           },
           game: {
@@ -367,7 +369,7 @@ export default class SteamLibraryManager implements LibraryManager {
             external_activation: '',
             is_dlc: false,
             launch_options: launchOptions,
-            owned_dlc: [],
+            owned_dlc: dryRunDlcs(dryRun),
             platform_versions: {},
             title: game?.title ?? appName
           },

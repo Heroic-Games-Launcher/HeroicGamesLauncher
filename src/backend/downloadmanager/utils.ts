@@ -17,6 +17,7 @@ async function installQueueElement(params: InstallParams): Promise<{
     appName,
     path,
     installDlcs,
+    skippedDlcs,
     sdlList = [],
     runner,
     installLanguage,
@@ -82,6 +83,7 @@ async function installQueueElement(params: InstallParams): Promise<{
       .install({
         path: path.replaceAll("'", ''),
         installDlcs,
+        skippedDlcs,
         sdlList: sdlList.filter((el) => el !== ''),
         platformToInstall,
         installLanguage,
