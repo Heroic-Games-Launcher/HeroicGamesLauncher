@@ -15,6 +15,13 @@ import { useTranslation } from 'react-i18next'
 import Fuse from 'fuse.js'
 
 import ContextProvider from 'frontend/state/ContextProvider'
+import {
+  finishExtraInfoBatch,
+  isExtraInfoBatchActive,
+  isExtraInfoBatchCancelled,
+  startExtraInfoBatch,
+  updateExtraInfoBatchProgress
+} from 'frontend/state/ExtraInfoBatchProgress'
 
 import GamesList from './components/GamesList'
 import { FavouriteGame, GameInfo, HiddenGame, Runner } from 'common/types'
@@ -29,6 +36,7 @@ import {
   itchioCategories,
   steamCategories,
   normalizeTitle,
+  normalizeDate,
   countGames
 } from 'frontend/helpers/library'
 import RecentlyPlayed from './components/RecentlyPlayed'
@@ -75,7 +83,8 @@ export default React.memo(function Library(): JSX.Element {
     currentCustomCategories,
     customCategories,
     hiddenGames,
-    gameUpdates
+    gameUpdates,
+    showDialogModal
   } = useContext(ContextProvider)
 
   hasHelp(
@@ -259,6 +268,14 @@ export default React.memo(function Library(): JSX.Element {
     storage.setItem('sortInstalled', JSON.stringify(value))
     setSortInstalled(value)
   }
+  const [sortBy, setSortBy_] = useState<'title' | 'releaseDate'>(
+    (storage?.getItem('sortBy') as 'title' | 'releaseDate') || 'title'
+  )
+  function handleSortBy(value: 'title' | 'releaseDate') {
+    storage.setItem('sortBy', value)
+    setSortBy_(value)
+  }
+  const batchStartPending = useRef(false)
 
   const backToTopElement = useRef(null)
 
@@ -310,6 +327,69 @@ export default React.memo(function Library(): JSX.Element {
     gameInfo: GameInfo | null
   ) {
     openInstallGameModal({ appName, runner, gameInfo })
+  }
+
+  const handleDownloadAllExtraInfo = async () => {
+    if (isExtraInfoBatchActive() || batchStartPending.current) return
+    batchStartPending.current = true
+    let started = false
+
+    try {
+      const games = makeLibrary()
+      if (games.length === 0) return
+
+      const confirmed = await new Promise<boolean>((resolve) => {
+        let settled = false
+        const settle = (value: boolean) => {
+          if (settled) return
+          settled = true
+          resolve(value)
+        }
+
+        showDialogModal({
+          showDialog: true,
+          title: t('library.downloadAllExtraInfo', 'Download All Extra Info'),
+          message: t(
+            'library.downloadAllExtraInfoConfirm',
+            'This will download extra information for all games in your library. This might take a while depending on your internet connection and library size. Do you want to continue?'
+          ),
+          onClose: () => {
+            showDialogModal({ showDialog: false })
+            // Buttons call onClose before their own handler, so let the button
+            // choice win before treating this as a dismissal.
+            Promise.resolve().then(() => settle(false))
+          },
+          buttons: [
+            { text: t('box.yes'), onClick: () => settle(true) },
+            { text: t('box.no'), onClick: () => settle(false) }
+          ]
+        })
+      })
+
+      if (!confirmed) return
+
+      startExtraInfoBatch(games.length)
+      started = true
+
+      for (let i = 0; i < games.length; i++) {
+        if (isExtraInfoBatchCancelled()) break
+
+        const game = games[i]
+        updateExtraInfoBatchProgress(i, game.title)
+        try {
+          await window.api.getWikiGameInfo(
+            game.title,
+            game.app_name,
+            game.runner
+          )
+        } catch (error) {
+          console.error(`Failed to get extra info for ${game.title}:`, error)
+        }
+      }
+    } finally {
+      batchStartPending.current = false
+      if (started) finishExtraInfoBatch()
+    }
   }
 
   // cache list of games being installed
@@ -691,6 +771,26 @@ export default React.memo(function Library(): JSX.Element {
 
     // sort
     library = library.sort((a, b) => {
+      if (sortBy === 'releaseDate') {
+        const dateA = normalizeDate(a.extra?.releaseDate)
+        const dateB = normalizeDate(b.extra?.releaseDate)
+
+        if (dateA === dateB) {
+          const gameA = sortTitle(a)
+          const gameB = sortTitle(b)
+          return sortDescending
+            ? -gameA.localeCompare(gameB)
+            : gameA.localeCompare(gameB)
+        }
+
+        if (!dateA) return 1
+        if (!dateB) return -1
+
+        return sortDescending
+          ? -dateA.localeCompare(dateB)
+          : dateA.localeCompare(dateB)
+      }
+
       const gameA = sortTitle(a)
       const gameB = sortTitle(b)
       return sortDescending
@@ -715,7 +815,8 @@ export default React.memo(function Library(): JSX.Element {
     alphabetFilterLetter,
     sortDescending,
     sortInstalled,
-    installing
+    installing,
+    sortBy
   ])
 
   if (!epic && !gog && !amazon && !zoom) {
@@ -765,12 +866,15 @@ export default React.memo(function Library(): JSX.Element {
         sortDescending,
         sortInstalled,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),
+        handleDownloadAllExtraInfo,
         setShowCategories,
         showAlphabetFilter: showAlphabetFilter,
         onToggleAlphabetFilter: handleToggleAlphabetFilter,
         gamesForAlphabetFilter,
         alphabetFilterLetter,
-        setAlphabetFilterLetter
+        setAlphabetFilterLetter,
+        sortBy,
+        setSortBy: handleSortBy
       }}
     >
       <LibraryTour />
