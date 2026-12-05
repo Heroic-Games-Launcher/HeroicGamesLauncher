@@ -11,6 +11,7 @@ import type {
   SteamWorkshopPage,
   SteamWorkshopSort,
   SteamWorkshopStatusEntry,
+  SteamWorkshopTagGroup,
   SteamWorkshopUserFiles
 } from 'common/types/steam'
 import { fetchAureliaInfo, runAurelia } from './aurelia'
@@ -112,11 +113,13 @@ export async function browseWorkshop(
     sort: SteamWorkshopSort
     count: number
     cursor: string
+    tags?: string[]
   }
 ): Promise<SteamWorkshopPage> {
   if (!NUMERIC_ID.test(appId)) throw new Error(`Invalid app id ${appId}`)
   const count = Math.min(100, Math.max(1, Math.round(options.count)))
   const search = options.search?.trim()
+  const tags = (options.tags ?? []).flatMap((tag) => ['--tag', tag])
   const page = await runAurelia<AureliaWorkshopBrowseResponse>([
     'workshop',
     'browse',
@@ -127,13 +130,79 @@ export async function browseWorkshop(
     String(count),
     '--cursor',
     options.cursor || '*',
-    ...(search ? ['--search', search] : [])
+    ...(search ? ['--search', search] : []),
+    ...tags
   ])
   return {
     items: await toWorkshopItems(page.items ?? []),
     total: page.total ?? 0,
     nextCursor: page.next_cursor ?? ''
   }
+}
+
+const WORKSHOP_BROWSE_PAGE = 'https://steamcommunity.com/workshop/browse/'
+
+interface DeclaredTagGroup {
+  name?: string
+  tags?: { name?: string; display_name?: string; admin_only?: boolean }[]
+}
+
+/** Category groups from the page data. */
+export function parseWorkshopTags(html: string): SteamWorkshopTagGroup[] {
+  const script = html.match(
+    /<script[^>]*id="valve-ssr-data"[^>]*>([\s\S]*?)<\/script>/
+  )?.[1]
+  if (!script) return []
+  const { loaderData = [] } = JSON.parse(script) as { loaderData?: unknown[] }
+  for (const entry of loaderData) {
+    if (typeof entry !== 'string' || !entry.includes('declaredTags')) continue
+    const data = JSON.parse(entry) as {
+      declaredTags?: { readytouse_tags?: DeclaredTagGroup[] }
+    }
+    const groups = data.declaredTags?.readytouse_tags ?? []
+    return groups
+      .map((group) => ({
+        // Unnamed or localization key
+        name: group.name && !group.name.startsWith('#') ? group.name : '',
+        tags: (group.tags ?? [])
+          .filter((tag) => tag.name && !tag.admin_only)
+          .map((tag) => ({
+            name: tag.name!,
+            label: tag.display_name || tag.name!
+          }))
+      }))
+      .filter((group) => group.tags.length)
+  }
+  return []
+}
+
+// Per session, categories rarely change
+const tagCache = new Map<string, Promise<SteamWorkshopTagGroup[]>>()
+
+export function getWorkshopTags(
+  appId: string
+): Promise<SteamWorkshopTagGroup[]> {
+  if (!NUMERIC_ID.test(appId)) return Promise.resolve([])
+  let cached = tagCache.get(appId)
+  if (!cached) {
+    cached = axiosClient
+      .get<string>(WORKSHOP_BROWSE_PAGE, {
+        params: { appid: appId },
+        responseType: 'text'
+      })
+      .then(({ data }) => parseWorkshopTags(data))
+      .catch((error: unknown) => {
+        // Retry on the next visit
+        tagCache.delete(appId)
+        logWarning(
+          [`Unable to load Workshop categories for ${appId}`, String(error)],
+          LogPrefix.Steam
+        )
+        return []
+      })
+    tagCache.set(appId, cached)
+  }
+  return cached
 }
 
 export async function getWorkshopDetails(

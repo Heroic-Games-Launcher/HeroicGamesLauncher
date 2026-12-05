@@ -254,6 +254,13 @@ export interface SteamWorkshopItemPage {
   commentsTotal: number
 }
 
+/** One category group, e.g. "Craft Type". */
+export interface SteamWorkshopTagGroup {
+  // Empty for the unnamed group
+  name: string
+  tags: { name: string; label: string }[]
+}
+
 export interface SteamWorkshopPage {
   items: SteamWorkshopItem[]
   total: number

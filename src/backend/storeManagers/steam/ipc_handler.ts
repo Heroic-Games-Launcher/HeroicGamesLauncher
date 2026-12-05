@@ -19,6 +19,7 @@ import {
   getWorkshopDetails,
   getWorkshopItemPage,
   getWorkshopStatus,
+  getWorkshopTags,
   postWorkshopComment,
   runWorkshopAction,
   setWorkshopFavorite,
@@ -211,6 +212,8 @@ addHandler('installSteamWineRuntime', async () => {
 addHandler('browseSteamWorkshop', async (_e, appId, options) =>
   browseWorkshop(appId, options)
 )
+
+addHandler('getSteamWorkshopTags', async (_e, appId) => getWorkshopTags(appId))
 
 addHandler('getSteamWorkshopStatus', async (_e, appId) =>
   getWorkshopStatus(appId)

@@ -37,6 +37,7 @@ export const handleSteamCloudSyncStatusChanged = frontendListenerSlot('steamClou
 export const handleSteamDataFetchFailed = frontendListenerSlot('steamDataFetchFailed')
 export const browseSteamWorkshop = makeHandlerInvoker('browseSteamWorkshop')
 export const getSteamWorkshopStatus = makeHandlerInvoker('getSteamWorkshopStatus')
+export const getSteamWorkshopTags = makeHandlerInvoker('getSteamWorkshopTags')
 export const getSteamWorkshopDetails = makeHandlerInvoker('getSteamWorkshopDetails')
 export const runSteamWorkshopAction = makeHandlerInvoker('runSteamWorkshopAction')
 export const handleSteamWorkshopProgress = frontendListenerSlot('steamWorkshopProgress')

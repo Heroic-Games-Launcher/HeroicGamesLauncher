@@ -187,3 +187,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Two lines, keeps cards aligned */
+.workshopCard .discountCard__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+  min-height: 2.6em;
+}

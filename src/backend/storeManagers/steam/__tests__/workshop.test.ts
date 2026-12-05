@@ -3,6 +3,8 @@ import {
   browseWorkshop,
   getWorkshopFavorites,
   getWorkshopUserFiles,
+  getWorkshopTags,
+  parseWorkshopTags,
   runWorkshopAction,
   voteWorkshopItem
 } from '../workshop'
@@ -293,5 +295,67 @@ describe('getWorkshopFavorites', () => {
 
     expect(aurelia).toHaveBeenCalledWith(['workshop', 'favorites', '1942280'])
     expect(items).toMatchObject([{ id: '3358859974', title: 'DmgMeter' }])
+  })
+})
+
+describe('Workshop categories', () => {
+  // Trimmed copy of the page data
+  const page = (declaredTags: unknown) => {
+    const data = JSON.stringify({ steamid: '0', declaredTags })
+    const ssr = JSON.stringify({
+      route: '/workshop/browse',
+      loaderData: [data]
+    })
+    return `<html><script type="application/json" id="valve-ssr-data" nonce="x">${ssr}</script></html>`
+  }
+  const ksp = page({
+    mtx_tags: [],
+    readytouse_tags: [
+      {
+        name: '',
+        htmlelement: 'checkbox',
+        tags: [
+          { id: '1', name: 'Craft', display_name: 'Craft', admin_only: false },
+          { id: '2', name: 'Hidden', display_name: 'Hidden', admin_only: true }
+        ]
+      },
+      {
+        name: 'Craft Type',
+        htmlelement: 'checkbox',
+        tags: [{ id: '3', name: 'Plane', display_name: 'Flugzeug' }]
+      },
+      { name: '#SharedFiles_Empty', htmlelement: 'checkbox', tags: [] }
+    ]
+  })
+
+  it('reads the ready-to-use groups', () => {
+    expect(parseWorkshopTags(ksp)).toEqual([
+      { name: '', tags: [{ name: 'Craft', label: 'Craft' }] },
+      { name: 'Craft Type', tags: [{ name: 'Plane', label: 'Flugzeug' }] }
+    ])
+  })
+
+  it('returns nothing for an unknown page', () => {
+    expect(parseWorkshopTags('<html></html>')).toEqual([])
+  })
+
+  it('caches per game', async () => {
+    mockGet.mockResolvedValue({ data: ksp })
+    await getWorkshopTags('220200')
+    const groups = await getWorkshopTags('220200')
+    expect(groups).toHaveLength(2)
+    expect(mockGet).toHaveBeenCalledTimes(1)
+  })
+
+  it('passes tags to Aurelia', async () => {
+    aurelia.mockResolvedValueOnce({ items: [] })
+    await browseWorkshop('220200', {
+      sort: 'trend',
+      count: 10,
+      cursor: '*',
+      tags: ['Craft', 'Plane']
+    })
+    const args = aurelia.mock.calls[0][0]
+    expect(args.slice(-4)).toEqual(['--tag', 'Craft', '--tag', 'Plane'])
   })
 })

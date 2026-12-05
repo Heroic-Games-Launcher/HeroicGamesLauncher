@@ -2110,6 +2110,7 @@
         "favourites_one": "{{count}} favourite",
         "favourites_other": "{{count}} favourites",
         "filters": {
+            "categories": "Categories",
             "updatesOnly": "Updates only"
         },
         "item": {
@@ -2162,6 +2163,7 @@
             "recent": "Most recent",
             "subscriptions": "Most subscribed",
             "text": "Relevance",
+            "title": "Title (A-Z)",
             "trend": "Trending",
             "updated": "Recently updated"
         },

@@ -18,7 +18,8 @@ import type { GameInfo } from 'common/types'
 import type {
   SteamWorkshopAction,
   SteamWorkshopItem,
-  SteamWorkshopSort
+  SteamWorkshopSort,
+  SteamWorkshopTagGroup
 } from 'common/types/steam'
 import DiscountPagination from 'frontend/screens/Discounts/components/DiscountPagination'
 import { PAGE_SIZE_OPTIONS } from 'frontend/screens/Discounts/helpers'
@@ -29,6 +30,17 @@ import 'frontend/screens/Discounts/components/DiscountFilters/index.scss'
 import './index.scss'
 
 type WorkshopTab = 'browse' | 'installed' | 'favourites'
+// Sorting for the local lists
+type ListSort = 'updated' | 'created' | 'title'
+
+const LIST_SORTERS: Record<
+  ListSort,
+  (a: SteamWorkshopItem, b: SteamWorkshopItem) => number
+> = {
+  updated: (a, b) => b.timeUpdated - a.timeUpdated,
+  created: (a, b) => (b.timeCreated ?? 0) - (a.timeCreated ?? 0),
+  title: (a, b) => a.title.localeCompare(b.title)
+}
 
 const DEFAULT_PAGE_SIZE = 50
 const SEARCH_DEBOUNCE_MS = 400
@@ -41,6 +53,8 @@ interface StoredView {
   pageSize: number
   updatesOnly: boolean
   showMature: boolean
+  tags: string[]
+  listSort: ListSort
   cursors: string[]
   page: number
 }
@@ -73,6 +87,11 @@ export default function Workshop() {
   const [pageSize, setPageSize] = useState(stored.pageSize ?? DEFAULT_PAGE_SIZE)
   const [updatesOnly, setUpdatesOnly] = useState(stored.updatesOnly ?? false)
   const [showMature, setShowMature] = useState(stored.showMature ?? false)
+  const [tags, setTags] = useState<string[]>(stored.tags ?? [])
+  const [listSort, setListSort] = useState<ListSort>(
+    stored.listSort ?? 'updated'
+  )
+  const [tagGroups, setTagGroups] = useState<SteamWorkshopTagGroup[]>([])
 
   // Browse pages are cursor based
   const [cursors, setCursors] = useState<string[]>(
@@ -98,12 +117,27 @@ export default function Workshop() {
   }, [appName])
 
   useEffect(() => {
+    let cancelled = false
+    void window.api.getSteamWorkshopTags(appName).then((groups) => {
+      if (!cancelled) setTagGroups(groups)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [appName])
+
+  const toggleTag = (tag: string) =>
+    setTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    )
+
+  useEffect(() => {
     const timer = setTimeout(() => setSearch(searchInput), SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(timer)
   }, [searchInput])
 
   // New query restarts at page one
-  const queryKey = JSON.stringify([appName, search, sortBy, pageSize])
+  const queryKey = JSON.stringify([appName, search, sortBy, pageSize, tags])
   const lastQueryKey = useRef(queryKey)
   useEffect(() => {
     if (lastQueryKey.current === queryKey) return
@@ -120,6 +154,8 @@ export default function Workshop() {
       pageSize,
       updatesOnly,
       showMature,
+      tags,
+      listSort,
       cursors,
       page
     }
@@ -132,6 +168,8 @@ export default function Workshop() {
     pageSize,
     updatesOnly,
     showMature,
+    tags,
+    listSort,
     cursors,
     page
   ])
@@ -149,7 +187,8 @@ export default function Workshop() {
         // Relevance fits text search best
         sort: search && sortBy === 'trend' ? 'text' : sortBy,
         count: pageSize,
-        cursor
+        cursor,
+        tags
       })
       .then((result) => {
         if (cancelled) return
@@ -179,7 +218,7 @@ export default function Workshop() {
     return () => {
       cancelled = true
     }
-  }, [tab, appName, search, sortBy, pageSize, cursor, page, t])
+  }, [tab, appName, search, sortBy, pageSize, cursor, page, tags, t])
 
   // Installed and favourites tabs
   const loadList = useCallback(async () => {
@@ -228,13 +267,15 @@ export default function Workshop() {
 
   const listFiltered = useMemo(() => {
     const query = searchInput.trim().toLowerCase()
-    return listItems.filter((item) => {
+    const filtered = listItems.filter((item) => {
       if (query && !item.title.toLowerCase().includes(query)) return false
       if (updatesOnly && !status.get(item.id)?.updateAvailable) return false
       if (!showMature && item.mature) return false
+      if (!tags.every((tag) => item.tags.includes(tag))) return false
       return true
     })
-  }, [listItems, searchInput, updatesOnly, showMature, status])
+    return filtered.sort(LIST_SORTERS[listSort])
+  }, [listItems, searchInput, updatesOnly, showMature, status, tags, listSort])
 
   const isBrowse = tab === 'browse'
   const shown = isBrowse
@@ -245,6 +286,7 @@ export default function Workshop() {
     ? Math.min(cursors.length, Math.max(1, Math.ceil(total / pageSize)))
     : Math.max(1, Math.ceil(listFiltered.length / pageSize))
   const isLoading = isBrowse ? loading : listLoading
+  const itemCount = isBrowse ? total : listFiltered.length
   const updateCount = [...status.values()].filter(
     (row) => row.updateAvailable
   ).length
@@ -254,6 +296,8 @@ export default function Workshop() {
     sortBy !== 'trend' ||
     updatesOnly ||
     showMature ||
+    tags.length > 0 ||
+    listSort !== 'updated' ||
     pageSize !== DEFAULT_PAGE_SIZE
 
   const handleReset = () => {
@@ -261,6 +305,8 @@ export default function Workshop() {
     setSortBy('trend')
     setUpdatesOnly(false)
     setShowMature(false)
+    setTags([])
+    setListSort('updated')
     setPageSize(DEFAULT_PAGE_SIZE)
   }
 
@@ -277,6 +323,15 @@ export default function Workshop() {
       label: t('workshop.sort.updated', 'Recently updated')
     },
     { value: 'text', label: t('workshop.sort.text', 'Relevance') }
+  ]
+
+  const listSortOptions: { value: ListSort; label: string }[] = [
+    {
+      value: 'updated',
+      label: t('workshop.sort.updated', 'Recently updated')
+    },
+    { value: 'created', label: t('workshop.sort.recent', 'Most recent') },
+    { value: 'title', label: t('workshop.sort.title', 'Title (A-Z)') }
   ]
 
   return (
@@ -375,7 +430,57 @@ export default function Workshop() {
               </FilterSection>
             )}
 
-            <FilterSection label={t('discounts.filters.pageSize', 'Per page')}>
+            {!isBrowse && (
+              <FilterSection label={t('discounts.filters.sort', 'Sort by')}>
+                <SelectField
+                  htmlId="workshopFilters__listSort"
+                  value={listSort}
+                  onChange={(e) => setListSort(e.target.value as ListSort)}
+                  extraClass="discountFilters__dropdown"
+                >
+                  {listSortOptions.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </SelectField>
+              </FilterSection>
+            )}
+
+            {tagGroups.map((group) => (
+              <FilterSection
+                key={group.name || 'categories'}
+                label={
+                  group.name || t('workshop.filters.categories', 'Categories')
+                }
+              >
+                {group.tags.map((tag) => (
+                  <Chip
+                    key={tag.name}
+                    active={tags.includes(tag.name)}
+                    onClick={() => toggleTag(tag.name)}
+                  >
+                    {tag.label}
+                  </Chip>
+                ))}
+              </FilterSection>
+            ))}
+
+            <FilterSection
+              className="workshopScreen__pageSize"
+              label={
+                <>
+                  {t('discounts.filters.pageSize', 'Per page')}
+                  {!isLoading && itemCount > 0 && (
+                    <span className="workshopScreen__count">
+                      {t('workshop.total', '{{count}} items', {
+                        count: itemCount
+                      })}
+                    </span>
+                  )}
+                </>
+              }
+            >
               <SelectField
                 htmlId="workshopFilters__pageSize"
                 value={String(pageSize)}
@@ -439,11 +544,6 @@ export default function Workshop() {
             </p>
           ) : (
             <>
-              {isBrowse && total > 0 && (
-                <p className="workshopScreen__count">
-                  {t('workshop.total', '{{count}} items', { count: total })}
-                </p>
-              )}
               <div className="discountsScreen__grid">
                 {shown.map((item) => (
                   <WorkshopCard
