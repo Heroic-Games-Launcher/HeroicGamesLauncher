@@ -11,7 +11,19 @@
             "message": "Toto může trvat dlouho, jste si jisti?",
             "path": "Vyberte, kam se chcete přesunout",
             "title": "Přesunout instalaci hry",
-            "steamMessage": "Otevře se Správce úložiště služby Steam, abyste mohli tuto hru přesunout na jiný disk. Po dokončení se stránka Heroic znovu načte."
+            "steamMessage": "Otevře se Správce úložiště služby Steam, abyste mohli tuto hru přesunout na jiný disk. Po dokončení se stránka Heroic znovu načte.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NE",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Vybrat Obrázek"
         },
         "sideload": {
-            "exe": "Vybrat spustitelný soubor"
+            "exe": "Vybrat spustitelný soubor",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Pokračovat v instalaci",
             "message": "Chcete PONECHAT stažené soubory?",
             "title": "Zastavit instalaci",
             "removeFromQueue": "Odebrat z fronty",
-            "titleQueued": "Odebrat z fronty"
+            "titleQueued": "Odebrat z fronty",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Odebrat prefix: {{prefix}}{{newLine}}Upozornění: tato akce je nevratná a také odstraní nezálohované uložené soubory.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Předpona Wine pro tuto hru je výchozí předpona. Pokud to opravdu chcete smazat, musíte to udělat ručně.",
             "dlc": "Chcete odinstalovat „{{title}}“ (DLC)?",
             "cannotUninstallEpic": "Epic games nemůže být idinstalováno, když se instaluje jiná Epic hra.",
-            "gameIsRunning": "Hra {{title}} je spuštěna. Pro její odinstalaci ji zavřete."
+            "gameIsRunning": "Hra {{title}} je spuštěna. Pro její odinstalaci ji zavřete.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Tato hra má aktualizaci, přejete si ji aktualizovat nyní?",
@@ -69,7 +86,8 @@
             "message": "Tato hra nemusí v režimu offline fungovat správně. Chcete ji přesto spustit?",
             "playAnyway": "Přesto Hrát",
             "title": "Offline varování"
-        }
+        },
+        "cancel": "Zrušit"
     },
     "button": {
         "add_to_favourites": "Přidat do oblíbených",
@@ -160,7 +178,15 @@
         "detailsSection": "Podrobnosti",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Zastavit instalaci"
+        "installation": "Zastavit instalaci",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Přesouvám",
@@ -233,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC",
             "installation": "Zastavit instalaci",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -323,7 +355,13 @@
                 "subtitle": "Heroic nezjistil žádný nainstalovaný software. Vyberte prosím spustitelný soubor ručně.",
                 "title": "Nebyly nalezeny žádné odkazy"
             },
-            "proton-shortcuts": "Zjištěný software"
+            "proton-shortcuts": "Zjištěný software",
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Sem vložte URL obrázku, nebo vyberte soubor z vašeho zařízení",
@@ -356,6 +394,108 @@
         "install": {
             "installing": "Probíhá instalace {{title}}…",
             "waiting-log": "Čekám na výstup instalačního programu…"
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "install": "Zastavit instalaci",
+                "options": "Volby",
+                "options-desc": "Spustitelný soubor a volby"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "description": "",
+                "waiting-log": "Čekám na výstup instalačního programu…"
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Pokračovat v instalaci"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Zrušit"
+            },
+            "downloading": "",
+            "cancel": "Zrušit",
+            "installed": "Nainstalováno",
+            "add": "Přidat",
+            "badge-launcher": "Spustit"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Pokročilé"
         }
     },
     "specs": {
@@ -395,7 +535,10 @@
         "redist": "Instalace Redistributables ({{redist}})",
         "importing": "Importování",
         "removed": "Odstranit",
-        "unavailable": "Není k dispozici"
+        "unavailable": "Není k dispozici",
+        "delisted": "",
+        "moving-preparing": "Připravuji…",
+        "moving-short": "Přesouvám"
     },
     "submenu": {
         "addShortcut": "Přidat zástupce",
@@ -432,7 +575,12 @@
             "collapsible": "Integrace REDmod"
         },
         "versionCollapsable": "Verze hry",
-        "nodlcs": "Není dostupné žádné DLC"
+        "nodlcs": "Není dostupné žádné DLC",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice2": "Po kliknutí na Instalovat spustí Heroic aplikaci, aby dokončil proces instalace",
@@ -474,7 +622,23 @@
         },
         "status": {
             "bundle": "Balíčky",
-            "unowned": "Nevlastněné"
+            "unowned": "Nevlastněné",
+            "free": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -494,6 +658,47 @@
     "store_status_warning": {
         "agree": "Souhlasím",
         "cancel": "Zrušit",
-        "title": "Upozornění"
+        "title": "Upozornění",
+        "removed": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Nainstalované Hry",
+        "cancel": "Zrušit",
+        "title": "Nainstalované Hry"
     }
 }
