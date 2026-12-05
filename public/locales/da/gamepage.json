@@ -9,7 +9,19 @@
             "path": "Vælg hvor du vil flytte til",
             "title": "Flyt spilinstallation",
             "message": "Dette kan tage lang tid. Er du sikker?",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NEJ",
         "repair": {
@@ -21,7 +33,10 @@
             "message": "Ønsker du at BEHOLDE hentede filer?",
             "title": "Afbryd installation",
             "removeFromQueue": "Fjern fra Kø",
-            "titleQueued": "Fjern fra Kø"
+            "titleQueued": "Fjern fra Kø",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Fjern præfiks: {{prefix}}{{newLine}}Bemærk: Dette kan ikke fortrydes og vil også fjerne ikke sikkerhedskopierede gemte data.",
@@ -32,7 +47,8 @@
             "prefix_warning": "Wine-præfikset for dette spil er standardpræfikset. Hvis du vil slette det, må du gøre det manuelt.",
             "dlc": "Vil du afinstallere \"{{title}}\" DLC?",
             "gameIsRunning": "{{title}} kører. Luk spillet for at afinstallere det.",
-            "cannotUninstallEpic": "Epic Games kan ikke afinstalleres, mens et andet Epic-spil bliver installeret."
+            "cannotUninstallEpic": "Epic Games kan ikke afinstalleres, mens et andet Epic-spil bliver installeret.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "title": "Spillet Behøver Opdatering",
@@ -50,7 +66,8 @@
             "title": "Vælg EXE at køre"
         },
         "sideload": {
-            "exe": "Vælg Eksekverbar"
+            "exe": "Vælg Eksekverbar",
+            "launcher-exe": ""
         },
         "close": "Luk",
         "warning": {
@@ -69,7 +86,8 @@
         "sync": {
             "force_download_warning": "Lokale gemte data bliver slettet. Vil du fortsætte?",
             "force_upload_warning": "Gamte data i skyen bliver overskrevet. Vil du fortsætte?"
-        }
+        },
+        "cancel": "Afbryd"
     },
     "button": {
         "cancel": "Paus/Afbryd",
@@ -161,7 +179,15 @@
         "about": "",
         "detailsSection": "Oplysninger",
         "heroicLogoAlt": "Heroic Games Launcher",
-        "installation": "Stop installationen"
+        "installation": "Stop installationen",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Flytter",
@@ -220,8 +246,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLC'er",
-            "installation": "Stop installationen"
-        }
+            "installation": "Stop installationen",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "playing": {
@@ -291,7 +324,10 @@
         "redist": "Installerer Redistributables ({{redist}})",
         "importing": "Importerer",
         "unavailable": "Ingen DLC tilgængelig",
-        "moving-short": "Flytter"
+        "moving-short": "Flytter",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": ""
     },
     "submenu": {
         "addShortcut": "Opret genvej",
@@ -352,7 +388,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Indsæt en billed-URL her, eller vælg en fra din computer",
@@ -385,6 +427,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "options": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Stop installationen"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Fortsæt installationen"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Afbryd"
+            },
+            "downloading": "",
+            "cancel": "Afbryd",
+            "installed": "Installeret",
+            "add": "Tilføj",
+            "badge-launcher": "Start"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avanceret"
         }
     },
     "setting": {
@@ -421,7 +565,12 @@
             "enable": "Aktiver mods"
         },
         "versionCollapsable": "Spil Version",
-        "dlcsCollapsible": "DLC"
+        "dlcsCollapsible": "DLC",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "Open": "Åbn",
     "wikiLink": "Vigtig information om dette spil, læs dette:&nbsp;<1>Åbn side</1>",
@@ -447,6 +596,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -464,6 +633,49 @@
         }
     },
     "store_status_warning": {
+        "cancel": "Afbryd",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": "",
         "cancel": "Afbryd"
     }
 }
