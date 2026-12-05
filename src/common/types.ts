@@ -273,6 +273,7 @@ export interface GameInfo {
   isUbisoftManaged?: boolean
   is_mac_native?: boolean
   is_linux_native?: boolean
+  availablePlatforms?: InstallPlatform[]
   // True for Steam games that come from a Steam Family member's library
   isFamilyShare?: boolean
   itchio_source?: ItchioGameSource

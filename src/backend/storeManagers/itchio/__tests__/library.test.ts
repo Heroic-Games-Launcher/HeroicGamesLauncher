@@ -212,6 +212,14 @@ describe('itch.io library refresh', () => {
               ...makeGame(42, 'Windows only'),
               platforms: { windows: true }
             }
+          },
+          {
+            id: 4,
+            gameId: 43,
+            game: {
+              ...makeGame(43, 'All platforms'),
+              platforms: { linux: true, osx: true, windows: true }
+            }
           }
         ]
       }),
@@ -223,11 +231,23 @@ describe('itch.io library refresh', () => {
     await new ItchioLibraryManager().refresh()
 
     const library = refreshedLibrary()
-    expect(libraryEntry(library, 'Linux only').is_linux_native).toBe(true)
-    expect(libraryEntry(library, 'Linux and Windows').is_linux_native).toBe(
-      true
-    )
-    expect(libraryEntry(library, 'Windows only').is_linux_native).toBe(false)
+    const linuxOnly = libraryEntry(library, 'Linux only')
+    expect(linuxOnly.is_linux_native).toBe(true)
+    expect(linuxOnly.availablePlatforms).toEqual(['linux'])
+
+    const both = libraryEntry(library, 'Linux and Windows')
+    expect(both.is_linux_native).toBe(true)
+    expect(both.availablePlatforms).toEqual(['linux', 'Windows'])
+
+    const windowsOnly = libraryEntry(library, 'Windows only')
+    expect(windowsOnly.is_linux_native).toBe(false)
+    expect(windowsOnly.availablePlatforms).toEqual(['Windows'])
+
+    expect(libraryEntry(library, 'All platforms').availablePlatforms).toEqual([
+      'linux',
+      'Mac',
+      'Windows'
+    ])
   })
 
   it('keeps the owned games when the bundle/collection sources fail', async () => {

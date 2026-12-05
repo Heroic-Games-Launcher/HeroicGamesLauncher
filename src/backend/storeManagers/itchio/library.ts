@@ -120,6 +120,10 @@ function gameToGameInfo(game: ItchioGame): ItchioGameInfo {
   // with Linux as the default when available.
   const is_mac_native = Boolean(platforms.osx)
   const is_linux_native = Boolean(platforms.linux)
+  const availablePlatforms: InstallPlatform[] = []
+  if (is_linux_native) availablePlatforms.push('linux')
+  if (is_mac_native) availablePlatforms.push('Mac')
+  if (platforms.windows) availablePlatforms.push('Windows')
   return {
     app_name: gameToAppName(game),
     runner: 'itchio',
@@ -133,7 +137,8 @@ function gameToGameInfo(game: ItchioGame): ItchioGameInfo {
     developer: game.user?.displayName || game.user?.username,
     description: game.shortText,
     is_mac_native,
-    is_linux_native
+    is_linux_native,
+    availablePlatforms
   }
 }
 
