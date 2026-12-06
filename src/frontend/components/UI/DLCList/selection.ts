@@ -1,4 +1,4 @@
-export type DlcMasterState = 'all' | 'partial' | 'none'
+type DlcMasterState = 'all' | 'partial' | 'none'
 
 export function getDlcMasterState(
   selected: string[],

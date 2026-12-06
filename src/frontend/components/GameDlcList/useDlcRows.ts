@@ -9,7 +9,7 @@ import { getGameInfo, getInstallInfo } from 'frontend/helpers'
 export type StoreDlc = GOGDLCInfo | LegendaryDLCInfo | SteamInstallDlcInfo
 
 // Epic DLC data from the library
-export interface DlcDetails {
+interface DlcDetails {
   imageUrl?: string
   storeUrl?: string
   size?: number
