@@ -29,7 +29,15 @@
         "status": "Κατάσταση",
         "title": "Αυτό το παιχνίδι περιλαμβάνει λογισμικό anticheat",
         "multiplayer_may_not_work": "Μπορεί να μην λειτουργεί λόγω άρνησης ή ελλειπής υποστήριξης anticheat.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Επιλέξτε φάκελο για το πρόθεμα Wine",
@@ -231,7 +251,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Ακύρωση",
@@ -267,7 +288,9 @@
             "search": "",
             "exit": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Εγχειρίδιο χρήσης",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "Δίσκος",
             "speed": "Download",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Λήψεις",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -326,9 +352,47 @@
         "context": {
             "error": "Σφάλμα",
             "game": "Games",
-            "store": "Κατάστημα"
+            "store": "Κατάστημα",
+            "runner": ""
         },
-        "unknown-error": "Άγνωστο Σφάλμα"
+        "unknown-error": "Άγνωστο Σφάλμα",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Αγαπημένα",
     "game": {
@@ -336,7 +400,19 @@
         "store": "Κατάστημα",
         "title": "Τίτλος παιχνιδιού",
         "modify": "Τροποποίηση Εγκατάστασης",
-        "settings": "Ρυθμίσεις παιχνιδιού"
+        "settings": "Ρυθμίσεις παιχνιδιού",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -381,7 +457,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "Το FSR της AMD συμβάλλει στην ενίσχυση του ρυθμού καρέ αναβαθμίζοντας χαμηλότερες αναλύσεις σε λειτουργία πλήρους οθόνης. Η ποιότητα της εικόνας αυξάνεται από 5 σε 1 με το κόστος μιας μικρής μείωσης της απόδοσης. Η ενεργοποίηση μπορεί να βελτιώσει την απόδοση.",
@@ -483,7 +561,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -511,12 +590,18 @@
             "message": "Το Wine χρησιμοποιεί αυτό που ονομάζεται WINEPREFIX για να ενσωματώσει εφαρμογές των Windows. Αυτό το prefix περιέχει τα αρχεία ρύθμισης παραμέτρων του Wine και μια αναπαράσταση των αρχείων του C: (του κύριου δίσκου των Windows). Σε αυτήν την αναπαράσταση του δίσκου C:, αποθηκεύονται τα αρχεία αποθήκευσης του παιχνιδιού σας και άλλα απαιτούμενα που έχουν εγκατασταθεί μέσω του winetricks."
         },
         "wine-path-invalid": "Το Wine Path δεν είναι έγκυρο, επιλέξτε άλλο.",
-        "wine-path-none-found": "Δεν βρέθηκε έκδοση Wine, κατεβάστε μία από το Wine Manager"
+        "wine-path-none-found": "Δεν βρέθηκε έκδοση Wine, κατεβάστε μία από το Wine Manager",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Επιλέξτε διαδρομή εγκατάστασης",
         "anticheat": {
-            "details": "Λεπτομέριες"
+            "details": "Λεπτομέριες",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -535,7 +620,9 @@
         "hideAlphabetFilter": "Απόκρυψη Αλφαβητικού Φίλτρου",
         "showAlphabetFilter": "Εμφάνιση Αλφαβητικού Φίλτρου",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Συλλογή",
     "loading": {
@@ -578,7 +665,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Ο συγχρονισμός ολοκληρώθηκε",
@@ -1077,7 +1169,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1134,7 +1234,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1330,7 +1468,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1745,7 +1885,8 @@
             "navigate": "",
             "quit": "",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "",
         "card": {
@@ -2099,7 +2240,29 @@
         "collections": {
             "back": "Πίσω",
             "gameGroup": "Τίτλος παιχνιδιού",
-            "close": "Kλείσιμο"
+            "close": "Kλείσιμο",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }
