@@ -52,6 +52,11 @@ export interface GOGDLInstallInfo {
   }
 }
 
+export interface GogDlcMeta {
+  imageUrl: string
+  storeUrl?: string
+}
+
 export interface DLCInfo {
   app_name: string
   title: string

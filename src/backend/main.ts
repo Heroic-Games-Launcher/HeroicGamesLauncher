@@ -878,6 +878,10 @@ addHandler('getGOGLinuxInstallersLangs', async (event, appName) =>
   libraryManagerMap['gog'].getLinuxInstallersLanguages(appName)
 )
 
+addHandler('getGOGDlcMeta', async (event, appNames) =>
+  libraryManagerMap['gog'].getDlcMeta(appNames)
+)
+
 addHandler(
   'getInstallInfo',
   async (event, appName, runner, installPlatform, build, branch) => {

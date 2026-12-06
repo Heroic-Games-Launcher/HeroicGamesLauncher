@@ -24,7 +24,8 @@ import {
   GOGCredentials,
   GOGv1Manifest,
   GOGv2Manifest,
-  GOGSessionSyncQueueItem
+  GOGSessionSyncQueueItem,
+  GogDlcMeta
 } from 'common/types/gog'
 import { dirname, join } from 'node:path'
 import { existsSync, readFileSync } from 'graceful-fs'
@@ -1445,6 +1446,31 @@ export default class GOGLibraryManager implements LibraryManager {
       .catch(() => null)
 
     return response
+  }
+
+  private dlcMetaCache = new Map<string, GogDlcMeta>()
+
+  /**
+   * Artwork and store page of DLCs
+   * @param appNames DLC product ids
+   */
+  async getDlcMeta(appNames: string[]): Promise<Record<string, GogDlcMeta>> {
+    const entries = await Promise.all(
+      appNames.map(async (appName): Promise<[string, GogDlcMeta] | null> => {
+        const cached = this.dlcMetaCache.get(appName)
+        if (cached) return [appName, cached]
+        const response = await this.getProductApi(appName)
+        if (!response?.data) return null
+        const { art_cover } = productToGameInfo(response.data, appName)
+        const meta: GogDlcMeta = {
+          imageUrl: art_cover,
+          storeUrl: response.data.links?.product_card || undefined
+        }
+        this.dlcMetaCache.set(appName, meta)
+        return [appName, meta]
+      })
+    )
+    return Object.fromEntries(entries.filter((entry) => entry !== null))
   }
 
   /**

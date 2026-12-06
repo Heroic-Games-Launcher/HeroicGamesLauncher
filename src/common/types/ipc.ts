@@ -59,7 +59,7 @@ import type {
   CatalogProduct,
   GogDealsRegion
 } from './discounts'
-import type { GOGCloudSavesLocation, UserData } from './gog'
+import type { GOGCloudSavesLocation, GogDlcMeta, UserData } from './gog'
 import type { NileLoginData, NileRegisterData, NileUserData } from './nile'
 import type {
   ItchioLoginData,
@@ -248,6 +248,7 @@ interface AsyncIPCFunctions {
     runner: Runner
   ) => Promise<GameSettings | null>
   getGOGLinuxInstallersLangs: (appName: string) => Promise<string[]>
+  getGOGDlcMeta: (appNames: string[]) => Promise<Record<string, GogDlcMeta>>
   getInstallInfo: (
     appName: string,
     runner: Runner,

@@ -134,6 +134,10 @@
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Disabled",
+    "dlc": {
+        "confirmAdd": "Download and add \"{{title}}\" to this game?",
+        "confirmRemove": "Remove \"{{title}}\" from this game?"
+    },
     "edit-game": {
         "advanced": "Advanced",
         "cover": "Cover Art",

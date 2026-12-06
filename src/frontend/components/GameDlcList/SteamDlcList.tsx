@@ -8,7 +8,7 @@ interface Props {
   onChange: () => Promise<void>
 }
 
-const DlcList = ({ dlcs, onChange }: Props) => {
+const SteamDlcList = ({ dlcs, onChange }: Props) => {
   const { t } = useTranslation('gamepage')
   const [busy, setBusy] = useState<Set<string>>(new Set())
 
@@ -54,4 +54,4 @@ const DlcList = ({ dlcs, onChange }: Props) => {
   )
 }
 
-export default DlcList
+export default SteamDlcList
