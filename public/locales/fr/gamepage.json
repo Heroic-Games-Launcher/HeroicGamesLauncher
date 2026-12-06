@@ -11,7 +11,19 @@
             "message": "Cette opération peut prendre beaucoup de temps. Êtes-vous certain(e) de vouloir continuer ?",
             "path": "Choisir où vous voulez le déplacer",
             "title": "Déplacer le répertoire du jeu",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NON",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Sélectionner une image"
         },
         "sideload": {
-            "exe": "Sélectionner un exécutable"
+            "exe": "Sélectionner un exécutable",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Poursuivre l’installation",
             "message": "Garder les fichiers déjà téléchargés pour recommencer plus tard, ou les supprimer pour libérer de l'espace disque.",
             "title": "Interrompre l’installation?",
             "removeFromQueue": "Retirer de la file",
-            "titleQueued": "Retirer de la file"
+            "titleQueued": "Retirer de la file",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Supprimer la bouteille : {{prefix}}{{newLine}}Avertissement : cette opération est irréversible et supprimera également les fichiers de sauvegarde du jeu.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Le préfixe utilisé par Wine pour ce jeu est le préfixe par défaut. Si vous voulez vraiment le supprimer, il vous faudra y procéder manuellement.",
             "dlc": "Voulez-vous désinstaller « {{title}} » (extension) ?",
             "cannotUninstallEpic": "Les jeux Epic Games ne peuvent pas être désinstallés lorsqu’un autre jeu Epic Games est en cours d’installation.",
-            "gameIsRunning": "{{title}} est en cours d’exécution. Fermez le jeu avant de tenter de le désinstaller."
+            "gameIsRunning": "{{title}} est en cours d’exécution. Fermez le jeu avant de tenter de le désinstaller.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Une mise à jour est disponible pour ce jeu. Souhaitez-vous le mettre à jour maintenant ?",
@@ -69,7 +86,8 @@
             "playAnyway": "Jouer quand même",
             "title": "Avertissement hors-ligne"
         },
-        "ok": "D'accord"
+        "ok": "D'accord",
+        "cancel": "Annuler"
     },
     "button": {
         "add_to_favourites": "Ajouter aux favoris",
@@ -160,7 +178,15 @@
         "detailsSection": "Détails",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Arrêter l'installation"
+        "installation": "Arrêter l'installation",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Déplacement",
@@ -233,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC",
             "installation": "Arrêter l'installation",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -322,7 +354,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Coller ici l'URL d'une image ou sélectionnez-en une provenant de votre ordinateur",
@@ -355,6 +393,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Arrêter l'installation",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Continuer l'installation"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Annuler"
+            },
+            "downloading": "",
+            "cancel": "Annuler",
+            "installed": "Installé",
+            "add": "Ajouter",
+            "badge-launcher": "Lancer"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avancé"
         }
     },
     "specs": {
@@ -393,7 +533,10 @@
         "redist": "Installation du paquet redistribuable {{redist}}",
         "importing": "Importation",
         "removed": "Supprimer",
-        "unavailable": "Aucune extension n'est disponible"
+        "unavailable": "Aucune extension n'est disponible",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "Déplacement"
     },
     "submenu": {
         "addShortcut": "Ajouter un raccourci",
@@ -430,7 +573,12 @@
             "collapsible": "Intégration REDmod"
         },
         "versionCollapsable": "Version du jeu",
-        "nodlcs": "Aucune extension n’est disponible"
+        "nodlcs": "Aucune extension n’est disponible",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice2": "Après avoir cliqué sur Installer, Heroic exécutera l'application afin de terminer le processus d'installation",
@@ -469,6 +617,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -487,6 +655,48 @@
     },
     "store_status_warning": {
         "cancel": "Annuler",
-        "title": "Attention"
+        "title": "Attention",
+        "removed": "",
+        "agree": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Jeux installés",
+        "cancel": "Annuler",
+        "title": "Jeux installés"
     }
 }
