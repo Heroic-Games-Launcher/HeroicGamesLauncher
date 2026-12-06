@@ -11,7 +11,19 @@
             "message": "Ini bisa memakan waktu yang lama, apakah Anda yakin?",
             "path": "Pilih di mana Anda ingin pindahkan",
             "title": "Pindahkan Pemasangan Gim",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "TIDAK",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Pilih Gambar"
         },
         "sideload": {
-            "exe": "Pilih Executable"
+            "exe": "Pilih Executable",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Tetap Memasang",
             "message": "Apakah Anda ingin MENYIMPAN berkas yang diunduh?",
             "title": "Hentikan Pemasangan",
             "removeFromQueue": "Hapus dari Antrian",
-            "titleQueued": "Hapus dari Antrian"
+            "titleQueued": "Hapus dari Antrian",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Hapus prefiks: {{prefix}}{{newLine}}Catatan: Tindakan ini tidak dapat dibatalkan dan akan menghapus berkas yang belum dicadangkan.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Prefiks Wine bawaan digunakan untuk game ini. Jika Anda benar-benar ingin menghapusnya, Anda harus melakukannya secara manual.",
             "dlc": "Apakah Anda ingin mencopot pemasangan \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Epic Games tidak dapat menghapus pemasangan saat gim lain sedang diinstal.",
-            "gameIsRunning": "{{title}} sedang berjalan. Tutup gim untuk menghapus instalasi."
+            "gameIsRunning": "{{title}} sedang berjalan. Tutup gim untuk menghapus instalasi.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Gim ini memiliki pembaruan, terapkan pembaruan sekarang?",
@@ -68,7 +85,8 @@
             "message": "Game ini mungkin tidak berfungsi dengan baik saat offline. Apakah Anda tetap ingin bermain?",
             "playAnyway": "Tetap Mainkan",
             "title": "Peringatan Offline"
-        }
+        },
+        "cancel": "Batalkan"
     },
     "button": {
         "add_to_favourites": "Tambahkan Ke Favorit",
@@ -159,7 +177,15 @@
         "detailsSection": "Detail",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Hentikan Pemasangan"
+        "installation": "Hentikan Pemasangan",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Memindahkan",
@@ -232,8 +258,14 @@
         "tabs": {
             "dlcs": "DLC",
             "installation": "Hentikan Pemasangan",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -300,7 +332,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Tempel URL gambar atau pilih salah satu dari komputer Anda",
@@ -333,6 +371,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Hentikan Pemasangan",
+                "options": "Pilihan"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Tetap Memasang"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Batalkan"
+            },
+            "downloading": "",
+            "cancel": "Batalkan",
+            "installed": "Terpasang",
+            "add": "Tambah",
+            "badge-launcher": "Jalankan"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Tambahan"
         }
     },
     "specs": {
@@ -371,7 +511,10 @@
         "redist": "Menginstal Redistributable ({{redist}})",
         "importing": "Mengimpor",
         "removed": "Hapus",
-        "unavailable": "Tidak ada DLC yang tersedia"
+        "unavailable": "Tidak ada DLC yang tersedia",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "Memindahkan"
     },
     "submenu": {
         "addShortcut": "Tambahkan pintasan",
@@ -408,7 +551,12 @@
             "enable": "Aktifkan mod"
         },
         "versionCollapsable": "Versi Gim",
-        "dlcsCollapsible": "DLC"
+        "dlcsCollapsible": "DLC",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice1": "Gim ini dikelola oleh aplikasi pihak ketiga: \"{{application_name}}\"",
@@ -447,6 +595,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -464,6 +632,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Batalkan"
+        "cancel": "Batalkan",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Gim Terinstal",
+        "cancel": "Batalkan",
+        "title": "Gim Terinstal"
     }
 }
