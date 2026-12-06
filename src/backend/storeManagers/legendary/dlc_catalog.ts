@@ -21,6 +21,18 @@ const IMAGE_TYPES = [
   'OfferImageTall'
 ]
 
+// CDN-resized copy, full art is MBs
+function thumbnailUrl(url: string): string {
+  try {
+    const thumb = new URL(url)
+    thumb.searchParams.set('resize', '1')
+    thumb.searchParams.set('w', '360')
+    return thumb.toString()
+  } catch {
+    return url
+  }
+}
+
 // Store offers to catalog entries
 export function offersToCatalog(offers: EpicOffer[]): DlcCatalogEntry[] {
   return offers
@@ -38,7 +50,8 @@ export function offersToCatalog(offers: EpicOffer[]): DlcCatalogEntry[] {
       return {
         app_name: offer.id,
         title: offer.title,
-        imageUrl: image?.url,
+        imageUrl: image ? thumbnailUrl(image.url) : undefined,
+        imageFallbackUrl: image?.url,
         storeUrl: slug ? `https://store.epicgames.com/p/${slug}` : undefined
       }
     })

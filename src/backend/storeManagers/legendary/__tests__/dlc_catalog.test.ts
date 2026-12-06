@@ -12,8 +12,8 @@ describe('offersToCatalog', () => {
         offerType: 'DLC',
         urlSlug: 'fallback-slug',
         keyImages: [
-          { type: 'Thumbnail', url: 'thumb' },
-          { type: 'OfferImageWide', url: 'wide' }
+          { type: 'Thumbnail', url: 'https://cdn.invalid/thumb' },
+          { type: 'OfferImageWide', url: 'https://cdn.invalid/wide' }
         ],
         offerMappings: [{ pageSlug: 'game--expansion', pageType: 'offer' }]
       },
@@ -24,13 +24,15 @@ describe('offersToCatalog', () => {
       {
         app_name: 'a',
         title: 'Expansion',
-        imageUrl: 'wide',
+        imageUrl: 'https://cdn.invalid/wide?resize=1&w=360',
+        imageFallbackUrl: 'https://cdn.invalid/wide',
         storeUrl: 'https://store.epicgames.com/p/game--expansion'
       },
       {
         app_name: 'c',
         title: 'Soundtrack',
         imageUrl: undefined,
+        imageFallbackUrl: undefined,
         storeUrl: 'https://store.epicgames.com/p/ost'
       }
     ])
