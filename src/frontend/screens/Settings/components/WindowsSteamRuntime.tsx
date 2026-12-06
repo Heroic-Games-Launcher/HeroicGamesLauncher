@@ -1,7 +1,9 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { MenuItem } from '@mui/material'
+import type { WineInstallation } from 'common/types'
 import type { SteamWindowsRuntimeStatus } from 'common/types/steam'
-import { Button } from 'frontend/components/UI'
+import { Button, SelectField } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 
 export default function WindowsSteamRuntime() {
@@ -12,6 +14,7 @@ export default function WindowsSteamRuntime() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [signingIn, setSigningIn] = useState(false)
+  const [wines, setWines] = useState<WineInstallation[]>([])
 
   const refresh = useCallback(async () => {
     setStatus(await window.api.getSteamRuntimeStatus())
@@ -20,6 +23,14 @@ export default function WindowsSteamRuntime() {
   useEffect(() => {
     if (platform === 'darwin') void refresh()
   }, [platform, refresh])
+
+  useEffect(() => {
+    if (platform !== 'darwin') return
+    void window.api
+      .getAlternativeWine()
+      .then(setWines)
+      .catch(() => setWines([]))
+  }, [platform])
 
   useEffect(() => {
     if (
@@ -117,6 +128,33 @@ export default function WindowsSteamRuntime() {
     }
   }
 
+  const runnerOptions = wines.filter(
+    (wine) =>
+      wine.type !== 'toolkit' && !/game-porting-toolkit|gptk/i.test(wine.bin)
+  )
+  if (
+    status?.runnerPath &&
+    !runnerOptions.some((wine) => wine.bin === status.runnerPath)
+  ) {
+    runnerOptions.push({
+      bin: status.runnerPath,
+      name: status.runnerPath,
+      type: 'wine'
+    })
+  }
+
+  const setRunner = (bin: string) =>
+    run(
+      () => window.api.setSteamWineRunner(bin),
+      t('setting.windowsSteamRuntime.runnerSaved', 'Wine version saved.')
+    )
+
+  const stop = () =>
+    run(
+      () => window.api.stopSteamWineRuntime(),
+      t('setting.windowsSteamRuntime.stopped', 'Windows Steam stopped.')
+    )
+
   return (
     <div className="smallInputInfo">
       <p>
@@ -147,6 +185,50 @@ export default function WindowsSteamRuntime() {
                     'Windows Steam is ready.'
                   )}
       </p>
+      {status?.supported && (
+        <>
+          <SelectField
+            htmlId="steamWineRunner"
+            label={t(
+              'setting.windowsSteamRuntime.wineVersion',
+              'Wine version for Windows Steam'
+            )}
+            description={
+              status.installed
+                ? t(
+                    'setting.windowsSteamRuntime.wineVersionInstalled',
+                    'Changing this after installing Windows Steam may require reinstalling it.'
+                  )
+                : t(
+                    'setting.windowsSteamRuntime.wineVersionDescription',
+                    'Wine build used to install and run the Windows Steam client.'
+                  )
+            }
+            value={status.runnerPath ?? ''}
+            onChange={(event) => void setRunner(event.target.value)}
+            disabled={busy}
+          >
+            <MenuItem value="">
+              {t(
+                'setting.windowsSteamRuntime.wineVersionAutomatic',
+                'Automatic (recommended)'
+              )}
+            </MenuItem>
+            {runnerOptions.map((wine) => (
+              <MenuItem key={wine.bin} value={wine.bin}>
+                {wine.name}
+              </MenuItem>
+            ))}
+          </SelectField>
+          {status.winePrefix && (
+            <p>
+              {t('setting.windowsSteamRuntime.prefix', 'Prefix: {{path}}', {
+                path: status.winePrefix
+              })}
+            </p>
+          )}
+        </>
+      )}
       {status?.supported && !status.installed && (
         <Button variant="secondary" disabled={busy} onClick={install}>
           {t('setting.windowsSteamRuntime.install', 'Install Windows Steam')}
@@ -168,6 +250,19 @@ export default function WindowsSteamRuntime() {
                 )}
           </Button>
         )}
+      {status?.running && !status.loggedIn && !status.savedLogin && (
+        <p>
+          {t(
+            'setting.windowsSteamRuntime.blackWindow',
+            'If the Steam window stays black, stop Windows Steam and try again.'
+          )}
+        </p>
+      )}
+      {status?.running && (
+        <Button variant="secondary" disabled={busy} onClick={stop}>
+          {t('setting.windowsSteamRuntime.stop', 'Stop Windows Steam')}
+        </Button>
+      )}
       {message && <p>{message}</p>}
       {error && <p className="danger">{error}</p>}
     </div>

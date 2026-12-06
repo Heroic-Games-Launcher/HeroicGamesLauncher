@@ -37,8 +37,8 @@ addHandler('getSteamDlcInfo', async (_e, appName, noCache) =>
   libraryManagerMap['steam'].getDLCInfo(appName, noCache)
 )
 
-addHandler('getSteamInstallLibraries', async () =>
-  libraryManagerMap['steam'].getInstallLibraries()
+addHandler('getSteamInstallLibraries', async (_e, platform) =>
+  libraryManagerMap['steam'].getInstallLibraries(platform)
 )
 
 addHandler('getSteamDownloadLimit', async () => getSteamDownloadLimit())
@@ -203,6 +203,37 @@ addHandler('loginSteamWineRuntime', async () => {
   } catch (error) {
     logError(
       ['Failed to open the in-Wine Steam sign-in', describeError(error)],
+      LogPrefix.Steam
+    )
+    return { status: 'error' as const, error: describeError(error) }
+  }
+})
+
+// Selected Wine used to install and run the Windows Steam client
+addHandler('setSteamWineRunner', async (_e, bin) => {
+  try {
+    if (bin && isGptkRunner(bin)) {
+      throw new Error('Game Porting Toolkit cannot run Windows Steam.')
+    }
+    await runAurelia(['config', 'steam-wine-runner', bin || ''])
+    return { status: 'done' as const }
+  } catch (error) {
+    logError(
+      ['Failed to set the Windows Steam Wine runner', describeError(error)],
+      LogPrefix.Steam
+    )
+    return { status: 'error' as const, error: describeError(error) }
+  }
+})
+
+// Stops the Windows Steam client, including one left running after sign-in
+addHandler('stopSteamWineRuntime', async () => {
+  try {
+    await runAurelia(['steam-wine', 'stop'])
+    return { status: 'done' as const }
+  } catch (error) {
+    logError(
+      ['Failed to stop the in-Wine Steam client', describeError(error)],
       LogPrefix.Steam
     )
     return { status: 'error' as const, error: describeError(error) }

@@ -282,7 +282,9 @@ interface AsyncIPCFunctions {
     resolve: 'cloud' | 'local'
   ) => Promise<SteamCloudSyncStatus>
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
-  getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
+  getSteamInstallLibraries: (
+    platform?: InstallPlatform
+  ) => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
@@ -310,6 +312,14 @@ interface AsyncIPCFunctions {
     error?: string
   }>
   loginSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  setSteamWineRunner: (bin: string) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  stopSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string
   }>

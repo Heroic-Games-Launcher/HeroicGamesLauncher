@@ -1,12 +1,23 @@
 import { join } from 'path'
 import { userInfo } from 'os'
 import { spawn } from 'child_process'
-import { readFileSync, statSync, writeFileSync } from 'graceful-fs'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
-import { getAureliaBin, formatTime, sendProgressUpdate } from 'backend/utils'
+import {
+  getAureliaBin,
+  getSteamLibraries,
+  formatTime,
+  sendProgressUpdate
+} from 'backend/utils'
 import { appFolder } from 'backend/constants/paths'
+import { isMac } from 'backend/constants/environment'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
-import type { CallRunnerOptions, ExecResult, Status } from 'common/types'
+import type {
+  CallRunnerOptions,
+  ExecResult,
+  InstallPlatform,
+  Status
+} from 'common/types'
 import type {
   AureliaCapabilitiesResponse,
   AureliaCloudSyncConfigResponse,
@@ -688,7 +699,8 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
       running: status.running,
       supported: status.supported,
       runnerConfigured: status.steam_wine_runner_configured,
-      runnerPath: status.steam_wine_runner ?? undefined
+      runnerPath: status.steam_wine_runner ?? undefined,
+      winePrefix: status.wine_prefix
     }
   } catch (error) {
     logWarning(
@@ -706,19 +718,63 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
   }
 }
 
+/** The Windows Steam client's own library root inside its Wine prefix. */
+function windowsSteamLibraryRoot(winePrefix?: string): string | undefined {
+  if (!winePrefix) return undefined
+  const root = join(winePrefix, 'drive_c', 'Program Files (x86)', 'Steam')
+  return existsSync(join(root, 'steamapps')) ? root : undefined
+}
+
 /**
- * Lists the Steam library folders
+ * Lists the Steam library folders a game can be installed into.
+ *
+ * On macOS a Windows build can install into the Steam client inside the
+ * Windows Steam prefix, so that library is listed (and preferred) when it
+ * exists. Aurelia is still the source for the host libraries; the filesystem
+ * fallback covers a failed or unsupported Aurelia call.
  */
-export async function getSteamInstallLibraries(): Promise<
-  SteamInstallLibrary[]
-> {
+export async function getSteamInstallLibraries(
+  platform?: InstallPlatform
+): Promise<SteamInstallLibrary[]> {
+  const libraries: SteamInstallLibrary[] = []
+  const seen = new Set<string>()
+  const add = (
+    path: string,
+    freeBytes: number | null,
+    source: SteamInstallLibrary['source']
+  ) => {
+    const normalized = path.replace(/[/\\]+$/, '')
+    if (!normalized || seen.has(normalized)) return
+    seen.add(normalized)
+    libraries.push({ path: normalized, free_bytes: freeBytes, source })
+  }
+
+  if (isMac && platform === 'Windows') {
+    const runtime = await getSteamRuntimeStatus()
+    const root = windowsSteamLibraryRoot(runtime.winePrefix)
+    if (root) add(root, null, 'windows')
+  }
+
   try {
     const result = await runAurelia<AureliaLibrariesResponse>(['libraries'])
-    return result.libraries ?? []
+    result.libraries?.forEach((library) =>
+      add(library.path, library.free_bytes, 'host')
+    )
   } catch (error) {
-    logError(['Unable to list Steam install libraries', error], LogPrefix.Steam)
-    return []
+    logWarning(
+      ['Unable to list Steam install libraries', error],
+      LogPrefix.Steam
+    )
   }
+
+  if (!libraries.length) {
+    const roots = await getSteamLibraries()
+    roots
+      .filter((root) => existsSync(join(root, 'steamapps')))
+      .forEach((root) => add(root, null, 'host'))
+  }
+
+  return libraries
 }
 
 /** Features of the Aurelia binary, cached per binary. */

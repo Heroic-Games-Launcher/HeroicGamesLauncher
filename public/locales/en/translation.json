@@ -1624,6 +1624,7 @@
         },
         "windowsSteamPrefix": "Windows Steam prefix",
         "windowsSteamRuntime": {
+            "blackWindow": "If the Steam window stays black, stop Windows Steam and try again.",
             "checking": "Checking…",
             "install": "Install Windows Steam",
             "installDone": "Windows Steam installed. Sign in to it before launching.",
@@ -1633,10 +1634,18 @@
             "openFailed": "Could not open Windows Steam.",
             "opening": "Opening Windows Steam…",
             "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "prefix": "Prefix: {{path}}",
             "ready": "Windows Steam is ready.",
+            "runnerSaved": "Wine version saved.",
             "running": "Windows Steam is open. Sign in in that window.",
             "signIn": "Sign in to Windows Steam",
-            "unsupported": "This Aurelia version does not support Windows Steam."
+            "stop": "Stop Windows Steam",
+            "stopped": "Windows Steam stopped.",
+            "unsupported": "This Aurelia version does not support Windows Steam.",
+            "wineVersion": "Wine version for Windows Steam",
+            "wineVersionAutomatic": "Automatic (recommended)",
+            "wineVersionDescription": "Wine build used to install and run the Windows Steam client.",
+            "wineVersionInstalled": "Changing this after installing Windows Steam may require reinstalling it."
         },
         "winecfg": {
             "description": "Open the Wine configuration panel for this prefix"
