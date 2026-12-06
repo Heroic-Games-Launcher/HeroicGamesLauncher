@@ -10,7 +10,8 @@ import {
   parseAureliaJson,
   makeAureliaQrHandler,
   makeAureliaLoginHandler,
-  AureliaError
+  AureliaError,
+  hasAureliaSession
 } from './aurelia'
 import type { AureliaAccount } from './aurelia_types'
 import { configStore } from './electronStores'
@@ -216,6 +217,8 @@ export class SteamUser {
   }
 
   private static async getAccount(): Promise<AureliaAccount | undefined> {
+    // No session: don't start Aurelia
+    if (!hasAureliaSession()) return undefined
     try {
       return await runAurelia<AureliaAccount>(['account'])
     } catch {

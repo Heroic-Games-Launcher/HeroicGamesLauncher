@@ -1,8 +1,11 @@
 import { join } from 'path'
 import { userInfo } from 'os'
 import { spawn } from 'child_process'
-import { readFileSync, statSync, writeFileSync } from 'graceful-fs'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
+import { GlobalConfig } from 'backend/config'
+import { isCLINoGui } from 'backend/constants/environment'
+import { DEFAULT_AURELIA_IDLE_MINUTES } from 'common/utils'
 import { getAureliaBin, formatTime, sendProgressUpdate } from 'backend/utils'
 import { appFolder } from 'backend/constants/paths'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
@@ -55,6 +58,10 @@ const aureliaDaemonSocket =
 let daemonReady: Promise<void> | undefined
 /** When the current daemon was spawned (ms). */
 let daemonSpawnedAt = 0
+/** Pid of the daemon we spawned. */
+let spawnedDaemonPid: number | undefined
+/** Max exit wait for stop. */
+const DAEMON_STOP_WAIT_MS = 2_000
 /** Grace period before a freshly spawned daemon is expected to be up. */
 const DAEMON_STARTUP_GRACE_MS = 15_000
 
@@ -197,9 +204,11 @@ async function startAureliaDaemon(): Promise<void> {
       env: {
         ...process.env,
         AURELIA_CONFIG_DIR: aureliaConfigDir,
-        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
+        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+        AURELIA_DAEMON_IDLE_TIMEOUT: String(aureliaIdleMinutes())
       }
     })
+    spawnedDaemonPid = child.pid
     child.on('error', (error) =>
       logError(
         ['Unable to start the Aurelia daemon', String(error)],
@@ -224,6 +233,41 @@ async function startAureliaDaemon(): Promise<void> {
       LogPrefix.Steam
     )
   }
+}
+
+/** Idle minutes before exit; 0 never. */
+export function aureliaIdleMinutes(): number {
+  const { aureliaDaemonIdleTimeout } = GlobalConfig.get().getSettings()
+  const minutes = Number(
+    aureliaDaemonIdleTimeout ?? DEFAULT_AURELIA_IDLE_MINUTES
+  )
+  return Number.isFinite(minutes) && minutes >= 0
+    ? Math.round(minutes)
+    : DEFAULT_AURELIA_IDLE_MINUTES
+}
+
+/** Whether Aurelia holds a Steam session. */
+export function hasAureliaSession(): boolean {
+  return existsSync(join(aureliaConfigDir, 'session.json'))
+}
+
+/** Safely stop an unneeded daemon. */
+export async function stopAureliaDaemonOnExit(): Promise<void> {
+  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
+  if (!info?.pid || !isProcessAlive(info.pid)) return
+  const startedHere = info.pid === spawnedDaemonPid
+  // Steam waits on --no-gui's children
+  if (hasAureliaSession() && !(isCLINoGui && startedHere)) return
+
+  logInfo(
+    `Stopping the Aurelia daemon (pid ${info.pid}) on exit`,
+    LogPrefix.Steam
+  )
+  // Drain continues after we leave.
+  await Promise.race([
+    runAureliaDirect(['daemon', 'stop', String(info.pid)]),
+    new Promise<void>((resolve) => setTimeout(resolve, DAEMON_STOP_WAIT_MS))
+  ])
 }
 
 /**

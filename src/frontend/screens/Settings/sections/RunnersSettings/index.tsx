@@ -8,6 +8,7 @@ import {
   AltGOGdlBin,
   AltLegendaryBin,
   AltNileBin,
+  AureliaDaemonIdleTimeout,
   DefaultSteamPath,
   DisableGOGPresence,
   EgsSettings,
@@ -47,6 +48,7 @@ export default function RunnersSettings() {
 
       <SettingsCard glyph={Boxes} title={t('settings.section.steam', 'Steam')}>
         <AltAureliaBin />
+        <AureliaDaemonIdleTimeout />
         <DefaultSteamPath />
         <WindowsSteamRuntime />
         {isLinux && <ShowValveProton />}
