@@ -1,9 +1,10 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
-import { DLCInfo, GogDlcMeta } from 'common/types/gog'
+import { DLCInfo } from 'common/types/gog'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import ContextProvider from 'frontend/state/ContextProvider'
+import { useDlcMeta } from './useDlcMeta'
 
 interface Props {
   dlcs: DLCInfo[]
@@ -23,22 +24,10 @@ const GogDlcList = ({ dlcs, gameInfo }: Props) => {
   const { t } = useTranslation('gamepage')
   const { t: tGlobal } = useTranslation()
   const { libraryStatus, showDialogModal } = useContext(ContextProvider)
-  const [meta, setMeta] = useState<Record<string, GogDlcMeta>>({})
-
-  useEffect(() => {
-    let cancelled = false
-    window.api
-      .getGOGDlcMeta(dlcs.map(({ app_name }) => app_name))
-      .then((result) => {
-        if (!cancelled) setMeta(result)
-      })
-      .catch((error) =>
-        window.api.logError(`Failed to load GOG DLC art: ${String(error)}`)
-      )
-    return () => {
-      cancelled = true
-    }
-  }, [dlcs])
+  const meta = useDlcMeta(
+    'gog',
+    dlcs.map(({ app_name }) => app_name)
+  )
 
   const { install } = gameInfo
   const installedDlcs = install.installedDLCs ?? []
@@ -57,7 +46,7 @@ const GogDlcList = ({ dlcs, gameInfo }: Props) => {
     checked: installedDlcs.includes(dlc.app_name),
     disabled: !canModify,
     size: downloadSize(dlc, install.language),
-    imageUrl: meta[dlc.app_name]?.imageUrl || undefined,
+    imageUrl: meta[dlc.app_name]?.imageUrl,
     storeUrl: meta[dlc.app_name]?.storeUrl
   }))
 

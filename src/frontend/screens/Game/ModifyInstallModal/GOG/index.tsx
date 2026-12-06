@@ -301,6 +301,8 @@ export default function GOGModifyInstallModal({
                 dlcsToInstall={installedDlcs}
                 setDlcsToInstall={setInstalledDlcs}
                 installLanguage={installLanguage}
+                runner="gog"
+                onStoreOpen={onClose}
               />
             ) : (
               <div className="emptyState">

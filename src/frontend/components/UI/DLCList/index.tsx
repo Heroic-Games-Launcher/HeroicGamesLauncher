@@ -16,6 +16,8 @@ interface Props {
   toggleAllTitle?: string
   toggleAllDescription?: string
   idPrefix?: string
+  // Close the host modal first
+  onStoreOpen?: () => void
 }
 
 const DLCList = ({
@@ -24,7 +26,8 @@ const DLCList = ({
   onToggleAll,
   toggleAllTitle,
   toggleAllDescription,
-  idPrefix = 'dlc'
+  idPrefix = 'dlc',
+  onStoreOpen
 }: Props) => {
   const { t } = useTranslation()
 
@@ -72,6 +75,7 @@ const DLCList = ({
             htmlId={`${idPrefix}-${item.id}`}
             showImage={showImages}
             onToggle={onToggle}
+            onStoreOpen={onStoreOpen}
           />
         ))}
       </ul>

@@ -18,6 +18,14 @@ jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
 jest.mock('frontend/components/UI/Panel/index.css', () => ({}))
 jest.mock('frontend/components/UI/DLCList/index.scss', () => ({}))
 jest.mock('frontend/components/UI/CachedImage', () => () => null)
+jest.mock('frontend/components/GameDlcList/useDlcMeta', () => ({
+  useDlcMeta: () => ({
+    'gog-1': {
+      imageUrl: 'https://example.invalid/dlc.jpg',
+      storeUrl: 'https://www.gog.com/game/dlc'
+    }
+  })
+}))
 jest.mock('frontend/helpers', () => ({
   size: (bytes: number) => `${bytes} B`
 }))
@@ -58,6 +66,7 @@ const renderPanel = (dlcsToInstall: string[], setDlcsToInstall = jest.fn()) =>
         DLCList={dlcs}
         dlcsToInstall={dlcsToInstall}
         setDlcsToInstall={setDlcsToInstall}
+        runner="legendary"
       />
     </I18nextProvider>
   )
@@ -140,11 +149,36 @@ describe('DLC rows', () => {
             dlcsToInstall={[]}
             setDlcsToInstall={jest.fn()}
             installLanguage="de-DE"
+            runner="gog"
           />
         </MemoryRouter>
       </I18nextProvider>
     )
 
     expect(screen.getByText('120 B')).toBeTruthy()
+  })
+
+  it('links GOG DLCs to their store page', () => {
+    const onStoreOpen = jest.fn()
+    render(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter>
+          <DLCDownloadListing
+            DLCList={gogDlcs}
+            dlcsToInstall={[]}
+            setDlcsToInstall={jest.fn()}
+            runner="gog"
+            onStoreOpen={onStoreOpen}
+          />
+        </MemoryRouter>
+      </I18nextProvider>
+    )
+
+    const link = screen.getByRole('link')
+    expect(link.getAttribute('href')).toContain(
+      encodeURIComponent('https://www.gog.com/game/dlc')
+    )
+    fireEvent.click(link)
+    expect(onStoreOpen).toHaveBeenCalled()
   })
 })

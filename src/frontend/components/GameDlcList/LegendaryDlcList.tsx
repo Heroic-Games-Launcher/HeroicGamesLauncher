@@ -118,7 +118,12 @@ const LegendaryDlcList = ({ dlcs, gameInfo, onClose }: Props) => {
           isDlc
         />
       )}
-      <DLCList items={items} idPrefix="legendaryDlc" onToggle={onToggle} />
+      <DLCList
+        items={items}
+        idPrefix="legendaryDlc"
+        onToggle={onToggle}
+        onStoreOpen={onClose}
+      />
     </>
   )
 }

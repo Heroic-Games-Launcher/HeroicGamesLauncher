@@ -1175,6 +1175,8 @@ export default function DownloadDialog({
                 dlcsToInstall={dlcsToInstall}
                 setDlcsToInstall={setDlcsToInstall}
                 installLanguage={installLanguage}
+                runner={runner}
+                onStoreOpen={backdropClick}
               />
             </TabPanel>
           )}

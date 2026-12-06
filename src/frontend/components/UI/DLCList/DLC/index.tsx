@@ -14,12 +14,13 @@ interface Props {
   htmlId: string
   showImage: boolean
   onToggle: (item: DLCListItem) => void
+  onStoreOpen?: () => void
 }
 
 const storePageRoute = (storeUrl: string) =>
   `/store-page?store-url=${encodeURIComponent(storeUrl)}`
 
-const DLC = ({ item, htmlId, showImage, onToggle }: Props) => {
+const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
   const { t } = useTranslation()
 
   let meta: string | undefined = item.note
@@ -58,6 +59,7 @@ const DLC = ({ item, htmlId, showImage, onToggle }: Props) => {
           <NavLink
             className="DLCList__store"
             to={storePageRoute(item.storeUrl)}
+            onClick={onStoreOpen}
             title={storeLabel}
             aria-label={`${storeLabel} (${item.title})`}
           >
