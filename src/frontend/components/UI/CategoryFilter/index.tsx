@@ -6,13 +6,20 @@ import Dropdown from '../Dropdown'
 import FilterOption, { FilterOptionList } from '../FilterOption'
 import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
 import { LayoutGrid, ChevronDown } from 'lucide-react'
+import {
+  automaticCategoryIds,
+  isGameInAutomaticCategory,
+  PRESET_ITCHIO_BUNDLE,
+  PRESET_UNCATEGORIZED
+} from 'frontend/screens/Library/automaticCategories'
 import './index.css'
 
 export default function CategoryFilter() {
   const {
     customCategories,
     currentCustomCategories,
-    setCurrentCustomCategories
+    setCurrentCustomCategories,
+    itchio
   } = useContext(ContextProvider)
   const { setShowCategories } = useContext(LibraryContext)
   const { t } = useTranslation()
@@ -27,10 +34,28 @@ export default function CategoryFilter() {
     }
   }
 
+  const categoriesList = customCategories.listCategories()
+
+  const visibleAutomaticCategories = automaticCategoryIds.filter(
+    (category) =>
+      currentCustomCategories.includes(category) ||
+      itchio.library.some((game) => isGameInAutomaticCategory(game, category))
+  )
+
   const selectAll = () => {
     setCurrentCustomCategories(
-      ['preset_uncategorized'].concat(customCategories.listCategories())
+      [PRESET_UNCATEGORIZED]
+        .concat(categoriesList)
+        .concat(visibleAutomaticCategories)
     )
+  }
+
+  const automaticCategoryLabel = (category: string) => {
+    if (category === PRESET_ITCHIO_BUNDLE) {
+      return t('header.itchio_bundle_category', 'Itch.io Bundle')
+    }
+
+    return category
   }
 
   const categoryRow = (label: string, value?: string) => {
@@ -47,8 +72,6 @@ export default function CategoryFilter() {
       />
     )
   }
-
-  const categoriesList = customCategories.listCategories()
 
   return (
     <Dropdown
@@ -74,19 +97,23 @@ export default function CategoryFilter() {
       }
     >
       <FilterSection>
-        {categoriesList.length === 0 && (
-          <p className="FilterSection__empty">
-            {t(
-              'header.no_categories',
-              'No custom categories. Add categories using each game menu.'
-            )}
-          </p>
-        )}
+        {categoriesList.length === 0 &&
+          visibleAutomaticCategories.length === 0 && (
+            <p className="FilterSection__empty">
+              {t(
+                'header.no_categories',
+                'No custom categories. Add categories using each game menu.'
+              )}
+            </p>
+          )}
         <FilterOptionList>
           {categoriesList.map((category) => categoryRow(category))}
+          {visibleAutomaticCategories.map((category) =>
+            categoryRow(automaticCategoryLabel(category), category)
+          )}
           {categoryRow(
             t('uncategorized', 'Uncategorized'),
-            'preset_uncategorized'
+            PRESET_UNCATEGORIZED
           )}
         </FilterOptionList>
       </FilterSection>
