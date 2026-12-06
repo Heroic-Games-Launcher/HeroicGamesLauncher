@@ -11,7 +11,19 @@
             "message": "See võib võtta kaua aega, kas olete kindel?",
             "path": "Valige, kuhu soovite liigutada",
             "title": "Liiguta mängu paigaldus",
-            "steamMessage": "Steami Storage Manager avaneb selleks, et kolida see mäng teisele draivile. Heroic värskendab ennast, kui see tehtud saab."
+            "steamMessage": "Steami Storage Manager avaneb selleks, et kolida see mäng teisele draivile. Heroic värskendab ennast, kui see tehtud saab.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "EI",
         "repair": {
@@ -26,7 +38,8 @@
             "image": "Vali pilt"
         },
         "sideload": {
-            "exe": "Vali käivitatav programm"
+            "exe": "Vali käivitatav programm",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Jätka paigaldamist",
@@ -46,7 +59,8 @@
             "prefix_warning": "Selle mängu WinePrefiks on vaikimisi prefiks. Kui soovite seda tõesti kustutada, peate seda käsitsi tegema.",
             "dlc": "Kas soovite desinstalleerida \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Epicu mänge ei saa desinstalleerida samal ajal, kui teist Epicu mängu paigaldatakse.",
-            "gameIsRunning": "{{title}} hetkel jookseb. Sulgege mäng, et see desinstalleerida."
+            "gameIsRunning": "{{title}} hetkel jookseb. Sulgege mäng, et see desinstalleerida.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Sellele mängule on saadaval uuendus, rakenda uuendus kohe?",
@@ -72,7 +86,8 @@
             "message": "See mäng ei pruugi netiühenduseta korralikult toimida. Kas soovite ikkagi mängida?",
             "playAnyway": "Mängi ikkagi",
             "title": "Netiühenduse hoiatus"
-        }
+        },
+        "cancel": "Tühista"
     },
     "button": {
         "add_to_favourites": "Lisa lemmikute hulka",
@@ -163,7 +178,15 @@
         "detailsSection": "Üksikasjad",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Peata paigaldamine"
+        "installation": "Peata paigaldamine",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Liigutamine",
@@ -236,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC'd",
             "installation": "Peata paigaldamine",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -325,7 +354,13 @@
             "no-proton-shortcuts": {
                 "title": "Ühtegi otseteed ei leitud",
                 "subtitle": "Heroic ei tuvastanud paigaldatud tarkvara. Palun valige käivitatav programm käsitsi."
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Kleepige pildi URL siia või valige üks oma arvutist",
@@ -358,6 +393,108 @@
         "install": {
             "installing": "Paigaldan {{title}}…",
             "waiting-log": "Ootan paigaldaja väljundit…"
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "install": "Peata paigaldamine",
+                "options": "Valikud",
+                "options-desc": "Käivitatav programm ja valikud"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "description": "",
+                "waiting-log": "Ootan paigaldaja väljundit…"
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "title": "",
+                "description": "",
+                "action": "Kohandatud"
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Jätka paigaldamist"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Tühista"
+            },
+            "downloading": "",
+            "cancel": "Tühista",
+            "installed": "Paigaldatud",
+            "add": "Lisa",
+            "badge-launcher": "Käivita"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Täpsem"
         }
     },
     "specs": {
@@ -398,7 +535,8 @@
         "removed": "Eemalda",
         "unavailable": "Ei ole saadaval",
         "moving-preparing": "Ette valmistumas…",
-        "moving-short": "Liigutamine"
+        "moving-short": "Liigutamine",
+        "delisted": ""
     },
     "submenu": {
         "addShortcut": "Lisa otsetee",
@@ -482,7 +620,23 @@
         },
         "status": {
             "bundle": "Komplektid",
-            "unowned": "Pole omatud"
+            "unowned": "Pole omatud",
+            "free": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -502,6 +656,47 @@
     "store_status_warning": {
         "agree": "Nõustun",
         "cancel": "Tühista",
-        "title": "Tähelepanu"
+        "title": "Tähelepanu",
+        "removed": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Paigaldatud mängud",
+        "cancel": "Tühista",
+        "title": "Paigaldatud mängud"
     }
 }
