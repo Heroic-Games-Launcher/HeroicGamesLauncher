@@ -11,6 +11,7 @@ import translation from '../../../../../public/locales/en/translation.json'
 import gamepage from '../../../../../public/locales/en/gamepage.json'
 import GogDlcList from '../GogDlcList'
 import SelectDlcList from '../SelectDlcList'
+import ContextProvider, { initialContext } from 'frontend/state/ContextProvider'
 
 jest.mock('frontend/components/UI/SettingsCard/index.css', () => ({}))
 jest.mock('frontend/components/UI/ToggleSwitch/index.css', () => ({}))
@@ -122,5 +123,31 @@ describe('GOG DLC list', () => {
     expect(screen.getByLabelText('Shop DLC')).toHaveProperty('disabled', true)
     screen.getByLabelText('Install all DLCs').click()
     expect(onChange).toHaveBeenCalledWith(['owned'])
+  })
+
+  it.each([
+    [false, 'https://af.gog.com/game/shop_dlc?as=1838482841'],
+    [true, 'https://www.gog.com/game/shop_dlc']
+  ])('affiliate disabled=%s links to %s', (disableGOGAffiliate, expected) => {
+    render(
+      <ContextProvider.Provider
+        value={{ ...initialContext, disableGOGAffiliate }}
+      >
+        <I18nextProvider i18n={i18n}>
+          <MemoryRouter>
+            <GogDlcList
+              title="DLCs"
+              dlcs={owned}
+              catalog={catalog}
+              gameInfo={gameInfo}
+            />
+          </MemoryRouter>
+        </I18nextProvider>
+      </ContextProvider.Provider>
+    )
+
+    expect(screen.getByRole('link').getAttribute('href')).toBe(
+      `/store-page?store-url=${encodeURIComponent(expected)}`
+    )
   })
 })

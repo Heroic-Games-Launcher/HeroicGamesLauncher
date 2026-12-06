@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 import { NavLink } from 'react-router-dom'
 import { ExternalLink, Package, ShoppingCart } from 'lucide-react'
 import { size } from 'frontend/helpers'
+import { isGogStoreLink, withGogAffiliate } from 'frontend/helpers/gogAffiliate'
+import ContextProvider from 'frontend/state/ContextProvider'
 import CachedImage from '../../CachedImage'
 import SettingRow from '../../SettingRow'
 import type { DLCListItem } from '../types'
@@ -17,11 +19,18 @@ interface Props {
   onStoreOpen?: () => void
 }
 
-const storePageRoute = (storeUrl: string) =>
-  `/store-page?store-url=${encodeURIComponent(storeUrl)}`
+const storePageRoute = (storeUrl: string, gogAffiliate: boolean) => {
+  // Opted in: tag GOG links
+  const target =
+    gogAffiliate && isGogStoreLink(storeUrl)
+      ? withGogAffiliate(storeUrl)
+      : storeUrl
+  return `/store-page?store-url=${encodeURIComponent(target)}`
+}
 
 const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
   const { t } = useTranslation()
+  const { disableGOGAffiliate } = useContext(ContextProvider)
 
   let meta: string | undefined = item.note
   if (!meta && item.sizeLoading) {
@@ -58,7 +67,7 @@ const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
         {item.storeUrl && (
           <NavLink
             className="DLCList__store"
-            to={storePageRoute(item.storeUrl)}
+            to={storePageRoute(item.storeUrl, !disableGOGAffiliate)}
             onClick={onStoreOpen}
             title={storeLabel}
             aria-label={`${storeLabel} (${item.title})`}
