@@ -11,7 +11,19 @@
             "message": "Това може да отнеме доста време. Наистина ли искате това?",
             "path": "Изберете къде да са премести",
             "title": "Преместване на инсталационната папка",
-            "steamMessage": "Управлението на съхранението в Steam ще се отвори, за да бъде преместена тази игра в друг дял. Когато това приключи, Heroic ще опресни данните си."
+            "steamMessage": "Управлението на съхранението в Steam ще се отвори, за да бъде преместена тази игра в друг дял. Когато това приключи, Heroic ще опресни данните си.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "НЕ",
         "repair": {
@@ -26,7 +38,8 @@
             "image": "Изберете изображение"
         },
         "sideload": {
-            "exe": "Изберете изпълним файл"
+            "exe": "Изберете изпълним файл",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Продължаване с инсталацията",
@@ -46,7 +59,8 @@
             "prefix_warning": "Префиксът на Wine за тази игра е префиксът по подразбиране. Ако наистина искате да го изтриете, трябва да го направите ръчно.",
             "dlc": "Искате ли да деинсталирате „{{title}}“ (сваляемо съдържание)?",
             "cannotUninstallEpic": "Epic games не може да се деинсталира, докато друга игра от Epic е в процес на инсталиране.",
-            "gameIsRunning": "{{title}} в момента работи. Затворете играта преди деинсталирането."
+            "gameIsRunning": "{{title}} в момента работи. Затворете играта преди деинсталирането.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Има ново обновление за играта. Искате ли да го приложите сега?",
@@ -72,7 +86,8 @@
             "message": "Играта може да не работи правилно без връзка с Интернет. Искате ли да я пуснете въпреки това?",
             "playAnyway": "Пускане въпреки това",
             "title": "Предупреждение относно връзката"
-        }
+        },
+        "cancel": "Отказ"
     },
     "button": {
         "add_to_favourites": "Добавяне към любимите",
@@ -250,7 +265,8 @@
         },
         "components": {
             "required": "Необходимо"
-        }
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -338,7 +354,13 @@
                 "subtitle": "Heroic не успя да разпознае никакъв инсталиран софтуер. Моля, изберете изпълнимия файл ръчно.",
                 "title": "Няма намерени преки пътища"
             },
-            "proton-shortcuts": "Разпознат софтуер"
+            "proton-shortcuts": "Разпознат софтуер",
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Поставете адреса на изображение от Интернет или изберете такова от компютъра си",
@@ -371,6 +393,108 @@
         "install": {
             "installing": "Инсталиране на {{title}}…",
             "waiting-log": "Изчакване на резултата от инсталатора…"
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "install": "Спиране на инсталацията",
+                "options": "Настройки",
+                "options-desc": "Изпълним файл и опции"
+            },
+            "error": {
+                "description": "",
+                "title": "Нещо се обърка"
+            },
+            "running": {
+                "title": "",
+                "description": "",
+                "waiting-log": "Изчакване на резултата от инсталатора…"
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "title": "",
+                "description": "",
+                "action": "Персонализирано"
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Продължаване с инсталацията"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Отказ"
+            },
+            "downloading": "",
+            "cancel": "Отказ",
+            "installed": "Инсталирано",
+            "retry": "Повторен опит",
+            "add": "Добавяне",
+            "badge-launcher": "Пускане"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Разширени"
         }
     },
     "specs": {
@@ -410,7 +534,9 @@
         "importing": "Внася се",
         "removed": "Премахване",
         "unavailable": "Няма сваляемо съдържание",
-        "delisted": "Вече не се предлага"
+        "delisted": "Вече не се предлага",
+        "moving-preparing": "Подготвяне…",
+        "moving-short": "Преместване…"
     },
     "submenu": {
         "addShortcut": "Добавяне на пряк път",
@@ -533,5 +659,44 @@
         "title": "Внимание",
         "delisted": "{{title}} вече не се предлага в Steam.\n\nБи трябвало все още да работи, но няма да получава обновления.",
         "removed": "{{title}} е премахнато от Steam.\n\nФункционалностите изискващи връзка по Интернет може да не работят, но е възможно и самата игра изобщо да не може да се стартира."
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Инсталираните игри",
+        "cancel": "Отказ",
+        "title": "Инсталираните игри"
     }
 }
