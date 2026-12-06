@@ -4,11 +4,12 @@ import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import { SteamDLCInfo } from 'common/types/steam'
 
 interface Props {
+  title: string
   dlcs: SteamDLCInfo[]
   onChange: () => Promise<void>
 }
 
-const SteamDlcList = ({ dlcs, onChange }: Props) => {
+const SteamDlcList = ({ title, dlcs, onChange }: Props) => {
   const { t } = useTranslation('gamepage')
   const [busy, setBusy] = useState<Set<string>>(new Set())
 
@@ -47,6 +48,7 @@ const SteamDlcList = ({ dlcs, onChange }: Props) => {
 
   return (
     <DLCList
+      title={title}
       items={items}
       idPrefix="steamDlc"
       onToggle={(item) => void onToggle(item)}

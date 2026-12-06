@@ -1,5 +1,6 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import SettingsCard from '../SettingsCard'
 import ToggleSwitch from '../ToggleSwitch'
 import DLC from './DLC'
 import { getDlcMasterState, toggleAllDlcs } from './selection'
@@ -9,6 +10,8 @@ import './index.scss'
 export type { DLCListItem } from './types'
 
 interface Props {
+  // Card heading
+  title: string
   items: DLCListItem[]
   onToggle: (item: DLCListItem) => void
   // Shows the "all DLCs" master toggle
@@ -21,6 +24,7 @@ interface Props {
 }
 
 const DLCList = ({
+  title,
   items,
   onToggle,
   onToggleAll,
@@ -33,9 +37,11 @@ const DLCList = ({
 
   if (items.length === 0) {
     return (
-      <div className="DLCList__empty">
-        {t('dlc.noDlcFound', 'No DLCs found')}
-      </div>
+      <SettingsCard title={title}>
+        <div className="DLCList__empty">
+          {t('dlc.noDlcFound', 'No DLCs found')}
+        </div>
+      </SettingsCard>
     )
   }
 
@@ -49,37 +55,39 @@ const DLCList = ({
   const masterState = getDlcMasterState(checkedIds, toggleableIds)
 
   return (
-    <div className="DLCList">
-      {onToggleAll && toggleableIds.length > 0 && (
-        <div className="DLCList__master">
-          <ToggleSwitch
-            htmlId={`${idPrefix}--all`}
-            value={masterState === 'all'}
-            indeterminate={masterState === 'partial'}
-            handleChange={() =>
-              onToggleAll(toggleAllDlcs(masterState, toggleableIds))
-            }
-            title={toggleAllTitle ?? t('dlc.installDlcs', 'Install all DLCs')}
-            description={toggleAllDescription}
-          />
-        </div>
-      )}
-      <ul
-        className="DLCList__items"
-        data-nested={onToggleAll ? 'true' : undefined}
-      >
-        {items.map((item) => (
-          <DLC
-            key={item.id}
-            item={item}
-            htmlId={`${idPrefix}-${item.id}`}
-            showImage={showImages}
-            onToggle={onToggle}
-            onStoreOpen={onStoreOpen}
-          />
-        ))}
-      </ul>
-    </div>
+    <SettingsCard title={title}>
+      <div className="DLCList">
+        {onToggleAll && toggleableIds.length > 0 && (
+          <div className="DLCList__master">
+            <ToggleSwitch
+              htmlId={`${idPrefix}--all`}
+              value={masterState === 'all'}
+              indeterminate={masterState === 'partial'}
+              handleChange={() =>
+                onToggleAll(toggleAllDlcs(masterState, toggleableIds))
+              }
+              title={toggleAllTitle ?? t('dlc.installDlcs', 'Install all DLCs')}
+              description={toggleAllDescription}
+            />
+          </div>
+        )}
+        <ul
+          className="DLCList__items"
+          data-nested={onToggleAll ? 'true' : undefined}
+        >
+          {items.map((item) => (
+            <DLC
+              key={item.id}
+              item={item}
+              htmlId={`${idPrefix}-${item.id}`}
+              showImage={showImages}
+              onToggle={onToggle}
+              onStoreOpen={onStoreOpen}
+            />
+          ))}
+        </ul>
+      </div>
+    </SettingsCard>
   )
 }
 

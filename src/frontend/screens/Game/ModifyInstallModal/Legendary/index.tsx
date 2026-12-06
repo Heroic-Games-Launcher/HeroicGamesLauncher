@@ -1,6 +1,6 @@
 import { GameInfo } from 'common/types'
 import { DLCInfo } from 'common/types/legendary'
-import LegendaryDlcList from 'frontend/components/GameDlcList/LegendaryDlcList'
+import GameDlcList from 'frontend/components/GameDlcList'
 import { ModalContent } from 'frontend/components/UI/Modal'
 
 interface LegendaryModifyInstallModalProps {
@@ -16,7 +16,7 @@ export default function LegendaryModifyInstallModal({
 }: LegendaryModifyInstallModalProps) {
   return (
     <ModalContent>
-      <LegendaryDlcList dlcs={dlcs} gameInfo={gameInfo} onClose={onClose} />
+      <GameDlcList gameInfo={gameInfo} dlcs={dlcs} onClose={onClose} />
     </ModalContent>
   )
 }

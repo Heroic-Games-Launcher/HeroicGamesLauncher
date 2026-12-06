@@ -71,7 +71,7 @@ import React, {
 import { useTranslation } from 'react-i18next'
 import { AvailablePlatforms } from '../index'
 import { configStore } from 'frontend/helpers/electronStores'
-import DLCDownloadListing from './DLCDownloadListing'
+import GameDlcList from 'frontend/components/GameDlcList'
 import BuildSelector from './BuildSelector'
 import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
@@ -1170,13 +1170,16 @@ export default function DownloadDialog({
           )}
           {hasDlcs && (
             <TabPanel value={activeTab} idPrefix="install-tab" index="dlcs">
-              <DLCDownloadListing
-                DLCList={DLCList}
-                dlcsToInstall={dlcsToInstall}
-                setDlcsToInstall={setDlcsToInstall}
-                installLanguage={installLanguage}
-                runner={runner}
-                onStoreOpen={backdropClick}
+              <GameDlcList
+                gameInfo={gameInfo}
+                dlcs={DLCList}
+                selection={{
+                  selected: dlcsToInstall,
+                  onChange: setDlcsToInstall
+                }}
+                platform={platformToInstall}
+                language={installLanguage}
+                onClose={backdropClick}
               />
             </TabPanel>
           )}

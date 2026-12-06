@@ -4,32 +4,22 @@ import { GameInfo } from 'common/types'
 import { DLCInfo } from 'common/types/gog'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { useDlcMeta } from './useDlcMeta'
+import { useDlcRows } from './useDlcRows'
 
 interface Props {
+  title: string
   dlcs: DLCInfo[]
   gameInfo: GameInfo
+  onClose?: () => void
 }
 
-// Universal depot plus language depot
-function downloadSize(dlc: DLCInfo, language?: string) {
-  const universal = dlc.perLangSize?.['*']?.download_size ?? 0
-  const localized = language
-    ? (dlc.perLangSize?.[language]?.download_size ?? 0)
-    : 0
-  return universal + localized
-}
-
-const GogDlcList = ({ dlcs, gameInfo }: Props) => {
+const GogDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
   const { t } = useTranslation('gamepage')
   const { t: tGlobal } = useTranslation()
   const { libraryStatus, showDialogModal } = useContext(ContextProvider)
-  const meta = useDlcMeta(
-    'gog',
-    dlcs.map(({ app_name }) => app_name)
-  )
-
   const { install } = gameInfo
+  const { rows } = useDlcRows('gog', dlcs, { language: install.language })
+
   const installedDlcs = install.installedDLCs ?? []
   // Game busy: updating, moving, etc.
   const busy = libraryStatus.some(
@@ -40,14 +30,10 @@ const GogDlcList = ({ dlcs, gameInfo }: Props) => {
   )
   const canModify = gameInfo.is_installed && !busy
 
-  const items: DLCListItem[] = dlcs.map((dlc) => ({
-    id: dlc.app_name,
-    title: dlc.title,
-    checked: installedDlcs.includes(dlc.app_name),
-    disabled: !canModify,
-    size: downloadSize(dlc, install.language),
-    imageUrl: meta[dlc.app_name]?.imageUrl,
-    storeUrl: meta[dlc.app_name]?.storeUrl
+  const items: DLCListItem[] = rows.map((row) => ({
+    ...row,
+    checked: installedDlcs.includes(row.id),
+    disabled: !canModify
   }))
 
   const applyChange = (dlcIds: string[]) =>
@@ -61,19 +47,19 @@ const GogDlcList = ({ dlcs, gameInfo }: Props) => {
       build: install.pinnedVersion ? install.buildId : undefined
     })
 
-  const onToggle = ({ id, title, checked }: DLCListItem) => {
+  const onToggle = ({ id, title: dlcTitle, checked }: DLCListItem) => {
     if (!canModify) return
     const next = checked
       ? installedDlcs.filter((dlcId) => dlcId !== id)
       : [...installedDlcs, id]
     showDialogModal({
-      title,
+      title: dlcTitle,
       message: checked
         ? t('dlc.confirmRemove', 'Remove "{{title}}" from this game?', {
-            title
+            title: dlcTitle
           })
         : t('dlc.confirmAdd', 'Download and add "{{title}}" to this game?', {
-            title
+            title: dlcTitle
           }),
       buttons: [
         { text: tGlobal('box.yes'), onClick: () => void applyChange(next) },
@@ -82,7 +68,15 @@ const GogDlcList = ({ dlcs, gameInfo }: Props) => {
     })
   }
 
-  return <DLCList items={items} idPrefix="gogDlc" onToggle={onToggle} />
+  return (
+    <DLCList
+      title={title}
+      items={items}
+      idPrefix="gogDlc"
+      onToggle={onToggle}
+      onStoreOpen={onClose}
+    />
+  )
 }
 
 export default GogDlcList

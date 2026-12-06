@@ -23,6 +23,7 @@ const meta = {
   title: 'Data Display/DLCList',
   component: DLCList,
   args: {
+    title: 'DLCs',
     items,
     onToggle: fn()
   },

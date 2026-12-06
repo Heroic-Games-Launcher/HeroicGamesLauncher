@@ -1,24 +1,20 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameInfo, InstallProgress } from 'common/types'
 import { DLCInfo } from 'common/types/legendary'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
-import { getGameInfo, getInstallInfo } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
+import { useDlcRows } from './useDlcRows'
 
 interface Props {
+  title: string
   dlcs: DLCInfo[]
   gameInfo: GameInfo
-  // Called before an install starts
+  // Called before leaving the view
   onClose?: () => void
-}
-
-interface DlcDetails {
-  info: GameInfo | null
-  size?: number
 }
 
 const emptyProgress: InstallProgress = {
@@ -27,62 +23,31 @@ const emptyProgress: InstallProgress = {
   percent: 0
 }
 
-const LegendaryDlcList = ({ dlcs, gameInfo, onClose }: Props) => {
+const LegendaryDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
   const { t } = useTranslation('gamepage')
   const { libraryStatus, showDialogModal } = useContext(ContextProvider)
-  const [details, setDetails] = useState<Record<string, DlcDetails>>({})
   const [uninstallTarget, setUninstallTarget] = useState<string | null>(null)
   const progress = useInstallProgress((state) =>
     dlcs.map(({ app_name }) => state[`${app_name}_legendary`])
   )
   const { platform, install_path } = gameInfo.install
-  const isInstalled = gameInfo.is_installed
-
-  useEffect(() => {
-    let cancelled = false
-    const load = async () => {
-      const entries = await Promise.all(
-        dlcs.map(async ({ app_name }): Promise<[string, DlcDetails]> => {
-          const [info, installInfo] = await Promise.all([
-            getGameInfo(app_name, 'legendary'),
-            getInstallInfo(app_name, 'legendary', platform ?? 'Windows')
-          ])
-          return [
-            app_name,
-            {
-              info: info ?? null,
-              size: installInfo?.manifest?.download_size
-            }
-          ]
-        })
-      )
-      if (!cancelled) setDetails(Object.fromEntries(entries))
-    }
-    void load()
-    return () => {
-      cancelled = true
-    }
-  }, [dlcs, platform])
+  const { rows, details } = useDlcRows('legendary', dlcs, {
+    platform: platform ?? 'Windows'
+  })
 
   const isInstalling = (appName: string) =>
     libraryStatus.some(
       (app) => app.appName === appName && app.status === 'installing'
     )
 
-  const items: DLCListItem[] = dlcs.map(({ app_name, title }) => {
-    const entry = details[app_name]
-    const info = entry?.info
-    const installing = isInstalling(app_name)
+  const items: DLCListItem[] = rows.map((row) => {
+    const info = details[row.id]?.info
+    const installing = isInstalling(row.id)
     return {
-      id: app_name,
-      title,
+      ...row,
       checked: Boolean(info?.is_installed) || installing,
-      disabled: !info || !isInstalled,
-      size: entry?.size,
-      sizeLoading: !entry,
-      note: installing ? t('status.installing', 'Installing') : undefined,
-      imageUrl: info?.art_cover || info?.art_square || undefined,
-      storeUrl: info?.store_url || info?.extra?.storeUrl || undefined
+      disabled: !info || !gameInfo.is_installed,
+      note: installing ? t('status.installing', 'Installing') : undefined
     }
   })
 
@@ -119,6 +84,7 @@ const LegendaryDlcList = ({ dlcs, gameInfo, onClose }: Props) => {
         />
       )}
       <DLCList
+        title={title}
         items={items}
         idPrefix="legendaryDlc"
         onToggle={onToggle}

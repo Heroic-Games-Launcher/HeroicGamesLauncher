@@ -4,6 +4,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -161,6 +162,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const [installInfoError, setInstallInfoError] = useState<string | null>(null)
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>(
     null
+  )
+  const ownedDlcs = useMemo(
+    () => getOwnedDlcs(gameInstallInfo),
+    [gameInstallInfo]
   )
 
   const [hasError, setHasError] = useState<{
@@ -611,10 +616,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
     const hasRequirements = extraInfo ? extraInfo.reqs.length > 0 : false
 
-    const hasDlcs =
-      runner === 'steam'
-        ? dlcs.length > 0
-        : getOwnedDlcs(gameInstallInfo).length > 0
+    const hasDlcs = runner === 'steam' ? dlcs.length > 0 : ownedDlcs.length > 0
 
     const genres =
       [extraInfo?.genres, wikiInfo?.pcgamingwiki?.genres].find((list) =>
@@ -813,14 +815,12 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   </TabPanel>
 
                   <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
-                    <Panel tone="glass" className="installationInfo">
-                      <GameDlcList
-                        gameInfo={gameInfo}
-                        installInfo={gameInstallInfo}
-                        steamDlcs={dlcs}
-                        onSteamChange={() => loadDlcs()}
-                      />
-                    </Panel>
+                    <GameDlcList
+                      gameInfo={gameInfo}
+                      dlcs={ownedDlcs}
+                      steamDlcs={dlcs}
+                      onSteamChange={() => loadDlcs()}
+                    />
                   </TabPanel>
 
                   <TabPanel

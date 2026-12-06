@@ -7,8 +7,9 @@ import { I18nextProvider } from 'react-i18next'
 import { MemoryRouter } from 'react-router-dom'
 import { DLCInfo } from 'common/types/legendary'
 import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
-import translation from '../../../../../../../../public/locales/en/translation.json'
-import DLCDownloadListing from '../DLCDownloadListing'
+import { GameInfo } from 'common/types'
+import translation from '../../../../../public/locales/en/translation.json'
+import GameDlcList from '..'
 
 jest.mock('frontend/components/UI/SettingsCard/index.css', () => ({}))
 jest.mock('frontend/components/UI/ToggleSwitch/index.css', () => ({}))
@@ -18,17 +19,34 @@ jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
 jest.mock('frontend/components/UI/Panel/index.css', () => ({}))
 jest.mock('frontend/components/UI/DLCList/index.scss', () => ({}))
 jest.mock('frontend/components/UI/CachedImage', () => () => null)
-jest.mock('frontend/components/GameDlcList/useDlcMeta', () => ({
-  useDlcMeta: () => ({
-    'gog-1': {
-      imageUrl: 'https://example.invalid/dlc.jpg',
-      storeUrl: 'https://www.gog.com/game/dlc'
+jest.mock('../LegendaryDlcList', () => () => null)
+jest.mock('../GogDlcList', () => () => null)
+jest.mock('../SteamDlcList', () => () => null)
+jest.mock('frontend/helpers', () => ({
+  size: (bytes: number) => `${bytes} B`,
+  getGameInfo: jest.fn(async () => Promise.resolve(null)),
+  getInstallInfo: jest.fn(async () => Promise.resolve(null))
+}))
+
+const gogMeta = {
+  'gog-1': {
+    imageUrl: 'https://example.invalid/dlc.jpg',
+    storeUrl: 'https://www.gog.com/game/dlc'
+  }
+}
+
+beforeEach(() => {
+  Object.defineProperty(window, 'api', {
+    configurable: true,
+    value: {
+      logError: jest.fn(),
+      getGOGDlcMeta: jest.fn(async () => Promise.resolve(gogMeta))
     }
   })
-}))
-jest.mock('frontend/helpers', () => ({
-  size: (bytes: number) => `${bytes} B`
-}))
+})
+
+const epicGame = { runner: 'legendary', app_name: 'epic' } as GameInfo
+const gogGame = { runner: 'gog', app_name: 'gog' } as GameInfo
 
 const dlcs = [
   { app_name: 'dlc-1', title: 'DLC One' },
@@ -62,11 +80,10 @@ beforeAll(async () => {
 const renderPanel = (dlcsToInstall: string[], setDlcsToInstall = jest.fn()) =>
   render(
     <I18nextProvider i18n={i18n}>
-      <DLCDownloadListing
-        DLCList={dlcs}
-        dlcsToInstall={dlcsToInstall}
-        setDlcsToInstall={setDlcsToInstall}
-        runner="legendary"
+      <GameDlcList
+        gameInfo={epicGame}
+        dlcs={dlcs}
+        selection={{ selected: dlcsToInstall, onChange: setDlcsToInstall }}
       />
     </I18nextProvider>
   )
@@ -140,41 +157,39 @@ describe('DLC rows', () => {
     expect(setDlcsToInstall).toHaveBeenCalledWith(['dlc-1', 'dlc-2'])
   })
 
-  it('shows the GOG size for the chosen language', () => {
+  it('shows the GOG size for the chosen language', async () => {
     render(
       <I18nextProvider i18n={i18n}>
         <MemoryRouter>
-          <DLCDownloadListing
-            DLCList={gogDlcs}
-            dlcsToInstall={[]}
-            setDlcsToInstall={jest.fn()}
-            installLanguage="de-DE"
-            runner="gog"
+          <GameDlcList
+            gameInfo={gogGame}
+            dlcs={gogDlcs}
+            selection={{ selected: [], onChange: jest.fn() }}
+            language="de-DE"
           />
         </MemoryRouter>
       </I18nextProvider>
     )
 
-    expect(screen.getByText('120 B')).toBeTruthy()
+    expect(await screen.findByText('120 B')).toBeTruthy()
   })
 
-  it('links GOG DLCs to their store page', () => {
+  it('links GOG DLCs to their store page', async () => {
     const onStoreOpen = jest.fn()
     render(
       <I18nextProvider i18n={i18n}>
         <MemoryRouter>
-          <DLCDownloadListing
-            DLCList={gogDlcs}
-            dlcsToInstall={[]}
-            setDlcsToInstall={jest.fn()}
-            runner="gog"
-            onStoreOpen={onStoreOpen}
+          <GameDlcList
+            gameInfo={gogGame}
+            dlcs={gogDlcs}
+            selection={{ selected: [], onChange: jest.fn() }}
+            onClose={onStoreOpen}
           />
         </MemoryRouter>
       </I18nextProvider>
     )
 
-    const link = screen.getByRole('link')
+    const link = await screen.findByRole('link')
     expect(link.getAttribute('href')).toContain(
       encodeURIComponent('https://www.gog.com/game/dlc')
     )
