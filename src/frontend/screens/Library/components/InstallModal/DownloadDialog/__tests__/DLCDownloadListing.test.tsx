@@ -4,7 +4,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
+import { MemoryRouter } from 'react-router-dom'
 import { DLCInfo } from 'common/types/legendary'
+import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import translation from '../../../../../../../../public/locales/en/translation.json'
 import DLCDownloadListing from '../DLCDownloadListing'
 
@@ -14,11 +16,27 @@ jest.mock('frontend/components/UI/SettingRow/index.css', () => ({}))
 jest.mock('frontend/components/UI/InfoTooltip/index.css', () => ({}))
 jest.mock('frontend/components/UI/Icon/index.css', () => ({}))
 jest.mock('frontend/components/UI/Panel/index.css', () => ({}))
+jest.mock('frontend/components/UI/DLCList/index.scss', () => ({}))
+jest.mock('frontend/components/UI/CachedImage', () => () => null)
+jest.mock('frontend/helpers', () => ({
+  size: (bytes: number) => `${bytes} B`
+}))
 
 const dlcs = [
   { app_name: 'dlc-1', title: 'DLC One' },
   { app_name: 'dlc-2', title: 'DLC Two' }
 ] as DLCInfo[]
+
+const gogDlcs = [
+  {
+    app_name: 'gog-1',
+    title: 'GOG DLC',
+    perLangSize: {
+      '*': { download_size: 100, disk_size: 0 },
+      'de-DE': { download_size: 20, disk_size: 0 }
+    }
+  }
+] as GOGDLCInfo[]
 
 const i18n = createInstance()
 
@@ -100,5 +118,33 @@ describe('DLC master toggle', () => {
     fireEvent.click(masterCheckbox())
 
     expect(setDlcsToInstall).toHaveBeenCalledWith(['dlc-1', 'dlc-2'])
+  })
+})
+
+describe('DLC rows', () => {
+  it('toggles a single DLC', () => {
+    const setDlcsToInstall = jest.fn()
+    renderPanel(['dlc-1'], setDlcsToInstall)
+
+    fireEvent.click(screen.getByLabelText('DLC Two'))
+
+    expect(setDlcsToInstall).toHaveBeenCalledWith(['dlc-1', 'dlc-2'])
+  })
+
+  it('shows the GOG size for the chosen language', () => {
+    render(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter>
+          <DLCDownloadListing
+            DLCList={gogDlcs}
+            dlcsToInstall={[]}
+            setDlcsToInstall={jest.fn()}
+            installLanguage="de-DE"
+          />
+        </MemoryRouter>
+      </I18nextProvider>
+    )
+
+    expect(screen.getByText('120 B')).toBeTruthy()
   })
 })

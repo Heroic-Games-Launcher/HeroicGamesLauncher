@@ -1174,6 +1174,7 @@ export default function DownloadDialog({
                 DLCList={DLCList}
                 dlcsToInstall={dlcsToInstall}
                 setDlcsToInstall={setDlcsToInstall}
+                installLanguage={installLanguage}
               />
             </TabPanel>
           )}

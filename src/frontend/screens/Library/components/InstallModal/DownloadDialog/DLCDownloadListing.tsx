@@ -1,70 +1,71 @@
 import React from 'react'
-import ToggleSwitch from 'frontend/components/UI/ToggleSwitch'
-import SettingsCard from 'frontend/components/UI/SettingsCard'
 import { useTranslation } from 'react-i18next'
-import { DLCInfo } from 'common/types/legendary'
-import { DlcMasterState, getDlcMasterState, toggleAllDlcs } from './installTabs'
+import SettingsCard from 'frontend/components/UI/SettingsCard'
+import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
+import { DLCInfo as LegendaryDLCInfo } from 'common/types/legendary'
+import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
 
 interface Props {
-  DLCList: DLCInfo[]
+  DLCList: Array<GOGDLCInfo | LegendaryDLCInfo>
   dlcsToInstall: string[]
   setDlcsToInstall: (dlcs: string[]) => void
+  installLanguage?: string
+}
+
+// GOG lists sizes per language
+function dlcDownloadSize(
+  dlc: GOGDLCInfo | LegendaryDLCInfo,
+  installLanguage?: string
+): number | undefined {
+  if (!('perLangSize' in dlc) || !dlc.perLangSize) {
+    return undefined
+  }
+  const universal = dlc.perLangSize['*']?.download_size ?? 0
+  const language = installLanguage
+    ? (dlc.perLangSize[installLanguage]?.download_size ?? 0)
+    : 0
+  return universal + language
 }
 
 const DLCDownloadListing: React.FC<Props> = ({
-  DLCList,
+  DLCList: dlcs,
   setDlcsToInstall,
-  dlcsToInstall
+  dlcsToInstall,
+  installLanguage
 }) => {
   const { t } = useTranslation()
 
-  if (!DLCList) {
+  if (!dlcs) {
     return null
   }
 
-  const allIds = DLCList.map(({ app_name }) => app_name)
-  const masterState: DlcMasterState = getDlcMasterState(dlcsToInstall, allIds)
+  const items: DLCListItem[] = dlcs.map((dlc) => ({
+    id: dlc.app_name,
+    title: dlc.title,
+    checked: dlcsToInstall.includes(dlc.app_name),
+    size: dlcDownloadSize(dlc, installLanguage)
+  }))
 
-  const handleAllDlcs = () => {
-    setDlcsToInstall(toggleAllDlcs(masterState, allIds))
-  }
-
-  const handleDlcToggle = (appName: string) => {
-    const newDlcsToInstall = [...dlcsToInstall]
-    if (newDlcsToInstall.includes(appName)) {
-      newDlcsToInstall.splice(newDlcsToInstall.indexOf(appName), 1)
-    } else {
-      newDlcsToInstall.push(appName)
-    }
-    setDlcsToInstall(newDlcsToInstall)
+  const handleDlcToggle = ({ id }: DLCListItem) => {
+    setDlcsToInstall(
+      dlcsToInstall.includes(id)
+        ? dlcsToInstall.filter((appName) => appName !== id)
+        : [...dlcsToInstall, id]
+    )
   }
 
   return (
     <SettingsCard title={t('install.dlc.title', 'Select to install')}>
-      <div className="InstallModal__dlcMaster">
-        <ToggleSwitch
-          htmlId="allDlcsSwitch"
-          value={masterState === 'all'}
-          indeterminate={masterState === 'partial'}
-          handleChange={handleAllDlcs}
-          title={t('dlc.installDlcs', 'Install all DLCs')}
-          description={t(
-            'install.dlc.selectAllDescription',
-            'Install every DLC available for this game.'
-          )}
-        />
-      </div>
-      <div className="InstallModal__dlcsList">
-        {DLCList.map(({ title, app_name }) => (
-          <ToggleSwitch
-            key={app_name}
-            htmlId={`dlcSelector-${app_name}`}
-            value={dlcsToInstall.includes(app_name)}
-            title={title}
-            handleChange={() => handleDlcToggle(app_name)}
-          />
-        ))}
-      </div>
+      <DLCList
+        items={items}
+        idPrefix="dlcSelector"
+        onToggle={handleDlcToggle}
+        onToggleAll={setDlcsToInstall}
+        toggleAllDescription={t(
+          'install.dlc.selectAllDescription',
+          'Install every DLC available for this game.'
+        )}
+      />
     </SettingsCard>
   )
 }

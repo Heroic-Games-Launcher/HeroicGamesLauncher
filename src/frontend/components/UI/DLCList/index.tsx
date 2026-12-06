@@ -1,46 +1,82 @@
 import React from 'react'
 import { useTranslation } from 'react-i18next'
-import { DLCInfo } from 'common/types/legendary'
+import ToggleSwitch from '../ToggleSwitch'
 import DLC from './DLC'
+import { getDlcMasterState, toggleAllDlcs } from './selection'
+import type { DLCListItem } from './types'
 import './index.scss'
-import { GameInfo, Runner } from 'common/types'
 
-type Props = {
-  dlcs: DLCInfo[]
-  runner: Runner
-  mainAppInfo: GameInfo
-  onClose: () => void
+export type { DLCListItem } from './types'
+
+interface Props {
+  items: DLCListItem[]
+  onToggle: (item: DLCListItem) => void
+  // Shows the "all DLCs" master toggle
+  onToggleAll?: (ids: string[]) => void
+  toggleAllTitle?: string
+  toggleAllDescription?: string
+  idPrefix?: string
 }
 
-const DlcList = ({ dlcs, runner, mainAppInfo, onClose }: Props) => {
+const DLCList = ({
+  items,
+  onToggle,
+  onToggleAll,
+  toggleAllTitle,
+  toggleAllDescription,
+  idPrefix = 'dlc'
+}: Props) => {
   const { t } = useTranslation()
 
+  if (items.length === 0) {
+    return (
+      <div className="DLCList__empty">
+        {t('dlc.noDlcFound', 'No DLCs found')}
+      </div>
+    )
+  }
+
+  // Image column only when art exists
+  const showImages = items.some((item) => item.imageUrl)
+
+  const toggleableIds = items
+    .filter((item) => !item.disabled)
+    .map((item) => item.id)
+  const checkedIds = items.filter((item) => item.checked).map((item) => item.id)
+  const masterState = getDlcMasterState(checkedIds, toggleableIds)
+
   return (
-    <div className="dlcList">
-      {dlcs.length > 0 && (
-        <div className="dlcHeader">
-          <span className="title">{t('dlc.title', 'Title')}</span>
-          <span className="size">{t('dlc.size', 'Size')}</span>
-          <span className="actions">{t('dlc.actions', 'Actions')}</span>
+    <div className="DLCList">
+      {onToggleAll && toggleableIds.length > 0 && (
+        <div className="DLCList__master">
+          <ToggleSwitch
+            htmlId={`${idPrefix}--all`}
+            value={masterState === 'all'}
+            indeterminate={masterState === 'partial'}
+            handleChange={() =>
+              onToggleAll(toggleAllDlcs(masterState, toggleableIds))
+            }
+            title={toggleAllTitle ?? t('dlc.installDlcs', 'Install all DLCs')}
+            description={toggleAllDescription}
+          />
         </div>
       )}
-      {dlcs.length > 0 &&
-        dlcs.map((dlc) => {
-          return (
-            <DLC
-              key={dlc.app_name}
-              dlc={dlc}
-              runner={runner}
-              mainAppInfo={mainAppInfo}
-              onClose={onClose}
-            />
-          )
-        })}
-      {dlcs.length === 0 && (
-        <div className="noDlcFound">{t('dlc.noDlcFound', 'No DLCs found')}</div>
-      )}
+      <ul
+        className="DLCList__items"
+        data-nested={onToggleAll ? 'true' : undefined}
+      >
+        {items.map((item) => (
+          <DLC
+            key={item.id}
+            item={item}
+            htmlId={`${idPrefix}-${item.id}`}
+            showImage={showImages}
+            onToggle={onToggle}
+          />
+        ))}
+      </ul>
     </div>
   )
 }
 
-export default React.memo(DlcList)
+export default React.memo(DLCList)

@@ -1,43 +1,36 @@
-import type { GameInfo } from 'common/types'
-import type { DLCInfo } from 'common/types/legendary'
+import React, { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import DLCList from '.'
+import DLCList, { DLCListItem } from '.'
 
-const mainAppInfo: GameInfo = {
-  runner: 'legendary',
-  app_name: 'cyberpunk-2077',
-  title: 'Cyberpunk 2077',
-  art_cover: '',
-  art_square: '',
-  is_installed: true,
-  canRunOffline: true,
-  install: {
-    platform: 'windows',
-    install_path: '/home/deck/Games/Heroic/Cyberpunk 2077'
+const items: DLCListItem[] = [
+  {
+    id: 'phantom-liberty',
+    title: 'Phantom Liberty',
+    checked: true,
+    size: 32_212_254_720
+  },
+  {
+    id: 'rt-overdrive',
+    title: 'Ray Tracing Overdrive pack',
+    checked: false,
+    size: 1_073_741_824
   }
-}
-
-const dlcs: DLCInfo[] = [
-  { app_name: 'phantom-liberty', title: 'Phantom Liberty' },
-  { app_name: 'rt-overdrive', title: 'Ray Tracing Overdrive pack' }
 ]
 
 const meta = {
   title: 'Data Display/DLCList',
   component: DLCList,
   args: {
-    dlcs,
-    runner: 'legendary',
-    mainAppInfo,
-    onClose: fn()
+    items,
+    onToggle: fn()
   },
   parameters: {
     docs: {
       description: {
         component:
-          'The DLC table on the game page. Each row resolves its own install state and download size, so rows show a spinner until that lookup finishes.'
+          'The shared DLC list. Every store maps its DLCs to rows with a toggle, and optionally size, art and a store link.'
       }
     }
   }
@@ -47,17 +40,74 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-export const WithDlcs: Story = {
+export const WithSizes: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByText('Phantom Liberty')).toBeInTheDocument()
+    await expect(canvas.getByLabelText('Phantom Liberty')).toBeChecked()
+  }
+}
+
+type DemoProps = React.ComponentProps<typeof DLCList>
+
+const SelectAllDemo = (args: DemoProps) => {
+  const [selected, setSelected] = useState<string[]>(['phantom-liberty'])
+  return (
+    <DLCList
+      {...args}
+      items={args.items.map((item) => ({
+        ...item,
+        checked: selected.includes(item.id)
+      }))}
+      onToggle={({ id }) =>
+        setSelected((prev) =>
+          prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+        )
+      }
+      onToggleAll={setSelected}
+    />
+  )
+}
+
+export const SelectAll: Story = {
+  render: (args) => <SelectAllDemo {...args} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByLabelText('Install all DLCs'))
     await expect(
-      canvas.getByText('Ray Tracing Overdrive pack')
-    ).toBeInTheDocument()
+      canvas.getByLabelText('Ray Tracing Overdrive pack')
+    ).toBeChecked()
+  }
+}
+
+export const WithArtAndStore: Story = {
+  args: {
+    items: [
+      {
+        id: '1',
+        title: 'Owned expansion',
+        checked: true,
+        imageUrl: '',
+        storeUrl: 'https://store.steampowered.com/app/1'
+      },
+      {
+        id: '2',
+        title: 'Soundtrack',
+        checked: false,
+        disabled: true,
+        notOwned: true,
+        note: 'Not owned',
+        imageUrl: 'https://example.invalid/header.jpg',
+        storeUrl: 'https://store.steampowered.com/app/2'
+      }
+    ]
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByLabelText('Soundtrack')).toBeDisabled()
+    await expect(canvas.getByText('Not owned')).toBeInTheDocument()
   }
 }
 
 export const Empty: Story = {
-  args: { dlcs: [] },
+  args: { items: [] },
   play: async ({ canvas }) => {
     await expect(canvas.getByText('No DLCs found')).toBeInTheDocument()
   }

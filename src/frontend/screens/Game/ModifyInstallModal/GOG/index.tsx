@@ -300,6 +300,7 @@ export default function GOGModifyInstallModal({
                 DLCList={DLCList}
                 dlcsToInstall={installedDlcs}
                 setDlcsToInstall={setInstalledDlcs}
+                installLanguage={installLanguage}
               />
             ) : (
               <div className="emptyState">

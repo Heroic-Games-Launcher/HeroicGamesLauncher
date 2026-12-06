@@ -226,8 +226,6 @@
         "clickToOpen": "Click to open",
         "developer": "Developer",
         "dlc": {
-            "disabled": "Disabled — click to enable",
-            "enabled": "Enabled — click to disable",
             "notBought": "Not owned"
         },
         "game-scores": "Game Scores",
