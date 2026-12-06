@@ -284,6 +284,8 @@ interface AsyncIPCFunctions {
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
+  getAureliaIdleTimeout: () => Promise<number | undefined>
+  setAureliaIdleTimeout: (minutes: number) => Promise<number>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (

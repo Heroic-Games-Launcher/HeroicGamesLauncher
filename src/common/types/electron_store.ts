@@ -93,6 +93,8 @@ export interface StoreStructure {
   }
   steamConfigStore: {
     isLoggedIn: boolean
+    // Heroic's idle default written once
+    aureliaIdleTimeoutSeeded?: boolean
     steamId?: string
     username?: string
     accounts?: SteamAccount[]

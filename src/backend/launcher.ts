@@ -95,6 +95,7 @@ import { gameAnticheatInfo } from './anticheat/utils'
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
 import { isEnabled } from './storeManagers/legendary/eos_overlay/eos_overlay'
+import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
@@ -361,6 +362,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
+    await stopAureliaDaemonOnExit()
     app.exit()
   }
 
