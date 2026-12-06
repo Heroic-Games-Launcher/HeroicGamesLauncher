@@ -10,6 +10,10 @@ export interface ButlerdVerdictCandidate {
   flavor?: string
   arch?: string
   scriptInfo?: unknown
+  // butlerd sets `symbols: true` for unstripped player builds. The server
+  // upload metadata spells the field in snake_case.
+  linuxInfo?: { symbols?: boolean }
+  linux_info?: { symbols?: boolean }
 }
 
 export interface ButlerdVerdict {
@@ -23,6 +27,24 @@ export interface ButlerdVerdict {
 // installers/uninstallers. Without this, size-sorted picks can land on
 // the crash handler instead of the game.
 export const WINDOWS_AUX_EXE_RE = /uninst|crash(.?report|handler|pad)|setup/i
+
+// Unity Linux builds ship `UnityPlayer_s.debug` / `LinuxPlayer_s.debug` next
+// to the real entry point. Those are ELF debug shared objects, larger than
+// the game binary, so a size-based pick launches the debug file and it
+// crashes on start.
+const DEBUG_SYMBOL_FILE_RE = /\.debug$/i
+
+export function isDebugSymbolFile(path: string): boolean {
+  return DEBUG_SYMBOL_FILE_RE.test(path)
+}
+
+function isDebugSymbolCandidate(candidate: ButlerdVerdictCandidate): boolean {
+  return (
+    candidate.linuxInfo?.symbols === true ||
+    candidate.linux_info?.symbols === true ||
+    isDebugSymbolFile(candidate.path)
+  )
+}
 
 const FLAVOR_BY_KEY: Record<ButlerdPlatformKey, string> = {
   osx: 'macos',
@@ -55,7 +77,9 @@ function isLinuxScript(candidate: ButlerdVerdictCandidate): boolean {
 function pickLinuxCandidate(
   candidates: ButlerdVerdictCandidate[]
 ): ButlerdVerdictCandidate | undefined {
-  const linux = candidates.filter((c) => c.flavor === 'linux')
+  const linux = candidates.filter(
+    (c) => c.flavor === 'linux' && !isDebugSymbolCandidate(c)
+  )
   if (linux.length > 0) return linux.slice().sort(bySize)[0]
 
   const scripts = candidates.filter(isLinuxScript)

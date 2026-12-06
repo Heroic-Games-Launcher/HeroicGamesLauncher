@@ -59,6 +59,29 @@ describe('scanForExecutable on Linux', () => {
     expect(scanForExecutable(folder, 'linux')).toBe(join(folder, 'start.sh'))
   })
 
+  it('skips Unity debug players shipped next to the game binary', () => {
+    writeFile('ALightLongGoneInstrumental.x86_64', ELF, 0o755)
+    writeFile(
+      'UnityPlayer_s.debug',
+      Buffer.concat([ELF, Buffer.alloc(41306552)]),
+      0o755
+    )
+    writeFile(
+      'LinuxPlayer_s.debug',
+      Buffer.concat([ELF, Buffer.alloc(16064)]),
+      0o755
+    )
+    writeFile(
+      'UnityPlayer.so',
+      Buffer.concat([ELF, Buffer.alloc(33486160)]),
+      0o755
+    )
+
+    expect(scanForExecutable(folder, 'linux')).toBe(
+      join(folder, 'ALightLongGoneInstrumental.x86_64')
+    )
+  })
+
   it('prefers a top-level start.sh over a larger binary in bin/', () => {
     writeFile('start.sh', SCRIPT)
     writeFile('bin/game', Buffer.concat([ELF, Buffer.alloc(5000)]))
@@ -130,6 +153,7 @@ describe('scanForExecutable on Linux', () => {
     writeFile('Game.jar', ELF)
     writeFile('Game.love', ELF)
     writeFile('Game.bin', ELF)
+    writeFile('UnityPlayer_s.debug', ELF)
     writeFile('index.html', SCRIPT)
     writeFile('unins000', ELF)
     writeFile('uninstall.sh', SCRIPT)

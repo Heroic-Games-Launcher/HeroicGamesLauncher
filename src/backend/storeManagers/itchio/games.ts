@@ -60,7 +60,11 @@ import {
   ItchioInstallInfo,
   ItchioUpload
 } from 'common/types/itchio'
-import { pickLaunchCandidate, type ButlerdVerdict } from './launchCandidate'
+import {
+  pickLaunchCandidate,
+  isDebugSymbolFile,
+  type ButlerdVerdict
+} from './launchCandidate'
 import { ensureExecutablePermission } from './executable'
 import { resolveAppBundleExecutable, scanForExecutable } from './scanExecutable'
 import { getItchioScreenshots } from './screenshots'
@@ -763,6 +767,33 @@ function removeShortcuts(appName: string): Promise<void> {
   return removeShortcutsUtil(new ItchioGame(appName))
 }
 
+// Installs recorded before the debug-symbol filter pointed at Unity's
+// `UnityPlayer_s.debug`, which is a debug shared object, not the game.
+// Re-scan the folder once at launch so those installs heal without a
+// reinstall.
+function repairDebugSymbolExecutable(cached: GameInfo): void {
+  const executable = cached.install?.executable
+  const installPath = cached.install?.install_path
+  if (!executable || !installPath) return
+  if (!isDebugSymbolFile(executable)) return
+
+  const platformKey = cached.install.platform
+    ? butlerdPlatformKey(cached.install.platform)
+    : undefined
+  if (platformKey !== 'linux') return
+
+  const scanned = scanForExecutable(installPath, 'linux')
+  if (!scanned || isDebugSymbolFile(scanned)) return
+
+  logWarning(
+    `itch.io launch: ${cached.app_name} pointed at a debug file ` +
+      `(${basename(executable)}); using ${basename(scanned)} instead`,
+    LogPrefix.Itchio
+  )
+  cached.install.executable = scanned
+  setLibraryInstallState(cached.app_name, true)
+}
+
 // itch.io is DRM-free, so we skip butlerd's Launch RPC (which insists
 // on Windows prereq scaffolding) and run the recorded executable directly,
 // going through Heroic's wine path on non-Windows for Windows builds.
@@ -785,6 +816,7 @@ async function launch(
     )
     return false
   }
+  repairDebugSymbolExecutable(cached)
   ensureExecutablePermission(
     cached.install.executable,
     cached.install.platform

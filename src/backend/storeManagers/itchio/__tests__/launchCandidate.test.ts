@@ -59,6 +59,42 @@ describe('pickLaunchCandidate on Linux', () => {
     expect(picked?.path).toBe('game')
   })
 
+  it('skips the Unity debug players in favor of the game binary', () => {
+    const picked = pick([
+      {
+        ...candidate('UnityPlayer_s.debug', 'linux', 41306552),
+        linuxInfo: { symbols: true }
+      },
+      {
+        ...candidate('LinuxPlayer_s.debug', 'linux', 16064),
+        linuxInfo: { symbols: true }
+      },
+      candidate('ALightLongGoneInstrumental.x86_64', 'linux', 14744)
+    ])
+
+    expect(picked?.path).toBe('ALightLongGoneInstrumental.x86_64')
+  })
+
+  it('skips debug files even without the symbols flag', () => {
+    const picked = pick([
+      candidate('UnityPlayer_s.debug', 'linux', 41306552),
+      candidate('game', 'linux', 14744)
+    ])
+
+    expect(picked?.path).toBe('game')
+  })
+
+  it('returns undefined when only debug players are reported', () => {
+    expect(
+      pick([
+        {
+          ...candidate('UnityPlayer_s.debug', 'linux', 41306552),
+          linuxInfo: { symbols: true }
+        }
+      ])
+    ).toBeUndefined()
+  })
+
   it('returns undefined when there is no launchable flavor', () => {
     const picked = pick([
       candidate('index.html', 'html', 9000),

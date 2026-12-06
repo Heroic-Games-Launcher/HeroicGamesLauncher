@@ -8,7 +8,7 @@ import {
 } from 'graceful-fs'
 import { join } from 'path'
 
-import { WINDOWS_AUX_EXE_RE } from './launchCandidate'
+import { WINDOWS_AUX_EXE_RE, isDebugSymbolFile } from './launchCandidate'
 import type { ButlerdPlatformKey } from './launchCandidate'
 
 const MAX_SCAN_DEPTH = 4
@@ -108,6 +108,7 @@ function isExcludedLinuxLibraryDir(name: string): boolean {
 function isExcludedLinuxFile(name: string): boolean {
   const lower = name.toLowerCase()
   if (LINUX_AUXILIARY_RE.test(lower)) return true
+  if (isDebugSymbolFile(lower)) return true
   if (lower.includes('.so.')) return true
   return LINUX_EXCLUDED_EXTENSIONS.some((extension) =>
     lower.endsWith(extension)
