@@ -136,6 +136,7 @@ import {
   initStoreManagers,
   libraryManagerMap
 } from './storeManagers'
+import type { LibraryManager } from 'common/types/game_manager'
 import {
   detectPresetExecutable,
   downloadPresetInstaller,
@@ -1057,15 +1058,16 @@ addListener('setSetting', (event, { appName, key, value }) => {
   }
 })
 
-addHandler('refreshLibrary', async (e, library?) => {
+addHandler('refreshLibrary', async (e, { library, localOnly } = {}) => {
+  async function doRefresh(manager: LibraryManager) {
+    if (localOnly && manager.refreshLocal) return manager.refreshLocal()
+    return manager.refresh()
+  }
+
   if (library !== undefined && library !== 'all') {
-    await libraryManagerMap[library].refresh()
+    await doRefresh(libraryManagerMap[library])
   } else {
-    const allRefreshPromises = []
-    for (const manager of Object.values(libraryManagerMap)) {
-      allRefreshPromises.push(manager.refresh())
-    }
-    await Promise.allSettled(allRefreshPromises)
+    await Promise.allSettled(Object.values(libraryManagerMap).map(doRefresh))
   }
 })
 
