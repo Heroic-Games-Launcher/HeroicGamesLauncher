@@ -10,6 +10,7 @@ import { DLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
 import translation from '../../../../../public/locales/en/translation.json'
 import gamepage from '../../../../../public/locales/en/gamepage.json'
 import GogDlcList from '../GogDlcList'
+import SelectDlcList from '../SelectDlcList'
 
 jest.mock('frontend/components/UI/SettingsCard/index.css', () => ({}))
 jest.mock('frontend/components/UI/ToggleSwitch/index.css', () => ({}))
@@ -100,5 +101,27 @@ describe('GOG DLC list', () => {
     expect(link.getAttribute('href')).toContain(
       encodeURIComponent('https://www.gog.com/game/shop_dlc')
     )
+  })
+
+  it('keeps unowned DLCs out of select all', () => {
+    const onChange = jest.fn()
+    render(
+      <I18nextProvider i18n={i18n}>
+        <MemoryRouter>
+          <SelectDlcList
+            title="DLCs"
+            runner="gog"
+            dlcs={owned}
+            catalog={catalog}
+            selection={{ selected: [], onChange }}
+          />
+        </MemoryRouter>
+      </I18nextProvider>
+    )
+
+    expect(screen.getByText('Shop DLC')).toBeTruthy()
+    expect(screen.getByLabelText('Shop DLC').disabled).toBe(true)
+    screen.getByLabelText('Install all DLCs').click()
+    expect(onChange).toHaveBeenCalledWith(['owned'])
   })
 })

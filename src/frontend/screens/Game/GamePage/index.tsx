@@ -29,7 +29,6 @@ import {
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import { SteamDLCInfo } from 'common/types/steam'
-import { GogDlcCatalogEntry } from 'common/types/gog'
 
 import {
   ExtraInfo,
@@ -86,7 +85,10 @@ import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import { LaunchOptionSelector } from 'frontend/screens/Settings/components'
-import GameDlcList, { getOwnedDlcs } from 'frontend/components/GameDlcList'
+import GameDlcList, {
+  getOwnedDlcs,
+  useGogDlcCatalog
+} from 'frontend/components/GameDlcList'
 
 type GameTab =
   | 'overview'
@@ -255,22 +257,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     void loadDlcs(true)
   }, [loadDlcs])
 
-  // GOG: all DLCs, owned or not
-  const [gogCatalog, setGogCatalog] = useState<GogDlcCatalogEntry[]>([])
-  useEffect(() => {
-    setGogCatalog([])
-    if (runner !== 'gog' || isOffline) return
-    let cancelled = false
-    window.api
-      .getGOGDlcCatalog(appName)
-      .then((catalog) => {
-        if (!cancelled) setGogCatalog(catalog)
-      })
-      .catch(() => null)
-    return () => {
-      cancelled = true
-    }
-  }, [appName, runner, isOffline])
+  const gogCatalog = useGogDlcCatalog(runner, appName)
 
   const previousIsPlaying = useRef<boolean>(isPlaying)
   useEffect(() => {

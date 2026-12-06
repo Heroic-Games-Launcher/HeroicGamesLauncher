@@ -10,6 +10,7 @@ import SteamDlcList from './SteamDlcList'
 import type { StoreDlc } from './useDlcRows'
 
 export type { DlcSelection } from './SelectDlcList'
+export { useGogDlcCatalog } from './useGogDlcCatalog'
 
 interface Props {
   gameInfo: GameInfo
@@ -54,6 +55,7 @@ const GameDlcList = ({
         title={t('install.dlc.title', 'Select to install')}
         runner={gameInfo.runner}
         dlcs={dlcs}
+        catalog={gogCatalog}
         selection={selection}
         platform={platform}
         language={language}

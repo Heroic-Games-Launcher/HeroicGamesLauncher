@@ -5,6 +5,7 @@ import { DLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDlcRows } from './useDlcRows'
+import { getUnownedDlcItems } from './useGogDlcCatalog'
 
 interface Props {
   title: string
@@ -38,19 +39,11 @@ const GogDlcList = ({
   )
   const canModify = gameInfo.is_installed && !busy
 
-  const ownedIds = new Set(rows.map(({ id }) => id))
-  const unowned: DLCListItem[] = catalog
-    .filter(({ app_name }) => !ownedIds.has(app_name))
-    .map((dlc) => ({
-      id: dlc.app_name,
-      title: dlc.title,
-      imageUrl: dlc.imageUrl || undefined,
-      storeUrl: dlc.storeUrl,
-      checked: false,
-      disabled: true,
-      notOwned: true,
-      note: t('info.dlc.notBought', 'Not owned')
-    }))
+  const unowned = getUnownedDlcItems(
+    catalog,
+    rows.map(({ id }) => id),
+    t
+  )
 
   const items: DLCListItem[] = [
     ...rows.map((row) => ({
