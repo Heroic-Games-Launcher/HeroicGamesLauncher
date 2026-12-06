@@ -11,7 +11,19 @@
             "message": "На гэта можа спатрэбіцца шмат часу, вы ўпэўнены?",
             "path": "Выберыце куды перамясціць",
             "title": "Перамяшчэнне файлаў гульні",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "НЕ",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Выберыце выяву"
         },
         "sideload": {
-            "exe": "Выберыце выконвальны файл"
+            "exe": "Выберыце выконвальны файл",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Працягвайце ўсталёўваць",
             "message": "Вы хочаце ЗАХАВАЦЬ спампаваныя файлы?",
             "title": "Спыніць усталёўку",
             "removeFromQueue": "Выдаліць з чаргі",
-            "titleQueued": "Выдаліць з чаргі"
+            "titleQueued": "Выдаліць з чаргі",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Выдаліць прэфікс: {{prefix}}{{newLine}}Заўвага: гэта нельга адрабіць, а таксама прывядзе да выдалення файлаў захавання, у якіх няма рэзервовых копій.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Прэфікс Wine для гэтай гульні з'яўляецца прэфіксам па змаўчанні. Калі вы сапраўды хочаце выдаліць яго, вы павінны зрабіць гэта ўручную.",
             "dlc": "Выдаліць DLC «{{title}}»?",
             "cannotUninstallEpic": "Epic games немагчыма выдаліць, пакуль ўсталёўваецца іншая гульня з Epic.",
-            "gameIsRunning": "{{title}} працуе. Закрыйце гульню, каб выдаліць яе."
+            "gameIsRunning": "{{title}} працуе. Закрыйце гульню, каб выдаліць яе.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Да гэтай гульні ёсць абнаўленне. Усталяваць абнаўленне?",
@@ -69,7 +86,8 @@
         "sync": {
             "force_download_warning": "",
             "force_upload_warning": ""
-        }
+        },
+        "cancel": "Скасаваць"
     },
     "button": {
         "add_to_favourites": "Дадаць у абранае",
@@ -160,7 +178,15 @@
         "detailsSection": "Падрабязнасці",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Інфармацыя",
-        "installation": "Спыніць усталёўку"
+        "installation": "Спыніць усталёўку",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Перамяшчэнне",
@@ -232,8 +258,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLC",
-            "installation": "Спыніць усталёўку"
-        }
+            "installation": "Спыніць усталёўку",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -322,7 +355,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Устаўце URL-адрас выявы або выберыце файл на сваім камп'ютары",
@@ -355,6 +394,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Спыніць усталёўку",
+                "options": "Параметры"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Працягвайце ўсталёўваць"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Скасаваць"
+            },
+            "downloading": "",
+            "cancel": "Скасаваць",
+            "installed": "Усталявана",
+            "add": "Дадаць"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Пашыраныя"
         }
     },
     "specs": {
@@ -393,7 +534,11 @@
         "prerequisites": "Усталяванне патрэбных кампанентаў",
         "redist": "Усталяванне распаўсюджваемых файлаў ({{redist}})",
         "importing": "Імпартаванне",
-        "unavailable": "Няма даступных DLC"
+        "unavailable": "Няма даступных DLC",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": "",
+        "moving-short": "Перамяшчэнне"
     },
     "submenu": {
         "addShortcut": "Дадаць ярлык",
@@ -430,7 +575,12 @@
             "enable": "Уключыць моды"
         },
         "versionCollapsable": "Версія гульні",
-        "nodlcs": "Няма даступных DLC"
+        "nodlcs": "Няма даступных DLC",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Гэтая гульня кіруецца старонняй праграмай",
@@ -469,6 +619,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -486,6 +656,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Скасаваць"
+        "cancel": "Скасаваць",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Усталяваныя гульні",
+        "cancel": "Скасаваць",
+        "title": "Усталяваныя гульні"
     }
 }
