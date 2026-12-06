@@ -48,11 +48,11 @@ export default function RunnersSettings() {
 
       <SettingsCard glyph={Boxes} title={t('settings.section.steam', 'Steam')}>
         <AltAureliaBin />
-        <AureliaDaemonIdleTimeout />
         <DefaultSteamPath />
         <WindowsSteamRuntime />
         {isLinux && <ShowValveProton />}
         {isLinux && <SteamLinuxRuntimeSettings />}
+        <AureliaDaemonIdleTimeout />
       </SettingsCard>
     </div>
   )
