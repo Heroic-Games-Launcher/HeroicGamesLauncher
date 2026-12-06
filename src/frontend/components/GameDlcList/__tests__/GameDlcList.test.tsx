@@ -28,19 +28,20 @@ jest.mock('frontend/helpers', () => ({
   getInstallInfo: jest.fn(async () => Promise.resolve(null))
 }))
 
-const gogMeta = {
-  'gog-1': {
+const gogCatalog = [
+  {
+    app_name: 'gog-1',
+    title: 'GOG DLC',
     imageUrl: 'https://example.invalid/dlc.jpg',
     storeUrl: 'https://www.gog.com/game/dlc'
   }
-}
+]
 
 beforeEach(() => {
   Object.defineProperty(window, 'api', {
     configurable: true,
     value: {
-      logError: jest.fn(),
-      getGOGDlcMeta: jest.fn(async () => Promise.resolve(gogMeta))
+      logError: jest.fn()
     }
   })
 })
@@ -182,6 +183,7 @@ describe('DLC rows', () => {
           <GameDlcList
             gameInfo={gogGame}
             dlcs={gogDlcs}
+            catalog={gogCatalog}
             selection={{ selected: [], onChange: jest.fn() }}
             onClose={onStoreOpen}
           />

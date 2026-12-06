@@ -25,8 +25,7 @@ import {
   GOGCredentials,
   GOGv1Manifest,
   GOGv2Manifest,
-  GOGSessionSyncQueueItem,
-  GogDlcMeta
+  GOGSessionSyncQueueItem
 } from 'common/types/gog'
 import { dirname, join } from 'node:path'
 import { existsSync, readFileSync } from 'graceful-fs'
@@ -1449,31 +1448,6 @@ export default class GOGLibraryManager implements LibraryManager {
     return response
   }
 
-  private dlcMetaCache = new Map<string, GogDlcMeta>()
-
-  /**
-   * Artwork and store page of DLCs
-   * @param appNames DLC product ids
-   */
-  async getDlcMeta(appNames: string[]): Promise<Record<string, GogDlcMeta>> {
-    const entries = await Promise.all(
-      appNames.map(async (appName): Promise<[string, GogDlcMeta] | null> => {
-        const cached = this.dlcMetaCache.get(appName)
-        if (cached) return [appName, cached]
-        const response = await this.getProductApi(appName)
-        if (!response?.data) return null
-        const { art_cover } = productToGameInfo(response.data, appName)
-        const meta: GogDlcMeta = {
-          imageUrl: art_cover,
-          storeUrl: response.data.links?.product_card || undefined
-        }
-        this.dlcMetaCache.set(appName, meta)
-        return [appName, meta]
-      })
-    )
-    return Object.fromEntries(entries.filter((entry) => entry !== null))
-  }
-
   private dlcCatalogCache = new Map<string, DlcCatalogEntry[]>()
 
   /**
@@ -1485,15 +1459,12 @@ export default class GOGLibraryManager implements LibraryManager {
     if (cached) return cached
     const response = await this.getProductApi(appName, ['expanded_dlcs'])
     if (!response?.data) return []
-    const catalog = (response.data.expanded_dlcs ?? []).map((dlc) => {
-      const dlcName = String(dlc.id)
-      const meta: GogDlcMeta = {
-        imageUrl: productToGameInfo(dlc, dlcName).art_cover,
-        storeUrl: dlc.links?.product_card || undefined
-      }
-      this.dlcMetaCache.set(dlcName, meta)
-      return { app_name: dlcName, title: dlc.title, ...meta }
-    })
+    const catalog = (response.data.expanded_dlcs ?? []).map((dlc) => ({
+      app_name: String(dlc.id),
+      title: dlc.title,
+      imageUrl: productToGameInfo(dlc).art_cover || undefined,
+      storeUrl: dlc.links?.product_card || undefined
+    }))
     this.dlcCatalogCache.set(appName, catalog)
     return catalog
   }

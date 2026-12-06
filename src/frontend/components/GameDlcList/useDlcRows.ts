@@ -8,15 +8,16 @@ import { getGameInfo, getInstallInfo } from 'frontend/helpers'
 
 export type StoreDlc = GOGDLCInfo | LegendaryDLCInfo | SteamInstallDlcInfo
 
+// Epic DLC data from the library
 export interface DlcDetails {
   imageUrl?: string
   storeUrl?: string
   size?: number
-  // Epic only, used for installs
+  // Used for installs
   info?: GameInfo | null
 }
 
-export type DlcRow = Omit<DLCListItem, 'checked'>
+type DlcRow = Omit<DLCListItem, 'checked'>
 
 interface Options {
   platform?: InstallPlatform
@@ -44,16 +45,6 @@ async function loadLegendary(ids: string[], platform: InstallPlatform) {
   return Object.fromEntries(entries)
 }
 
-async function loadDetails(
-  runner: Runner,
-  ids: string[],
-  platform: InstallPlatform
-): Promise<Record<string, DlcDetails>> {
-  if (runner === 'legendary') return loadLegendary(ids, platform)
-  if (runner === 'gog') return window.api.getGOGDlcMeta(ids)
-  return {}
-}
-
 // GOG: universal plus language depot
 function gogSize(dlc: GOGDLCInfo, language?: string) {
   const universal = dlc.perLangSize['*']?.download_size ?? 0
@@ -76,9 +67,10 @@ export function useDlcRows(
 
   useEffect(() => {
     setLoaded(false)
-    if (ids.length === 0) return
+    // Only Epic needs extra lookups
+    if (ids.length === 0 || runner !== 'legendary') return
     let cancelled = false
-    loadDetails(runner, ids, platform)
+    loadLegendary(ids, platform)
       .then((result) => {
         if (cancelled) return
         setDetails(result ?? {})
@@ -106,12 +98,10 @@ export function useDlcRows(
       title: dlc.title,
       imageUrl: entry?.imageUrl || undefined,
       storeUrl: entry?.storeUrl,
-      size: hasGogSize
-        ? gogSize(dlc as GOGDLCInfo, language)
-        : (steamSize ?? entry?.size),
+      size: hasGogSize ? gogSize(dlc, language) : (steamSize ?? entry?.size),
       sizeLoading: !knownSize && !loaded
     }
   })
 
-  return { rows, details, loaded }
+  return { rows, details }
 }

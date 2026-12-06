@@ -4,8 +4,6 @@ import { DlcCatalogEntry, Runner } from 'common/types'
 import type { DLCListItem } from 'frontend/components/UI/DLCList'
 import ContextProvider from 'frontend/state/ContextProvider'
 
-const CATALOG_RUNNERS: Runner[] = ['gog', 'legendary', 'steam']
-
 // Every DLC in the store
 export function useDlcCatalog(runner: Runner, appName: string, enabled = true) {
   const { connectivity } = useContext(ContextProvider)
@@ -14,7 +12,7 @@ export function useDlcCatalog(runner: Runner, appName: string, enabled = true) {
 
   useEffect(() => {
     setCatalog([])
-    if (!enabled || !CATALOG_RUNNERS.includes(runner) || !online) return
+    if (!enabled || !online) return
     let cancelled = false
     window.api
       .getDlcCatalog(runner, appName)

@@ -29,8 +29,7 @@ beforeEach(() => {
   Object.defineProperty(window, 'api', {
     configurable: true,
     value: {
-      logError: jest.fn(),
-      getGOGDlcMeta: jest.fn(async () => Promise.resolve({}))
+      logError: jest.fn()
     }
   })
 })

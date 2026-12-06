@@ -17,7 +17,7 @@ export function getVisibleInstallTabs({
   ]
 }
 
-export interface InstallSize {
+interface InstallSize {
   download_size: number
   disk_size: number
 }

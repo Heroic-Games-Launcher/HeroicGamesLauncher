@@ -14,7 +14,6 @@ import SelectDlcList, { DlcSelection } from './SelectDlcList'
 import SteamDlcList from './SteamDlcList'
 import type { StoreDlc } from './useDlcRows'
 
-export type { DlcSelection } from './SelectDlcList'
 export { useDlcCatalog } from './useDlcCatalog'
 
 interface Props {

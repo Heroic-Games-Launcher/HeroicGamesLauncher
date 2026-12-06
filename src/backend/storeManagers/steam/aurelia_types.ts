@@ -124,13 +124,13 @@ export interface AureliaDryRunResponse {
   dlcs?: AureliaDryRunDlc[]
 }
 
-export interface AureliaInstallSize {
+interface AureliaInstallSize {
   download_size: number
   disk_size: number
 }
 
 /** A DLC with its own depots. */
-export interface AureliaDryRunDlc extends AureliaInstallSize {
+interface AureliaDryRunDlc extends AureliaInstallSize {
   app_id: number
   name?: string | null
   // null when Steam didn't answer
