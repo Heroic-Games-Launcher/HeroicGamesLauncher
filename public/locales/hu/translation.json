@@ -29,7 +29,15 @@
         "status": "Állapot",
         "title": "Ez a játék csalás elleni szoftvert tartalmaz",
         "multiplayer_may_not_work": "A csalás elleni szoftver hibás vagy letiltott támogatása miatt a többjátékos funkciók lehet, hogy nem fognak működni.",
-        "removed": "Csalás elleni szoftver eltávolítva"
+        "removed": "Csalás elleni szoftver eltávolítva",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "A Steam fut. Zárd be és próbáld újra, vagy indítsd újra egyszer, hogy a Heroic futás közben is kezelni tudja a parancsikonokat.",
                 "running-gamemode": "A Steam egyszeri újraindítása szükséges, mielőtt a Heroic kezelhetné a Steam-parancsikonokat ezen az eszközön. Indítsd újra a Steamet, majd próbáld újra.",
                 "language-change": "Nem sikerült megváltoztatni a(z) {{game}} nyelvét",
-                "language-change-unknown": "Az Aurelia nem adott meg okot. A Steam-napló tartalmazza a részleteket."
+                "language-change-unknown": "Az Aurelia nem adott meg okot. A Steam-napló tartalmazza a részleteket.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Az indítófájl nem található",
             "executableNotFoundMessage": "A Heroic nem találta a játék indítófájlát. Állítsd be kézileg a játék beállításaiban.",
@@ -121,7 +132,11 @@
                     "title": "Hiba a játék Steamről való eltávolításakor"
                 }
             },
-            "steam-running": "A Steam fut. Zárd be, majd próbáld újra."
+            "steam-running": "A Steam fut. Zárd be, majd próbáld újra.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "A Heroic észlelte, hogy a(z) „{{title}}” futtatható fájlja egy telepítő. ({{exe}})\n\nA Heroic megpróbálja csendben futtatni a telepítőt, és a játékot a következő helyre telepíteni:\n{{path}}\n\nHa ezután nem indul el a játék, nyisd meg a játék beállításait, majd a Speciális részen az Alternatív futtatható fájl beállításánál válaszd ki a játék tényleges futtatható fájlját.\n\nFolytatod az indítást?",
                     "title": "Telepítő észlelve"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Wine-környezetmappa kiválasztása",
@@ -239,7 +257,8 @@
             "message": "A(z) {{game}} felhő- és helyi mentései eltérnek egymástól. Válaszd ki, melyik másolatot szeretnéd megtartani.",
             "detail": "A számítógépen található mentések használata véglegesen felülírja a felhőbeli másolatot. A felhőmentések nem szerepelnek a helyi biztonsági mentésekben.",
             "cancel": "Mégse"
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Mégse",
@@ -275,7 +294,9 @@
             "previous_page": "Előző oldal",
             "search": "Keresés",
             "url_bar": "URL-sáv",
-            "move_focus": "Fókusz mozgatása"
+            "move_focus": "Fókusz mozgatása",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentáció",
@@ -364,7 +385,20 @@
             "runner": "Futtatók",
             "store": "Store"
         },
-        "unknown-error": "Ismeretlen hiba"
+        "unknown-error": "Ismeretlen hiba",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "unknown-runner": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "unknown-game": "",
+        "unknown-store": ""
     },
     "favourites": "Kedvencek",
     "game": {
@@ -372,7 +406,19 @@
         "store": "Áruház",
         "title": "Játék címe",
         "modify": "Telepítés módosítása",
-        "settings": "Játék beállításai"
+        "settings": "Játék beállításai",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -417,7 +463,9 @@
         "categories_selected_other": "{{count}} kategória kiválasztva",
         "filters_applied_other": "{{count}} szűrő alkalmazva",
         "categories_selected_one": "{{count}} kategória kiválasztva",
-        "filters_applied_one": "{{count}} szűrő alkalmazva"
+        "filters_applied_one": "{{count}} szűrő alkalmazva",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "Az AMD FSR 1.0 teljes képernyős módosítása csak GE-Proton és TKG verziókkal működik X11 alatt. Nem érhető el a Valve Protonban vagy a hivatalos Wine-ban, és nem kompatibilis a Wine-Waylanddel.",
@@ -519,7 +567,8 @@
         "useOptiScaler": "GE-Proton, Proton-CachyOS vagy umu-protonfixes szükséges hozzá. AMD videókártyákon hasznos, ha olyan játékokban szeretnél FSR 4-et futtatni, amelyek csak a DLSS-t jelenítik meg.",
         "umuGameId": "Az UMU a GAMEID azonosítót használja a Proton-javítások alkalmazásához és a metaadatok tárolásához. Csak akkor állítsd be ezt, ha a játék hiányzik az UMU adatbázisából, vagy rossz javítások kerülnek alkalmazásra.",
         "disableNTSync": "Az NTSync automatikusan engedélyezve van a 6.14-es és újabb kerneleken. A kikapcsolása csak az egyes játékokban jelentkező hibák elhárításához hasznos.",
-        "hdrMode": "Az „Automatikus” beállítás hagyja, hogy a játék és a kompozitor egyeztesse a HDR-t. A „Kényszerítés” beállítás azoknál a kompozitoroknál hasznos, amelyek nem jelzik a HDR-tartalékot (például a KDE Plasma vagy a Hyprland). A „Ki” beállítás letiltja a HDR-t a kifakult vagy hibás képet adó játékoknál."
+        "hdrMode": "Az „Automatikus” beállítás hagyja, hogy a játék és a kompozitor egyeztesse a HDR-t. A „Kényszerítés” beállítás azoknál a kompozitoroknál hasznos, amelyek nem jelzik a HDR-tartalékot (például a KDE Plasma vagy a Hyprland). A „Ki” beállítás letiltja a HDR-t a kifakult vagy hibás képet adó játékoknál.",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -553,7 +602,12 @@
     "install": {
         "path": "Telepítési útvonal kiválasztása",
         "anticheat": {
-            "details": "Részletek"
+            "details": "Részletek",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -1130,7 +1184,15 @@
             "automatic": "Automatikus",
             "fallback": "Addig is a Játék gomb ezt használja:",
             "title": "Indítandó játékverzió",
-            "host": "Gazda Steam"
+            "host": "Gazda Steam",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "A Heroicon keresztül vásárolt GOG-játékokkal támogatod a projektet.",
         "addgamestosteam-real-description": "Minden telepített játék hozzáadása a Steam-könyvtáradhoz parancsikonként.",
@@ -1196,8 +1258,36 @@
         "units-option-mb": "{{unit}} (decimális)",
         "units-option-mib": "{{unit}} (bináris)",
         "aureliaLinuxRuntime": {
-            "none": "Nincs (futtatás a gazdagépen)"
-        }
+            "none": "Nincs (futtatás a gazdagépen)",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "steamPlatformSwitchInstall-description": "",
+        "windowsSteamPrefix": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1389,7 +1479,9 @@
                 "nextPage": "Lapozás lefelé",
                 "reset": "Visszaállítás alapértelmezettre",
                 "back": "Vissza",
-                "guide": "Konzol mód"
+                "guide": "Konzol mód",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "Nem található kontroller. Nyomj meg rajta egy gombot, hogy a rendszer felismerje.",
@@ -2180,7 +2272,18 @@
             "extrasSummary_one": "{{count}} fájl · {{size}}",
             "extrasSummary_other": "{{count}} fájl · {{size}}",
             "gameGroup": "Játék címe",
-            "close": "Bezárás"
+            "close": "Bezárás",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
     }
 }
