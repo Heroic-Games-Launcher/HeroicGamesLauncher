@@ -134,6 +134,10 @@
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Disabled",
+    "dlc": {
+        "confirmAdd": "Download and add \"{{title}}\" to this game?",
+        "confirmRemove": "Remove \"{{title}}\" from this game?"
+    },
     "edit-game": {
         "advanced": "Advanced",
         "cover": "Cover Art",
@@ -226,8 +230,6 @@
         "clickToOpen": "Click to open",
         "developer": "Developer",
         "dlc": {
-            "disabled": "Disabled — click to enable",
-            "enabled": "Enabled — click to disable",
             "notBought": "Not owned"
         },
         "game-scores": "Game Scores",

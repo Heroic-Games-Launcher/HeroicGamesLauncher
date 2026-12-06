@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'graceful-fs'
 
 import {
+  DlcCatalogEntry,
   GameInfo,
   InstalledInfo,
   CallRunnerOptions,
@@ -59,6 +60,7 @@ import { isWindows } from 'backend/constants/environment'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 import LegendaryGame from './games'
+import { fetchEpicDlcCatalog } from './dlc_catalog'
 
 const fallBackImage = 'fallback'
 
@@ -199,6 +201,22 @@ export default class LegendaryLibraryManager implements LibraryManager {
 
   getListOfGames() {
     return libraryStore.get('library', [])
+  }
+
+  private dlcCatalogCache = new Map<string, DlcCatalogEntry[]>()
+
+  /**
+   * Every DLC sold for a game
+   * @param appName Base game app name
+   */
+  async getDlcCatalog(appName: string): Promise<DlcCatalogEntry[]> {
+    const cached = this.dlcCatalogCache.get(appName)
+    if (cached) return cached
+    const namespace = this.getGameInfo(appName)?.namespace
+    if (!namespace) return []
+    const catalog = await fetchEpicDlcCatalog(namespace)
+    if (catalog.length) this.dlcCatalogCache.set(appName, catalog)
+    return catalog
   }
 
   /**

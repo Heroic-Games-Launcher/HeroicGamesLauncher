@@ -244,6 +244,15 @@ export type GOGAchievement = {
 
 export type GameAchievement = GOGAchievement
 
+// A DLC sold in the store
+export interface DlcCatalogEntry {
+  app_name: string
+  title: string
+  imageUrl?: string
+  imageFallbackUrl?: string
+  storeUrl?: string
+}
+
 export interface GameInfo {
   runner: Runner
   store_url?: string
@@ -521,6 +530,8 @@ export interface InstallArgs {
   path: string
   platformToInstall: InstallPlatform
   installDlcs?: Array<string>
+  // DLCs left out, Steam only
+  skippedDlcs?: Array<string>
   sdlList?: string[]
   installLanguage?: string
   branch?: string

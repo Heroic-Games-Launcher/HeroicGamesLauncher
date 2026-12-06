@@ -1,5 +1,6 @@
 import {
   CallRunnerOptions,
+  DlcCatalogEntry,
   ExecResult,
   GameInfo,
   InstallInfo,
@@ -49,6 +50,7 @@ import type { SteamInstallLibrary } from 'common/types/steam'
 import { join } from 'path'
 import SteamGame from './games'
 import { dryRunLanguages } from './languages'
+import { dryRunDlcs } from './install_dlcs'
 import { withLinuxRuntimeEvents } from './linux_runtime'
 import {
   notifyRecentGamesChanged,
@@ -279,6 +281,18 @@ export default class SteamLibraryManager implements LibraryManager {
    * files are installed, via `aurelia dlc <id>`.
    * `noCache` makes Aurelia skip its DLC cache (fresh ownership).
    */
+  // Every DLC, as catalog entries
+  async getDlcCatalog(appId: string): Promise<DlcCatalogEntry[]> {
+    const dlcs = await this.getDLCInfo(appId).catch(() => [])
+    return dlcs.map((dlc) => ({
+      app_name: dlc.appId,
+      title: dlc.title,
+      imageUrl: dlc.imageUrl || undefined,
+      imageFallbackUrl: dlc.imageFallbackUrl || undefined,
+      storeUrl: dlc.storeUrl || undefined
+    }))
+  }
+
   async getDLCInfo(appId: string, noCache = false): Promise<SteamDLCInfo[]> {
     return steamCall(
       async () => {
@@ -356,6 +370,7 @@ export default class SteamLibraryManager implements LibraryManager {
           manifest: {
             download_size: dryRun.download_size,
             disk_size: dryRun.disk_size,
+            ...(dryRun.base ? { base: dryRun.base } : {}),
             ...dryRunLanguages(dryRun)
           },
           game: {
@@ -367,7 +382,7 @@ export default class SteamLibraryManager implements LibraryManager {
             external_activation: '',
             is_dlc: false,
             launch_options: launchOptions,
-            owned_dlc: [],
+            owned_dlc: dryRunDlcs(dryRun),
             platform_versions: {},
             title: game?.title ?? appName
           },

@@ -24,6 +24,7 @@ import LoginWarning from '../Login/components/LoginWarning'
 import { NileLoginData } from 'common/types/nile'
 import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
+import { GOG_AFFILIATE_ID } from 'frontend/helpers/gogAffiliate'
 
 const GOG_AFFILIATE_PROMPT_KEY = 'gog-affiliate-prompt-shown'
 
@@ -102,7 +103,7 @@ export default function WebView() {
   const epicStore = `https://www.epicgames.com/store/${lang}/`
   const gogStore = disableGOGAffiliate
     ? 'https://www.gog.com'
-    : `https://af.gog.com?as=1838482841`
+    : `https://af.gog.com?as=${GOG_AFFILIATE_ID}`
   const amazonStore = `https://gaming.amazon.com`
   const itchioStore = `https://itch.io`
   const zoomStore = `https://www.zoom-platform.com`

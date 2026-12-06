@@ -1,141 +1,94 @@
-import React, { useContext, useEffect, useState } from 'react'
-import { DLCInfo } from 'common/types/legendary'
-import './index.scss'
+import React, { useContext } from 'react'
+import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
-import { getGameInfo, getInstallInfo, size } from 'frontend/helpers'
-import { install } from 'frontend/helpers/library'
-import { GameInfo, Runner } from 'common/types'
-import UninstallModal from 'frontend/components/UI/UninstallModal'
-import { faSpinner } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { NavLink } from 'react-router-dom'
+import { ExternalLink, Package, ShoppingCart } from 'lucide-react'
+import { size } from 'frontend/helpers'
+import { isGogStoreLink, withGogAffiliate } from 'frontend/helpers/gogAffiliate'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { hasProgress } from 'frontend/hooks/hasProgress'
-import DownIcon from 'frontend/assets/down-icon.svg?react'
-import StopIcon from 'frontend/assets/stop-icon.svg?react'
-import StopIconAlt from 'frontend/assets/stop-icon-alt.svg?react'
-import SvgButton from '../../SvgButton'
+import CachedImage from '../../CachedImage'
+import SettingRow from '../../SettingRow'
+import type { DLCListItem } from '../types'
+import '../../ToggleSwitch/index.css'
 
-type Props = {
-  dlc: DLCInfo
-  runner: Runner
-  mainAppInfo: GameInfo
-  onClose: () => void
+interface Props {
+  item: DLCListItem
+  htmlId: string
+  showImage: boolean
+  onToggle: (item: DLCListItem) => void
+  onStoreOpen?: () => void
 }
 
-const DLC = ({ dlc, runner, mainAppInfo, onClose }: Props) => {
-  const { title, app_name } = dlc
-  const { libraryStatus, showDialogModal } = useContext(ContextProvider)
-  const { t } = useTranslation('gamepage')
-  const [showUninstallModal, setShowUninstallModal] = useState(false)
-  const [dlcInfo, setDlcInfo] = useState<GameInfo | null>(null)
-  const [dlcSize, setDlcSize] = useState<number>(0)
-  const [refreshing, setRefreshing] = useState(true)
-  const [progress] = hasProgress(dlc.app_name, runner)
+const storePageRoute = (storeUrl: string, gogAffiliate: boolean) => {
+  // Opted in: tag GOG links
+  const target =
+    gogAffiliate && isGogStoreLink(storeUrl)
+      ? withGogAffiliate(storeUrl)
+      : storeUrl
+  return `/store-page?store-url=${encodeURIComponent(target)}`
+}
 
-  const isInstalled = dlcInfo?.is_installed
+const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
+  const { t } = useTranslation()
+  const { disableGOGAffiliate } = useContext(ContextProvider)
 
-  useEffect(() => {
-    const checkInstalled = async () => {
-      const info = await getGameInfo(app_name, runner)
-      if (!info) {
-        return
-      }
-      setDlcInfo(info)
-    }
-    checkInstalled()
-  }, [dlc, runner])
-
-  useEffect(() => {
-    setRefreshing(true)
-    const getDlcSize = async () => {
-      if (!mainAppInfo.install.platform) {
-        return
-      }
-      const info = await getInstallInfo(
-        app_name,
-        runner,
-        mainAppInfo.install.platform
-      )
-      if (!info) {
-        return
-      }
-      setDlcSize(info?.manifest?.download_size || 0)
-      setRefreshing(false)
-    }
-    getDlcSize()
-  }, [dlc, runner])
-
-  const currentApp = libraryStatus.find((app) => app.appName === app_name)
-  const isInstalling = currentApp?.status === 'installing'
-  const showInstallButton = !isInstalling && !refreshing
-
-  function mainAction() {
-    if (isInstalled) {
-      setShowUninstallModal(true)
-    } else {
-      const {
-        install: { platform, install_path }
-      } = mainAppInfo
-
-      if (!dlcInfo || !platform || !install_path) {
-        return
-      }
-      onClose()
-      install({
-        isInstalling,
-        previousProgress: null,
-        progress,
-        showDialogModal,
-        t,
-        installPath: install_path,
-        gameInfo: dlcInfo,
-        platformToInstall: platform
-      })
-    }
+  let meta: string | undefined = item.note
+  if (!meta && item.sizeLoading) {
+    meta = t('label.loading', 'Loading')
+  } else if (!meta && item.size !== undefined) {
+    meta = size(item.size)
   }
 
+  const storeLabel = item.storeLabel ?? t('dlc.openStore', 'Open store page')
+
   return (
-    <>
-      {showUninstallModal && (
-        <UninstallModal
-          appName={app_name}
-          runner={runner}
-          onClose={() => setShowUninstallModal(false)}
-          isDlc
-        />
+    <li className="DLCList__item">
+      {showImage && (
+        <span className="DLCList__image" aria-hidden="true">
+          {item.imageUrl ? (
+            <CachedImage
+              src={item.imageUrl}
+              fallback={item.imageFallbackUrl}
+              alt=""
+            />
+          ) : (
+            <Package />
+          )}
+        </span>
       )}
-      <div className="dlcItem">
-        <span className="title">{title}</span>
-        {refreshing ? '...' : <span className="size">{size(dlcSize)}</span>}
-        {showInstallButton && (
-          <SvgButton
-            className="action"
-            onClick={() => mainAction()}
-            title={`${
-              isInstalled
-                ? t('button.uninstall', 'Uninstall')
-                : t('button.install', 'Install')
-            } (${title})`}
+      <SettingRow
+        label={item.title}
+        description={meta}
+        htmlFor={htmlId}
+        className={classNames('ToggleSwitch', 'DLCList__row', {
+          'ToggleSwitch--disabled': item.disabled
+        })}
+      >
+        {item.storeUrl && (
+          <NavLink
+            className="DLCList__store"
+            to={storePageRoute(item.storeUrl, !disableGOGAffiliate)}
+            onClick={onStoreOpen}
+            title={storeLabel}
+            aria-label={`${storeLabel} (${item.title})`}
           >
-            {isInstalled ? <StopIcon /> : <DownIcon />}
-          </SvgButton>
+            {item.notOwned ? <ShoppingCart /> : <ExternalLink />}
+          </NavLink>
         )}
-        {isInstalling && (
-          <SvgButton
-            className="action"
-            onClick={() => mainAction()}
-            title={`${t('button.cancel', 'Cancel')} (${title})`}
-          >
-            <StopIconAlt />
-          </SvgButton>
-        )}
-        {refreshing && (
-          <span className="action">
-            <FontAwesomeIcon className={'fa-spin-pulse'} icon={faSpinner} />
-          </span>
-        )}
-      </div>
-    </>
+        <input
+          id={htmlId}
+          type="checkbox"
+          className="ToggleSwitch__input hiddenCheckbox"
+          checked={item.checked}
+          disabled={item.disabled}
+          onChange={() => onToggle(item)}
+          aria-label={item.title}
+        />
+        <label className="ToggleSwitch__track" htmlFor={htmlId} tabIndex={-1}>
+          <span className="ToggleSwitch__thumb" />
+        </label>
+      </SettingRow>
+    </li>
   )
 }
 
