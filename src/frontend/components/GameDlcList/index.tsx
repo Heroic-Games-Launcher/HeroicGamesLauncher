@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { GameInfo, InstallInfo, InstallPlatform } from 'common/types'
 import { SteamDLCInfo } from 'common/types/steam'
-import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
+import { DLCInfo as GOGDLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
 import { DLCInfo as LegendaryDLCInfo } from 'common/types/legendary'
 import GogDlcList from './GogDlcList'
 import LegendaryDlcList from './LegendaryDlcList'
@@ -16,6 +16,8 @@ interface Props {
   // Epic/GOG owned DLCs
   dlcs?: StoreDlc[]
   steamDlcs?: SteamDLCInfo[]
+  // GOG: all DLCs incl. unowned
+  gogCatalog?: GogDlcCatalogEntry[]
   onSteamChange?: () => Promise<void>
   // Given: pick DLCs instead of managing
   selection?: DlcSelection
@@ -37,6 +39,7 @@ const GameDlcList = ({
   gameInfo,
   dlcs = [],
   steamDlcs = [],
+  gogCatalog = [],
   onSteamChange = () => Promise.resolve(),
   selection,
   platform,
@@ -79,6 +82,7 @@ const GameDlcList = ({
         <GogDlcList
           title={title}
           dlcs={dlcs as GOGDLCInfo[]}
+          catalog={gogCatalog}
           gameInfo={gameInfo}
           onClose={onClose}
         />

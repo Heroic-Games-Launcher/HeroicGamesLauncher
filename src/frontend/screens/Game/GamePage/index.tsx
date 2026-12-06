@@ -29,6 +29,7 @@ import {
 } from 'frontend/components/UI'
 import type { TabItem } from 'frontend/components/UI/Tabs'
 import { SteamDLCInfo } from 'common/types/steam'
+import { GogDlcCatalogEntry } from 'common/types/gog'
 
 import {
   ExtraInfo,
@@ -253,6 +254,23 @@ export default React.memo(function GamePage(): JSX.Element | null {
   useEffect(() => {
     void loadDlcs(true)
   }, [loadDlcs])
+
+  // GOG: all DLCs, owned or not
+  const [gogCatalog, setGogCatalog] = useState<GogDlcCatalogEntry[]>([])
+  useEffect(() => {
+    setGogCatalog([])
+    if (runner !== 'gog' || isOffline) return
+    let cancelled = false
+    window.api
+      .getGOGDlcCatalog(appName)
+      .then((catalog) => {
+        if (!cancelled) setGogCatalog(catalog)
+      })
+      .catch(() => null)
+    return () => {
+      cancelled = true
+    }
+  }, [appName, runner, isOffline])
 
   const previousIsPlaying = useRef<boolean>(isPlaying)
   useEffect(() => {
@@ -616,7 +634,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
     const hasRequirements = extraInfo ? extraInfo.reqs.length > 0 : false
 
-    const hasDlcs = runner === 'steam' ? dlcs.length > 0 : ownedDlcs.length > 0
+    const hasDlcs =
+      runner === 'steam'
+        ? dlcs.length > 0
+        : ownedDlcs.length > 0 || gogCatalog.length > 0
 
     const genres =
       [extraInfo?.genres, wikiInfo?.pcgamingwiki?.genres].find((list) =>
@@ -819,6 +840,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                       gameInfo={gameInfo}
                       dlcs={ownedDlcs}
                       steamDlcs={dlcs}
+                      gogCatalog={gogCatalog}
                       onSteamChange={() => loadDlcs()}
                     />
                   </TabPanel>

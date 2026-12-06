@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GameInfo } from 'common/types'
-import { DLCInfo } from 'common/types/gog'
+import { DLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDlcRows } from './useDlcRows'
@@ -9,11 +9,19 @@ import { useDlcRows } from './useDlcRows'
 interface Props {
   title: string
   dlcs: DLCInfo[]
+  // Unowned ones link to the store
+  catalog?: GogDlcCatalogEntry[]
   gameInfo: GameInfo
   onClose?: () => void
 }
 
-const GogDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
+const GogDlcList = ({
+  title,
+  dlcs,
+  catalog = [],
+  gameInfo,
+  onClose
+}: Props) => {
   const { t } = useTranslation('gamepage')
   const { t: tGlobal } = useTranslation()
   const { libraryStatus, showDialogModal } = useContext(ContextProvider)
@@ -30,11 +38,28 @@ const GogDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
   )
   const canModify = gameInfo.is_installed && !busy
 
-  const items: DLCListItem[] = rows.map((row) => ({
-    ...row,
-    checked: installedDlcs.includes(row.id),
-    disabled: !canModify
-  }))
+  const ownedIds = new Set(rows.map(({ id }) => id))
+  const unowned: DLCListItem[] = catalog
+    .filter(({ app_name }) => !ownedIds.has(app_name))
+    .map((dlc) => ({
+      id: dlc.app_name,
+      title: dlc.title,
+      imageUrl: dlc.imageUrl || undefined,
+      storeUrl: dlc.storeUrl,
+      checked: false,
+      disabled: true,
+      notOwned: true,
+      note: t('info.dlc.notBought', 'Not owned')
+    }))
+
+  const items: DLCListItem[] = [
+    ...rows.map((row) => ({
+      ...row,
+      checked: installedDlcs.includes(row.id),
+      disabled: !canModify
+    })),
+    ...unowned
+  ]
 
   const applyChange = (dlcIds: string[]) =>
     window.api.updateGame({
@@ -47,8 +72,13 @@ const GogDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
       build: install.pinnedVersion ? install.buildId : undefined
     })
 
-  const onToggle = ({ id, title: dlcTitle, checked }: DLCListItem) => {
-    if (!canModify) return
+  const onToggle = ({
+    id,
+    title: dlcTitle,
+    checked,
+    notOwned
+  }: DLCListItem) => {
+    if (!canModify || notOwned) return
     const next = checked
       ? installedDlcs.filter((dlcId) => dlcId !== id)
       : [...installedDlcs, id]

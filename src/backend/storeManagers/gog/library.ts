@@ -25,6 +25,7 @@ import {
   GOGv1Manifest,
   GOGv2Manifest,
   GOGSessionSyncQueueItem,
+  GogDlcCatalogEntry,
   GogDlcMeta
 } from 'common/types/gog'
 import { dirname, join } from 'node:path'
@@ -1471,6 +1472,30 @@ export default class GOGLibraryManager implements LibraryManager {
       })
     )
     return Object.fromEntries(entries.filter((entry) => entry !== null))
+  }
+
+  private dlcCatalogCache = new Map<string, GogDlcCatalogEntry[]>()
+
+  /**
+   * Every DLC sold for a game
+   * @param appName Base game product id
+   */
+  async getDlcCatalog(appName: string): Promise<GogDlcCatalogEntry[]> {
+    const cached = this.dlcCatalogCache.get(appName)
+    if (cached) return cached
+    const response = await this.getProductApi(appName, ['expanded_dlcs'])
+    if (!response?.data) return []
+    const catalog = (response.data.expanded_dlcs ?? []).map((dlc) => {
+      const dlcName = String(dlc.id)
+      const meta: GogDlcMeta = {
+        imageUrl: productToGameInfo(dlc, dlcName).art_cover,
+        storeUrl: dlc.links?.product_card || undefined
+      }
+      this.dlcMetaCache.set(dlcName, meta)
+      return { app_name: dlcName, title: dlc.title, ...meta }
+    })
+    this.dlcCatalogCache.set(appName, catalog)
+    return catalog
   }
 
   /**

@@ -882,6 +882,10 @@ addHandler('getGOGDlcMeta', async (event, appNames) =>
   libraryManagerMap['gog'].getDlcMeta(appNames)
 )
 
+addHandler('getGOGDlcCatalog', async (event, appName) =>
+  libraryManagerMap['gog'].getDlcCatalog(appName)
+)
+
 addHandler(
   'getInstallInfo',
   async (event, appName, runner, installPlatform, build, branch) => {
