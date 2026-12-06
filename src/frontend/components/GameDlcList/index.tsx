@@ -1,7 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { GameInfo, InstallInfo, InstallPlatform } from 'common/types'
+import {
+  DlcCatalogEntry,
+  GameInfo,
+  InstallInfo,
+  InstallPlatform
+} from 'common/types'
 import { SteamDLCInfo } from 'common/types/steam'
-import { DLCInfo as GOGDLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
+import { DLCInfo as GOGDLCInfo } from 'common/types/gog'
 import { DLCInfo as LegendaryDLCInfo } from 'common/types/legendary'
 import GogDlcList from './GogDlcList'
 import LegendaryDlcList from './LegendaryDlcList'
@@ -10,15 +15,15 @@ import SteamDlcList from './SteamDlcList'
 import type { StoreDlc } from './useDlcRows'
 
 export type { DlcSelection } from './SelectDlcList'
-export { useGogDlcCatalog } from './useGogDlcCatalog'
+export { useDlcCatalog } from './useDlcCatalog'
 
 interface Props {
   gameInfo: GameInfo
   // Epic/GOG owned DLCs
   dlcs?: StoreDlc[]
   steamDlcs?: SteamDLCInfo[]
-  // GOG: all DLCs incl. unowned
-  gogCatalog?: GogDlcCatalogEntry[]
+  // Store DLCs incl. unowned
+  catalog?: DlcCatalogEntry[]
   onSteamChange?: () => Promise<void>
   // Given: pick DLCs instead of managing
   selection?: DlcSelection
@@ -40,7 +45,7 @@ const GameDlcList = ({
   gameInfo,
   dlcs = [],
   steamDlcs = [],
-  gogCatalog = [],
+  catalog = [],
   onSteamChange = () => Promise.resolve(),
   selection,
   platform,
@@ -55,7 +60,7 @@ const GameDlcList = ({
         title={t('install.dlc.title', 'Select to install')}
         runner={gameInfo.runner}
         dlcs={dlcs}
-        catalog={gogCatalog}
+        catalog={catalog}
         selection={selection}
         platform={platform}
         language={language}
@@ -75,6 +80,7 @@ const GameDlcList = ({
         <LegendaryDlcList
           title={title}
           dlcs={dlcs as LegendaryDLCInfo[]}
+          catalog={catalog}
           gameInfo={gameInfo}
           onClose={onClose}
         />
@@ -84,7 +90,7 @@ const GameDlcList = ({
         <GogDlcList
           title={title}
           dlcs={dlcs as GOGDLCInfo[]}
-          catalog={gogCatalog}
+          catalog={catalog}
           gameInfo={gameInfo}
           onClose={onClose}
         />

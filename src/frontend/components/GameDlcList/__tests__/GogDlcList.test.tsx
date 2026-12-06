@@ -5,8 +5,8 @@ import { render, screen } from '@testing-library/react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import { MemoryRouter } from 'react-router-dom'
-import { GameInfo } from 'common/types'
-import { DLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
+import { DlcCatalogEntry, GameInfo } from 'common/types'
+import { DLCInfo } from 'common/types/gog'
 import translation from '../../../../../public/locales/en/translation.json'
 import gamepage from '../../../../../public/locales/en/gamepage.json'
 import GogDlcList from '../GogDlcList'
@@ -50,7 +50,7 @@ const owned = [
   }
 ] as DLCInfo[]
 
-const catalog: GogDlcCatalogEntry[] = [
+const catalog: DlcCatalogEntry[] = [
   { app_name: 'owned', title: 'Owned DLC', imageUrl: '' },
   {
     app_name: 'shop',

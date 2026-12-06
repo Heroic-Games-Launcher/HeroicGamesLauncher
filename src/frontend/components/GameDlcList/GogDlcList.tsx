@@ -1,17 +1,17 @@
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GameInfo } from 'common/types'
-import { DLCInfo, GogDlcCatalogEntry } from 'common/types/gog'
+import { DlcCatalogEntry, GameInfo } from 'common/types'
+import { DLCInfo } from 'common/types/gog'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useDlcRows } from './useDlcRows'
-import { getUnownedDlcItems } from './useGogDlcCatalog'
+import { mergeDlcCatalog } from './useDlcCatalog'
 
 interface Props {
   title: string
   dlcs: DLCInfo[]
   // Unowned ones link to the store
-  catalog?: GogDlcCatalogEntry[]
+  catalog?: DlcCatalogEntry[]
   gameInfo: GameInfo
   onClose?: () => void
 }
@@ -39,20 +39,15 @@ const GogDlcList = ({
   )
   const canModify = gameInfo.is_installed && !busy
 
-  const unowned = getUnownedDlcItems(
-    catalog,
-    rows.map(({ id }) => id),
-    t
-  )
-
-  const items: DLCListItem[] = [
-    ...rows.map((row) => ({
+  const items = mergeDlcCatalog(
+    rows.map((row) => ({
       ...row,
       checked: installedDlcs.includes(row.id),
       disabled: !canModify
     })),
-    ...unowned
-  ]
+    catalog,
+    t
+  )
 
   const applyChange = (dlcIds: string[]) =>
     window.api.updateGame({

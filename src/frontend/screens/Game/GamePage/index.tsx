@@ -87,7 +87,7 @@ import useGlobalState from 'frontend/state/GlobalStateV2'
 import { LaunchOptionSelector } from 'frontend/screens/Settings/components'
 import GameDlcList, {
   getOwnedDlcs,
-  useGogDlcCatalog
+  useDlcCatalog
 } from 'frontend/components/GameDlcList'
 
 type GameTab =
@@ -257,7 +257,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
     void loadDlcs(true)
   }, [loadDlcs])
 
-  const gogCatalog = useGogDlcCatalog(runner, appName)
+  // Steam loads its own list
+  const dlcCatalog = useDlcCatalog(runner, appName, runner !== 'steam')
 
   const previousIsPlaying = useRef<boolean>(isPlaying)
   useEffect(() => {
@@ -624,7 +625,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const hasDlcs =
       runner === 'steam'
         ? dlcs.length > 0
-        : ownedDlcs.length > 0 || gogCatalog.length > 0
+        : ownedDlcs.length > 0 || dlcCatalog.length > 0
 
     const genres =
       [extraInfo?.genres, wikiInfo?.pcgamingwiki?.genres].find((list) =>
@@ -827,7 +828,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
                       gameInfo={gameInfo}
                       dlcs={ownedDlcs}
                       steamDlcs={dlcs}
-                      gogCatalog={gogCatalog}
+                      catalog={dlcCatalog}
                       onSteamChange={() => loadDlcs()}
                     />
                   </TabPanel>

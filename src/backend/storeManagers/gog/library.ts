@@ -7,6 +7,7 @@ import {
   GOGImportData,
   ExecResult,
   CallRunnerOptions,
+  DlcCatalogEntry,
   LaunchOption
 } from 'common/types'
 import {
@@ -25,7 +26,6 @@ import {
   GOGv1Manifest,
   GOGv2Manifest,
   GOGSessionSyncQueueItem,
-  GogDlcCatalogEntry,
   GogDlcMeta
 } from 'common/types/gog'
 import { dirname, join } from 'node:path'
@@ -1474,13 +1474,13 @@ export default class GOGLibraryManager implements LibraryManager {
     return Object.fromEntries(entries.filter((entry) => entry !== null))
   }
 
-  private dlcCatalogCache = new Map<string, GogDlcCatalogEntry[]>()
+  private dlcCatalogCache = new Map<string, DlcCatalogEntry[]>()
 
   /**
    * Every DLC sold for a game
    * @param appName Base game product id
    */
-  async getDlcCatalog(appName: string): Promise<GogDlcCatalogEntry[]> {
+  async getDlcCatalog(appName: string): Promise<DlcCatalogEntry[]> {
     const cached = this.dlcCatalogCache.get(appName)
     if (cached) return cached
     const response = await this.getProductApi(appName, ['expanded_dlcs'])

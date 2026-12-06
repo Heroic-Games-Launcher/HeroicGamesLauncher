@@ -882,9 +882,18 @@ addHandler('getGOGDlcMeta', async (event, appNames) =>
   libraryManagerMap['gog'].getDlcMeta(appNames)
 )
 
-addHandler('getGOGDlcCatalog', async (event, appName) =>
-  libraryManagerMap['gog'].getDlcCatalog(appName)
-)
+addHandler('getDlcCatalog', async (event, runner, appName) => {
+  switch (runner) {
+    case 'gog':
+      return libraryManagerMap['gog'].getDlcCatalog(appName)
+    case 'legendary':
+      return libraryManagerMap['legendary'].getDlcCatalog(appName)
+    case 'steam':
+      return libraryManagerMap['steam'].getDlcCatalog(appName)
+    default:
+      return []
+  }
+})
 
 addHandler(
   'getInstallInfo',

@@ -57,11 +57,6 @@ export interface GogDlcMeta {
   storeUrl?: string
 }
 
-export interface GogDlcCatalogEntry extends GogDlcMeta {
-  app_name: string
-  title: string
-}
-
 export interface DLCInfo {
   app_name: string
   title: string

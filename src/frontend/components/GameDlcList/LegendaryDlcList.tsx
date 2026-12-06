@@ -1,6 +1,6 @@
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GameInfo, InstallProgress } from 'common/types'
+import { DlcCatalogEntry, GameInfo, InstallProgress } from 'common/types'
 import { DLCInfo } from 'common/types/legendary'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
@@ -8,10 +8,13 @@ import { install } from 'frontend/helpers/library'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
 import { useDlcRows } from './useDlcRows'
+import { mergeDlcCatalog } from './useDlcCatalog'
 
 interface Props {
   title: string
   dlcs: DLCInfo[]
+  // Unowned ones link to the store
+  catalog?: DlcCatalogEntry[]
   gameInfo: GameInfo
   // Called before leaving the view
   onClose?: () => void
@@ -23,7 +26,13 @@ const emptyProgress: InstallProgress = {
   percent: 0
 }
 
-const LegendaryDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
+const LegendaryDlcList = ({
+  title,
+  dlcs,
+  catalog = [],
+  gameInfo,
+  onClose
+}: Props) => {
   const { t } = useTranslation('gamepage')
   const { libraryStatus, showDialogModal } = useContext(ContextProvider)
   const [uninstallTarget, setUninstallTarget] = useState<string | null>(null)
@@ -40,7 +49,7 @@ const LegendaryDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
       (app) => app.appName === appName && app.status === 'installing'
     )
 
-  const items: DLCListItem[] = rows.map((row) => {
+  const ownedItems: DLCListItem[] = rows.map((row) => {
     const info = details[row.id]?.info
     const installing = isInstalling(row.id)
     return {
@@ -50,8 +59,10 @@ const LegendaryDlcList = ({ title, dlcs, gameInfo, onClose }: Props) => {
       note: installing ? t('status.installing', 'Installing') : undefined
     }
   })
+  const items = mergeDlcCatalog(ownedItems, catalog, t)
 
-  const onToggle = ({ id }: DLCListItem) => {
+  const onToggle = ({ id, notOwned }: DLCListItem) => {
+    if (notOwned) return
     const dlcInfo = details[id]?.info
     if (!dlcInfo) return
     if (dlcInfo.is_installed) {

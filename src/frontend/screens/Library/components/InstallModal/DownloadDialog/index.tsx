@@ -71,7 +71,7 @@ import React, {
 import { useTranslation } from 'react-i18next'
 import { AvailablePlatforms } from '../index'
 import { configStore } from 'frontend/helpers/electronStores'
-import GameDlcList, { useGogDlcCatalog } from 'frontend/components/GameDlcList'
+import GameDlcList, { useDlcCatalog } from 'frontend/components/GameDlcList'
 import BuildSelector from './BuildSelector'
 import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
@@ -664,7 +664,7 @@ export default function DownloadDialog({
       'game' in gameInstallInfo &&
       gameInstallInfo?.game?.owned_dlc) ||
     []
-  const gogCatalog = useGogDlcCatalog(gameInfo.runner, gameInfo.app_name)
+  const dlcCatalog = useDlcCatalog(gameInfo.runner, gameInfo.app_name)
 
   // Steam: base plus picked DLCs
   const steamBase =
@@ -686,7 +686,6 @@ export default function DownloadDialog({
   useEffect(() => {
     if (steamSize) setDiskSize(steamSize.disk_size)
   }, [steamSize])
-
 
   const downloadSize = useMemo(() => {
     if (isZoom) {
@@ -897,7 +896,7 @@ export default function DownloadDialog({
       wineSelectionValid &&
       steamLibrariesReady
 
-  const hasDlcs = DLCList.length > 0 || gogCatalog.length > 0
+  const hasDlcs = DLCList.length > 0 || dlcCatalog.length > 0
   const hasWine = Boolean(wineSelector)
 
   const installTabs = getVisibleInstallTabs({
@@ -1213,7 +1212,7 @@ export default function DownloadDialog({
               <GameDlcList
                 gameInfo={gameInfo}
                 dlcs={DLCList}
-                gogCatalog={gogCatalog}
+                catalog={dlcCatalog}
                 selection={{
                   selected: dlcsToInstall,
                   onChange: setDlcsToInstall

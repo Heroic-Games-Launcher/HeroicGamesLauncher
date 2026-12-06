@@ -9,6 +9,7 @@ import type {
   CloudSyncResult,
   ConnectivityStatus,
   ControllerBattery,
+  DlcCatalogEntry,
   DetectSavePathsResult,
   SaveBackupEntry,
   DialogType,
@@ -59,12 +60,7 @@ import type {
   CatalogProduct,
   GogDealsRegion
 } from './discounts'
-import type {
-  GOGCloudSavesLocation,
-  GogDlcCatalogEntry,
-  GogDlcMeta,
-  UserData
-} from './gog'
+import type { GOGCloudSavesLocation, GogDlcMeta, UserData } from './gog'
 import type { NileLoginData, NileRegisterData, NileUserData } from './nile'
 import type {
   ItchioLoginData,
@@ -254,7 +250,7 @@ interface AsyncIPCFunctions {
   ) => Promise<GameSettings | null>
   getGOGLinuxInstallersLangs: (appName: string) => Promise<string[]>
   getGOGDlcMeta: (appNames: string[]) => Promise<Record<string, GogDlcMeta>>
-  getGOGDlcCatalog: (appName: string) => Promise<GogDlcCatalogEntry[]>
+  getDlcCatalog: (runner: Runner, appName: string) => Promise<DlcCatalogEntry[]>
   getInstallInfo: (
     appName: string,
     runner: Runner,

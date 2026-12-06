@@ -1,9 +1,8 @@
 import { useTranslation } from 'react-i18next'
-import { InstallPlatform, Runner } from 'common/types'
-import { GogDlcCatalogEntry } from 'common/types/gog'
+import { DlcCatalogEntry, InstallPlatform, Runner } from 'common/types'
 import DLCList, { DLCListItem } from 'frontend/components/UI/DLCList'
 import { StoreDlc, useDlcRows } from './useDlcRows'
-import { getUnownedDlcItems } from './useGogDlcCatalog'
+import { mergeDlcCatalog } from './useDlcCatalog'
 
 export interface DlcSelection {
   selected: string[]
@@ -15,7 +14,7 @@ interface Props {
   runner: Runner
   dlcs: StoreDlc[]
   // Unowned ones link to the store
-  catalog?: GogDlcCatalogEntry[]
+  catalog?: DlcCatalogEntry[]
   selection: DlcSelection
   platform?: InstallPlatform
   language?: string
@@ -36,17 +35,11 @@ const SelectDlcList = ({
   const { t } = useTranslation()
   const { rows } = useDlcRows(runner, dlcs, { platform, language })
 
-  const items: DLCListItem[] = [
-    ...rows.map((row) => ({
-      ...row,
-      checked: selected.includes(row.id)
-    })),
-    ...getUnownedDlcItems(
-      catalog,
-      rows.map(({ id }) => id),
-      t
-    )
-  ]
+  const items = mergeDlcCatalog(
+    rows.map((row) => ({ ...row, checked: selected.includes(row.id) })),
+    catalog,
+    t
+  )
 
   const onToggle = ({ id, notOwned }: DLCListItem) => {
     if (notOwned) return
