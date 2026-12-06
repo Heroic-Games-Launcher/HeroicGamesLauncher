@@ -29,7 +29,15 @@
         "status": "Trạng Thái",
         "title": "Trò chơi này bao gồm phần mềm phần mềm chống gian lận",
         "multiplayer_may_not_work": "Các tính năng nhiều người chơi có thể không hoạt động do hỗ trợ chống gian lận bị từ chối hoặc bị hỏng.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Chọn thư mục WinePrefix",
@@ -231,7 +251,8 @@
             "message": "",
             "detail": "",
             "cancel": "Cancel"
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Hủy",
@@ -267,7 +288,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Tài Liệu",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "Ổ Đĩa",
             "speed": "Tải Xuống",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Tải Xuống",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -326,9 +352,47 @@
         "version-caption": "Phiên bản Heroic",
         "context": {
             "error": "Error",
-            "store": "Cửa Hàng"
+            "store": "Cửa Hàng",
+            "game": "",
+            "runner": ""
         },
-        "unknown-error": "Lỗi chưa xác định"
+        "unknown-error": "Lỗi chưa xác định",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Ưa Thích",
     "game": {
@@ -336,7 +400,19 @@
         "store": "Cửa Hàng",
         "title": "Tiêu Đề Trò Chơi",
         "modify": "Sửa Đổi Cài Đặt",
-        "settings": "Game settings"
+        "settings": "Game settings",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -381,7 +457,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "FSR của AMD giúp tăng tốc độ khung hình bằng cách nâng cấp độ phân giải thấp hơn ở Chế độ toàn màn hình. Chất lượng hình ảnh tăng từ 5 lên 1 với cái giá phải trả là hiệu suất bị giảm nhẹ. Việc kích hoạt có thể cải thiện hiệu suất.",
@@ -483,7 +561,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -511,12 +590,18 @@
             "message": "Wine sử dụng cái được gọi là WINEPREFIX để đóng gói các ứng dụng Windows. Tiền tố này chứa các tệp cấu hình Wine và bản sao phân cấp tệp của C: (đĩa chính trên HĐH Windows). Trong quá trình tái tạo ổ C: này, các tệp lưu trò chơi của bạn và các tệp phụ thuộc được cài đặt qua winetricks sẽ được lưu trữ."
         },
         "wine-path-invalid": "Đường Dẫn Wine không hợp lệ, vui lòng chọn một đường dẫn khác.",
-        "wine-path-none-found": "Không tìm thấy phiên bản Wine nào, hãy tải xuống một phiên bản từ Trình Quản Lý Wine"
+        "wine-path-none-found": "Không tìm thấy phiên bản Wine nào, hãy tải xuống một phiên bản từ Trình Quản Lý Wine",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Chọn đường dẫn cài",
         "anticheat": {
-            "details": "Chi Tiết"
+            "details": "Chi Tiết",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -535,7 +620,9 @@
         "hideAlphabetFilter": "Ẩn Bộ Lọc Bảng Chữ Cái",
         "showAlphabetFilter": "Hiển Thị Bộ Lọc Bảng Chữ Cái",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Thư Viện",
     "loading": {
@@ -578,7 +665,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Đồng Bộ Hóa Hoàn Tất",
@@ -1072,7 +1164,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1129,7 +1229,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1321,7 +1459,9 @@
                 "context": "",
                 "guide": "",
                 "nextPage": "",
-                "back": "Back"
+                "back": "Back",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1740,7 +1880,8 @@
             "navigate": "",
             "quit": "Thoát",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Ra Mắt",
         "card": {
@@ -2093,7 +2234,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "Tựa game",
-            "close": "Đóng"
+            "close": "Đóng",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }
