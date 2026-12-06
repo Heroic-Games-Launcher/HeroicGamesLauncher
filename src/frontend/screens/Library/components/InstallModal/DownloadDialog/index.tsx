@@ -233,18 +233,20 @@ export default function DownloadDialog({
   const haveSDL = sdls.length > 0
 
   const sdlList = useMemo(() => {
-    const list = []
+    const tags = new Set<string>()
     if (haveSDL) {
       for (const sdl of sdls) {
         if (sdl.required || selectedSdls[getUniqueKey(sdl)]) {
           if (Array.isArray(sdl.tags)) {
-            list.push(...sdl.tags)
+            for (const tag of sdl.tags) {
+              tags.add(tag)
+            }
           }
         }
       }
     }
-    return list
-  }, [selectedSdls, sdls])
+    return Array.from(tags)
+  }, [haveSDL, selectedSdls, sdls])
 
   useEffect(() => {
     async function get() {
