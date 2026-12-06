@@ -236,11 +236,7 @@ export default function DownloadDialog({
     return Array.from(
       sdls
         .filter((sdl) => sdl.required || selectedSdls[getUniqueKey(sdl)])
-        .reduce(
-          (tags, sdl) =>
-            tags.union(new Set(Array.isArray(sdl.tags) ? sdl.tags : [])),
-          new Set<string>()
-        )
+        .reduce((tags, sdl) => tags.union(new Set(sdl.tags)), new Set<string>())
     )
   }, [selectedSdls, sdls])
 
