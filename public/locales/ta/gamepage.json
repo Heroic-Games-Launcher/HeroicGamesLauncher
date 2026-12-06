@@ -11,7 +11,19 @@
             "message": "இது நீண்ட நேரம் எடுக்கலாம், உறுதி செய்யவா?",
             "path": "நீங்கள் எங்கு செல்ல வேண்டும் என்பதை தேர்வு செய்யவும்",
             "title": "விளையாட்டு நிறுவலை நகர்த்து",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "இல்லை",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "படத்தைத் தேர்ந்தெடுக்கவும்"
         },
         "sideload": {
-            "exe": "செயல்படுத்தக்கூடியவற்றை தேர்ந்தெடுக்கவும்"
+            "exe": "செயல்படுத்தக்கூடியவற்றை தேர்ந்தெடுக்கவும்",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "நிறுவுவதை தொடரு",
             "message": "பதிவிறக்கம் செய்யப்பட்ட கோப்புகளை வைத்திருக்க விரும்புகிறீர்களா?",
             "title": "நிறுவலை நிறுத்து",
             "removeFromQueue": "வரிசையில் இருந்து அகற்று",
-            "titleQueued": "வரிசையில் இருந்து அகற்று"
+            "titleQueued": "வரிசையில் இருந்து அகற்று",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "முன்னொட்டை அகற்று: {{prefix}}{{newLine}}குறிப்பு: இதைச் செயல்தவிர்க்க முடியாது மேலும் காப்புப் பிரதி எடுக்கப்படாத சேமிக் கோப்புகளையும் அகற்றும்.",
@@ -43,7 +59,8 @@
             "prefix_warning": "இந்த கேமிற்கான ஒயின் முன்னொட்டு இயல்பு முன்னொட்டு ஆகும். நீங்கள் உண்மையில் அதை நீக்க விரும்பினால், நீங்கள் அதை கைமுறையாக செய்ய வேண்டும்.",
             "dlc": "\"{{title}}\" (DLC) ஐ நிறுவல் நீக்க வேண்டுமா?",
             "cannotUninstallEpic": "மற்றொரு எபிக் கேம் நிறுவப்படும் போது எபிக் கேம்களை நிறுவல் நீக்க முடியாது.",
-            "gameIsRunning": "{{title}} இயங்குகிறது. அதை நிறுவல் நீக்க விளையாட்டை மூடு."
+            "gameIsRunning": "{{title}} இயங்குகிறது. அதை நிறுவல் நீக்க விளையாட்டை மூடு.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "இந்த விளையாட்டுக்கு ஒரு புதுப்பிப்பு உள்ளது,இப்போது புதுப்பிப்பைப் பயன்படுத்தவா?",
@@ -69,7 +86,8 @@
         "sync": {
             "force_download_warning": "உள்ளக சேமிப்புகள் அழிக்கப்படும். தொடர வேண்டுமா?",
             "force_upload_warning": "முகில் சேமிப்புகள் மேலெழுதப்படும். தொடர வேண்டுமா?"
-        }
+        },
+        "cancel": "ரத்து செய்"
     },
     "button": {
         "add_to_favourites": "விருப்ப பட்டியலில் சேர்",
@@ -160,7 +178,15 @@
         "detailsSection": "விவரங்கள்",
         "heroicLogoAlt": "வீர விளையாட்டு துவக்கி",
         "info": "Info",
-        "installation": "நிறுவலை நிறுத்து"
+        "installation": "நிறுவலை நிறுத்து",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "நகரும்",
@@ -232,8 +258,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "தரவிறக்கம் செய்யக்கூடிய உள்ளடக்கம்",
-            "installation": "நிறுவலை நிறுத்து"
-        }
+            "installation": "நிறுவலை நிறுத்து",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -321,7 +354,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "ஒரு படத்தின் முகவரி ஐ ஒட்டவும் அல்லது உங்கள் கணினியிலிருந்து ஒன்றைத் தேர்ந்தெடுக்கவும்",
@@ -354,6 +393,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "நிறுவலை நிறுத்து",
+                "options": "விருப்பங்கள்"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "நிறுவுவதை தொடரு"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "ரத்து செய்"
+            },
+            "downloading": "",
+            "cancel": "ரத்து செய்",
+            "installed": "நிறுவப்பட்டது",
+            "add": "கூட்டு"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "மேம்படுத்தபட்ட"
         }
     },
     "specs": {
@@ -392,7 +533,10 @@
         "redist": "மறுவிநியோகங்களை நிறுவுதல் ({{redist}})",
         "importing": "இறக்குமதி",
         "unavailable": "டி.எல்.சி கிடைக்கவில்லை",
-        "moving-short": "நகரும்"
+        "moving-short": "நகரும்",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": ""
     },
     "submenu": {
         "addShortcut": "குறுக்குவழியை சேர்",
@@ -434,7 +578,12 @@
         },
         "versionCollapsable": "விளையாட்டு பதிப்பு",
         "dlcsCollapsible": "டி.எல்.சி.",
-        "nodlcs": "டி.எல்.சி கிடைக்கவில்லை"
+        "nodlcs": "டி.எல்.சி கிடைக்கவில்லை",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "Open": "திறக்க",
     "queue": {
@@ -468,6 +617,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -485,6 +654,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "ரத்து செய்"
+        "cancel": "ரத்து செய்",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installed Games",
+        "cancel": "ரத்து செய்",
+        "title": "Installed Games"
     }
 }
