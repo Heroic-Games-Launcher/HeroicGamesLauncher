@@ -1267,8 +1267,10 @@
             "description": "Share anonymous usage data to help improve Heroic"
         },
         "analyticsOptIn": "Send anonymous data to help Heroic development",
-        "aurelia-idle-timeout": "Stop the Steam background service after (minutes)",
-        "aurelia-idle-timeout-description": "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. 0 keeps it running. Applies the next time it starts.",
+        "aurelia-idle-timeout": "Stop the Steam background service after",
+        "aurelia-idle-timeout-description": "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute.",
+        "aurelia-idle-timeout-minutes_one": "{{count}} minute",
+        "aurelia-idle-timeout-minutes_other": "{{count}} minutes",
         "aurelia-idle-timeout-never": "Never",
         "aureliaLinuxRuntime": {
             "auto": "Auto",

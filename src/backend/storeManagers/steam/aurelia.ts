@@ -3,17 +3,17 @@ import { userInfo } from 'os'
 import { spawn } from 'child_process'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
-import { GlobalConfig } from 'backend/config'
 import { isCLINoGui } from 'backend/constants/environment'
-import { DEFAULT_AURELIA_IDLE_MINUTES } from 'common/utils'
 import { getAureliaBin, formatTime, sendProgressUpdate } from 'backend/utils'
 import { appFolder } from 'backend/constants/paths'
+import { configStore } from './electronStores'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import type { CallRunnerOptions, ExecResult, Status } from 'common/types'
 import type {
   AureliaCapabilitiesResponse,
   AureliaCloudSyncConfigResponse,
   AureliaConfigShowResponse,
+  AureliaDaemonIdleTimeoutResponse,
   AureliaDownloadLimitResponse,
   AureliaFeaturesResponse,
   AureliaInfoResponse,
@@ -60,6 +60,8 @@ let daemonReady: Promise<void> | undefined
 let daemonSpawnedAt = 0
 /** Pid of the daemon we spawned. */
 let spawnedDaemonPid: number | undefined
+/** Heroic's daemon idle default (minutes). */
+const DEFAULT_AURELIA_IDLE_MINUTES = 15
 /** Max exit wait for stop. */
 const DAEMON_STOP_WAIT_MS = 2_000
 /** Grace period before a freshly spawned daemon is expected to be up. */
@@ -194,6 +196,7 @@ async function startAureliaDaemon(): Promise<void> {
 
   const stamp = currentDaemonStamp()
   await stopStaleAureliaDaemon(stamp)
+  await seedAureliaIdleTimeout()
   const { dir, bin } = getAureliaBin()
   daemonSpawnedAt = Date.now()
   try {
@@ -204,8 +207,7 @@ async function startAureliaDaemon(): Promise<void> {
       env: {
         ...process.env,
         AURELIA_CONFIG_DIR: aureliaConfigDir,
-        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
-        AURELIA_DAEMON_IDLE_TIMEOUT: String(aureliaIdleMinutes())
+        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
       }
     })
     spawnedDaemonPid = child.pid
@@ -235,15 +237,71 @@ async function startAureliaDaemon(): Promise<void> {
   }
 }
 
-/** Idle minutes before exit; 0 never. */
-export function aureliaIdleMinutes(): number {
-  const { aureliaDaemonIdleTimeout } = GlobalConfig.get().getSettings()
-  const minutes = Number(
-    aureliaDaemonIdleTimeout ?? DEFAULT_AURELIA_IDLE_MINUTES
+/** Config commands only: skips the daemon. */
+async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
+  const { dir, bin } = getAureliaBin()
+  const res = await callRunner(
+    [...commandParts, '--json'],
+    { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
+    {
+      fullOutput: true,
+      env: {
+        AURELIA_CONFIG_DIR: aureliaConfigDir,
+        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+        AURELIA_NO_DAEMON: '1'
+      }
+    }
   )
-  return Number.isFinite(minutes) && minutes >= 0
-    ? Math.round(minutes)
-    : DEFAULT_AURELIA_IDLE_MINUTES
+  return parseAureliaJson<T>(res)
+}
+
+/** Idle minutes, 0 off; undefined unsupported. */
+export async function getAureliaIdleTimeout(): Promise<number | undefined> {
+  try {
+    const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
+      'config',
+      'daemon-idle-timeout'
+    ])
+    return result.daemon_idle_timeout_mins ?? 0
+  } catch (error) {
+    logWarning(
+      ['Unable to read the Aurelia daemon idle timeout', error],
+      LogPrefix.Steam
+    )
+    return undefined
+  }
+}
+
+/** Zero keeps the daemon running. */
+export async function setAureliaIdleTimeout(minutes: number): Promise<number> {
+  const value = minutes > 0 ? String(Math.round(minutes)) : 'off'
+  const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
+    'config',
+    'daemon-idle-timeout',
+    value
+  ])
+  configStore.set('aureliaIdleTimeoutSeeded', true)
+  logInfo(['Aurelia daemon idle timeout set to', value], LogPrefix.Steam)
+  return result.daemon_idle_timeout_mins ?? 0
+}
+
+/** Write Heroic's default once. */
+async function seedAureliaIdleTimeout(): Promise<void> {
+  if (configStore.get('aureliaIdleTimeoutSeeded', false)) return
+  // Older Aurelia: retried next start
+  const current = await getAureliaIdleTimeout()
+  if (current === undefined) return
+  try {
+    if (current === 0) {
+      await setAureliaIdleTimeout(DEFAULT_AURELIA_IDLE_MINUTES)
+    }
+    configStore.set('aureliaIdleTimeoutSeeded', true)
+  } catch (error) {
+    logWarning(
+      ['Unable to set the Aurelia daemon idle timeout', error],
+      LogPrefix.Steam
+    )
+  }
 }
 
 /** Whether Aurelia holds a Steam session. */

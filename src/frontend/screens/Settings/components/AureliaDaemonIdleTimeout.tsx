@@ -1,37 +1,76 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import SliderField from 'frontend/components/UI/SliderField'
-import useSetting from 'frontend/hooks/useSetting'
-import { DEFAULT_AURELIA_IDLE_MINUTES } from 'common/utils'
+import { MenuItem, SelectChangeEvent } from '@mui/material'
+import { SelectField } from 'frontend/components/UI'
+
+const PRESETS = [0, 5, 10, 15, 30, 60, 120]
 
 const AureliaDaemonIdleTimeout = () => {
   const { t } = useTranslation()
-  const [minutes, setMinutes] = useSetting(
-    'aureliaDaemonIdleTimeout',
-    DEFAULT_AURELIA_IDLE_MINUTES
-  )
+  // Undefined: Aurelia lacks the option
+  const [minutes, setMinutes] = useState<number>()
+  const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    void window.api.getAureliaIdleTimeout().then((value) => {
+      if (active) setMinutes(value)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  if (minutes === undefined) return <></>
+
+  const handleChange = async (event: SelectChangeEvent) => {
+    const previous = minutes
+    setMinutes(Number(event.target.value))
+    setSaving(true)
+    try {
+      setMinutes(
+        await window.api.setAureliaIdleTimeout(Number(event.target.value))
+      )
+    } catch (error) {
+      window.api.logError(
+        `Could not set the Aurelia idle timeout: ${String(error)}`
+      )
+      setMinutes(previous)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  // Keep CLI-set values selectable
+  const options = PRESETS.includes(minutes)
+    ? PRESETS
+    : [...PRESETS, minutes].sort((a, b) => a - b)
 
   return (
-    <SliderField
+    <SelectField
       htmlId="setting-aurelia-idle-timeout"
-      value={minutes}
-      step={5}
-      min={0}
-      max={120}
-      onChange={setMinutes}
       label={t(
         'setting.aurelia-idle-timeout',
-        'Stop the Steam background service after (minutes)'
+        'Stop the Steam background service after'
       )}
-      description={t(
+      info={t(
         'setting.aurelia-idle-timeout-description',
-        "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. 0 keeps it running. Applies the next time it starts."
+        "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute."
       )}
-      marks={[
-        { value: 0, label: t('setting.aurelia-idle-timeout-never', 'Never') },
-        { value: DEFAULT_AURELIA_IDLE_MINUTES, label: '15' },
-        { value: 120, label: '120' }
-      ]}
-    />
+      value={String(minutes)}
+      disabled={saving}
+      onChange={(event) => void handleChange(event)}
+    >
+      {options.map((value) => (
+        <MenuItem key={value} value={String(value)}>
+          {value === 0
+            ? t('setting.aurelia-idle-timeout-never', 'Never')
+            : t('setting.aurelia-idle-timeout-minutes', '{{count}} minutes', {
+                count: value
+              })}
+        </MenuItem>
+      ))}
+    </SelectField>
   )
 }
 

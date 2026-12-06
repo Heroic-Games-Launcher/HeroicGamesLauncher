@@ -137,7 +137,6 @@ export interface AppSettings extends GameSettings {
   altNileBin: string
   altButlerBin: string
   altAureliaBin: string
-  aureliaDaemonIdleTimeout?: number
   autoUpdateGames: boolean
   backupSaves: boolean
   maxSaveBackupSize: number

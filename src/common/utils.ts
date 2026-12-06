@@ -14,9 +14,6 @@ export const storeMap = {
 export const REQS_OTHER_TITLE = '__other__'
 export const REQS_NOTES_TITLE = '__notes__'
 
-/** Aurelia daemon idle exit (minutes). */
-export const DEFAULT_AURELIA_IDLE_MINUTES = 15
-
 export const getSavePathFingerprint = (
   gameInfo: Pick<GameInfo, 'install'>,
   settings: Pick<GameSettings, 'winePrefix' | 'wineVersion'>,
