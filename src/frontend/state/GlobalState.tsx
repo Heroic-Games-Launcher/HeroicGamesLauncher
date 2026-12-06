@@ -54,6 +54,13 @@ const globalSettings = configStore.get_nodefault('settings')
 
 const RTL_LANGUAGES = ['fa', 'ar']
 
+function isSteamEnabled(features?: ExperimentalFeatures) {
+  return (
+    (window.platform !== 'darwin' && !window.isFlatpak) ||
+    features?.steamExperimentalSupport === true
+  )
+}
+
 type T = TFunction<'gamepage'> & TFunction<'translations'>
 
 interface Props {
@@ -267,7 +274,7 @@ class GlobalState extends PureComponent<Props> {
         : [],
       username: steamConfigStore.get_nodefault('username'),
       // On macOS the backend confirms that the Aurelia helper exists.
-      enabled: !window.isFlatpak && window.platform !== 'darwin',
+      enabled: isSteamEnabled(globalSettings?.experimentalFeatures),
       users: []
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
@@ -601,7 +608,8 @@ class GlobalState extends PureComponent<Props> {
   handleExperimentalFeatures = (value: ExperimentalFeatures) => {
     this.setState({
       experimentalFeatures: value,
-      zoom: { ...this.state.zoom, enabled: value }
+      zoom: { ...this.state.zoom, enabled: value },
+      steam: { ...this.state.steam, enabled: isSteamEnabled(value) }
     })
   }
 

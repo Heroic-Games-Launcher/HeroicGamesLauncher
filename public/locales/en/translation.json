@@ -1383,11 +1383,13 @@
         "experimental_features": {
             "cometSupport": "Comet support",
             "enableHelp": "Help component",
-            "enableNewDesign": "New design"
+            "enableNewDesign": "New design",
+            "steamExperimentalSupport": "Steam integration (experimental)"
         },
         "experimental_features_description": {
             "cometSupport": "Enable GOG Galaxy features such as achievements and multiplayer",
-            "enableHelp": "Show an in-app help panel explaining the setting you are hovering"
+            "enableHelp": "Show an in-app help panel explaining the setting you are hovering",
+            "steamExperimentalSupport": "Enable Steam integration on macOS and Flatpak. It is still unstable and may not work correctly."
         },
         "frameless-window": {
             "confirmation": {
