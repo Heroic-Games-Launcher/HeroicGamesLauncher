@@ -21,7 +21,19 @@
             "path": "בחרו לאיפה אתם רוצים להזיז",
             "title": "הזז מיקום התקנה של המשחק",
             "message": "זה עלול לקחת זמן רב, אתם בטוחים?",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "לא",
         "repair": {
@@ -33,7 +45,10 @@
             "message": "אתם מעוניינים לשמר את הקבצים שירדו?",
             "title": "הפסק התקנה",
             "removeFromQueue": "הסר מהתור",
-            "titleQueued": "הסר מהתור"
+            "titleQueued": "הסר מהתור",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "select": {
             "button": "בחרו",
@@ -68,7 +83,8 @@
         "sync": {
             "force_download_warning": "קבצים מקומיים שנשמרו ימחקו. מעוניין להמשיך?",
             "force_upload_warning": ""
-        }
+        },
+        "cancel": "בטל"
     },
     "button": {
         "install": "התקן",
@@ -147,7 +163,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": ""
     },
     "sideload": {
         "info": {
@@ -199,6 +216,23 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "advanced": {
+            "title": "מתקדם"
+        },
+        "presets": {
+            "cancel": "בטל",
+            "closing": {
+                "cancel": "המשך התקנה"
+            },
+            "installed": "מותקן",
+            "step": {
+                "install": "הפסק התקנה",
+                "options": "אפשרויות"
+            },
+            "warning": {
+                "cancel": "בטל"
+            }
         }
     },
     "status": {
@@ -229,7 +263,12 @@
         "uninstalling": "מסיר התקנה",
         "redist": "",
         "winetricks": "",
-        "importing": "ייבא"
+        "importing": "ייבא",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": "",
+        "moving-short": "מזיז"
     },
     "submenu": {
         "settings": "הגדרות",
@@ -288,7 +327,16 @@
         "about": "אודות",
         "detailsSection": "פרטים",
         "heroicLogoAlt": "לאוונצ'ר המשחקים הרואיק",
-        "installation": "הפסק התקנה"
+        "installation": "הפסק התקנה",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "dlc": {
         "installDlcs": "התקן את כל הDLCים"
@@ -364,8 +412,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLCים",
-            "installation": "הפסק התקנה"
-        }
+            "installation": "הפסק התקנה",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "not_logged_in": {
         "amazon": "אתה לא מחובר לחשבון אמזון בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
@@ -411,7 +466,12 @@
             "enable": ""
         },
         "nodlcs": "",
-        "versionCollapsable": ""
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "",
@@ -441,6 +501,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -458,6 +538,13 @@
         }
     },
     "store_status_warning": {
+        "cancel": "בטל",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
         "cancel": "בטל"
     }
 }
