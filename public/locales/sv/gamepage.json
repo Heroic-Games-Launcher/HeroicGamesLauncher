@@ -11,7 +11,19 @@
             "message": "Detta kan ta lång tid. Vill du fortsätta?",
             "path": "Välj vart spelet ska flyttas",
             "title": "Flytta spelinstallationen",
-            "steamMessage": "Steams lagringshanterare öppnas så att du kan flytta spelet till en annan enhet. När flytten är klar uppdateras vyn i Heroic."
+            "steamMessage": "Steams lagringshanterare öppnas så att du kan flytta spelet till en annan enhet. När flytten är klar uppdateras vyn i Heroic.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "Nej",
         "repair": {
@@ -26,7 +38,8 @@
             "image": "Välj bild"
         },
         "sideload": {
-            "exe": "Välj spelets körbara fil"
+            "exe": "Välj spelets körbara fil",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Fortsätt installationen",
@@ -46,7 +59,8 @@
             "prefix_warning": "Wine-prefixet för det här spelet är standardprefixet. Om du verkligen vill ta bort det måste du göra det manuellt.",
             "dlc": "Vill du avinstallera speltillägget ”{{title}}”?",
             "cannotUninstallEpic": "Epic-spel kan inte avinstalleras medan ett annat Epic-spel installeras.",
-            "gameIsRunning": "{{title}} körs. Stäng spelet för att avinstallera det."
+            "gameIsRunning": "{{title}} körs. Stäng spelet för att avinstallera det.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Det finns en uppdatering för spelet. Vill du uppdatera nu?",
@@ -71,7 +85,8 @@
             "playAnyway": "Spela ändå",
             "title": "Varning för offlineläge"
         },
-        "ok": "OK"
+        "ok": "OK",
+        "cancel": "Avbryt"
     },
     "button": {
         "add_to_favourites": "Lägg till i favoriter",
@@ -249,7 +264,8 @@
         },
         "components": {
             "required": "Obligatorisk"
-        }
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -319,7 +335,13 @@
             "no-proton-shortcuts": {
                 "title": "Inga genvägar hittades",
                 "subtitle": "Heroic hittade inga installerade program. Välj den körbara filen manuellt."
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Klistra in en bildadress eller välj en bild från datorn",
@@ -352,6 +374,108 @@
         "install": {
             "installing": "Installerar {{title}}…",
             "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "install": "Installation",
+                "options": "Alternativ",
+                "options-desc": "Körbar fil och inställningar"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "description": "",
+                "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Fortsätt installationen"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Avbryt"
+            },
+            "downloading": "",
+            "cancel": "Avbryt",
+            "installed": "Installerad",
+            "add": "Lägg till",
+            "badge-launcher": "Starta"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avancerat"
         }
     },
     "specs": {
@@ -392,7 +516,9 @@
         "importing": "Importerar",
         "removed": "Borttaget",
         "unavailable": "Inte tillgängligt",
-        "delisted": "Säljs inte längre"
+        "delisted": "Säljs inte längre",
+        "moving-preparing": "Förbereder…",
+        "moving-short": "Flyttar"
     },
     "submenu": {
         "addShortcut": "Skapa genväg",
@@ -515,5 +641,44 @@
         "title": "Observera",
         "delisted": "{{title}} säljs inte längre på Steam.\n\nSpelet bör fortfarande gå att starta, men det kan hända att det inte längre får några uppdateringar.",
         "removed": "{{title}} har tagits bort från Steam.\n\nOnlinefunktionerna kanske inte fungerar och det är möjligt att spelet inte går att starta."
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installerade spel",
+        "cancel": "Avbryt",
+        "title": "Installerade spel"
     }
 }
