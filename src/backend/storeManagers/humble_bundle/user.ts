@@ -65,9 +65,49 @@ export class HumbleBundleUser {
     }
 
     const userData = { email }
+    await this.persistSessionCookies()
     configStore.set('userData', userData)
     configStore.set('isLoggedIn', true)
     return { status: 'done', data: userData }
+  }
+
+  // Kratos issues `ory_session_*` as a session cookie, so Electron drops it
+  // when the app closes. Give it an expiry so the login survives restarts.
+  private static async persistSessionCookies(): Promise<void> {
+    const ses = humbleSession()
+    const cookies = await ses.cookies.get({
+      domain: 'humblebundle.com'
+    })
+    const expires = Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60
+
+    for (const cookie of cookies) {
+      if (
+        !cookie.session ||
+        !cookie.domain ||
+        !cookie.name.startsWith('ory_session')
+      ) {
+        continue
+      }
+      const host = cookie.domain.replace(/^\./, '')
+      try {
+        await ses.cookies.set({
+          url: `https://${host}${cookie.path || '/'}`,
+          name: cookie.name,
+          value: cookie.value,
+          domain: cookie.domain,
+          path: cookie.path,
+          secure: cookie.secure,
+          httpOnly: cookie.httpOnly,
+          sameSite: cookie.sameSite,
+          expirationDate: expires
+        })
+      } catch (error) {
+        logWarning(
+          ['Could not persist the Humble session cookie:', error],
+          LogPrefix.HumbleBundle
+        )
+      }
+    }
   }
 
   public static async isLoggedIn(): Promise<boolean> {

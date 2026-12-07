@@ -283,6 +283,13 @@ export async function fetchSignedUrls(
       ['Could not get signed Humble URLs:', JSON.stringify(payload)],
       LogPrefix.HumbleBundle
     )
+
+    if (payload?.code === 'not_authenticated') {
+      configStore.delete('userData')
+      configStore.set('isLoggedIn', false)
+      throw new Error('Humble session expired. Log in again to continue.')
+    }
+
     throw new Error('Humble did not return signed download URLs')
   }
 
