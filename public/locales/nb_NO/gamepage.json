@@ -11,7 +11,19 @@
             "message": "Dette kan ta lang tid, er du sikker?",
             "path": "Velg hvor du ønsker å flytte filene",
             "title": "Flytt spill-installasjon",
-            "steamMessage": "Steams lagringshåndterer vil nå flytte spillet til en annen diskstasjon. Heroic vil oppdatere seg når Steam er ferdig."
+            "steamMessage": "Steams lagringshåndterer vil nå flytte spillet til en annen diskstasjon. Heroic vil oppdatere seg når Steam er ferdig.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NEI",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Velg bilde"
         },
         "sideload": {
-            "exe": "Velg kjørbar fil"
+            "exe": "Velg kjørbar fil",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Fortsett å installere",
             "message": "Behold nedlastede filer?",
             "title": "Stopp installasjon",
             "removeFromQueue": "Fjern fra køen",
-            "titleQueued": "Fjern fra køen"
+            "titleQueued": "Fjern fra køen",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Fjern prefix: {{prefix}}{{newLine}}Merk: Dette kan ikke angres og vil også slette ikke-sikkerhetskopierte lagringsfiler.",
@@ -44,7 +60,8 @@
             "prefix_warning": "Wineprefikset for dette spillet er standardprefikset. Hvis du virkelig vil slette det, må du gjøre det manuelt.",
             "dlc": "Vil du avinstallere \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Epic spill kan ikke avinstalleres når et annet Epic spill installeres.",
-            "gameIsRunning": "{{title}} kjører. Lukk spillet for å avinstallere det."
+            "gameIsRunning": "{{title}} kjører. Lukk spillet for å avinstallere det.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Dette spillet har en oppdatering. Vil du installere oppdatering nå?",
@@ -70,7 +87,8 @@
             "playAnyway": "Spill likevel",
             "title": "Offline-advarsel"
         },
-        "ok": "OK"
+        "ok": "OK",
+        "cancel": "Avbryt"
     },
     "button": {
         "add_to_favourites": "Legg til i favoritter",
@@ -160,7 +178,17 @@
         "overview": "Oversikt",
         "tabs": "Spillinformasjon",
         "detailsSection": "Detaljer",
-        "installation": "Stopp installasjon"
+        "installation": "Stopp installasjon",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "heroicLogoAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Flytter",
@@ -231,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC",
             "installation": "Stopp installasjon",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -320,7 +354,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Lim inn en bilde-URL her eller velg et bilde fra datamaskinen din",
@@ -353,6 +393,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Stopp installasjon",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Fortsett å installere"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Avbryt"
+            },
+            "downloading": "",
+            "cancel": "Avbryt",
+            "installed": "Installert",
+            "add": "Legg til",
+            "badge-launcher": "Start"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avansert"
         }
     },
     "specs": {
@@ -391,7 +533,10 @@
         "redist": "Installerer Redistributables ({{redist}})",
         "importing": "Imporerer",
         "removed": "Fjern",
-        "unavailable": "Ingen DLC tilgjengelig"
+        "unavailable": "Ingen DLC tilgjengelig",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "Flytter"
     },
     "submenu": {
         "addShortcut": "Legg til snarvei",
@@ -428,7 +573,12 @@
             "collapsible": "REDmod-integrering",
             "enable": "Aktiver modifikasjoner"
         },
-        "versionCollapsable": "Spillversjon"
+        "versionCollapsable": "Spillversjon",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Dette spillet administreres av en tredjepartsapplikasjon",
@@ -469,7 +619,24 @@
             "warning": "Mapper installert av itch.io-appen er fullstendig importert, inkludert oppdateringer. For alle andre mapper kan ikke Heroic finne oppdateringer, og avinstallering vil ikke slette spillfilene."
         },
         "status": {
-            "unowned": "Ikke eid"
+            "unowned": "Ikke eid",
+            "free": "",
+            "bundle": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -489,6 +656,47 @@
     "store_status_warning": {
         "agree": "Jeg samtykker",
         "cancel": "Avbryt",
-        "title": "Advarsel"
+        "title": "Advarsel",
+        "removed": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installerte spill",
+        "cancel": "Avbryt",
+        "title": "Installerte spill"
     }
 }

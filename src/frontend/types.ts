@@ -118,9 +118,12 @@ export interface ContextType {
     library: GameInfo[]
     username?: string
     login: (
-      credentials: SteamLoginData
+      credentials: SteamLoginData,
+      onAuthenticated?: () => void
     ) => Promise<{ status: 'done' | 'error'; error?: string }>
-    loginQr: () => Promise<{ status: 'done' | 'error'; error?: string }>
+    loginQr: (
+      onAuthenticated?: () => void
+    ) => Promise<{ status: 'done' | 'error'; error?: string }>
     logout: () => Promise<void>
     enabled: boolean
     users: SteamAccount[]

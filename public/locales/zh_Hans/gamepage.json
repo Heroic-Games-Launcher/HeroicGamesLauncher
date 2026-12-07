@@ -11,7 +11,19 @@
             "message": "这可能需要很长的时间，你确定吗？",
             "path": "选择要移动的位置",
             "title": "移动游戏安装",
-            "steamMessage": "Steam的存储管理器将打开，以便将此游戏移至另一个驱动器。完成后，Heroic将刷新。"
+            "steamMessage": "Steam的存储管理器将打开，以便将此游戏移至另一个驱动器。完成后，Heroic将刷新。",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "否",
         "repair": {
@@ -26,7 +38,8 @@
             "image": "选择图片"
         },
         "sideload": {
-            "exe": "选择可执行文件"
+            "exe": "选择可执行文件",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "保留安装",
@@ -46,7 +59,8 @@
             "prefix_warning": "此游戏的 Wine 前缀是默认前缀。如果你真的想删除它，你必须手动进行。",
             "dlc": "你要卸载此 \"{{title}}\" (DLC) 吗？",
             "cannotUninstallEpic": "安装 Epic 游戏时不能卸载其他 Epic 游戏。",
-            "gameIsRunning": "{{title}} 运行中。关闭此游戏来卸载它。"
+            "gameIsRunning": "{{title}} 运行中。关闭此游戏来卸载它。",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "该游戏有更新，你想要现在更新吗？",
@@ -72,7 +86,8 @@
             "message": "这款游戏可能无法在离线状态下正常运行。还是要玩吗？",
             "playAnyway": "仍然运行",
             "title": "离线警告"
-        }
+        },
+        "cancel": "取消"
     },
     "button": {
         "add_to_favourites": "添加到收藏",
@@ -163,7 +178,15 @@
         "detailsSection": "详情",
         "heroicLogoAlt": "Heroic 游戏启动器",
         "info": "信息",
-        "installation": "停止安装"
+        "installation": "停止安装",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "移动中",
@@ -236,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC",
             "installation": "停止安装",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -245,7 +274,7 @@
             "not-installable-game": "游戏不可安装"
         },
         "playing": {
-            "start": "开始游戏",
+            "start": "开始",
             "stop": "游戏中（停止）",
             "start_with_logs": "开始游戏（带日志）",
             "start_with_logs_hint": ""
@@ -326,7 +355,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "粘贴图片 URL 计算机中选择一张",
@@ -349,7 +384,7 @@
             "finish": "完成",
             "images": "图片",
             "install": "停止安装",
-            "install-desc": "",
+            "install-desc": "运行安装程序",
             "finish-desc": "",
             "meta": "",
             "meta-desc": "",
@@ -359,6 +394,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "停止安装",
+                "options": "选项"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "保留安装"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "取消"
+            },
+            "downloading": "",
+            "cancel": "取消",
+            "installed": "已安装",
+            "add": "添加"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "高级"
         }
     },
     "specs": {
@@ -397,7 +534,11 @@
         "winetricks": "正在应用 Wintricks 修复",
         "redist": "正在安装 Redistributables 包 ({{redist}})",
         "importing": "导入中",
-        "unavailable": "无 DLC 可用"
+        "unavailable": "无 DLC 可用",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "移动中",
+        "removed": "移除"
     },
     "submenu": {
         "addShortcut": "添加快捷方式",
@@ -434,7 +575,12 @@
             "collapsible": "REDmod 集成",
             "enable": "启用 mods"
         },
-        "versionCollapsable": "游戏版本"
+        "versionCollapsable": "游戏版本",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "此游戏由第三方程序管理",
@@ -473,6 +619,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -490,6 +656,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "取消"
+        "cancel": "取消",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "已安装的游戏",
+        "cancel": "取消",
+        "title": "已安装的游戏"
     }
 }

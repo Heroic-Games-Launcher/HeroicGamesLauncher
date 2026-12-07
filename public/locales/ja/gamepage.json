@@ -11,7 +11,19 @@
             "message": "これには長い時間がかかる場合があります。よろしいですか?",
             "path": "移動先を選択してください",
             "title": "ゲームのインストール場所を移動",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "いいえ",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "画像を選択"
         },
         "sideload": {
-            "exe": "実行可能ファイルを選択"
+            "exe": "実行可能ファイルを選択",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "インストールを続ける",
             "message": "ダウンロードしたファイルを保持しますか?",
             "title": "インストールを中止",
             "removeFromQueue": "キューから削除",
-            "titleQueued": "キューから削除"
+            "titleQueued": "キューから削除",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "プレフィックスを削除: {{prefix}}{{newLine}}注意: これは元に戻すことができず、バックアップされていない保存ファイルも削除されます。",
@@ -43,7 +59,8 @@
             "prefix_warning": "このゲームが使用しているWine環境はデフォルトの環境です。本当に削除したい場合は、手動で行う必要があります。",
             "dlc": "\"{{title}}\"のDLCをアンインストールしますか?",
             "cannotUninstallEpic": "別のEpicゲームをインストール中に、Epicゲームをアンインストールすることはできません。",
-            "gameIsRunning": "{{title}}が実行中です。 アンインストールするにはゲームを終了してください。"
+            "gameIsRunning": "{{title}}が実行中です。 アンインストールするにはゲームを終了してください。",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "このゲームにはアップデートがありますが、今すぐアップデートしますか？",
@@ -68,7 +85,8 @@
         "sync": {
             "force_download_warning": "ローカルの保存データが消去されます。続行しますか？",
             "force_upload_warning": "クラウドの保存データが上書きされます。続行しますか？"
-        }
+        },
+        "cancel": "キャンセル"
     },
     "button": {
         "add_to_favourites": "お気に入りに追加",
@@ -159,7 +177,15 @@
         "detailsSection": "詳細",
         "heroicLogoAlt": "Heroicゲームランチャー",
         "info": "Info",
-        "installation": "インストールを中止"
+        "installation": "インストールを中止",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "移動中",
@@ -232,8 +258,14 @@
         "tabs": {
             "dlcs": "DLC一覧",
             "installation": "インストールを中止",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -301,7 +333,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "画像のURLを貼り付けるか、お使いのコンピュータから画像を選択してください",
@@ -334,6 +372,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "インストールを中止",
+                "options": "オプション"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "インストールを続ける"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "キャンセル"
+            },
+            "downloading": "",
+            "cancel": "キャンセル",
+            "installed": "インストール済み",
+            "add": "追加",
+            "badge-launcher": "起動"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "詳細"
         }
     },
     "specs": {
@@ -373,7 +513,10 @@
         "redist": "再頒布可能ファイルのインストール ({{redist}})",
         "importing": "インポート中",
         "removed": "削除",
-        "unavailable": "DLCはありません"
+        "unavailable": "DLCはありません",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "移動中"
     },
     "submenu": {
         "addShortcut": "ショートカットを追加",
@@ -410,7 +553,12 @@
             "enable": "MODを有効化",
             "collapsible": "REDmodの統合"
         },
-        "versionCollapsable": "ゲームバージョン"
+        "versionCollapsable": "ゲームバージョン",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice2": "インストールをクリックすると、Heroicはインストールプロセスを完了するためにアプリケーションを実行します",
@@ -449,6 +597,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -466,6 +634,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "キャンセル"
+        "cancel": "キャンセル",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installed Games",
+        "cancel": "キャンセル",
+        "title": "Installed Games"
     }
 }
