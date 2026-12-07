@@ -625,7 +625,7 @@ export default function WebView() {
       setShowLoginWarningFor('amazon')
     } else if (startUrl.match(/zoom-platform\.com\/$/) && !zoom.username) {
       setShowLoginWarningFor('zoom')
-    } else if (startUrl.match(humbleBundleStore) && !humbleBundle.email) {
+    } else if (startUrl.startsWith(humbleBundleStore) && !humbleBundle.email) {
       setShowLoginWarningFor('humble-bundle')
     } else {
       setShowLoginWarningFor(null)

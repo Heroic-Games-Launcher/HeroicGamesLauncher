@@ -239,6 +239,8 @@ export default function LogSettings() {
       return t('setting.log.descriptiveNames.itchio', 'itch.io log')
     if (showLogOf.runner === 'steam')
       return t('setting.log.descriptiveNames.steam', 'Steam / Aurelia log')
+    if (showLogOf.runner === 'humble-bundle')
+      return t('setting.log.descriptiveNames.humble', 'Humble Bundle log')
     return ''
   }, [showLogOf, installedGames, t])
 
@@ -247,7 +249,8 @@ export default function LogSettings() {
       { title: 'Heroic', args: {} },
       { title: 'Epic/Legendary', args: { runner: 'legendary' } },
       { title: 'GOG', args: { runner: 'gog' } },
-      { title: 'Amazon/Nile', args: { runner: 'nile' } }
+      { title: 'Amazon/Nile', args: { runner: 'nile' } },
+      { title: 'Humble Bundle', args: { runner: 'humble-bundle' } }
     ]
     if (zoom.username) {
       baseFiles.push({ title: 'Zoom', args: { runner: 'zoom' } })
