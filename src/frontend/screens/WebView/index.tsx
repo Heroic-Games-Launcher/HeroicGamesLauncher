@@ -366,6 +366,9 @@ export default function WebView() {
         } else if (isUsingGamepad()) {
           toggleWebviewFocus(true)
           webview.send('heroic-webview', { type: 'enter' })
+        } else if (runner) {
+          // Login pages need keyboard input as soon as they load
+          webview.focus()
         }
         // Ignore the login handling if not on login page
         if (!runner) {
