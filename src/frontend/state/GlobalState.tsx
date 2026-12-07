@@ -1061,6 +1061,9 @@ class GlobalState extends PureComponent<Props> {
 
     // add app to libraryStatus if it was not present
     if (!currentApp) {
+      if (['error', 'done'].includes(status)) {
+        clearInstallProgress(appName, runner)
+      }
       return this.setState({
         libraryStatus: [
           ...libraryStatus,

@@ -35,11 +35,12 @@ window.api.onProgressUpdate((e, { appName, progress, runner }) => {
 export function clearInstallProgress(appName: string, runner?: Runner) {
   if (!runner) return
   const key = storeKey(appName, runner)
-  const state = useInstallProgressRaw.getState()
-  if (!(key in state)) return
-  const next = { ...state }
-  delete next[key]
-  useInstallProgressRaw.setState(next)
+  useInstallProgressRaw.setState((state) => {
+    if (!(key in state)) return state
+    const next = { ...state }
+    delete next[key]
+    return next
+  }, true)
 }
 
 export const useInstallProgress = <T>(
