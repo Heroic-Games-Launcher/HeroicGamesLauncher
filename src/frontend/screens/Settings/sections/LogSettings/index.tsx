@@ -135,8 +135,16 @@ export default function LogSettings() {
   )
   const [refreshing, setRefreshing] = useState<boolean>(true)
 
-  const { epic, gog, amazon, zoom, itchio, steam, sideloadedLibrary } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle,
+    sideloadedLibrary
+  } = useContext(ContextProvider)
 
   const installedGames = useMemo<GameInfo[]>(
     () =>
@@ -146,6 +154,7 @@ export default function LogSettings() {
         ...amazon.library,
         ...zoom.library,
         ...itchio.library,
+        ...humbleBundle.library,
         ...sideloadedLibrary
       ]
         .filter((game) => game.is_installed)
@@ -156,7 +165,8 @@ export default function LogSettings() {
       amazon.library,
       sideloadedLibrary,
       zoom.library,
-      itchio.library
+      itchio.library,
+      humbleBundle.library
     ]
   )
 

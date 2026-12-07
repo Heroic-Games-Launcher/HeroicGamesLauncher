@@ -43,6 +43,7 @@ import {
   logWarning
 } from './logger'
 import { GlobalConfig } from './config'
+import { GameConfig } from './game_config'
 import { DXVK, runWineCommandOnGame, Winetricks } from './tools'
 import gogSetup from './storeManagers/gog/setup'
 import nileSetup from './storeManagers/nile/setup'
@@ -1753,6 +1754,17 @@ function buildPowerShellCommand(
   commandParts: string[],
   fullRunnerPath: string
 ): string[] {
+  if (fullRunnerPath.toLowerCase().endsWith('.lnk')) {
+    const script =
+      `$process = Start-Process cmd.exe -ArgumentList '/c ""${fullRunnerPath}""' ` +
+      '-Wait -NoNewWindow -PassThru'
+    return [
+      '-NoProfile',
+      '-Command',
+      `${script}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
+    ]
+  }
+
   const argsAsString = commandParts
     .map((part) => part.replaceAll('\\', '\\\\'))
     .map((part) => `"\`"${part}\`""`)
@@ -2003,6 +2015,34 @@ function getRunnerCallWithoutCredentials(
     quoteIfNecessary(runnerPath),
     ...modifiedCommand.map(quoteIfNecessary)
   ].join(' ')
+}
+
+async function getPathFromEnvVariable(appName: string, envVariable: string) {
+  if (isWindows) {
+    return process.env[envVariable]!
+  } else {
+    const gameSettings =
+      GameConfig.get(appName).config ||
+      (await GameConfig.get(appName).getSettings())
+    const result = await runWineCommand({
+      gameSettings,
+      commandParts: ['cmd', '/c', 'echo', `%${envVariable}%`],
+      wait: true
+    })
+
+    return getWinePath({ path: result.stdout, gameSettings })
+  }
+}
+
+export async function getAppDataDirectory(appName: string) {
+  return getPathFromEnvVariable(appName, 'APPDATA')
+}
+
+export async function getProgramfilesDirectory(appName: string) {
+  return [
+    await getPathFromEnvVariable(appName, 'ProgramFiles'),
+    await getPathFromEnvVariable(appName, 'ProgramFiles(x86)')
+  ]
 }
 
 /**

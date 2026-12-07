@@ -10,8 +10,16 @@ export const LIBRARY_TOUR_ID = 'library-tour'
 const LibraryTour: React.FC = () => {
   const { t } = useTranslation()
   const { isTourActive } = useTour()
-  const { epic, gog, amazon, zoom, itchio, steam, sideloadedLibrary } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle,
+    sideloadedLibrary
+  } = useContext(ContextProvider)
 
   const hasGames = Boolean(
     epic.library.length ||
@@ -20,6 +28,7 @@ const LibraryTour: React.FC = () => {
     zoom.library.length ||
     itchio.library.length ||
     steam.library.length ||
+    humbleBundle.library.length ||
     sideloadedLibrary.length
   )
 

@@ -47,6 +47,7 @@ import {
   installInfoStore as GOGinstallInfoStore,
   libraryStore as GOGlibraryStore
 } from './storeManagers/gog/electronStores'
+import { libraryStore as humbleBundleLibraryStore } from './storeManagers/humble_bundle/electronStores'
 import gogPresence from './storeManagers/gog/presence'
 import {
   installStore as nileInstallStore,
@@ -390,7 +391,7 @@ async function openUrlOrFile(url: string): Promise<string | void> {
 }
 
 function clearCache(
-  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam',
+  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam' | 'humble-bundle',
   fromVersionChange = false
 ) {
   wikiGameInfoStore.clear()
@@ -417,6 +418,10 @@ function clearCache(
     steamInstallInfoStore.clear()
     steamLibraryStore.clear()
     steamExtraInfoStore.clear()
+  }
+
+  if (library == 'humble-bundle' || !library) {
+    humbleBundleLibraryStore.clear()
   }
 
   if (!fromVersionChange) {
@@ -1663,7 +1668,7 @@ export async function downloadFile({
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function throttle<T extends (...args: any[]) => any>(
+export function throttle<T extends (...args: any[]) => any>(
   callback: T,
   limit: number
 ): (...args: Parameters<T>) => void {

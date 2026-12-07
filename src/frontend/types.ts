@@ -34,6 +34,7 @@ export type Category =
   | 'zoom'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 export interface ContextType {
   error: boolean
@@ -128,6 +129,12 @@ export interface ContextType {
     enabled: boolean
     users: SteamAccount[]
     logoutUser: (steamId: string) => void
+  }
+  humbleBundle: {
+    library: GameInfo[]
+    email?: string
+    login: () => Promise<string>
+    logout: () => Promise<void>
   }
   installingEpicGame: boolean
   allTilesInColor: boolean
@@ -255,6 +262,7 @@ export interface StoresFilters {
   zoom: boolean
   itchio: boolean
   steam: boolean
+  'humble-bundle': boolean
 }
 
 export interface PlatformsFilters {

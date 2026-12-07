@@ -41,6 +41,7 @@ export type Runner =
   | 'zoom'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 // NOTE: Do not put enum's in this module or it will break imports
 
@@ -1069,6 +1070,7 @@ export interface KnownFixesFile {
   zoom: Record<string, KnownFixesInfo>
   // Not published upstream yet
   steam?: Record<string, KnownFixesInfo>
+  'humble-bundle'?: Record<string, KnownFixesInfo>
 }
 
 export interface UploadedLogData {

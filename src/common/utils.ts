@@ -7,7 +7,8 @@ export const storeMap = {
   sideload: undefined,
   zoom: 'zoom',
   itchio: 'itchio',
-  steam: 'steam'
+  steam: 'steam',
+  'humble-bundle': 'humble-bundle'
 } as const satisfies Record<Runner, string | undefined>
 
 // Sentinel `Reqs.title` values for rows that aren't a Minimum/Recommended spec

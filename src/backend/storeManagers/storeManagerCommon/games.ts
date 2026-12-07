@@ -1,4 +1,4 @@
-import { GameSettings } from 'common/types'
+import { GameSettings, WineCommandArgs } from 'common/types'
 import {
   getSideloadPreset,
   getSideloadPresetLaunchArgs,
@@ -28,7 +28,7 @@ import {
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
-import { sendGameStatusUpdate } from 'backend/utils'
+import { sendGameStatusUpdate, spawnAsync } from 'backend/utils'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
@@ -155,6 +155,45 @@ const openNewBrowserGameWindow = async ({
       res(true)
     })
   })
+}
+
+/*
+ * Automatially executes command properly according to operating system
+ *  on Windows pre-appends powershell command to spawn UAC prompt
+ */
+export async function runSetupCommand(wineArgs: WineCommandArgs) {
+  if (isWindows) {
+    // Run shell
+    const [exe, ...args] = wineArgs.commandParts
+    return spawnAsync(
+      'powershell',
+      [
+        '-NoProfile',
+        'Start-Process',
+        '-FilePath',
+        exe,
+        '-Verb',
+        'RunAs',
+        '-Wait',
+        '-ArgumentList',
+        // TODO: Verify how Powershell will handle those
+        args
+          .map((argument) => {
+            if (argument.includes(' ')) {
+              // Add super quotes:tm:
+              argument = '`"' + argument + '`"'
+            }
+            // Add normal quotes
+            argument = '"' + argument + '"'
+            return argument
+          })
+          .join(',')
+      ],
+      { cwd: wineArgs.startFolder }
+    )
+  } else {
+    return runWineCommand(wineArgs)
+  }
 }
 
 export async function launchGame(

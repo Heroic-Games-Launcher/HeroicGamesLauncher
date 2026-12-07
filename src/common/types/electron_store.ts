@@ -26,6 +26,7 @@ import {
   SteamCloudSyncStatus,
   SteamPendingDlcChange
 } from './steam'
+import { HumbleBundleUserInfo } from './humble_bundle'
 
 export interface StoreStructure {
   configStore: {
@@ -90,6 +91,10 @@ export interface StoreStructure {
     username?: string
     // Selected Zoom download files per app, then per install platform
     installedFileIds?: Record<string, Record<string, string[]>>
+  }
+  humbleConfigStore: {
+    userData: HumbleBundleUserInfo
+    isLoggedIn: boolean
   }
   steamConfigStore: {
     isLoggedIn: boolean

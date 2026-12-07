@@ -8,7 +8,7 @@ import './index.css'
 import AddGameButton from '../AddGameButton'
 
 function EmptyLibraryMessage() {
-  const { epic, gog, amazon, zoom, itchio, sideloadedLibrary } =
+  const { epic, gog, amazon, zoom, itchio, humbleBundle, sideloadedLibrary } =
     useContext(ContextProvider)
   const { t, i18n } = useTranslation()
 
@@ -17,6 +17,7 @@ function EmptyLibraryMessage() {
       gog.library.length +
       amazon.library.length +
       zoom.library.length +
+      humbleBundle.library.length +
       itchio.library.length +
       sideloadedLibrary.length >
     0

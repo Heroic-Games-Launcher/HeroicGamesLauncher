@@ -48,6 +48,11 @@ const initialContext: ContextType = {
     users: [],
     logoutUser: () => null
   },
+  humbleBundle: {
+    library: [],
+    login: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve()
+  },
   installingEpicGame: false,
   sideloadedLibrary: [],
   error: false,
