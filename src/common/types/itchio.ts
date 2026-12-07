@@ -105,6 +105,19 @@ export interface ItchioUpload {
   platforms: Partial<Record<ItchioInstallPlatform, boolean>>
 }
 
+export interface ItchioGameInteraction {
+  userId: number
+  gameId: number
+  secondsRun: number
+  lastRunAt?: string
+  syncedAt?: string
+}
+
+export interface ItchioGameInteractionResult {
+  interaction?: ItchioGameInteraction
+  stale?: boolean
+}
+
 export interface ItchioInstallInfo {
   game: ItchioGame
   upload: ItchioUpload
