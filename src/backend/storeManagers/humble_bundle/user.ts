@@ -82,13 +82,6 @@ export class HumbleBundleUser {
     return undefined
   }
 
-  public static async getCookies() {
-    const cookies = await humbleSession().cookies.get({
-      domain: 'humblebundle.com'
-    })
-    return cookies.map((c) => `${c.name}=${c.value}`).join('; ')
-  }
-
   // Email of the active session
   private static async getSessionEmail(): Promise<string | undefined> {
     try {
