@@ -1,4 +1,11 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -37,6 +44,8 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent, wrapLines }) => {
   const boxRef = useRef<HTMLSpanElement>(null)
   const [atEnd, setAtEnd] = useState(false)
   const [scrollable, setScrollable] = useState(false)
+  const atEndRef = useRef(atEnd)
+  const prevWrapLines = useRef(wrapLines)
   const maxLines = 1000
   let sliced = false
   let lines = logFileContent.split('\n')
@@ -45,15 +54,28 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent, wrapLines }) => {
     sliced = true
   }
 
-  const syncScrollState = () => {
+  const syncScrollState = useCallback(() => {
     const box = boxRef.current
     if (!box) return
     const overflow = box.scrollHeight - box.clientHeight
     setScrollable(overflow > 8)
-    setAtEnd(box.scrollTop >= overflow - 8)
-  }
+    const nextAtEnd = box.scrollTop >= overflow - 8
+    atEndRef.current = nextAtEnd
+    setAtEnd(nextAtEnd)
+  }, [])
 
-  useEffect(syncScrollState, [logFileContent, wrapLines])
+  useEffect(() => {
+    const box = boxRef.current
+    if (prevWrapLines.current !== wrapLines) {
+      prevWrapLines.current = wrapLines
+      // wrapping reflows the content: keep the view pinned to the end when
+      // the user was already there, otherwise preserve the scroll position
+      if (box && atEndRef.current) {
+        box.scrollTop = box.scrollHeight
+      }
+    }
+    syncScrollState()
+  }, [logFileContent, wrapLines, syncScrollState])
 
   const jump = () => {
     const box = boxRef.current
@@ -206,9 +228,10 @@ export default function LogSettings() {
     window.api.showLogFileInFolder(showLogOf)
   }
 
-  const wrapLabel = wrapLines
+  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
+  const wrapTitle = wrapLines
     ? t('setting.log.unwrap-lines', 'Unwrap long lines')
-    : t('setting.log.wrap-lines', 'Wrap long lines')
+    : wrapLabel
 
   const descriptiveLogFileName = useMemo(() => {
     if (!showLogOf.runner)
@@ -322,7 +345,7 @@ export default function LogSettings() {
               icon={<Icon glyph={WrapText} size="md" />}
               onClick={() => setWrapLines((prev) => !prev)}
               aria-pressed={wrapLines}
-              title={wrapLabel}
+              title={wrapTitle}
               aria-label={wrapLabel}
             >
               {t('setting.log.wrap-lines', 'Wrap long lines')}
