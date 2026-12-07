@@ -704,6 +704,7 @@
         "filters_applied_other": "{{count}} filters applied",
         "hidden": "Hidden",
         "itchio_bundle_category": "Itch.io Bundle",
+        "itchio_software_category": "Itch.io Software & Assets",
         "no_categories": "No custom categories. Add categories using each game menu.",
         "non_available": "Non-available",
         "only": "only",

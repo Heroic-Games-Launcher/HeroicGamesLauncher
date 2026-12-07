@@ -10,6 +10,7 @@ import {
   automaticCategoryIds,
   isGameInAutomaticCategory,
   PRESET_ITCHIO_BUNDLE,
+  PRESET_ITCHIO_SOFTWARE,
   PRESET_UNCATEGORIZED
 } from 'frontend/screens/Library/automaticCategories'
 import './index.css'
@@ -53,6 +54,10 @@ export default function CategoryFilter() {
   const automaticCategoryLabel = (category: string) => {
     if (category === PRESET_ITCHIO_BUNDLE) {
       return t('header.itchio_bundle_category', 'Itch.io Bundle')
+    }
+
+    if (category === PRESET_ITCHIO_SOFTWARE) {
+      return t('header.itchio_software_category', 'Itch.io Software & Assets')
     }
 
     return category

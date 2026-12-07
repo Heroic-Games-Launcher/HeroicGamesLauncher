@@ -136,7 +136,8 @@ function gameToGameInfo(game: ItchioGame): ItchioGameInfo {
     developer: game.user?.displayName || game.user?.username,
     description: game.shortText,
     is_mac_native,
-    is_linux_native
+    is_linux_native,
+    itchio_classification: game.classification
   }
 }
 
