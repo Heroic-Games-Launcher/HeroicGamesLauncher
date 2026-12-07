@@ -1463,6 +1463,7 @@
             "no-file": "No log file found",
             "show-in-folder": "Show log file in folder",
             "show-uploads": "Show uploaded log files",
+            "unwrap-lines": "Unwrap long lines",
             "upload": {
                 "actions": "Actions",
                 "button": "Upload log file",
@@ -1491,7 +1492,8 @@
                     "content": "Uploading log file...",
                     "title": "Uploading"
                 }
-            }
+            },
+            "wrap-lines": "Wrap long lines"
         },
         "mangohud": "Enable Mangohud (Mangohud needs to be installed)",
         "mangohud-description": "Show an overlay with frame rate, temperatures and system load",

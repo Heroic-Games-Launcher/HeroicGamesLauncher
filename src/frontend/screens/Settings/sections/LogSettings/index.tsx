@@ -13,7 +13,8 @@ import {
   Cloud,
   FolderOpen,
   LifeBuoy,
-  Upload
+  Upload,
+  WrapText
 } from 'lucide-react'
 import SettingsContext from '../../SettingsContext'
 import './index.css'
@@ -28,9 +29,10 @@ import type { GetLogFileArgs } from 'backend/logger/paths'
 
 interface LogBoxProps {
   logFileContent: string
+  wrapLines: boolean
 }
 
-const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
+const LogBox: React.FC<LogBoxProps> = ({ logFileContent, wrapLines }) => {
   const { t } = useTranslation()
   const boxRef = useRef<HTMLSpanElement>(null)
   const [atEnd, setAtEnd] = useState(false)
@@ -51,7 +53,7 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
     setAtEnd(box.scrollTop >= overflow - 8)
   }
 
-  useEffect(syncScrollState, [logFileContent])
+  useEffect(syncScrollState, [logFileContent, wrapLines])
 
   const jump = () => {
     const box = boxRef.current
@@ -91,7 +93,9 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
           />
         )}
         <span
-          className="setting log-box"
+          className={classNames('setting log-box', {
+            'is-wrapped': wrapLines
+          })}
           ref={boxRef}
           onScroll={syncScrollState}
         >
@@ -134,6 +138,7 @@ export default function LogSettings() {
     !runner ? {} : { appName, runner }
   )
   const [refreshing, setRefreshing] = useState<boolean>(true)
+  const [wrapLines, setWrapLines] = useState<boolean>(false)
 
   const { epic, gog, amazon, zoom, itchio, steam, sideloadedLibrary } =
     useContext(ContextProvider)
@@ -200,6 +205,10 @@ export default function LogSettings() {
   function showLogFileInFolder() {
     window.api.showLogFileInFolder(showLogOf)
   }
+
+  const wrapLabel = wrapLines
+    ? t('setting.log.unwrap-lines', 'Unwrap long lines')
+    : t('setting.log.wrap-lines', 'Wrap long lines')
 
   const descriptiveLogFileName = useMemo(() => {
     if (!showLogOf.runner)
@@ -302,12 +311,22 @@ export default function LogSettings() {
             <UpdateComponent />
           </span>
         ) : (
-          <LogBox logFileContent={logFileContent} />
+          <LogBox logFileContent={logFileContent} wrapLines={wrapLines} />
         )}
       </div>
       <span className="footerFlex">
         {logFileExist && (
           <>
+            <Button
+              variant={wrapLines ? 'secondary' : 'ghost'}
+              icon={<Icon glyph={WrapText} size="md" />}
+              onClick={() => setWrapLines((prev) => !prev)}
+              aria-pressed={wrapLines}
+              title={wrapLabel}
+              aria-label={wrapLabel}
+            >
+              {t('setting.log.wrap-lines', 'Wrap long lines')}
+            </Button>
             <Button
               variant="ghost"
               icon={<Icon glyph={FolderOpen} size="md" />}
