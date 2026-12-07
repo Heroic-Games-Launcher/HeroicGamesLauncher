@@ -1,0 +1,267 @@
+import { existsSync, readdirSync, statSync } from 'graceful-fs'
+import { basename, join } from 'path'
+import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
+import { HumbleInstallPlatform } from 'common/types/humble_bundle'
+
+const EXE_BLOCKLIST = [
+  /^unins\d*\.exe$/i,
+  /^vc_redist[^/]*\.exe$/i,
+  /^vcredist[^/]*\.exe$/i,
+  /^dxsetup\.exe$/i,
+  /^directx[^/]*\.exe$/i,
+  /^dxwebsetup\.exe$/i,
+  /^dotnetfx[^/]*\.exe$/i,
+  /^ndp\d+[^/]*\.exe$/i,
+  /^oalinst\.exe$/i,
+  /^physx[^/]*\.exe$/i,
+  /^ueprereqsetup[^/]*\.exe$/i,
+  /^crashreport(er)?\.exe$/i,
+  /^crashsender[^/]*\.exe$/i,
+  /^7z\.exe$/i,
+  /^setup\.exe$/i
+]
+
+const DIR_BLOCKLIST = [
+  '_commonredist',
+  'redist',
+  'redistributable',
+  'directx',
+  'dotnet',
+  'vcredist',
+  '$_outputs',
+  'support'
+]
+
+const SYSTEM_DIR_PATTERNS: RegExp[] = [
+  /^common files( |$)/i,
+  /^internet explorer$/i,
+  /^windows( |$)/i,
+  /^windowsapps$/i,
+  /^windowspowershell$/i,
+  /^microsoft( |\.|$)/i,
+  /^reference assemblies$/i,
+  /^uninstall information$/i,
+  /^msbuild$/i
+]
+
+export function normalizeForMatch(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function dirNameMatchesTitle(dirName: string, title: string): boolean {
+  const a = normalizeForMatch(dirName)
+  const b = normalizeForMatch(title)
+  if (!a || !b) return false
+  if (a === b) return true
+  if (b.length >= 3 && a.includes(b)) return true
+  if (a.length >= 3 && b.includes(a)) return true
+  const tokens = b.split(' ').filter((token) => token.length > 2)
+  return tokens.some((token) => a.includes(token))
+}
+
+export function isLikelyGameExe(filePath: string): boolean {
+  const lowerPath = filePath.toLowerCase().replace(/\\/g, '/')
+  if (DIR_BLOCKLIST.some((segment) => lowerPath.includes(`/${segment}/`))) {
+    return false
+  }
+  return !EXE_BLOCKLIST.some((pattern) => pattern.test(basename(filePath)))
+}
+
+interface ExeCandidate {
+  path: string
+  size: number
+  depth: number
+}
+
+function walkExes(dir: string, out: ExeCandidate[], depth = 0, maxDepth = 5) {
+  if (depth > maxDepth) return
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return
+  }
+  for (const entry of entries) {
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) {
+      if (DIR_BLOCKLIST.includes(entry.name.toLowerCase())) continue
+      walkExes(full, out, depth + 1, maxDepth)
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.exe')) {
+      try {
+        out.push({ path: full, size: statSync(full).size, depth })
+      } catch {
+        // ignore
+      }
+    }
+  }
+}
+
+function dirContainsLikelyGameExe(dir: string): boolean {
+  const candidates: ExeCandidate[] = []
+  walkExes(dir, candidates, 0, 3)
+  return candidates.some((candidate) => isLikelyGameExe(candidate.path))
+}
+
+export function pickGameInstallDir(
+  before: Set<string>,
+  after: Set<string>,
+  title?: string
+): string | undefined {
+  const newDirs = Array.from(after).filter((path) => !before.has(path))
+  if (!newDirs.length) return undefined
+
+  const filtered = newDirs.filter(
+    (path) =>
+      !SYSTEM_DIR_PATTERNS.some((pattern) => pattern.test(basename(path)))
+  )
+  if (!filtered.length) return undefined
+
+  const withGameExe = filtered.filter(dirContainsLikelyGameExe)
+  const candidates = withGameExe.length ? withGameExe : filtered
+
+  if (title) {
+    const titleMatched = candidates.find((path) =>
+      dirNameMatchesTitle(basename(path), title)
+    )
+    if (titleMatched) return titleMatched
+  }
+
+  return candidates.length === 1 ? candidates[0] : undefined
+}
+
+function tokensFromTitle(title: string): string[] {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .split(/\s+/)
+    .filter((token) => token.length > 2)
+}
+
+function findMacAppBundles(
+  root: string,
+  out: string[],
+  depth = 0,
+  maxDepth = 2
+) {
+  if (depth > maxDepth) return
+  let entries
+  try {
+    entries = readdirSync(root, { withFileTypes: true })
+  } catch {
+    return
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue
+    const full = join(root, entry.name)
+    if (entry.name.toLowerCase().endsWith('.app')) {
+      out.push(full)
+      continue
+    }
+    findMacAppBundles(full, out, depth + 1, maxDepth)
+  }
+}
+
+function pickMacApp(bundles: string[], title?: string): string | undefined {
+  if (!bundles.length) return undefined
+  if (bundles.length === 1) return bundles[0]
+  if (title) {
+    const matched = bundles.find((bundle) =>
+      dirNameMatchesTitle(basename(bundle, '.app'), title)
+    )
+    if (matched) return matched
+  }
+  return bundles
+    .slice()
+    .sort((a, b) => a.split('/').length - b.split('/').length)[0]
+}
+
+export function findGameExecutable(
+  installPath: string,
+  title?: string,
+  platform: HumbleInstallPlatform = 'windows'
+): string | undefined {
+  if (!existsSync(installPath)) {
+    logError(
+      `findGameExecutable: install path does not exist: ${installPath}`,
+      LogPrefix.HumbleBundle
+    )
+    return undefined
+  }
+
+  if (platform === 'osx') {
+    const bundles: string[] = []
+    findMacAppBundles(installPath, bundles)
+    const picked = pickMacApp(bundles, title)
+    if (!picked) {
+      logError(
+        `findGameExecutable: no .app bundle found under ${installPath}`,
+        LogPrefix.HumbleBundle
+      )
+      return undefined
+    }
+    const macOsDir = join(picked, 'Contents', 'MacOS')
+    try {
+      const inner = readdirSync(macOsDir).filter(
+        (name) => !name.startsWith('.')
+      )
+      if (inner.length) {
+        return join(macOsDir, inner[0])
+      }
+    } catch (error) {
+      logWarning(
+        [`Could not read Contents/MacOS in ${picked}:`, error],
+        LogPrefix.HumbleBundle
+      )
+    }
+    return picked
+  }
+
+  const candidates: ExeCandidate[] = []
+  walkExes(installPath, candidates)
+
+  if (!candidates.length) {
+    logError(
+      `findGameExecutable: zero .exe files found under ${installPath}`,
+      LogPrefix.HumbleBundle
+    )
+    return undefined
+  }
+
+  const filtered = candidates.filter((candidate) =>
+    isLikelyGameExe(candidate.path)
+  )
+  if (!filtered.length) {
+    logError(
+      `findGameExecutable: all candidates filtered out for ${installPath}`,
+      LogPrefix.HumbleBundle
+    )
+    return undefined
+  }
+
+  const titleTokens = title ? tokensFromTitle(title) : []
+  const scored = filtered.map((candidate) => {
+    const lowerName = basename(candidate.path).toLowerCase()
+    const tokenMatches = titleTokens.filter((token) =>
+      lowerName.includes(token)
+    ).length
+    return {
+      ...candidate,
+      score:
+        tokenMatches * 1000 -
+        candidate.depth * 10 +
+        Math.min(candidate.size / 1_000_000, 50)
+    }
+  })
+
+  scored.sort((a, b) => b.score - a.score)
+  logInfo(
+    [`Picked ${scored[0].path} from ${scored.length} candidate(s)`],
+    LogPrefix.HumbleBundle
+  )
+  return scored[0].path
+}

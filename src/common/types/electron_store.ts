@@ -26,7 +26,7 @@ import {
   SteamCloudSyncStatus,
   SteamPendingDlcChange
 } from './steam'
-import { HumbleBundleUserInfo } from './humble_bundle'
+import { HumbleBundleUserInfo, HumbleInstalledInfo } from './humble_bundle'
 
 export interface StoreStructure {
   configStore: {
@@ -95,6 +95,9 @@ export interface StoreStructure {
   humbleConfigStore: {
     userData: HumbleBundleUserInfo
     isLoggedIn: boolean
+  }
+  humbleBundleInstalledStore: {
+    installed: HumbleInstalledInfo[]
   }
   steamConfigStore: {
     isLoggedIn: boolean

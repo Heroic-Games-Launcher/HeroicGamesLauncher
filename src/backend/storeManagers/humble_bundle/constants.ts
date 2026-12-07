@@ -1,3 +1,7 @@
+export const HUMBLE_API_BASE = 'https://www.humblebundle.com'
+// All Humble API calls require this header; without it the API answers 403.
+export const HUMBLE_REQUEST_HEADER = 'hb_android_app'
+
 export type OrderMap = Record<string, Order>
 
 export interface Order {
@@ -42,7 +46,7 @@ export interface Subproduct {
   }
 }
 
-interface Download {
+export interface Download {
   desktop_app_only: boolean
   machine_name: string
   download_struct: DownloadFile[]
@@ -52,7 +56,7 @@ interface Download {
   download_version_number: number | null
 }
 
-interface DownloadFile {
+export interface DownloadFile {
   sha1?: string
   name: string
   url: {

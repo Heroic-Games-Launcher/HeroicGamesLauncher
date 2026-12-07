@@ -47,7 +47,10 @@ import {
   installInfoStore as GOGinstallInfoStore,
   libraryStore as GOGlibraryStore
 } from './storeManagers/gog/electronStores'
-import { libraryStore as humbleBundleLibraryStore } from './storeManagers/humble_bundle/electronStores'
+import {
+  libraryStore as humbleBundleLibraryStore,
+  ordersCache as humbleBundleOrdersCache
+} from './storeManagers/humble_bundle/electronStores'
 import gogPresence from './storeManagers/gog/presence'
 import {
   installStore as nileInstallStore,
@@ -422,6 +425,7 @@ function clearCache(
 
   if (library == 'humble-bundle' || !library) {
     humbleBundleLibraryStore.clear()
+    humbleBundleOrdersCache.clear()
   }
 
   if (!fromVersionChange) {
@@ -1668,7 +1672,7 @@ export async function downloadFile({
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function throttle<T extends (...args: any[]) => any>(
+function throttle<T extends (...args: any[]) => any>(
   callback: T,
   limit: number
 ): (...args: Parameters<T>) => void {

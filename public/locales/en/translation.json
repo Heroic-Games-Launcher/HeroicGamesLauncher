@@ -2104,5 +2104,8 @@
             "selectOne": "Select at least one game file to continue.",
             "title": "Select files to install"
         }
+    },
+    "humble": {
+        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings."
     }
 }

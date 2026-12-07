@@ -1,21 +1,35 @@
 import CacheStore from 'backend/cache'
 import { TypeCheckedStoreBackend } from 'backend/electron_store'
 import { GameInfo } from 'common/types'
-import { Subproduct } from './constants'
+import { OrderMap } from './constants'
 
 const configStore = new TypeCheckedStoreBackend('humbleConfigStore', {
   cwd: 'humble_bundle_store'
 })
 
+const installedStore = new TypeCheckedStoreBackend(
+  'humbleBundleInstalledStore',
+  {
+    cwd: 'humble_bundle_store'
+  }
+)
+
 const libraryStore = new CacheStore<GameInfo[], 'games'>(
   'humble_bundle_library',
   null
 )
-const apiInfoCache = new CacheStore<{ [key: string]: Subproduct }>(
-  'humble_api_info'
-)
-const gridImageCache = new CacheStore<{ [key: string]: string }>(
-  'humble_grid_cache'
+
+const ordersCache = new CacheStore<OrderMap, 'orders'>(
+  'humble_bundle_orders',
+  null
 )
 
-export { configStore, libraryStore, apiInfoCache, gridImageCache }
+const gridImageCache = new CacheStore<string>('humble_grid_cache')
+
+export {
+  configStore,
+  installedStore,
+  libraryStore,
+  ordersCache,
+  gridImageCache
+}
