@@ -24,6 +24,7 @@ import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
 
 import ContextProvider from './ContextProvider'
+import { clearInstallProgress } from './InstallProgress'
 
 import {
   configStore,
@@ -1104,6 +1105,7 @@ class GlobalState extends PureComponent<Props> {
 
     // when error or done we remove it from the status info
     if (['error', 'done'].includes(status)) {
+      clearInstallProgress(appName, currentApp.runner ?? runner)
       const shouldCloseDialog = shouldCloseStopInstallationDialog(
         this.state.dialogModalOptions,
         appName,
