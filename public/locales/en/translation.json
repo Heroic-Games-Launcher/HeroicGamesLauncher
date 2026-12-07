@@ -2113,6 +2113,7 @@
         }
     },
     "humble": {
-        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings."
+        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings.",
+        "thirty_two_bit": "This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog."
     }
 }

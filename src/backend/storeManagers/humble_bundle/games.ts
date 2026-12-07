@@ -42,7 +42,7 @@ import { GameConfig } from 'backend/game_config'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { launchGame } from '../storeManagerCommon/games'
 import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
-import { findGameExecutable } from './executable'
+import { findGameExecutable, isThirtyTwoBitOnlyMachO } from './executable'
 import { fetchSignedUrls } from './api'
 import {
   changeInstallPath,
@@ -363,6 +363,27 @@ export default class HumbleBundleGame implements Game {
       })
       return false
     }
+
+    if (
+      isMac &&
+      info.install.platform === 'osx' &&
+      isThirtyTwoBitOnlyMachO(info.install.executable)
+    ) {
+      logError(
+        `${this.appName} is a 32-bit Intel build and cannot run on this macOS`,
+        LogPrefix.HumbleBundle
+      )
+      showDialogBoxModalAuto({
+        title: t('box.error.launchAborted', 'Launch aborted'),
+        message: t(
+          'humble.thirty_two_bit',
+          'This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog.'
+        ),
+        type: 'ERROR'
+      })
+      return false
+    }
+
     return launchGame(this, logWriter, args ?? [])
   }
 

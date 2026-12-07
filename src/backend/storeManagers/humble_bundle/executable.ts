@@ -1,4 +1,12 @@
-import { chmodSync, existsSync, readdirSync, statSync } from 'graceful-fs'
+import {
+  chmodSync,
+  closeSync,
+  existsSync,
+  openSync,
+  readdirSync,
+  readSync,
+  statSync
+} from 'graceful-fs'
 import { basename, extname, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
@@ -178,6 +186,59 @@ function pickMacApp(bundles: string[], title?: string): string | undefined {
   return bundles
     .slice()
     .sort((a, b) => a.split('/').length - b.split('/').length)[0]
+}
+
+const MACHO_32 = [0xfeedface, 0xcefaedfe]
+const MACHO_64 = [0xfeedfacf, 0xcffaedfe]
+const FAT_MAGIC = 0xcafebabe
+const FAT_MAGIC_64 = 0xcafebabf
+const CPU_X86_64 = 0x01000007
+const CPU_ARM64 = 0x0100000c
+
+export function isThirtyTwoBitOnlyMachO(filePath: string): boolean {
+  let descriptor: number | undefined
+  try {
+    descriptor = openSync(filePath, 'r')
+    const header = Buffer.alloc(4096)
+    const bytesRead = readSync(descriptor, header, 0, header.length, 0)
+    if (bytesRead < 8) {
+      return false
+    }
+
+    const magic = header.readUInt32BE(0)
+    if (MACHO_32.includes(magic)) {
+      return true
+    }
+    if (MACHO_64.includes(magic)) {
+      return false
+    }
+
+    const isFat = magic === FAT_MAGIC
+    const isFat64 = magic === FAT_MAGIC_64
+    if (!isFat && !isFat64) {
+      return false
+    }
+
+    const architectures = header.readUInt32BE(4)
+    const entrySize = isFat64 ? 32 : 20
+    for (let index = 0; index < architectures; index++) {
+      const offset = 8 + index * entrySize
+      if (offset + 4 > bytesRead) {
+        break
+      }
+      const cpuType = header.readUInt32BE(offset)
+      if (cpuType === CPU_X86_64 || cpuType === CPU_ARM64) {
+        return false
+      }
+    }
+    return true
+  } catch {
+    return false
+  } finally {
+    if (descriptor !== undefined) {
+      closeSync(descriptor)
+    }
+  }
 }
 
 const LINUX_SKIP_DIRS = [

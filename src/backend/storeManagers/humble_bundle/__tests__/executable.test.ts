@@ -19,6 +19,7 @@ import {
   dirNameMatchesTitle,
   findGameExecutable,
   isLikelyGameExe,
+  isThirtyTwoBitOnlyMachO,
   normalizeForMatch,
   pickGameInstallDir
 } from '../executable'
@@ -112,6 +113,53 @@ describe('humble executable detection', () => {
     expect(findGameExecutable(join(root, 'Game'), 'Game', 'linux')).toBe(
       join(root, 'Game/Game.sh')
     )
+  })
+
+  test('isThirtyTwoBitOnlyMachO detects 32-bit and fat binaries', () => {
+    const root = makeRoot([])
+    const write = (name: string, bytes: number[]) => {
+      const target = join(root, name)
+      writeFileSync(target, Buffer.from(bytes))
+      return target
+    }
+
+    expect(
+      isThirtyTwoBitOnlyMachO(
+        write('i386', [0xce, 0xfa, 0xed, 0xfe, 0, 0, 0, 0])
+      )
+    ).toBe(true)
+    expect(
+      isThirtyTwoBitOnlyMachO(
+        write('x86_64', [0xcf, 0xfa, 0xed, 0xfe, 0, 0, 0, 0])
+      )
+    ).toBe(false)
+    expect(
+      isThirtyTwoBitOnlyMachO(
+        write('elf', [0x7f, 0x45, 0x4c, 0x46, 0, 0, 0, 0])
+      )
+    ).toBe(false)
+    expect(
+      isThirtyTwoBitOnlyMachO(
+        write(
+          'fat-i386',
+          [
+            0xca, 0xfe, 0xba, 0xbe, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+            0x07
+          ]
+        )
+      )
+    ).toBe(true)
+    expect(
+      isThirtyTwoBitOnlyMachO(
+        write(
+          'fat-x86_64',
+          [
+            0xca, 0xfe, 0xba, 0xbe, 0x00, 0x00, 0x00, 0x01, 0x01, 0x00, 0x00,
+            0x07
+          ]
+        )
+      )
+    ).toBe(false)
   })
 
   test('findGameExecutable skips uninstallers on Linux', () => {
