@@ -591,6 +591,7 @@
         "notinstalled": "This game is not installed",
         "notSupported": "Not supported",
         "notSupportedGame": "Not Supported",
+        "paused": "Paused",
         "playing": "Playing",
         "processing": "Processing files, please wait",
         "queued": "Queued",
