@@ -235,6 +235,8 @@ async function runQueue() {
       addToFinished(element, status)
       removeFromQueue(element.params.appName)
       external?.recorded()
+      // A finished element must not be cancellable anymore.
+      currentElement = null
       element = getFirstQueueElement()
     } else {
       external?.recorded()
