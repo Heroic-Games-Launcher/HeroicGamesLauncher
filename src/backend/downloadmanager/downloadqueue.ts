@@ -497,6 +497,13 @@ function pauseCurrentDownload() {
   // Set first: runners check isPaused().
   queueState = 'paused'
   if (currentElement) {
+    sendGameStatusUpdate({
+      appName: currentElement.params.appName,
+      runner: currentElement.params.runner,
+      folder: currentElement.params.path,
+      status: currentElement.type === 'install' ? 'installing' : 'updating',
+      context: 'paused'
+    })
     stopCurrentDownload()
   }
   autoPaused = false

@@ -102,9 +102,24 @@ describe('pausing an install', () => {
     expect(sendGameStatusUpdate).not.toHaveBeenCalledWith(
       expect.objectContaining({ appName: 'pausable', status: 'done' })
     )
+    expect(sendGameStatusUpdate).toHaveBeenCalledWith({
+      appName: 'pausable',
+      runner: 'steam',
+      folder: '/games',
+      status: 'installing',
+      context: 'paused'
+    })
 
     await dm.resumeCurrentDownload()
     await flush()
+
+    expect(sendGameStatusUpdate).toHaveBeenCalledWith({
+      appName: 'pausable',
+      runner: 'steam',
+      folder: '/games',
+      status: 'installing'
+    })
+
     resolveInstall!({ status: 'done' })
     await flush()
 

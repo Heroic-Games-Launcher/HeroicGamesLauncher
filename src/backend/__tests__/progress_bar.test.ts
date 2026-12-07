@@ -84,6 +84,19 @@ describe('progress_bar', () => {
     })
   })
 
+  describe('on gameStatusUpdate with a paused context', () => {
+    it('resets the progress bar and stops listening', () => {
+      sendGameStatusUpdate({
+        appName: 'Paused',
+        status: 'installing',
+        context: 'paused'
+      })
+
+      expect(window.setProgressBar).toBeCalledWith(-1)
+      expect(backendEvents.listenerCount('progressUpdate-Paused')).toBe(0)
+    })
+  })
+
   describe('on progressUpdate-${appName}', () => {
     it('sets progress bar according to progress', () => {
       sendProgressUpdate({
