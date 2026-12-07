@@ -160,6 +160,7 @@ export interface AppSettings extends GameSettings {
   disableLogs: boolean
   disableDiscounts: boolean
   enableGOGAffiliate: boolean
+  enableHumbleAffiliate: boolean
   disableAnimations: boolean
   discordRPC: boolean
   disableGOGPresence: boolean

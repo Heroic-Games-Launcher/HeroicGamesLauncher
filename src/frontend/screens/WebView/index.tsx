@@ -26,6 +26,7 @@ import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
 import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 
 const GOG_AFFILIATE_PROMPT_KEY = 'gog-affiliate-prompt-shown'
+const HUMBLE_AFFILIATE_PROMPT_KEY = 'humble-affiliate-prompt-shown'
 
 const isCloudflareChallengeUrl = (url: string) => url.includes('__cf_chl_')
 
@@ -65,7 +66,9 @@ export default function WebView() {
     humbleBundle,
     connectivity,
     disableGOGAffiliate,
-    setDisableGOGAffiliate
+    setDisableGOGAffiliate,
+    disableHumbleAffiliate,
+    setDisableHumbleAffiliate
   } = useContext(ContextProvider)
   const [loading, setLoading] = useState<{
     refresh: boolean
@@ -110,7 +113,9 @@ export default function WebView() {
   const itchioStore = `https://itch.io`
   const zoomStore = `https://www.zoom-platform.com`
   const steamStore = `https://store.steampowered.com/?l=${lang}`
-  const humbleBundleStore = 'https://www.humblebundle.com/store'
+  const humbleBundleStore = disableHumbleAffiliate
+    ? 'https://www.humblebundle.com/store'
+    : 'https://humblebundleinc.sjv.io/heroic'
   const wikiURL =
     'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki'
   const gogEmbedRegExp = new RegExp('https://embed.gog.com/on_login_success?')
@@ -175,6 +180,8 @@ export default function WebView() {
     search,
     store,
     disableGOGAffiliate,
+    disableHumbleAffiliate,
+    humbleBundleStore,
     epicStore,
     gogStore,
     amazonStore,
@@ -608,6 +615,31 @@ export default function WebView() {
     })
   }
 
+  const [showHumbleAffiliatePrompt, setShowHumbleAffiliatePrompt] =
+    useState(false)
+
+  useEffect(() => {
+    if (pathname !== '/store/humble-bundle') return
+    if (!disableHumbleAffiliate) return
+    if (localStorage.getItem(HUMBLE_AFFILIATE_PROMPT_KEY) === 'true') return
+    setShowHumbleAffiliatePrompt(true)
+  }, [pathname, disableHumbleAffiliate])
+
+  const closeHumbleAffiliatePrompt = () => {
+    localStorage.setItem(HUMBLE_AFFILIATE_PROMPT_KEY, 'true')
+    setShowHumbleAffiliatePrompt(false)
+  }
+
+  const setHumbleAffiliatePreference = (enabled: boolean) => {
+    localStorage.setItem(HUMBLE_AFFILIATE_PROMPT_KEY, 'true')
+    setDisableHumbleAffiliate(!enabled)
+    window.api.setSetting({
+      appName: 'default',
+      key: 'enableHumbleAffiliate',
+      value: enabled
+    })
+  }
+
   useEffect(() => {
     if (
       startUrl.match(/epicgames\.com/) &&
@@ -751,7 +783,13 @@ export default function WebView() {
       )}
       {loading.refresh && <UpdateComponent message={loading.message} />}
       <webview
-        key={store === 'gog' ? `${store}-${disableGOGAffiliate}` : store}
+        key={
+          store === 'gog'
+            ? `${store}-${disableGOGAffiliate}`
+            : store === 'humble-bundle'
+              ? `${store}-${disableHumbleAffiliate}`
+              : store
+        }
         ref={webviewRef}
         className="WebView__webview"
         partition={`persist:${store ?? (runner === 'legendary' ? 'epic' : runner === 'nile' ? 'amazon' : runner)}`}
@@ -759,12 +797,14 @@ export default function WebView() {
         allowpopups={trueAsStr}
         preload={webviewPreloadPath}
       />
-      {showLoginWarningFor && !showGogAffiliatePrompt && (
-        <LoginWarning
-          warnLoginForStore={showLoginWarningFor}
-          onClose={onLoginWarningClosed}
-        />
-      )}
+      {showLoginWarningFor &&
+        !showGogAffiliatePrompt &&
+        !showHumbleAffiliatePrompt && (
+          <LoginWarning
+            warnLoginForStore={showLoginWarningFor}
+            onClose={onLoginWarningClosed}
+          />
+        )}
       {showAdtractionWarning && (
         <Modal
           showCloseButton={true}
@@ -823,6 +863,39 @@ export default function WebView() {
               value={!disableGOGAffiliate}
               handleChange={(e) => setGogAffiliatePreference(e.target.checked)}
               title={t('affiliate.gogPrompt.toggle', 'Use GOG affiliate links')}
+            />
+          </ModalContent>
+        </Modal>
+      )}
+      {showHumbleAffiliatePrompt && (
+        <Modal
+          showCloseButton={true}
+          size="sm"
+          onClose={closeHumbleAffiliatePrompt}
+        >
+          <ModalHeader>
+            {t(
+              'affiliate.humblePrompt.title',
+              'Support Heroic with your Humble purchases'
+            )}
+          </ModalHeader>
+          <ModalContent>
+            <p>
+              {t(
+                'affiliate.humblePrompt.description',
+                "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings."
+              )}
+            </p>
+            <ToggleSwitch
+              htmlId="enable-humble-affiliate"
+              value={!disableHumbleAffiliate}
+              handleChange={(e) =>
+                setHumbleAffiliatePreference(e.target.checked)
+              }
+              title={t(
+                'affiliate.humblePrompt.toggle',
+                'Use Humble Bundle affiliate links'
+              )}
             />
           </ModalContent>
         </Modal>

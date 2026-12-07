@@ -28,6 +28,11 @@
             "description": "Heroic can use GOG affiliate links when you visit the GOG store. If you buy something after clicking through from Heroic, GOG shares a small commission with us — at no extra cost to you. We don't see or track which games you buy, or anything else about your purchases: GOG only knows that someone came from Heroic. This is off by default, and you can change it whenever you like in Heroic's advanced settings.",
             "title": "Support Heroic with your GOG purchases",
             "toggle": "Use GOG affiliate links"
+        },
+        "humblePrompt": {
+            "description": "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings.",
+            "title": "Support Heroic with your Humble purchases",
+            "toggle": "Use Humble Bundle affiliate links"
         }
     },
     "analyticsModal": {
@@ -1342,6 +1347,8 @@
         "disableDiscounts": "Disable deals page",
         "disableGOGAffiliate": "Disable GOG affiliate link",
         "disableGOGAffiliateDescription": "Buying GOG games through Heroic helps support the project.",
+        "disableHumbleAffiliate": "Disable Humble affiliate link",
+        "disableHumbleAffiliateDescription": "Buying Humble Bundle games through Heroic helps support the project.",
         "disableGuideButton": {
             "description": "Stop the Guide/PS button from opening console mode. You can still enter it from the library."
         },

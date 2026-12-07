@@ -118,6 +118,8 @@ const initialContext: ContextType = {
   setDisableDiscounts: () => null,
   disableGOGAffiliate: true,
   setDisableGOGAffiliate: () => null,
+  disableHumbleAffiliate: true,
+  setDisableHumbleAffiliate: () => null,
   lastChangelogShown: null,
   setLastChangelogShown: () => null,
   help: {

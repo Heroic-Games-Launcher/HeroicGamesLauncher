@@ -132,6 +132,7 @@ interface StateProps {
   hideChangelogsOnStartup: boolean
   disableDiscounts: boolean
   disableGOGAffiliate: boolean
+  disableHumbleAffiliate: boolean
   lastChangelogShown: string | null
   showInstallModal: {
     show: boolean
@@ -340,6 +341,7 @@ class GlobalState extends PureComponent<Props> {
     hideChangelogsOnStartup: globalSettings?.hideChangelogsOnStartup || false,
     disableDiscounts: globalSettings?.disableDiscounts || false,
     disableGOGAffiliate: globalSettings?.enableGOGAffiliate !== true,
+    disableHumbleAffiliate: globalSettings?.enableHumbleAffiliate !== true,
     lastChangelogShown: JSON.parse(storage.getItem('last_changelog') || 'null'),
     helpItems: {},
     experimentalFeatures: {
@@ -441,6 +443,11 @@ class GlobalState extends PureComponent<Props> {
   setDisableGOGAffiliate = (value: boolean) => {
     sessionStorage.removeItem('last-url-gog')
     this.setState({ disableGOGAffiliate: value })
+  }
+
+  setDisableHumbleAffiliate = (value: boolean) => {
+    sessionStorage.removeItem('last-url-humble-bundle')
+    this.setState({ disableHumbleAffiliate: value })
   }
 
   setLastChangelogShown = (value: string) => {
@@ -1643,6 +1650,7 @@ class GlobalState extends PureComponent<Props> {
           setHideChangelogsOnStartup: this.setHideChangelogsOnStartup,
           setDisableDiscounts: this.setDisableDiscounts,
           setDisableGOGAffiliate: this.setDisableGOGAffiliate,
+          setDisableHumbleAffiliate: this.setDisableHumbleAffiliate,
           lastChangelogShown: lastChangelogShown,
           setLastChangelogShown: this.setLastChangelogShown,
           setCurrentCustomCategories: this.setCurrentCustomCategories,
