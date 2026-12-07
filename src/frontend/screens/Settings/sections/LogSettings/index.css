@@ -41,6 +41,11 @@
     user-select: text;
     height: 100%;
   }
+
+  .setting.log-box.is-wrapped {
+    overflow-x: hidden;
+    padding-inline: 8px;
+  }
 }
 
 .logs-wrapper.game-log {
@@ -101,6 +106,16 @@ dialog .logs-wrapper {
   height: max-content;
   white-space: pre;
   font-family: monospace;
+}
+
+.log-box.is-wrapped .log-info,
+.log-box.is-wrapped .log-warning,
+.log-box.is-wrapped .log-error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  padding-inline-start: 2ch;
+  text-indent: -2ch;
 }
 
 .log-error {
