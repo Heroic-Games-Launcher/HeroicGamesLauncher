@@ -1,6 +1,6 @@
 import './index.css'
 
-import React, { useEffect, useState } from 'react'
+import React, { DragEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { CircleCheck, Download, Inbox, ListOrdered, Trash2 } from 'lucide-react'
@@ -24,6 +24,11 @@ import DownloadLimit from './components/DownloadLimit'
 
 import { hasHelp } from 'frontend/hooks/hasHelp'
 
+function getDropSide(event: DragEvent<HTMLDivElement>): 'above' | 'below' {
+  const rect = event.currentTarget.getBoundingClientRect()
+  return event.clientY < rect.top + rect.height / 2 ? 'above' : 'below'
+}
+
 export default React.memo(function DownloadManager(): JSX.Element | null {
   const { t } = useTranslation()
   const [refreshing, setRefreshing] = useState(false)
@@ -31,6 +36,12 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
   const [plannendElements, setPlannendElements] = useState<DMQueueElement[]>([])
   const [currentElement, setCurrentElement] = useState<DMQueueElement>()
   const [finishedElem, setFinishedElem] = useState<DMQueueElement[]>()
+  const [draggedAppName, setDraggedAppName] = useState<string>()
+  const [dropTarget, setDropTarget] = useState<{
+    appName: string
+    side: 'above' | 'below'
+  }>()
+  const draggedAppNameRef = useRef<string>()
 
   hasHelp(
     'downloadManager',
@@ -102,6 +113,72 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
       })) ||
     []
 
+  const finishDrag = () => {
+    draggedAppNameRef.current = undefined
+    setDraggedAppName(undefined)
+    setDropTarget(undefined)
+  }
+
+  const reorderProps = (el: DMQueueElement, index: number) => {
+    const appName = el.params.appName
+    const previous = plannendElements[index - 1]
+    const next = plannendElements[index + 1]
+
+    return {
+      dragging: draggedAppName === appName,
+      dropSide: dropTarget?.appName === appName ? dropTarget.side : null,
+      canMoveUp: Boolean(previous),
+      canMoveDown: Boolean(next),
+      onMove: (direction: 'up' | 'down') => {
+        const target = direction === 'up' ? previous : next
+        if (!target) return
+        window.api.reorderDMQueueItem(
+          appName,
+          target.params.appName,
+          direction === 'up' ? 'before' : 'after'
+        )
+      },
+      onDragStart: (event: DragEvent<HTMLDivElement>) => {
+        // #app cancels every drag to stop images/links from being dragged.
+        event.stopPropagation()
+        draggedAppNameRef.current = appName
+        setDraggedAppName(appName)
+        event.dataTransfer.effectAllowed = 'move'
+        event.dataTransfer.setData('text/plain', appName)
+      },
+      onDragEnter: (event: DragEvent<HTMLDivElement>) => {
+        const dragged = draggedAppNameRef.current
+        if (!dragged || dragged === appName) return
+        event.preventDefault()
+      },
+      onDragOver: (event: DragEvent<HTMLDivElement>) => {
+        const dragged = draggedAppNameRef.current
+        if (!dragged || dragged === appName) return
+        event.preventDefault()
+        event.dataTransfer.dropEffect = 'move'
+        const side = getDropSide(event)
+        setDropTarget((current) =>
+          current?.appName === appName && current.side === side
+            ? current
+            : { appName, side }
+        )
+      },
+      onDrop: (event: DragEvent<HTMLDivElement>) => {
+        event.preventDefault()
+        const dragged = draggedAppNameRef.current
+        if (dragged && dragged !== appName) {
+          window.api.reorderDMQueueItem(
+            dragged,
+            appName,
+            getDropSide(event) === 'above' ? 'before' : 'after'
+          )
+        }
+        finishDrag()
+      },
+      onDragEnd: finishDrag
+    }
+  }
+
   return (
     <div className="DownloadManager">
       <div className="DownloadManager__wrapper">
@@ -160,7 +237,18 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
             className="DownloadManager__section"
           >
             {plannendElements.length > 0 ? (
-              <div className="DownloadList">
+              <div
+                className="DownloadList"
+                onDragLeave={(event) => {
+                  if (
+                    !event.currentTarget.contains(
+                      event.relatedTarget as Node | null
+                    )
+                  ) {
+                    setDropTarget(undefined)
+                  }
+                }}
+              >
                 <DownloadManagerHeader time="queued" />
                 {plannendElements.map((el, index) => (
                   <DownloadManagerItem
@@ -168,6 +256,7 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
                     element={el}
                     current={false}
                     position={index + 1}
+                    reorder={reorderProps(el, index)}
                   />
                 ))}
               </div>

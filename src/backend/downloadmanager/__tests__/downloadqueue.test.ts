@@ -336,6 +336,48 @@ describe('a download a backend runs itself', () => {
   })
 })
 
+describe('reordering the queue', () => {
+  beforeEach(async () => {
+    await dm.addToQueue(element('running'))
+    await flush()
+    await dm.addToQueue(element('a'))
+    await dm.addToQueue(element('b'))
+    await dm.addToQueue(element('c'))
+    await flush()
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+
+  it('moves an item before its target', () => {
+    dm.moveQueueItem('c', 'b', 'before')
+
+    expect(queued()).toEqual(['running', 'a', 'c', 'b'])
+  })
+
+  it('moves an item after its target', () => {
+    dm.moveQueueItem('a', 'c', 'after')
+
+    expect(queued()).toEqual(['running', 'b', 'c', 'a'])
+  })
+
+  it('never moves the running download', () => {
+    dm.moveQueueItem('running', 'a', 'after')
+
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+
+  it('never puts a queued item ahead of the running one', () => {
+    dm.moveQueueItem('a', 'running', 'before')
+
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+
+  it('ignores a target that is no longer queued', () => {
+    dm.moveQueueItem('a', 'missing', 'after')
+
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+})
+
 describe('queue size bookkeeping', () => {
   it('stores the numeric download size for the row', async () => {
     const { libraryManagerMap } = await import('backend/storeManagers')

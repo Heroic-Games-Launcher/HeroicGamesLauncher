@@ -592,6 +592,8 @@
         "pageSubtitle": "What is installing now, what comes next and what is already done",
         "queue": {
             "end-time": "Finished at",
+            "move-down": "Move down",
+            "move-up": "Move up",
             "queue-time": "Added at",
             "start-time": "Started at",
             "status": "Status",

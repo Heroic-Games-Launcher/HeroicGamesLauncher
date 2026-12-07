@@ -159,6 +159,7 @@
 /* Rows inside the queue and completed lists */
 
 .DownloadItem--row {
+  position: relative;
   grid-template-columns: var(--dm-columns);
   grid-template-areas: 'game type store time actions';
   align-items: center;
@@ -169,6 +170,59 @@
   transition: background-color 150ms ease;
 }
 
+.DownloadItem--dragging {
+  opacity: 0.45;
+}
+
+.DownloadItem--dropAbove::before,
+.DownloadItem--dropBelow::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.DownloadItem--dropAbove::before {
+  top: -2px;
+}
+
+.DownloadItem--dropBelow::after {
+  bottom: -2px;
+}
+
+.DownloadItem__grip {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--on-panel-faint, var(--text-secondary));
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.DownloadItem--row:hover .DownloadItem__grip,
+.DownloadItem--dragging .DownloadItem__grip {
+  opacity: 1;
+}
+
+.DownloadItem__reorder {
+  display: none;
+  align-items: center;
+  gap: var(--space-3xs-fixed);
+}
+
+body.gamepad-active .DownloadItem__reorder {
+  display: inline-flex;
+}
+
+.DownloadItem__reorderButton[aria-disabled='true'] {
+  color: var(--text-neutral-faint);
+  opacity: 0.5;
+  cursor: default;
+}
+
 .DownloadList--finished .DownloadItem--row {
   grid-template-areas: 'game status type store time actions';
 }
@@ -176,6 +230,10 @@
 .DownloadItem--row:hover,
 .DownloadItem--row:focus-within {
   background: var(--input-background);
+}
+
+.DownloadItem--row[draggable='true'] {
+  cursor: grab;
 }
 
 /* The hero card for the download in progress */

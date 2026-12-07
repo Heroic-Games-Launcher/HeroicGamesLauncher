@@ -30,6 +30,8 @@ const downloadManager = new TypeCheckedStoreBackend('downloadManager', {
 let queueState: DownloadManagerState = 'idle'
 let currentElement: DMQueueElement | null = null
 let autoPaused = false
+// E2E tests seed the queue without a download to run.
+let queueHeld = false
 // Running loop stops overlapping runs.
 let queueLoop: Promise<void> | null = null
 // Failed updates; auto-update skips them.
@@ -187,7 +189,14 @@ function initQueue(): Promise<void> {
   return queueLoop
 }
 
+/** Keep seeded queue elements from starting, for e2e tests. */
+function holdQueueForTests(hold: boolean) {
+  queueHeld = hold
+}
+
 async function runQueue() {
+  if (queueHeld) return
+
   // Drop Steam backlog entries we cancelled.
   const queuedSteam = new Set(
     downloadManager
@@ -438,6 +447,36 @@ function getQueueInformation() {
   return { elements, finished, state: queueState }
 }
 
+/**
+ * Move a queued download next to another one. The queue head is the download
+ * in progress (or the paused one owning it) and never moves.
+ */
+function moveQueueItem(
+  appName: string,
+  targetAppName: string,
+  place: 'before' | 'after'
+) {
+  const elements = downloadManager.get('queue', [])
+  const from = elements.findIndex((el) => el.params.appName === appName)
+  const target = elements.findIndex((el) => el.params.appName === targetAppName)
+
+  if (from <= 0 || target < 1 || from === target) return
+
+  const [element] = elements.splice(from, 1)
+  // Locate the target again: removing the source may have shifted it.
+  const targetIndex = elements.findIndex(
+    (el) => el.params.appName === targetAppName
+  )
+  elements.splice(place === 'after' ? targetIndex + 1 : targetIndex, 0, element)
+
+  downloadManager.set('queue', elements)
+  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  logInfo(
+    [appName, 'moved', place, targetAppName, 'in the download queue.'],
+    LogPrefix.DownloadManager
+  )
+}
+
 /** Drop an element and its partial files. */
 function cancelElement(element: DMQueueElement, removeDownloaded: boolean) {
   if (Array.isArray(element.params.installDlcs)) {
@@ -576,6 +615,7 @@ export {
   initQueue,
   addToQueue,
   removeFromQueue,
+  moveQueueItem,
   getQueueInformation,
   cancelCurrentDownload,
   cancelQueuedDownload,
@@ -584,5 +624,6 @@ export {
   pauseCurrentDownload,
   resumeCurrentDownload,
   isRunning,
-  isPaused
+  isPaused,
+  holdQueueForTests
 }
