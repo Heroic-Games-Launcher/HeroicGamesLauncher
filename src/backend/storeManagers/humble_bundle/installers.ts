@@ -2,6 +2,7 @@ import axios from 'axios'
 import { createHash } from 'crypto'
 import {
   chmodSync,
+  copyFileSync,
   createWriteStream,
   existsSync,
   mkdirSync,
@@ -184,6 +185,23 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
     return runShellInstaller(ctx)
   }
 
+  if (ext === '.deb') {
+    return extractDeb(ctx.archivePath, ctx.installPath)
+  }
+
+  if (ext === '.rpm') {
+    throw new Error(
+      'RPM packages are not supported. Choose another Linux download if available.'
+    )
+  }
+
+  if (ext === '.appimage') {
+    const destination = join(ctx.installPath, basename(ctx.archivePath))
+    copyFileSync(ctx.archivePath, destination)
+    chmodSync(destination, 0o755)
+    return
+  }
+
   if (ext === '.msi') {
     return runMsiInstaller(ctx)
   }
@@ -206,12 +224,27 @@ async function runShellInstaller(ctx: InstallContext) {
     throw new Error('Cannot run a .sh installer on Windows')
   }
   chmodSync(ctx.archivePath, 0o755)
-  await runShell(ctx.archivePath, [
-    '--noprompt',
-    '--i-agree-to-all-licenses',
-    '--destination',
-    ctx.installPath
+  await runShell(
+    ctx.archivePath,
+    [
+      '--noprompt',
+      '--i-agree-to-all-licenses',
+      '--destination',
+      ctx.installPath
+    ],
+    { cwd: ctx.installPath }
+  )
+}
+
+async function extractDeb(archivePath: string, destination: string) {
+  const { code, stderr } = await spawnAsync('dpkg-deb', [
+    '-x',
+    archivePath,
+    destination
   ])
+  if (code !== 0) {
+    throw new Error(`dpkg-deb failed: ${stderr || code}`)
+  }
 }
 
 async function mountAndCopyDmg(ctx: InstallContext) {

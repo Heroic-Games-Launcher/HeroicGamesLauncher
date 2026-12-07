@@ -13,7 +13,7 @@ import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
 import { basename, dirname, join } from 'path'
-import { isMac, isWindows } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import {
   calculateEta,
   killPattern,
@@ -327,6 +327,9 @@ export default class HumbleBundleGame implements Game {
     const installed = getInstalled(this.appName)
     if (installed?.platform === 'osx') {
       return isMac
+    }
+    if (installed?.platform === 'linux') {
+      return isLinux
     }
     return isWindows
   }

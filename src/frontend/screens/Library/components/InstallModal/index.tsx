@@ -153,6 +153,10 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
       return 'Mac'
     }
 
+    if (isLinux && gameInfo?.is_linux_native) {
+      return 'linux'
+    }
+
     return 'Windows'
   }
 

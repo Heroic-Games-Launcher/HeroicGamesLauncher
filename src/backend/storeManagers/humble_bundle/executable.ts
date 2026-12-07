@@ -1,5 +1,5 @@
-import { existsSync, readdirSync, statSync } from 'graceful-fs'
-import { basename, join } from 'path'
+import { chmodSync, existsSync, readdirSync, statSync } from 'graceful-fs'
+import { basename, extname, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 
@@ -180,6 +180,183 @@ function pickMacApp(bundles: string[], title?: string): string | undefined {
     .sort((a, b) => a.split('/').length - b.split('/').length)[0]
 }
 
+const LINUX_SKIP_DIRS = [
+  'lib',
+  'lib32',
+  'lib64',
+  'libs',
+  'redist',
+  '_commonredist',
+  'directx',
+  'dotnet',
+  'support',
+  'docs',
+  'documentation'
+]
+
+const LINUX_SKIP_EXTENSIONS = [
+  '.so',
+  '.a',
+  '.o',
+  '.pak',
+  '.dat',
+  '.dll',
+  '.exe',
+  '.msi',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.svg',
+  '.ico',
+  '.txt',
+  '.md',
+  '.json',
+  '.xml',
+  '.html',
+  '.css',
+  '.js',
+  '.pdf',
+  '.wav',
+  '.ogg',
+  '.mp3',
+  '.desktop',
+  '.ttf',
+  '.otf',
+  '.mo',
+  '.po'
+]
+
+const LINUX_SKIP_NAMES = [
+  'uninstall',
+  'unins000',
+  'steam_api',
+  'steamclient',
+  'steamerrorreporter',
+  'chrome-sandbox',
+  'crashpad_handler',
+  'icudtl',
+  'nw.pak',
+  'libcef'
+]
+
+interface LinuxCandidate {
+  path: string
+  size: number
+  depth: number
+  executable: boolean
+}
+
+function isLikelyLinuxExecutable(filePath: string): boolean {
+  const name = basename(filePath).toLowerCase()
+  const extension = extname(name)
+  const lowerPath = filePath.toLowerCase().replace(/\\/g, '/')
+
+  if (LINUX_SKIP_DIRS.some((dir) => lowerPath.includes(`/${dir}/`))) {
+    return false
+  }
+  if (name.includes('.so') || LINUX_SKIP_EXTENSIONS.includes(extension)) {
+    return false
+  }
+  if (LINUX_SKIP_NAMES.some((skip) => name.includes(skip))) {
+    return false
+  }
+  if (name.endsWith('.sh') || name.endsWith('.appimage')) {
+    return true
+  }
+
+  try {
+    const stats = statSync(filePath)
+    return (stats.mode & 0o111) !== 0 || (!extension && stats.size > 500_000)
+  } catch {
+    return false
+  }
+}
+
+function walkLinuxFiles(
+  dir: string,
+  out: LinuxCandidate[],
+  depth = 0,
+  maxDepth = 5
+) {
+  if (depth > maxDepth) return
+  let entries
+  try {
+    entries = readdirSync(dir, { withFileTypes: true })
+  } catch {
+    return
+  }
+  for (const entry of entries) {
+    const full = join(dir, entry.name)
+    if (entry.isDirectory()) {
+      if (LINUX_SKIP_DIRS.includes(entry.name.toLowerCase())) continue
+      walkLinuxFiles(full, out, depth + 1, maxDepth)
+    } else if (entry.isFile()) {
+      try {
+        const stats = statSync(full)
+        out.push({
+          path: full,
+          size: stats.size,
+          depth,
+          executable: (stats.mode & 0o111) !== 0
+        })
+      } catch {
+        // ignore stale links
+      }
+    }
+  }
+}
+
+function findLinuxExecutable(
+  installPath: string,
+  title?: string
+): string | undefined {
+  const candidates: LinuxCandidate[] = []
+  walkLinuxFiles(installPath, candidates)
+
+  const filtered = candidates.filter((candidate) =>
+    isLikelyLinuxExecutable(candidate.path)
+  )
+  if (!filtered.length) {
+    logError(
+      `findGameExecutable: no launchable file found under ${installPath}`,
+      LogPrefix.HumbleBundle
+    )
+    return undefined
+  }
+
+  const titleTokens = title ? tokensFromTitle(title) : []
+  const scored = filtered.map((candidate) => {
+    const lowerName = basename(candidate.path).toLowerCase()
+    const tokenMatches = titleTokens.filter((token) =>
+      lowerName.includes(token)
+    ).length
+    const launcher =
+      lowerName.endsWith('.sh') || lowerName.endsWith('.appimage')
+    return {
+      ...candidate,
+      score:
+        tokenMatches * 1000 +
+        (launcher ? 300 : 0) +
+        (candidate.executable ? 200 : 0) -
+        candidate.depth * 10 +
+        Math.min(candidate.size / 1_000_000, 50)
+    }
+  })
+
+  scored.sort((a, b) => b.score - a.score)
+  const selected = scored[0].path
+  try {
+    chmodSync(selected, 0o755)
+  } catch {
+    // launchGame chmods again if needed
+  }
+  logInfo(
+    [`Picked ${selected} from ${scored.length} Linux candidate(s)`],
+    LogPrefix.HumbleBundle
+  )
+  return selected
+}
+
 export function findGameExecutable(
   installPath: string,
   title?: string,
@@ -191,6 +368,10 @@ export function findGameExecutable(
       LogPrefix.HumbleBundle
     )
     return undefined
+  }
+
+  if (platform === 'linux') {
+    return findLinuxExecutable(installPath, title)
   }
 
   if (platform === 'osx') {

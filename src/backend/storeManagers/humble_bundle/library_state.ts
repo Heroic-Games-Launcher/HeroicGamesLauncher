@@ -22,9 +22,8 @@ const installedGames = new Map<string, HumbleInstalledInfo>()
 const libraryItems = new Map<string, HumbleLibraryItem>()
 const artworkAttempts = new Set<string>()
 
-function isMacUsable(): boolean {
-  return process.platform === 'darwin' && process.arch !== 'arm64'
-}
+const isMacHost = process.platform === 'darwin'
+const isLinuxHost = process.platform === 'linux'
 
 function platformMatches(
   variant: HumbleDownloadVariant,
@@ -34,7 +33,98 @@ function platformMatches(
   if (platform === 'osx') {
     return value === 'mac' || value === 'osx'
   }
+  if (platform === 'linux') {
+    return value === 'linux'
+  }
   return value === 'windows'
+}
+
+function variantPlatform(
+  variant: HumbleDownloadVariant
+): HumbleInstallPlatform {
+  const value = variant.platform?.toLowerCase()
+  if (value === 'mac' || value === 'osx') return 'osx'
+  if (value === 'linux') return 'linux'
+  return 'windows'
+}
+
+function hasVariant(
+  item: HumbleLibraryItem,
+  platform: HumbleInstallPlatform
+): boolean {
+  return item.downloads.some((variant) => platformMatches(variant, platform))
+}
+
+function defaultPlatform(item: HumbleLibraryItem): HumbleInstallPlatform {
+  if (isMacHost && hasVariant(item, 'osx')) return 'osx'
+  if (isLinuxHost && hasVariant(item, 'linux')) return 'linux'
+  return 'windows'
+}
+
+function isInstallable(item: HumbleLibraryItem): boolean {
+  return (
+    hasVariant(item, 'windows') ||
+    (isMacHost && hasVariant(item, 'osx')) ||
+    (isLinuxHost && hasVariant(item, 'linux'))
+  )
+}
+
+const STRUCT_PRIORITY: Record<HumbleInstallPlatform, string[]> = {
+  windows: ['.zip', '.exe', '.msi'],
+  osx: ['.dmg', '.pkg', '.mpkg', '.zip'],
+  linux: [
+    '.tar.gz',
+    '.tar.xz',
+    '.tar.bz2',
+    '.tar',
+    '.zip',
+    '.sh',
+    '.appimage',
+    '.deb',
+    '.rpm'
+  ]
+}
+
+const KNOWN_EXTENSIONS = [
+  '.tar.gz',
+  '.tar.xz',
+  '.tar.bz2',
+  '.appimage',
+  '.dmg',
+  '.pkg',
+  '.mpkg',
+  '.msi',
+  '.zip',
+  '.exe',
+  '.sh',
+  '.deb',
+  '.rpm',
+  '.tar'
+]
+
+function structExtension(struct: HumbleDownloadFile): string {
+  const name = (struct.url?.web || struct.name || '').toLowerCase()
+  return KNOWN_EXTENSIONS.find((extension) => name.endsWith(extension)) ?? ''
+}
+
+function pickStruct(
+  variant: HumbleDownloadVariant,
+  platform: HumbleInstallPlatform
+): HumbleDownloadFile | undefined {
+  const structs = variant.downloadStruct ?? []
+  const priority = STRUCT_PRIORITY[platform] ?? []
+  let selected: HumbleDownloadFile | undefined
+  let selectedIndex = priority.length
+
+  for (const struct of structs) {
+    const index = priority.indexOf(structExtension(struct))
+    if (index >= 0 && index < selectedIndex) {
+      selected = struct
+      selectedIndex = index
+    }
+  }
+
+  return selected ?? structs[0]
 }
 
 function pickVariant(
@@ -43,29 +133,22 @@ function pickVariant(
 ): { variant: HumbleDownloadVariant; struct: HumbleDownloadFile } | undefined {
   let variant = item.downloads.find((entry) => platformMatches(entry, platform))
 
-  if (!variant && platform !== 'osx') {
-    variant = item.downloads.find((entry) =>
-      platformMatches(entry, isMacUsable() ? 'osx' : 'windows')
-    )
+  if (!variant) {
+    const fallback = defaultPlatform(item)
+    if (fallback !== platform) {
+      variant = item.downloads.find((entry) => platformMatches(entry, fallback))
+    }
   }
 
-  const struct = variant?.downloadStruct?.[0]
-  if (!variant || !struct) {
+  if (!variant) {
+    return undefined
+  }
+
+  const struct = pickStruct(variant, variantPlatform(variant))
+  if (!struct) {
     return undefined
   }
   return { variant, struct }
-}
-
-function hasMacVariant(item: HumbleLibraryItem): boolean {
-  return item.downloads.some((variant) => platformMatches(variant, 'osx'))
-}
-
-function hasWindowsVariant(item: HumbleLibraryItem): boolean {
-  return item.downloads.some((variant) => platformMatches(variant, 'windows'))
-}
-
-function isInstallable(item: HumbleLibraryItem): boolean {
-  return hasWindowsVariant(item) || (isMacUsable() && hasMacVariant(item))
 }
 
 function buildGameInfo(appName: string): GameInfo | undefined {
@@ -77,7 +160,7 @@ function buildGameInfo(appName: string): GameInfo | undefined {
   const installed = installedGames.get(appName)
   const preferred = pickVariant(
     item,
-    installed?.platform ?? (isMacUsable() ? 'osx' : 'windows')
+    installed?.platform ?? defaultPlatform(item)
   )
   if (!preferred) {
     return undefined
@@ -106,8 +189,8 @@ function buildGameInfo(appName: string): GameInfo | undefined {
         }
       : { is_dlc: false },
     is_installed: Boolean(installed),
-    is_mac_native: isMacUsable() && hasMacVariant(item),
-    is_linux_native: false,
+    is_mac_native: isMacHost && hasVariant(item, 'osx'),
+    is_linux_native: isLinuxHost && hasVariant(item, 'linux'),
     save_folder: '',
     canRunOffline: true,
     title: item.title,

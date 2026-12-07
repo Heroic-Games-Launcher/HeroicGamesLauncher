@@ -1,4 +1,10 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'graceful-fs'
+import {
+  chmodSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync
+} from 'graceful-fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
@@ -91,5 +97,30 @@ describe('humble executable detection', () => {
 
   test('findGameExecutable returns undefined for a missing path', () => {
     expect(findGameExecutable('/does/not/exist')).toBeUndefined()
+  })
+
+  test('findGameExecutable picks a native Linux launcher', () => {
+    const root = makeRoot([
+      'Game/Game',
+      'Game/Game.sh',
+      'Game/lib/libfoo.so',
+      'Game/readme.txt'
+    ])
+    chmodSync(join(root, 'Game/Game'), 0o755)
+    chmodSync(join(root, 'Game/Game.sh'), 0o755)
+
+    expect(findGameExecutable(join(root, 'Game'), 'Game', 'linux')).toBe(
+      join(root, 'Game/Game.sh')
+    )
+  })
+
+  test('findGameExecutable skips uninstallers on Linux', () => {
+    const root = makeRoot(['Game/uninstall.sh', 'Game/game.sh'])
+    chmodSync(join(root, 'Game/uninstall.sh'), 0o755)
+    chmodSync(join(root, 'Game/game.sh'), 0o755)
+
+    expect(findGameExecutable(join(root, 'Game'), 'Game', 'linux')).toBe(
+      join(root, 'Game/game.sh')
+    )
   })
 })
