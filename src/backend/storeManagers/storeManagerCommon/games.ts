@@ -29,7 +29,7 @@ import {
 } from '../../utils/aborthandler/aborthandler'
 import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate } from 'backend/utils'
-import { isLinux, isMac } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'

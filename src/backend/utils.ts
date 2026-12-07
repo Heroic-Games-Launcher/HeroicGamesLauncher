@@ -48,8 +48,8 @@ import {
   libraryStore as GOGlibraryStore
 } from './storeManagers/gog/electronStores'
 import {
-  libraryStore as humbleBundleLibraryStore,
-  ordersCache as humbleBundleOrdersCache
+  itemsCache as humbleBundleItemsCache,
+  libraryStore as humbleBundleLibraryStore
 } from './storeManagers/humble_bundle/electronStores'
 import gogPresence from './storeManagers/gog/presence'
 import {
@@ -425,7 +425,7 @@ function clearCache(
 
   if (library == 'humble-bundle' || !library) {
     humbleBundleLibraryStore.clear()
-    humbleBundleOrdersCache.clear()
+    humbleBundleItemsCache.clear()
   }
 
   if (!fromVersionChange) {

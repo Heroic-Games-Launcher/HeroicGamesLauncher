@@ -16,7 +16,6 @@ import { basename, dirname, join } from 'path'
 import { isMac, isWindows } from 'backend/constants/environment'
 import {
   calculateEta,
-  getFileSize,
   killPattern,
   moveOnUnix,
   moveOnWindows,
@@ -44,15 +43,17 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { launchGame } from '../storeManagerCommon/games'
 import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
 import { findGameExecutable } from './executable'
+import { fetchSignedUrls } from './api'
 import {
   changeInstallPath,
-  getCachedSubproduct,
   getDownloadForApp,
   getGameInfo as getGameInfoFromState,
   getInstalled,
-  logMissingSubproduct,
+  getLibraryItem,
+  logMissingItem,
   persistInstalled,
   removeInstalled,
+  toHumblePlatform,
   updateLibraryEntry
 } from './library_state'
 
@@ -79,17 +80,19 @@ function getGameInfo(appName: string): GameInfo {
   return info
 }
 
-function toHumblePlatform(platform?: string): HumbleInstallPlatform {
-  switch (`${platform ?? ''}`.toLowerCase()) {
-    case 'mac':
-    case 'osx':
-    case 'darwin':
-      return 'osx'
-    case 'linux':
-      return 'linux'
-    default:
-      return 'windows'
+async function resolveSignedUrl(
+  itemId: string,
+  downloadKey: string,
+  relativeUrl: string
+): Promise<string | undefined> {
+  const signedUrls = await fetchSignedUrls(itemId)
+  for (const product of Object.values(signedUrls)) {
+    const url = product?.[downloadKey]?.[relativeUrl]
+    if (url) {
+      return url
+    }
   }
+  return undefined
 }
 
 async function runDownloadAndInstall(
@@ -99,10 +102,10 @@ async function runDownloadAndInstall(
   action: 'installing' | 'updating',
   platform: HumbleInstallPlatform
 ): Promise<InstallResult> {
-  const entry = getCachedSubproduct(appName)
-  if (!entry) {
-    logMissingSubproduct(appName)
-    return { status: 'error', error: 'Humble subproduct not found in library' }
+  const item = getLibraryItem(appName)
+  if (!item) {
+    logMissingItem(appName)
+    return { status: 'error', error: 'Humble item not found in library' }
   }
 
   const download = getDownloadForApp(appName, platform)
@@ -124,8 +127,17 @@ async function runDownloadAndInstall(
       folder: installPath
     })
 
+    const signedUrl = await resolveSignedUrl(
+      item.id,
+      download.variant.key,
+      download.struct.url.web
+    )
+    if (!signedUrl) {
+      throw new Error('Humble did not return a signed download URL')
+    }
+
     const archive = await downloadToFile({
-      url: download.struct.url.web,
+      url: signedUrl,
       basePath,
       appName,
       expectedMd5: download.struct.md5,
@@ -141,7 +153,7 @@ async function runDownloadAndInstall(
           runner: 'humble-bundle',
           status: action,
           progress: {
-            bytes: getFileSize(bytesDownloaded),
+            bytes: Number((bytesDownloaded / (1024 * 1024)).toFixed(2)),
             percent: Number(percent.toFixed(1)),
             eta:
               calculateEta(bytesDownloaded, speedBytesPerSecond, totalBytes) ??
@@ -162,16 +174,12 @@ async function runDownloadAndInstall(
       appName,
       archivePath: archive,
       installPath,
-      title: entry.subproduct.human_name,
+      title: item.title,
       gameSettings,
       platform
     })
 
-    const executable = findGameExecutable(
-      installPath,
-      entry.subproduct.human_name,
-      platform
-    )
+    const executable = findGameExecutable(installPath, item.title, platform)
     if (!executable) {
       logWarning(
         `Could not auto-detect a launcher for ${appName}; the user may need to set the target executable`,
@@ -181,13 +189,13 @@ async function runDownloadAndInstall(
 
     persistInstalled({
       app_name: appName,
-      machine_name: entry.subproduct.machine_name,
+      item_id: item.id,
       install_path: installPath,
       platform,
       executable,
       md5: download.struct.md5 ?? '',
       version: download.struct.md5?.slice(0, 8) ?? '',
-      install_size: download.struct.file_size ?? 0
+      install_size: download.struct.fileSize ?? 0
     })
     updateLibraryEntry(appName)
     sendFrontendMessage('refreshLibrary')
@@ -252,32 +260,28 @@ export default class HumbleBundleGame implements Game {
     path: string,
     platform: InstallPlatform
   ): Promise<ExecResult> {
-    const entry = getCachedSubproduct(this.appName)
-    if (!entry) {
-      logMissingSubproduct(this.appName)
-      return { stdout: '', stderr: 'Humble subproduct not found' }
+    const item = getLibraryItem(this.appName)
+    if (!item) {
+      logMissingItem(this.appName)
+      return { stdout: '', stderr: 'Humble item not found' }
     }
     if (!existsSync(path)) {
       return { stdout: '', stderr: `Import path does not exist: ${path}` }
     }
 
     const humblePlatform = toHumblePlatform(platform)
-    const executable = findGameExecutable(
-      path,
-      entry.subproduct.human_name,
-      humblePlatform
-    )
+    const executable = findGameExecutable(path, item.title, humblePlatform)
     const download = getDownloadForApp(this.appName, humblePlatform)
 
     persistInstalled({
       app_name: this.appName,
-      machine_name: entry.subproduct.machine_name,
+      item_id: item.id,
       install_path: path,
       platform: humblePlatform,
       executable,
       md5: download?.struct.md5 ?? '',
       version: download?.struct.md5?.slice(0, 8) ?? '',
-      install_size: download?.struct.file_size ?? 0
+      install_size: download?.struct.fileSize ?? 0
     })
     updateLibraryEntry(this.appName)
     sendFrontendMessage('refreshLibrary')

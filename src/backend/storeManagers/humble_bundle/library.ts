@@ -15,7 +15,7 @@ import {
   getInstallInfo,
   listUpdateableGames,
   loadState,
-  refreshOrders,
+  refreshLibrary,
   removeInstalled,
   updateLibraryEntry
 } from './library_state'
@@ -45,7 +45,7 @@ export default class HumbleBundleLibraryManager implements LibraryManager {
     }
 
     try {
-      await refreshOrders()
+      await refreshLibrary()
     } catch (error) {
       logError(
         ['Failed to refresh Humble library:', error],

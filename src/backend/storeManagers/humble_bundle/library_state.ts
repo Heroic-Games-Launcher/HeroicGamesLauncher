@@ -1,163 +1,98 @@
 import { InstallInfo, GameInfo, InstallPlatform } from 'common/types'
 import {
+  HumbleDownloadFile,
+  HumbleDownloadVariant,
   HumbleInstalledInfo,
-  HumbleInstallPlatform
+  HumbleInstallPlatform,
+  HumbleLibraryItem
 } from 'common/types/humble_bundle'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
 import { getFileSize } from 'backend/utils'
-import { fetchOrderMap } from './api'
-import { Download, DownloadFile, Order, Subproduct } from './constants'
+import { fetchItemDownloads, fetchLibraryItems } from './api'
 import {
   gridImageCache,
   installedStore,
-  libraryStore,
-  ordersCache
+  itemsCache,
+  libraryStore
 } from './electronStores'
 
 const library = new Map<string, GameInfo>()
 const installedGames = new Map<string, HumbleInstalledInfo>()
-const cachedSubproducts = new Map<
-  string,
-  { order: Order; subproduct: Subproduct }
->()
+const libraryItems = new Map<string, HumbleLibraryItem>()
 const artworkAttempts = new Set<string>()
 
 function isMacUsable(): boolean {
   return process.platform === 'darwin' && process.arch !== 'arm64'
 }
 
-function hasWindowsDownload(subproduct: Subproduct): boolean {
-  return Boolean(
-    subproduct.downloads?.some(
-      (download) =>
-        download.platform === 'windows' && download.download_struct?.length > 0
-    )
-  )
-}
-
-function hasMacDownload(subproduct: Subproduct): boolean {
-  return Boolean(
-    subproduct.downloads?.some(
-      (download) =>
-        (download.platform === 'mac' || download.platform === 'osx') &&
-        download.download_struct?.length > 0
-    )
-  )
-}
-
-function isInstallable(subproduct: Subproduct): boolean {
-  return (
-    hasWindowsDownload(subproduct) ||
-    (isMacUsable() && hasMacDownload(subproduct))
-  )
-}
-
-function toHumblePlatform(
-  platform?: InstallPlatform | HumbleInstallPlatform
-): HumbleInstallPlatform {
-  switch (`${platform ?? ''}`.toLowerCase()) {
-    case 'mac':
-    case 'osx':
-    case 'darwin':
-      return 'osx'
-    case 'linux':
-      return 'linux'
-    default:
-      return 'windows'
+function platformMatches(
+  variant: HumbleDownloadVariant,
+  platform: HumbleInstallPlatform
+): boolean {
+  const value = variant.platform?.toLowerCase()
+  if (platform === 'osx') {
+    return value === 'mac' || value === 'osx'
   }
+  return value === 'windows'
 }
 
-function pickDownload(
-  subproduct: Subproduct,
+function pickVariant(
+  item: HumbleLibraryItem,
   platform: HumbleInstallPlatform = 'windows'
-):
-  | {
-      download: Download
-      struct: DownloadFile
-      platform: HumbleInstallPlatform
-    }
-  | undefined {
-  const matcher =
-    platform === 'osx'
-      ? (download: Download) =>
-          (download.platform === 'mac' || download.platform === 'osx') &&
-          download.download_struct?.length > 0
-      : (download: Download) =>
-          download.platform === 'windows' &&
-          download.download_struct?.length > 0
+): { variant: HumbleDownloadVariant; struct: HumbleDownloadFile } | undefined {
+  let variant = item.downloads.find((entry) => platformMatches(entry, platform))
 
-  let download = subproduct.downloads?.find(matcher)
-  let resolvedPlatform = platform
-
-  if (!download && platform === 'osx' && isMacUsable()) {
-    download = subproduct.downloads?.find(
-      (entry) =>
-        entry.platform === 'windows' && entry.download_struct?.length > 0
+  if (!variant && platform !== 'osx') {
+    variant = item.downloads.find((entry) =>
+      platformMatches(entry, isMacUsable() ? 'osx' : 'windows')
     )
-    resolvedPlatform = 'windows'
   }
 
-  if (!download && platform !== 'osx' && isMacUsable()) {
-    download = subproduct.downloads?.find(
-      (entry) =>
-        (entry.platform === 'mac' || entry.platform === 'osx') &&
-        entry.download_struct?.length > 0
-    )
-    resolvedPlatform = 'osx'
-  }
-
-  const struct = download?.download_struct?.find((entry) => entry.url?.web)
-  if (!download || !struct) {
+  const struct = variant?.downloadStruct?.[0]
+  if (!variant || !struct) {
     return undefined
   }
-
-  return { download, struct, platform: resolvedPlatform }
+  return { variant, struct }
 }
 
-function cacheOrders(orders: Order[]) {
-  cachedSubproducts.clear()
-  for (const order of orders) {
-    for (const subproduct of order.subproducts ?? []) {
-      if (!isInstallable(subproduct)) {
-        continue
-      }
-      if (cachedSubproducts.has(subproduct.machine_name)) {
-        continue
-      }
-      cachedSubproducts.set(subproduct.machine_name, { order, subproduct })
-    }
-  }
+function hasMacVariant(item: HumbleLibraryItem): boolean {
+  return item.downloads.some((variant) => platformMatches(variant, 'osx'))
+}
+
+function hasWindowsVariant(item: HumbleLibraryItem): boolean {
+  return item.downloads.some((variant) => platformMatches(variant, 'windows'))
+}
+
+function isInstallable(item: HumbleLibraryItem): boolean {
+  return hasWindowsVariant(item) || (isMacUsable() && hasMacVariant(item))
 }
 
 function buildGameInfo(appName: string): GameInfo | undefined {
-  const entry = cachedSubproducts.get(appName)
-  if (!entry) {
+  const item = libraryItems.get(appName)
+  if (!item) {
     return undefined
   }
 
-  const { order, subproduct } = entry
   const installed = installedGames.get(appName)
-  const preferred = pickDownload(
-    subproduct,
+  const preferred = pickVariant(
+    item,
     installed?.platform ?? (isMacUsable() ? 'osx' : 'windows')
   )
   if (!preferred) {
     return undefined
   }
 
-  const artwork = gridImageCache.get(appName) ?? subproduct.icon ?? ''
-  const description =
-    subproduct.display_item?.['description-text'] || subproduct.human_name
+  const description = item.subTitle || item.title
+  const artwork = gridImageCache.get(appName) ?? ''
 
   return {
     runner: 'humble-bundle',
-    app_name: subproduct.machine_name,
+    app_name: item.contentId,
     art_cover: artwork,
     art_square: artwork,
     art_background: artwork,
-    art_logo: subproduct.icon ?? undefined,
-    folder_name: subproduct.machine_name,
+    folder_name: item.contentId,
     install: installed
       ? {
           platform: installed.platform,
@@ -171,11 +106,11 @@ function buildGameInfo(appName: string): GameInfo | undefined {
         }
       : { is_dlc: false },
     is_installed: Boolean(installed),
-    is_mac_native: isMacUsable() && hasMacDownload(subproduct),
+    is_mac_native: isMacUsable() && hasMacVariant(item),
     is_linux_native: false,
     save_folder: '',
     canRunOffline: true,
-    title: subproduct.human_name,
+    title: item.title,
     description,
     extra: {
       about: {
@@ -183,8 +118,7 @@ function buildGameInfo(appName: string): GameInfo | undefined {
         shortDescription: description
       },
       reqs: [],
-      genres: [],
-      releaseDate: order.created
+      genres: []
     }
   }
 }
@@ -195,7 +129,7 @@ function persistLibrary() {
 
 function rebuildLibrary() {
   library.clear()
-  for (const appName of cachedSubproducts.keys()) {
+  for (const appName of libraryItems.keys()) {
     const info = buildGameInfo(appName)
     if (info) {
       library.set(appName, info)
@@ -204,31 +138,69 @@ function rebuildLibrary() {
   persistLibrary()
 }
 
+function loadItems(items: HumbleLibraryItem[]) {
+  libraryItems.clear()
+  for (const item of items) {
+    if (isInstallable(item)) {
+      libraryItems.set(item.contentId, item)
+    }
+  }
+  rebuildLibrary()
+}
+
 export function loadState() {
   installedGames.clear()
   for (const item of installedStore.get('installed', [])) {
     installedGames.set(item.app_name, item)
   }
 
-  const orders = ordersCache.get('orders')
-  if (orders) {
-    cacheOrders(Object.values(orders))
+  const cached = itemsCache.get('items')
+  if (cached) {
+    loadItems(cached)
   }
 
-  rebuildLibrary()
   logInfo(
     ['Loaded', `${library.size}`, 'Humble games from cache'],
     LogPrefix.HumbleBundle
   )
 }
 
-export async function refreshOrders(): Promise<void> {
-  const orders = await fetchOrderMap()
-  ordersCache.set('orders', orders)
-  cacheOrders(Object.values(orders))
-  rebuildLibrary()
+export async function refreshLibrary(): Promise<void> {
+  const items = await fetchLibraryItems()
   logInfo(
-    ['Loaded', `${library.size}`, 'Humble DRM-free games'],
+    ['Found', `${items.length}`, 'Humble DRM-free items'],
+    LogPrefix.HumbleBundle
+  )
+
+  const concurrency = 4
+  const detailed: HumbleLibraryItem[] = []
+  for (let index = 0; index < items.length; index += concurrency) {
+    const batch = items.slice(index, index + concurrency)
+    const results = await Promise.all(
+      batch.map(async (item) => {
+        try {
+          const downloads = await fetchItemDownloads(item.id)
+          return downloads.length ? { ...item, downloads } : undefined
+        } catch (error) {
+          logWarning(
+            [`Could not load Humble downloads for ${item.title}:`, error],
+            LogPrefix.HumbleBundle
+          )
+          return undefined
+        }
+      })
+    )
+    for (const item of results) {
+      if (item) {
+        detailed.push(item)
+      }
+    }
+  }
+
+  itemsCache.set('items', detailed)
+  loadItems(detailed)
+  logInfo(
+    ['Loaded', `${library.size}`, 'installable Humble games'],
     LogPrefix.HumbleBundle
   )
   void enrichArtwork()
@@ -238,8 +210,8 @@ export function getGameInfo(appName: string): GameInfo | undefined {
   return library.get(appName) ?? buildGameInfo(appName)
 }
 
-export function getCachedSubproduct(appName: string) {
-  return cachedSubproducts.get(appName)
+export function getLibraryItem(appName: string): HumbleLibraryItem | undefined {
+  return libraryItems.get(appName)
 }
 
 export function getInstalled(appName: string): HumbleInstalledInfo | undefined {
@@ -281,11 +253,11 @@ export function changeInstallPath(appName: string, newPath: string) {
 export function listUpdateableGames(): string[] {
   const updates: string[] = []
   for (const [appName, installed] of installedGames.entries()) {
-    const entry = cachedSubproducts.get(appName)
-    if (!entry) {
+    const item = libraryItems.get(appName)
+    if (!item) {
       continue
     }
-    const preferred = pickDownload(entry.subproduct, installed.platform)
+    const preferred = pickVariant(item, installed.platform)
     if (preferred?.struct.md5 && preferred.struct.md5 !== installed.md5) {
       updates.push(appName)
     }
@@ -297,18 +269,18 @@ export function getInstallInfo(
   appName: string,
   installPlatform?: InstallPlatform | HumbleInstallPlatform
 ): InstallInfo | undefined {
-  const entry = cachedSubproducts.get(appName)
-  if (!entry) {
+  const item = libraryItems.get(appName)
+  if (!item) {
     return undefined
   }
 
   const platform = toHumblePlatform(installPlatform)
-  const preferred = pickDownload(entry.subproduct, platform)
+  const preferred = pickVariant(item, platform)
   if (!preferred) {
     return undefined
   }
 
-  const downloadSize = preferred.struct.file_size || 0
+  const downloadSize = preferred.struct.fileSize || 0
 
   return {
     manifest: {
@@ -327,7 +299,7 @@ export function getInstallInfo(
       path: '',
       owned_dlc: [],
       platform_versions: { Windows: '' },
-      title: entry.subproduct.human_name
+      title: item.title
     }
   }
 }
@@ -336,11 +308,34 @@ export function getDownloadForApp(
   appName: string,
   platform: HumbleInstallPlatform
 ) {
-  const entry = cachedSubproducts.get(appName)
-  if (!entry) {
+  const item = libraryItems.get(appName)
+  if (!item) {
     return undefined
   }
-  return pickDownload(entry.subproduct, platform)
+  const preferred = pickVariant(item, platform)
+  if (!preferred) {
+    return undefined
+  }
+  return { item, ...preferred }
+}
+
+export function toHumblePlatform(
+  platform?: InstallPlatform | HumbleInstallPlatform
+): HumbleInstallPlatform {
+  switch (`${platform ?? ''}`.toLowerCase()) {
+    case 'mac':
+    case 'osx':
+    case 'darwin':
+      return 'osx'
+    case 'linux':
+      return 'linux'
+    default:
+      return 'windows'
+  }
+}
+
+export function logMissingItem(appName: string) {
+  logError(['Could not find Humble item', appName], LogPrefix.HumbleBundle)
 }
 
 async function searchImage(title: string): Promise<string | undefined> {
@@ -362,10 +357,10 @@ async function searchImage(title: string): Promise<string | undefined> {
 }
 
 async function enrichArtwork() {
-  const pending = Array.from(cachedSubproducts.values()).filter(
-    ({ subproduct }) =>
-      !gridImageCache.get(subproduct.machine_name) &&
-      !artworkAttempts.has(subproduct.machine_name)
+  const pending = Array.from(libraryItems.values()).filter(
+    (item) =>
+      !gridImageCache.get(item.contentId) &&
+      !artworkAttempts.has(item.contentId)
   )
 
   if (!pending.length) {
@@ -376,11 +371,11 @@ async function enrichArtwork() {
   for (let index = 0; index < pending.length; index += concurrency) {
     const batch = pending.slice(index, index + concurrency)
     await Promise.all(
-      batch.map(async ({ subproduct }) => {
-        artworkAttempts.add(subproduct.machine_name)
-        const image = await searchImage(subproduct.human_name)
+      batch.map(async (item) => {
+        artworkAttempts.add(item.contentId)
+        const image = await searchImage(item.title)
         if (image) {
-          gridImageCache.set(subproduct.machine_name, image)
+          gridImageCache.set(item.contentId, image)
         }
       })
     )
@@ -388,11 +383,4 @@ async function enrichArtwork() {
 
   rebuildLibrary()
   sendFrontendMessage('refreshLibrary')
-}
-
-export function logMissingSubproduct(appName: string) {
-  logError(
-    ['Could not find Humble subproduct', appName],
-    LogPrefix.HumbleBundle
-  )
 }
