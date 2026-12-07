@@ -1,0 +1,95 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'graceful-fs'
+import { tmpdir } from 'os'
+import { join } from 'path'
+
+jest.mock('backend/logger', () => ({
+  LogPrefix: { HumbleBundle: 'HumbleBundle' },
+  logError: jest.fn(),
+  logInfo: jest.fn(),
+  logWarning: jest.fn()
+}))
+
+import {
+  dirNameMatchesTitle,
+  findGameExecutable,
+  isLikelyGameExe,
+  normalizeForMatch,
+  pickGameInstallDir
+} from '../executable'
+
+function createGameDirs(files: string[]): string {
+  const root = mkdtempSync(join(tmpdir(), 'heroic-humble-test-'))
+  for (const file of files) {
+    const full = join(root, file)
+    mkdirSync(join(full, '..'), { recursive: true })
+    writeFileSync(full, '')
+  }
+  return root
+}
+
+describe('humble executable detection', () => {
+  const roots: string[] = []
+
+  afterAll(() => {
+    for (const root of roots) {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  function makeRoot(files: string[]) {
+    const root = createGameDirs(files)
+    roots.push(root)
+    return root
+  }
+
+  test('normalizeForMatch drops punctuation and parentheticals', () => {
+    expect(normalizeForMatch('Hades II (Early Access)')).toBe('hades ii')
+    expect(normalizeForMatch('  BATMAN: Arkham  ')).toBe('batman arkham')
+  })
+
+  test('dirNameMatchesTitle matches normalized names and tokens', () => {
+    expect(dirNameMatchesTitle('Hades II', 'Hades II (Early Access)')).toBe(
+      true
+    )
+    expect(dirNameMatchesTitle('Portal 2', 'Hades II')).toBe(false)
+    expect(dirNameMatchesTitle('A', 'Unknown Game')).toBe(false)
+  })
+
+  test('isLikelyGameExe filters installers and redistributables', () => {
+    expect(isLikelyGameExe('/games/Hades/Hades2.exe')).toBe(true)
+    expect(isLikelyGameExe('/games/Hades/unins000.exe')).toBe(false)
+    expect(isLikelyGameExe('/games/Hades/setup.exe')).toBe(false)
+    expect(isLikelyGameExe('/games/Hades/_CommonRedist/dxsetup.exe')).toBe(
+      false
+    )
+  })
+
+  test('pickGameInstallDir picks the title match and ignores system dirs', () => {
+    const root = makeRoot(['Common Files/shared.dll', 'Hades II/Hades2.exe'])
+    const before = new Set<string>()
+    const after = new Set([join(root, 'Common Files'), join(root, 'Hades II')])
+
+    expect(pickGameInstallDir(before, after, 'Hades II')).toBe(
+      join(root, 'Hades II')
+    )
+  })
+
+  test('pickGameInstallDir refuses to guess when ambiguous', () => {
+    const root = makeRoot(['A/file.txt', 'B/file.txt'])
+    const after = new Set([join(root, 'A'), join(root, 'B')])
+    expect(pickGameInstallDir(new Set(), after, 'Unknown Game')).toBeUndefined()
+  })
+
+  test('findGameExecutable prefers a game exe over uninstallers', () => {
+    const root = makeRoot([
+      'Hades2.exe',
+      'unins000.exe',
+      '_CommonRedist/dxsetup.exe'
+    ])
+    expect(findGameExecutable(root, 'Hades II')).toBe(join(root, 'Hades2.exe'))
+  })
+
+  test('findGameExecutable returns undefined for a missing path', () => {
+    expect(findGameExecutable('/does/not/exist')).toBeUndefined()
+  })
+})
