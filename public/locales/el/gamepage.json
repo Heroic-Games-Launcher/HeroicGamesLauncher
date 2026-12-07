@@ -11,7 +11,19 @@
             "message": "Αυτό μπορεί να πάρει πολύ ώρα, είστε σίγουροι;",
             "path": "Επιλέξτε που θέλετε να μετακινήσετε",
             "title": "Μετακίνηση Εγκατάστασης Παιχνιδιού",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "ΟΧΙ",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Επιλογή εικόνας"
         },
         "sideload": {
-            "exe": "Επιλογή Εκτελέσιμου"
+            "exe": "Επιλογή Εκτελέσιμου",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Συνέχιση εγκατάστασης",
             "message": "Θέλετε να ΔΙΑΤΗΡΗΣΕΤΕ τα ληφθέντα αρχεία;",
             "title": "Διακοπή εγκατάστασης",
             "removeFromQueue": "Remove from Queue",
-            "titleQueued": "Remove from Queue"
+            "titleQueued": "Remove from Queue",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Αφαίρεση prefix: {{prefix}}{{newLine}}Σημείωση: Αυτή η ενέργεια δεν μπορεί να αναιρεθεί και θα αφαιρέσει επίσης τα αρχεία αποθήκευσης που δεν έχουν αντίγραφα ασφαλείας.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Το πρόθεμα Wine για αυτό το παιχνίδι είναι το προεπιλεγμένο πρόθεμα. Εάν θέλετε πραγματικά να το διαγράψετε, πρέπει να το κάνετε χειροκίνητα.",
             "dlc": "Θέλετε να απεγκαταστήσετε το \"{{title}} \" (DLC);",
             "cannotUninstallEpic": "Το Epic games δεν μπορεί να απεγκατασταθεί ενώ εγκαθίσταται ένα άλλο παιχνίδι Epic.",
-            "gameIsRunning": "Το {{title}} τρέχει. Κλείστε το παιχνίδι για να το απεγκαταστήσετε."
+            "gameIsRunning": "Το {{title}} τρέχει. Κλείστε το παιχνίδι για να το απεγκαταστήσετε.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Το παιχνίδι έχει μια ενημέρωση, εφαρμογή ενημερώσεως τώρα;",
@@ -68,7 +85,8 @@
             "message": "Το παιχνίδι αυτό μπορεί να μήν δουλέψει σωστά εκτός σύνδεσης. Θέλετε να παίξετε ούτως ή άλλως;",
             "playAnyway": "Παίξτε ούτως ή άλλως",
             "title": "Προειδοποίηση εκτός σύνδεσης"
-        }
+        },
+        "cancel": "Ακύρωση"
     },
     "button": {
         "add_to_favourites": "Προσθήκη στα Αγαπημένα",
@@ -159,7 +177,15 @@
         "detailsSection": "Λεπτομέριες",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Εγκατάσταση"
+        "installation": "Εγκατάσταση",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Μετακίνηση",
@@ -229,8 +255,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLCs",
-            "installation": "Εγκατάσταση"
-        }
+            "installation": "Εγκατάσταση",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -296,7 +329,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Επικολλήστε μια διεύθυνση URL μιας εικόνας ή επιλέξτε μία από τον υπολογιστή σας",
@@ -329,6 +368,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Εγκατάσταση",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "closing": {
+                "cancel": "",
+                "title": "",
+                "message": "",
+                "continue": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Ακύρωση"
+            },
+            "downloading": "",
+            "cancel": "Ακύρωση",
+            "installed": "Εγκατάσταση",
+            "add": "Προσθήκη"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Προχωρημένες"
         }
     },
     "specs": {
@@ -366,7 +507,11 @@
         "winetricks": "Εφαρμογή των διορθώσεων του Winetricks",
         "redist": "Εγκατάσταση Αναδιανεμητών ({{redist}})",
         "importing": "Εισαγωγή",
-        "unavailable": "Δεν υπάρχει διαθέσιμο DLC"
+        "unavailable": "Δεν υπάρχει διαθέσιμο DLC",
+        "moving-preparing": "",
+        "moving-short": "",
+        "delisted": "",
+        "removed": ""
     },
     "submenu": {
         "addShortcut": "Προσθήκη συντόμευσης",
@@ -403,7 +548,12 @@
             "enable": "Ενεργοποίηση mods"
         },
         "versionCollapsable": "Έκδοση Παιχνιδιού",
-        "dlcsCollapsible": "DLC"
+        "dlcsCollapsible": "DLC",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "queue": {
         "label": {
@@ -442,6 +592,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -459,6 +629,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Ακύρωση"
+        "cancel": "Ακύρωση",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Εγκατεστημένα Παιχνίδια",
+        "cancel": "Ακύρωση",
+        "title": "Εγκατεστημένα Παιχνίδια"
     }
 }

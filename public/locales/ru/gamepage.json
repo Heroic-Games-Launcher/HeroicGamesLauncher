@@ -11,7 +11,19 @@
             "message": "Это может занять много времени. Вы уверены?",
             "path": "Выбрать куда переместить",
             "title": "Переместить установленную игру",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": "Игра уже установлена"
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "Закрыть Steam, если он запущен. Он запустится снова, только если был запущен.",
+            "steam-no-destination": ""
         },
         "no": "НЕТ",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Выбрать изображение"
         },
         "sideload": {
-            "exe": "Выбрать исполняемый файл"
+            "exe": "Выбрать исполняемый файл",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Продолжить установку",
             "message": "Оставить установленные файлы?",
             "title": "Прекращение установки",
             "removeFromQueue": "Удалить из очереди",
-            "titleQueued": "Удалить из очереди"
+            "titleQueued": "Удалить из очереди",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Удалить префикс: {{prefix}}{{newLine}} Примечание: Это действие нельзя отменить, и оно также приведет к удалению файлов сохранений.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Префикс Wine для этой игры является префиксом по умолчанию. Если вы действительно хотите удалить его, вам придется сделать это вручную.",
             "dlc": "Удалить DLC «{{title}}»?",
             "cannotUninstallEpic": "Epic games нельзя удалить, пока устанавливается другая игра из Epic.",
-            "gameIsRunning": "{{title}} ещё работает. Закройте игру перед удалением."
+            "gameIsRunning": "{{title}} ещё работает. Закройте игру перед удалением.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Для игры вышло обновление. Обновить сейчас?",
@@ -69,7 +86,8 @@
             "message": "Эта игра может работать некорректно в автономном режиме. Вы точно хотите играть?",
             "playAnyway": "Все равно играть",
             "title": "Предупреждение об отсутствии подключения"
-        }
+        },
+        "cancel": "Отмена"
     },
     "button": {
         "add_to_favourites": "Добавить в избранное",
@@ -88,7 +106,7 @@
         "remove_from_favourites": "Удалить из избранного",
         "remove_from_recent": "Удалить из недавних",
         "run-exe-first": "Сначала запустить установщик",
-        "running-setup": "Запуск установки",
+        "running-setup": "Запуск установки...",
         "sideload": {
             "edit": "Редактировать приложение/игру"
         },
@@ -99,12 +117,12 @@
         "changelog": "Показать список изменений",
         "browse_files": "Просмотр файлов",
         "browse_wine_prefix": "Просмотр префикса Wine",
-        "play": "ИГРАТЬ",
+        "play": "Играть",
         "edit-game": "Редактировать игру",
         "favourite": "Добавить в избранное",
         "unfavourite": "Удалить из избранного",
-        "backToLibrary": "",
-        "steamStore": "",
+        "backToLibrary": "Вернуться в библиотеку",
+        "steamStore": "Открыть страницу Steam",
         "back": "Назад",
         "next": "Следующий",
         "skip-installer": {
@@ -113,7 +131,7 @@
         },
         "run-installer": {
             "subtitle": "",
-            "title": ""
+            "title": "Запустить установщик"
         },
         "skip-waiting": ""
     },
@@ -155,12 +173,20 @@
         "details": "Детали игры",
         "tabs": "",
         "overview": "",
-        "hoursPlayedShort": "",
+        "hoursPlayedShort": "{{hours}} часов",
         "about": "О программе",
         "detailsSection": "Подробности",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Информация",
-        "installation": "Прекращение установки"
+        "installation": "Прекращение установки",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "Показать больше",
+        "showLess": "",
+        "openStorePage": "Открыть страницу игры",
+        "screenshotAlt": "",
+        "screenshots": "Снимки экрана",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Перемещение",
@@ -198,7 +224,7 @@
             "unknown": "",
             "playable": ""
         },
-        "developer": "",
+        "developer": "Разработчик",
         "dlcs": "DLC",
         "dlc": {
             "enabled": "",
@@ -233,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC",
             "installation": "Прекращение установки",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -242,7 +274,7 @@
             "not-installable-game": "Игра НЕ УСТАНАВЛИВАЕТСЯ"
         },
         "playing": {
-            "start": "Начать игру",
+            "start": "Играть",
             "stop": "Игра запущена (Остановить)",
             "start_with_logs": "Играть сейчас (с логами)",
             "start_with_logs_hint": ""
@@ -323,7 +355,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Вставьте сюда URL-адрес изображения или выберите его с вашего компьютера",
@@ -354,8 +392,110 @@
             "images-desc": ""
         },
         "install": {
-            "installing": "",
+            "installing": "Установка {{title}}…",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "Установка",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Прекращение установки",
+                "options": "Настройки"
+            },
+            "error": {
+                "description": "",
+                "title": "Что то пошло не так"
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "{{title}} уже установлено",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "Electronic Arts лаунчер для игр EA.",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "Проверить снова",
+            "macos-requires-crossover": "",
+            "title": "Добавить игру или приложение",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "Веб-приложение",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "Ubisoft лаунчер для Assassin's Creed, Far Cry и другого.",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Продолжить установку"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "Попробовать снова",
+            "add-again": "Добавить снова",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Отмена"
+            },
+            "downloading": "",
+            "cancel": "Отмена",
+            "installed": "Установлено",
+            "add": "Добавить",
+            "badge-launcher": "Запустить"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Расширенные"
         }
     },
     "specs": {
@@ -396,7 +536,9 @@
         "importing": "Импорт",
         "removed": "Удалить",
         "unavailable": "Нет доступных DLC",
-        "moving-short": "Перемещение"
+        "moving-short": "Перемещение",
+        "moving-preparing": "",
+        "delisted": ""
     },
     "submenu": {
         "addShortcut": "Создать ярлык",
@@ -433,7 +575,12 @@
             "collapsible": "Интеграция REDmod",
             "enable": "Включить моды"
         },
-        "versionCollapsable": "Версия игры"
+        "versionCollapsable": "Версия игры",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice1": "Эта игра управляется сторонним приложением: \"{{application_name}}\"",
@@ -472,6 +619,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "Открыть на itch.io",
+            "title": "Не доступно в Heroic",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -489,6 +656,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Отмена"
+        "cancel": "Отмена",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "Добавление…",
+        "add-selected": "Добавить выбранное",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Установленные игры",
+        "cancel": "Отмена",
+        "title": "Установленные игры"
     }
 }

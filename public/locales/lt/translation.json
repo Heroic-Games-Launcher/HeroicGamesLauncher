@@ -63,9 +63,18 @@
             },
             "steam": {
                 "running": "„Steam“ veikia. Uždarykite „Steam“ ir bandykite dar kartą, arba iš naujo paleiskite „Steam“ vienam kartui, kad „Heroic“ galėtų valdyti nuorodas, kol jis veikia.",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "no": "NE",
         "runexe": {
@@ -122,6 +131,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "downloadNow": "Atsisiųsti dabar",
@@ -188,7 +200,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "notify": {
         "uninstalled": "Išdiegti",
@@ -273,7 +286,9 @@
             "next_page": "Kitas puslapis",
             "previous_page": "Praeitas puslapis",
             "search": "(Pa-)Ieška",
-            "url_bar": "„URL“ – saito juosta"
+            "url_bar": "„URL“ – saito juosta",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "dlc": {
@@ -291,7 +306,8 @@
         "label": {
             "disk": "Diskas",
             "speed": "Atsisiųsti",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Atsisiuntimai",
         "queue": {
@@ -313,7 +329,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -334,7 +352,16 @@
         "title": "Žaidimo titulas/pavadinimas",
         "settings": "Žaidimo nustatymai",
         "drm": {
-            "none": "Jokie „DLC“ nebuvo rasti"
+            "none": "Jokie „DLC“ nebuvo rasti",
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
         }
     },
     "header": {
@@ -361,7 +388,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "title": {
@@ -463,7 +492,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "version": "„Wine“ versija",
@@ -491,7 +521,8 @@
         "wine-path-none-found": "Jokia „Wine“ versija nebuvo rasta, atsisiųskite ją iš „Wine“ tvarkytuves/-o",
         "wine-repfix": {
             "message": "„Wine“ naudoja tą ką jis vadina – „WINEPREFIX“, kad apkauptų (t.y. virtualizuotų) „Windows“ programas. Šis prielinksnis/priešdėlis sudaro „Wine“ konfigūracijos failai ir C: veikimo atkūrimą (pagrindinį „Windows“ OS diską). Šiame atkūrime, C: disko; Jūsų žaidimo išsaugojimai ir nepriklausomybės yra įdiegiamos per „winetricks“, kuriame yra laikomi."
-        }
+        },
+        "steam-wineprefix": ""
     },
     "label": {
         "loading": "Kraunama",
@@ -844,7 +875,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -901,7 +940,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "advanced": {
@@ -1095,7 +1172,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1200,7 +1279,15 @@
         "title": "Šis žaidimas įtraukia anti-sukčiavimo taikomąją programą",
         "reference": "Išnaša/Pamatinis",
         "multiplayer_may_not_work": "Daugiažaidėjė̄škos funkcijos gali neveikti, dėl sugedusio ar atmesto anti-sukčiavimo palaikymo.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "Amazon Games": "„Amazon“ žaidimai",
     "categories-manager": {
@@ -1267,7 +1354,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "offline-message": {
         "ignore": "Ignoruoti",
@@ -1377,9 +1469,48 @@
         "version-caption": "„Heroic“ versija",
         "context": {
             "error": "Klaida",
-            "store": "Parduotuvė"
+            "store": "Parduotuvė",
+            "game": "",
+            "runner": ""
         },
-        "unknown-error": "Nežinoma klaida"
+        "unknown-error": "Nežinoma klaida",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Mėgstamiausi",
     "GOG": "„GOG“",
@@ -1463,7 +1594,9 @@
         "hideAlphabetFilter": "Slėpti abėcėlės filtrą",
         "showAlphabetFilter": "Rodyti abėcėlės filtrą",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "wineExplanation": {
         "proton-ge": "„GE-Proton“ yra „Proton“ variantas sukurtas „Glorious Eggroll“. Jis yra skirtas, naudojant „Steam“, bet kai kurie žaidimai, neveikiantys „Steam“ gali veikti geriau su šiuo variantu. Jis pateikia daugmaž nereikšmingus žurnalus derinimui.",
@@ -1681,7 +1814,8 @@
             "sort": "Rikiuoti/Rūšiuoti",
             "navigate": "Vèsti",
             "change_store": "Pakeisti parduotuvę",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Paleidžiama",
         "update": {
@@ -2064,12 +2198,39 @@
         "collections": {
             "back": "Atgal",
             "gameGroup": "Žaidimo titulas/pavadinimas",
-            "close": "Uždaryti"
+            "close": "Uždaryti",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
     },
     "install": {
         "anticheat": {
-            "details": "Išsamumas"
+            "details": "Išsamumas",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

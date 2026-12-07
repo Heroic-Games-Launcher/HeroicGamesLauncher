@@ -11,7 +11,19 @@
             "message": "이 작업은 긴 시간이 소요될 수 있습니다, 계속하겠습니까?",
             "path": "이동할 위치 선택",
             "title": "게임 설치 이동",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "아니오",
         "repair": {
@@ -26,14 +38,18 @@
             "image": ""
         },
         "sideload": {
-            "exe": "실행 파일 선택"
+            "exe": "실행 파일 선택",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "계속 설치",
             "message": "다운로드한 파일을 유지하겠습니까?",
             "title": "설치 중지",
             "removeFromQueue": "대기열에서 제거",
-            "titleQueued": "대기열에서 제거"
+            "titleQueued": "대기열에서 제거",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "설치 경로 제거: {{prefix}}{{newLine}}참고: 이 작업은 실행 취소할 수 없으며 백업되지 않은 저장 파일도 제거됩니다.",
@@ -43,7 +59,8 @@
             "prefix_warning": "이 게임의 와인 설치 경로는 기본 설치 경로입니다. 정말로 삭제하고 싶다면 수동으로 삭제해야 합니다.",
             "dlc": "{{title}}의 DLC를 제거하겠습니까?",
             "gameIsRunning": "{{title}}이 실행 중입니다. 게임을 닫아서 설치 제거하세요.",
-            "cannotUninstallEpic": "다른 에픽 게임을 설치하는 동안에는 에픽 게임을 설치 제거할 수 없습니다."
+            "cannotUninstallEpic": "다른 에픽 게임을 설치하는 동안에는 에픽 게임을 설치 제거할 수 없습니다.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "이 게임에 업데이트 있음, 지금 업데이트를 적용하겠습니까?",
@@ -68,7 +85,8 @@
         "sync": {
             "force_download_warning": "",
             "force_upload_warning": ""
-        }
+        },
+        "cancel": "취소"
     },
     "button": {
         "add_to_favourites": "즐겨찾기에 추가",
@@ -159,7 +177,15 @@
         "detailsSection": "세부 사항",
         "heroicLogoAlt": "Heroic 게임 실행기",
         "info": "Info",
-        "installation": "설치 중지"
+        "installation": "설치 중지",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "이동하는 중",
@@ -230,8 +256,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLCs",
-            "installation": "설치 중지"
-        }
+            "installation": "설치 중지",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -298,7 +331,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "여기에 이미지 URL 붙여넣기",
@@ -331,6 +370,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "설치 중지",
+                "options": "옵션"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "계속 설치"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "취소"
+            },
+            "downloading": "",
+            "cancel": "취소",
+            "installed": "설치됨",
+            "add": "추가"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "고급"
         }
     },
     "specs": {
@@ -368,7 +509,11 @@
         "redist": "재배포 가능 패키지 설치 ({{redist}})",
         "winetricks": "와인트릭스 수정 사항 적용",
         "importing": "들여오기",
-        "unavailable": "사용 가능한 DLC 없음"
+        "unavailable": "사용 가능한 DLC 없음",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": "",
+        "moving-short": "이동하는 중"
     },
     "submenu": {
         "addShortcut": "바로가기 추가",
@@ -405,7 +550,12 @@
             "enable": "모드 활성화"
         },
         "dlcsCollapsible": "DLC",
-        "versionCollapsable": "게임 버전"
+        "versionCollapsable": "게임 버전",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "이 게임은 타사 애플리케이션에 의해 관리됨",
@@ -444,6 +594,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -461,6 +631,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "취소"
+        "cancel": "취소",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "설치된 게임",
+        "cancel": "취소",
+        "title": "설치된 게임"
     }
 }
