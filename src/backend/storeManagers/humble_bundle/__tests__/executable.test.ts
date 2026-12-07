@@ -162,6 +162,31 @@ describe('humble executable detection', () => {
     ).toBe(false)
   })
 
+  test('findGameExecutable accepts an .app bundle as the import path', () => {
+    const root = makeRoot(['Everything.app/Contents/MacOS/Everything'])
+    expect(
+      findGameExecutable(join(root, 'Everything.app'), 'Everything', 'osx')
+    ).toBe(join(root, 'Everything.app/Contents/MacOS/Everything'))
+  })
+
+  test('findGameExecutable finds an .app inside the import folder', () => {
+    const root = makeRoot(['Everything.app/Contents/MacOS/Everything'])
+    expect(findGameExecutable(root, 'Everything', 'osx')).toBe(
+      join(root, 'Everything.app/Contents/MacOS/Everything')
+    )
+  })
+
+  test('findGameExecutable accepts the executable file as the import path', () => {
+    const root = makeRoot(['Everything.app/Contents/MacOS/Everything'])
+    expect(
+      findGameExecutable(
+        join(root, 'Everything.app/Contents/MacOS/Everything'),
+        'Everything',
+        'osx'
+      )
+    ).toBe(join(root, 'Everything.app/Contents/MacOS/Everything'))
+  })
+
   test('findGameExecutable skips uninstallers on Linux', () => {
     const root = makeRoot(['Game/uninstall.sh', 'Game/game.sh'])
     chmodSync(join(root, 'Game/uninstall.sh'), 0o755)

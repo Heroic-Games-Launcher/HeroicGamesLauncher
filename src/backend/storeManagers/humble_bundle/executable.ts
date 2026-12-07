@@ -431,14 +431,30 @@ export function findGameExecutable(
     return undefined
   }
 
+  try {
+    if (statSync(installPath).isFile()) {
+      return installPath
+    }
+  } catch {
+    // fall through to the directory scan
+  }
+
   if (platform === 'linux') {
     return findLinuxExecutable(installPath, title)
   }
 
   if (platform === 'osx') {
-    const bundles: string[] = []
-    findMacAppBundles(installPath, bundles)
-    const picked = pickMacApp(bundles, title)
+    const normalized = installPath.replace(/[\\/]+$/, '')
+    let picked: string | undefined
+
+    if (normalized.toLowerCase().endsWith('.app')) {
+      picked = normalized
+    } else {
+      const bundles: string[] = []
+      findMacAppBundles(installPath, bundles)
+      picked = pickMacApp(bundles, title)
+    }
+
     if (!picked) {
       logError(
         `findGameExecutable: no .app bundle found under ${installPath}`,

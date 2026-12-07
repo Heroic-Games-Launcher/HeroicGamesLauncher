@@ -9,7 +9,9 @@ import {
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
 import { getFileSize } from 'backend/utils'
+import { existsSync } from 'graceful-fs'
 import { fetchItemDownloads, fetchLibraryItems } from './api'
+import { findGameExecutable } from './executable'
 import {
   configStore,
   gridImageCache,
@@ -232,6 +234,31 @@ function loadItems(items: HumbleLibraryItem[]) {
   rebuildLibrary()
 }
 
+function repairInstalledExecutables() {
+  let changed = false
+
+  for (const installed of installedGames.values()) {
+    if (installed.executable || !existsSync(installed.install_path)) {
+      continue
+    }
+
+    const item = libraryItems.get(installed.app_name)
+    const executable = findGameExecutable(
+      installed.install_path,
+      item?.title,
+      installed.platform
+    )
+    if (executable) {
+      installed.executable = executable
+      changed = true
+    }
+  }
+
+  if (changed) {
+    installedStore.set('installed', Array.from(installedGames.values()))
+  }
+}
+
 export function loadState() {
   installedGames.clear()
 
@@ -253,6 +280,8 @@ export function loadState() {
   if (cached) {
     loadItems(cached)
   }
+
+  repairInstalledExecutables()
 
   logInfo(
     ['Loaded', `${library.size}`, 'Humble games from cache'],
