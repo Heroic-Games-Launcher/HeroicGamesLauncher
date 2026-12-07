@@ -1463,7 +1463,6 @@
             "no-file": "No log file found",
             "show-in-folder": "Show log file in folder",
             "show-uploads": "Show uploaded log files",
-            "unwrap-lines": "Unwrap long lines",
             "upload": {
                 "actions": "Actions",
                 "button": "Upload log file",

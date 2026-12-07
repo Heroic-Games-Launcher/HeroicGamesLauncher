@@ -63,7 +63,7 @@ describe('LogSettings', () => {
     fireEvent.click(toggle)
 
     expect(toggle.getAttribute('aria-pressed')).toBe('true')
-    expect(toggle.getAttribute('title')).toBe('Unwrap long lines')
+    expect(toggle.getAttribute('title')).toBe('Wrap long lines')
     expect(toggle.getAttribute('aria-label')).toBe('Wrap long lines')
     expect(logBox?.classList.contains('is-wrapped')).toBe(true)
 

@@ -229,9 +229,6 @@ export default function LogSettings() {
   }
 
   const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
-  const wrapTitle = wrapLines
-    ? t('setting.log.unwrap-lines', 'Unwrap long lines')
-    : wrapLabel
 
   const descriptiveLogFileName = useMemo(() => {
     if (!showLogOf.runner)
@@ -345,7 +342,7 @@ export default function LogSettings() {
               icon={<Icon glyph={WrapText} size="md" />}
               onClick={() => setWrapLines((prev) => !prev)}
               aria-pressed={wrapLines}
-              title={wrapTitle}
+              title={wrapLabel}
               aria-label={wrapLabel}
             >
               {t('setting.log.wrap-lines', 'Wrap long lines')}
