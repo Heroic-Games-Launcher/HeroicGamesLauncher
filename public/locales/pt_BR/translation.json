@@ -29,7 +29,15 @@
         "status": "Atividade",
         "title": "Este jogo inclui software antitrapaças",
         "multiplayer_may_not_work": "A função multijogador pode não funcionar devido ao sistema anti trapaças ter o suporte negado ou comprometido.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -105,7 +113,12 @@
                 "message": "Instalação do Steam falhou. Leia as instruções cuidadosamente e tente novamente! {{paragraph}} {{error}}",
                 "title": "Erro no Steam",
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Arquivo executável não encontrado",
             "executableNotFoundMessage": "O Heroic não pôde encontrar o arquivo executável deste jogo. Por favor, o defina manualmente nas configurações do jogo.",
@@ -119,7 +132,11 @@
                     "title": ""
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -204,6 +221,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Selecione a pasta do prefixo Wine",
@@ -237,7 +257,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Cancelar",
@@ -273,7 +294,9 @@
             "next_page": "Próxima página",
             "previous_page": "Página anterior",
             "search": "Pesquisar",
-            "url_bar": "Barra de URL"
+            "url_bar": "Barra de URL",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Documentação",
@@ -285,7 +308,8 @@
         "label": {
             "disk": "Disco",
             "speed": "Download",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Downloads",
         "queue": {
@@ -307,7 +331,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -333,9 +359,46 @@
         "context": {
             "error": "Error",
             "game": "Jogos",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "Erro desconhecido"
+        "unknown-error": "Erro desconhecido",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Favoritos",
     "game": {
@@ -343,7 +406,19 @@
         "store": "Loja",
         "title": "Título do jogo",
         "modify": "Modificar instalação",
-        "settings": "Game settings"
+        "settings": "Game settings",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "Nenhuma DLC encontrada"
+        }
     },
     "generic": {
         "error": {
@@ -389,7 +464,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "O FSR da AMD ajuda a aumentar a taxa de quadros aumentando as resoluções mais baixas no modo de tela cheia. A qualidade da imagem aumenta de 5 para 1 ao custo de um pequeno impacto no desempenho. A ativação pode melhorar o desempenho.",
@@ -491,7 +568,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -519,12 +597,18 @@
             "message": "O Wine usa o que é chamado de prefixo Wine para encapsular aplicativos do Windows. Este prefixo contém os arquivos de configuração do Wine e uma reprodução da hierarquia de arquivos de C: (o disco principal em um sistema operacional Windows). Nesta reprodução da unidade C:, são armazenados os arquivos salvos do jogo e as dependências instaladas via winetricks."
         },
         "wine-path-invalid": "Caminho do Wine é inválido, selecione outro.",
-        "wine-path-none-found": "Nenhuma versão do Wine foi encontrada, baixe uma do Gerenciador de Wine"
+        "wine-path-none-found": "Nenhuma versão do Wine foi encontrada, baixe uma do Gerenciador de Wine",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Selecione o local de instalação",
         "anticheat": {
-            "details": "Detalhes"
+            "details": "Detalhes",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -543,7 +627,9 @@
         "hideAlphabetFilter": "Esconder filtro de alfabeto",
         "showAlphabetFilter": "Mostrar filtro de alfabeto",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Biblioteca",
     "loading": {
@@ -586,7 +672,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Sincronização completa",
@@ -1095,7 +1186,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1152,7 +1251,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1348,7 +1485,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1770,7 +1909,8 @@
             "navigate": "Navegar",
             "quit": "Sair do Heroic",
             "change_store": "Mudar de loja",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Lançamento",
         "card": {
@@ -2125,7 +2265,28 @@
             "back": "Voltar",
             "extrasGroup": "Informações adicionais",
             "gameGroup": "Título do jogo",
-            "close": "Fechar"
+            "close": "Fechar",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

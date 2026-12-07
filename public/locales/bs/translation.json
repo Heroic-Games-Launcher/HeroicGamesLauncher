@@ -29,7 +29,15 @@
         "status": "Status",
         "title": "Ova igra uključuje anticheat softver",
         "multiplayer_may_not_work": "",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -108,7 +116,12 @@
             "executableNotFoundMessage": "",
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "remove": {
                 "steam": {
@@ -116,7 +129,11 @@
                     "title": ""
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Izaberite WinePrefix mapu",
@@ -231,7 +251,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Cancel",
@@ -267,7 +288,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentacija",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "Disk",
             "speed": "Download",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Downloads",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -325,9 +351,48 @@
         "version-caption": "Heroic verzija",
         "context": {
             "error": "Error",
-            "store": "Store"
+            "store": "Store",
+            "game": "",
+            "runner": ""
         },
-        "unknown-error": "Nepoznata greška"
+        "unknown-error": "Nepoznata greška",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Favoriti",
     "game": {
@@ -335,7 +400,19 @@
         "store": "Trgovina",
         "title": "Ime video igre",
         "modify": "",
-        "settings": "Game Settings"
+        "settings": "Game Settings",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -380,7 +457,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD-ov FSR pomaže u povećanju frekvencije kadrova povećavajući niže rezolucije u načinu rada preko cijelog ekrana. Kvalitet slike se povećava sa 5 na 1 po cenu blagog smanjenja performansi. Omogućavanje može poboljšati performanse.",
@@ -482,7 +561,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -510,10 +590,19 @@
             "message": "Wine koristi ono što se zove WINEPREFIX da inkapsulira Windows aplikacije. Ovaj prefiks sadrži Wine konfiguracijske datoteke i reprodukciju hijerarhije datoteka C: (glavni disk na Windows OS-u). U ovoj reprodukciji C: diska, pohranjuju se datoteke za spremanje vaše igre i ovisnosti instalirane putem winetricks-a."
         },
         "wine-path-invalid": "Wine Path je nevažeći, molimo odaberite drugi.",
-        "wine-path-none-found": "Nije pronađena nijedna Wine verzija, preuzmite je iz Wine Managera"
+        "wine-path-none-found": "Nije pronađena nijedna Wine verzija, preuzmite je iz Wine Managera",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "Izaberi put instalacije"
+        "path": "Izaberi put instalacije",
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        },
+        "anticheat": {
+            "hideDetails": "",
+            "details": ""
+        }
     },
     "label": {
         "loading": "Loading",
@@ -531,7 +620,9 @@
         "hideAlphabetFilter": "",
         "showAlphabetFilter": "",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Biblioteka",
     "loading": {
@@ -574,7 +665,12 @@
         "title_zoom": "",
         "description_epic": "",
         "logged_in_as": "",
-        "logged_in": "Log in"
+        "logged_in": "Log in",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Sinhranizovanje završeno",
@@ -1068,7 +1164,15 @@
             "fallback": "",
             "title": "",
             "host": "",
-            "missingRuntime": ""
+            "missingRuntime": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1125,7 +1229,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1317,7 +1459,9 @@
                 "back": "",
                 "context": "",
                 "guide": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1736,7 +1880,8 @@
             "navigate": "",
             "quit": "Odustani",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "",
         "card": {
@@ -2087,7 +2232,31 @@
     },
     "zoom": {
         "collections": {
-            "gameGroup": "Ime video igre"
+            "gameGroup": "Ime video igre",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "close": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
-    }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
+    },
+    "uncategorized": ""
 }

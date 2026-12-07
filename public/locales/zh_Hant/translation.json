@@ -29,7 +29,15 @@
         "status": "狀態",
         "title": "此遊戲包含反作弊軟體",
         "multiplayer_may_not_work": "由於拒絕或破壞的反作弊支持，它可能無法運作。",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "選擇 WinePrefix 資料夾",
@@ -231,7 +251,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "取消",
@@ -267,7 +288,9 @@
             "search": "",
             "exit": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "文件",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "磁碟",
             "speed": "下載",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "下載",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -325,9 +351,48 @@
         "version-caption": "Heroic 版本",
         "context": {
             "error": "錯誤",
-            "store": "商店"
+            "store": "商店",
+            "game": "",
+            "runner": ""
         },
-        "unknown-error": "未知的錯誤"
+        "unknown-error": "未知的錯誤",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "最愛",
     "game": {
@@ -335,7 +400,19 @@
         "store": "商店",
         "title": "遊戲名稱",
         "modify": "修改安裝",
-        "settings": "遊戲設定"
+        "settings": "遊戲設定",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -380,7 +457,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
@@ -482,7 +561,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -510,12 +590,18 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate Windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a Windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         },
         "wine-path-invalid": "Wine Path 無效，請選擇另一個。",
-        "wine-path-none-found": "沒有找到 Wine 版本，從 Wine Manager 下載一個"
+        "wine-path-none-found": "沒有找到 Wine 版本，從 Wine Manager 下載一個",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "選擇安裝路徑",
         "anticheat": {
-            "details": "內容"
+            "details": "內容",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -534,7 +620,9 @@
         "hideAlphabetFilter": "",
         "showAlphabetFilter": "",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "遊戲庫",
     "loading": {
@@ -577,7 +665,12 @@
         "logged_in": "登入",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "同步完成",
@@ -1071,7 +1164,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1128,7 +1229,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1320,7 +1459,9 @@
                 "enter": "",
                 "context": "",
                 "guide": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1600,39 +1741,39 @@
     "discounts": {
         "region": {
             "countries": {
-                "IT": "",
-                "ES": "",
-                "FI": "",
-                "GR": "",
-                "RO": "",
-                "NO": "",
-                "KR": "",
-                "US": "",
-                "HU": "",
-                "PT": "",
-                "NL": "",
-                "AU": "",
-                "TW": "",
-                "IL": "",
-                "JP": "",
-                "DK": "",
-                "DE": "",
-                "CZ": "",
-                "FR": "",
-                "UA": "",
-                "GB": "",
-                "SE": "",
-                "CN": "",
-                "RU": "",
-                "CA": "",
-                "PL": "",
-                "BR": "",
-                "CH": "",
-                "TR": "",
-                "ZA": ""
+                "IT": "義大利",
+                "ES": "西班牙",
+                "FI": "芬蘭",
+                "GR": "希臘",
+                "RO": "羅馬尼亞",
+                "NO": "挪威",
+                "KR": "韓國",
+                "US": "美國",
+                "HU": "匈牙利",
+                "PT": "葡萄牙",
+                "NL": "荷蘭",
+                "AU": "澳洲",
+                "TW": "臺灣地區",
+                "IL": "以色列",
+                "JP": "日本",
+                "DK": "丹麥",
+                "DE": "德國",
+                "CZ": "捷克",
+                "FR": "法國",
+                "UA": "烏克蘭",
+                "GB": "英國",
+                "SE": "瑞典",
+                "CN": "中國",
+                "RU": "俄羅斯",
+                "CA": "加拿大",
+                "PL": "波蘭",
+                "BR": "巴西",
+                "CH": "瑞士",
+                "TR": "土耳其",
+                "ZA": "南非"
             },
-            "auto": "",
-            "label": ""
+            "auto": "自動 ({{code}})",
+            "label": "商店區域"
         },
         "filters": {
             "moreFilters": "",
@@ -1739,7 +1880,8 @@
             "navigate": "",
             "quit": "",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "啟動中",
         "card": {
@@ -2092,7 +2234,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "遊戲名稱",
-            "close": "關閉"
+            "close": "關閉",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

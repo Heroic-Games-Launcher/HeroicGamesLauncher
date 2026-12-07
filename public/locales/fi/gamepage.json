@@ -11,7 +11,19 @@
             "message": "Tämä voi kestää kauan, oletko varma?",
             "path": "Valitse mihin haluat siirtää",
             "title": "Siirrä pelin asennus",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "EI",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Valitse kuva"
         },
         "sideload": {
-            "exe": "Valitse suoritettava tiedosto"
+            "exe": "Valitse suoritettava tiedosto",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Jatka asentamista",
             "message": "Haluatko SÄILYTTÄÄ ladatut tiedostot?",
             "title": "Pysäytä asennus",
             "removeFromQueue": "Poista jonosta",
-            "titleQueued": "Poista jonosta"
+            "titleQueued": "Poista jonosta",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Poista prefix: {{prefix}}{{newLine}}Huom: Tätä ei voi perua ja tämä poistaa tiedostot, joita ei ole varmuuskopioitu.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Tämän pelin Wine-prefix on oletusprefix. Jos todella haluat poistaa sen, sinun on tehtävä se manuaalisesti.",
             "dlc": "Haluatko poistaa \"{{title}}\" (DLC) asennuksen?",
             "cannotUninstallEpic": "Epic–peliasennusta ei voi poistaa samaan aikaan, kun toista Epic–peliä asennetaan.",
-            "gameIsRunning": "{{title}} on ajossa. Sulje peli jotta voit poistaa sen asennuksen."
+            "gameIsRunning": "{{title}} on ajossa. Sulje peli jotta voit poistaa sen asennuksen.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Tälle pelille on saatavilla päivitys, haluatko asentaa sen nyt?",
@@ -68,7 +85,8 @@
         "sync": {
             "force_download_warning": "Paikalliset pelitallennukset poistetaan. Haluatko jatkaa?",
             "force_upload_warning": "Pilven pelitallennukset ylikirjoitetaan. Haluatko jatkaa?"
-        }
+        },
+        "cancel": "Peruuta"
     },
     "button": {
         "add_to_favourites": "Lisää suosikkeihin",
@@ -159,7 +177,15 @@
         "detailsSection": "Yksityiskohdat",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Pysäytä asennus"
+        "installation": "Pysäytä asennus",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Siirretään",
@@ -232,8 +258,14 @@
         "tabs": {
             "dlcs": "DLCs",
             "installation": "Pysäytä asennus",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -300,7 +332,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Liitä kuvan URL tähän, tai valitse kuva laitteeltasi",
@@ -333,6 +371,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Pysäytä asennus",
+                "options": "Asetukset"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Jatka asentamista"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Peruuta"
+            },
+            "downloading": "",
+            "cancel": "Peruuta",
+            "installed": "Asennettu",
+            "add": "Lisää",
+            "badge-launcher": "Käynnistä"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Edistyneet"
         }
     },
     "specs": {
@@ -370,7 +510,11 @@
         "winetricks": "Asetetaan Winetricks-korjauksia",
         "redist": "Asennetaan uudelleenjaeltavat osat ({{redist}})",
         "importing": "Tuodaan",
-        "unavailable": "Ei DLC:tä saatavilla"
+        "unavailable": "Ei DLC:tä saatavilla",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": "",
+        "moving-short": "Siirretään"
     },
     "submenu": {
         "addShortcut": "Lisää pikakuvake",
@@ -407,7 +551,12 @@
             "collapsible": "REDmod-integraatio",
             "enable": "Salli modit"
         },
-        "versionCollapsable": "Pelin versio"
+        "versionCollapsable": "Pelin versio",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Tätä peliä hallinnoi kolmannen osapuolen sovellus",
@@ -446,6 +595,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -463,6 +632,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Peruuta"
+        "cancel": "Peruuta",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Asennetut pelit",
+        "cancel": "Peruuta",
+        "title": "Asennetut pelit"
     }
 }

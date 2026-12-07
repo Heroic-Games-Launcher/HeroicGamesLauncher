@@ -77,7 +77,19 @@
             "message": "Ово може потрајати дуже време, јесте ли сигурни?",
             "path": "Изаберите где желите да померите",
             "title": "Померите инсталацију игре",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "НЕ",
         "repair": {
@@ -92,12 +104,18 @@
             "image": ""
         },
         "sideload": {
-            "exe": "Изаберите извршну датотеку"
+            "exe": "Изаберите извршну датотеку",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Наставите са инсталирањем",
             "message": "Да ли желите да ЗАДРЖИТЕ преузете датотеке?",
-            "title": "Зауставите инсталацију"
+            "title": "Зауставите инсталацију",
+            "titleQueued": "",
+            "removeFromQueue": "",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Уклоните префикс: {{prefix}}{{newLine}}Напомена: Ово се не може опозвати и такође ће уклонити сачуване датотеке без резервне копије.",
@@ -107,7 +125,8 @@
             "prefix_warning": "Вине префикс за ову игру је подразумевани префикс. Ако заиста желите да га избришете, морате то учинити ручно.",
             "dlc": "Да ли желите да деинсталирате овај ДЛЦ?",
             "cannotUninstallEpic": "",
-            "gameIsRunning": ""
+            "gameIsRunning": "",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Ова игра има ажурирање, примените ажурирање сада?",
@@ -132,7 +151,8 @@
         "sync": {
             "force_download_warning": "",
             "force_upload_warning": ""
-        }
+        },
+        "cancel": "Откажи"
     },
     "disabled": "Онемогућено",
     "dlc": {
@@ -173,7 +193,18 @@
         "overview": "",
         "hoursPlayedShort": "",
         "about": "",
-        "heroicLogoAlt": "Heroic Games Launcher"
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "installation": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "detailsSection": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Кретање",
@@ -217,7 +248,8 @@
             "notBought": "",
             "disabled": ""
         },
-        "dlcs": ""
+        "dlcs": "",
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "Доступан простор",
@@ -241,8 +273,16 @@
         "steam-path": "",
         "linux-arm-native-warning": "",
         "tabs": {
-            "dlcs": "ДЛЦ"
-        }
+            "dlcs": "ДЛЦ",
+            "installation": "",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -304,7 +344,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Налепите URL слике овде",
@@ -337,6 +383,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "options": "Опције"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "closing": {
+                "cancel": "",
+                "title": "",
+                "message": "",
+                "continue": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Откажи"
+            },
+            "downloading": "",
+            "cancel": "Откажи",
+            "installed": "Инсталирано"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "title": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         }
     },
     "specs": {
@@ -373,7 +521,12 @@
         "goodie": "Није могуће инсталирати",
         "redist": "",
         "winetricks": "",
-        "importing": ""
+        "importing": "",
+        "moving-preparing": "",
+        "moving-short": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": ""
     },
     "help": {
         "cloud_save_unsupported": "Ова игра не подржава чување у облаку. Ове информације пружају програмери игре. Неке игре имплементирају сопствени систем чувања у облаку",
@@ -404,7 +557,12 @@
         },
         "nodlcs": "",
         "dlcsCollapsible": "",
-        "versionCollapsable": ""
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "open-saves-folder": "",
     "Open": "",
@@ -430,6 +588,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -447,6 +625,49 @@
         }
     },
     "store_status_warning": {
+        "cancel": "Откажи",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": "",
         "cancel": "Откажи"
     }
 }
