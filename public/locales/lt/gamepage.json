@@ -15,7 +15,8 @@
             "gameIsRunning": "„{{title}}“ veikia. Uždarykite žaidimą, norint jį išdiegti.",
             "message": "Ar Jūs norite išdiegti – „{{title}}“?",
             "prefix_warning": "„Wine“ prielinksnis/priešdėlis šiam žaidimui yra numatytas. Jeigu Jūs tikrai norite jį ištrinti, tada Jūs galite ta padaryti rankiniu būdu.",
-            "settingcheckbox": "Išvalyti nustatymus ir pašalinti žurnalą{{newLine}}Pastaba: Šis veiksmas negali būti anuliuotas. Bet kokie pakeisti nustatymai bus užmiršti ir žurnalas bus ištrintas."
+            "settingcheckbox": "Išvalyti nustatymus ir pašalinti žurnalą{{newLine}}Pastaba: Šis veiksmas negali būti anuliuotas. Bet kokie pakeisti nustatymai bus užmiršti ir žurnalas bus ištrintas.",
+            "shared_prefix_warning": ""
         },
         "close": "Uždaryti",
         "yes": "TAIP",
@@ -23,7 +24,19 @@
             "title": "Perkelti žaidimo įdiegimą",
             "message": "Šis veiksmas gali užtrukti ganėtinai ilgai, ar Jūs esate tikra/-s?",
             "path": "Pasirinkite kur Jūs norite perkelti",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "update": {
             "title": "Žaidimas reikalauja atnaujinimo",
@@ -42,14 +55,18 @@
             "title": "Pažymėti „.*EXE“, kurį vykdyti"
         },
         "sideload": {
-            "exe": "Pažymėti vykdomąjį"
+            "exe": "Pažymėti vykdomąjį",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Tęsti įdiegimo procesą",
             "message": "Ar Jūs norite LAIKYTI atsisiųstus failus?",
             "title": "Stabdyti įdiegimą",
             "removeFromQueue": "Pašalinti iš eilės",
-            "titleQueued": "Pašalinti iš eilės"
+            "titleQueued": "Pašalinti iš eilės",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "wineprefix": "Pasirinkti „Wine“ prielinksnio/priešdėlio aplanką",
         "select-install-path": "Pasirinkite „Steam“ įdiegties kelią",
@@ -69,7 +86,8 @@
         "sync": {
             "force_download_warning": "Vietiniai išsaugojimai bus pašalinti. Ar norite tęsti?",
             "force_upload_warning": "Debesijos išsaugojimai bus perrašyti. Ar norite tęsti?"
-        }
+        },
+        "cancel": "Atšaukti"
     },
     "button": {
         "add_to_favourites": "Pridėti prie mėgstamiausių",
@@ -153,7 +171,17 @@
         "about": "Apie",
         "detailsSection": "Išsamumas",
         "heroicLogoAlt": "„Heroic“ žaidimų paleidiklis/-ė",
-        "installation": "Stabdyti įdiegimą"
+        "installation": "Stabdyti įdiegimą",
+        "logoAlt": "",
+        "info": "",
+        "dlcs": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "repairing": "Taisoma/-s",
@@ -188,8 +216,14 @@
         "tabs": {
             "dlcs": "„DLC“",
             "installation": "Stabdyti įdiegimą",
-            "wine": "„Wine“"
-        }
+            "wine": "„Wine“",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "launching": "Paleidžiama",
@@ -223,7 +257,12 @@
             "collapsible": "„REDmod“ integracija",
             "enable": "Įjungtt/Įgalinti modifikacijas"
         },
-        "nodlcs": "Nėra pasiekiamų „DLC“"
+        "nodlcs": "Nėra pasiekiamų „DLC“",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "help": {
         "title": {
@@ -284,7 +323,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "field": {
             "title": "Antraštė/Pavadinimas"
@@ -320,6 +365,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Stabdyti įdiegimą",
+                "options": "Parinktys"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Tęsti įdiegimo procesą"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Atšaukti"
+            },
+            "downloading": "",
+            "cancel": "Atšaukti",
+            "installed": "Įdiegta",
+            "add": "Pridėti",
+            "badge-launcher": "Paleisti"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Pažangūs"
         }
     },
     "specs": {
@@ -357,7 +504,10 @@
         "redist": "Įdiegiami įterptiniai taikomieji komponentai („{{redist}}“)",
         "importing": "Importuoti",
         "unavailable": "Nėra pasiekiamų „DLC“",
-        "moving-short": "Perkeliama"
+        "moving-short": "Perkeliama",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": ""
     },
     "not_logged_in": {
         "login": "Prisijungti",
@@ -438,6 +588,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -455,6 +625,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Atšaukti"
+        "cancel": "Atšaukti",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Įdiegti žaidimai",
+        "cancel": "Atšaukti",
+        "title": "Įdiegti žaidimai"
     }
 }

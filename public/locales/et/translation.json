@@ -29,7 +29,15 @@
         "status": "Olek",
         "title": "See mäng sisaldab sohivastast tarkvara",
         "multiplayer_may_not_work": "Mitmikmängu funktsioonid ei pruugi toimida keelatud või katkiste sohivastaste meetmete tõttu.",
-        "removed": "Sohivastane meede eemaldatud"
+        "removed": "Sohivastane meede eemaldatud",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "Steam töötab. Sulgege Steam ja proovige uuesti, või taaskäivitage Steam ühe korra, et Heroic saaks hallata otseteid samal ajal, kui Steam töötab.",
                 "running-gamemode": "Peate Steami ühe korra taaskäivitama, et Heroic saaks sellel seadmel Steami otseteid hallata. Taaskäivitage Steam ja proovige uuesti.",
                 "language-change": "Ei suutnud {{game}} keelt vahetada",
-                "language-change-unknown": "Aurelia ei andnud põhjust. Üksikasjad on Steami logis."
+                "language-change-unknown": "Aurelia ei andnud põhjust. Üksikasjad on Steami logis.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Käivitatavat programmi ei leitud",
             "executableNotFoundMessage": "Heroic ei leidnud selle mängu jaoks käivitatavat programmi. Palun määrake see käsitsi mängu seadetes.",
@@ -121,7 +132,11 @@
                     "title": "Ilmnes viga mängu Steamist eemaldamisel"
                 }
             },
-            "steam-running": "Steam hetkel jookseb. Sulgege Steam ja proovige uuesti."
+            "steam-running": "Steam hetkel jookseb. Sulgege Steam ja proovige uuesti.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "Heroic tuvastas, et käivitatav programm \"{{title}}\" jaoks on paigaldusprogramm ({{exe}})\n\nHeroic üritab programmi vaikselt käivitada ja paigaldada mängu asukohta:\n{{path}}\n\nKui mäng seejärel ei käivitu, avage mängu seaded > Täpsem > Vali alternatiivne exe käivitamiseks, ja siis valige tegelik käivitatav programm.\n\nJätkata käivitamisega?",
                     "title": "Paigaldusprogramm tuvastatud"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Valige WinePrefiksi kaust",
@@ -239,7 +257,8 @@
             "keepLocal": "Kasuta selle arvuti salvestusi",
             "message": "Pilve ja kohalikud salvestused {{game}} jaoks on lahknenud. Valige, milline koopia alles hoida.",
             "detail": "Selle arvuti salvestuste kasutamine asendab pilvekoopia jäädavalt. Pilvekoopiad ei kuulu kohalike varukoopiate hulka."
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Tühista",
@@ -275,7 +294,9 @@
             "next_page": "Järgmine lehekülg",
             "previous_page": "Eelmine lehekülg",
             "search": "Otsing",
-            "url_bar": "URL-i riba"
+            "url_bar": "URL-i riba",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentatsioon",
@@ -342,7 +363,42 @@
             "runner": "Jooksutajad",
             "store": "Store"
         },
-        "unknown-error": "Teadmata viga"
+        "unknown-error": "Teadmata viga",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": ""
     },
     "favourites": "Lemmikud",
     "game": {
@@ -350,7 +406,19 @@
         "store": "Pood",
         "title": "Mängu pealkiri",
         "modify": "Muuda paigaldust",
-        "settings": "Mängu seaded"
+        "settings": "Mängu seaded",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -395,7 +463,9 @@
         "categories_selected_other": "{{count}} kategooriat valitud",
         "filters_applied_other": "{{count}} filtrit rakendatud",
         "categories_selected_one": "{{count}} kategooria valitud",
-        "filters_applied_one": "{{count}} filter rakendatud"
+        "filters_applied_one": "{{count}} filter rakendatud",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR 1.0 täisekraani häkk töötab ainult GE-Proton/TKG-ga X11 aknaserveri all. See pole saadaval Valve Protoni või upstream Wine'i puhul ja ei tööta Wine-Waylandiga.",
@@ -497,7 +567,8 @@
         "useOptiScaler": "Vajalik on GE-Proton, Proton-CachyOS või umu-protonfixes. Kasulik AMD graafikaprotsessoritel, et kasutada FSR 4 mängudes, mis pakuvad ainult DLSS-i.",
         "umuGameId": "UMU kasutab GAMEID-d, et rakendada Protoni parandusi ja talletada metaandmeid. Sättige see vaid siis, kui mäng on UMU andmebaasist puudu, või kui rakendati valed parandused.",
         "disableNTSync": "NTSync on automaatselt lubatud kernelites 6.14 ja uuemates. Selle keelamine on kasulik vaid tõrkeotsingu jaoks spetsiifiliste mängude puhul.",
-        "hdrMode": "Auto lubab mängul ja komposiitoril HDR-i suhtes kokku leppida. Sunni on kasulik komposiitorite puhul, mis ei anna teada HDR-i ulatuse varust (näiteks KDE Plasma või Hyprland). Väljas keelab HDR-i mängude puhul, millel on ähmane või katkine pilt."
+        "hdrMode": "Auto lubab mängul ja komposiitoril HDR-i suhtes kokku leppida. Sunni on kasulik komposiitorite puhul, mis ei anna teada HDR-i ulatuse varust (näiteks KDE Plasma või Hyprland). Väljas keelab HDR-i mängude puhul, millel on ähmane või katkine pilt.",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -531,7 +602,12 @@
     "install": {
         "path": "Valige paigaldustee",
         "anticheat": {
-            "details": "Üksikasjad"
+            "details": "Üksikasjad",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -1108,7 +1184,15 @@
             "automatic": "Automaatne",
             "fallback": "Seniks kasutab Play",
             "title": "Käivitatav mängu versioon",
-            "host": "Selle masina Steam"
+            "host": "Selle masina Steam",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "GOG mängude ostmine läbi Heroicu aitab projekti toetada.",
         "addgamestosteam-real-description": "Lisage iga paigaldatud mäng oma Steami varamusse kui otsetee.",
@@ -1174,8 +1258,36 @@
         "legendary-api-timeout": "Epic API ajalimiit (sekundites)",
         "legendary-api-timeout-description": "Kui kaua Legendary ootab Epicu serverite järele enne allaandmist. Tõsta seda arvu, kui teie Epicu varamu laadimine ebaõnnestub timeout veaga, mis võib juhtuda suurte varamute puhul.",
         "aureliaLinuxRuntime": {
-            "none": "Puudub (otse masinal)"
-        }
+            "none": "Puudub (otse masinal)",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "steamPlatformSwitchInstall-description": "",
+        "windowsSteamPrefix": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1367,7 +1479,9 @@
                 "main": "Kinnita / vali",
                 "enter": "Saada / ava klaviatuur",
                 "context": "Valikute menüü",
-                "nextPage": "Lehekülg alla"
+                "nextPage": "Lehekülg alla",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "Kontrollerit ei tuvastatud. Vajutage nuppu, et süsteem sellest teada annaks.",
@@ -2151,7 +2265,26 @@
             "extrasSummary_one": "{{count}} failid · {{size}}",
             "extrasSummary_other": "{{count}} failid · {{size}}",
             "gameGroup": "Mängu pealkiri",
-            "close": "Sulge"
+            "close": "Sulge",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

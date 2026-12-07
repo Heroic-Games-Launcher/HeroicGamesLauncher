@@ -796,11 +796,15 @@ class GlobalState extends PureComponent<Props> {
   }
 
   // Shared post-login handling for both the credentials and QR Steam flows.
-  private finishSteamLogin = async (response: {
-    status: 'done' | 'error'
-    error?: string
-  }) => {
+  private finishSteamLogin = async (
+    response: {
+      status: 'done' | 'error'
+      error?: string
+    },
+    onAuthenticated?: () => void
+  ) => {
     if (response.status === 'done') {
+      onAuthenticated?.()
       const userInfo = await window.api.getSteamUserInfo()
       this.setState({
         steam: {
@@ -831,16 +835,19 @@ class GlobalState extends PureComponent<Props> {
     return response
   }
 
-  steamLogin = async (credentials: SteamLoginData) => {
+  steamLogin = async (
+    credentials: SteamLoginData,
+    onAuthenticated?: () => void
+  ) => {
     console.log('logging steam')
     const response = await window.api.loginSteam(credentials)
-    return this.finishSteamLogin(response)
+    return this.finishSteamLogin(response, onAuthenticated)
   }
 
-  steamLoginQr = async () => {
+  steamLoginQr = async (onAuthenticated?: () => void) => {
     console.log('logging steam (QR)')
     const response = await window.api.loginSteamQr()
-    return this.finishSteamLogin(response)
+    return this.finishSteamLogin(response, onAuthenticated)
   }
 
   steamLogout = async () => {

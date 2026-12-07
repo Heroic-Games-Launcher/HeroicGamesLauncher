@@ -11,7 +11,19 @@
             "message": "Ez eltarthat egy ideig, biztos vagy benne?",
             "path": "Válaszd ki az áthelyezés célját",
             "title": "Játéktelepítés áthelyezése",
-            "steamMessage": "Megnyílik a Steam tárhelykezelője, ahol áthelyezheted a játékot egy másik meghajtóra. A Heroic a művelet befejezése után újratölt."
+            "steamMessage": "Megnyílik a Steam tárhelykezelője, ahol áthelyezheted a játékot egy másik meghajtóra. A Heroic a művelet befejezése után újratölt.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NEM",
         "repair": {
@@ -72,7 +84,8 @@
             "message": "Ez a játék offline módban nem biztos, hogy megfelelően működik. Szeretnéd így is elindítani?",
             "playAnyway": "Indítás így is",
             "title": "Offline figyelmeztetés"
-        }
+        },
+        "cancel": "Mégse"
     },
     "button": {
         "add_to_favourites": "Hozzáadás a kedvencekhez",
@@ -168,7 +181,10 @@
         "coverAlt": "{{title}} borítóképe",
         "logoAlt": "{{title}} logója",
         "screenshotAlt": "{{title}} {{index}}. képernyőképe",
-        "screenshots": "Képernyőképek"
+        "screenshots": "Képernyőképek",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": ""
     },
     "gamecard": {
         "moving": "Áthelyezés",
@@ -241,8 +257,14 @@
         "tabs": {
             "dlcs": "DLC-k",
             "installation": "Telepítés",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -363,6 +385,35 @@
         "install": {
             "installing": "{{title}} telepítése…",
             "waiting-log": "Várakozás a telepítő kimenetére…"
+        },
+        "advanced": {
+            "title": "Speciális"
+        },
+        "presets": {
+            "add": "Hozzáadás",
+            "badge-launcher": "Indítás",
+            "cancel": "Mégse",
+            "closing": {
+                "cancel": "Telepítés folytatása"
+            },
+            "custom": {
+                "action": "Egyéni"
+            },
+            "error": {
+                "title": "Valami elromlott"
+            },
+            "installed": "Telepítve",
+            "running": {
+                "waiting-log": "Várakozás a telepítő kimenetére…"
+            },
+            "step": {
+                "install": "Telepítés",
+                "options": "Beállítások",
+                "options-desc": "Futtatható fájl és beállítások"
+            },
+            "warning": {
+                "cancel": "Mégse"
+            }
         }
     },
     "specs": {
@@ -402,7 +453,9 @@
         "importing": "Importálás",
         "removed": "Eltávolítás",
         "unavailable": "Nem érhető el",
-        "delisted": "Már nincs listázva"
+        "delisted": "Már nincs listázva",
+        "moving-preparing": "Előkészítés…",
+        "moving-short": "Áthelyezés"
     },
     "submenu": {
         "addShortcut": "Parancsikon hozzáadása",
@@ -486,7 +539,23 @@
         },
         "status": {
             "bundle": "Csomagok",
-            "unowned": "Nincs megvásárolva"
+            "unowned": "Nincs megvásárolva",
+            "free": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -509,5 +578,10 @@
         "title": "Figyelem",
         "delisted": "A(z) {{title}} már nincs listázva a Steamen.\n\nFutnia kellene, de lehet, hogy már nem fog frissítéseket kapni.",
         "removed": "A(z) {{title}} el lett távolítva a Steamről.\n\nElőfordulhat, hogy az online funkciók nem működnek, vagy maga a saját sem fut."
+    },
+    "scan-games": {
+        "button": "Telepített játékok",
+        "cancel": "Mégse",
+        "title": "Telepített játékok"
     }
 }

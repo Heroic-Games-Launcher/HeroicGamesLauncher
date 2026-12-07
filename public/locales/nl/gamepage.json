@@ -11,7 +11,19 @@
             "message": "Dit kan lang duren, weet u het zeker?",
             "path": "Selecteer de locatie waarnaar u het wilt verplaatsen",
             "title": "Spel installatie verplaatsen",
-            "steamMessage": "De opslagbeheer van Steam zal deze game verplaatsen naar een andere schijf. Heroic vernieuwd zich wanneer het klaar is."
+            "steamMessage": "De opslagbeheer van Steam zal deze game verplaatsen naar een andere schijf. Heroic vernieuwd zich wanneer het klaar is.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NEE",
         "repair": {
@@ -26,7 +38,8 @@
             "image": "Selecteer afbeelding"
         },
         "sideload": {
-            "exe": "Selecteer uitvoerbaar bestand"
+            "exe": "Selecteer uitvoerbaar bestand",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Doorgaan met installeren",
@@ -46,7 +59,8 @@
             "prefix_warning": "Het Wine-voorvoegsel voor dit spel is het standaardvoorvoegsel. Als u het echt wilt verwijderen, moet u dit handmatig doen.",
             "dlc": "Wilt u deze \"{{title}}\" DLC verwijderen?",
             "cannotUninstallEpic": "Epic Games kan niet verwijderd worden wanneer een ander Epic spel wordt geïnstalleerd.",
-            "gameIsRunning": "{{title}} draait. Sluit het programma om het te verwijderen."
+            "gameIsRunning": "{{title}} draait. Sluit het programma om het te verwijderen.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Dit spel heeft een update, update nu toepassen?",
@@ -71,7 +85,8 @@
         "sync": {
             "force_download_warning": "Lokale spelbestanden worden verwijderd. Wilt u doorgaan?",
             "force_upload_warning": "Cloudbestanden zullen overschreven worden. Wilt u doorgaan?"
-        }
+        },
+        "cancel": "Annuleren"
     },
     "button": {
         "add_to_favourites": "Voeg toe aan favorieten",
@@ -249,7 +264,8 @@
         },
         "components": {
             "required": "Vereist"
-        }
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -257,7 +273,7 @@
             "not-installable-game": "Spel kan NIET worden geïnstalleerd"
         },
         "playing": {
-            "start": "Nu spelen",
+            "start": "Spelen",
             "stop": "Aan het spelen (Stoppen)",
             "start_with_logs": "",
             "start_with_logs_hint": ""
@@ -316,7 +332,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Plak een foto URL hier",
@@ -338,7 +360,7 @@
             "compat": "Compatibiliteit controleren",
             "finish": "Gereed",
             "install": "Installatie stoppen",
-            "install-desc": "",
+            "install-desc": "Voer installeerder uit",
             "finish-desc": "",
             "meta": "",
             "meta-desc": "",
@@ -349,6 +371,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Installatie stoppen",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Doorgaan met installeren"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Annuleren"
+            },
+            "downloading": "",
+            "cancel": "Annuleren",
+            "installed": "Geïnstalleerd",
+            "add": "Voeg toe"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Geavanceerd"
         }
     },
     "specs": {
@@ -386,7 +510,11 @@
         "redist": "Herverdelers installeren {{redist}}",
         "winetricks": "Winetricks verbeteringen toepassen",
         "importing": "Importeren",
-        "unavailable": "Niet beschikbaar"
+        "unavailable": "Niet beschikbaar",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": "",
+        "moving-short": "Aan het verplaatsen"
     },
     "submenu": {
         "addShortcut": "Snelkoppeling toevoegen",
@@ -423,7 +551,12 @@
         },
         "versionCollapsable": "Game Versie",
         "dlcsCollapsible": "DLC",
-        "nodlcs": "Geen DLC beschikbaar"
+        "nodlcs": "Geen DLC beschikbaar",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Dit spel wordt beheerd door een third-party applicatie",
@@ -473,7 +606,15 @@
             }
         },
         "locked": {
-            "add": "Voeg toe aan catalogus"
+            "add": "Voeg toe aan catalogus",
+            "open": "",
+            "title": "",
+            "message": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": "Geen eigenaar"
         }
     },
     "steam": {
@@ -491,6 +632,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Annuleren"
+        "cancel": "Annuleren",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installed Games",
+        "cancel": "Annuleren",
+        "title": "Installed Games"
     }
 }

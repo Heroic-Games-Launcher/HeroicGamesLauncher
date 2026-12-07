@@ -1,0 +1,61 @@
+{
+    "button": {
+        "close": "Aizvērt",
+        "copied": "Nokopēts!",
+        "copy": "Kopēt",
+        "error": "Kļūda, mēģiniet citu kodu",
+        "itchio_error": "Kļūda, mēģiniet citu API atslēgu",
+        "loading": "Ielādē",
+        "login": "Pieteikties",
+        "open": "Atvērt saiti"
+    },
+    "itchio": {
+        "api_key_placeholder": "Ielīmējiet savu API atslēgu",
+        "instructions": "Ja parastā itch.io pieteikšanās nedarbojas, varat pieteikties ar personīgo API atslēgu. Atveriet savu itch.io API atslēgu lapu, izveidojiet atslēgu un ielīmējiet to zemāk.",
+        "paste_and_login": "Ielīmēt no starpliktuves un pieteikties"
+    },
+    "message": {
+        "part1": "Lai pieteiktos un instalētu savas spēles, vispirms izpildiet tālāk norādītās darbības:",
+        "part2": "Atveriet",
+        "part3": "Epic veikalu šeit",
+        "part4": ", piesakieties savā kontā un nokopējiet",
+        "part5": "autorizācijas koda numuru",
+        "part6": "Ielīmējiet",
+        "part7": "autorizācijas koda numuru",
+        "part8": "zemāk esošajā ievades laukā un noklikšķiniet uz pieteikšanās pogas."
+    },
+    "sid": {
+        "paste_and_login": "Ielīmēt no starpliktuves un pieteikties",
+        "placeholder": "Ielīmējiet SID kodu šeit"
+    },
+    "steam": {
+        "accountName": "Pieteikties ar konta nosaukumu",
+        "error": "Pieteikšanās neizdevās. Pārbaudiet akreditācijas datus un Steam Guard kodu.",
+        "guard": {
+            "device": "Ievadiet savu Steam Guard kodu",
+            "deviceConfirmation": "Apstipriniet šo pieteikšanos savā Steam Mobile lietotnē.",
+            "email": "Ievadiet kodu, kas nosūtīts uz jūsu e-pastu",
+            "placeholder": "Steam Guard kods"
+        },
+        "notice": {
+            "agree": "Piekrītu",
+            "text": "Lai izmantotu šo iespēju, jābūt instalētam Steam klientam.\n\nSteam atbalsts ir jauns, tāpēc dažas spēles var nepalaisties, arī Valve veidotās spēles, piemēram, Half-Life 2.\n\nTiešsaistes spēlēm var būt vajadzīgs darbojošs Steam klients, un spēles ar pretkrāpšanas aizsardzību, visticamāk, nedarbosies.\n\nLūdzu, ziņojiet par problēmām Discord vai GitHub.",
+            "title": "Uzmanību"
+        },
+        "password": "Parole",
+        "qr": {
+            "caption": "Izmantojiet Steam Mobile lietotni, lai pieteiktos ar QR kodu",
+            "denied": "Pieteikšanās tika noraidīta Steam Mobile lietotnē.",
+            "error": "Pieteikšanās ar QR kodu neizdevās. Lūdzu, mēģiniet vēlreiz.",
+            "expired": "QR koda derīgums beidzās, pirms tas tika apstiprināts. Lūdzu, mēģiniet vēlreiz.",
+            "offline": "Neizdevās sazināties ar Steam. Pārbaudiet interneta savienojumu.",
+            "scanned": "Noskenēts — apstipriniet pieteikšanos savā Steam Mobile lietotnē.",
+            "title": "Vai arī piesakieties ar QR kodu"
+        },
+        "signingIn": "Notiek pieteikšanās…",
+        "submitCode": "Iesniegt kodu",
+        "username": "Lietotājvārds",
+        "welcome": "Pieteikšanās Steam"
+    },
+    "welcome": "Laipni lūdzam!"
+}
