@@ -10,10 +10,19 @@ import {
   renameSync,
   rmSync,
   statSync,
+  symlinkSync,
   unlinkSync
 } from 'graceful-fs'
-import { basename, extname, join } from 'path'
-import AdmZip from 'adm-zip'
+import {
+  basename,
+  dirname,
+  extname,
+  isAbsolute,
+  join,
+  resolve,
+  sep
+} from 'path'
+import { Entry, open as openZip } from 'yauzl'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { isMac, isWindows } from 'backend/constants/environment'
 import { runWineCommand } from 'backend/launcher'
@@ -215,8 +224,98 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
   )
 }
 
-function extractZip(archivePath: string, destination: string) {
-  new AdmZip(archivePath).extractAllTo(destination, true)
+function extractZip(archivePath: string, destination: string): Promise<void> {
+  return new Promise((resolvePromise, reject) => {
+    openZip(archivePath, { lazyEntries: true }, (openError, zipFile) => {
+      if (openError || !zipFile) {
+        reject(openError ?? new Error(`Could not open zip: ${archivePath}`))
+        return
+      }
+
+      const destinationRoot = resolve(destination) + sep
+
+      const fail = (error: Error) => {
+        try {
+          zipFile.close()
+        } catch {
+          // already closed
+        }
+        reject(error)
+      }
+
+      zipFile.on('error', fail)
+      zipFile.on('end', () => resolvePromise())
+      zipFile.on('entry', (entry: Entry) => {
+        const entryName = entry.fileName.replace(/\\/g, '/')
+        const target = resolve(destination, entryName)
+
+        if (!target.startsWith(destinationRoot)) {
+          fail(
+            new Error(`Zip entry escapes the destination: ${entry.fileName}`)
+          )
+          return
+        }
+
+        const mode = (entry.externalFileAttributes >>> 16) & 0xffff
+        const isSymlink = (mode & 0o170000) === 0o120000
+
+        if (entryName.endsWith('/')) {
+          mkdirSync(target, { recursive: true })
+          zipFile.readEntry()
+          return
+        }
+
+        mkdirSync(dirname(target), { recursive: true })
+
+        zipFile.openReadStream(entry, (streamError, stream) => {
+          if (streamError || !stream) {
+            fail(streamError ?? new Error(`Could not read ${entry.fileName}`))
+            return
+          }
+
+          if (isSymlink) {
+            const chunks: Buffer[] = []
+            stream.on('data', (chunk: Buffer) => chunks.push(chunk))
+            stream.on('error', fail)
+            stream.on('end', () => {
+              const linkTarget = Buffer.concat(chunks).toString('utf8')
+              const resolvedLink = resolve(dirname(target), linkTarget)
+              if (
+                isAbsolute(linkTarget) ||
+                !resolvedLink.startsWith(destinationRoot)
+              ) {
+                fail(
+                  new Error(
+                    `Zip symlink escapes the destination: ${entry.fileName}`
+                  )
+                )
+                return
+              }
+              try {
+                rmSync(target, { force: true })
+                symlinkSync(linkTarget, target)
+              } catch (error) {
+                fail(error instanceof Error ? error : new Error(String(error)))
+                return
+              }
+              zipFile.readEntry()
+            })
+            return
+          }
+
+          const writer = createWriteStream(target, {
+            mode: mode & 0o777 || 0o644
+          })
+          stream.on('error', fail)
+          writer.on('error', fail)
+          writer.on('close', () => zipFile.readEntry())
+          stream.pipe(writer)
+        })
+      })
+
+      zipFile.readEntry()
+    })
+  })
 }
 
 async function runShellInstaller(ctx: InstallContext) {
