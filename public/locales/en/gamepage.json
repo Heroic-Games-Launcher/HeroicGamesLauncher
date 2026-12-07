@@ -278,7 +278,14 @@
             "wine": "Wine"
         },
         "wineprefix": "WinePrefix",
-        "wineversion": "Wine version"
+        "wineversion": "Wine version",
+        "humble-windows-warning": {
+            "title": "About to install a Humble Bundle game",
+            "intro": "Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.",
+            "pick_folder": "If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:",
+            "continue": "Continue",
+            "continue-no-again": "Continue and don't show again"
+        }
     },
     "itchio": {
         "catalog": {
