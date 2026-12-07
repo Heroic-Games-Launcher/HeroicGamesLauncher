@@ -223,7 +223,6 @@ export async function fetchItemDownloads(
   itemId: string
 ): Promise<HumbleDownloadVariant[]> {
   const html = await fetchText(`${HUMBLE_LIBRARY_URL}/content/${itemId}`)
-  await getSignedActionId(html)
 
   const flight = decodeFlightHtml(html)
   const item = extractJsonAfter(flight, '"userLibraryItem":') as
@@ -237,7 +236,15 @@ export async function fetchItemDownloads(
     | undefined
 
   const entitlements = item?.entitlements?.downloads ?? []
-  return entitlements.flatMap((entitlement) => entitlement.downloads ?? [])
+  const variants = entitlements.flatMap(
+    (entitlement) => entitlement.downloads ?? []
+  )
+
+  if (variants.length) {
+    await getSignedActionId(html)
+  }
+
+  return variants
 }
 
 export async function fetchSignedUrls(
