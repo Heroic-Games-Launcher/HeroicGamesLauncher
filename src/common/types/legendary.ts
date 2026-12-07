@@ -247,3 +247,9 @@ export interface SelectiveDownload {
   description: string
   required?: boolean
 }
+
+export interface EpicPlaytimeSession {
+  appName: string
+  startTime: string
+  endTime: string
+}

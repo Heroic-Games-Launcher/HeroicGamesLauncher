@@ -15,7 +15,8 @@ import {
   LegendaryInstallPlatform,
   ResponseDataLegendaryAPI,
   SelectiveDownload,
-  GameOverride
+  GameOverride,
+  EpicPlaytimeSession
 } from 'common/types/legendary'
 import { LegendaryUser } from './user'
 import {
@@ -33,6 +34,8 @@ import {
   logWarning
 } from 'backend/logger'
 import {
+  epicPlaytimeMachineId,
+  epicPlaytimeSyncQueue,
   gamesOverrideStore,
   installStore,
   libraryStore
@@ -59,12 +62,31 @@ import { isWindows } from 'backend/constants/environment'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 import LegendaryGame from './games'
+import {
+  buildPlaytimeSession,
+  getPlaytimeTotals,
+  isRetryableStatus,
+  postPlaytimeSession
+} from './playtime'
+import { httpStatus, summarizeError } from 'backend/utils/error_summary'
+import { randomUUID } from 'node:crypto'
 
 const fallBackImage = 'fallback'
 
 const allGames: Set<string> = new Set()
 let installedGames: Map<string, InstalledJsonMetadata> = new Map()
 const library: Map<string, GameInfo> = new Map()
+
+function getEpicMachineId(): string {
+  const existing = epicPlaytimeMachineId.get('machineId')
+  if (existing) {
+    return existing
+  }
+
+  const machineId = randomUUID()
+  epicPlaytimeMachineId.set('machineId', machineId)
+  return machineId
+}
 
 export default class LegendaryLibraryManager implements LibraryManager {
   private readonly gameCache: Map<LegendaryAppName, LegendaryGame> = new Map()
@@ -161,6 +183,179 @@ export default class LegendaryLibraryManager implements LibraryManager {
     installedCache.push(...thirdPartyGames)
 
     installedGames = new Map(installedCache)
+  }
+
+  async getEpicPlaytime(appName: string): Promise<number | undefined> {
+    if (!isOnline()) {
+      return
+    }
+
+    try {
+      let auth = await LegendaryUser.getAuthToken()
+      if (!auth) {
+        return
+      }
+
+      let totals: Record<string, number>
+
+      try {
+        totals = await getPlaytimeTotals(auth.accessToken, auth.accountId)
+      } catch (error) {
+        if (httpStatus(error) !== 401) {
+          logWarning(
+            ['Failed to fetch playtime from Epic:', summarizeError(error)],
+            LogPrefix.Legendary
+          )
+          return
+        }
+
+        auth = await LegendaryUser.getAuthToken(true)
+        if (!auth) {
+          return
+        }
+
+        try {
+          totals = await getPlaytimeTotals(auth.accessToken, auth.accountId, {
+            forceRefresh: true
+          })
+        } catch (retryError) {
+          logWarning(
+            [
+              'Failed to fetch playtime from Epic after refreshing token:',
+              summarizeError(retryError)
+            ],
+            LogPrefix.Legendary
+          )
+          return
+        }
+      }
+
+      const minutes = totals[appName]
+      if (!minutes) {
+        return
+      }
+
+      return minutes
+    } catch (error) {
+      logWarning(
+        ['Failed to get playtime for', appName, summarizeError(error)],
+        LogPrefix.Legendary
+      )
+      return
+    }
+  }
+
+  async postEpicPlaytimeSession(
+    session: EpicPlaytimeSession
+  ): Promise<{ status: number } | null> {
+    const body = buildPlaytimeSession(
+      session.appName,
+      new Date(session.startTime),
+      new Date(session.endTime),
+      getEpicMachineId()
+    )
+
+    const post = async (auth: { accessToken: string; accountId: string }) => {
+      try {
+        const status = await postPlaytimeSession(
+          auth.accessToken,
+          auth.accountId,
+          body
+        )
+        return { status }
+      } catch (error) {
+        const status = httpStatus(error)
+        if (status === undefined) {
+          logDebug(
+            ['Failed to post playtime session:', summarizeError(error)],
+            LogPrefix.Legendary
+          )
+          return null
+        }
+        return { status }
+      }
+    }
+
+    let auth = await LegendaryUser.getAuthToken()
+    if (!auth) {
+      logWarning(
+        'Unable to post playtime session, credentials not present',
+        LogPrefix.Legendary
+      )
+      return null
+    }
+
+    let result = await post(auth)
+
+    if (result?.status === 401) {
+      auth = await LegendaryUser.getAuthToken(true)
+      if (!auth) {
+        return result
+      }
+      result = await post(auth)
+    }
+
+    return result
+  }
+
+  async syncQueuedEpicPlaytime() {
+    if (epicPlaytimeSyncQueue.has('lock')) {
+      return
+    }
+
+    if (!isOnline()) {
+      return
+    }
+
+    const auth = await LegendaryUser.getAuthToken()
+    if (!auth) {
+      logWarning(
+        'Unable to sync queued playtime, credentials not present',
+        LogPrefix.Legendary
+      )
+      return
+    }
+
+    const queue = epicPlaytimeSyncQueue.get('queue', [])
+    if (queue.length === 0) {
+      return
+    }
+
+    epicPlaytimeSyncQueue.set('lock', [])
+    const failed: EpicPlaytimeSession[] = []
+
+    try {
+      for (const session of queue) {
+        const response = await this.postEpicPlaytimeSession(session)
+
+        if (response && response.status >= 200 && response.status < 300) {
+          continue
+        }
+
+        if (response && !isRetryableStatus(response.status)) {
+          logWarning(
+            [
+              'Discarding playtime session for',
+              session.appName,
+              'rejected with HTTP',
+              `${response.status}`
+            ],
+            LogPrefix.Legendary
+          )
+          continue
+        }
+
+        failed.push(session)
+      }
+    } finally {
+      epicPlaytimeSyncQueue.set('queue', failed)
+      epicPlaytimeSyncQueue.delete('lock')
+    }
+
+    logInfo(
+      ['Finished posting playtime sessions to Epic', 'failed:', failed.length],
+      LogPrefix.Legendary
+    )
   }
 
   private defaultExecResult = {
