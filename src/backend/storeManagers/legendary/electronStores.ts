@@ -1,7 +1,7 @@
 import CacheStore from '../../cache'
 import { ExtraInfo, GameInfo } from 'common/types'
 import {
-  EpicPlaytimeSession,
+  EpicPlaytimeQueueItem,
   GameOverride,
   LegendaryInstallInfo
 } from 'common/types/legendary'
@@ -30,9 +30,9 @@ export const gamesOverrideStore: CacheStore<GameOverride, 'gamesOverride'> =
 
 export const gameInfoStore = new CacheStore<ExtraInfo>('legendary_gameinfo')
 
-export const epicPlaytimeSyncQueue = new CacheStore<Array<EpicPlaytimeSession>>(
-  'legendary_playtime_sync_queue'
-)
+export const epicPlaytimeSyncQueue = new CacheStore<
+  Array<EpicPlaytimeQueueItem>
+>('legendary_playtime_sync_queue')
 
 export const epicPlaytimeMachineId = new CacheStore<string>(
   'legendary_playtime_machine_id',

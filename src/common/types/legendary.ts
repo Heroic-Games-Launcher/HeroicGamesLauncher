@@ -253,3 +253,8 @@ export interface EpicPlaytimeSession {
   startTime: string
   endTime: string
 }
+
+export interface EpicPlaytimeQueueItem {
+  session: EpicPlaytimeSession
+  accountId?: string
+}

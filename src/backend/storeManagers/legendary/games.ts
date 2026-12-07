@@ -87,9 +87,12 @@ import { fakeEpicExePath } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
 
-function queuePlaytimeSession(session: EpicPlaytimeSession) {
+function queuePlaytimeSession(
+  session: EpicPlaytimeSession,
+  accountId?: string
+) {
   const queue = epicPlaytimeSyncQueue.get('queue', [])
-  queue.push(session)
+  queue.push({ session, accountId })
   epicPlaytimeSyncQueue.set('queue', queue)
 }
 
@@ -1213,15 +1216,6 @@ export default class LegendaryGame implements Game {
       endTime: finishedPlayingDate.toISOString()
     }
 
-    const auth = await LegendaryUser.getAuthToken()
-    if (!auth) {
-      logWarning('Unable to post session, credentials not present', {
-        prefix: LogPrefix.Legendary
-      })
-      queuePlaytimeSession(session)
-      return
-    }
-
     if (!isOnline()) {
       logWarning('App offline, unable to post new session at this time', {
         prefix: LogPrefix.Legendary
@@ -1233,13 +1227,22 @@ export default class LegendaryGame implements Game {
       return
     }
 
+    const auth = await LegendaryUser.getAuthToken()
+    if (!auth) {
+      logWarning('Unable to post session, credentials not present', {
+        prefix: LogPrefix.Legendary
+      })
+      queuePlaytimeSession(session)
+      return
+    }
+
     const response = await libraryManagerMap['legendary']
       .postEpicPlaytimeSession(session)
       .catch(() => null)
 
     if (!response) {
       logError('Failed to post session', { prefix: LogPrefix.Legendary })
-      queuePlaytimeSession(session)
+      queuePlaytimeSession(session, auth.accountId)
       return
     }
 
@@ -1253,7 +1256,7 @@ export default class LegendaryGame implements Game {
       }
 
       logError('Failed to post session', { prefix: LogPrefix.Legendary })
-      queuePlaytimeSession(session)
+      queuePlaytimeSession(session, auth.accountId)
       return
     }
 

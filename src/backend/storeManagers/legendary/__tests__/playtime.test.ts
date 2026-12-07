@@ -68,6 +68,10 @@ beforeEach(() => {
   epicPlaytimeMachineId.delete('machineId')
 })
 
+afterEach(() => {
+  jest.restoreAllMocks()
+})
+
 describe('parsePlaytimeTotals', () => {
   test('converts seconds to whole minutes', () => {
     expect(
@@ -279,18 +283,26 @@ describe('LegendaryLibraryManager playtime', () => {
   })
 
   test('sync drops non-retryable sessions and keeps retryable ones', async () => {
-    epicPlaytimeSyncQueue.set('queue', [
+    mockGetAuthToken.mockResolvedValue(auth)
+    const queue = [
       {
-        appName: 'Rejected',
-        startTime: '2026-01-02T03:04:05.000Z',
-        endTime: '2026-01-02T04:05:06.000Z'
+        session: {
+          appName: 'Rejected',
+          startTime: '2026-01-02T03:04:05.000Z',
+          endTime: '2026-01-02T04:05:06.000Z'
+        },
+        accountId: auth.accountId
       },
       {
-        appName: 'RetryLater',
-        startTime: '2026-01-02T05:04:05.000Z',
-        endTime: '2026-01-02T06:05:06.000Z'
+        session: {
+          appName: 'RetryLater',
+          startTime: '2026-01-02T05:04:05.000Z',
+          endTime: '2026-01-02T06:05:06.000Z'
+        },
+        accountId: auth.accountId
       }
-    ])
+    ]
+    epicPlaytimeSyncQueue.set('queue', queue)
 
     const post = jest.spyOn(manager, 'postEpicPlaytimeSession')
     post.mockResolvedValueOnce({ status: 400 })
@@ -298,28 +310,74 @@ describe('LegendaryLibraryManager playtime', () => {
 
     await manager.syncQueuedEpicPlaytime()
 
-    expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([
+    expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([queue[1]])
+    expect(epicPlaytimeSyncQueue.has('lock')).toBe(false)
+  })
+
+  test('sync drops sessions queued for another account', async () => {
+    mockGetAuthToken.mockResolvedValue({
+      accessToken: 'access-token',
+      accountId: 'current-account'
+    })
+    epicPlaytimeSyncQueue.set('queue', [
       {
-        appName: 'RetryLater',
-        startTime: '2026-01-02T05:04:05.000Z',
-        endTime: '2026-01-02T06:05:06.000Z'
+        session: {
+          appName: 'OtherAccount',
+          startTime: '2026-01-02T03:04:05.000Z',
+          endTime: '2026-01-02T04:05:06.000Z'
+        },
+        accountId: 'other-account'
       }
     ])
-    expect(epicPlaytimeSyncQueue.has('lock')).toBe(false)
+
+    const post = jest.spyOn(manager, 'postEpicPlaytimeSession')
+
+    await manager.syncQueuedEpicPlaytime()
+
+    expect(post).not.toHaveBeenCalled()
+    expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([])
+  })
+
+  test('sync posts sessions queued without an account', async () => {
+    mockGetAuthToken.mockResolvedValue({
+      accessToken: 'access-token',
+      accountId: 'current-account'
+    })
+    epicPlaytimeSyncQueue.set('queue', [
+      {
+        session: {
+          appName: 'Legacy',
+          startTime: '2026-01-02T03:04:05.000Z',
+          endTime: '2026-01-02T04:05:06.000Z'
+        }
+      }
+    ])
+    mockAxiosPut.mockResolvedValue({ status: 204 })
+
+    await manager.syncQueuedEpicPlaytime()
+
+    expect(mockAxiosPut).toHaveBeenCalledWith(
+      `${EPIC_PLAYTIME_HOST}/library/api/public/playtime/account/current-account`,
+      expect.anything(),
+      expect.anything()
+    )
+    expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([])
   })
 
   test('sync keeps the queue untouched while offline', async () => {
     mockIsOnline.mockReturnValue(false)
-    const session = {
-      appName: 'Queued',
-      startTime: '2026-01-02T03:04:05.000Z',
-      endTime: '2026-01-02T04:05:06.000Z'
+    const item = {
+      session: {
+        appName: 'Queued',
+        startTime: '2026-01-02T03:04:05.000Z',
+        endTime: '2026-01-02T04:05:06.000Z'
+      }
     }
-    epicPlaytimeSyncQueue.set('queue', [session])
+    epicPlaytimeSyncQueue.set('queue', [item])
 
     await manager.syncQueuedEpicPlaytime()
 
-    expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([session])
+    expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([item])
   })
 
   test('converts the get-token command to arguments', () => {
@@ -381,12 +439,15 @@ describe('LegendaryGame.updateEpicPlaytime', () => {
 
     expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([
       {
-        appName: 'PlayedApp',
-        startTime: start.toISOString(),
-        endTime: end.toISOString()
+        session: {
+          appName: 'PlayedApp',
+          startTime: start.toISOString(),
+          endTime: end.toISOString()
+        }
       }
     ])
     expect(mockRunOnceWhenOnline).toHaveBeenCalled()
+    expect(mockGetAuthToken).not.toHaveBeenCalled()
     expect(mockAxiosPut).not.toHaveBeenCalled()
   })
 
@@ -397,9 +458,12 @@ describe('LegendaryGame.updateEpicPlaytime', () => {
 
     expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([
       {
-        appName: 'PlayedApp',
-        startTime: start.toISOString(),
-        endTime: end.toISOString()
+        session: {
+          appName: 'PlayedApp',
+          startTime: start.toISOString(),
+          endTime: end.toISOString()
+        },
+        accountId: auth.accountId
       }
     ])
   })
@@ -412,16 +476,18 @@ describe('LegendaryGame.updateEpicPlaytime', () => {
     expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([])
   })
 
-  test('queues the session when no token is available', async () => {
+  test('queues the session without an account when no token is available', async () => {
     mockGetAuthToken.mockResolvedValue(undefined)
 
     await game.updateEpicPlaytime(start, end)
 
     expect(epicPlaytimeSyncQueue.get('queue', [])).toEqual([
       {
-        appName: 'PlayedApp',
-        startTime: start.toISOString(),
-        endTime: end.toISOString()
+        session: {
+          appName: 'PlayedApp',
+          startTime: start.toISOString(),
+          endTime: end.toISOString()
+        }
       }
     ])
     expect(mockAxiosPut).not.toHaveBeenCalled()

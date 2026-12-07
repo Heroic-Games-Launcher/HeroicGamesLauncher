@@ -16,6 +16,7 @@ import {
   ResponseDataLegendaryAPI,
   SelectiveDownload,
   GameOverride,
+  EpicPlaytimeQueueItem,
   EpicPlaytimeSession
 } from 'common/types/legendary'
 import { LegendaryUser } from './user'
@@ -322,11 +323,23 @@ export default class LegendaryLibraryManager implements LibraryManager {
     }
 
     epicPlaytimeSyncQueue.set('lock', [])
-    const failed: EpicPlaytimeSession[] = []
+    const failed: EpicPlaytimeQueueItem[] = []
 
     try {
-      for (const session of queue) {
-        const response = await this.postEpicPlaytimeSession(session)
+      for (const item of queue) {
+        if (item.accountId !== undefined && item.accountId !== auth.accountId) {
+          logWarning(
+            [
+              'Discarding playtime session for',
+              item.session.appName,
+              'queued for another Epic account'
+            ],
+            LogPrefix.Legendary
+          )
+          continue
+        }
+
+        const response = await this.postEpicPlaytimeSession(item.session)
 
         if (response && response.status >= 200 && response.status < 300) {
           continue
@@ -336,7 +349,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
           logWarning(
             [
               'Discarding playtime session for',
-              session.appName,
+              item.session.appName,
               'rejected with HTTP',
               `${response.status}`
             ],
@@ -345,7 +358,7 @@ export default class LegendaryLibraryManager implements LibraryManager {
           continue
         }
 
-        failed.push(session)
+        failed.push(item)
       }
     } finally {
       epicPlaytimeSyncQueue.set('queue', failed)
