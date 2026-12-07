@@ -1,7 +1,7 @@
 import { addTestOnlyListener, sendFrontendMessage } from 'backend/ipc'
 import { TypeCheckedStoreBackend } from 'backend/electron_store'
 import type { DMQueueElement } from 'common/types'
-import { holdQueueForTests } from './downloadqueue'
+import { getQueueInformation, holdQueueForTests } from './downloadqueue'
 
 const downloadManager = new TypeCheckedStoreBackend('downloadManager', {
   cwd: 'store',
@@ -12,7 +12,8 @@ const downloadManager = new TypeCheckedStoreBackend('downloadManager', {
 addTestOnlyListener('setDMQueueStub', (elements: DMQueueElement[]) => {
   holdQueueForTests(true)
   downloadManager.set('queue', elements)
-  sendFrontendMessage('changedDMQueueInformation', elements, 'idle')
+  const queue = getQueueInformation()
+  sendFrontendMessage('changedDMQueueInformation', queue.elements, queue.state)
 })
 
 addTestOnlyListener('resetDMQueueStub', () => {

@@ -252,7 +252,7 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
                 <DownloadManagerHeader time="queued" />
                 {plannendElements.map((el, index) => (
                   <DownloadManagerItem
-                    key={el.params.appName}
+                    key={`${el.params.runner}-${el.params.appName}`}
                     element={el}
                     current={false}
                     position={index + 1}

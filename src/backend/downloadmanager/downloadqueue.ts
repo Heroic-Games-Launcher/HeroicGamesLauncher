@@ -311,6 +311,7 @@ async function addToQueue(
     el.params.appName === element.params.appName &&
     el.params.runner === element.params.runner
   const added: DMQueueElement[] = []
+  let redistElement: DMQueueElement | undefined
 
   if (!downloadManager.get('queue', []).some(sameElement)) {
     const gameInfo = libraryManagerMap[element.params.runner].getGameInfo(
@@ -355,9 +356,8 @@ async function addToQueue(
         const newDependencies = installInfo.manifest.dependencies || []
         if (newDependencies?.length || !existsSync(gogRedistPath)) {
           // create redist element
-          const redistElement = createRedistDMQueueElement()
+          redistElement = createRedistDMQueueElement()
           redistElement.params.dependencies = newDependencies
-          added.push(redistElement)
         }
       }
     } else {
@@ -366,7 +366,7 @@ async function addToQueue(
   }
 
   // No awaits below: concurrent adds stay ordered.
-  const elements = downloadManager.get('queue', [])
+  const elements = dedupeQueue(downloadManager.get('queue', []))
   const elementIndex = elements.findIndex(sameElement)
   // Paused head yields to user downloads.
   const displacePaused =
@@ -375,6 +375,13 @@ async function addToQueue(
   if (elementIndex >= 0) {
     elements[elementIndex] = element
   } else {
+    // The redistributables are shared: queue them only once.
+    if (
+      redistElement &&
+      !elements.some((el) => el.params.appName === 'gog-redist')
+    ) {
+      added.push(redistElement)
+    }
     added.push(element)
     if (displacePaused) {
       elements[0] = { ...elements[0], pausedAt: Date.now() }
@@ -441,10 +448,37 @@ function removeFromQueue(appName: string) {
 }
 
 function getQueueInformation() {
-  const elements = downloadManager.get('queue', [])
+  const stored = downloadManager.get('queue', [])
+  const elements = dedupeQueue(stored)
   const finished = downloadManager.get('finished', [])
 
+  if (elements.length !== stored.length) {
+    downloadManager.set('queue', elements)
+    sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  }
+
   return { elements, finished, state: queueState }
+}
+
+/** Queue entries are unique per game: drop leftovers from older versions. */
+function dedupeQueue(elements: DMQueueElement[]) {
+  const seen = new Set<string>()
+
+  return elements.filter((el) => {
+    const key = updateKey(el.params.appName, el.params.runner)
+    if (seen.has(key)) {
+      logWarning(
+        [
+          el.params.appName,
+          'was duplicated in the download queue, dropping the extra entry.'
+        ],
+        LogPrefix.DownloadManager
+      )
+      return false
+    }
+    seen.add(key)
+    return true
+  })
 }
 
 /**
@@ -456,7 +490,7 @@ function moveQueueItem(
   targetAppName: string,
   place: 'before' | 'after'
 ) {
-  const elements = downloadManager.get('queue', [])
+  const elements = dedupeQueue(downloadManager.get('queue', []))
   const from = elements.findIndex((el) => el.params.appName === appName)
   const target = elements.findIndex((el) => el.params.appName === targetAppName)
 

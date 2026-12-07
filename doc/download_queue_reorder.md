@@ -60,7 +60,9 @@ gone, nothing happens.
 - Dragging onto itself: ignored.
 - Queue emptied by a cancel while dragging: the drop is a no-op.
 - Duplicated `appName` entries are prevented by `addToQueue`, so the target
-  lookup is unambiguous.
+  lookup is unambiguous. Queues saved by older versions can still contain
+  several `gog-redist` entries; they are deduplicated when the queue is read
+  or reordered.
 
 ## Tests
 

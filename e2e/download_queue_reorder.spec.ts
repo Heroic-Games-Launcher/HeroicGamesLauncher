@@ -1,21 +1,25 @@
 import { readFileSync } from 'fs'
 import { join } from 'path'
 import { expect, test } from '@playwright/test'
-import type { DMQueueElement, GameInfo } from '../src/common/types'
+import type { DMQueueElement, GameInfo, Runner } from '../src/common/types'
 import { electronTest } from './helpers'
 
-function element(appName: string, title: string): DMQueueElement {
+function element(
+  appName: string,
+  title: string,
+  runner: Runner = 'sideload'
+): DMQueueElement {
   return {
     type: 'install',
     params: {
       appName,
-      runner: 'sideload',
+      runner,
       path: join('/games', appName),
       platformToInstall: 'linux',
       gameInfo: {
         app_name: appName,
         title,
-        runner: 'sideload',
+        runner,
         art_cover: '',
         art_square: '',
         is_installed: false,
@@ -29,14 +33,16 @@ function element(appName: string, title: string): DMQueueElement {
   } as DMQueueElement
 }
 
+function readQueueAppNames(userData: string) {
+  const store = JSON.parse(
+    readFileSync(join(userData, 'store', 'download-manager.json'), 'utf-8')
+  ) as { queue: DMQueueElement[] }
+  return store.queue.map((item) => item.params.appName)
+}
+
 electronTest('reorders the download queue', async (app, page) => {
   const userData = await app.evaluate(({ app }) => app.getPath('userData'))
-  const queuedAppNames = () => {
-    const store = JSON.parse(
-      readFileSync(join(userData, 'store', 'download-manager.json'), 'utf-8')
-    ) as { queue: DMQueueElement[] }
-    return store.queue.map((item) => item.params.appName)
-  }
+  const queuedAppNames = () => readQueueAppNames(userData)
 
   await test.step('seeds a queue and opens the Downloads screen', async () => {
     await app.evaluate(
@@ -123,4 +129,33 @@ electronTest('reorders the download queue', async (app, page) => {
       0
     )
   })
+})
+
+electronTest('drops duplicated GOG redist entries', async (app, page) => {
+  const userData = await app.evaluate(({ app }) => app.getPath('userData'))
+
+  await app.evaluate(
+    ({ ipcMain }, elements) => {
+      ipcMain.emit('setDMQueueStub', elements)
+    },
+    [
+      element('gog-redist', 'Galaxy Common Redistributables', 'gog'),
+      element('gog-game', 'GOG Game', 'gog'),
+      element('gog-redist', 'Galaxy Common Redistributables', 'gog')
+    ]
+  )
+
+  await page
+    .locator('.Sidebar')
+    .locator('.Sidebar__item', { hasText: 'Downloads' })
+    .click()
+
+  await expect(page.locator('.DownloadItem--hero')).toContainText(
+    'Galaxy Common Redistributables'
+  )
+  await expect(page.locator('.DownloadItem--row')).toHaveCount(1)
+  await expect(page.locator('.DownloadItem--row')).toContainText('GOG Game')
+  await expect
+    .poll(() => readQueueAppNames(userData))
+    .toEqual(['gog-redist', 'gog-game'])
 })
