@@ -11,7 +11,19 @@
             "message": "Bu biraz uzun sürebilir, emin misin?",
             "path": "Nereye taşımak istediğinizi seçin",
             "title": "Oyun Kurulumunu Taşı",
-            "steamMessage": "Bu oyunu başka bir sürücüye taşımak için Steam Depolama Yöneticisi açılacak. İşlem bitince Heroic yenilenir."
+            "steamMessage": "Bu oyunu başka bir sürücüye taşımak için Steam Depolama Yöneticisi açılacak. İşlem bitince Heroic yenilenir.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "HAYIR",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Resim Seç"
         },
         "sideload": {
-            "exe": "Çalıştırılabilir dosyayı seçin"
+            "exe": "Çalıştırılabilir dosyayı seçin",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Kuruluma Devam Et",
             "message": "İndirilen dosyaları SAKLAMAK ister misiniz?",
             "title": "Kurulumu Durdur",
             "removeFromQueue": "Kuyruktan Çıkar",
-            "titleQueued": "Kuyruktan Çıkar"
+            "titleQueued": "Kuyruktan Çıkar",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Prefix'i Kaldır: {{prefix}}{{newLine}}Not: Bu işlem geri alınamaz ve yedeklenmemiş kayıt dosyalarını da kaldırır.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Bu oyunun Wine prefix'i varsayılan prefix'tir. Eğer gerçekten silmek istiyorsanız, bunu el ile yapmanız gerekir.",
             "dlc": "\"{{title}}\" (DLC) içeriğini kaldırmak istiyor musunuz?",
             "cannotUninstallEpic": "Başka bir Epic oyunu yüklenirken Epic oyunları kaldırılamaz.",
-            "gameIsRunning": "{{title}} çalışıyor. Oyunu kaldırmak için kapatmanız gerekiyor."
+            "gameIsRunning": "{{title}} çalışıyor. Oyunu kaldırmak için kapatmanız gerekiyor.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Bu oyun için bir güncelleme var, şimdi uygulansın mı?",
@@ -69,7 +86,8 @@
             "message": "Bu oyun çevrim dışı iken düzgün çalışmayabilir. Yine de oynamak ister misin?",
             "playAnyway": "Yine De Oyna",
             "title": "İnternet Bağlantısı Yok"
-        }
+        },
+        "cancel": "İptal"
     },
     "button": {
         "add_to_favourites": "Favorilere Ekle",
@@ -160,7 +178,15 @@
         "detailsSection": "Ayrıntılar",
         "heroicLogoAlt": "Heroic Games Başlatıcısı",
         "info": "Info",
-        "installation": "Kurulumu Durdur"
+        "installation": "Kurulumu Durdur",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Taşınıyor",
@@ -233,8 +259,14 @@
         "tabs": {
             "dlcs": "DLC'ler",
             "installation": "Kurulumu Durdur",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -323,7 +355,13 @@
             "no-proton-shortcuts": {
                 "title": "Kısayol bulunamadı",
                 "subtitle": "Heroic, yüklü herhangi bir yazılım tespit edemedi. Lütfen yürütülebilir dosyayı manuel olarak seçin."
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Bir resim URL'si yapıştırın ya da bilgisayarınızdan bir tane seçin",
@@ -356,6 +394,108 @@
         "install": {
             "installing": "{{title}} kuruluyor…",
             "waiting-log": "Kurucu çıktısı bekleniyor…"
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "install": "Kurulumu Durdur",
+                "options": "Seçenekler",
+                "options-desc": "Çalıştırılabilir dosya ve seçenekler"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "description": "",
+                "waiting-log": "Kurucu çıktısı bekleniyor…"
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Kuruluma Devam Et"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "İptal"
+            },
+            "downloading": "",
+            "cancel": "İptal",
+            "installed": "Kurulu",
+            "add": "Ekle",
+            "badge-launcher": "Başlat"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Gelişmiş"
         }
     },
     "specs": {
@@ -397,7 +537,8 @@
         "removed": "Kaldır",
         "unavailable": "DLC yok",
         "moving-preparing": "Hazırlanıyor…",
-        "moving-short": "Taşınıyor"
+        "moving-short": "Taşınıyor",
+        "delisted": ""
     },
     "submenu": {
         "addShortcut": "Kısayol ekle",
@@ -481,7 +622,23 @@
         },
         "status": {
             "bundle": "Paketler",
-            "unowned": "Satın alınmadı"
+            "unowned": "Satın alınmadı",
+            "free": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -501,6 +658,47 @@
     "store_status_warning": {
         "agree": "Kabul Ediyorum",
         "cancel": "İptal",
-        "title": "Dikkat"
+        "title": "Dikkat",
+        "removed": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Kurulu oyunlar",
+        "cancel": "İptal",
+        "title": "Kurulu oyunlar"
     }
 }

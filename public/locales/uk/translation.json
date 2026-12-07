@@ -29,7 +29,15 @@
         "status": "Стан",
         "title": "Ця гра містить в собі систему античитів",
         "multiplayer_may_not_work": "Функції багатоосібної гри можуть не працювати через заборону або поламану підтримку античиту.",
-        "removed": "Античит прибрано"
+        "removed": "Античит прибрано",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "Steam запущено. Закрийте Steam і спробуйте ще раз або перезапустіть Steam один раз, щоби Heroic міг керувати ярликами, поки Steam працює.",
                 "running-gamemode": "Перш ніж Heroic зможе керувати ярликами Steam на цьому пристрої, необхідно один раз перезапустити Steam. Перезапустіть Steam і спробуйте ще раз.",
                 "language-change": "Не вдалося змінити мову {{game}}",
-                "language-change-unknown": "Aurelia не назвала причини. Подробиці є в журналі Steam."
+                "language-change-unknown": "Aurelia не назвала причини. Подробиці є в журналі Steam.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Виконуваний файл не знайдено",
             "executableNotFoundMessage": "Heroic не зміг знайти виконуваний файл для цієї гри. Встановіть його вручну в налаштуваннях гри.",
@@ -121,7 +132,11 @@
                     "title": "Помилка видалення гри зі Steam"
                 }
             },
-            "steam-running": "Steam запущено. Закрийте Steam, а потім спробуйте ще раз."
+            "steam-running": "Steam запущено. Закрийте Steam, а потім спробуйте ще раз.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "Heroic виявив, що виконуваний файл для «{{title}}» є встановлювачем ({{exe}}).\n\nHeroic спробує тихо його запустити і встановити гру в:\n{{path}}\n\nЯкщо після цього гра не запускається, відкрийте налаштування гри > Додатково > Альтернативний exe і виберіть фактичний виконуваний файл гри.\n\nПродовжити запуск?",
                     "title": "Виявлено встановлювач"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Вибрати теку префікса Wine",
@@ -239,7 +257,8 @@
             "title": "Конфлікт збереження",
             "keepLocal": "Використовувати збереження з цього ПК",
             "detail": "Використання збережень із цього ПК назавжди замінить копію в хмарі. Хмарні збереження не входять до локальних резервних копій."
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Скасувати",
@@ -275,7 +294,9 @@
             "next_page": "Наступна сторінка",
             "previous_page": "Попередня сторінка",
             "search": "Пошук",
-            "url_bar": "Адресний рядок"
+            "url_bar": "Адресний рядок",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Документація",
@@ -342,7 +363,42 @@
             "runner": "Середовища виконання",
             "store": "Магазин"
         },
-        "unknown-error": "Невідома помилка"
+        "unknown-error": "Невідома помилка",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": ""
     },
     "favourites": "Обране",
     "game": {
@@ -350,7 +406,19 @@
         "store": "Крамниця",
         "title": "Назва гри",
         "modify": "Змінити встановлення",
-        "settings": "Налаштування гри"
+        "settings": "Налаштування гри",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -396,7 +464,9 @@
         "categories_selected_other": "Вибрано {{count}} категорій",
         "filters_applied_other": "Застосовано {{count}} фільтрів",
         "categories_selected_one": "Вибрано {{count}} категорію",
-        "filters_applied_one": "Застосовано {{count}} фільтр"
+        "filters_applied_one": "Застосовано {{count}} фільтр",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "Повноекранна оптимізація FSR 1.0 від AMD працює лише з GE-Proton/TKG у X11. Він недоступний у Valve Proton або основній гілці Wine і несумісний із Wine-Wayland.",
@@ -498,7 +568,8 @@
         "useOptiScaler": "Потрібен GE-Proton, Proton-CachyOS або umu-protonfixes. Корисно для запуску FSR 4 на відеокартах AMD в іграх, які підтримують лише DLSS.",
         "umuGameId": "UMU використовує GAMEID для застосування виправлень Proton і збереження метаданих. Указуйте це значення, лише якщо гри немає в базі даних UMU або застосовуються неправильні виправлення.",
         "disableNTSync": "NTSync автоматично вмикається в ядрах версії 6.14 і новіших. Вимикати його варто лише для діагностики регресій у певних іграх.",
-        "hdrMode": "«Авто» дозволяє грі та композитору узгоджувати режим HDR. «Примусово» стане в пригоді для композиторів, які не повідомляють про запас яскравості HDR (наприклад, KDE Plasma або Hyprland). «Вимкнено» вимикає HDR для ігор, у яких зображення виглядає бляклим або показується некоректно."
+        "hdrMode": "«Авто» дозволяє грі та композитору узгоджувати режим HDR. «Примусово» стане в пригоді для композиторів, які не повідомляють про запас яскравості HDR (наприклад, KDE Plasma або Hyprland). «Вимкнено» вимикає HDR для ігор, у яких зображення виглядає бляклим або показується некоректно.",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -532,7 +603,12 @@
     "install": {
         "path": "Вкажіть Шлях Встановлення",
         "anticheat": {
-            "details": "Подробиці"
+            "details": "Подробиці",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -1111,7 +1187,15 @@
             "automatic": "Автоматично",
             "fallback": "До цього часу кнопка «Грати» використовує",
             "title": "Версія гри для запуску",
-            "host": "Хостити Steam"
+            "host": "Хостити Steam",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "Придбання ігор GOG через Heroic допомагає підтримувати проєкт.",
         "addgamestosteam-real-description": "Додати кожну встановлену гру до своєї бібліотеки Steam як ярлик.",
@@ -1177,8 +1261,36 @@
         "units-option-mb": "{{unit}} (десяткові)",
         "units-option-mib": "{{unit}} (двійкові)",
         "aureliaLinuxRuntime": {
-            "none": "Немає (виконати на хості)"
-        }
+            "none": "Немає (виконати на хості)",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "steamPlatformSwitchInstall-description": "",
+        "windowsSteamPrefix": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1374,7 +1486,9 @@
                 "main": "Підтвердити / вибрати",
                 "enter": "Надіслати / відкрити клавіатуру",
                 "context": "Меню параметрів",
-                "nextPage": "Прогорнути вниз"
+                "nextPage": "Прогорнути вниз",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "Контролер не виявлено. Натисніть будь-яку кнопку на ньому, щоб система його виявила.",
@@ -2154,7 +2268,26 @@
             "extrasSummary_one": "{{count}} файлів · {{size}}",
             "extrasSummary_other": "{{count}} файлів · {{size}}",
             "gameGroup": "Назва гри",
-            "close": "Закрити"
+            "close": "Закрити",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

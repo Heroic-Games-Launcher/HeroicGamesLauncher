@@ -11,7 +11,19 @@
             "message": "Ovo može potrajati, jeste li sigurni?",
             "path": "Odaberi kamo premjestiti",
             "title": "Premjestite instalaciju igre",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NE",
         "repair": {
@@ -33,7 +45,10 @@
             "message": "Želite li ZADRŽATI preuzete datoteke?",
             "title": "Zaustavi instalaciju",
             "removeFromQueue": "Remove from Queue",
-            "titleQueued": "Remove from Queue"
+            "titleQueued": "Remove from Queue",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Remove prefix: {{prefix}}{{newLine}}Note: This can't be undone and will also remove not backed up save files.",
@@ -68,7 +83,8 @@
             "force_download_warning": "",
             "force_upload_warning": ""
         },
-        "ok": ""
+        "ok": "",
+        "cancel": "Odustani"
     },
     "button": {
         "add_to_favourites": "Dodaj u omiljene",
@@ -159,7 +175,15 @@
         "detailsSection": "Pojedinosti",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Zaustavi instalaciju"
+        "installation": "Zaustavi instalaciju",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Premještanje",
@@ -203,7 +227,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "Prostora dostupno",
@@ -228,8 +253,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLCs",
-            "installation": "Zaustavi instalaciju"
-        }
+            "installation": "Zaustavi instalaciju",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -329,6 +361,24 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "advanced": {
+            "title": "Napredno"
+        },
+        "presets": {
+            "add": "Dodaj",
+            "cancel": "Odustani",
+            "closing": {
+                "cancel": "Nastavite instalaciju"
+            },
+            "installed": "Instalirano",
+            "step": {
+                "install": "Zaustavi instalaciju",
+                "options": "Options"
+            },
+            "warning": {
+                "cancel": "Odustani"
+            }
         }
     },
     "specs": {
@@ -365,7 +415,12 @@
         "goodie": "Nije moguće instalirati",
         "redist": "",
         "winetricks": "",
-        "importing": "Uvezi"
+        "importing": "Uvezi",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": "",
+        "moving-short": "Premještanje"
     },
     "submenu": {
         "addShortcut": "Dodaj prečace",
@@ -411,7 +466,12 @@
             "enable": ""
         },
         "nodlcs": "",
-        "versionCollapsable": ""
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "",
@@ -441,6 +501,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -458,6 +538,15 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Odustani"
+        "cancel": "Odustani",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "button": "Installed Games",
+        "cancel": "Odustani",
+        "title": "Installed Games"
     }
 }
