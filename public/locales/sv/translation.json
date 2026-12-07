@@ -29,7 +29,15 @@
         "status": "Status",
         "title": "Det här spelet använder fuskskydd",
         "multiplayer_may_not_work": "Flerspelarläget kanske inte fungerar eftersom stödet för fuskskydd har nekats eller inte fungerar.",
-        "removed": "Fuskskyddet har tagits bort"
+        "removed": "Fuskskyddet har tagits bort",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "Steam körs. Stäng Steam och försök igen, eller starta om Steam en gång så att Heroic kan hantera genvägar medan Steam körs.",
-                "running-gamemode": "Steam måste startas om en gång innan Heroic kan hantera Steam-genvägar på den här enheten. Starta om Steam och försök igen."
+                "running-gamemode": "Steam måste startas om en gång innan Heroic kan hantera Steam-genvägar på den här enheten. Starta om Steam och försök igen.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": "Steam körs. Stäng Steam och försök sedan igen."
+            "steam-running": "Steam körs. Stäng Steam och försök sedan igen.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "Heroic upptäckte att den körbara filen för ”{{title}}” är ett installationsprogram ({{exe}}).\n\nHeroic försöker köra det utan användarinmatning och installera spelet i:\n{{path}}\n\nOm spelet sedan inte startar öppnar du spelinställningarna och väljer spelets körbara fil under Avancerat > Alternativ körbar fil.\n\nVill du fortsätta?",
                     "title": "Installationsprogram upptäckt"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Välj mapp för Wine-prefix",
@@ -231,7 +251,8 @@
             "cancel": "Avbryt",
             "keepCloud": "Använd sparfilen i molnet",
             "message": "Sparfilerna för {{game}} skiljer sig åt på datorn och i molnet. Välj vilken kopia du vill behålla:\n\n{{files}}"
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Avbryt",
@@ -267,7 +288,9 @@
             "previous_page": "Föregående sida",
             "search": "Sök",
             "move_focus": "Flytta fokus",
-            "url_bar": "Adressfält"
+            "url_bar": "Adressfält",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentation",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "Disk",
             "speed": "Hämtning",
-            "unit": "MB/s"
+            "unit": "MB/s",
+            "disk-write": ""
         },
         "link": "Hämtningar",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "Det som installeras nu, det som står näst på tur och det som redan är klart",
         "limit": {
             "label": "Hastighetsgräns för hämtningar",
-            "unlimited": "Obegränsad"
+            "unlimited": "Obegränsad",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -328,9 +354,45 @@
         "context": {
             "error": "Fel",
             "game": "Games",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "Okänt fel"
+        "unknown-error": "Okänt fel",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": ""
     },
     "favourites": "Favoriter",
     "game": {
@@ -338,7 +400,19 @@
         "store": "Butik",
         "title": "Speltitel",
         "modify": "Ändra installation",
-        "settings": "Spelinställningar"
+        "settings": "Spelinställningar",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -384,7 +458,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": "Gratis"
     },
     "help": {
         "amdfsr": "AMD:s FSR kan höja bildfrekvensen genom att skala upp en bild med lägre upplösning i helskärmsläge. När du går från nivå 5 till 1 ökar bildkvaliteten på bekostnad av lite prestanda.",
@@ -486,7 +562,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -514,12 +591,18 @@
             "message": "Wine använder ett så kallat WINEPREFIX för att hålla Windows-program åtskilda. Prefixet innehåller Wines konfigurationsfiler och en mappstruktur som motsvarar C:-enheten i Windows. Där lagras spelets sparfiler och de beroenden du installerar med Winetricks."
         },
         "wine-path-invalid": "Wine-sökvägen är ogiltig. Välj en annan.",
-        "wine-path-none-found": "Ingen Wine-version hittades. Hämta en via Wine-hanteraren."
+        "wine-path-none-found": "Ingen Wine-version hittades. Hämta en via Wine-hanteraren.",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Ange installationssökväg",
         "anticheat": {
-            "details": "Detaljer"
+            "details": "Detaljer",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -538,7 +621,9 @@
         "hideAlphabetFilter": "Dölj bokstavsfiltret",
         "showAlphabetFilter": "Visa bokstavsfiltret",
         "gamesCount_one": "{{count}} spel",
-        "gamesCount_other": "{{count}} spel"
+        "gamesCount_other": "{{count}} spel",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Bibliotek",
     "loading": {
@@ -581,7 +666,12 @@
             },
             "activate": "Aktivera nu"
         },
-        "logged_in": "Inloggad"
+        "logged_in": "Inloggad",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Synkronisering slutförd",
@@ -1082,7 +1172,15 @@
             "native": "Inbyggd",
             "none": "Utan Steam",
             "runtime": "Steam i Wine",
-            "title": "Spelversion att starta"
+            "title": "Spelversion att starta",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "addgamestoapplications-description": "Skapa en programgenväg varje gång ett spel installeras.",
         "addgamestosteam-real-description": "Lägg till varje installerat spel som en genväg i Steam-biblioteket.",
@@ -1139,7 +1237,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1331,7 +1467,9 @@
                 "nextPage": "",
                 "reset": "Återställ till standard",
                 "back": "Bakåt",
-                "guide": "Konsolläge"
+                "guide": "Konsolläge",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1750,7 +1888,8 @@
             "navigate": "Navigera",
             "quit": "Avsluta",
             "change_store": "Byt butik",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Startar",
         "card": {
@@ -2106,7 +2245,26 @@
             "extrasSummary_one": "{{count}} filer · {{size}}",
             "extrasSummary_other": "{{count}} filer · {{size}}",
             "gameGroup": "Speltitel",
-            "close": "Stäng"
+            "close": "Stäng",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

@@ -11,7 +11,19 @@
             "message": "Việc này có thể mất nhiều thời gian, bạn có chắc không?",
             "path": "Chọn nơi bạn muốn di chuyển",
             "title": "Di Chuyển Cài Đặt Trò Chơi",
-            "steamMessage": "Trình quản lý lưu trữ của Steam sẽ mở ra để di chuyển trò chơi này sang ổ đĩa khác. Heroic sẽ làm mới trang khi quá trình hoàn tất."
+            "steamMessage": "Trình quản lý lưu trữ của Steam sẽ mở ra để di chuyển trò chơi này sang ổ đĩa khác. Heroic sẽ làm mới trang khi quá trình hoàn tất.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "KHÔNG",
         "repair": {
@@ -34,7 +46,9 @@
             "title": "Dừng Cài Đặt",
             "removeFromQueue": "Xóa khỏi hàng chờ",
             "titleQueued": "Xóa khỏi hàng chờ",
-            "messageQueued": "Chưa có gì được tải xuống cả, vì vậy việc xóa nó khỏi hàng đợi sẽ không xóa bất cứ thứ gì."
+            "messageQueued": "Chưa có gì được tải xuống cả, vì vậy việc xóa nó khỏi hàng đợi sẽ không xóa bất cứ thứ gì.",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": ""
         },
         "uninstall": {
             "checkbox": "Xóa tiền tố: {{prefix}}{{newLine}}Lưu ý: Thao tác này không thể hoàn tác và cũng sẽ xóa các tệp lưu chưa được sao lưu.",
@@ -70,7 +84,8 @@
             "message": "Trò chơi có thể không hoạt động như ý khi ngoại tuyến. Bạn có muốn chơi không?",
             "playAnyway": "",
             "title": ""
-        }
+        },
+        "cancel": "Hủy"
     },
     "button": {
         "add_to_favourites": "Thêm vào Ưa Thích",
@@ -161,7 +176,15 @@
         "detailsSection": "Chi Tiết",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Dừng quá trình cài đặt"
+        "installation": "Dừng quá trình cài đặt",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Đang Chuyển",
@@ -205,7 +228,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "Dung Lượng Trống Khả Dụng",
@@ -230,8 +254,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "Bản mở rộng",
-            "installation": "Dừng quá trình cài đặt"
-        }
+            "installation": "Dừng quá trình cài đặt",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -332,6 +363,24 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "advanced": {
+            "title": "Nâng Cao"
+        },
+        "presets": {
+            "add": "Thêm",
+            "cancel": "Hủy",
+            "closing": {
+                "cancel": "Tiếp tục cài"
+            },
+            "installed": "Đã Cài Đặt",
+            "step": {
+                "install": "Dừng quá trình cài đặt",
+                "options": "Tùy Chọn"
+            },
+            "warning": {
+                "cancel": "Hủy"
+            }
         }
     },
     "specs": {
@@ -368,7 +417,12 @@
         "goodie": "Không thể cài đặt",
         "importing": "Đang Nhập",
         "redist": "Cài Đặt Bản Phân Phối Lại ({{redist}})",
-        "winetricks": "Áp dụng bản sửa lỗi Winetricks"
+        "winetricks": "Áp dụng bản sửa lỗi Winetricks",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": "",
+        "moving-short": "Đang Chuyển"
     },
     "submenu": {
         "addShortcut": "Thêm lối tắt",
@@ -413,7 +467,12 @@
             "collapsible": "Tích Hợp REDmod",
             "enable": "Bật mod"
         },
-        "versionCollapsable": "Phiên Bản Trò Chơi"
+        "versionCollapsable": "Phiên Bản Trò Chơi",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "Open": "Mở",
     "third-party-managed": {
@@ -444,6 +503,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -461,6 +540,15 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Hủy"
+        "cancel": "Hủy",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "button": "Game đã cài",
+        "cancel": "Hủy",
+        "title": "Game đã cài"
     }
 }

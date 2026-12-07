@@ -29,7 +29,15 @@
         "status": "الحالة",
         "title": "تتضمن هذه اللعبة برنامج مكافحة غش",
         "multiplayer_may_not_work": "مزايا تعدد اللاعبين قد لا تعمل بسبب عدم عمل برنامج منع الغش.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "اختر مجلَّد سابقة واين",
@@ -231,7 +251,8 @@
             "message": "",
             "detail": "",
             "cancel": "ألغِ"
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "ألغِ",
@@ -267,7 +288,9 @@
             "next_page": "الصفحة التالية",
             "previous_page": "الصفحة السابقة",
             "search": "ابحث",
-            "url_bar": ""
+            "url_bar": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "التوثيق",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "القرص",
             "speed": "التنزيل",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "التنزيلات",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -326,9 +352,47 @@
         "version-caption": "إصدار هِرُوِك",
         "context": {
             "error": "خطأ",
-            "store": "المتجر"
+            "store": "المتجر",
+            "game": "",
+            "runner": ""
         },
-        "unknown-error": "خطأ مجهول"
+        "unknown-error": "خطأ مجهول",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "المفضلة",
     "game": {
@@ -336,7 +400,19 @@
         "store": "المتجر",
         "title": "اسم اللعبة",
         "modify": "تعديل التثبيت",
-        "settings": "إعدادات الألعاب"
+        "settings": "إعدادات الألعاب",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "لم يُعثر على محتوى قابل للتنزيل"
+        }
     },
     "generic": {
         "error": {
@@ -382,7 +458,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "تساعد تقنية إف.إس.آر من أي.إم.دي على رفع معدل الإطارات من خلال رفع جودة الدقة المنخفضة في وضع ملء الشاشة. تزداد جودة الصورة من 5 إلى 1 على حساب انخفاض طفيف في الأداء. قد يؤدي التمكين إلى تحسين الأداء.",
@@ -484,7 +562,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -512,12 +591,18 @@
             "message": "يستخدم واين ما يسمى سابقة واين (WINEPREFIX) لتغليف تطبيقات ويندوز. تحتوي هذه السابقة على ملفات تكوين واين ونسخة من التسلسل الهرمي لملفات القرص :C (القرص الرئيس في نظام تشغيل ويندوز). تُخزن ملفات التخزين لألعابك والتبعيات المثبتة عبر واين.تركس في هذا النسخة من محرك الأقراص :C."
         },
         "wine-path-invalid": "مسار واين غير صالح، حدِّد مسارًا آخر.",
-        "wine-path-none-found": "لم يُعثر على إصدار واين، وعليك تحميل إصدار له من مدير واين"
+        "wine-path-none-found": "لم يُعثر على إصدار واين، وعليك تحميل إصدار له من مدير واين",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "اختر مسار التثبيت",
         "anticheat": {
-            "details": "التفاصيل"
+            "details": "التفاصيل",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -536,7 +621,9 @@
         "hideAlphabetFilter": "",
         "showAlphabetFilter": "",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "المكتبة",
     "loading": {
@@ -579,7 +666,12 @@
         "logged_in": "سجل الدخول",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "اكتملت عملية المزامنة",
@@ -1081,7 +1173,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1138,7 +1238,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1334,7 +1472,9 @@
                 "context": "",
                 "guide": "",
                 "nextPage": "",
-                "reset": "إعادة ضبط إلى الإعدادات الأصلية"
+                "reset": "إعادة ضبط إلى الإعدادات الأصلية",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1749,7 +1889,8 @@
             "navigate": "",
             "quit": "اخرج",
             "change_store": "غيّر المتجر",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "يشغَّل",
         "card": {
@@ -2102,7 +2243,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "اسم اللعبة",
-            "close": "أغلق"
+            "close": "أغلق",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

@@ -45,7 +45,15 @@
         "source": "Foinse",
         "status": "Stádas",
         "title": "Tá bogearraí frith-chealaithe san áireamh sa chluiche seo",
-        "removed": "Bainte an frith-aicearra"
+        "removed": "Bainte an frith-aicearra",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -98,7 +106,12 @@
                 "message": "Theip ar shuiteáil Steam! Léigh na treoracha go cúramach agus déan iarracht arís! {{paragraph}} {{error}}",
                 "title": "Earráid Steam",
                 "running": "Tá Steam ag rith. Dún Steam agus déan iarracht arís, nó athsheol Steam uair amháin chun ligean do Heroic na aicearraí a bhainistiú agus Steam ag rith.",
-                "running-gamemode": "Caithfear Steam a atosú uair amháin sula mbeidh Heroic in ann aicearraí Steam a bhainistiú ar an bhfeiste seo. Atosaigh Steam agus bain triail as arís."
+                "running-gamemode": "Caithfear Steam a atosú uair amháin sula mbeidh Heroic in ann aicearraí Steam a bhainistiú ar an bhfeiste seo. Atosaigh Steam agus bain triail as arís.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "title": "Earráid",
             "uncaught-exception": {
@@ -125,7 +138,11 @@
                     "title": "Earráid agus an Cluiche á Bhaint de Steam"
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -210,6 +227,9 @@
                     "message": "Braitheann Heroic gur suiteálaí é an comhad inrite le haghaidh \"{{title}}\" ({{exe}}).\n\nDéanfaidh Heroic iarracht é a rith go ciúin agus an cluiche a shuiteáil anseo:\n{{path}}\n\nMura n-osclaíonn an cluiche ina dhiaidh sin, téigh chuig socruithe an chluiche > Casta > Comhad inrite eile, agus roghnaigh an comhad inrite ceart don chluiche.\n\nAr mhaith leat leanúint ar aghaidh leis an seoladh?",
                     "title": "Aimsíodh suiteálaí"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Roghnaigh Fillteán WinePrefix",
@@ -235,7 +255,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "help": {
         "title": {
@@ -336,7 +357,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "placeholder": {
         "egs-prefix": "Roghnaigh Réimír ina bhfuil EGS suiteáilte",
@@ -669,7 +691,15 @@
             "fallback": "",
             "title": "",
             "host": "",
-            "missingRuntime": ""
+            "missingRuntime": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "addgamestoapplications-description": "Cruthaigh aicearra Steam gach uair a shuiteáiltear cluiche",
         "disableGOGAffiliateDescription": "",
@@ -726,7 +756,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "button": {
         "login": "Logáil isteach",
@@ -779,7 +847,9 @@
             "next_page": "An chéad leathanach eile",
             "previous_page": "Leathanach roimhe seo",
             "search": "Cuardaigh",
-            "url_bar": "Barra URL"
+            "url_bar": "Barra URL",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "dlc": {
@@ -799,7 +869,8 @@
         "label": {
             "disk": "Diosca",
             "speed": "Íoslódáil",
-            "unit": "MB/s"
+            "unit": "MB/s",
+            "disk-write": ""
         },
         "link": "Íoslódálacha",
         "queue": {
@@ -820,7 +891,9 @@
         "pageSubtitle": "Cad atá á shuiteáil faoi láthair, cad a thiocfaidh ina dhiaidh sin, agus cad atá déanta cheana féin",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -853,9 +926,47 @@
         "preparing-report": "Ag ullmhú…",
         "context": {
             "error": "Earráid",
-            "store": "Siopa"
+            "store": "Siopa",
+            "game": "",
+            "runner": ""
         },
-        "unknown-error": "Earráid anaithnid"
+        "unknown-error": "Earráid anaithnid",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "version-caption": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": ""
     },
     "externalLink": {
         "dontAskAgain": "Ná fiafraigh arís",
@@ -867,7 +978,19 @@
         "status": "Stádas",
         "store": "Siopa",
         "title": "Teideal an Chluiche",
-        "settings": "Socruithe cluiche"
+        "settings": "Socruithe cluiche",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -907,7 +1030,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "status": {
         "installing": "Ag suiteáil",
@@ -943,7 +1068,8 @@
         },
         "wine-repfix": {
             "message": "Úsáideann Wine rud ar a dtugtar WINEPREFIX chun feidhmchláir Windows a chuimsiú. Tá comhaid chumraíochta Wine agus atáirgeadh d'ordlathas comhad C: (an príomhdhiosca ar chóras oibriúcháin Windows) sa réimír seo. Sa atáirgeadh seo den tiomántán C: stóráiltear do chuid comhad sábhála cluiche agus spleáchais a suiteáilte trí winetricks."
-        }
+        },
+        "steam-wineprefix": ""
     },
     "label": {
         "loading": "Ag luchtú",
@@ -960,7 +1086,9 @@
             "list": "Athraigh go leagan amach liosta"
         },
         "gamesCount_one": "{{count}} cluiche",
-        "gamesCount_other": "{{count}} cluiche"
+        "gamesCount_other": "{{count}} cluiche",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Leabharlann",
     "loading": {
@@ -1003,7 +1131,12 @@
         "logged_in": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Sioncrónú Críochnaithe",
@@ -1355,7 +1488,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1668,7 +1803,8 @@
             "sort": "Sórtáil",
             "navigate": "Loingseoireacht",
             "change_store": "Athraigh siopa",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Ag lainseáil",
         "update": {
@@ -2050,12 +2186,39 @@
         "collections": {
             "back": "Ar ais",
             "extrasGroup": "Breise",
-            "close": "Dún"
+            "close": "Dún",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "gameGroup": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
     },
     "install": {
         "anticheat": {
-            "details": "Sonraí"
+            "details": "Sonraí",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }
