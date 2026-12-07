@@ -16,7 +16,8 @@ backendEvents.on('gameStatusUpdate', ({ appName, status }) => {
   } else if (status !== 'queued') {
     // ignore 'queued' events as download may be in progress
     getMainWindow()?.setProgressBar(2) // indeterminate
-    // subscribe to progress updates for current app
+    // replace the listener: each install starts a new one
+    backendEvents.off(`progressUpdate-${appName}`, handleProgressUpdate)
     backendEvents.on(`progressUpdate-${appName}`, handleProgressUpdate)
   }
 })

@@ -62,6 +62,26 @@ describe('progress_bar', () => {
         expect.any(Function)
       )
     })
+
+    it('replaces the listener instead of stacking another one', () => {
+      const onSpy = jest.spyOn(backendEvents, 'on')
+      const offSpy = jest.spyOn(backendEvents, 'off')
+
+      sendGameStatusUpdate({ appName: 'Stacked', status: 'installing' })
+
+      const offHandler = offSpy.mock.calls.find(
+        ([event]) => event === 'progressUpdate-Stacked'
+      )?.[1]
+      const onHandler = onSpy.mock.calls.find(
+        ([event]) => event === 'progressUpdate-Stacked'
+      )?.[1]
+
+      expect(offHandler).toBeDefined()
+      expect(offHandler).toBe(onHandler)
+      expect(offSpy.mock.invocationCallOrder.at(-1)).toBeLessThan(
+        onSpy.mock.invocationCallOrder.at(-1)!
+      )
+    })
   })
 
   describe('on progressUpdate-${appName}', () => {
