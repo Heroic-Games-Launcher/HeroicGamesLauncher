@@ -100,6 +100,8 @@ export interface StoreStructure {
     userData: HumbleBundleUserInfo
     isLoggedIn: boolean
     actionIds?: HumbleActionIds
+    // Legacy: installed games briefly shared this store's file
+    installed?: HumbleInstalledInfo[]
   }
   humbleBundleInstalledStore: {
     installed: HumbleInstalledInfo[]

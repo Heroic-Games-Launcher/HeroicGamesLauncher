@@ -11,6 +11,7 @@ import { sendFrontendMessage } from 'backend/ipc'
 import { getFileSize } from 'backend/utils'
 import { fetchItemDownloads, fetchLibraryItems } from './api'
 import {
+  configStore,
   gridImageCache,
   installedStore,
   itemsCache,
@@ -233,8 +234,19 @@ function loadItems(items: HumbleLibraryItem[]) {
 
 export function loadState() {
   installedGames.clear()
-  for (const item of installedStore.get('installed', [])) {
-    installedGames.set(item.app_name, item)
+
+  const installed = installedStore.get('installed', [])
+  const legacyInstalled = configStore.get_nodefault('installed')
+  if (!installed.length && legacyInstalled?.length) {
+    installedStore.set('installed', legacyInstalled)
+    configStore.delete('installed')
+    for (const item of legacyInstalled) {
+      installedGames.set(item.app_name, item)
+    }
+  } else {
+    for (const item of installed) {
+      installedGames.set(item.app_name, item)
+    }
   }
 
   const cached = itemsCache.get('items')

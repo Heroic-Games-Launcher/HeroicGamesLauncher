@@ -10,7 +10,7 @@ const configStore = new TypeCheckedStoreBackend('humbleConfigStore', {
 const installedStore = new TypeCheckedStoreBackend(
   'humbleBundleInstalledStore',
   {
-    cwd: 'humble_bundle_store'
+    cwd: 'humble_bundle_installed'
   }
 )
 
