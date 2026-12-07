@@ -420,10 +420,7 @@ export default class HumbleBundleGame implements Game {
     }
   }
 
-  async uninstall({
-    shouldRemovePrefix,
-    deleteFiles = false
-  }: RemoveArgs): Promise<ExecResult> {
+  async uninstall({ shouldRemovePrefix }: RemoveArgs): Promise<ExecResult> {
     const installed = getInstalled(this.appName)
     if (!installed) {
       logWarning(
@@ -439,19 +436,43 @@ export default class HumbleBundleGame implements Game {
       status: 'uninstalling'
     })
 
-    await removeShortcutsUtil(this)
-    await removeNonSteamGame(this)
-
-    if (shouldRemovePrefix) {
-      await removePrefix(this.appName, 'humble-bundle')
+    try {
+      await removeShortcutsUtil(this)
+    } catch (error) {
+      logWarning(
+        ['Could not remove desktop shortcuts:', error],
+        LogPrefix.HumbleBundle
+      )
     }
 
-    if (deleteFiles && installed.install_path) {
+    try {
+      await removeNonSteamGame(this)
+    } catch (error) {
+      logWarning(
+        ['Could not remove the Steam shortcut:', error],
+        LogPrefix.HumbleBundle
+      )
+    }
+
+    if (shouldRemovePrefix) {
       try {
-        rmSync(installed.install_path, { recursive: true, force: true })
+        await removePrefix(this.appName, 'humble-bundle')
+      } catch (error) {
+        logWarning(
+          ['Could not remove the Wine prefix:', error],
+          LogPrefix.HumbleBundle
+        )
+      }
+    }
+
+    const installPath = installed.install_path
+    if (installPath && installPath !== '/' && existsSync(installPath)) {
+      try {
+        rmSync(installPath, { recursive: true, force: true })
+        logInfo([`Removed ${installPath}`], LogPrefix.HumbleBundle)
       } catch (error) {
         logError(
-          [`Failed to remove install folder ${installed.install_path}:`, error],
+          [`Failed to remove install folder ${installPath}:`, error],
           LogPrefix.HumbleBundle
         )
       }
