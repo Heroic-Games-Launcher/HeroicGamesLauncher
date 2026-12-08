@@ -38,7 +38,8 @@
             "image": "Kép kiválasztása"
         },
         "sideload": {
-            "exe": "Indítófájl kiválasztása"
+            "exe": "Indítófájl kiválasztása",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Telepítés folytatása",
@@ -58,7 +59,8 @@
             "prefix_warning": "A játék Wine-környezete az alapértelmezett környezet. Ha valóban törölnéd, akkor kézileg kell azt megtenned.",
             "dlc": "Eltávolítod a(z) „{{title}}” DLC-t?",
             "cannotUninstallEpic": "Az Epic Games nem távolítható el, amíg egy Epic játék telepítés alatt áll.",
-            "gameIsRunning": "A(z) {{title}} játék fut. Az eltávolításához zárd be."
+            "gameIsRunning": "A(z) {{title}} játék fut. Az eltávolításához zárd be.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Frissítés érhető el ehhez a játékhoz, alkalmazod most?",
@@ -352,7 +354,13 @@
             "no-proton-shortcuts": {
                 "title": "Nem találhatók parancsikonok",
                 "subtitle": "A Heroic nem talált telepített programot. Válaszd ki helyette manuálisan a futtatható fájlt."
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Ide illeszd be a kép webcímét, vagy válassz egyet a számítógépedről",
@@ -387,33 +395,106 @@
             "waiting-log": "Várakozás a telepítő kimenetére…"
         },
         "advanced": {
-            "title": "Speciális"
+            "title": "Speciális",
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         },
         "presets": {
             "add": "Hozzáadás",
-            "badge-launcher": "Indítás",
+            "badge-launcher": "Indító",
             "cancel": "Mégse",
             "closing": {
-                "cancel": "Telepítés folytatása"
+                "cancel": "Telepítés folytatása",
+                "title": "",
+                "message": "",
+                "continue": ""
             },
             "custom": {
-                "action": "Egyéni"
+                "action": "Egyéni",
+                "store-hint": "",
+                "title": "",
+                "description": ""
             },
             "error": {
-                "title": "Valami elromlott"
+                "title": "Valami elromlott",
+                "description": ""
             },
             "installed": "Telepítve",
             "running": {
-                "waiting-log": "Várakozás a telepítő kimenetére…"
+                "waiting-log": "Várakozás a telepítő kimenetére…",
+                "title": "",
+                "description": ""
             },
             "step": {
                 "install": "Telepítés",
                 "options": "Beállítások",
-                "options-desc": "Futtatható fájl és beállítások"
+                "options-desc": "Futtatható fájl és indítási beállítások",
+                "install-desc": "",
+                "install-options": "",
+                "install-options-desc": "",
+                "setup-desc": "Wine-környzezet és verzió",
+                "setup": "Beállítás"
             },
             "warning": {
-                "cancel": "Mégse"
-            }
+                "cancel": "Mégse",
+                "continue": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "subtitle": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "Újrapróbálkozás",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": "",
+            "badge-web": "Webes alkalmazás"
         }
     },
     "specs": {
@@ -540,7 +621,7 @@
         "status": {
             "bundle": "Csomagok",
             "unowned": "Nincs megvásárolva",
-            "free": ""
+            "free": "Ingyenes"
         },
         "catalog": {
             "failed": {
@@ -582,6 +663,40 @@
     "scan-games": {
         "button": "Telepített játékok",
         "cancel": "Mégse",
-        "title": "Telepített játékok"
+        "title": "Telepített játékok",
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": ""
     }
 }

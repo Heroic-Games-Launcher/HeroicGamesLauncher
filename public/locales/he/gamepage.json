@@ -8,7 +8,8 @@
             "message": "אתם רוצים להסיר את {{title}}?",
             "settingcheckbox": "מחק הגדרות ומחק לוג{{newLine}}שימו לב: פעולה זאת לא ניתנת לביטול. כל הגדרות ששונו יישכחו והלוג יימחק.",
             "gameIsRunning": "{{title}} עדיין רץ. צריך לסגור אותו קודם לפני שניתן יהיה להסירו.",
-            "cannotUninstallEpic": ""
+            "cannotUninstallEpic": "",
+            "shared_prefix_warning": ""
         },
         "change": {
             "message": "‌זה ישנה את מיקום ההתקנה של המשחק הזה, אתם בטוחים?",
@@ -58,7 +59,8 @@
             "title": "בחרו קובץ EXE להפעיל"
         },
         "sideload": {
-            "exe": "בחרו קובץ הרצה"
+            "exe": "בחרו קובץ הרצה",
+            "launcher-exe": ""
         },
         "update": {
             "message": "למשחק זה יש עדכון, החל עדכון עכשיו?",
@@ -180,7 +182,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "title": "הוסיפו כותרת למשחק/אפליקציה שלכם",
@@ -218,21 +226,106 @@
             "waiting-log": ""
         },
         "advanced": {
-            "title": "מתקדם"
+            "title": "מתקדם",
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         },
         "presets": {
             "cancel": "בטל",
             "closing": {
-                "cancel": "המשך התקנה"
+                "cancel": "המשך התקנה",
+                "title": "",
+                "message": "",
+                "continue": ""
             },
             "installed": "מותקן",
             "step": {
                 "install": "הפסק התקנה",
-                "options": "אפשרויות"
+                "options": "אפשרויות",
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": ""
             },
             "warning": {
-                "cancel": "בטל"
-            }
+                "cancel": "בטל",
+                "continue": ""
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": ""
         }
     },
     "status": {
@@ -545,6 +638,42 @@
         "delisted": ""
     },
     "scan-games": {
-        "cancel": "בטל"
+        "cancel": "בטל",
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": ""
     }
 }

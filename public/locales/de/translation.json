@@ -465,7 +465,7 @@
         "categories_selected_one": "{{count}} Kategorie ausgewählt",
         "filters_applied_one": "{{count}} Filter angewendet",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "Kostenlos"
     },
     "help": {
         "amdfsr": "AMDs FSR hilft bei der Verbesserung der Bildrate durch Hochskalieren niedrigerer Auflösungen im Vollbildmodus. Die Bildqualität wird von 5 auf 1 erhöht, allerdings auf Kosten einer leichten Leistungseinbuße. Das Aktivieren kann die Leistung verbessern.",
@@ -2018,7 +2018,7 @@
         "tags": {
             "gameKeys": "",
             "tip": "",
-            "bundles": "",
+            "bundles": "Bündel",
             "sponsor": "",
             "membership": "",
             "drmFree": "",

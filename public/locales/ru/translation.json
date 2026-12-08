@@ -266,7 +266,7 @@
         "unsync": "Рассинхронизировать",
         "continue": "Продолжить",
         "close": "Закрыть",
-        "backToLibrary": ""
+        "backToLibrary": "Вернуться в библиотеку"
     },
     "controller": {
         "hints": {
@@ -365,7 +365,7 @@
             "still-unavailable": "",
             "description": "",
             "title": "",
-            "try-again": ""
+            "try-again": "Попробуйте снова"
         },
         "reload": "",
         "more-actions": "",
@@ -381,7 +381,7 @@
         "unknown-game": "",
         "boundary": {
             "subtitle": "",
-            "title": ""
+            "title": "Что то пошло не так"
         },
         "page": {
             "subtitle": "",
@@ -393,7 +393,7 @@
         "technical-details": "",
         "unknown-store": "",
         "show-full-message": "",
-        "back-to-library": "",
+        "back-to-library": "Вернуться в библиотеку",
         "report-issue": "",
         "preparing-report": ""
     },
@@ -1960,7 +1960,7 @@
         "save": "Сохранить"
     },
     "General": "Основные",
-    "Community": "",
+    "Community": "Сообщество",
     "affiliate": {
         "gogPrompt": {
             "title": "",
@@ -2058,9 +2058,9 @@
             "lastSync": "",
             "neverSynced": "",
             "discardCloud": "",
-            "fileCount_one": "",
+            "fileCount_one": "{{count}} файлов · {{size}}",
             "cloudEmpty": "",
-            "fileCount_other": ""
+            "fileCount_other": "{{count}} файлов · {{size}}"
         },
         "state": {
             "ok": "",
