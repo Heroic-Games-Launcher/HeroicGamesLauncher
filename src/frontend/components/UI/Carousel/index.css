@@ -38,10 +38,6 @@
   object-fit: contain;
 }
 
-.Carousel__image--zoomable {
-  cursor: zoom-in;
-}
-
 .Carousel__badge {
   position: absolute;
   z-index: 1;

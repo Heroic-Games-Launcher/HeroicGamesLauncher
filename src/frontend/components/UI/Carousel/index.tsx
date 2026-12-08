@@ -116,7 +116,12 @@ const Carousel = ({
   }
 
   const image = images[activeIndex]
-  const canZoom = !showsPlaceholder(image.src)
+  const canZoom = !failedSources.has(image.src)
+  const viewableIndexes = images.reduce<number[]>((indexes, item, index) => {
+    if (!failedSources.has(item.src)) indexes.push(index)
+    return indexes
+  }, [])
+  const viewableIndex = viewableIndexes.indexOf(activeIndex)
 
   const handleFocus = () => {
     setHasKeyboardFocus(lastInputRef.current === 'keyboard')
@@ -148,35 +153,37 @@ const Carousel = ({
     >
       <div className="Carousel__stage">
         {badge && <div className="Carousel__badge">{badge}</div>}
-        <div className="Carousel__controls">
-          {canZoom && (
-            <Button
-              ref={zoomButtonRef}
-              variant="ghost"
-              size="sm"
-              className="Carousel__control"
-              aria-label={expandLabel}
-              title={expandLabel}
-              onClick={() => setIsFullscreen(true)}
-              icon={<Icon glyph={Maximize2} size="sm" />}
-            />
-          )}
-          {canAutoplay && (
-            <Button
-              variant="ghost"
-              size="sm"
-              className="Carousel__control"
-              aria-label={playLabel}
-              title={playLabel}
-              onClick={() => setIsPausedByUser((paused) => !paused)}
-              icon={<Icon glyph={isPlaying ? Pause : Play} size="sm" />}
-            />
-          )}
-        </div>
+        {(canZoom || canAutoplay) && (
+          <div className="Carousel__controls">
+            {canZoom && (
+              <Button
+                ref={zoomButtonRef}
+                variant="ghost"
+                size="sm"
+                className="Carousel__control"
+                aria-label={expandLabel}
+                title={expandLabel}
+                onClick={() => setIsFullscreen(true)}
+                icon={<Icon glyph={Maximize2} size="sm" />}
+              />
+            )}
+            {canAutoplay && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="Carousel__control"
+                aria-label={playLabel}
+                title={playLabel}
+                onClick={() => setIsPausedByUser((paused) => !paused)}
+                icon={<Icon glyph={isPlaying ? Pause : Play} size="sm" />}
+              />
+            )}
+          </div>
+        )}
 
         <div
           className="Carousel__slides"
-          aria-live={isRotating ? 'off' : 'polite'}
+          aria-live={isRotating || isFullscreen ? 'off' : 'polite'}
           aria-atomic="true"
         >
           <div
@@ -198,8 +205,7 @@ const Carousel = ({
                 loading="eager"
                 onError={markFailed(image.src)}
                 className={classNames('Carousel__image', {
-                  'Carousel__image--contain': image.fit === 'contain',
-                  'Carousel__image--zoomable': canZoom
+                  'Carousel__image--contain': image.fit === 'contain'
                 })}
               />
             )}
@@ -245,12 +251,12 @@ const Carousel = ({
         </div>
       )}
 
-      {isFullscreen && (
+      {isFullscreen && viewableIndex >= 0 && (
         <FullscreenViewer
-          images={images}
-          index={activeIndex}
+          images={viewableIndexes.map((index) => images[index])}
+          index={viewableIndex}
           label={label}
-          onChange={setCurrent}
+          onChange={(viewerIndex) => setCurrent(viewableIndexes[viewerIndex])}
           onClose={closeFullscreen}
         />
       )}
