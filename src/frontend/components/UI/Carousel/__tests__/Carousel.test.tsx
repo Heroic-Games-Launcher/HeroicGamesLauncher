@@ -143,6 +143,34 @@ describe('Carousel fullscreen viewer', () => {
     ).toBeNull()
   })
 
+  it('keeps the viewer open when the shown image fails', () => {
+    const brokenImages: CarouselImage[] = [
+      { src: 'screenshot-1.png', alt: 'Screenshot 1' },
+      { src: 'screenshot-2.png', alt: 'Screenshot 2' }
+    ]
+    renderCarousel({
+      images: brokenImages,
+      placeholder: <span>Placeholder</span>
+    })
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'View image full screen' })
+    )
+    const dialog = screen.getByRole('dialog', { name: 'Screenshots' })
+
+    fireEvent.keyDown(document, { key: 'ArrowRight' })
+
+    // The slide behind the overlay retries the same screenshot.
+    const stageImage = screen
+      .getAllByRole('img', { name: 'Screenshot 2' })
+      .find((element) => !dialog.contains(element))
+    fireEvent.error(stageImage!)
+
+    expect(screen.getByRole('dialog')).toBe(dialog)
+    expect(dialog.textContent).toContain('2 of 2')
+    expect(within(dialog).getByText('Placeholder')).toBeTruthy()
+  })
+
   it('pauses autoplay while open and resumes from the same image', () => {
     jest.useFakeTimers()
     try {

@@ -117,11 +117,6 @@ const Carousel = ({
 
   const image = images[activeIndex]
   const canZoom = !failedSources.has(image.src)
-  const viewableIndexes = images.reduce<number[]>((indexes, item, index) => {
-    if (!failedSources.has(item.src)) indexes.push(index)
-    return indexes
-  }, [])
-  const viewableIndex = viewableIndexes.indexOf(activeIndex)
 
   const handleFocus = () => {
     setHasKeyboardFocus(lastInputRef.current === 'keyboard')
@@ -251,12 +246,14 @@ const Carousel = ({
         </div>
       )}
 
-      {isFullscreen && viewableIndex >= 0 && (
+      {isFullscreen && (
         <FullscreenViewer
-          images={viewableIndexes.map((index) => images[index])}
-          index={viewableIndex}
+          images={images}
+          index={activeIndex}
           label={label}
-          onChange={(viewerIndex) => setCurrent(viewableIndexes[viewerIndex])}
+          failedSources={failedSources}
+          placeholder={placeholder}
+          onChange={setCurrent}
           onClose={closeFullscreen}
         />
       )}

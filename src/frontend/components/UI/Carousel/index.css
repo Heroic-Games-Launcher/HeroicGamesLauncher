@@ -154,6 +154,18 @@
   animation: Carousel-fade-in 200ms ease;
 }
 
+.CarouselFullscreen__placeholder {
+  display: grid;
+  place-items: center;
+  width: min(60vw, 60vh);
+  height: min(60vw, 60vh);
+}
+
+.CarouselFullscreen__placeholder > svg {
+  width: auto;
+  height: 45%;
+}
+
 .CarouselFullscreen__control {
   position: absolute;
   z-index: 1;

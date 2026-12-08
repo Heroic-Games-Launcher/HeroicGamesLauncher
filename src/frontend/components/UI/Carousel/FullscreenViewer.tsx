@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { ReactNode, useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -11,6 +11,8 @@ interface FullscreenViewerProps {
   images: CarouselImage[]
   index: number
   label: string
+  failedSources: ReadonlySet<string>
+  placeholder?: ReactNode
   onChange: (index: number) => void
   onClose: () => void
 }
@@ -19,6 +21,8 @@ const FullscreenViewer = ({
   images,
   index,
   label,
+  failedSources,
+  placeholder,
   onChange,
   onClose
 }: FullscreenViewerProps) => {
@@ -26,6 +30,7 @@ const FullscreenViewer = ({
   const total = images.length
   const image = images[index]
   const hasMany = total > 1
+  const imageFailed = failedSources.has(image.src)
   const closeRef = useRef<HTMLButtonElement>(null)
   const previousRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
@@ -120,13 +125,17 @@ const FullscreenViewer = ({
         />
       )}
 
-      <CachedImage
-        key={image.src}
-        src={image.src}
-        alt={image.alt}
-        loading="eager"
-        className="CarouselFullscreen__image"
-      />
+      {imageFailed && placeholder ? (
+        <div className="CarouselFullscreen__placeholder">{placeholder}</div>
+      ) : (
+        <CachedImage
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          loading="eager"
+          className="CarouselFullscreen__image"
+        />
+      )}
 
       {hasMany && (
         <Button
