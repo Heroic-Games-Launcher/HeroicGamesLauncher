@@ -37,9 +37,16 @@ import type { GetLogFileArgs } from 'backend/logger/paths'
 interface LogBoxProps {
   logFileContent: string
   wrapLines: boolean
+  showWrapToggle: boolean
+  onToggleWrap: () => void
 }
 
-const LogBox: React.FC<LogBoxProps> = ({ logFileContent, wrapLines }) => {
+const LogBox: React.FC<LogBoxProps> = ({
+  logFileContent,
+  wrapLines,
+  showWrapToggle,
+  onToggleWrap
+}) => {
   const { t } = useTranslation()
   const boxRef = useRef<HTMLSpanElement>(null)
   const [atEnd, setAtEnd] = useState(false)
@@ -90,6 +97,8 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent, wrapLines }) => {
     ? t('setting.log.jump-to-start', 'Jump to the start of the log')
     : t('setting.log.jump-to-end', 'Jump to the end of the log')
 
+  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
+
   return (
     <>
       {sliced && (
@@ -101,13 +110,29 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent, wrapLines }) => {
         </span>
       )}
       <div className="log-box-wrapper">
+        {showWrapToggle && (
+          <Button
+            className="log-wrap"
+            variant="secondary"
+            size="sm"
+            icon={<Icon glyph={WrapText} size="md" strokeWidth={2} />}
+            onClick={onToggleWrap}
+            aria-pressed={wrapLines}
+            title={wrapLabel}
+            aria-label={wrapLabel}
+          />
+        )}
         {scrollable && (
           <Button
             className="log-jump"
             variant="secondary"
             size="sm"
             icon={
-              <Icon glyph={atEnd ? ArrowUpToLine : ArrowDownToLine} size="sm" />
+              <Icon
+                glyph={atEnd ? ArrowUpToLine : ArrowDownToLine}
+                size="md"
+                strokeWidth={2}
+              />
             }
             onClick={jump}
             title={jumpLabel}
@@ -228,8 +253,6 @@ export default function LogSettings() {
     window.api.showLogFileInFolder(showLogOf)
   }
 
-  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
-
   const descriptiveLogFileName = useMemo(() => {
     if (!showLogOf.runner)
       return t('setting.log.descriptiveNames.heroic', 'General Heroic log')
@@ -331,22 +354,17 @@ export default function LogSettings() {
             <UpdateComponent />
           </span>
         ) : (
-          <LogBox logFileContent={logFileContent} wrapLines={wrapLines} />
+          <LogBox
+            logFileContent={logFileContent}
+            wrapLines={wrapLines}
+            showWrapToggle={logFileExist}
+            onToggleWrap={() => setWrapLines((prev) => !prev)}
+          />
         )}
       </div>
       <span className="footerFlex">
         {logFileExist && (
           <>
-            <Button
-              variant={wrapLines ? 'secondary' : 'ghost'}
-              icon={<Icon glyph={WrapText} size="md" />}
-              onClick={() => setWrapLines((prev) => !prev)}
-              aria-pressed={wrapLines}
-              title={wrapLabel}
-              aria-label={wrapLabel}
-            >
-              {t('setting.log.wrap-lines', 'Wrap long lines')}
-            </Button>
             <Button
               variant="ghost"
               icon={<Icon glyph={FolderOpen} size="md" />}

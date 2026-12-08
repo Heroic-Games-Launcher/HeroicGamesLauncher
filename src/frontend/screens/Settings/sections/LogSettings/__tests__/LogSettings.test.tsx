@@ -50,13 +50,15 @@ describe('LogSettings', () => {
     })
   })
 
-  it('toggles wrapping on the log box from the footer button', async () => {
+  it('toggles wrapping on the log box from the floating button', async () => {
     render(<LogSettings />)
 
     const toggle = await screen.findByRole('button', {
       name: 'Wrap long lines'
     })
     const logBox = document.querySelector('.log-box')
+    expect(toggle.closest('.log-box-wrapper')).not.toBeNull()
+    expect(toggle.parentElement?.querySelector('.log-box')).toBe(logBox)
     expect(toggle.getAttribute('aria-pressed')).toBe('false')
     expect(logBox?.classList.contains('is-wrapped')).toBe(false)
 
@@ -78,17 +80,18 @@ describe('LogSettings', () => {
   it('keeps wrapping when switching to another log', async () => {
     render(<LogSettings />)
 
-    const toggle = await screen.findByRole('button', {
-      name: 'Wrap long lines'
-    })
-    fireEvent.click(toggle)
-    expect(toggle.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(
+      await screen.findByRole('button', {
+        name: 'Wrap long lines'
+      })
+    )
     const previousLogBox = document.querySelector('.log-box')
 
     api.getLogContent.mockResolvedValue('gog log line')
     fireEvent.click(screen.getByRole('button', { name: 'GOG' }))
 
     await screen.findByText('gog log line')
+    const toggle = screen.getByRole('button', { name: 'Wrap long lines' })
     expect(document.querySelector('.log-box')).not.toBe(previousLogBox)
     expect(toggle.getAttribute('aria-pressed')).toBe('true')
     expect(
