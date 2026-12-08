@@ -77,15 +77,6 @@ const FullscreenViewer = ({
     [goTo, hasMany, onClose]
   )
 
-  // Lock the page scroll while the viewer is open.
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [])
-
   // Move focus into the dialog on open, and keep the keys inside it.
   useEffect(() => {
     closeRef.current?.focus()
