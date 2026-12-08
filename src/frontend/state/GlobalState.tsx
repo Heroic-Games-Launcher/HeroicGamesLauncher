@@ -605,12 +605,55 @@ class GlobalState extends PureComponent<Props> {
     this.setState({ libraryTopSection: value })
   }
 
+  /**
+   * The experimental Steam integration can be turned on after the app started,
+   * so an existing session was never refreshed while it was disabled. Refresh
+   * it now, otherwise already logged in users see an empty library.
+   */
+  private refreshSteamAfterEnable = async () => {
+    // The backend also confirms the macOS helper is available.
+    const supported = await window.api.isSteamSupported().catch(() => false)
+    if (!supported) {
+      this.setState((prev) => ({
+        steam: { ...(prev as StateProps).steam, enabled: false }
+      }))
+      return
+    }
+
+    await this.loadSteamUsers()
+
+    if (!steamConfigStore.get('isLoggedIn', false)) return
+
+    // Refresh directly: a startup refresh may still be running and would make
+    // refreshLibrary bail out.
+    try {
+      await window.api.refreshLibrary('steam')
+    } catch (error) {
+      window.api.logError(`Steam library refresh failed: ${String(error)}`)
+      return
+    }
+
+    this.setState((prev) => ({
+      steam: {
+        ...(prev as StateProps).steam,
+        username: steamConfigStore.get_nodefault('username'),
+        library: this.loadSteamLibrary()
+      }
+    }))
+  }
+
   handleExperimentalFeatures = (value: ExperimentalFeatures) => {
+    const steamEnabled = isSteamEnabled(value)
+    const steamWasEnabled = this.state.steam.enabled
     this.setState({
       experimentalFeatures: value,
       zoom: { ...this.state.zoom, enabled: value },
-      steam: { ...this.state.steam, enabled: isSteamEnabled(value) }
+      steam: { ...this.state.steam, enabled: steamEnabled }
     })
+
+    if (steamEnabled && !steamWasEnabled) {
+      void this.refreshSteamAfterEnable()
+    }
   }
 
   handleSuccessfulLogin = (runner: Runner) => {
