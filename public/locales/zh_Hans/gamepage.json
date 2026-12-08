@@ -167,7 +167,7 @@
         },
         "changelogFor": "{{gameTitle}} 更新记录",
         "modify": "修改安装",
-        "extra_info": "附加信息",
+        "extra_info": "额外信息",
         "install_info": "安装信息",
         "achievements": "成就",
         "details": "游戏详情",
@@ -471,7 +471,7 @@
                 "description": ""
             },
             "macos-installer-notice": "",
-            "retry": "",
+            "retry": "重试",
             "add-again": "",
             "next-steps": "",
             "badge-launcher": "",
@@ -535,7 +535,7 @@
         "redist": "正在安装 Redistributables 包 ({{redist}})",
         "importing": "导入中",
         "unavailable": "无 DLC 可用",
-        "moving-preparing": "",
+        "moving-preparing": "准备中……",
         "delisted": "",
         "moving-short": "移动中",
         "removed": "移除"
@@ -636,7 +636,7 @@
             "add": ""
         },
         "status": {
-            "free": "",
+            "free": "免费",
             "bundle": "",
             "unowned": ""
         }
