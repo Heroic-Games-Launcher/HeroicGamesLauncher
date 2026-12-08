@@ -10,26 +10,21 @@ import {
   renameSync,
   rmSync,
   statSync,
-  symlinkSync,
   unlinkSync
 } from 'graceful-fs'
-import {
-  basename,
-  dirname,
-  extname,
-  isAbsolute,
-  join,
-  resolve,
-  sep
-} from 'path'
-import { Entry, open as openZip } from 'yauzl'
+import { basename, extname, join } from 'path'
 import { LogPrefix, logError, logInfo, logWarning } from 'backend/logger'
 import { isMac, isWindows } from 'backend/constants/environment'
 import { runWineCommand } from 'backend/launcher'
-import { extractFiles, spawnAsync } from 'backend/utils'
+import { spawnAsync } from 'backend/utils'
 import { GameSettings } from 'common/types'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 import { pickGameInstallDir } from './executable'
+import {
+  detectArchiveKind,
+  extractMojoSetupBundle,
+  extractZip
+} from './archives'
 
 interface DownloadProgress {
   bytesDownloaded: number
@@ -64,8 +59,10 @@ export async function downloadToFile({
   const downloadDir = getDownloadDir(basePath)
   mkdirSync(downloadDir, { recursive: true })
 
-  const urlName = basename(new URL(url).pathname) || `${appName}.zip`
-  const fileName = urlName.includes('.') ? urlName : `${appName}.zip`
+  // Humble serves some Linux installers without an extension, so keep the
+  // remote name instead of assuming the file is a zip.
+  const urlName = basename(new URL(url).pathname)
+  const fileName = urlName || `${appName}.bin`
   const tempPath = join(downloadDir, fileName)
   const cleanup = () => {
     try {
@@ -154,7 +151,6 @@ interface InstallContext {
 }
 
 export async function runInstaller(ctx: InstallContext): Promise<void> {
-  const lowerPath = ctx.archivePath.toLowerCase()
   const ext = extname(ctx.archivePath).toLowerCase()
   mkdirSync(ctx.installPath, { recursive: true })
 
@@ -166,32 +162,12 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
     return runMacPkgInstaller(ctx)
   }
 
-  if (ext === '.zip') {
-    return extractZip(ctx.archivePath, ctx.installPath)
+  if (ext === '.msi') {
+    return runMsiInstaller(ctx)
   }
 
-  if (
-    ext === '.gz' ||
-    ext === '.bz2' ||
-    ext === '.xz' ||
-    ext === '.tar' ||
-    lowerPath.endsWith('.tar.gz') ||
-    lowerPath.endsWith('.tar.bz2') ||
-    lowerPath.endsWith('.tar.xz')
-  ) {
-    const result = await extractFiles({
-      path: ctx.archivePath,
-      destination: ctx.installPath,
-      strip: 0
-    })
-    if (result.status === 'error') {
-      throw new Error(`tar extraction failed: ${result.error}`)
-    }
-    return
-  }
-
-  if (ext === '.sh') {
-    return runShellInstaller(ctx)
+  if (ext === '.exe') {
+    return runWindowsInstaller(ctx)
   }
 
   if (ext === '.deb') {
@@ -205,18 +181,47 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
   }
 
   if (ext === '.appimage') {
-    const destination = join(ctx.installPath, basename(ctx.archivePath))
-    copyFileSync(ctx.archivePath, destination)
-    chmodSync(destination, 0o755)
-    return
+    return installStandaloneBinary(ctx)
   }
 
-  if (ext === '.msi') {
-    return runMsiInstaller(ctx)
+  // Humble's old Linux builds are often uploaded without a reliable extension,
+  // so trust the file contents before the extension.
+  const kind = detectArchiveKind(ctx.archivePath)
+
+  if (kind === 'zip') {
+    return extractZip(ctx.archivePath, ctx.installPath)
   }
 
-  if (ext === '.exe') {
+  if (
+    kind === 'tar' ||
+    kind === 'gzip' ||
+    kind === 'bzip2' ||
+    kind === 'xz' ||
+    ext === '.tar' ||
+    ext === '.gz' ||
+    ext === '.bz2' ||
+    ext === '.xz'
+  ) {
+    return extractTarball(ctx.archivePath, ctx.installPath)
+  }
+
+  if (kind === 'script' || ext === '.sh') {
+    return runShellInstaller(ctx)
+  }
+
+  if (kind === 'pe') {
     return runWindowsInstaller(ctx)
+  }
+
+  if (kind === 'elf' || ext === '.bin') {
+    if (await extractMojoSetupBundle(ctx.archivePath, ctx.installPath)) {
+      return
+    }
+    return installStandaloneBinary(ctx)
+  }
+
+  if (ext === '.zip') {
+    return extractZip(ctx.archivePath, ctx.installPath)
   }
 
   throw new Error(
@@ -224,98 +229,22 @@ export async function runInstaller(ctx: InstallContext): Promise<void> {
   )
 }
 
-function extractZip(archivePath: string, destination: string): Promise<void> {
-  return new Promise((resolvePromise, reject) => {
-    openZip(archivePath, { lazyEntries: true }, (openError, zipFile) => {
-      if (openError || !zipFile) {
-        reject(openError ?? new Error(`Could not open zip: ${archivePath}`))
-        return
-      }
+function installStandaloneBinary(ctx: InstallContext) {
+  const destination = join(ctx.installPath, basename(ctx.archivePath))
+  copyFileSync(ctx.archivePath, destination)
+  chmodSync(destination, 0o755)
+}
 
-      const destinationRoot = resolve(destination) + sep
-
-      const fail = (error: Error) => {
-        try {
-          zipFile.close()
-        } catch {
-          // already closed
-        }
-        reject(error)
-      }
-
-      zipFile.on('error', fail)
-      zipFile.on('end', () => resolvePromise())
-      zipFile.on('entry', (entry: Entry) => {
-        const entryName = entry.fileName.replace(/\\/g, '/')
-        const target = resolve(destination, entryName)
-
-        if (!target.startsWith(destinationRoot)) {
-          fail(
-            new Error(`Zip entry escapes the destination: ${entry.fileName}`)
-          )
-          return
-        }
-
-        const mode = (entry.externalFileAttributes >>> 16) & 0xffff
-        const isSymlink = (mode & 0o170000) === 0o120000
-
-        if (entryName.endsWith('/')) {
-          mkdirSync(target, { recursive: true })
-          zipFile.readEntry()
-          return
-        }
-
-        mkdirSync(dirname(target), { recursive: true })
-
-        zipFile.openReadStream(entry, (streamError, stream) => {
-          if (streamError || !stream) {
-            fail(streamError ?? new Error(`Could not read ${entry.fileName}`))
-            return
-          }
-
-          if (isSymlink) {
-            const chunks: Buffer[] = []
-            stream.on('data', (chunk: Buffer) => chunks.push(chunk))
-            stream.on('error', fail)
-            stream.on('end', () => {
-              const linkTarget = Buffer.concat(chunks).toString('utf8')
-              const resolvedLink = resolve(dirname(target), linkTarget)
-              if (
-                isAbsolute(linkTarget) ||
-                !resolvedLink.startsWith(destinationRoot)
-              ) {
-                fail(
-                  new Error(
-                    `Zip symlink escapes the destination: ${entry.fileName}`
-                  )
-                )
-                return
-              }
-              try {
-                rmSync(target, { force: true })
-                symlinkSync(linkTarget, target)
-              } catch (error) {
-                fail(error instanceof Error ? error : new Error(String(error)))
-                return
-              }
-              zipFile.readEntry()
-            })
-            return
-          }
-
-          const writer = createWriteStream(target, {
-            mode: mode & 0o777 || 0o644
-          })
-          stream.on('error', fail)
-          writer.on('error', fail)
-          writer.on('close', () => zipFile.readEntry())
-          stream.pipe(writer)
-        })
-      })
-
-      zipFile.readEntry()
-    })
-  })
+async function extractTarball(archivePath: string, destination: string) {
+  const { code, stderr } = await spawnAsync('tar', [
+    '-xf',
+    archivePath,
+    '-C',
+    destination
+  ])
+  if (code !== 0) {
+    throw new Error(`tar extraction failed: ${stderr || code}`)
+  }
 }
 
 async function runShellInstaller(ctx: InstallContext) {
