@@ -26,6 +26,14 @@ const images: CarouselImage[] = [
   { src: 'https://example.com/screenshot-2.jpg', alt: 'Screenshot 2' }
 ]
 
+const twelveImages: CarouselImage[] = Array.from(
+  { length: 12 },
+  (_, index) => ({
+    src: `https://example.com/screenshot-${index + 1}.jpg`,
+    alt: `Screenshot ${index + 1}`
+  })
+)
+
 const renderCarousel = (props: Partial<ComponentProps<typeof Carousel>> = {}) =>
   render(
     <Carousel
@@ -202,5 +210,108 @@ describe('Carousel fullscreen viewer', () => {
     } finally {
       jest.useRealTimers()
     }
+  })
+
+  it('scrolls the thumbnail strip sideways with the wheel', () => {
+    renderCarousel({ images: twelveImages })
+
+    const strip = document.querySelector('.Carousel__thumbnails') as HTMLElement
+    Object.defineProperties(strip, {
+      scrollWidth: { configurable: true, value: 1000 },
+      clientWidth: { configurable: true, value: 300 }
+    })
+    let scrollLeft = 0
+    Object.defineProperty(strip, 'scrollLeft', {
+      configurable: true,
+      get: () => scrollLeft,
+      set: (value: number) => {
+        scrollLeft = value
+      }
+    })
+
+    expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(false)
+    expect(scrollLeft).toBe(120)
+
+    // Horizontal wheels already scroll the strip natively.
+    expect(fireEvent.wheel(strip, { deltaX: 120 })).toBe(true)
+    expect(scrollLeft).toBe(120)
+  })
+
+  it('does not hijack the wheel when the strip does not overflow', () => {
+    renderCarousel({ images: twelveImages })
+
+    const strip = document.querySelector('.Carousel__thumbnails') as HTMLElement
+
+    expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(true)
+  })
+
+  it('autoplay rotates through every image, not only the visible thumbnails', () => {
+    jest.useFakeTimers()
+    try {
+      renderCarousel({ images: twelveImages, autoplayInterval: 1000 })
+
+      for (let step = 0; step < 5; step++) {
+        act(() => jest.advanceTimersByTime(1000))
+      }
+
+      expect(screen.getByRole('group').getAttribute('aria-label')).toBe(
+        '6 of 12'
+      )
+
+      for (let step = 0; step < 7; step++) {
+        act(() => jest.advanceTimersByTime(1000))
+      }
+
+      expect(screen.getByRole('group').getAttribute('aria-label')).toBe(
+        '1 of 12'
+      )
+    } finally {
+      jest.useRealTimers()
+    }
+  })
+
+  it('shows a loading indicator until each image has loaded', () => {
+    renderCarousel({
+      images: [
+        { src: 'screenshot-1.png', alt: 'Screenshot 1' },
+        { src: 'screenshot-2.png', alt: 'Screenshot 2' }
+      ]
+    })
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'View image full screen' })
+    )
+    const dialog = screen.getByRole('dialog', { name: 'Screenshots' })
+
+    expect(within(dialog).getByRole('status').textContent).toBe('Loading image')
+
+    fireEvent.load(within(dialog).getByRole('img', { name: 'Screenshot 1' }))
+    expect(within(dialog).queryByRole('status')).toBeNull()
+
+    fireEvent.keyDown(document, { key: 'ArrowRight' })
+    expect(within(dialog).getByRole('status')).toBeTruthy()
+    fireEvent.load(within(dialog).getByRole('img', { name: 'Screenshot 2' }))
+    expect(within(dialog).queryByRole('status')).toBeNull()
+
+    // Coming back to an image that already loaded shows no spinner again.
+    fireEvent.keyDown(document, { key: 'ArrowLeft' })
+    expect(within(dialog).queryByRole('status')).toBeNull()
+  })
+
+  it('shows the placeholder when the viewer image fails', () => {
+    renderCarousel({
+      images: [{ src: 'screenshot-1.png', alt: 'Screenshot 1' }],
+      placeholder: <span>Placeholder</span>
+    })
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'View image full screen' })
+    )
+    const dialog = screen.getByRole('dialog', { name: 'Screenshots' })
+
+    fireEvent.error(within(dialog).getByRole('img', { name: 'Screenshot 1' }))
+
+    expect(within(dialog).getByText('Placeholder')).toBeTruthy()
+    expect(within(dialog).queryByRole('status')).toBeNull()
   })
 })
