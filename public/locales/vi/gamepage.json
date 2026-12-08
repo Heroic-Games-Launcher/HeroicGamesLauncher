@@ -38,7 +38,8 @@
             "image": "Chọn Hình Ảnh"
         },
         "sideload": {
-            "exe": "Chọn Có Thể Thực Thi"
+            "exe": "Chọn Có Thể Thực Thi",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Tiếp Tục Cài Đặt",
@@ -58,7 +59,8 @@
             "prefix_warning": "Tiền tố Wine cho trò chơi này là tiền tố mặc định. Nếu bạn thực sự muốn xóa nó, bạn phải thực hiện thủ công.",
             "dlc": "Bạn có muốn gỡ cài đặt \"{{title}}\" (DLC) không?",
             "gameIsRunning": "{{title}} đang chạy. Đóng trò chơi để gỡ cài đặt nó.",
-            "cannotUninstallEpic": "Không thể gỡ cài đặt trò chơi Epic trong khi một trò chơi Epic khác đang được cài đặt."
+            "cannotUninstallEpic": "Không thể gỡ cài đặt trò chơi Epic trong khi một trò chơi Epic khác đang được cài đặt.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Trò chơi này có bản cập nhật, áp dụng bản cập nhật ngay bây giờ?",
@@ -330,7 +332,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Dán URL của Hình ảnh hoặc chọn một hình ảnh từ máy tính của bạn",
@@ -365,22 +373,106 @@
             "waiting-log": ""
         },
         "advanced": {
-            "title": "Nâng Cao"
+            "title": "Nâng Cao",
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         },
         "presets": {
             "add": "Thêm",
             "cancel": "Hủy",
             "closing": {
-                "cancel": "Tiếp tục cài"
+                "cancel": "Tiếp tục cài",
+                "title": "",
+                "message": "",
+                "continue": ""
             },
             "installed": "Đã Cài Đặt",
             "step": {
                 "install": "Dừng quá trình cài đặt",
-                "options": "Tùy Chọn"
+                "options": "Tùy Chọn",
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": ""
             },
             "warning": {
-                "cancel": "Hủy"
-            }
+                "cancel": "Hủy",
+                "continue": ""
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": ""
         }
     },
     "specs": {
@@ -549,6 +641,40 @@
     "scan-games": {
         "button": "Game đã cài",
         "cancel": "Hủy",
-        "title": "Game đã cài"
+        "title": "Game đã cài",
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": ""
     }
 }
