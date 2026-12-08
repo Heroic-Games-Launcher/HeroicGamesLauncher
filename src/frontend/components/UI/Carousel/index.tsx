@@ -1,10 +1,11 @@
 import { ReactNode, useEffect, useRef, useState } from 'react'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
-import { Pause, Play } from 'lucide-react'
+import { Maximize2, Pause, Play } from 'lucide-react'
 import Button from '../Button'
 import CachedImage from '../CachedImage'
 import Icon from '../Icon'
+import FullscreenViewer from './FullscreenViewer'
 import { resolveThumbnailSource } from './thumbnail'
 import './index.css'
 
@@ -42,15 +43,17 @@ const Carousel = ({
   const [current, setCurrent] = useState(0)
   const [isPausedByUser, setIsPausedByUser] = useState(false)
   const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false)
+  const [isFullscreen, setIsFullscreen] = useState(false)
   const [failedSources, setFailedSources] = useState<ReadonlySet<string>>(
     () => new Set()
   )
   const thumbnailsRef = useRef<HTMLDivElement>(null)
+  const zoomButtonRef = useRef<HTMLButtonElement>(null)
   const lastInputRef = useRef<'keyboard' | 'pointer'>('pointer')
 
   const activeIndex = current < total ? current : 0
   const isPlaying = canAutoplay && !isPausedByUser
-  const isRotating = isPlaying && !hasKeyboardFocus
+  const isRotating = isPlaying && !hasKeyboardFocus && !isFullscreen
 
   useEffect(() => {
     const onKeyDown = () => {
@@ -113,6 +116,7 @@ const Carousel = ({
   }
 
   const image = images[activeIndex]
+  const canZoom = !showsPlaceholder(image.src)
 
   const handleFocus = () => {
     setHasKeyboardFocus(lastInputRef.current === 'keyboard')
@@ -127,6 +131,7 @@ const Carousel = ({
   const playLabel = isPlaying
     ? t('carousel.pause', 'Pause slideshow')
     : t('carousel.play', 'Play slideshow')
+  const expandLabel = t('carousel.expand', 'View image full screen')
 
   return (
     <section
@@ -138,8 +143,20 @@ const Carousel = ({
     >
       <div className="Carousel__stage">
         {badge && <div className="Carousel__badge">{badge}</div>}
-        {canAutoplay && (
-          <div className="Carousel__controls">
+        <div className="Carousel__controls">
+          {canZoom && (
+            <Button
+              ref={zoomButtonRef}
+              variant="ghost"
+              size="sm"
+              className="Carousel__control"
+              aria-label={expandLabel}
+              title={expandLabel}
+              onClick={() => setIsFullscreen(true)}
+              icon={<Icon glyph={Maximize2} size="sm" />}
+            />
+          )}
+          {canAutoplay && (
             <Button
               variant="ghost"
               size="sm"
@@ -149,8 +166,8 @@ const Carousel = ({
               onClick={() => setIsPausedByUser((paused) => !paused)}
               icon={<Icon glyph={isPlaying ? Pause : Play} size="sm" />}
             />
-          </div>
-        )}
+          )}
+        </div>
 
         <div
           className="Carousel__slides"
@@ -176,7 +193,8 @@ const Carousel = ({
                 loading="eager"
                 onError={markFailed(image.src)}
                 className={classNames('Carousel__image', {
-                  'Carousel__image--contain': image.fit === 'contain'
+                  'Carousel__image--contain': image.fit === 'contain',
+                  'Carousel__image--zoomable': canZoom
                 })}
               />
             )}
@@ -220,6 +238,16 @@ const Carousel = ({
             )
           })}
         </div>
+      )}
+
+      {isFullscreen && (
+        <FullscreenViewer
+          images={images}
+          index={activeIndex}
+          label={label}
+          onChange={setCurrent}
+          onClose={() => setIsFullscreen(false)}
+        />
       )}
     </section>
   )

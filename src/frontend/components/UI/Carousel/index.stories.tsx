@@ -113,10 +113,15 @@ export const PauseStopsTheSlideshow: Story = {
   }
 }
 
-export const SingleImageHasNoControls: Story = {
+export const SingleImageShowsOnlyZoom: Story = {
   args: { images: screenshots.slice(0, 1) },
   play: async ({ canvas }) => {
-    await expect(canvas.queryAllByRole('button')).toHaveLength(0)
+    await expect(
+      canvas.getByRole('button', { name: 'View image full screen' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('button', { name: 'Pause slideshow' })
+    ).not.toBeInTheDocument()
   }
 }
 
@@ -154,6 +159,7 @@ export const StartsPlayingWhenMoreImagesArrive: Story = {
 export const KeyboardFocusHoldsTheCurrentImage: Story = {
   args: { autoplayInterval: 300 },
   play: async ({ canvas, userEvent }) => {
+    await userEvent.tab()
     await userEvent.tab()
     await expect(
       canvas.getByRole('button', { name: 'Pause slideshow' })
