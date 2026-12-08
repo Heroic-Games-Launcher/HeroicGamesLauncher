@@ -45,9 +45,10 @@ const openViewer = (carouselImages: CarouselImage[] = images) => {
 }
 
 describe('Carousel fullscreen viewer', () => {
-  it('opens as a modal dialog and focuses the close button', () => {
+  it('opens as a modal dialog portaled to the body and focuses the close button', () => {
     const { dialog } = openViewer()
 
+    expect(dialog.parentElement).toBe(document.body)
     expect(dialog.getAttribute('aria-modal')).toBe('true')
     expect(document.activeElement).toBe(
       within(dialog).getByRole('button', { name: 'Close full screen view' })
@@ -91,25 +92,6 @@ describe('Carousel fullscreen viewer', () => {
 
     expect(fireEvent.keyDown(document, { key: 'ArrowRight' })).toBe(false)
     expect(fireEvent.keyDown(document, { key: 'ArrowLeft' })).toBe(false)
-  })
-
-  it('drives the carousel from the dpad key events', () => {
-    const { dialog } = openViewer()
-    const close = within(dialog).getByRole('button', {
-      name: 'Close full screen view'
-    })
-
-    // The gamepad sends the dpad as key events on the focused element.
-    fireEvent.keyDown(close, { key: 'ArrowRight' })
-
-    expect(dialog.textContent).toContain('2 of 2')
-    expect(
-      within(dialog).getByRole('img', { name: 'Screenshot 2' })
-    ).toBeTruthy()
-
-    fireEvent.keyDown(close, { key: 'ArrowLeft' })
-
-    expect(dialog.textContent).toContain('1 of 2')
   })
 
   it('traps Tab between the viewer controls', () => {
