@@ -92,6 +92,20 @@ const Carousel = ({
     }
   }, [activeIndex])
 
+  // A vertical wheel over the thumbnail strip scrolls it sideways.
+  useEffect(() => {
+    const list = thumbnailsRef.current
+    if (!list) return
+    const onWheel = (event: WheelEvent) => {
+      if (list.scrollWidth <= list.clientWidth) return
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+      event.preventDefault()
+      list.scrollLeft += event.deltaY
+    }
+    list.addEventListener('wheel', onWheel, { passive: false })
+    return () => list.removeEventListener('wheel', onWheel)
+  }, [hasMany])
+
   const markFailed =
     (src: string) => (event: React.SyntheticEvent<HTMLImageElement>) => {
       if (event.currentTarget.getAttribute('src')?.startsWith('imagecache:')) {

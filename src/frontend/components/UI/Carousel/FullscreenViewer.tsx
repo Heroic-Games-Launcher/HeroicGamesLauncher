@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useEffect, useRef } from 'react'
+import { ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -30,10 +30,30 @@ const FullscreenViewer = ({
   const total = images.length
   const image = images[index]
   const hasMany = total > 1
-  const imageFailed = failedSources.has(image.src)
+  const [loadedSources, setLoadedSources] = useState<ReadonlySet<string>>(
+    () => new Set()
+  )
+  const [failedInViewer, setFailedInViewer] = useState<ReadonlySet<string>>(
+    () => new Set()
+  )
+  const imageFailed =
+    failedSources.has(image.src) || failedInViewer.has(image.src)
+  const isLoading = !imageFailed && !loadedSources.has(image.src)
   const closeRef = useRef<HTMLButtonElement>(null)
   const previousRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
+
+  const markLoaded = (src: string) => {
+    setLoadedSources((previous) =>
+      previous.has(src) ? previous : new Set(previous).add(src)
+    )
+  }
+
+  const markFailed = (src: string) => {
+    setFailedInViewer((previous) =>
+      previous.has(src) ? previous : new Set(previous).add(src)
+    )
+  }
 
   const goTo = useCallback(
     (offset: number) => {
@@ -134,7 +154,18 @@ const FullscreenViewer = ({
           alt={image.alt}
           loading="eager"
           className="CarouselFullscreen__image"
+          onLoad={() => markLoaded(image.src)}
+          onFinalError={() => markFailed(image.src)}
         />
+      )}
+
+      {isLoading && (
+        <div className="CarouselFullscreen__loading" role="status">
+          <span className="CarouselFullscreen__spinner" aria-hidden="true" />
+          <span className="CarouselFullscreen__announce">
+            {t('carousel.loading', 'Loading image')}
+          </span>
+        </div>
       )}
 
       {hasMany && (

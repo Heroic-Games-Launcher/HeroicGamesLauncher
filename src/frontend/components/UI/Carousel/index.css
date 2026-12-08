@@ -65,11 +65,21 @@
   gap: var(--carousel-gap);
   overflow-x: auto;
   scroll-behavior: smooth;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
 }
 
 .Carousel__thumbnails::-webkit-scrollbar {
-  display: none;
+  height: 6px;
+}
+
+.Carousel__thumbnails::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+
+.Carousel__thumbnails::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .Carousel__thumbnail {
@@ -108,6 +118,12 @@
 
   to {
     opacity: 1;
+  }
+}
+
+@keyframes Carousel-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -166,6 +182,23 @@
   height: 45%;
 }
 
+.CarouselFullscreen__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.CarouselFullscreen__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: Carousel-spin 800ms linear infinite;
+}
+
 .CarouselFullscreen__control {
   position: absolute;
   z-index: 1;
@@ -211,6 +244,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .CarouselFullscreen__image {
+    animation: none;
+  }
+
+  .CarouselFullscreen__spinner {
     animation: none;
   }
 }

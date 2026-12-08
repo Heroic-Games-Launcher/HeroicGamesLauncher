@@ -270,6 +270,7 @@
     "carousel": {
         "close": "Close full screen view",
         "expand": "View image full screen",
+        "loading": "Loading image",
         "next": "Next image",
         "pause": "Pause slideshow",
         "play": "Play slideshow",
