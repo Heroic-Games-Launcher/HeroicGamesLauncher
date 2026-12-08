@@ -86,9 +86,12 @@ const FullscreenViewer = ({
     }
   }, [])
 
-  // Move focus into the dialog and keep the keys inside it.
+  // Move focus into the dialog on open, and keep the keys inside it.
   useEffect(() => {
     closeRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
     document.addEventListener('keydown', handleKeyDown)
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
@@ -156,7 +159,7 @@ const FullscreenViewer = ({
           index: index + 1,
           total
         })}
-        <span className="CarouselFullscreen__announce">{image.alt}</span>
+        <span className="CarouselFullscreen__announce">, {image.alt}</span>
       </p>
     </div>,
     document.body

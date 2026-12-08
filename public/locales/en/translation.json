@@ -268,9 +268,13 @@
         "continue": "Continue"
     },
     "carousel": {
+        "close": "Close full screen view",
+        "expand": "View image full screen",
+        "next": "Next image",
         "pause": "Pause slideshow",
         "play": "Play slideshow",
         "position": "{{index}} of {{total}}",
+        "previous": "Previous image",
         "roleDescription": "carousel",
         "show": "Show image {{index}}",
         "slide": "slide"
