@@ -218,23 +218,48 @@ describe('Carousel fullscreen viewer', () => {
     const strip = document.querySelector('.Carousel__thumbnails') as HTMLElement
     Object.defineProperties(strip, {
       scrollWidth: { configurable: true, value: 1000 },
-      clientWidth: { configurable: true, value: 300 }
+      clientWidth: { configurable: true, value: 300 },
+      scrollLeft: { configurable: true, value: 0, writable: true }
     })
-    let scrollLeft = 0
-    Object.defineProperty(strip, 'scrollLeft', {
+    const scrollBy = jest.fn()
+    Object.defineProperty(strip, 'scrollBy', {
       configurable: true,
-      get: () => scrollLeft,
-      set: (value: number) => {
-        scrollLeft = value
-      }
+      value: scrollBy
     })
 
     expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(false)
-    expect(scrollLeft).toBe(120)
+    expect(scrollBy).toHaveBeenLastCalledWith({
+      left: 120,
+      behavior: 'instant'
+    })
 
     // Horizontal wheels already scroll the strip natively.
     expect(fireEvent.wheel(strip, { deltaX: 120 })).toBe(true)
-    expect(scrollLeft).toBe(120)
+    expect(scrollBy).toHaveBeenCalledTimes(1)
+  })
+
+  it('lets the wheel chain when the strip is at an edge', () => {
+    renderCarousel({ images: twelveImages })
+
+    const strip = document.querySelector('.Carousel__thumbnails') as HTMLElement
+    Object.defineProperties(strip, {
+      scrollWidth: { configurable: true, value: 1000 },
+      clientWidth: { configurable: true, value: 300 },
+      scrollLeft: { configurable: true, value: 700, writable: true }
+    })
+    const scrollBy = jest.fn()
+    Object.defineProperty(strip, 'scrollBy', {
+      configurable: true,
+      value: scrollBy
+    })
+
+    expect(fireEvent.wheel(strip, { deltaY: 120 })).toBe(true)
+    expect(scrollBy).not.toHaveBeenCalled()
+
+    strip.scrollLeft = 0
+
+    expect(fireEvent.wheel(strip, { deltaY: -120 })).toBe(true)
+    expect(scrollBy).not.toHaveBeenCalled()
   })
 
   it('does not hijack the wheel when the strip does not overflow', () => {

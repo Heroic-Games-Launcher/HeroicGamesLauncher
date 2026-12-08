@@ -99,8 +99,13 @@ const Carousel = ({
     const onWheel = (event: WheelEvent) => {
       if (list.scrollWidth <= list.clientWidth) return
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+      const canScroll =
+        event.deltaY > 0
+          ? list.scrollLeft + list.clientWidth < list.scrollWidth
+          : list.scrollLeft > 0
+      if (!canScroll) return
       event.preventDefault()
-      list.scrollLeft += event.deltaY
+      list.scrollBy({ left: event.deltaY, behavior: 'instant' })
     }
     list.addEventListener('wheel', onWheel, { passive: false })
     return () => list.removeEventListener('wheel', onWheel)
