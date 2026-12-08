@@ -831,6 +831,10 @@
         "wine-wayland": "The Wine-Wayland driver allows games to run natively under the Wayland display protocol. It is still experimental and may break some games. On GE-Proton and Proton-CachyOS this uses PROTON_ENABLE_WAYLAND; Valve Proton may ignore it.",
         "WoW64": "The new WoW64 mode runs 32-bit Windows games on a 64-bit Wine prefix without 32-bit host libraries. It is fully supported in Wine 11, but still opt-in in Proton."
     },
+    "humble": {
+        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings.",
+        "thirty_two_bit": "This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog."
+    },
     "import-export": {
         "action": {
             "browse": "Browse",
@@ -1347,11 +1351,11 @@
         "disableDiscounts": "Disable deals page",
         "disableGOGAffiliate": "Disable GOG affiliate link",
         "disableGOGAffiliateDescription": "Buying GOG games through Heroic helps support the project.",
-        "disableHumbleAffiliate": "Disable Humble affiliate link",
-        "disableHumbleAffiliateDescription": "Buying Humble Bundle games through Heroic helps support the project.",
         "disableGuideButton": {
             "description": "Stop the Guide/PS button from opening console mode. You can still enter it from the library."
         },
+        "disableHumbleAffiliate": "Disable Humble affiliate link",
+        "disableHumbleAffiliateDescription": "Buying Humble Bundle games through Heroic helps support the project.",
         "disableNTSync": "Disable NTSync (troubleshooting)",
         "disableNTSync-description": "Fall back to fsync/wineserver when a game hangs or stutters with NTSync",
         "disablePlaytimeSync": "Disable playtime synchronization",
@@ -1465,6 +1469,7 @@
                 "game-log": "Game log of {{gameTitle}}",
                 "gog": "GOG log",
                 "heroic": "General Heroic log",
+                "humble": "Humble Bundle log",
                 "itchio": "itch.io log",
                 "legendary": "Epic Games / Legendary log",
                 "nile": "Amazon / Nile log",
@@ -2111,9 +2116,5 @@
             "selectOne": "Select at least one game file to continue.",
             "title": "Select files to install"
         }
-    },
-    "humble": {
-        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings.",
-        "thirty_two_bit": "This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog."
     }
 }
