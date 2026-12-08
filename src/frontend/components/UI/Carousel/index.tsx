@@ -128,6 +128,11 @@ const Carousel = ({
     }
   }
 
+  const closeFullscreen = () => {
+    setIsFullscreen(false)
+    zoomButtonRef.current?.focus()
+  }
+
   const playLabel = isPlaying
     ? t('carousel.pause', 'Pause slideshow')
     : t('carousel.play', 'Play slideshow')
@@ -246,7 +251,7 @@ const Carousel = ({
           index={activeIndex}
           label={label}
           onChange={setCurrent}
-          onClose={() => setIsFullscreen(false)}
+          onClose={closeFullscreen}
         />
       )}
     </section>

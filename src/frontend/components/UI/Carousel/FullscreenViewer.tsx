@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -30,9 +30,70 @@ const FullscreenViewer = ({
   const previousRef = useRef<HTMLButtonElement>(null)
   const nextRef = useRef<HTMLButtonElement>(null)
 
-  const goTo = (offset: number) => {
-    onChange((index + offset + total) % total)
-  }
+  const goTo = useCallback(
+    (offset: number) => {
+      onChange((index + offset + total) % total)
+    },
+    [index, total, onChange]
+  )
+
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        onClose()
+        return
+      }
+
+      if (event.key === 'Tab') {
+        const buttons = [closeRef, previousRef, nextRef]
+          .map((ref) => ref.current)
+          .filter((button): button is HTMLButtonElement => Boolean(button))
+        if (buttons.length === 0) return
+
+        event.preventDefault()
+        const activeIndex = buttons.indexOf(
+          document.activeElement as HTMLButtonElement
+        )
+        const direction = event.shiftKey ? -1 : 1
+        const nextIndex =
+          activeIndex === -1
+            ? 0
+            : (activeIndex + direction + buttons.length) % buttons.length
+        buttons[nextIndex].focus()
+        return
+      }
+
+      if (!hasMany) return
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        goTo(-1)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        goTo(1)
+      }
+    },
+    [goTo, hasMany, onClose]
+  )
+
+  // Lock the page scroll while the viewer is open.
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = previousOverflow
+    }
+  }, [])
+
+  // Move focus into the dialog and keep the keys inside it.
+  useEffect(() => {
+    closeRef.current?.focus()
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [handleKeyDown])
 
   return createPortal(
     <div
