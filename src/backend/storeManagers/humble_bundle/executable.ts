@@ -300,6 +300,36 @@ const LINUX_SKIP_NAMES = [
   'libcef'
 ]
 
+const ELF_MAGIC = Buffer.from([0x7f, 0x45, 0x4c, 0x46])
+
+/**
+ * Native Linux launchers are ELF binaries or scripts with a shebang. Humble
+ * zips often lose the executable bit, so the file mode alone is not reliable.
+ */
+export function isNativeLinuxExecutable(filePath: string): boolean {
+  let descriptor: number | undefined
+  try {
+    descriptor = openSync(filePath, 'r')
+    const header = Buffer.alloc(4)
+    const bytesRead = readSync(descriptor, header, 0, header.length, 0)
+    if (bytesRead >= ELF_MAGIC.length && header.equals(ELF_MAGIC)) {
+      return true
+    }
+    return bytesRead >= 2 && header[0] === 0x23 && header[1] === 0x21
+  } catch {
+    return false
+  } finally {
+    if (descriptor !== undefined) {
+      closeSync(descriptor)
+    }
+  }
+}
+
+function shouldSkipLinuxDir(name: string): boolean {
+  const lowerName = name.toLowerCase()
+  return LINUX_SKIP_DIRS.includes(lowerName) || lowerName.endsWith('_data')
+}
+
 interface LinuxCandidate {
   path: string
   size: number
@@ -324,10 +354,13 @@ function isLikelyLinuxExecutable(filePath: string): boolean {
   if (name.endsWith('.sh') || name.endsWith('.appimage')) {
     return true
   }
+  if (isNativeLinuxExecutable(filePath)) {
+    return true
+  }
 
   try {
     const stats = statSync(filePath)
-    return (stats.mode & 0o111) !== 0 || (!extension && stats.size > 500_000)
+    return (stats.mode & 0o111) !== 0
   } catch {
     return false
   }
@@ -349,7 +382,7 @@ function walkLinuxFiles(
   for (const entry of entries) {
     const full = join(dir, entry.name)
     if (entry.isDirectory()) {
-      if (LINUX_SKIP_DIRS.includes(entry.name.toLowerCase())) continue
+      if (shouldSkipLinuxDir(entry.name)) continue
       walkLinuxFiles(full, out, depth + 1, maxDepth)
     } else if (entry.isFile()) {
       try {
@@ -385,8 +418,15 @@ function findLinuxExecutable(
     return undefined
   }
 
+  // Prefer real ELF/script launchers over data files that happen to have the
+  // executable bit set (common in Unity game zips).
+  const nativeExecutables = filtered.filter((candidate) =>
+    isNativeLinuxExecutable(candidate.path)
+  )
+  const pool = nativeExecutables.length ? nativeExecutables : filtered
+
   const titleTokens = title ? tokensFromTitle(title) : []
-  const scored = filtered.map((candidate) => {
+  const scored = pool.map((candidate) => {
     const lowerName = basename(candidate.path).toLowerCase()
     const tokenMatches = titleTokens.filter((token) =>
       lowerName.includes(token)

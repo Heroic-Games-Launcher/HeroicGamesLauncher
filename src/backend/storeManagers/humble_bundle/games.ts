@@ -408,10 +408,13 @@ export default class HumbleBundleGame implements Game {
 
   async repair(): Promise<ExecResult> {
     const result = await this.update()
-    return {
-      stdout: '',
-      stderr: result.status === 'error' ? (result.error ?? '') : ''
+    if (result.status === 'done') {
+      return { stdout: 'Repair finished', stderr: '' }
     }
+    if (result.status === 'abort') {
+      return { stdout: '', stderr: 'Repair aborted', abort: true }
+    }
+    return { stdout: '', stderr: result.error ?? 'Repair failed' }
   }
 
   async syncSaves(): Promise<CloudSyncResult> {

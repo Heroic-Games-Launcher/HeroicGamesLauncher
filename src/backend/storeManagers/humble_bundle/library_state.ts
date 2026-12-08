@@ -10,8 +10,9 @@ import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { sendFrontendMessage } from 'backend/ipc'
 import { getFileSize } from 'backend/utils'
 import { existsSync } from 'graceful-fs'
+import { isAbsolute, join, relative } from 'path'
 import { fetchItemDownloads, fetchLibraryItems } from './api'
-import { findGameExecutable } from './executable'
+import { findGameExecutable, isNativeLinuxExecutable } from './executable'
 import {
   configStore,
   gridImageCache,
@@ -235,11 +236,24 @@ function loadItems(items: HumbleLibraryItem[]) {
   rebuildLibrary()
 }
 
+function isInstalledExecutableUsable(installed: HumbleInstalledInfo): boolean {
+  if (!installed.executable || !existsSync(installed.executable)) {
+    return false
+  }
+  if (installed.platform === 'linux') {
+    return isNativeLinuxExecutable(installed.executable)
+  }
+  return true
+}
+
 function repairInstalledExecutables() {
   let changed = false
 
   for (const installed of installedGames.values()) {
-    if (installed.executable || !existsSync(installed.install_path)) {
+    if (
+      isInstalledExecutableUsable(installed) ||
+      !existsSync(installed.install_path)
+    ) {
       continue
     }
 
@@ -249,7 +263,7 @@ function repairInstalledExecutables() {
       item?.title,
       installed.platform
     )
-    if (executable) {
+    if (executable && executable !== installed.executable) {
       installed.executable = executable
       changed = true
     }
@@ -257,6 +271,7 @@ function repairInstalledExecutables() {
 
   if (changed) {
     installedStore.set('installed', Array.from(installedGames.values()))
+    rebuildLibrary()
   }
 }
 
@@ -370,7 +385,34 @@ export function changeInstallPath(appName: string, newPath: string) {
     )
     return
   }
+
+  const previousInstallPath = installed.install_path
   installed.install_path = newPath
+
+  const item = libraryItems.get(appName)
+  const executable = findGameExecutable(
+    newPath,
+    item?.title,
+    installed.platform
+  )
+  if (executable) {
+    installed.executable = executable
+  } else if (installed.executable) {
+    // Detection can fail for an unusual layout; keep the same relative
+    // launcher instead of leaving the executable pointing at the old folder.
+    const relativeExecutable = relative(
+      previousInstallPath,
+      installed.executable
+    )
+    if (
+      relativeExecutable &&
+      !relativeExecutable.startsWith('..') &&
+      !isAbsolute(relativeExecutable)
+    ) {
+      installed.executable = join(newPath, relativeExecutable)
+    }
+  }
+
   persistInstalled(installed)
   updateLibraryEntry(appName)
 }

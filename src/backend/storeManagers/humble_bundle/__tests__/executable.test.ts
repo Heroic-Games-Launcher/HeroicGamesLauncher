@@ -19,6 +19,7 @@ import {
   dirNameMatchesTitle,
   findGameExecutable,
   isLikelyGameExe,
+  isNativeLinuxExecutable,
   isThirtyTwoBitOnlyMachO,
   normalizeForMatch,
   pickGameInstallDir
@@ -112,6 +113,50 @@ describe('humble executable detection', () => {
 
     expect(findGameExecutable(join(root, 'Game'), 'Game', 'linux')).toBe(
       join(root, 'Game/Game.sh')
+    )
+  })
+
+  test('isNativeLinuxExecutable reads the contents instead of the mode', () => {
+    const root = makeRoot(['Game/elf', 'Game/script', 'Game/data'])
+    writeFileSync(
+      join(root, 'Game/elf'),
+      Buffer.from([0x7f, 0x45, 0x4c, 0x46, 0, 0, 0, 0])
+    )
+    writeFileSync(join(root, 'Game/script'), '#!/bin/sh\necho hi\n')
+    writeFileSync(join(root, 'Game/data'), Buffer.alloc(600_000))
+    chmodSync(join(root, 'Game/data'), 0o755)
+
+    expect(isNativeLinuxExecutable(join(root, 'Game/elf'))).toBe(true)
+    expect(isNativeLinuxExecutable(join(root, 'Game/script'))).toBe(true)
+    expect(isNativeLinuxExecutable(join(root, 'Game/data'))).toBe(false)
+  })
+
+  test('findGameExecutable prefers a Unity launcher without the executable bit', () => {
+    const root = makeRoot(['Game/Game.x86_64', 'Game/Game_Data/level0'])
+    writeFileSync(
+      join(root, 'Game/Game.x86_64'),
+      Buffer.from([0x7f, 0x45, 0x4c, 0x46, 0, 0, 0, 0])
+    )
+    chmodSync(join(root, 'Game/Game.x86_64'), 0o644)
+    writeFileSync(join(root, 'Game/Game_Data/level0'), Buffer.alloc(600_000))
+    chmodSync(join(root, 'Game/Game_Data/level0'), 0o755)
+
+    expect(findGameExecutable(join(root, 'Game'), 'Game', 'linux')).toBe(
+      join(root, 'Game/Game.x86_64')
+    )
+  })
+
+  test('findGameExecutable prefers native binaries over executable data', () => {
+    const root = makeRoot(['Game/Game', 'Game/payload.bin'])
+    writeFileSync(
+      join(root, 'Game/Game'),
+      Buffer.from([0x7f, 0x45, 0x4c, 0x46, 0, 0, 0, 0])
+    )
+    writeFileSync(join(root, 'Game/payload.bin'), Buffer.alloc(600_000))
+    chmodSync(join(root, 'Game/payload.bin'), 0o755)
+
+    expect(findGameExecutable(join(root, 'Game'), 'Game', 'linux')).toBe(
+      join(root, 'Game/Game')
     )
   })
 
