@@ -384,7 +384,7 @@
             "finish": "Завершить",
             "images": "Изображения",
             "install": "Прекращение установки",
-            "install-desc": "",
+            "install-desc": "Запустить установщик",
             "finish-desc": "",
             "meta": "",
             "meta-desc": "",
@@ -658,8 +658,8 @@
     "store_status_warning": {
         "cancel": "Отмена",
         "removed": "",
-        "agree": "",
-        "title": "",
+        "agree": "Я согласен",
+        "title": "Внимание",
         "delisted": ""
     },
     "scan-games": {
