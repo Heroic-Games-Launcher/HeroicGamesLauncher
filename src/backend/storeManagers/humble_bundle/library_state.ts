@@ -175,6 +175,7 @@ function buildGameInfo(appName: string): GameInfo | undefined {
   return {
     runner: 'humble-bundle',
     app_name: item.contentId,
+    store_url: `https://www.humblebundle.com/store?search=${encodeURIComponent(item.title)}`,
     art_cover: artwork,
     art_square: artwork,
     art_background: artwork,
