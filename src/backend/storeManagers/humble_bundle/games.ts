@@ -41,6 +41,7 @@ import { t } from 'i18next'
 import { GameConfig } from 'backend/game_config'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { launchGame } from '../storeManagerCommon/games'
+import { getSteamScreenshotsByTitle } from '../storeManagerCommon/steam_storefront'
 import { cleanDownloadDir, downloadToFile, runInstaller } from './installers'
 import { findGameExecutable, isThirtyTwoBitOnlyMachO } from './executable'
 import { fetchSignedUrls } from './api'
@@ -244,6 +245,8 @@ export default class HumbleBundleGame implements Game {
 
   async getExtraInfo(): Promise<ExtraInfo> {
     const info = this.getGameInfo()
+    const screenshots = await getSteamScreenshotsByTitle(info.title)
+
     return {
       reqs: [],
       about: info.description
@@ -252,6 +255,7 @@ export default class HumbleBundleGame implements Game {
             shortDescription: info.description
           }
         : undefined,
+      screenshots,
       releaseDate: info.extra?.releaseDate
     }
   }
