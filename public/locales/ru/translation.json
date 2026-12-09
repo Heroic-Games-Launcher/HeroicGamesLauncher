@@ -29,7 +29,15 @@
         "status": "Состояние",
         "title": "Эта игра включает в себя античит",
         "multiplayer_may_not_work": "Многопользовательские функции могут не работать из-за сбоя в работе античит-защиты.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -105,7 +113,12 @@
                 "message": "Установка Steam провалилась! Пожалуйста внимательно прочитайте инструкции по установке и попробуйте еще раз! {{paragraph}} {{error}}",
                 "title": "Ошибка Steam",
                 "running": "Steam запущен. Закройте Steam и попробуйте ещё раз или же единожды перезапустите Steam, для того чтобы Heroic мог управлять ярлыками, пока Steam работает.",
-                "running-gamemode": "Единоразовый перезапуск Steam необходим прежде чем Heroic сможет управлять ярлыками Steam на данном устройстве. Перезапустите Steam и попробуйте заново."
+                "running-gamemode": "Единоразовый перезапуск Steam необходим прежде чем Heroic сможет управлять ярлыками Steam на данном устройстве. Перезапустите Steam и попробуйте заново.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Исполняемый файл не найден",
             "executableNotFoundMessage": "Не удалось найти исполняемый файл для этой игры. Пожалуйста, установите его вручную в настройках игры.",
@@ -119,7 +132,11 @@
                     "title": "При попытке убрать игру из Steam произошла ошибка"
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -204,6 +221,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Выбрать папку WinePrefix",
@@ -234,7 +254,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Отмена",
@@ -245,7 +266,7 @@
         "unsync": "Рассинхронизировать",
         "continue": "Продолжить",
         "close": "Закрыть",
-        "backToLibrary": ""
+        "backToLibrary": "Вернуться в библиотеку"
     },
     "controller": {
         "hints": {
@@ -270,7 +291,9 @@
             "next_page": "Следующая страница",
             "previous_page": "Предыдущая страница",
             "search": "Поиск",
-            "url_bar": "Строка адреса"
+            "url_bar": "Строка адреса",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Документация",
@@ -282,7 +305,8 @@
         "label": {
             "disk": "Диск",
             "speed": "Загрузка",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Загрузки",
         "queue": {
@@ -304,7 +328,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -329,9 +355,47 @@
         "context": {
             "error": "Ошибка",
             "game": "Игры",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "Неизвестная ошибка"
+        "unknown-error": "Неизвестная ошибка",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": "Попробуйте снова"
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": "Что то пошло не так"
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "Вернуться в библиотеку",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Избранное",
     "game": {
@@ -339,7 +403,19 @@
         "store": "Магазин",
         "title": "Название игры",
         "modify": "Модифицировать установку",
-        "settings": "Настройки игры"
+        "settings": "Настройки игры",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "DLC не найдены"
+        }
     },
     "generic": {
         "error": {
@@ -385,7 +461,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR помогает увеличить частоту кадров за счет увеличения масштаба разрешения в полноэкранном режиме. Качество изображения увеличивается с 5 до 1 за счет небольшого снижения производительности. Включение может повысить производительность.",
@@ -487,7 +565,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -515,12 +594,18 @@
             "message": "Wine использует так называемый WINEPREFIX для инкапсуляции приложений Windows. Этот префикс содержит файлы конфигурации Wine и воспроизведение файловой иерархии диска C: (основной диск в ОС Windows). В этом воспроизведении диска C: хранятся файлы сохранения игр и зависимости, установленные с помощью winetricks."
         },
         "wine-path-invalid": "Wine Path недействителен, пожалуйста выберите другой.",
-        "wine-path-none-found": "Версия Wine не найдена, загрузите ее из Wine Manager"
+        "wine-path-none-found": "Версия Wine не найдена, загрузите ее из Wine Manager",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Выберите путь установки",
         "anticheat": {
-            "details": "Подробности"
+            "details": "Подробности",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -539,7 +624,9 @@
         "hideAlphabetFilter": "Скрыть фильтр по алфавиту",
         "showAlphabetFilter": "Показать алфавитный фильтр",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Библиотека",
     "loading": {
@@ -582,7 +669,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Синхронизация завершена",
@@ -1084,7 +1176,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1141,7 +1241,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1333,7 +1471,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1552,11 +1692,11 @@
             },
             "sectionActionsTitle": "",
             "filterControls": "",
-            "welcomeTitle": "",
+            "welcomeTitle": "Ваша библиотека",
             "gameCardTitle": "",
             "endTitle": "",
             "sectionActions": "",
-            "filterControlsTitle": "",
+            "filterControlsTitle": "Категории и фильтры",
             "actions": "",
             "empty": "",
             "actionsTitle": "",
@@ -1583,8 +1723,8 @@
             "wine": "Управляйте или загружайте новую версию Wine/Proton/GPTK для запуска игр Windows на Linux или macOS.",
             "communityIntro": "",
             "general": "",
-            "versionTitle": "",
-            "communitySectionTitle": "",
+            "versionTitle": "Версия и помощь",
+            "communitySectionTitle": "Сообщество",
             "welcomeTitle": "Добро пожаловать в Heroic!",
             "generalTitle": "Основные"
         },
@@ -1757,7 +1897,8 @@
             "navigate": "Навигация",
             "quit": "Закрыть Heroic",
             "change_store": "Сменить магазин",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Запускается",
         "card": {
@@ -1819,7 +1960,7 @@
         "save": "Сохранить"
     },
     "General": "Основные",
-    "Community": "",
+    "Community": "Сообщество",
     "affiliate": {
         "gogPrompt": {
             "title": "",
@@ -1852,7 +1993,7 @@
             "patreon": {
                 "description": ""
             },
-            "title": ""
+            "title": "Пожертвования"
         },
         "affiliates": {
             "title": "",
@@ -1868,16 +2009,16 @@
             }
         },
         "email": {
-            "label": ""
+            "label": "Электронная почта"
         },
         "tags": {
             "gameKeys": "",
             "tip": "",
             "bundles": "",
-            "sponsor": "",
-            "membership": "",
+            "sponsor": "Спонсор",
+            "membership": "Членство",
             "drmFree": "",
-            "donation": ""
+            "donation": "Пожертвование"
         },
         "description": "",
         "partnerships": {
@@ -1917,9 +2058,9 @@
             "lastSync": "",
             "neverSynced": "",
             "discardCloud": "",
-            "fileCount_one": "",
+            "fileCount_one": "{{count}} файлов · {{size}}",
             "cloudEmpty": "",
-            "fileCount_other": ""
+            "fileCount_other": "{{count}} файлов · {{size}}"
         },
         "state": {
             "ok": "",
@@ -2111,7 +2252,29 @@
         "collections": {
             "back": "Назад",
             "gameGroup": "Название игры",
-            "close": "Закрыть"
+            "close": "Закрыть",
+            "extrasSummary_other": "{{count}} файлов · {{size}}",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "Загрузка файлов…",
+            "extrasSummary_one": "{{count}} файлов· {{size}}",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "Попробуйте снова",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

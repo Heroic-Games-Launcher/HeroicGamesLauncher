@@ -47,4 +47,4 @@ debug-storybook.log
 /test-results
 
 # others
-.pnpm-store/**
+.pnpm-store

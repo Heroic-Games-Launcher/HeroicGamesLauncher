@@ -33,6 +33,12 @@ import {
 } from 'frontend/helpers/library'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
+import {
+  automaticCategoryIds,
+  hasAutomaticCategory,
+  isGameInAutomaticCategory,
+  PRESET_UNCATEGORIZED
+} from './automaticCategories'
 import { Category, PlatformsFilters, StoresFilters } from 'frontend/types'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import EmptyLibraryMessage from './components/EmptyLibrary'
@@ -213,15 +219,8 @@ export default React.memo(function Library(): JSX.Element {
     setShowSteamOwnedOnly(value)
   }
 
-  // Provenance of itch.io games: bundles and free games are owned like any
-  // other, so these narrow the list instead of adding a store.
-  const [showBundlesOnly, setShowBundlesOnly] = useState(
-    JSON.parse(storage.getItem('show_bundles_only') || 'false')
-  )
-  const handleShowBundlesOnly = (value: boolean) => {
-    storage.setItem('show_bundles_only', JSON.stringify(value))
-    setShowBundlesOnly(value)
-  }
+  // Free itch.io games are owned like any other, so this narrows the list
+  // instead of adding a store. Bundles get their own automatic category.
   const [showFreeOnly, setShowFreeOnly] = useState(
     JSON.parse(storage.getItem('show_free_only') || 'false')
   )
@@ -510,20 +509,27 @@ export default React.memo(function Library(): JSX.Element {
 
       if (currentCustomCategories && currentCustomCategories.length > 0) {
         const gamesInSelectedCategories = new Set<string>()
+        const categorizedGames = new Set(
+          Object.values(customCategories.list).flat()
+        )
 
         // loop through selected categories and add all games in all those categories
         currentCustomCategories.forEach((category) => {
-          if (category === 'preset_uncategorized') {
+          if (category === PRESET_UNCATEGORIZED) {
             // in the case of the special "uncategorized" category, we read all
             // the categorized games and add the others to the list to show
-            const categorizedGames = Array.from(
-              new Set(Object.values(customCategories.list).flat())
-            )
-
             library.forEach((game) => {
+              const gameId = `${game.app_name}_${game.runner}`
               if (
-                !categorizedGames.includes(`${game.app_name}_${game.runner}`)
+                !categorizedGames.has(gameId) &&
+                !hasAutomaticCategory(game)
               ) {
+                gamesInSelectedCategories.add(gameId)
+              }
+            })
+          } else if (automaticCategoryIds.includes(category)) {
+            library.forEach((game) => {
+              if (isGameInAutomaticCategory(game, category)) {
                 gamesInSelectedCategories.add(`${game.app_name}_${game.runner}`)
               }
             })
@@ -559,10 +565,6 @@ export default React.memo(function Library(): JSX.Element {
         // Only hides Steam family-shared games; games from other stores (and
         // owned Steam games) are left untouched.
         library = library.filter((game) => !game.isFamilyShare)
-      }
-
-      if (showBundlesOnly) {
-        library = library.filter((game) => game.itchio_source === 'bundle')
       }
 
       if (showFreeOnly) {
@@ -661,7 +663,6 @@ export default React.memo(function Library(): JSX.Element {
     showThirdPartyManagedOnly,
     showUpdatesOnly,
     showSteamOwnedOnly,
-    showBundlesOnly,
     showFreeOnly,
     gameUpdates
   ])
@@ -758,8 +759,6 @@ export default React.memo(function Library(): JSX.Element {
         setShowUpdatesOnly: handleShowUpdatesOnly,
         showSteamOwnedOnly,
         setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
-        showBundlesOnly,
-        setShowBundlesOnly: handleShowBundlesOnly,
         showFreeOnly,
         setShowFreeOnly: handleShowFreeOnly,
         sortDescending,

@@ -29,7 +29,15 @@
         "status": "Tila",
         "title": "Tämä peli sisältää huijauksenesto-ohjelmistoa",
         "multiplayer_may_not_work": "Moninpeliin tarkoitetut ominaisuudet eivät mahdollisesti toimi estetyn- tai rikkinäisen huijauksenestotuen uupumisen takia.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Valitse WinePrefix-kansio",
@@ -231,7 +251,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Keskeytä",
@@ -267,7 +288,9 @@
             "next_page": "Seuraava sivu",
             "previous_page": "Edellinen sivu",
             "search": "Hae",
-            "url_bar": "URL-osoitepalkki"
+            "url_bar": "URL-osoitepalkki",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentaatio",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "Levy",
             "speed": "Lataa",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Lataukset",
         "queue": {
@@ -301,7 +325,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -326,9 +352,47 @@
         "context": {
             "error": "Error",
             "game": "Pelit",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "Tuntematon virhe"
+        "unknown-error": "Tuntematon virhe",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Suosikit",
     "game": {
@@ -336,7 +400,19 @@
         "store": "Kauppa",
         "title": "Pelinimike",
         "modify": "Muokkaa Asennusta",
-        "settings": "Peliasetukset"
+        "settings": "Peliasetukset",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "Lisäosia ei löytynyt"
+        }
     },
     "generic": {
         "error": {
@@ -381,7 +457,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR auttaa parantamaan ruudunpäivitysnopeutta ylösskaalaamalla alemman resoluution kuvaa koko näytön tilassa. Kuvanlaatu paranee asteikolla 5–1 pienen suorituskykyvaikutuksen kustannuksella. Käyttöönotto saattaa parantaa suorituskykyä.",
@@ -483,7 +561,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -511,12 +590,18 @@
             "message": "Wine käyttää WINEPREFIX:iksi kutsuttua etuastetta kapseloidakseen Windows-sovelluksia. Kyseinen etuaste sisältää Wine:n asetustiedostot ja aseman (kuten C: Windows-käyttöjärjestelmässä) uudelleentuotannon. Kun tämä vaikkapa C-aseman uudelleentuotanto tehdään, pelitallennukset ja riippuvaisuudet jotka on asennettu Winetricks:in kautta tallettuvat. In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         },
         "wine-path-invalid": "Wine:n kohdepolku on virheellinen, valitse toinen.",
-        "wine-path-none-found": "Wine-versiota ei löytynyt, lataa se Wine Managerista"
+        "wine-path-none-found": "Wine-versiota ei löytynyt, lataa se Wine Managerista",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Valitse asennuspolku",
         "anticheat": {
-            "details": "Yksityiskohdat"
+            "details": "Yksityiskohdat",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -535,7 +620,9 @@
         "hideAlphabetFilter": "Piilota aakkossuodatin",
         "showAlphabetFilter": "Näytä aakkossuodatin",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Kirjasto",
     "loading": {
@@ -578,7 +665,12 @@
         "logged_in": "Kirjaudu sisään",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Synkronointi valmis",
@@ -1078,7 +1170,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1135,7 +1235,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1331,7 +1469,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1746,7 +1886,8 @@
             "navigate": "Navigoi",
             "quit": "Poistu",
             "change_store": "Vaihda kauppaa",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "Käynnistää",
         "card": {
@@ -2099,7 +2240,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "Pelinimike",
-            "close": "Sulje"
+            "close": "Sulje",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

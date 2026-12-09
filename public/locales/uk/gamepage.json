@@ -11,7 +11,19 @@
             "message": "Це може зайняти багато часу, ви впевнені?",
             "path": "Виберіть, куди ви хочете перемістити",
             "title": "Перемістити встановлену гру",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "Майте на увазі, що це може зайняти багато часу. Під час перенесення Steam має бути закритий.",
+            "steam-duplicate": {
+                "keep-destination": "Зберегти копію в місці призначення",
+                "keep-source": "Зберегти поточну копію",
+                "message": "{{game}} уже встановлено в місці призначення бібліотеки:\n{{destination}}\n\nЯку копію залишити? Іншу буде видалено.",
+                "title": "Гру вже встановлено"
+            },
+            "steam-source": "Поточне розташування",
+            "steam-confirm": "Пересування",
+            "steam-destination": "Місце призначення",
+            "steam-close": "Закрийте Steam, якщо він працює. Повторний запуск відбудеться лише тоді, коли Steam був запущений.",
+            "steam-no-destination": "Немає іншої теки бібліотеки Steam, куди можна перемістити цю гру. Спочатку додайте диск у Steam."
         },
         "no": "НІ",
         "repair": {
@@ -26,14 +38,18 @@
             "image": "Вибрати зображення"
         },
         "sideload": {
-            "exe": "Вибрати виконуваний файл"
+            "exe": "Вибрати виконуваний файл",
+            "launcher-exe": "Виберіть виконуваний файл лаунчера"
         },
         "stopInstall": {
             "keepInstalling": "Продовжити Встановлення",
             "message": "Бажаєте ЗАЛИШИТИ завантажені файли?",
             "title": "Зупинити встановлення",
             "removeFromQueue": "Прибрати з Черги",
-            "titleQueued": "Прибрати з Черги"
+            "titleQueued": "Прибрати з Черги",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Видалити префікс: {{prefix}}{{newLine}}Примітка: цю дію не можна скасувати, вона також видалить файли збережень, для яких не було створено резервної копію.",
@@ -43,7 +59,8 @@
             "prefix_warning": "Префікс Wine для цієї гри є типовим. Якщо ви справді бажаєте його видалити, вам потрібно зробити це вручну.",
             "dlc": "Бажаєте видалити \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Ігри з Epic Games не можна видалити, під час встановлення іншої гри.",
-            "gameIsRunning": "{{title}} запущено. Закрийте гру, щоб її видалити."
+            "gameIsRunning": "{{title}} запущено. Закрийте гру, щоб її видалити.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Ця гра має оновлення, застосувати оновлення зараз?",
@@ -69,7 +86,8 @@
             "message": "Ця гра може працювати некоректно без мережі. Усе одно бажаєте грати?",
             "playAnyway": "Усе одно грати",
             "title": "Попередження про відсутність мережі"
-        }
+        },
+        "cancel": "Скасувати"
     },
     "button": {
         "add_to_favourites": "Додати до обраного",
@@ -160,7 +178,15 @@
         "detailsSection": "Подробиці",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
-        "installation": "Зупинити Встановлення"
+        "installation": "Зупинити Встановлення",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Переміщення",
@@ -233,8 +259,14 @@
         "tabs": {
             "dlcs": "DLCs (завантажуваний вміст)",
             "installation": "Зупинити Встановлення",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -323,7 +355,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Вставте URL-адресу зображення або виберіть його з комп'ютера",
@@ -356,6 +394,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Зупинити Встановлення",
+                "options": "Параметри"
+            },
+            "error": {
+                "description": "",
+                "title": "Щось пішло не так"
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "title": "",
+                "description": "",
+                "action": "Власний"
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Продовжити Встановлення"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "Спробувати ще раз",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Скасувати"
+            },
+            "downloading": "",
+            "cancel": "Скасувати",
+            "installed": "Встановлено",
+            "add": "Додати",
+            "badge-launcher": "Запустити"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Розширені"
         }
     },
     "specs": {
@@ -395,7 +535,10 @@
         "redist": "Встановлення розповсюджуваних пакетів ({{redist}})",
         "importing": "Імпортування",
         "removed": "Видалити",
-        "unavailable": "DLC недоступні"
+        "unavailable": "DLC недоступні",
+        "delisted": "",
+        "moving-preparing": "Підготовка…",
+        "moving-short": "Переміщення"
     },
     "submenu": {
         "addShortcut": "Додати ярлик",
@@ -432,7 +575,12 @@
             "collapsible": "Інтеграція REDmod",
             "enable": "Увімкнути моди"
         },
-        "versionCollapsable": "Версія гри"
+        "versionCollapsable": "Версія гри",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Цією грою керує сторонній застосунок",
@@ -473,7 +621,24 @@
             "warning": "Теки, встановлені застосунком itch.io, повністю імпортуються, включаючи оновлення. Для будь-якої іншої теки Heroic не може перевірити наявність оновлень, а видалення не видалить файли гри."
         },
         "status": {
-            "bundle": "Набори"
+            "bundle": "Набори",
+            "free": "Безплатно",
+            "unowned": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -491,6 +656,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Скасувати"
+        "cancel": "Скасувати",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Встановлені ігри",
+        "cancel": "Скасувати",
+        "title": "Встановлені ігри"
     }
 }

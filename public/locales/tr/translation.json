@@ -29,7 +29,15 @@
         "status": "Durum",
         "title": "Bu oyun anti-hile yazılımı içerir",
         "multiplayer_may_not_work": "Anti-hile desteği reddedildiği veya bozuk olduğu için çok oyunculu özellikler çalışmayabilir.",
-        "removed": "Anti-hile kaldırıldı"
+        "removed": "Anti-hile kaldırıldı",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "Steam çalışıyor. Steam'i kapatıp tekrar deneyin, ya da Steam çalışırken Heroic'in kısayolları yönetebilmesi için Steam'i bir kez yeniden başlatın.",
                 "running-gamemode": "Heroic'in bu cihazdaki kısayolları yönetebilmesi için tek seferliğine Steam'in yeniden başlatılması gerekiyor. Steam'i yeniden başlatıp tekrar deneyin.",
                 "language-change": "{{game}} dili değiştirilemedi",
-                "language-change-unknown": "Aurelia neden sunmadı. Steam kayıtlarında detaylar var."
+                "language-change-unknown": "Aurelia neden sunmadı. Steam kayıtlarında detaylar var.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Çalıştırılabilir dosya bulunamadı",
             "executableNotFoundMessage": "Heroic bu oyunun çalıştırılabilir dosyasını bulamadı. Lütfen oyun ayarlarından elle seçin.",
@@ -121,7 +132,11 @@
                     "title": "Oyun Steam'den Kaldırılırken Bir Sorun Oluştu"
                 }
             },
-            "steam-running": "Steam çalışıyor. Steam'i kapatıp yeniden deneyin."
+            "steam-running": "Steam çalışıyor. Steam'i kapatıp yeniden deneyin.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "Heroic, \"{{title}}\" için çalıştırılabilir dosyanın bir yükleyici ({{exe}}) olduğunu algıladı.\n\nHeroic onu sessizce çalıştırmayı ve oyunu şu konuma kurmayı deneyecek:\n{{path}}\n\nOyun bundan sonra başlamazsa oyun ayarları > gelişmiş > alternatif exe bölümünü açın ve asıl oyun çalıştırılabilir dosyasını seçin.\n\nBaşlatmaya devam edilsin mi?",
                     "title": "Yükleyici algılandı"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "WinePrefix Klasörünü Seç",
@@ -236,7 +254,8 @@
             "title": "Çakışmayı kaydet",
             "keepLocal": "Bu bilgisayarın kayıtlarını kullan",
             "detail": "Bu bilgisayardaki kayıtları kullanmak, bulut kopyasını kalıcı olarak değiştirecektir. Bulut kayıtları, yerel yedeklemelere dahil edilmez."
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "İptal",
@@ -272,7 +291,9 @@
             "next_page": "Sonraki sayfa",
             "previous_page": "Önceki sayfa",
             "search": "Ara",
-            "url_bar": "URL çubuğu"
+            "url_bar": "URL çubuğu",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokümantasyon",
@@ -284,7 +305,8 @@
         "label": {
             "disk": "Disk",
             "speed": "İndirme",
-            "unit": "MB/sn"
+            "unit": "MB/sn",
+            "disk-write": ""
         },
         "link": "İndirilenler",
         "queue": {
@@ -306,7 +328,9 @@
         "pageSubtitle": "Şu anda kurulanlar, sırada bekleyenler ve tamamlananlar",
         "limit": {
             "label": "İndirme sınırı",
-            "unlimited": "Sınırsız"
+            "unlimited": "Sınırsız",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "Heroic, güç komutunu çalıştıramadı. Flatpak sürümünü kullanıyorsanız, programa org.freedesktop.Flatpak iznini verin ve Heroic’i yeniden başlatın.",
@@ -333,9 +357,45 @@
         "context": {
             "error": "Hata",
             "game": "Oyunlar",
-            "store": "Mağaza"
+            "store": "Mağaza",
+            "runner": ""
         },
-        "unknown-error": "Bilinmeyen hata"
+        "unknown-error": "Bilinmeyen hata",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": ""
     },
     "favourites": "Favoriler",
     "game": {
@@ -343,7 +403,19 @@
         "store": "Mağaza",
         "title": "Oyun Adı",
         "modify": "Kurulumu düzenle",
-        "settings": "Oyun ayarları"
+        "settings": "Oyun ayarları",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -389,7 +461,9 @@
         "categories_selected_other": "{{count}} kategori seçildi",
         "filters_applied_other": "{{count}} filtre uygulandı",
         "categories_selected_one": "{{count}} kategori seçildi",
-        "filters_applied_one": "{{count}} filtre uygulandı"
+        "filters_applied_one": "{{count}} filtre uygulandı",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD'nin FSR 1.0 tam ekran düzeltmesi yalnızca X11 altında GE-Proton/TKG ile çalışır. Bu özellik, Valve Proton veya ana Wine sürümünde mevcut değildir ve Wine-Wayland ile uyumsuzdur.",
@@ -491,7 +565,8 @@
         "useOptiScaler": "GE-Proton, Proton-CachyOS veya umu-protonfixes gerektirir. Yalnızca DLSS desteği sunan oyunlarda FSR 4’ü çalıştırmak için AMD GPU’larda kullanışlıdır.",
         "umuGameId": "UMU, Proton düzeltmelerini uygulamak ve üstverileri depolamak için GAMEID’yi kullanır. Bu ayarı yalnızca oyun UMU veritabanında bulunmuyorsa veya yanlış düzeltmeler uygulanmışsa yapın.",
         "disableNTSync": "NTSync 6.14 ve daha yeni çekirdek sürümlerinde otomatik olarak etkinleştirilir. Bu özelliği devre dışı bırakmak yalnızca belirli oyunlardaki gerileme sorunlarını gidermek için yararlıdır.",
-        "hdrMode": "Otomatik seçeneği oyunun ve kompozitörün HDR ayarlarını kendileri belirlemesine izin verir. Zorla seçeneği HDR başlık aralığını bildirmeyen kompozitörlerde (örneğin KDE Plasma veya Hyprland) kullanışlıdır. Kapalı seçeneği soluk veya bozuk görüntü veren oyunlarda HDR'ı devre dışı bırakır."
+        "hdrMode": "Otomatik seçeneği oyunun ve kompozitörün HDR ayarlarını kendileri belirlemesine izin verir. Zorla seçeneği HDR başlık aralığını bildirmeyen kompozitörlerde (örneğin KDE Plasma veya Hyprland) kullanışlıdır. Kapalı seçeneği soluk veya bozuk görüntü veren oyunlarda HDR'ı devre dışı bırakır.",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -519,12 +594,18 @@
             "message": "Wine, Windows uygulamalarını kapsüllemek için WINEPREFIX adı verilen bir yapı kullanır. Bu prefix, Wine yapılandırma dosyalarını ve C:'nin (Windows işletim sistemindeki ana disk) dosya hiyerarşisinin bir kopyasını içerir. C: sürücüsünün bu kopyasında, oyun kayıt dosyalarınız ve winetricks aracılığıyla yüklenen bağımlılıklar depolanır."
         },
         "wine-path-invalid": "Wine Yolu geçersiz, lütfen başka bir yol seçin.",
-        "wine-path-none-found": "Wine sürümü bulunamadı, Wine Yöneticisi'nden bir tane indirin"
+        "wine-path-none-found": "Wine sürümü bulunamadı, Wine Yöneticisi'nden bir tane indirin",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Kurulum Yolunu Seçin",
         "anticheat": {
-            "details": "Ayrıntılar"
+            "details": "Ayrıntılar",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -543,7 +624,9 @@
         "hideAlphabetFilter": "Alfabe Filtresini Gizle",
         "showAlphabetFilter": "Alfabe Filtresini Göster",
         "gamesCount_one": "{{count}} oyun",
-        "gamesCount_other": "{{count}} oyun"
+        "gamesCount_other": "{{count}} oyun",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Kütüphane",
     "loading": {
@@ -586,7 +669,12 @@
             },
             "activate": "Activate"
         },
-        "logged_in": "Oturum açan hesap"
+        "logged_in": "Oturum açan hesap",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Eşitleme Tamamlandı",
@@ -1093,7 +1181,15 @@
             "native": "Yerel",
             "none": "Steam yok",
             "runtime": "Wine içi Steam çalışma ortamı",
-            "title": "Başlatılacak oyun sürümü"
+            "title": "Başlatılacak oyun sürümü",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "addgamestoapplications-description": "Bir oyun kurulduğunda uygulama kısayolu oluştur.",
         "addgamestosteam-real-description": "Kurulan her oyunu Steam kütüphanenize kısayol olarak ekleyin.",
@@ -1150,7 +1246,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1342,7 +1476,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1757,7 +1893,8 @@
             "sort": "Sırala",
             "navigate": "Gezin",
             "change_store": "Mağazayı değiştir",
-            "hold_quit": "Çıkmak için basılı tut"
+            "hold_quit": "Çıkmak için basılı tut",
+            "toggle_installed": ""
         },
         "launching": "Başlatılıyor",
         "update": {
@@ -2125,7 +2262,26 @@
             "extrasSummary_one": "{{count}} dosya · {{size}}",
             "extrasSummary_other": "{{count}} dosya · {{size}}",
             "gameGroup": "Oyun Adı",
-            "close": "Kapat"
+            "close": "Kapat",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

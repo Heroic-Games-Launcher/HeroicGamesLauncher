@@ -93,6 +93,7 @@ import { spawn } from 'child_process'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import { gogdlConfigPath, gogSupportPath } from './constants'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
+import { installLanguageArgs } from './languages'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -413,8 +414,7 @@ export default class GOGGame implements Game {
       '--support',
       join(gogSupportPath, this.id),
       ...withDlcs,
-      '--lang',
-      String(installLanguage),
+      ...installLanguageArgs(installLanguage),
       ...buildArgs,
       ...branchArgs,
       ...workers

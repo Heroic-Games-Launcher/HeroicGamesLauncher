@@ -138,7 +138,8 @@ function gameToGameInfo(game: ItchioGame): ItchioGameInfo {
     description: game.shortText,
     is_mac_native,
     is_linux_native,
-    availablePlatforms
+    availablePlatforms,
+    itchio_classification: game.classification
   }
 }
 

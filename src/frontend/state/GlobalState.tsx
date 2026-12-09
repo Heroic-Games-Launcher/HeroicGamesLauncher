@@ -20,9 +20,11 @@ import {
 } from 'frontend/types'
 import { withTranslation } from 'react-i18next'
 import { getGameInfo, getLegendaryConfig } from '../helpers'
+import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
 
 import ContextProvider from './ContextProvider'
+import { clearInstallProgress } from './InstallProgress'
 
 import {
   configStore,
@@ -796,11 +798,15 @@ class GlobalState extends PureComponent<Props> {
   }
 
   // Shared post-login handling for both the credentials and QR Steam flows.
-  private finishSteamLogin = async (response: {
-    status: 'done' | 'error'
-    error?: string
-  }) => {
+  private finishSteamLogin = async (
+    response: {
+      status: 'done' | 'error'
+      error?: string
+    },
+    onAuthenticated?: () => void
+  ) => {
     if (response.status === 'done') {
+      onAuthenticated?.()
       const userInfo = await window.api.getSteamUserInfo()
       this.setState({
         steam: {
@@ -831,16 +837,19 @@ class GlobalState extends PureComponent<Props> {
     return response
   }
 
-  steamLogin = async (credentials: SteamLoginData) => {
+  steamLogin = async (
+    credentials: SteamLoginData,
+    onAuthenticated?: () => void
+  ) => {
     console.log('logging steam')
     const response = await window.api.loginSteam(credentials)
-    return this.finishSteamLogin(response)
+    return this.finishSteamLogin(response, onAuthenticated)
   }
 
-  steamLoginQr = async () => {
+  steamLoginQr = async (onAuthenticated?: () => void) => {
     console.log('logging steam (QR)')
     const response = await window.api.loginSteamQr()
-    return this.finishSteamLogin(response)
+    return this.finishSteamLogin(response, onAuthenticated)
   }
 
   steamLogout = async () => {
@@ -1052,6 +1061,9 @@ class GlobalState extends PureComponent<Props> {
 
     // add app to libraryStatus if it was not present
     if (!currentApp) {
+      if (['error', 'done'].includes(status)) {
+        clearInstallProgress(appName, runner)
+      }
       return this.setState({
         libraryStatus: [
           ...libraryStatus,
@@ -1096,6 +1108,16 @@ class GlobalState extends PureComponent<Props> {
 
     // when error or done we remove it from the status info
     if (['error', 'done'].includes(status)) {
+      clearInstallProgress(appName, currentApp.runner ?? runner)
+      const shouldCloseDialog = shouldCloseStopInstallationDialog(
+        this.state.dialogModalOptions,
+        appName,
+        status
+      )
+      const closedDialogState = shouldCloseDialog
+        ? { dialogModalOptions: { showDialog: false } }
+        : {}
+
       // also remove from updates if it was updating; GOG updates end with a redist setup step
       if (['updating', 'redist'].includes(currentApp.status)) {
         const updatedGamesUpdates = gameUpdates.filter(
@@ -1111,13 +1133,14 @@ class GlobalState extends PureComponent<Props> {
         storage.setItem('updates', JSON.stringify(updatedGamesUpdates))
         return this.setState({
           gameUpdates: updatedGamesUpdates,
-          libraryStatus: newLibraryStatus
+          libraryStatus: newLibraryStatus,
+          ...closedDialogState
         })
       }
 
       this.refreshLibrary({ runInBackground: true, library: runner })
 
-      this.setState({ libraryStatus: newLibraryStatus })
+      this.setState({ libraryStatus: newLibraryStatus, ...closedDialogState })
     }
   }
 

@@ -65,6 +65,17 @@ interface ItchioGameUser {
   url: string
 }
 
+export type ItchioGameClassification =
+  | 'game'
+  | 'tool'
+  | 'assets'
+  | 'game_mod'
+  | 'physical_game'
+  | 'soundtrack'
+  | 'other'
+  | 'comic'
+  | 'book'
+
 export interface ItchioGame {
   id: number
   title: string
@@ -72,16 +83,7 @@ export interface ItchioGame {
   shortText?: string
   coverUrl?: string
   stillCoverUrl?: string
-  classification?:
-    | 'game'
-    | 'tool'
-    | 'assets'
-    | 'game_mod'
-    | 'physical_game'
-    | 'soundtrack'
-    | 'other'
-    | 'comic'
-    | 'book'
+  classification?: ItchioGameClassification
   user: ItchioGameUser
   // butlerd reports platform support as a map keyed by 'windows' | 'linux'
   // | 'osx'. Values can be booleans or arch strings ("all", "x64"); we
