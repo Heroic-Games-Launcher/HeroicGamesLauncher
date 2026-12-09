@@ -235,6 +235,8 @@ async function runQueue() {
       addToFinished(element, status)
       removeFromQueue(element.params.appName)
       external?.recorded()
+      // A finished element must not be cancellable anymore.
+      currentElement = null
       element = getFirstQueueElement()
     } else {
       external?.recorded()
@@ -495,6 +497,13 @@ function pauseCurrentDownload() {
   // Set first: runners check isPaused().
   queueState = 'paused'
   if (currentElement) {
+    sendGameStatusUpdate({
+      appName: currentElement.params.appName,
+      runner: currentElement.params.runner,
+      folder: currentElement.params.path,
+      status: currentElement.type === 'install' ? 'installing' : 'updating',
+      context: 'paused'
+    })
     stopCurrentDownload()
   }
   autoPaused = false

@@ -76,6 +76,7 @@ async function installQueueElement(params: InstallParams): Promise<{
     )
   }
 
+  let aborted = false
   try {
     const { status, error } = await libraryManagerMap[runner]
       .getGame(appName)
@@ -90,6 +91,7 @@ async function installQueueElement(params: InstallParams): Promise<{
         zoomFileIds
       })
 
+    aborted = status === 'abort'
     if (status === 'error') {
       errorMessage(error ?? '')
     }
@@ -99,11 +101,15 @@ async function installQueueElement(params: InstallParams): Promise<{
     errorMessage(`${error}`)
     return { status: 'error' }
   } finally {
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    // An abort is not a finish: pause keeps the element in the queue and
+    // cancel reports through removeFromQueue.
+    if (!aborted) {
+      sendGameStatusUpdate({
+        appName,
+        runner,
+        status: 'done'
+      })
+    }
   }
 }
 
@@ -155,6 +161,7 @@ async function updateQueueElement(params: InstallParams): Promise<{
     )
   }
 
+  let aborted = false
   try {
     const { status } = await libraryManagerMap[runner].getGame(appName).update({
       build: params.build,
@@ -164,6 +171,7 @@ async function updateQueueElement(params: InstallParams): Promise<{
       dependencies: params.dependencies
     })
 
+    aborted = status === 'abort'
     if (status === 'error') {
       errorMessage('')
     }
@@ -173,11 +181,15 @@ async function updateQueueElement(params: InstallParams): Promise<{
     errorMessage(`${error}`)
     return { status: 'error' }
   } finally {
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    // An abort is not a finish: pause keeps the element in the queue and
+    // cancel reports through removeFromQueue.
+    if (!aborted) {
+      sendGameStatusUpdate({
+        appName,
+        runner,
+        status: 'done'
+      })
+    }
   }
 }
 
