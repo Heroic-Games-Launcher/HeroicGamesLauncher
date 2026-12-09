@@ -112,8 +112,7 @@ export default function SideloadDialog({
   const presetStarted = useRef(false)
   const presetRunId = useRef(0)
 
-  const { refreshLibrary, platform, showDialogModal } =
-    useContext(ContextProvider)
+  const { platform, showDialogModal } = useContext(ContextProvider)
 
   const appPlatform = gameInfo.install?.platform || platformToInstall
   const activePresetId = preset?.id
@@ -296,11 +295,6 @@ export default function SideloadDialog({
       })
     }
 
-    await refreshLibrary({
-      library: 'sideload',
-      runInBackground: true,
-      checkForUpdates: false
-    })
     setAddingApp(false)
 
     // When a launcher preset is added, check right away whether the prefix
@@ -322,9 +316,25 @@ export default function SideloadDialog({
       } catch (scanError) {
         window.api.logError(String(scanError))
       }
+      return backdropClick()
     }
 
-    return backdropClick()
+    backdropClick()
+
+    if (editMode || preset) {
+      return
+    }
+
+    try {
+      const info = await window.api.getGameInfo(app_name, 'sideload')
+      if (info) {
+        void navigate(`/gamepage/sideload/${app_name}`, {
+          state: { gameInfo: info }
+        })
+      }
+    } catch (error) {
+      window.api.logError(String(error))
+    }
   }
 
   const fileFilters = useCallback((platform: InstallPlatform) => {
