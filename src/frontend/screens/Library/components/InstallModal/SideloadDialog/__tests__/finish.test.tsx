@@ -279,6 +279,33 @@ describe('SideloadDialog Finish', () => {
     expect(checkGameUpdates).not.toHaveBeenCalled()
   })
 
+  it('allows finishing in edit mode without a valid wine selection', async () => {
+    const backdropClick = jest.fn()
+    const refreshLibrary = jest.fn(() => Promise.resolve())
+
+    renderDialog(refreshLibrary, backdropClick, {
+      appName: 'existing-app',
+      wineSelectionValid: false,
+      platformToInstall: 'Windows'
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Select executable' }))
+
+    const finishButton = screen.getByRole('button', { name: 'Finish' })
+    expect(finishButton.disabled).toBe(false)
+
+    fireEvent.click(finishButton)
+    fireEvent.click(finishButton)
+
+    await waitFor(() => expect(backdropClick).toHaveBeenCalledTimes(1))
+
+    expect(addNewApp).toHaveBeenCalledTimes(1)
+    expect(writeConfig).not.toHaveBeenCalled()
+    expect(mockNavigate).not.toHaveBeenCalled()
+  })
+
   it('closes without navigating in edit mode', async () => {
     const backdropClick = jest.fn()
     const refreshLibrary = jest.fn(() => Promise.resolve())

@@ -111,6 +111,7 @@ export default function SideloadDialog({
   const editMode = Boolean(appName)
   const presetStarted = useRef(false)
   const presetRunId = useRef(0)
+  const installSubmitted = useRef(false)
 
   const { platform, showDialogModal } = useContext(ContextProvider)
 
@@ -267,8 +268,13 @@ export default function SideloadDialog({
   )
 
   async function handleInstall(): Promise<void> {
-    if (!wineSelectionValid) return
+    if (addingApp || installSubmitted.current) return
+    // Editing an app does not write Wine settings, so a missing/invalid
+    // Wine selection must not block saving (the Wine selector only mounts
+    // on the compat step, which edit mode skips).
+    if (!editMode && !wineSelectionValid) return
 
+    installSubmitted.current = true
     setAddingApp(true)
     window.api.addNewApp({
       runner: 'sideload',
@@ -754,7 +760,6 @@ export default function SideloadDialog({
             runningSetup={runningSetup}
             handleRunExe={handleRunExe}
             onSkip={handleNextStepClick}
-            onFinish={handleInstall}
           />
         )
       case 'finish':
@@ -928,7 +933,8 @@ export default function SideloadDialog({
               variant="primary"
               onClick={handleNextStepClick}
               disabled={
-                (lastStep && (noAppEntryPoint || !wineSelectionValid)) ||
+                (lastStep &&
+                  (noAppEntryPoint || (!editMode && !wineSelectionValid))) ||
                 addingApp ||
                 runningSetup ||
                 presetBusy
