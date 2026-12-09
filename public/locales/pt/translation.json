@@ -150,7 +150,7 @@
             }
         },
         "no": "NÃO",
-        "ok": "Aceitar",
+        "ok": "OK",
         "protocol": {
             "install": {
                 "not_installed": "Não está instalado de momento. Pretende instalar?"
@@ -170,7 +170,7 @@
             "title": "Selecione o EXE para Executar"
         },
         "select": {
-            "button": "Selecione",
+            "button": "Selecionar",
             "exe": "Selecione o EXE",
             "script": "Selecione o script..."
         },

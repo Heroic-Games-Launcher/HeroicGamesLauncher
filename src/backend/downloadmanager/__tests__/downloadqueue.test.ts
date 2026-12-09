@@ -420,6 +420,31 @@ describe('GOG redistributables', () => {
   })
 })
 
+describe('cancelling the current download', () => {
+  it('deletes the files of a running download', async () => {
+    await dm.addToQueue(element('running'))
+    await flush()
+
+    dm.cancelCurrentDownload({ removeDownloaded: true })
+
+    expect(forget).toHaveBeenCalledWith('running', true)
+
+    pending.get('running')!('abort')
+    await flush()
+  })
+
+  it('keeps the files of a download that already finished', async () => {
+    await dm.addToQueue(element('finished'))
+    await flush()
+    pending.get('finished')!('done')
+    await flush()
+
+    dm.cancelCurrentDownload({ removeDownloaded: true })
+
+    expect(forget).not.toHaveBeenCalled()
+  })
+})
+
 describe('queue size bookkeeping', () => {
   it('stores the numeric download size for the row', async () => {
     const { libraryManagerMap } = await import('backend/storeManagers')

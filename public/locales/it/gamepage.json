@@ -38,7 +38,8 @@
             "image": "Seleziona un'immagine"
         },
         "sideload": {
-            "exe": "Seleziona Eseguibile"
+            "exe": "Seleziona Eseguibile",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Continua l'installazione",
@@ -58,7 +59,8 @@
             "prefix_warning": "Il prefisso Wine per questo gioco è il prefisso predefinito. Se vuoi davvero eliminarlo, devi farlo manualmente.",
             "dlc": "Vuoi disinstallare \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "I giochi Epic non possono essere disinstallati mentre è in corso l'installazione di un altro gioco Epic.",
-            "gameIsRunning": "{{title}} è in esecuzione. Chiudi il gioco per disinstallarlo."
+            "gameIsRunning": "{{title}} è in esecuzione. Chiudi il gioco per disinstallarlo.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Questo gioco ha un aggiornamento, desideri aggiornarlo ora?",
@@ -352,7 +354,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Incolla qui l'URL di un'Immagine o seleziona un'immagine dal computer",
@@ -387,23 +395,106 @@
             "waiting-log": ""
         },
         "advanced": {
-            "title": "Avanzate"
+            "title": "Avanzate",
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         },
         "presets": {
             "add": "Aggiungi",
             "badge-launcher": "Lancia",
             "cancel": "Annulla",
             "closing": {
-                "cancel": "Continua l'installazione"
+                "cancel": "Continua l'installazione",
+                "title": "",
+                "message": "",
+                "continue": ""
             },
             "installed": "Installata",
             "step": {
                 "install": "Ferma l'installazione",
-                "options": "Options"
+                "options": "Options",
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": ""
             },
             "warning": {
-                "cancel": "Annulla"
-            }
+                "cancel": "Annulla",
+                "continue": ""
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": ""
         }
     },
     "specs": {
@@ -572,6 +663,40 @@
     "scan-games": {
         "button": "Giochi installati",
         "cancel": "Annulla",
-        "title": "Giochi installati"
+        "title": "Giochi installati",
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": ""
     }
 }

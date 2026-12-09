@@ -37,8 +37,6 @@ const initialContext: LibraryContextType = {
   setShowSupportOfflineOnly: () => null,
   showThirdPartyManagedOnly: false,
   setShowThirdPartyManagedOnly: () => null,
-  showBundlesOnly: false,
-  setShowBundlesOnly: () => null,
   showFreeOnly: false,
   setShowFreeOnly: () => null,
   showUpdatesOnly: false,
