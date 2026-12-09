@@ -299,7 +299,7 @@ export default function SideloadDialog({
     await refreshLibrary({
       library: 'sideload',
       runInBackground: true,
-      checkForUpdates: true
+      checkForUpdates: false
     })
     setAddingApp(false)
 
