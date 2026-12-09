@@ -35,6 +35,7 @@ import {
 } from 'backend/logger'
 import {
   prepareLaunch,
+  launchCleanup,
   setupEnvVars,
   setupWrapperEnvVars,
   setupWrappers,
@@ -712,6 +713,7 @@ export default class ZoomGame implements Game {
     const {
       success: launchPrepSuccess,
       failureReason: launchPrepFailReason,
+      rpcClient,
       mangoHudCommand,
       gameScopeCommand,
       gameModeBin,
@@ -719,6 +721,7 @@ export default class ZoomGame implements Game {
     } = await prepareLaunch(gameSettings, logWriter, gameInfo, this.isNative())
     if (!launchPrepSuccess) {
       logWriter.logError(['Launch aborted:', launchPrepFailReason])
+      launchCleanup(rpcClient)
       showDialogBoxModalAuto({
         title: t('box.error.launchAborted', 'Launch aborted'),
         message: launchPrepFailReason!,
@@ -788,6 +791,8 @@ export default class ZoomGame implements Game {
         }
       )
 
+      launchCleanup(rpcClient)
+
       if (abort) {
         return true
       }
@@ -806,6 +811,7 @@ export default class ZoomGame implements Game {
 
       if (!wineLaunchPrepSuccess) {
         logWriter.logError(['Launch aborted:', wineLaunchPrepFailReason])
+        launchCleanup(rpcClient)
         showDialogBoxModalAuto({
           title: t('box.error.launchAborted', 'Launch aborted'),
           message: wineLaunchPrepFailReason!,
@@ -917,6 +923,8 @@ export default class ZoomGame implements Game {
       if (hasError) {
         logError(['Error launching game:', result.stderr], LogPrefix.Zoom)
       }
+
+      launchCleanup(rpcClient)
 
       return !hasError
     }
