@@ -362,6 +362,12 @@ describe('cancelling the current download', () => {
 })
 
 describe('queue size bookkeeping', () => {
+  const sizeBytesFor = (appName: string) =>
+    dm
+      .getQueueInformation()
+      .elements.find((entry) => entry.params.appName === appName)?.params
+      .sizeBytes
+
   it('stores the numeric download size for the row', async () => {
     const { libraryManagerMap } = await import('backend/storeManagers')
     jest
@@ -377,6 +383,57 @@ describe('queue size bookkeeping', () => {
 
     expect(item?.params.sizeBytes).toBe(123456)
     expect(item?.params.size).toBeUndefined()
+  })
+
+  it('falls back to the total download size when the manifest has no tag sizes', async () => {
+    const { libraryManagerMap } = await import('backend/storeManagers')
+    jest.mocked(libraryManagerMap.steam.getInstallInfo).mockResolvedValueOnce({
+      manifest: { download_size: 8423765675, tag_download_size: [] }
+    } as never)
+    const entry = element('no-tag-sizes')
+    entry.params.sdlList = []
+
+    await dm.addToQueue(entry)
+    await flush()
+
+    expect(sizeBytesFor('no-tag-sizes')).toBe(8423765675)
+  })
+
+  it('falls back to the total download size when no SDL tags are selected', async () => {
+    const { libraryManagerMap } = await import('backend/storeManagers')
+    jest.mocked(libraryManagerMap.steam.getInstallInfo).mockResolvedValueOnce({
+      manifest: {
+        download_size: 1000,
+        tag_download_size: [{ tag: 'FortniteBR', size: 400 }]
+      }
+    } as never)
+    const entry = element('no-sdl-selected')
+    entry.params.sdlList = []
+
+    await dm.addToQueue(entry)
+    await flush()
+
+    expect(sizeBytesFor('no-sdl-selected')).toBe(1000)
+  })
+
+  it('uses the summed tag sizes when SDL tags are selected', async () => {
+    const { libraryManagerMap } = await import('backend/storeManagers')
+    jest.mocked(libraryManagerMap.steam.getInstallInfo).mockResolvedValueOnce({
+      manifest: {
+        download_size: 1000,
+        tag_download_size: [
+          { tag: 'FortniteBR', size: 400 },
+          { tag: 'FortniteCreative', size: 600 }
+        ]
+      }
+    } as never)
+    const entry = element('sdl-selected')
+    entry.params.sdlList = ['FortniteBR']
+
+    await dm.addToQueue(entry)
+    await flush()
+
+    expect(sizeBytesFor('sdl-selected')).toBe(400)
   })
 
   it('leaves the numeric size undefined when install info is missing', async () => {

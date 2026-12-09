@@ -649,12 +649,19 @@ export default class LegendaryGame implements Game {
     else command['--skip-sdl'] = true
 
     let downloadSize = info.manifest.download_size
-    if ('tag_download_size' in info.manifest && sdlList?.length) {
-      downloadSize = 0
+    if (
+      'tag_download_size' in info.manifest &&
+      info.manifest.tag_download_size?.length &&
+      sdlList?.length
+    ) {
+      let taggedSize = 0
       for (const tag of sdlList) {
-        downloadSize +=
+        taggedSize +=
           info.manifest.tag_download_size.find((tds) => tds.tag === tag)
             ?.size ?? 0
+      }
+      if (taggedSize) {
+        downloadSize = taggedSize
       }
     }
 

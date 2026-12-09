@@ -325,14 +325,18 @@ async function addToQueue(
       if (
         installInfo?.manifest &&
         'tag_download_size' in installInfo.manifest &&
-        element.params.sdlList
+        installInfo.manifest.tag_download_size?.length &&
+        element.params.sdlList?.length
       ) {
-        size = 0
+        let taggedSize = 0
         for (const tag of element.params.sdlList) {
-          size +=
+          taggedSize +=
             installInfo.manifest.tag_download_size.find(
               (tds) => tds.tag === tag
             )?.size ?? 0
+        }
+        if (taggedSize) {
+          size = taggedSize
         }
       }
 
