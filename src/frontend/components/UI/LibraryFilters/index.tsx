@@ -7,6 +7,7 @@ import Dropdown from '../Dropdown'
 import FilterOption, { FilterOptionList } from '../FilterOption'
 import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import { defaultStoresFilters } from 'frontend/helpers/storesFilters'
 import './index.css'
 
 type StoreKey =
@@ -220,15 +221,7 @@ export default function LibraryFilters() {
   ]
 
   const resetFilters = () => {
-    setStoresFilters({
-      legendary: true,
-      gog: true,
-      nile: true,
-      sideload: true,
-      zoom: true,
-      itchio: true,
-      steam: true
-    })
+    setStoresFilters({ ...defaultStoresFilters })
     setPlatformsFilters({ win: true, linux: true, mac: true, browser: true })
     displayOptions.forEach((option) => option.set(option.defaultChecked))
   }

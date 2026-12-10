@@ -46,6 +46,7 @@ import CategoriesManager from './components/CategoriesManager'
 import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
+import { normalizeStoresFilters } from 'frontend/helpers/storesFilters'
 
 const storage = window.localStorage
 
@@ -100,7 +101,9 @@ export default React.memo(function Library(): JSX.Element {
   const storesFiltersString = storage.getItem('storesFilters')
   if (storesFiltersString) {
     // If we have something stored, use that
-    initialStoresfilters = JSON.parse(storesFiltersString) as StoresFilters
+    initialStoresfilters = normalizeStoresFilters(
+      JSON.parse(storesFiltersString) as Partial<StoresFilters>
+    )
   } else {
     // Else, use the old `category` filter
     // TODO: we can remove this eventually after a few releases and just use the code of the if
@@ -110,9 +113,9 @@ export default React.memo(function Library(): JSX.Element {
       gog: gogCategories.includes(storedCategory),
       nile: amazonCategories.includes(storedCategory),
       sideload: sideloadedCategories.includes(storedCategory),
-      zoom: zoom.enabled && zoomCategories.includes(storedCategory),
+      zoom: zoomCategories.includes(storedCategory),
       itchio: itchioCategories.includes(storedCategory),
-      steam: steam.enabled && steamCategories.includes(storedCategory)
+      steam: steamCategories.includes(storedCategory)
     }
   }
 

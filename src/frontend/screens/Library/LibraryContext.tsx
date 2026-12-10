@@ -2,17 +2,10 @@ import React from 'react'
 
 import { GameInfo } from 'common/types'
 import { LibraryContextType } from 'frontend/types'
+import { defaultStoresFilters } from 'frontend/helpers/storesFilters'
 
 const initialContext: LibraryContextType = {
-  storesFilters: {
-    legendary: true,
-    gog: true,
-    nile: true,
-    sideload: true,
-    zoom: true,
-    itchio: true,
-    steam: true
-  },
+  storesFilters: { ...defaultStoresFilters },
   platformsFilters: { win: true, linux: true, mac: true, browser: true },
   filterText: '',
   setStoresFilters: () => null,
