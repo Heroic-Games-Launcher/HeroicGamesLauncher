@@ -294,7 +294,7 @@ describe('SideloadDialog Finish', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Select executable' }))
 
     const finishButton = screen.getByRole('button', { name: 'Finish' })
-    expect(finishButton.disabled).toBe(false)
+    expect(finishButton.hasAttribute('disabled')).toBe(false)
 
     fireEvent.click(finishButton)
     fireEvent.click(finishButton)
