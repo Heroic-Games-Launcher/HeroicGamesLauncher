@@ -1728,6 +1728,9 @@ addHandler(
     if (runner === 'gog') {
       return libraryManagerMap[runner].getGame(appName).getGOGPlaytime()
     }
+    if (runner === 'itchio') {
+      return libraryManagerMap['itchio'].getItchioPlaytime(appName)
+    }
 
     if (runner === 'legendary') {
       return libraryManagerMap[runner].getEpicPlaytime(appName)
