@@ -76,6 +76,9 @@ jest.mock('../storeManagers', () => ({
     },
     itchio: {
       getGame: jest.fn()
+    },
+    'humble-bundle': {
+      getGame: jest.fn()
     }
   }
 }))
@@ -162,6 +165,9 @@ describe('protocol.ts --no-gui behavior', () => {
       emptyGameInfoMock
     )
     ;(libraryManagerMap.itchio.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap['humble-bundle'].getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
   })
