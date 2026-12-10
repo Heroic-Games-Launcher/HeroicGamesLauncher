@@ -11,6 +11,21 @@ import {
 } from './aurelia'
 import { describeError, isSteamSupported } from './utils'
 import {
+  browseWorkshop,
+  getWorkshopChanges,
+  getWorkshopUserFiles,
+  getWorkshopFavorites,
+  getWorkshopComments,
+  getWorkshopDetails,
+  getWorkshopItemPage,
+  getWorkshopStatus,
+  getWorkshopTags,
+  postWorkshopComment,
+  runWorkshopAction,
+  setWorkshopFavorite,
+  voteWorkshopItem
+} from './workshop'
+import {
   getSteamLinuxRuntimeSettings,
   setSteamLinuxRuntimeSetting,
   getSteamLinuxRuntime,
@@ -193,6 +208,58 @@ addHandler('installSteamWineRuntime', async () => {
     return { status: 'error' as const, error: describeError(error) }
   }
 })
+
+addHandler('browseSteamWorkshop', async (_e, appId, options) =>
+  browseWorkshop(appId, options)
+)
+
+addHandler('getSteamWorkshopTags', async (_e, appId) => getWorkshopTags(appId))
+
+addHandler('getSteamWorkshopStatus', async (_e, appId) =>
+  getWorkshopStatus(appId)
+)
+
+addHandler('getSteamWorkshopDetails', async (_e, ids) =>
+  getWorkshopDetails(ids)
+)
+
+addHandler('runSteamWorkshopAction', async (_e, appId, itemId, action) =>
+  runWorkshopAction(appId, itemId, action)
+)
+
+addHandler('getSteamWorkshopItemPage', async (_e, id) =>
+  getWorkshopItemPage(id)
+)
+
+addHandler('getSteamWorkshopChanges', async (_e, id, start, count) =>
+  getWorkshopChanges(id, start, count)
+)
+
+addHandler(
+  'getSteamWorkshopUserFiles',
+  async (_e, profile, appId, page, count) =>
+    getWorkshopUserFiles(profile, appId, page, count)
+)
+
+addHandler('getSteamWorkshopFavorites', async (_e, appId) =>
+  getWorkshopFavorites(appId)
+)
+
+addHandler('getSteamWorkshopComments', async (_e, id, start, count) =>
+  getWorkshopComments(id, start, count)
+)
+
+addHandler('postSteamWorkshopComment', async (_e, id, text) =>
+  postWorkshopComment(id, text)
+)
+
+addHandler('voteSteamWorkshopItem', async (_e, id, up) =>
+  voteWorkshopItem(id, up)
+)
+
+addHandler('setSteamWorkshopFavorite', async (_e, id, favorite) =>
+  setWorkshopFavorite(id, favorite)
+)
 
 // Opens the Windows Steam client so the user can sign in
 addHandler('loginSteamWineRuntime', async () => {

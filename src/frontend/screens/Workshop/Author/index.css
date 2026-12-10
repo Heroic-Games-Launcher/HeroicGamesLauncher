@@ -1,0 +1,15 @@
+.workshopAuthor {
+  text-align: start;
+}
+
+.workshopAuthor__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+/* No filter sidebar here */
+.workshopAuthor__main {
+  width: 100%;
+}

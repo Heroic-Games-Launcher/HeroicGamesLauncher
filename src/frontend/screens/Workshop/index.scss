@@ -1,0 +1,30 @@
+/* Layout comes from the Deals screen */
+.workshopScreen__header {
+  align-items: center;
+}
+
+.workshopScreen__game {
+  font-size: var(--text-lg);
+  font-weight: var(--semibold);
+  color: var(--text-secondary);
+}
+
+/* Count on the label's right */
+.workshopScreen__pageSize .FilterSection__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm-fixed);
+}
+
+.workshopScreen__count {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.workshopScreen__error {
+  margin: 0;
+  color: var(--danger, #e05252);
+}

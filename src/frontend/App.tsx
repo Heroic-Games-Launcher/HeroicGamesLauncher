@@ -149,6 +149,8 @@ const router = createHashRouter([
   {
     path: '/',
     element: <Root />,
+    // Lazy routes render nothing while loading
+    HydrateFallback: () => null,
     errorElement: <AppErrorBoundary />,
     children: [
       {
@@ -175,6 +177,18 @@ const router = createHashRouter([
           {
             path: 'gamepage/:runner/:appName',
             lazy: makeLazyFunc(import('./screens/Game/GamePage'))
+          },
+          {
+            path: 'workshop/:appName',
+            lazy: makeLazyFunc(import('./screens/Workshop'))
+          },
+          {
+            path: 'workshop/:appName/item/:itemId',
+            lazy: makeLazyFunc(import('./screens/Workshop/Item'))
+          },
+          {
+            path: 'workshop/:appName/author/:profile',
+            lazy: makeLazyFunc(import('./screens/Workshop/Author'))
           },
           {
             path: 'store-page',

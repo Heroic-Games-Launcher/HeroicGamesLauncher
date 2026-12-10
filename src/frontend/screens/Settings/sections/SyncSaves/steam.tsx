@@ -5,6 +5,7 @@ import type { SteamCloudSyncStatus } from 'common/types/steam'
 import { EmptyState, ToggleSwitch } from 'frontend/components/UI'
 import SteamCloudSyncPanel from 'frontend/components/UI/CloudSyncStatus/SteamCloudSyncPanel'
 import 'frontend/components/UI/CloudSyncStatus/index.css'
+import { subscribeCloudSyncStatus } from 'frontend/components/UI/CloudSyncStatus/statusEvents'
 
 interface Props {
   appName: string
@@ -26,13 +27,9 @@ export default function SteamSyncSaves({
       if (!cancelled) setStatus(result)
     })
     // Follow syncs started elsewhere
-    const removeListener = window.api.handleSteamCloudSyncStatusChanged(
-      (_e, incoming) => {
-        if (!cancelled && incoming.appId === appName) {
-          setStatus(incoming)
-        }
-      }
-    )
+    const removeListener = subscribeCloudSyncStatus(appName, (incoming) => {
+      if (!cancelled) setStatus(incoming)
+    })
     return () => {
       cancelled = true
       removeListener()
