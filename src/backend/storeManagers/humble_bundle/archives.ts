@@ -34,7 +34,7 @@ const MOJOSETUP_ENTRY_NAMES = [
   'scripts/mojosetup_mainline.luac'
 ]
 
-export type ArchiveKind =
+type ArchiveKind =
   | 'zip'
   | 'tar'
   | 'gzip'
@@ -49,7 +49,7 @@ interface EmbeddedZip {
   centralDirectoryTail: Buffer
 }
 
-export interface ExtractZipOptions {
+interface ExtractZipOptions {
   /**
    * Only extract entries below this prefix and strip it from their paths.
    * Used for MojoSetup bundles, whose game files live under `data/`.
