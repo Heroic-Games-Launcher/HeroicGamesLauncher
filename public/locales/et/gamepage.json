@@ -536,7 +536,8 @@
         "unavailable": "Ei ole saadaval",
         "moving-preparing": "Ette valmistumas",
         "moving-short": "Liigutamine",
-        "delisted": "Poest eemaldatud"
+        "delisted": "Poest eemaldatud",
+        "paused": "Pausil"
     },
     "submenu": {
         "addShortcut": "Lisa otsetee",
