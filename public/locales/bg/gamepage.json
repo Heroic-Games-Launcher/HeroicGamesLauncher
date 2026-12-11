@@ -536,7 +536,8 @@
         "unavailable": "Няма сваляемо съдържание",
         "delisted": "Вече не се предлага",
         "moving-preparing": "Подготвяне",
-        "moving-short": "Преместване"
+        "moving-short": "Преместване",
+        "paused": "На пауза"
     },
     "submenu": {
         "addShortcut": "Добавяне на пряк път",

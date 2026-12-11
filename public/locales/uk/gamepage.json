@@ -538,7 +538,8 @@
         "unavailable": "DLC недоступні",
         "delisted": "",
         "moving-preparing": "Підготовка…",
-        "moving-short": "Переміщення"
+        "moving-short": "Переміщення",
+        "paused": "Призупинено"
     },
     "submenu": {
         "addShortcut": "Додати ярлик",

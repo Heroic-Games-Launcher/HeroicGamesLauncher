@@ -19,7 +19,8 @@ const RUNNERS = z.enum([
   'sideload',
   'nile',
   'zoom',
-  'itchio'
+  'itchio',
+  'humble-bundle'
 ])
 
 function parseHeroicUrl(args: string[]): URL | undefined {

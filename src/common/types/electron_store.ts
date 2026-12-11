@@ -26,6 +26,11 @@ import {
   SteamCloudSyncStatus,
   SteamPendingDlcChange
 } from './steam'
+import {
+  HumbleActionIds,
+  HumbleBundleUserInfo,
+  HumbleInstalledInfo
+} from './humble_bundle'
 
 export interface StoreStructure {
   configStore: {
@@ -34,6 +39,8 @@ export interface StoreStructure {
     games: {
       recent: RecentGame[]
       hidden: HiddenGame[]
+      // Unhidden games hidden by default
+      shown?: HiddenGame[]
       favourites: FavouriteGame[]
       customCategories: Record<string, string[]>
     }
@@ -91,6 +98,16 @@ export interface StoreStructure {
     // Selected Zoom download files per app, then per install platform
     installedFileIds?: Record<string, Record<string, string[]>>
   }
+  humbleConfigStore: {
+    userData: HumbleBundleUserInfo
+    isLoggedIn: boolean
+    actionIds?: HumbleActionIds
+    // Legacy: installed games briefly shared this store's file
+    installed?: HumbleInstalledInfo[]
+  }
+  humbleBundleInstalledStore: {
+    installed: HumbleInstalledInfo[]
+  }
   steamConfigStore: {
     isLoggedIn: boolean
     // Heroic's idle default written once
@@ -105,6 +122,8 @@ export interface StoreStructure {
     steamLaunchTarget?: Record<string, string>
     // Last Cloud sync outcome per app id, so the library can show sync state
     cloudSync?: Record<string, SteamCloudSyncStatus>
+    // Offline mode hid presence
+    presenceRestore?: boolean
   }
   nileConfigStore: {
     userData?: NileUserData

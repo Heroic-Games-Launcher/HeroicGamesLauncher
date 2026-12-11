@@ -103,6 +103,10 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   const isWin = platform === 'win32'
   const isLinux = platform === 'linux'
   const isSideload = runner === 'sideload'
+  // Sideloaded entries carry their own platform; the edit flow must start from
+  // it instead of the install defaults (which pick Windows on Linux).
+  const sideloadedPlatform =
+    isSideload && appName ? gameInfo?.install?.platform : undefined
 
   const platforms: AvailablePlatforms = [
     {
@@ -131,11 +135,20 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
     }
   ]
 
-  const availablePlatforms: AvailablePlatforms = platforms.filter(
-    (p) => p.available
+  const sideloadedPlatforms = platforms.filter(
+    (p) => p.value === sideloadedPlatform
   )
+  // While editing, the platform cannot be changed, so only the platform the
+  // entry was added with is listed.
+  const availablePlatforms: AvailablePlatforms = sideloadedPlatforms.length
+    ? sideloadedPlatforms
+    : platforms.filter((p) => p.available)
 
   const getDefaultplatform = (): InstallPlatform => {
+    if (sideloadedPlatform) {
+      return sideloadedPlatform
+    }
+
     if (runner === 'steam') {
       // Prefer the current OS's platform
       const currentPlatform: InstallPlatform = isMac
@@ -151,6 +164,13 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
 
     if (isMac && gameInfo?.is_mac_native) {
       return 'Mac'
+    }
+
+    // When a game has a Linux upload, prefer it on Linux. Windows stays
+    // selectable through Wine, like other stores' Windows default.
+    // Skip ARM: Linux uploads are x86_64 and need FEX/box64 there.
+    if (isLinux && !isLinuxArm && gameInfo?.is_linux_native) {
+      return 'linux'
     }
 
     return 'Windows'
@@ -194,7 +214,8 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
   }, [hasWine])
 
   function platformSelection() {
-    const showPlatformSelection = availablePlatforms.length > 1
+    const showPlatformSelection =
+      availablePlatforms.length > 1 || Boolean(sideloadedPlatform)
 
     if (!showPlatformSelection) {
       return null

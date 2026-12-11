@@ -650,7 +650,7 @@
             "message": "Tem certeza que deseja desconectar da sua conta?",
             "title": "Desconectar"
         },
-        "title_epic": "Epic Games ignore-same",
+        "title_epic": "Epic Games",
         "title_gog": "GOG",
         "gog_affiliate": {
             "activate": "Activate",
@@ -1445,7 +1445,7 @@
             "language": "",
             "privacy": "",
             "steam": "",
-            "epic": "Epic Games ignore-same",
+            "epic": "Epic Games",
             "gog": "GOG",
             "gamescopeAdditionalOptions": "Opções adicionais",
             "gamescopeDisplay": "",
@@ -2287,6 +2287,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Próxima página",
+        "previous": "Página anterior"
     }
 }

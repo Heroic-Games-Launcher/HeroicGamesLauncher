@@ -1,14 +1,24 @@
 import { join } from 'path'
-import { tmpdir, userInfo } from 'os'
+import { userInfo } from 'os'
 import { spawn } from 'child_process'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
-import { isCLINoGui } from 'backend/constants/environment'
-import { getAureliaBin, formatTime, sendProgressUpdate } from 'backend/utils'
+import { isCLINoGui, isMac } from 'backend/constants/environment'
+import {
+  getAureliaBin,
+  getSteamLibraries,
+  formatTime,
+  sendProgressUpdate
+} from 'backend/utils'
 import { appFolder } from 'backend/constants/paths'
 import { configStore } from './electronStores'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
-import type { CallRunnerOptions, ExecResult, Status } from 'common/types'
+import type {
+  CallRunnerOptions,
+  ExecResult,
+  InstallPlatform,
+  Status
+} from 'common/types'
 import type {
   AureliaCapabilitiesResponse,
   AureliaCloudSyncConfigResponse,
@@ -21,6 +31,7 @@ import type {
   AureliaProgressEvent,
   AureliaSteamRuntimeStatus
 } from './aurelia_types'
+import { windowsDaemonInfoPath } from './daemon_paths'
 import type {
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus
@@ -80,16 +91,6 @@ interface AureliaDaemonStamp {
   binary: string
   size: number
   mtimeMs: number
-}
-
-/** Aurelia's Windows marker: temp, pipe-named. */
-export function windowsDaemonInfoPath(
-  pipe: string,
-  env: NodeJS.ProcessEnv = process.env
-): string {
-  // Rust's temp_dir checks TMP first
-  const temp = env.TMP || env.TEMP || tmpdir()
-  return join(temp, `${pipe.replace(/[^A-Za-z0-9.-]/gu, '-')}.info`)
 }
 
 /** Elsewhere it sits beside the socket. */
@@ -276,6 +277,24 @@ async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
     }
   )
   return parseAureliaJson<T>(res)
+}
+
+type AureliaPresence = 'online' | 'offline'
+
+/** Configured Steam chat presence. */
+export async function getAureliaPresence(): Promise<AureliaPresence> {
+  const result = await runAureliaLocal<{ chat_presence: AureliaPresence }>([
+    'config',
+    'presence'
+  ])
+  return result.chat_presence
+}
+
+/** Saves presence; daemon reads it lazily. */
+export async function setAureliaPresence(
+  presence: AureliaPresence
+): Promise<void> {
+  await runAureliaLocal(['config', 'presence', presence])
 }
 
 /** Idle minutes, 0 off; undefined unsupported. */
@@ -856,7 +875,8 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
       running: status.running,
       supported: status.supported,
       runnerConfigured: status.steam_wine_runner_configured,
-      runnerPath: status.steam_wine_runner ?? undefined
+      runnerPath: status.steam_wine_runner ?? undefined,
+      winePrefix: status.wine_prefix
     }
   } catch (error) {
     logWarning(
@@ -874,19 +894,63 @@ export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus
   }
 }
 
+/** The Windows Steam client's own library root inside its Wine prefix. */
+function windowsSteamLibraryRoot(winePrefix?: string): string | undefined {
+  if (!winePrefix) return undefined
+  const root = join(winePrefix, 'drive_c', 'Program Files (x86)', 'Steam')
+  return existsSync(join(root, 'steamapps')) ? root : undefined
+}
+
 /**
- * Lists the Steam library folders
+ * Lists the Steam library folders a game can be installed into.
+ *
+ * On macOS a Windows build can install into the Steam client inside the
+ * Windows Steam prefix, so that library is listed (and preferred) when it
+ * exists. Aurelia is still the source for the host libraries; the filesystem
+ * fallback covers a failed or unsupported Aurelia call.
  */
-export async function getSteamInstallLibraries(): Promise<
-  SteamInstallLibrary[]
-> {
+export async function getSteamInstallLibraries(
+  platform?: InstallPlatform
+): Promise<SteamInstallLibrary[]> {
+  const libraries: SteamInstallLibrary[] = []
+  const seen = new Set<string>()
+  const add = (
+    path: string,
+    freeBytes: number | null,
+    source: SteamInstallLibrary['source']
+  ) => {
+    const normalized = path.replace(/[/\\]+$/, '')
+    if (!normalized || seen.has(normalized)) return
+    seen.add(normalized)
+    libraries.push({ path: normalized, free_bytes: freeBytes, source })
+  }
+
+  if (isMac && platform === 'Windows') {
+    const runtime = await getSteamRuntimeStatus()
+    const root = windowsSteamLibraryRoot(runtime.winePrefix)
+    if (root) add(root, null, 'windows')
+  }
+
   try {
     const result = await runAurelia<AureliaLibrariesResponse>(['libraries'])
-    return result.libraries ?? []
+    result.libraries?.forEach((library) =>
+      add(library.path, library.free_bytes, 'host')
+    )
   } catch (error) {
-    logError(['Unable to list Steam install libraries', error], LogPrefix.Steam)
-    return []
+    logWarning(
+      ['Unable to list Steam install libraries', error],
+      LogPrefix.Steam
+    )
   }
+
+  if (!libraries.length) {
+    const roots = await getSteamLibraries()
+    roots
+      .filter((root) => existsSync(join(root, 'steamapps')))
+      .forEach((root) => add(root, null, 'host'))
+  }
+
+  return libraries
 }
 
 /** Features of the Aurelia binary, cached per binary. */

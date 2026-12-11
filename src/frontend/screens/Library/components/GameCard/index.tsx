@@ -9,7 +9,7 @@ import {
   useEffect
 } from 'react'
 
-import { FavouriteGame, GameInfo, HiddenGame, Runner } from 'common/types'
+import { FavouriteGame, GameInfo, Runner } from 'common/types'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowUpCircle,
@@ -37,6 +37,7 @@ import {
   sendKill
 } from 'frontend/helpers'
 import { install, launch, updateGame } from 'frontend/helpers/library'
+import { isGameHidden, isHiddenByDefault } from 'frontend/helpers/hiddenGames'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -397,11 +398,10 @@ const GameCard = ({
     )
   }
 
-  const isHiddenGame = useMemo(() => {
-    return !!hiddenGames.list.find(
-      (hiddenGame: HiddenGame) => hiddenGame.appName === appName
-    )
-  }, [hiddenGames, appName])
+  const isHiddenGame = useMemo(
+    () => isGameHidden(gameInfo, hiddenGames),
+    [hiddenGames, gameInfo]
+  )
 
   const isFavouriteGame = useMemo(() => {
     return !!favouriteGames.list.find(
@@ -514,7 +514,11 @@ const GameCard = ({
     {
       // unhide
       label: t('button.unhide_game', 'Unhide Game'),
-      onclick: () => hiddenGames.remove(appName),
+      onclick: () =>
+        hiddenGames.remove(
+          appName,
+          isHiddenByDefault(gameInfo) ? title : undefined
+        ),
       show: isHiddenGame,
       icon: <Icon glyph={Eye} size="md" />
     },

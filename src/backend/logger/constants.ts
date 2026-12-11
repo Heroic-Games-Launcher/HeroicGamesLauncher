@@ -23,7 +23,8 @@ const LogPrefix = {
   ExtraGameInfo: 'ExtraGameInfo',
   Sideload: 'Sideload',
   LogUploader: 'LogUploader',
-  ImportExport: 'ImportExport'
+  ImportExport: 'ImportExport',
+  HumbleBundle: 'HumbleBundle'
 }
 type LogPrefix = (typeof LogPrefix)[keyof typeof LogPrefix]
 
@@ -38,7 +39,8 @@ const RunnerToLogPrefixMap: Record<Runner, LogPrefix> = {
   sideload: LogPrefix.Sideload,
   zoom: LogPrefix.Zoom,
   itchio: LogPrefix.Itchio,
-  steam: LogPrefix.Steam
+  steam: LogPrefix.Steam,
+  'humble-bundle': LogPrefix.HumbleBundle
 }
 
 const LogLevel = ['DEBUG', 'INFO', 'WARNING', 'ERROR'] as const

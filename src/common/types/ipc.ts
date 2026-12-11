@@ -97,6 +97,7 @@ import type {
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
 import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
+import { HumbleBundleUserInfo } from './humble_bundle'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
@@ -291,7 +292,9 @@ interface AsyncIPCFunctions {
     resolve: 'cloud' | 'local'
   ) => Promise<SteamCloudSyncStatus>
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
-  getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
+  getSteamInstallLibraries: (
+    platform?: InstallPlatform
+  ) => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
   getAureliaIdleTimeout: () => Promise<number | undefined>
   setAureliaIdleTimeout: (minutes: number) => Promise<number>
@@ -326,6 +329,15 @@ interface AsyncIPCFunctions {
     status: 'done' | 'error'
     error?: string
   }>
+  setSteamWineRunner: (bin: string) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  stopSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
   isLoggedIn: () => boolean
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
@@ -334,6 +346,10 @@ interface AsyncIPCFunctions {
   authGOG: (code: string) => Promise<{
     status: 'done' | 'error'
     data?: UserData
+  }>
+  authHumbleBundle: () => Promise<{
+    status: 'done' | 'error'
+    data?: HumbleBundleUserInfo
   }>
   authAmazon: (data: NileRegisterData) => Promise<{
     status: 'done' | 'failed'
@@ -361,6 +377,7 @@ interface AsyncIPCFunctions {
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
   logoutItchio: () => Promise<void>
+  logoutHumble: () => Promise<void>
 
   getAlternativeWine: () => Promise<WineInstallation[]>
   readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>

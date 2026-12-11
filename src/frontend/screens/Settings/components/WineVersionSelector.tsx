@@ -4,6 +4,7 @@ import { InfoTooltip, SelectField } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { WineInstallation } from 'common/types'
 import useSetting from 'frontend/hooks/useSetting'
+import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
 import { Link } from 'react-router-dom'
 import { MenuItem, SvgIcon } from '@mui/material'
@@ -61,6 +62,9 @@ export default function WineVersionSelector() {
     'wineVersion',
     defaultWineVersion
   )
+  const { isDefault, runner } = useContext(SettingsContext)
+  // Aurelia only runs Steam through Proton
+  const protonOnly = isLinux && !isDefault && runner === 'steam'
   const [altWine, setAltWine] = useState<WineInstallation[]>()
   const [validWine, setValidWine] = useState(true)
   const [refreshing, setRefreshing] = useState(true)
@@ -220,7 +224,11 @@ export default function WineVersionSelector() {
       }
     >
       {altWine.map((version, i) => (
-        <MenuItem key={i} value={version.name}>
+        <MenuItem
+          key={i}
+          value={version.name}
+          disabled={protonOnly && version.type !== 'proton'}
+        >
           <WineVersionListItem version={version} />
         </MenuItem>
       ))}

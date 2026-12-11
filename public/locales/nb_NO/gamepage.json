@@ -536,7 +536,8 @@
         "unavailable": "Ingen DLC tilgjengelig",
         "moving-preparing": "",
         "delisted": "",
-        "moving-short": "Flytter"
+        "moving-short": "Flytter",
+        "paused": "Satt på pause"
     },
     "submenu": {
         "addShortcut": "Legg til snarvei",

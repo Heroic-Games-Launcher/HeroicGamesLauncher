@@ -62,6 +62,7 @@ import {
 } from 'backend/constants/environment'
 import './dxmt'
 import { Game } from '../../common/types/game_manager'
+import { steamToolPrefix } from 'backend/storeManagers/steam/launch_options'
 
 type ReleasesResponse = {
   assets: {
@@ -567,9 +568,9 @@ export const Winetricks = {
     args: string[],
     returnOutput = false
   ) => {
-    const gameSettings = await libraryManagerMap[runner]
-      .getGame(appName)
-      .getSettings()
+    const gameSettings = await getToolSettings(
+      libraryManagerMap[runner].getGame(appName)
+    )
 
     const { wineVersion } = gameSettings
 
@@ -756,7 +757,7 @@ export const Winetricks = {
     }
   },
   listInstalled: async (game: Game) => {
-    const gameSettings = await game.getSettings()
+    const gameSettings = await getToolSettings(game)
     const { winePrefix } = await getWineFromProton(gameSettings)
     const winetricksLogPath = join(winePrefix, 'winetricks.log')
     try {
@@ -880,6 +881,21 @@ function getVkd3dUrl(): string {
   return 'https://api.github.com/repos/Heroic-Games-Launcher/vkd3d-proton/releases/tags/v2.6'
 }
 
+/** Settings with the tool-facing prefix. */
+async function getToolSettings(game: Game): Promise<GameSettings> {
+  const settings = await game.getSettings()
+  const { runner, app_name, install } = game.getGameInfo()
+  // Aurelia owns Linux Steam prefixes
+  if (runner !== 'steam' || !isLinux) return settings
+  const winePrefix = steamToolPrefix(
+    settings,
+    install.install_path,
+    app_name,
+    userHome
+  )
+  return winePrefix ? { ...settings, winePrefix } : settings
+}
+
 export async function runWineCommandOnGame(
   runner: Runner,
   appName: string,
@@ -891,7 +907,7 @@ export async function runWineCommandOnGame(
     return { stdout: '', stderr: '' }
   }
   const { folder_name, install } = game.getGameInfo()
-  const gameSettings = await game.getSettings()
+  const gameSettings = await getToolSettings(game)
 
   return runWineCommand({
     gameSettings,

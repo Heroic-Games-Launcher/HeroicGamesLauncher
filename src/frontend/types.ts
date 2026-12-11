@@ -34,6 +34,7 @@ export type Category =
   | 'zoom'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 export interface ContextType {
   error: boolean
@@ -55,8 +56,10 @@ export interface ContextType {
   refreshingInTheBackground: boolean
   hiddenGames: {
     list: HiddenGame[]
+    // Unhidden games hidden by default
+    shown: HiddenGame[]
     add: (appNameToHide: string, appTitle: string) => void
-    remove: (appNameToUnhide: string) => void
+    remove: (appNameToUnhide: string, appTitle?: string) => void
   }
   favouriteGames: {
     list: HiddenGame[]
@@ -129,6 +132,12 @@ export interface ContextType {
     users: SteamAccount[]
     logoutUser: (steamId: string) => void
   }
+  humbleBundle: {
+    library: GameInfo[]
+    email?: string
+    login: () => Promise<string>
+    logout: () => Promise<void>
+  }
   installingEpicGame: boolean
   allTilesInColor: boolean
   setAllTilesInColor: (value: boolean) => void
@@ -152,6 +161,8 @@ export interface ContextType {
   setDisableDiscounts: (value: boolean) => void
   disableGOGAffiliate: boolean
   setDisableGOGAffiliate: (value: boolean) => void
+  disableHumbleAffiliate: boolean
+  setDisableHumbleAffiliate: (value: boolean) => void
   lastChangelogShown: string | null
   setLastChangelogShown: (value: string) => void
   help: {
@@ -255,6 +266,7 @@ export interface StoresFilters {
   zoom: boolean
   itchio: boolean
   steam: boolean
+  'humble-bundle': boolean
 }
 
 export interface PlatformsFilters {
@@ -291,6 +303,10 @@ export interface LibraryContextType {
   setShowThirdPartyManagedOnly: (value: boolean) => void
   showFreeOnly: boolean
   setShowFreeOnly: (value: boolean) => void
+  showBundlesOnly: boolean
+  setShowBundlesOnly: (value: boolean) => void
+  showItchioSoftwareOnly: boolean
+  setShowItchioSoftwareOnly: (value: boolean) => void
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void

@@ -2258,6 +2258,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Halaman berikutnya",
+        "previous": "Halaman sebelumnya"
     }
 }
