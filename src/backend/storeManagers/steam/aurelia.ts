@@ -83,6 +83,7 @@ interface AureliaDaemonStamp {
 }
 
 /** Aurelia's Windows marker: temp, pipe-named. */
+// ts-prune-ignore-next
 export function windowsDaemonInfoPath(
   pipe: string,
   env: NodeJS.ProcessEnv = process.env
@@ -278,7 +279,7 @@ async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
   return parseAureliaJson<T>(res)
 }
 
-export type AureliaPresence = 'online' | 'offline'
+type AureliaPresence = 'online' | 'offline'
 
 /** Configured Steam chat presence. */
 export async function getAureliaPresence(): Promise<AureliaPresence> {
