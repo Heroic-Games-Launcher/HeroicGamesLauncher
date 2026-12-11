@@ -109,11 +109,14 @@ export default function SideloadDialog({
   const [presetDownloadProgress, setPresetDownloadProgress] = useState(0)
   const [presetError, setPresetError] = useState('')
   const editMode = Boolean(appName)
+  // An edit keeps the Wine setup the app was added with, and the dialog has no
+  // Wine selector for it, so the pick made during an install is not required.
+  const wineReady = editMode || wineSelectionValid
   const presetStarted = useRef(false)
   const presetRunId = useRef(0)
+  const installSubmitted = useRef(false)
 
-  const { refreshLibrary, platform, showDialogModal } =
-    useContext(ContextProvider)
+  const { platform, showDialogModal } = useContext(ContextProvider)
 
   const appPlatform = gameInfo.install?.platform || platformToInstall
   const activePresetId = preset?.id
@@ -268,8 +271,10 @@ export default function SideloadDialog({
   )
 
   async function handleInstall(): Promise<void> {
-    if (!wineSelectionValid) return
+    if (addingApp || installSubmitted.current) return
+    if (!wineReady) return
 
+    installSubmitted.current = true
     setAddingApp(true)
     window.api.addNewApp({
       runner: 'sideload',
@@ -296,11 +301,6 @@ export default function SideloadDialog({
       })
     }
 
-    await refreshLibrary({
-      library: 'sideload',
-      runInBackground: true,
-      checkForUpdates: true
-    })
     setAddingApp(false)
 
     // When a launcher preset is added, check right away whether the prefix
@@ -322,9 +322,25 @@ export default function SideloadDialog({
       } catch (scanError) {
         window.api.logError(String(scanError))
       }
+      return backdropClick()
     }
 
-    return backdropClick()
+    backdropClick()
+
+    if (editMode || preset) {
+      return
+    }
+
+    try {
+      const info = await window.api.getGameInfo(app_name, 'sideload')
+      if (info) {
+        void navigate(`/gamepage/sideload/${app_name}`, {
+          state: { gameInfo: info }
+        })
+      }
+    } catch (error) {
+      window.api.logError(String(error))
+    }
   }
 
   const fileFilters = useCallback((platform: InstallPlatform) => {
@@ -510,15 +526,14 @@ export default function SideloadDialog({
   }
 
   function platformIcon() {
-    const platformIcon = availablePlatforms.filter(
-      (p) => p.name === appPlatform.replace('Mac', 'macOS')
-    )[0]?.icon
+    const icon = availablePlatforms.find((p) => p.value === appPlatform)?.icon
+
+    if (!icon) {
+      return null
+    }
 
     return (
-      <FontAwesomeIcon
-        className="InstallModal__platformIcon"
-        icon={platformIcon}
-      />
+      <FontAwesomeIcon className="InstallModal__platformIcon" icon={icon} />
     )
   }
 
@@ -744,7 +759,6 @@ export default function SideloadDialog({
             runningSetup={runningSetup}
             handleRunExe={handleRunExe}
             onSkip={handleNextStepClick}
-            onFinish={handleInstall}
           />
         )
       case 'finish':
@@ -918,7 +932,7 @@ export default function SideloadDialog({
               variant="primary"
               onClick={handleNextStepClick}
               disabled={
-                (lastStep && (noAppEntryPoint || !wineSelectionValid)) ||
+                (lastStep && (noAppEntryPoint || !wineReady)) ||
                 addingApp ||
                 runningSetup ||
                 presetBusy

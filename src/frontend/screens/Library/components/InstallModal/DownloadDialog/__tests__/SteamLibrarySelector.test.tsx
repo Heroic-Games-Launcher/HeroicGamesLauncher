@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import { render, screen } from '@testing-library/react'
+import type { ComponentProps } from 'react'
 import { createInstance } from 'i18next'
 import { I18nextProvider } from 'react-i18next'
 import type { SteamInstallLibrary } from 'common/types/steam'
@@ -23,13 +24,17 @@ beforeAll(async () => {
   })
 })
 
-const renderSelector = (libraries: SteamInstallLibrary[]) =>
+const renderSelector = (
+  libraries: SteamInstallLibrary[],
+  props: Partial<ComponentProps<typeof SteamLibrarySelector>> = {}
+) =>
   render(
     <I18nextProvider i18n={i18n}>
       <SteamLibrarySelector
         libraries={libraries}
         selectedPath=""
         onChange={jest.fn()}
+        {...props}
       />
     </I18nextProvider>
   )
@@ -56,5 +61,29 @@ describe('SteamLibrarySelector empty states', () => {
     expect(screen.getByText('/steam/library').textContent).toBe(
       '/steam/library'
     )
+  })
+
+  it('marks a library that belongs to Windows Steam', () => {
+    renderSelector([
+      {
+        path: '/wine/drive_c/Steam',
+        free_bytes: null,
+        source: 'windows'
+      }
+    ])
+
+    expect(screen.getByText('/wine/drive_c/Steam (Windows Steam)')).toBeTruthy()
+  })
+
+  it('shows the provided message and actions when no library exists', () => {
+    renderSelector([], {
+      emptyMessage: 'Windows Steam is not installed.',
+      emptyActions: <button>Install Windows Steam</button>
+    })
+
+    expect(screen.getByText('Windows Steam is not installed.')).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Install Windows Steam' })
+    ).toBeTruthy()
   })
 })

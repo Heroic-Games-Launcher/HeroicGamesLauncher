@@ -561,7 +561,8 @@
         "unavailable": "Níl ar fáil",
         "moving-preparing": "Ag ullmhú…",
         "moving-short": "Ag Bogadh",
-        "delisted": ""
+        "delisted": "",
+        "paused": "Curtha ar sos"
     },
     "submenu": {
         "addShortcut": "Cuir aicearra leis",

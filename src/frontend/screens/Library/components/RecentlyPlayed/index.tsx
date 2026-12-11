@@ -6,6 +6,7 @@ import GamesList from '../GamesList'
 import { SectionHeader } from 'frontend/components/UI'
 import LibraryContext from '../../LibraryContext'
 import { countGames } from 'frontend/helpers/library'
+import { isGameHidden } from 'frontend/helpers/hiddenGames'
 import { configStore } from 'frontend/helpers/electronStores'
 
 interface Props {
@@ -42,15 +43,22 @@ export default memo(function RecentlyPlayed({
   showHidden
 }: Props) {
   const { t } = useTranslation()
-  const { epic, gog, sideloadedLibrary, amazon, zoom, itchio, steam } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    sideloadedLibrary,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle
+  } = useContext(ContextProvider)
   const { layout } = useContext(LibraryContext)
   const [recentGames, setRecentGames] = useState<GameInfo[]>([])
 
   const hiddenGames = useContext(ContextProvider).hiddenGames
 
   const loadRecentGames = useCallback(async () => {
-    const hiddenAppNames = hiddenGames.list.map((game) => game.appName)
     const { maxRecentGames } = await window.api.requestAppSettings()
     let newRecentGames = getRecentGames(
       [
@@ -60,14 +68,15 @@ export default memo(function RecentlyPlayed({
         ...amazon.library,
         ...zoom.library,
         ...itchio.library,
-        ...steam.library
+        ...steam.library,
+        ...humbleBundle.library
       ],
       maxRecentGames,
       onlyInstalled
     )
     if (!showHidden) {
       newRecentGames = newRecentGames.filter(
-        (game: GameInfo) => !hiddenAppNames.includes(game.app_name)
+        (game: GameInfo) => !isGameHidden(game, hiddenGames)
       )
     }
     setRecentGames(newRecentGames)
@@ -103,6 +112,7 @@ export default memo(function RecentlyPlayed({
     zoom.library,
     itchio.library,
     steam.library,
+    humbleBundle.library,
     sideloadedLibrary,
     hiddenGames,
     showHidden

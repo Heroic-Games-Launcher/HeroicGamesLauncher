@@ -102,8 +102,16 @@ const DownloadManagerItem = ({
   showStatusColumn = false,
   reorder
 }: Props) => {
-  const { amazon, epic, gog, itchio, zoom, steam, showDialogModal } =
-    useContext(ContextProvider)
+  const {
+    amazon,
+    epic,
+    gog,
+    itchio,
+    zoom,
+    steam,
+    humbleBundle,
+    showDialogModal
+  } = useContext(ContextProvider)
   const { t, i18n } = useTranslation('gamepage')
   const { t: t2 } = useTranslation('translation')
   const isPaused = state && ['idle', 'paused'].includes(state)
@@ -117,7 +125,8 @@ const DownloadManagerItem = ({
     ...amazon.library,
     ...itchio.library,
     ...zoom.library,
-    ...steam.library
+    ...steam.library,
+    ...humbleBundle.library
   ]
 
   const { params, addToQueueTime, endTime, type, startTime } = element

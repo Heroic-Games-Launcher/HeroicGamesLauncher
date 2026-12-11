@@ -333,7 +333,10 @@ export default function GamesSubmenu({
     !isThirdPartyManaged
 
   const hasWine =
-    !is.win && !is.native && gameSettings?.wineVersion.type !== 'crossover'
+    isInstalled &&
+    !is.win &&
+    !is.native &&
+    gameSettings?.wineVersion.type !== 'crossover'
 
   const onBrowseFiles = useCallback(() => {
     const path = gameInfo.install.install_path || gameInfo.folder_name

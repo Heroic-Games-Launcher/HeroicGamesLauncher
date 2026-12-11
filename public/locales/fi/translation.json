@@ -2263,6 +2263,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Seuraava sivu",
+        "previous": "Edellinen sivu"
     }
 }

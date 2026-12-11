@@ -52,6 +52,8 @@ export interface SteamLaunchTargets {
 export interface SteamInstallLibrary {
   path: string
   free_bytes: number | null
+  /** Which Steam client owns this library. */
+  source?: 'host' | 'windows'
 }
 
 /** Best-effort DRM information for an installed Steam game. */
@@ -77,6 +79,7 @@ export interface SteamWindowsRuntimeStatus {
   supported: boolean
   runnerConfigured: boolean
   runnerPath?: string
+  winePrefix?: string
 }
 
 export interface SteamInstallLanguages {
@@ -88,12 +91,18 @@ export interface SteamInstallLanguages {
   language_locales: Record<string, string>
 }
 
-interface SteamInstallManifest extends Partial<SteamInstallLanguages> {
+interface SteamInstallSize {
   download_size: number
   disk_size: number
 }
 
-interface SteamInstallDlcInfo {
+interface SteamInstallManifest
+  extends Partial<SteamInstallLanguages>, SteamInstallSize {
+  // Without DLCs, set when Aurelia lists them
+  base?: SteamInstallSize
+}
+
+export interface SteamInstallDlcInfo extends Partial<SteamInstallSize> {
   app_name: string
   title: string
 }

@@ -2263,7 +2263,9 @@
         "position": "{{index}}. / {{total}}",
         "roleDescription": "diavetítés",
         "show": "{{index}}. kép megjelenítése",
-        "slide": "dia"
+        "slide": "dia",
+        "next": "Következő oldal",
+        "previous": "Előző oldal"
     },
     "uncategorized": "Kategorizálatlan",
     "zoom": {

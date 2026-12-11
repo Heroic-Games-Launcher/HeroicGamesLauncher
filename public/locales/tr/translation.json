@@ -2282,6 +2282,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Sonraki sayfa",
+        "previous": "Önceki sayfa"
     }
 }
