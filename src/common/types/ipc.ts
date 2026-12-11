@@ -290,7 +290,9 @@ interface AsyncIPCFunctions {
     resolve: 'cloud' | 'local'
   ) => Promise<SteamCloudSyncStatus>
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
-  getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
+  getSteamInstallLibraries: (
+    platform?: InstallPlatform
+  ) => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
   getAureliaIdleTimeout: () => Promise<number | undefined>
   setAureliaIdleTimeout: (minutes: number) => Promise<number>
@@ -322,6 +324,14 @@ interface AsyncIPCFunctions {
     error?: string
   }>
   loginSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  setSteamWineRunner: (bin: string) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  stopSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string
   }>
