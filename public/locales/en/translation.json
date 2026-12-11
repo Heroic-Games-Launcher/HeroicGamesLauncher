@@ -563,9 +563,12 @@
         "titleMulti": "Deals"
     },
     "dlc": {
+        "buy": "Buy",
         "installDlcs": "Install all DLCs",
         "manageTitle": "Manage DLCs",
         "noDlcFound": "No DLCs found",
+        "notOwned": "Not owned",
+        "openLink": "Open link",
         "openStore": "Open store page"
     },
     "docs": "Documentation",

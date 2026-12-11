@@ -6,9 +6,11 @@ import { ExternalLink, Package, ShoppingCart } from 'lucide-react'
 import { size } from 'frontend/helpers'
 import { isGogStoreLink, withGogAffiliate } from 'frontend/helpers/gogAffiliate'
 import ContextProvider from 'frontend/state/ContextProvider'
+import Badge from '../../Badge'
 import CachedImage from '../../CachedImage'
 import SettingRow from '../../SettingRow'
 import type { DLCListItem } from '../types'
+import '../../Button/index.css'
 import '../../ToggleSwitch/index.css'
 
 interface Props {
@@ -40,6 +42,13 @@ const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
   }
 
   const storeLabel = item.storeLabel ?? t('dlc.openStore', 'Open store page')
+  // Not owned: never toggleable
+  const disabled = item.disabled || item.notOwned
+  const description = item.notOwned ? (
+    <Badge variant="error">{item.note ?? t('dlc.notOwned', 'Not owned')}</Badge>
+  ) : (
+    meta
+  )
 
   return (
     <li className="DLCList__item">
@@ -58,21 +67,26 @@ const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
       )}
       <SettingRow
         label={item.title}
-        description={meta}
+        description={description}
         htmlFor={htmlId}
         className={classNames('ToggleSwitch', 'DLCList__row', {
-          'ToggleSwitch--disabled': item.disabled
+          'ToggleSwitch--disabled': disabled
         })}
       >
         {item.storeUrl && (
           <NavLink
-            className="DLCList__store"
+            className="Button Button--ghost Button--sm DLCList__store"
             to={storePageRoute(item.storeUrl, !disableGOGAffiliate)}
             onClick={onStoreOpen}
             title={storeLabel}
             aria-label={`${storeLabel} (${item.title})`}
           >
             {item.notOwned ? <ShoppingCart /> : <ExternalLink />}
+            <span className="Button__label">
+              {item.notOwned
+                ? t('dlc.buy', 'Buy')
+                : t('dlc.openLink', 'Open link')}
+            </span>
           </NavLink>
         )}
         <input
@@ -80,7 +94,7 @@ const DLC = ({ item, htmlId, showImage, onToggle, onStoreOpen }: Props) => {
           type="checkbox"
           className="ToggleSwitch__input hiddenCheckbox"
           checked={item.checked}
-          disabled={item.disabled}
+          disabled={disabled}
           onChange={() => onToggle(item)}
           aria-label={item.title}
         />

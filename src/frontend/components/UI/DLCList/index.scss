@@ -65,18 +65,11 @@
 }
 
 .DLCList__store {
-  display: inline-flex;
-  align-items: center;
-  color: var(--on-panel-muted, var(--text-secondary));
-
-  &:hover,
-  &:focus-visible {
-    color: var(--on-panel, var(--text-default));
-  }
+  text-decoration: none;
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
   }
 }
 

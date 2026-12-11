@@ -14,6 +14,6 @@ export interface DLCListItem {
   // External store URL, opened in-app
   storeUrl?: string
   storeLabel?: string
-  // Not owned: store link shows cart
+  // Not owned: badge, buy link, locked
   notOwned?: boolean
 }

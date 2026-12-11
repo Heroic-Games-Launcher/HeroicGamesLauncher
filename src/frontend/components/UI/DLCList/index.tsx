@@ -49,7 +49,7 @@ const DLCList = ({
   const showImages = items.some((item) => item.imageUrl)
 
   const toggleableIds = items
-    .filter((item) => !item.disabled)
+    .filter((item) => !item.disabled && !item.notOwned)
     .map((item) => item.id)
   const checkedIds = items.filter((item) => item.checked).map((item) => item.id)
   const masterState = getDlcMasterState(checkedIds, toggleableIds)

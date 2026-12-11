@@ -93,9 +93,7 @@ export const WithArtAndStore: Story = {
         id: '2',
         title: 'Soundtrack',
         checked: false,
-        disabled: true,
         notOwned: true,
-        note: 'Not owned',
         imageUrl: 'https://example.invalid/header.jpg',
         storeUrl: 'https://store.steampowered.com/app/2'
       }
@@ -104,6 +102,8 @@ export const WithArtAndStore: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByLabelText('Soundtrack')).toBeDisabled()
     await expect(canvas.getByText('Not owned')).toBeInTheDocument()
+    await expect(canvas.getByText('Buy')).toBeInTheDocument()
+    await expect(canvas.getByText('Open link')).toBeInTheDocument()
   }
 }
 
