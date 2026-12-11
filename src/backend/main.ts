@@ -390,6 +390,25 @@ if (!gotTheLock) {
     contents.on('will-navigate', interceptItchioOAuth)
     contents.on('will-redirect', interceptItchioOAuth)
   })
+
+  // Proactively save session cookies to prevent store disconnects on hard crash or ungraceful shutdown
+  app.on('session-created', (ses) => {
+    let timeout: NodeJS.Timeout | null = null
+    ses.cookies.on('changed', () => {
+      if (timeout) clearTimeout(timeout)
+      timeout = setTimeout(async () => {
+        timeout = null
+        try {
+          await ses.cookies.flushStore()
+          ses.flushStorageData()
+        } catch (err: unknown) {
+          logError(`Failed to flush session data: ${err}`, {
+            prefix: LogPrefix.Backend
+          })
+        }
+      }, 5000)
+    })
+  })
   app.whenReady().then(async () => {
     initLogger()
 
