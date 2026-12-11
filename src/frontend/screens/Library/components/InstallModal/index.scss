@@ -38,6 +38,17 @@
   margin-inline-start: 16px;
 }
 
+// Sizes start under the title
+.InstallModal__dialog .Modal__meta {
+  flex-basis: 100%;
+  margin-inline-start: 0;
+}
+
+// Info lines align with inputs
+.InstallModal__content .smallInputInfo {
+  margin-inline-start: 0;
+}
+
 .InstallModal__sizes {
   display: flex;
   flex-wrap: wrap;
