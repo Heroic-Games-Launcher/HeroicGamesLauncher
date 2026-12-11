@@ -25,8 +25,14 @@ const withHint = (label: string, hint: string) => `${label}. ${hint}`
 
 const GameBadges = ({ gameInfo, genres, runner, extraInfo }: Props) => {
   const { t } = useTranslation()
-  const rawPlatform = gameInfo.install.platform || 'Windows'
-  const platformLabel = PLATFORM_LABELS[rawPlatform] ?? rawPlatform
+  const platforms = gameInfo.install.platform
+    ? [gameInfo.install.platform]
+    : gameInfo.availablePlatforms?.length
+      ? gameInfo.availablePlatforms
+      : ['Windows']
+  const platformLabels = Array.from(
+    new Set(platforms.map((platform) => PLATFORM_LABELS[platform] ?? platform))
+  )
   const visibleGenres = genres.filter((genre) => genre.trim() !== '')
 
   const drmBadge = () => {
@@ -124,7 +130,11 @@ const GameBadges = ({ gameInfo, genres, runner, extraInfo }: Props) => {
 
   return (
     <div className="gamePage__badges">
-      <Badge variant="strong">{platformLabel}</Badge>
+      {platformLabels.map((platformLabel) => (
+        <Badge key={platformLabel} variant="strong">
+          {platformLabel}
+        </Badge>
+      ))}
       {drmBadge()}
       {visibleGenres.map((genre) => (
         <Badge key={genre} variant="neutral">

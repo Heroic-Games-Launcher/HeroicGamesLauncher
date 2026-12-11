@@ -26,6 +26,7 @@ import {
   gogCategories,
   sideloadedCategories,
   zoomCategories,
+  humbleBundleCategories,
   itchioCategories,
   steamCategories,
   normalizeTitle,
@@ -70,6 +71,7 @@ export default React.memo(function Library(): JSX.Element {
     zoom,
     itchio,
     steam,
+    humbleBundle,
     sideloadedLibrary,
     favouriteGames,
     libraryTopSection,
@@ -110,7 +112,8 @@ export default React.memo(function Library(): JSX.Element {
       sideload: sideloadedCategories.includes(storedCategory),
       zoom: zoomCategories.includes(storedCategory),
       itchio: itchioCategories.includes(storedCategory),
-      steam: steamCategories.includes(storedCategory)
+      steam: steamCategories.includes(storedCategory),
+      'humble-bundle': humbleBundleCategories.includes(storedCategory)
     }
   }
 
@@ -434,6 +437,9 @@ export default React.memo(function Library(): JSX.Element {
       steam.library.forEach((game) => {
         if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
       })
+      humbleBundle.library.forEach((game) => {
+        if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
+      })
     }
     return tempArray.sort((a, b) => {
       const gameA = sortTitle(a)
@@ -450,7 +456,8 @@ export default React.memo(function Library(): JSX.Element {
     sideloadedLibrary,
     zoom,
     itchio,
-    steam
+    steam,
+    humbleBundle
   ])
 
   const favouritesIds = useMemo(() => {
@@ -467,6 +474,9 @@ export default React.memo(function Library(): JSX.Element {
     }
     if (storesFilters['nile'] && (amazon.user_id || amazon.username)) {
       displayedStores.push('nile')
+    }
+    if (storesFilters['humble-bundle'] && humbleBundle.email) {
+      displayedStores.push('humble-bundle')
     }
     if (storesFilters['sideload']) {
       displayedStores.push('sideload')
@@ -489,6 +499,8 @@ export default React.memo(function Library(): JSX.Element {
     const showGog = gog.username && displayedStores.includes('gog')
     const showAmazon =
       (amazon.user_id || amazon.username) && displayedStores.includes('nile')
+    const showHumbleBundle =
+      humbleBundle.email && displayedStores.includes('humble-bundle')
     const showSideloaded = displayedStores.includes('sideload')
     const showZoom = zoom.username && displayedStores.includes('zoom')
     const showItchio = itchio.username && displayedStores.includes('itchio')
@@ -501,6 +513,7 @@ export default React.memo(function Library(): JSX.Element {
     const zoomLibrary = showZoom ? zoom.library : []
     const itchioLibrary = showItchio ? itchio.library : []
     const steamLibrary = showSteam ? steam.library : []
+    const humbleBundleLibrary = showHumbleBundle ? humbleBundle.library : []
 
     return [
       ...sideloadedApps,
@@ -509,7 +522,8 @@ export default React.memo(function Library(): JSX.Element {
       ...amazonLibrary,
       ...zoomLibrary,
       ...itchioLibrary,
-      ...steamLibrary
+      ...steamLibrary,
+      ...humbleBundleLibrary
     ]
   }
 
@@ -662,6 +676,7 @@ export default React.memo(function Library(): JSX.Element {
     itchio.username,
     steam.library,
     steam.enabled,
+    humbleBundle.library,
     sideloadedLibrary,
     platform,
     filterText,

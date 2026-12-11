@@ -116,6 +116,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     gameUpdates,
     platform,
     refreshLibrary,
+    humbleBundle,
     showDialogModal,
     connectivity
   } = useContext(ContextProvider)
@@ -285,7 +286,14 @@ export default React.memo(function GamePage(): JSX.Element | null {
       }
     }
     updateGameInfo()
-  }, [status, gog.library, epic.library, isMoving, i18n.language])
+  }, [
+    status,
+    gog.library,
+    epic.library,
+    humbleBundle.library,
+    isMoving,
+    i18n.language
+  ])
 
   useEffect(() => {
     const updateConfig = async () => {
@@ -363,6 +371,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     status,
     epic.library,
     gog.library,
+    humbleBundle.library,
     gameInfo,
     settingsModalProps.isOpen,
     isOffline

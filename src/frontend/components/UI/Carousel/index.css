@@ -65,11 +65,21 @@
   gap: var(--carousel-gap);
   overflow-x: auto;
   scroll-behavior: smooth;
-  scrollbar-width: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-subtle) transparent;
 }
 
 .Carousel__thumbnails::-webkit-scrollbar {
-  display: none;
+  height: 6px;
+}
+
+.Carousel__thumbnails::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: var(--border-subtle);
+}
+
+.Carousel__thumbnails::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .Carousel__thumbnail {
@@ -111,6 +121,12 @@
   }
 }
 
+@keyframes Carousel-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .Carousel__slide {
     animation: none;
@@ -131,4 +147,107 @@
 .Carousel__placeholder > svg {
   width: auto;
   height: 45%;
+}
+
+.CarouselFullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl-fixed);
+  background: var(--modal-backdrop, rgba(0, 0, 0, 0.85));
+}
+
+.CarouselFullscreen__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  animation: Carousel-fade-in 200ms ease;
+}
+
+.CarouselFullscreen__placeholder {
+  display: grid;
+  place-items: center;
+  width: min(60vw, 60vh);
+  height: min(60vw, 60vh);
+}
+
+.CarouselFullscreen__placeholder > svg {
+  width: auto;
+  height: 45%;
+}
+
+.CarouselFullscreen__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.CarouselFullscreen__spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: Carousel-spin 800ms linear infinite;
+}
+
+.CarouselFullscreen__control {
+  position: absolute;
+  z-index: 1;
+}
+
+.CarouselFullscreen__close {
+  inset-block-start: var(--space-sm-fixed);
+  inset-inline-end: var(--space-sm-fixed);
+}
+
+.CarouselFullscreen__previous,
+.CarouselFullscreen__next {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.CarouselFullscreen__previous {
+  inset-inline-start: var(--space-sm-fixed);
+}
+
+.CarouselFullscreen__next {
+  inset-inline-end: var(--space-sm-fixed);
+}
+
+.CarouselFullscreen__counter {
+  position: absolute;
+  inset-block-end: var(--space-sm-fixed);
+  inset-inline-start: 50%;
+  margin: 0;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+}
+
+.CarouselFullscreen__announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .CarouselFullscreen__image {
+    animation: none;
+  }
+
+  .CarouselFullscreen__spinner {
+    animation: none;
+  }
 }

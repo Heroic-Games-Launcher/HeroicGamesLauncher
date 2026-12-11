@@ -42,14 +42,23 @@ jest.mock('backend/storeManagers', () => {
     getInstallInfo: jest.fn(async () => Promise.resolve(undefined)),
     getGame: () => game
   }
-  return { libraryManagerMap: { steam: manager } }
+  const gogManager = {
+    getGameInfo: () => ({}),
+    getInstallInfo: jest.fn(async () =>
+      Promise.resolve({ manifest: { dependencies: ['ISI'] } })
+    ),
+    getGame: () => game
+  }
+  return { libraryManagerMap: { steam: manager, gog: gogManager } }
 })
 
 type Utils = typeof import('../utils')
 type Backlog = typeof import('backend/storeManagers/steam/backlog')
+type Redist = typeof import('backend/storeManagers/gog/redist')
 let install: jest.MockedFunction<Utils['installQueueElement']>
 let update: jest.MockedFunction<Utils['updateQueueElement']>
 let forget: jest.MockedFunction<Backlog['forgetSteamInstall']>
+let createRedist: jest.MockedFunction<Redist['createRedistDMQueueElement']>
 
 // One open install per app.
 const pending = new Map<string, (status: DMStatus) => void>()
@@ -57,7 +66,8 @@ const pending = new Map<string, (status: DMStatus) => void>()
 function element(
   appName: string,
   type: DMQueueElement['type'] = 'install',
-  runner = 'steam'
+  runner = 'steam',
+  platformToInstall = 'linux'
 ): DMQueueElement {
   return {
     type,
@@ -65,7 +75,7 @@ function element(
       appName,
       runner,
       path: '/games',
-      platformToInstall: 'linux',
+      platformToInstall,
       gameInfo: { title: appName }
     } as DMQueueElement['params'],
     addToQueueTime: Date.now(),
@@ -89,12 +99,17 @@ beforeEach(async () => {
   update = utils.updateQueueElement as typeof update
   forget = (await import('backend/storeManagers/steam/backlog'))
     .forgetSteamInstall as typeof forget
+  createRedist = (await import('backend/storeManagers/gog/redist'))
+    .createRedistDMQueueElement as typeof createRedist
   const run = async (params: { appName: string }) =>
     new Promise<{ status: DMStatus }>((resolve) =>
       pending.set(params.appName, (status) => resolve({ status }))
     )
   install.mockImplementation(run)
   update.mockImplementation(run)
+  createRedist.mockImplementation(() =>
+    element('gog-redist', 'update', 'gog', 'windows')
+  )
   dm = await import('../downloadqueue')
 })
 
@@ -333,6 +348,75 @@ describe('a download a backend runs itself', () => {
     expect(install).toHaveBeenLastCalledWith(
       expect.objectContaining({ appName: 'next' })
     )
+  })
+})
+
+describe('reordering the queue', () => {
+  beforeEach(async () => {
+    await dm.addToQueue(element('running'))
+    await flush()
+    await dm.addToQueue(element('a'))
+    await dm.addToQueue(element('b'))
+    await dm.addToQueue(element('c'))
+    await flush()
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+
+  it('moves an item before its target', () => {
+    dm.moveQueueItem('c', 'b', 'before')
+
+    expect(queued()).toEqual(['running', 'a', 'c', 'b'])
+  })
+
+  it('moves an item after its target', () => {
+    dm.moveQueueItem('a', 'c', 'after')
+
+    expect(queued()).toEqual(['running', 'b', 'c', 'a'])
+  })
+
+  it('never moves the running download', () => {
+    dm.moveQueueItem('running', 'a', 'after')
+
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+
+  it('never puts a queued item ahead of the running one', () => {
+    dm.moveQueueItem('a', 'running', 'before')
+
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+
+  it('ignores a target that is no longer queued', () => {
+    dm.moveQueueItem('a', 'missing', 'after')
+
+    expect(queued()).toEqual(['running', 'a', 'b', 'c'])
+  })
+})
+
+describe('GOG redistributables', () => {
+  it('queues the redist only once for several games', async () => {
+    await dm.addToQueue(element('gog-game-1', 'install', 'gog', 'windows'))
+    await dm.addToQueue(element('gog-game-2', 'install', 'gog', 'windows'))
+    await dm.addToQueue(element('gog-game-3', 'install', 'gog', 'windows'))
+    await flush()
+
+    expect(queued()).toEqual([
+      'gog-redist',
+      'gog-game-1',
+      'gog-game-2',
+      'gog-game-3'
+    ])
+  })
+
+  it('drops duplicated redist entries left in the queue', async () => {
+    const { default: Store } = await import('electron-store')
+    new Store({ cwd: 'store', name: 'download-manager' }).set('queue', [
+      element('gog-redist', 'update', 'gog', 'windows'),
+      element('gog-game', 'install', 'gog', 'windows'),
+      element('gog-redist', 'update', 'gog', 'windows')
+    ])
+
+    expect(queued()).toEqual(['gog-redist', 'gog-game'])
   })
 })
 

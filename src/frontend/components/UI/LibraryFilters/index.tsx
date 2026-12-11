@@ -22,10 +22,11 @@ type StoreKey =
   | 'sideload'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 export default function LibraryFilters() {
   const { t } = useTranslation()
-  const { platform, epic, gog, amazon, zoom, itchio, steam } =
+  const { platform, epic, gog, amazon, zoom, itchio, steam, humbleBundle } =
     useContext(ContextProvider)
   const {
     setShowFavourites,
@@ -119,6 +120,11 @@ export default function LibraryFilters() {
       key: 'itchio',
       label: 'itch.io',
       show: !!itchio.username
+    },
+    {
+      key: 'humble-bundle',
+      label: 'Humble Bundle',
+      show: !!humbleBundle.email
     },
     {
       key: 'sideload',

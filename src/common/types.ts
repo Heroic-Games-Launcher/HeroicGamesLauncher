@@ -41,6 +41,7 @@ export type Runner =
   | 'zoom'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 // NOTE: Do not put enum's in this module or it will break imports
 
@@ -118,6 +119,7 @@ export type Release = {
 export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
+  steamExperimentalSupport?: boolean
   umuSupport?: boolean
   /**
    * @deprecated Zoom Platform is no longer experimental. Nothing reads this
@@ -159,6 +161,7 @@ export interface AppSettings extends GameSettings {
   disableLogs: boolean
   disableDiscounts: boolean
   enableGOGAffiliate: boolean
+  enableHumbleAffiliate: boolean
   disableAnimations: boolean
   discordRPC: boolean
   disableGOGPresence: boolean
@@ -274,6 +277,7 @@ export interface GameInfo {
   isUbisoftManaged?: boolean
   is_mac_native?: boolean
   is_linux_native?: boolean
+  availablePlatforms?: InstallPlatform[]
   // True for Steam games that come from a Steam Family member's library
   isFamilyShare?: boolean
   itchio_source?: ItchioGameSource
@@ -1069,6 +1073,7 @@ export interface KnownFixesFile {
   zoom: Record<string, KnownFixesInfo>
   // Not published upstream yet
   steam?: Record<string, KnownFixesInfo>
+  'humble-bundle'?: Record<string, KnownFixesInfo>
 }
 
 export interface UploadedLogData {

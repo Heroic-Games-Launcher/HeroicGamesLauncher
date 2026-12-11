@@ -30,6 +30,8 @@ const downloadManager = new TypeCheckedStoreBackend('downloadManager', {
 let queueState: DownloadManagerState = 'idle'
 let currentElement: DMQueueElement | null = null
 let autoPaused = false
+// E2E tests seed the queue without a download to run.
+let queueHeld = false
 // Running loop stops overlapping runs.
 let queueLoop: Promise<void> | null = null
 // Failed updates; auto-update skips them.
@@ -187,7 +189,14 @@ function initQueue(): Promise<void> {
   return queueLoop
 }
 
+/** Keep seeded queue elements from starting, for e2e tests. */
+function holdQueueForTests(hold: boolean) {
+  queueHeld = hold
+}
+
 async function runQueue() {
+  if (queueHeld) return
+
   // Drop Steam backlog entries we cancelled.
   const queuedSteam = new Set(
     downloadManager
@@ -304,6 +313,7 @@ async function addToQueue(
     el.params.appName === element.params.appName &&
     el.params.runner === element.params.runner
   const added: DMQueueElement[] = []
+  let redistElement: DMQueueElement | undefined
 
   if (!downloadManager.get('queue', []).some(sameElement)) {
     const gameInfo = libraryManagerMap[element.params.runner].getGameInfo(
@@ -352,9 +362,8 @@ async function addToQueue(
         const newDependencies = installInfo.manifest.dependencies || []
         if (newDependencies?.length || !existsSync(gogRedistPath)) {
           // create redist element
-          const redistElement = createRedistDMQueueElement()
+          redistElement = createRedistDMQueueElement()
           redistElement.params.dependencies = newDependencies
-          added.push(redistElement)
         }
       }
     } else {
@@ -363,7 +372,7 @@ async function addToQueue(
   }
 
   // No awaits below: concurrent adds stay ordered.
-  const elements = downloadManager.get('queue', [])
+  const elements = dedupeQueue(downloadManager.get('queue', []))
   const elementIndex = elements.findIndex(sameElement)
   // Paused head yields to user downloads.
   const displacePaused =
@@ -372,6 +381,13 @@ async function addToQueue(
   if (elementIndex >= 0) {
     elements[elementIndex] = element
   } else {
+    // The redistributables are shared: queue them only once.
+    if (
+      redistElement &&
+      !elements.some((el) => el.params.appName === 'gog-redist')
+    ) {
+      added.push(redistElement)
+    }
     added.push(element)
     if (displacePaused) {
       elements[0] = { ...elements[0], pausedAt: Date.now() }
@@ -438,10 +454,67 @@ function removeFromQueue(appName: string) {
 }
 
 function getQueueInformation() {
-  const elements = downloadManager.get('queue', [])
+  const stored = downloadManager.get('queue', [])
+  const elements = dedupeQueue(stored)
   const finished = downloadManager.get('finished', [])
 
+  if (elements.length !== stored.length) {
+    downloadManager.set('queue', elements)
+    sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  }
+
   return { elements, finished, state: queueState }
+}
+
+/** Queue entries are unique per game: drop leftovers from older versions. */
+function dedupeQueue(elements: DMQueueElement[]) {
+  const seen = new Set<string>()
+
+  return elements.filter((el) => {
+    const key = updateKey(el.params.appName, el.params.runner)
+    if (seen.has(key)) {
+      logWarning(
+        [
+          el.params.appName,
+          'was duplicated in the download queue, dropping the extra entry.'
+        ],
+        LogPrefix.DownloadManager
+      )
+      return false
+    }
+    seen.add(key)
+    return true
+  })
+}
+
+/**
+ * Move a queued download next to another one. The queue head is the download
+ * in progress (or the paused one owning it) and never moves.
+ */
+function moveQueueItem(
+  appName: string,
+  targetAppName: string,
+  place: 'before' | 'after'
+) {
+  const elements = dedupeQueue(downloadManager.get('queue', []))
+  const from = elements.findIndex((el) => el.params.appName === appName)
+  const target = elements.findIndex((el) => el.params.appName === targetAppName)
+
+  if (from <= 0 || target < 1 || from === target) return
+
+  const [element] = elements.splice(from, 1)
+  // Locate the target again: removing the source may have shifted it.
+  const targetIndex = elements.findIndex(
+    (el) => el.params.appName === targetAppName
+  )
+  elements.splice(place === 'after' ? targetIndex + 1 : targetIndex, 0, element)
+
+  downloadManager.set('queue', elements)
+  sendFrontendMessage('changedDMQueueInformation', elements, queueState)
+  logInfo(
+    [appName, 'moved', place, targetAppName, 'in the download queue.'],
+    LogPrefix.DownloadManager
+  )
 }
 
 /** Drop an element and its partial files. */
@@ -589,6 +662,7 @@ export {
   initQueue,
   addToQueue,
   removeFromQueue,
+  moveQueueItem,
   getQueueInformation,
   cancelCurrentDownload,
   cancelQueuedDownload,
@@ -597,5 +671,6 @@ export {
   pauseCurrentDownload,
   resumeCurrentDownload,
   isRunning,
-  isPaused
+  isPaused,
+  holdQueueForTests
 }

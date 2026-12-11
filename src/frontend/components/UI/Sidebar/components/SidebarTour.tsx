@@ -16,8 +16,17 @@ const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false }) => {
   const { t } = useTranslation()
   const { isTourActive } = useTour()
   const location = useLocation()
-  const { epic, gog, amazon, zoom, itchio, steam, sideloadedLibrary, isRTL } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle,
+    sideloadedLibrary,
+    isRTL
+  } = useContext(ContextProvider)
 
   const position = isRTL ? 'left' : 'right'
   const isLibrary = location.pathname === '/'
@@ -28,6 +37,7 @@ const SidebarTour: React.FC<SidebarTourProps> = ({ isCollapsed = false }) => {
     zoom.library.length ||
     itchio.library.length ||
     steam.library.length ||
+    humbleBundle.library.length ||
     sideloadedLibrary.length
   )
 

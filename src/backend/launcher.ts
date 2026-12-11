@@ -95,6 +95,7 @@ import { gameAnticheatInfo } from './anticheat/utils'
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
 import { isEnabled } from './storeManagers/legendary/eos_overlay/eos_overlay'
+import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
@@ -365,6 +366,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
+    await stopAureliaDaemonOnExit()
     app.exit()
   }
 
@@ -1152,6 +1154,9 @@ function setupWrapperEnvVars(wrapperEnv: WrapperEnv) {
       ret.HEROIC_APP_SOURCE = 'zoom'
       ret.STORE = 'zoomplatform'
       break
+    case 'humble-bundle':
+      ret.HEROIC_APP_SOURCE = 'humble-bundle'
+      break
   }
 
   return ret
@@ -1753,6 +1758,17 @@ function buildPowerShellCommand(
   commandParts: string[],
   fullRunnerPath: string
 ): string[] {
+  if (fullRunnerPath.toLowerCase().endsWith('.lnk')) {
+    const script =
+      `$process = Start-Process cmd.exe -ArgumentList '/c ""${fullRunnerPath}""' ` +
+      '-Wait -NoNewWindow -PassThru'
+    return [
+      '-NoProfile',
+      '-Command',
+      `${script}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
+    ]
+  }
+
   const argsAsString = commandParts
     .map((part) => part.replaceAll('\\', '\\\\'))
     .map((part) => `"\`"${part}\`""`)
