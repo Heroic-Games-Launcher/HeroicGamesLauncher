@@ -2257,7 +2257,9 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Pagina următoare",
+        "previous": "Pagina anterioară"
     },
     "uncategorized": ""
 }
