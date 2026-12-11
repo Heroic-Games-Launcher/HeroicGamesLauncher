@@ -83,6 +83,7 @@ interface AureliaDaemonStamp {
 }
 
 /** Aurelia's Windows marker: temp, pipe-named. */
+// ts-prune-ignore-next
 export function windowsDaemonInfoPath(
   pipe: string,
   env: NodeJS.ProcessEnv = process.env
