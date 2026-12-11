@@ -31,12 +31,12 @@
         "multiplayer_may_not_work": "Funkce hry více hráčů nemusí fungovat kvůli rozbité nebo zakázané podpoře anticheatu.",
         "removed": "Anticheat odstraněn",
         "fortnite_linux": {
-            "continue_installation": "",
-            "caveat": "",
-            "title": "",
-            "tracker_note": "",
-            "body": "",
-            "guide": ""
+            "continue_installation": "Pokračovat v instalaci",
+            "caveat": "Fortnite zatím není podporován na Steam Decku a v systému SteamOS.",
+            "title": "Fortnite pro Linux (beta)",
+            "tracker_note": "AreWeAntiCheatYet může stále uvádět Fortnite jako nepodporovanou hru.",
+            "body": "Epic aktivoval ve hře Fortnite funkci Easy Anti-Cheat pro Linux. Hra Fortnite běží v režimu Heroic prostřednictvím Protonu na systémech, které splňují požadavky Epic: Secure Boot (s využitím klíčů vaší distribuce), TPM 2.0 a povolená funkce IOMMU.",
+            "guide": "Přečtěte si průvodce nastavením pro Linux od Epicu"
         }
     },
     "box": {
@@ -114,11 +114,11 @@
                 "title": "Chyba Steamu",
                 "running": "Steam je spuštěn. Zavřete Steam a zkuste to znovu, nebo Steam jednou restartujte, aby mohl Heroic spravovat zástupce i při spuštěném Steamu.",
                 "running-gamemode": "Aby aplikace Heroic mohla spravovat zástupce Steamu na tomto zařízení, je nutné Steam jednou restartovat. Restartujte Steam a zkuste to znovu.",
-                "exe-not-found": "",
-                "no-windows-build": "",
-                "language-change": "",
-                "language-change-unknown": "",
-                "wine-not-ready": ""
+                "exe-not-found": "Spustitelný soubor hry nebyl nalezen v {{path}}",
+                "no-windows-build": "Tato hra na Steamu nemá v systému Windows žádnou položku pro spuštění.",
+                "language-change": "Nepodařilo se změnit jazyk {{game}}",
+                "language-change-unknown": "Aurelia neuvedla žádný důvod. Podrobnosti najdete v protokolu Steam.",
+                "wine-not-ready": "Wine není pro tuto hru správně nakonfigurováno."
             },
             "executableNotFound": "Spustitelný soubor nebyl nalezen",
             "executableNotFoundMessage": "Heroic nemohl najít spustitelný soubor pro tuto hru. Nastavte jej prosím ručně v nastavení hry.",
@@ -134,9 +134,9 @@
             },
             "steam-running": "Steam je spuštěný. Zavřete Steam a zkuste to znovu.",
             "steam-platform-switch": {
-                "title": ""
+                "title": "Nepodařilo se přepnout verzi hry"
             },
-            "steam-move-no-library": ""
+            "steam-move-no-library": "Vyberte složku v knihovně Steamu, do které chcete hru přesunout."
         },
         "info": {
             "update": {
@@ -223,7 +223,7 @@
                 }
             },
             "steam": {
-                "dlcChangeFailed": ""
+                "dlcChangeFailed": "Steamu se po {{attempts}} pokusech nepodařilo provést změnu DLC pro {{ids}}. Zkuste DLC znovu zapnout a zkusit to znovu."
             }
         },
         "wineprefix": "Vyberte složku WinePrefix",
@@ -253,12 +253,12 @@
         "saveConflict": {
             "cancel": "Zrušit",
             "keepCloud": "Použít ukládání do cloudu",
-            "message": "Údaje uložené v cloudu a lokálně pro hru {{game}} se liší. Vyberte, kterou kopii chcete zachovat:\n\n{{files}}",
-            "title": "",
-            "keepLocal": "",
-            "detail": ""
+            "message": "Údaje uložené v cloudu a lokálně pro hru {{game}} se liší. Vyberte, kterou kopii chcete zachovat.",
+            "title": "Uložit konflikt",
+            "keepLocal": "Použít uložené pozice z tohoto počítače",
+            "detail": "Použitím uložených her z tohoto počítače dojde k trvalému nahrazení kopie v cloudu. Uložené hry v cloudu nejsou součástí lokálních záloh."
         },
-        "windowsSteamPrefix": ""
+        "windowsSteamPrefix": "Vyberte složku s předponou pro Windows Steam"
     },
     "button": {
         "cancel": "Zrušit",
@@ -295,8 +295,8 @@
             "previous_page": "Předchozí stránka",
             "search": "Hledat",
             "url_bar": "Adresový řádek",
-            "switch_tab": "",
-            "toggle": ""
+            "switch_tab": "Přepnout kartu",
+            "toggle": "Přepnout"
         }
     },
     "docs": "Dokumentace",
@@ -309,7 +309,7 @@
             "disk": "Disk",
             "speed": "Stahování",
             "unit": "MB/s",
-            "disk-write": ""
+            "disk-write": "Zápis na disk"
         },
         "link": "Stahování",
         "queue": {
@@ -332,8 +332,8 @@
         "limit": {
             "label": "Limit stahování",
             "unlimited": "Neomezená",
-            "tooltip": "",
-            "short": ""
+            "tooltip": "Limit stahování: {{limit}} (≈ {{speed}})",
+            "short": "Limit {{value}}"
         },
         "screen-off-error": {
             "message": "",
@@ -356,49 +356,49 @@
         "recovery": "Obvykle stačí knihovnu aktualizovat. Pokud to nepomůže, dalším krokem je vymazání mezipaměti nebo resetování aplikace Heroic.",
         "back-to-library": "Zpět do knihovny",
         "preparing-report": "Připravuji…",
-        "version-caption": "Verze Heroic",
+        "version-caption": "Heroic {{version}}",
         "context": {
             "error": "Chyba",
             "game": "Games",
             "runner": "Běžci",
-            "store": "Store"
+            "store": "Obchod"
         },
         "unknown-error": "Neznámá chyba",
-        "download-report": "",
+        "download-report": "Stáhnout zprávu o chybě",
         "install-info": {
-            "trying-again": "",
-            "still-unavailable": "",
-            "description": "",
-            "title": "",
-            "try-again": ""
+            "trying-again": "Zkouším to znovu…",
+            "still-unavailable": "Stále není k dispozici. Zkuste v nabídce „Více“ vybrat možnost „Obnovit knihovnu“ nebo „Vymazat mezipaměť“.",
+            "description": "Heroicu se nepodařilo načíst informace o instalaci {{game}} z {{store}}.",
+            "title": "Informace o instalaci nejsou k dispozici",
+            "try-again": "Zkusit znovu"
         },
-        "reload": "",
-        "more-actions": "",
-        "unknown-runner": "",
-        "report-downloaded": "",
-        "retry-page": "",
-        "report-copied": "",
-        "copy-failed": "",
+        "reload": "Obnovit Heroic",
+        "more-actions": "Další akce",
+        "unknown-runner": "Neznámý běžec",
+        "report-downloaded": "Zpráva o chybě byla stažena. Přiložte ji ke svému hlášení na GitHubu.",
+        "retry-page": "Zkuste tuto stránku znovu",
+        "report-copied": "Zpráva o chybě byla zkopírována. Vložte ji do svého hlášení na GitHubu.",
+        "copy-failed": "Kopírování se nezdařilo. Zkuste to znovu nebo otevřete složku s protokoly.",
         "reset-heroic": {
-            "message": ""
+            "message": "Funkce „Resetovat Heroic“ odstraní nastavení aplikace Heroic a konfigurace jednotlivých her a následně aplikaci restartuje. Nainstalované hry, předpony her, stažené soubory a přihlašovací údaje do obchodů zůstanou zachovány."
         },
-        "copy-report": "",
-        "unknown-game": "",
+        "copy-report": "Zkopírovat hlášení o chybě",
+        "unknown-game": "Neznámá hra",
         "boundary": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "Heroic nedokázal dokončit načítání této obrazovky. Problém se obvykle vyřeší opětovným načtením.",
+            "title": "Došlo k chybě"
         },
         "page": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "Zbytek stránky Heroic stále funguje. Vraťte se do své knihovny nebo to zkuste znovu na této stránce.",
+            "title": "Tuto stránku se nepodařilo načíst"
         },
-        "report-download-failed": "",
-        "open-log-folder": "",
-        "report-copied-no-log": "",
-        "technical-details": "",
-        "unknown-store": "",
-        "show-full-message": "",
-        "report-issue": ""
+        "report-download-failed": "Zprávu se nepodařilo stáhnout. Zkuste to znovu.",
+        "open-log-folder": "Otevřít složku s protokoly",
+        "report-copied-no-log": "Zpráva o chybě byla zkopírována, bez protokolu Heroic (nebyl nalezen).",
+        "technical-details": "Technické údaje",
+        "unknown-store": "Neznámý obchod",
+        "show-full-message": "Zobrazit celou zprávu",
+        "report-issue": "Nahlásit na GitHubu"
     },
     "favourites": "Oblíbené",
     "game": {
@@ -408,15 +408,15 @@
         "modify": "Upravit instalaci",
         "settings": "Nastavení hry",
         "drm": {
-            "steam": "",
-            "denuvo": "",
-            "noSteamHint": "",
-            "thirdParty": "",
-            "steamworksHint": "",
-            "steamworks": "",
-            "steamHint": "",
-            "noSteam": "",
-            "noneHint": "",
+            "steam": "Steam DRM",
+            "denuvo": "Denuvo",
+            "noSteamHint": "Nebyl nalezen žádný obal DRM Steamu. DRM od jiných poskytovatelů nebylo zkontrolováno.",
+            "thirdParty": "DRM od třetích stran",
+            "steamworksHint": "Bylo zjištěno rozhraní API Steamworks. K hraní této hry může být zapotřebí klient Steam.",
+            "steamworks": "Vyžaduje Steam",
+            "steamHint": "Byl zjištěn obal DRM Steamu. K hraní této hry je nutný klient Steam.",
+            "noSteam": "Žádné DRM od Steamu",
+            "noneHint": "Nebylo nalezeno žádné upozornění na DRM Steamu ani DRM od třetích stran. To však nezaručuje, že hra bude fungovat bez Steamu.",
             "none": "Nebyly nalezeny žádné DLC"
         }
     },
@@ -461,21 +461,23 @@
         "hidden": "Skryté",
         "non_available": "Nedostupné",
         "show_steam_owned_only": "Zobrazit pouze hry, které vlastníte na Steamu",
-        "categories_selected_other": "",
-        "filters_applied_other": "",
-        "categories_selected_one": "",
-        "filters_applied_one": "",
+        "categories_selected_other": "Bylo vybráno {{count}} kategorií",
+        "filters_applied_other": "Bylo použito {{count}} filtrů",
+        "categories_selected_one": "Byla vybrána {{count}} kategorie",
+        "filters_applied_one": "Použit filtr {{count}}",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "Zdarma",
+        "itchio_bundle_category": "Balíček na Itch.io",
+        "itchio_software_category": "Software a zdroje na Itch.io"
     },
     "help": {
-        "amdfsr": "Funkce AMD FSR pomáhá zvýšit snímkovou frekvenci škálováním nižšího rozlišení v režimu celé obrazovky. Kvalita obrazu se zvýší z 5 na 1 za cenu mírného snížení výkonu. Povolení může zlepšit výkon.",
+        "amdfsr": "Hack pro režim celé obrazovky FSR 1.0 od AMD funguje pouze s GE-Proton/TKG pod X11. Není k dispozici ve Valve Proton ani v upstreamové verzi Wine a není kompatibilní s Wine-Wayland.",
         "custom_themes_path": "Nepoužívejte soubory CSS z nedůvěryhodných zdrojů. V případě pochybností požádejte o kontrolu v našem Discord kanálu.",
         "custom_themes_wiki": "Zkontrolujte Wiki pro více podrobností o přidávání vlastních motivů. Klikněte sem.",
         "dxvk": "DXVK je překladová vrstva založená na Vulkanu pro hry DirectX 9, 10 a 11. Povolení může zlepšit kompatibilitu. Může ale způsobit problémy zejména u starších her s rozhraním DirectX.",
         "dxvkfpslimit": "Nastavení limitu snímkové frekvence pro DXVK hry",
-        "esync": "Cílem Esync je snížit režii wineserveru ve hrách náročných na výkon procesoru. Povolení může zlepšit výkon.",
-        "fsync": "Cílem Fsync je snížit režii wineserveru ve hrách náročných na výkon procesoru. Povolení může zlepšit výkon na podporovaných jádrech Linuxu.",
+        "esync": "Esync je relevantní pouze pro Proton 10 a starší opravené verze Wine. Z Protonu 11 byl odstraněn a v původní verzi Wine je ignorován.",
+        "fsync": "Fsync se používá pouze jako záložní řešení, pokud není k dispozici NTSync, například u jader starších než 6.14 nebo pokud není k dispozici /dev/ntsync.",
         "game_language": {
             "fallback": "Ponechte prázdné pro použití jazyk Heroic.",
             "in_game_config": "Ne všechny hry tuto konfiguraci podporují, některé mají nastavení jazyka ve hře.",
@@ -495,7 +497,7 @@
         "steam_path": {
             "info": "Tato cesta umožní Heroic určit, jakou verzi Protonu používá služba Steam pro přidání her, které nejsou součástí služby Steam."
         },
-        "steamruntime": "Vlastní knihovny poskytované službou Steam, které pomáhají spouštět hry pro Linux a Windows (Proton). Jejich povolení může zlepšit kompatibilitu.",
+        "steamruntime": "Spouštějte nativní linuxové hry v kontejneru Steam Linux Runtime. Globální výchozí nastavení platí pro hry, u nichž není explicitně zvolena jiná možnost; hry Proton se spouštějí automaticky prostřednictvím umu.",
         "sync": {
             "part1": "Heroic se pokusí uhodnout správnou složku pro ukládání, což bude ve většině případů fungovat. V případě, že je složka špatně, změňte ji pomocí pole přepsání.",
             "part2": "V případě, že změníte složku prefixu pro Wine nebo Proton, budete muset cestu znovu zkontrolovat, protože Proton používá jiný prefix (/pfx) a uživatelské jméno (steamuser). Můžete tedy jednoduše vymazat aktuální cestu, dostat se ze stránky nastavení synchronizace a vrátit se zpět, aby Heroic mohl uhodnout složku se správným prefixem.",
@@ -509,7 +511,7 @@
         },
         "disable_logs": "Zapnutím tohoto políčka zakážete většinu zápisů do souborů protokolu (kritické informace jsou vždy protokolovány). Před nahlášením jakéhokoli problému nezapomeňte toto nastavení vypnout.",
         "dxvknvapi": "DXVK-NVAPI je implementace NVAPI postavená na DXVK a nativním NVAPI Linuxu, umožňuje použití DLSS na grafických kartách Nvidia.",
-        "disablePlaytimeSync": "Zakáže synchronizaci času hraní se servery obchodu (aktualně je podporován jen GOG)",
+        "disablePlaytimeSync": "Zakáže synchronizaci doby přehrávání se servery daného obchodu",
         "gamescope": {
             "fpsLimiterNoFocus": "Počet snímků, na které by měl být omezen gamescope když není hra na popředí (zaměřená).",
             "upscaleMethod": "Způsob upscalingu, který by měl gamescope využít.",
@@ -520,9 +522,9 @@
             "fpsLimiter": "Počet snímků, na který by měl být omezen gamescope. Např. 60",
             "additionalOptions": "Další vlajky příkazového řádku k použití v gamescope.",
             "forceGrabCursor": "Vždy používejte relativní režim myši namísto převracení v závislosti na viditelnosti kurzoru. (Užitečné v případě, že aplikace stále ztrácejí fokus)",
-            "hdr": "",
-            "windowType": "",
-            "adaptiveSync": ""
+            "hdr": "Požádat Gamescope o povolení výstupu HDR. Displej, kompozitor i hra musí podporovat HDR.",
+            "windowType": "Jak Gamescope zobrazuje herní okno.",
+            "adaptiveSync": "Povolit proměnnou obnovovací frekvenci pro herní okno, pokud to displej podporuje."
         },
         "title": {
             "accessibility": "Přístupnost",
@@ -552,24 +554,24 @@
         "dxfpslimit": "Nastaví omezení snímkové frekvence pro hry DirectX (9–12)",
         "advertiseAvxForRosetta": "Povoluje podporu instrukční sady AVX při spouštění her pro Windows prostřednictvím Rosetty na počítačích Apple Silicon Mac. To může být nutné u některých her, jako je Death Stranding, které podporu AVX vyžadují.",
         "wine-hdr": "HDR vylepšuje barvy tím, že poskytuje jasnější světla a hlubší kontrasty. Aby HDR fungovalo, musí jej podporovat jak displej, tak hra.",
-        "wine-wayland": "Experimentální ovladač Wine-Wayland umožňuje spouštět hry nativně pod zobrazovacím protokolem Wayland. Jeho zapnutí může způsobit nefunkčnost některých her.",
+        "wine-wayland": "Ovladač Wine-Wayland umožňuje spouštět hry nativně pod grafickým protokolem Wayland. Je stále ve fázi testování a může způsobit nefunkčnost některých her. V prostředích GE-Proton a Proton-CachyOS se k tomu používá příznak PROTON_ENABLE_WAYLAND; Valve Proton jej však může ignorovat.",
         "analytics": "Umožňuje Heroic shromažďovat 100% anonymní údaje o používání, které poskytují pomoc při vylepšování aplikace. Aby se změna projevila, je nutné restartovat zařízení.",
-        "WoW64": "Režim Wine WoW64 umožňuje spouštět 32bitové hry pro Windows na 64bitovém Wine. Jeho zapnutí může zlepšit výkon, ale také může způsobit nefunkčnost starších 32bitových her.",
+        "WoW64": "Nový režim WoW64 umožňuje spouštět 32bitové hry pro Windows v 64bitovém prefixu Wine bez použití 32bitových hostitelských knihoven. Ve Wine 11 je plně podporován, v Protonu je však stále nutné jej ručně aktivovat.",
         "nvidiaprime": {
             "details": "K vykreslování hry na systémech s více grafickými procesory používejte dedikovanou grafickou kartu. Potřebné pouze u herních notebooků nebo stolních počítačů, které pro vykreslování používají headless GPU (NVIDIA Optimus, AMD CrossFire)",
             "link": "Další podrobnosti najdete na naší wiki"
         },
         "hide-window-on-protocol-launch": "Ponechává okno Heroicu schované když je hra spuštěna z externí zkratky, jako třeba přes \"Přidat na Steam\".",
-        "dlssUpgrade": "",
-        "disableProtonFixes": "",
-        "fsr4Upgrade": "",
-        "nvapiMode": "",
-        "backupSaves": "",
-        "useOptiScaler": "",
-        "umuGameId": "",
-        "disableNTSync": "",
-        "hdrMode": "",
-        "aureliaLinuxRuntime": ""
+        "dlssUpgrade": "Vyžaduje GE-Proton nebo Proton-CachyOS a grafickou kartu NVIDIA RTX. Valve Proton tyto proměnné ignoruje.",
+        "disableProtonFixes": "Tuto možnost použijte, pokud nějaká oprava Protonu způsobí selhání hry. Týká se to pouze oprav aplikovaných uživatelem umu, nikoli samotného Protonu.",
+        "fsr4Upgrade": "Vyžaduje GE-Proton, Proton-CachyOS nebo umu-protonfixes. Valve Proton možná již dodává aktualizovanou knihovnu DLL.",
+        "nvapiMode": "Proton má NVAPI ve výchozím nastavení zapnuté. Vypněte jej, pokud hra na grafické kartě jiné než NVIDIA havaruje nebo zamrzne, nebo jej vynuťte u her, které DLSS nezapínají automaticky.",
+        "backupSaves": "Zálohy jsou přírůstkové a ukládají se do složky „Saves_Backup“ ve výchozí instalační cestě",
+        "useOptiScaler": "Vyžaduje GE-Proton, Proton-CachyOS nebo umu-protonfixes. Hodí se na grafických kartách AMD pro spuštění FSR 4 ve hrách, které podporují pouze DLSS.",
+        "umuGameId": "UMU používá GAMEID k aplikaci oprav Protonu a ukládání metadat. Tuto hodnotu nastavte pouze v případě, že hra chybí v databázi UMU nebo jsou aplikovány nesprávné opravy.",
+        "disableNTSync": "Funkce NTSync se u jader verze 6.14 a novějších zapíná automaticky. Její vypnutí má smysl pouze při řešení regresí v konkrétních hrách.",
+        "hdrMode": "Nastavení „Auto“ umožňuje hře a kompozitoru vzájemně se dohodnout na HDR. Nastavení „Vynutit“ je užitečné u kompozitorů, které nehlásí rezervu pro HDR (například KDE Plasma nebo Hyprland). Nastavení „Vypnout“ zakáže HDR u her, u nichž dochází k vybledlému nebo poškozenému výstupu.",
+        "aureliaLinuxRuntime": "Aurelia spouští hry ze Steamu v kontejneru, který by použil samotný Steam. Vyberte jiné běhové prostředí nebo žádné, chcete-li hru spustit přímo na hostitelském počítači. Nastavení se projeví při příštím spuštění."
     },
     "info": {
         "heroic": {
@@ -598,17 +600,17 @@
         },
         "wine-path-invalid": "Adresář Wine je neplatný, vyberte prosím jiný.",
         "wine-path-none-found": "Nebyla nalezena žádná verze Wine, stáhněte si ji ze Správce Wine",
-        "steam-wineprefix": ""
+        "steam-wineprefix": "Proton ukládá prefix do složky „pfx“ v této složce. Pokud tuto složku necháte prázdnou, použije se složka, kterou pro tuto hru používá Steam, a to v knihovně Steam, do které je hra nainstalována."
     },
     "install": {
         "path": "Vyberte cestu instalace",
         "anticheat": {
             "details": "Podrobnosti",
-            "hideDetails": ""
+            "hideDetails": "Skrýt podrobnosti"
         },
         "dlc": {
-            "selectAllDescription": "",
-            "title": ""
+            "selectAllDescription": "Vyberte všechna DLC dostupná pro tuto hru.",
+            "title": "Klikněte pro instalaci"
         }
     },
     "label": {
@@ -628,8 +630,8 @@
         "showAlphabetFilter": "Zobrazit filtr abecedy",
         "gamesCount_one": "{{count}} hra",
         "gamesCount_other": "{{count}} her",
-        "alphabetFilter": "",
-        "backToTop": ""
+        "alphabetFilter": "Filtrovat podle prvního písmene",
+        "backToTop": "Zpět nahoru"
     },
     "Library": "Knihovna",
     "loading": {
@@ -637,7 +639,7 @@
         "website": "Načítání webu"
     },
     "login": {
-        "alternative_method": "Alternativní způsob přihlášení",
+        "alternative_method": "Alternativní přihlášení",
         "epic": "Přihlášení s účtem Epic Games",
         "gog": "Přihlášení s účtem GOG",
         "message": "Přihlaste se do libovolného obchodu, kde máte aktivní účet, a zobrazí se vám všechny hry ve vaší knihovně. Můžete být přihlášeni do všech těchto obchodů současně.",
@@ -674,9 +676,9 @@
         "description_epic": "Nakupujte a hrajte hry z obchodu Epic Games Store.",
         "logged_in_as": "Přihlášen jako",
         "status": {
-            "connected": "",
-            "connected_as": "",
-            "not_connected": ""
+            "connected": "Přihlášen",
+            "connected_as": "Přihlášen jako {{user}}",
+            "not_connected": "Nepřihlášen"
         }
     },
     "message": {
@@ -695,7 +697,7 @@
                     "success": "Hra {{game}} byla úspěšně přidána do služby Steam. Aby se změny projevily, je nutné službu Steam restartovat.",
                     "title": "Přidáno do Steamu",
                     "success-no-restart": "Hra {{game}} byla úspěšně přidána do Steamu.",
-                    "already": ""
+                    "already": "{{game}} je již přidána na Steam."
                 }
             },
             "remove": {
@@ -798,9 +800,9 @@
             "stretch": "Roztáhnout obraz",
             "windowed": "V okně",
             "additionalOptions": "Další možnosti",
-            "monitorResolution": "",
-            "upscaleMethod": "",
-            "windowType": ""
+            "monitorResolution": "Monitor",
+            "upscaleMethod": "Metoda upscalingu",
+            "windowType": "Typ okna"
         }
     },
     "other": {
@@ -820,7 +822,7 @@
         "prefered_language": "2místný nebo 4místný kód (např. „fr“ nebo „pt-BR“)",
         "alt-nile-bin": "Používání vestavěného binárního souboru Nile...",
         "alt-aurelia-bin": "Používání vestavěného binárního souboru Nile...",
-        "umuGameId": ""
+        "umuGameId": "Nechte pole prázdné, chcete-li použít hodnotu z databáze UMU"
     },
     "platforms": {
         "linux": "Linux",
@@ -869,7 +871,7 @@
         "download-no-https": "Stahovat hry bez HTTPS (užitečné pro CDN, např. LanCache)",
         "dxvkfpslimit": "Omezit FPS (DX9, 10 a 11)",
         "egs-sync": "Synchronizovat s nainstalovanými Epic Games",
-        "enableFSRHack": "Povolit FSR Hack (verze Wine jej musí podporovat)",
+        "enableFSRHack": "Wine FSR 1 (fshack, X11 pouze)",
         "eosOverlay": {
             "cancelInstall": "Zrušit",
             "checkForUpdates": "Zkontrolovat aktualizace",
@@ -891,10 +893,10 @@
             "updating": "Aktualizuji...",
             "description": "Herní overlay Epic, který je u některých her této společnosti nutný pro správu přátel a odemykání úspěchů"
         },
-        "esync": "Povolit Esync",
+        "esync": "Zapnout Esync (starší verze)",
         "exit-to-tray": "Ukončit do systémové oblasti",
         "FsrSharpnessStrenght": "Síla ostrosti FSR",
-        "fsync": "Povolit Fsync",
+        "fsync": "Záložní řešení pro fsync",
         "gamemode": "Použít GameMode (Feral GameMode musí být nainstalován)",
         "hideChangelogsOnStartup": "Nezobrazovat seznamy změn při spuštění systému",
         "language": "Vybrat jazyk aplikace",
@@ -985,7 +987,7 @@
             "warning": "Zkontrolujte prosím dvakrát, zda je cesta správná (klikněte pro opakování)",
             "retry": "Znovu detekovat",
             "title": "Uložit složku",
-            "detect-failed": ""
+            "detect-failed": "Složku pro ukládání se nepodařilo automaticky rozpoznat. Vyberte ji ručně níže nebo si podrobnosti zkontrolujte v protokolu Heroic."
         },
         "select_theme": "Vybrat motiv",
         "showfps": "Zobrazit FPS (DX9, 10 a 11)",
@@ -1019,11 +1021,11 @@
             "missingMsgFlatpak": "Nenašli jsme kompatibilní verzi Gamescope. Nainstalujte balíček flatpak Gamescope s runtime 25.08 a restartujte Heroic.",
             "warningFlatpak": "Nenašli jsme kompatibilní verzi Gamescope. Nainstalujte balíček flatpak Gamescope s runtime {{runtimeVersion}} a restartujte Heroic.",
             "enableHDR": "Zapnout HDR",
-            "additionalOptionsWarning": "",
-            "additionalOptionsDocs": "",
-            "enableLimiter-description": "",
-            "enableAdaptiveSync": "",
-            "enableUpscaling-description": ""
+            "additionalOptionsWarning": "Parametry se předávají do gamescope v nezměněné podobě. Neplatné nebo nepodporované parametry mohou zabránit spuštění hry.",
+            "additionalOptionsDocs": "Podívejte se do dokumentace k Gamescope",
+            "enableLimiter-description": "Omezte snímkovou frekvenci pomocí Gamescope",
+            "enableAdaptiveSync": "Zapnout adaptivní synchronizaci (VRR)",
+            "enableUpscaling-description": "Zmenšete rozlišení hry pod nativní rozlišení a zvětšete jej"
         },
         "frameless-window": {
             "confirmation": {
@@ -1055,7 +1057,7 @@
         "advertiseAvxForRosetta": "Propagovat AVX pro Rosettu",
         "dxfpslimit": "Omezit FPS ve hrách DirectX",
         "hdr": "Zapnout HDR",
-        "wineWayland": "Povolit Wine-Wayland (experimentální) (verze Wine to musí podporovat)",
+        "wineWayland": "Vynutit Wine-Wayland (experimentální)",
         "allow_non_ge_proton": {
             "confirmation": {
                 "title": "Opravdu?",
@@ -1080,21 +1082,21 @@
             "info_label": "Verze Valve Proton ignorovány"
         },
         "analyticsOptIn": "Odesílejte anonymní data k pomoci vývoji Heroic",
-        "WoW64": "Povolit WoW64 (experimentální)",
+        "WoW64": "Vynutit nový režim WoW64",
         "scripts": "Skripty",
         "enable-quick-sync-menu": "Povolit nabídku Rychlé uložení a synchronizace na stránce hry",
         "disable_gog_presence": "Zakázat aktualizace GOG Presence",
         "start-in-console-mode": "Začít v konzolovém módu",
         "nvidiaprime": {
-            "description": "Vynutit použití diskrétní grafické karty s technologií NVIDIA Optimus nebo AMD Dynamic Switchable Graphics. Tuto možnost používejte POUZE pro hry využívající OpenGL a Vulkan."
+            "description": "Odlehčení renderování v režimu PRIME (NVIDIA Optimus / přepínatelné grafické karty AMD)"
         },
         "hide-window-on-protocol-launch": "Schovat Heroic okno při spuštění hry z heroic:// odkaz",
         "gamepad-initial-repeat-delay": "Počáteční zpoždění opakování vstupu z gamepadu",
         "gamepad-repeat-frequency": "Frekvence opakování vstupů z gamepadu",
         "steamRuntime": {
-            "label": "Použít služby Steam Runtime",
-            "noRuntimeOption": "Žádný",
-            "defaultLabel": ""
+            "label": "Běh na platformě Steam (nativní hry pro Linux)",
+            "noRuntimeOption": "Žádné (spuštění na hostitelském počítači)",
+            "defaultLabel": "Výchozí prostředí Steam (nativní hry pro Linux)"
         },
         "tools": {
             "open": "Otevřít",
@@ -1146,7 +1148,7 @@
         "start-in-console-mode-description": "Otevřít režim Heroic v rozhraní s celkovým přehledem určeném pro ovladače",
         "msync-description": "Zrychlení vícevláknových her pomocí synchronizačních primitiv systému macOS",
         "autoUpdateGames-description": "Stahujte aktualizace her hned po jejich vydání",
-        "fsync-description": "Zrychlení vícevláknových her pomocí synchronizace futex",
+        "fsync-description": "Funkci fsync použít pouze v případě, že není k dispozici NTSync",
         "hdr-description": "Spustit hru přes Wayland, aby bylo možné využít výstup HDR",
         "showfps-description": "Vykreslit počítadlo snímkové frekvence nad hru",
         "hideChangelogsOnStartup-description": "Vynechat poznámky k verzi, které se zobrazují po aktualizacích Heroic",
@@ -1163,8 +1165,8 @@
         "download-no-https-description": "Při stahování herních souborů přeskočit HTTPS – užitečné při použití lokální mezipaměti CDN",
         "discordRPC-description": "Zobraz na svém profilu Discord hru, kterou právě hraješ",
         "preferSystemLibs-description": "Používat knihovny nainstalované ve vašem systému namísto těch dodaných s balíčkem",
-        "esync-description": "Zrychlení vícevláknových her pomocí synchronizace eventfd",
-        "enableFSRHack-description": "Spusťte hru v nižším rozlišení a zvětšete jej, abyste dosáhli vyššího počtu snímků za sekundu",
+        "esync-description": "Starší synchronizace eventfd, používaná pouze ve starších verzích Protonu/Wine",
+        "enableFSRHack-description": "Starší způsob upscalování na celou obrazovku pro hry využívající DirectX (pouze X11)",
         "offlinemode-description": "Spustit tuto hru bez připojení k obchodu",
         "checkForUpdatesOnStartup-description": "Při každém spuštění aplikace se podívejte, zda není k dispozici nová verze Heroic",
         "disableUMU-description": "Spustit Proton přímo, místo abyste ho spouštěli přes spouštěč umu",
@@ -1180,122 +1182,122 @@
                 "host": "Spustit Steam: spustí nainstalovaného klienta Steam tiše na pozadí. Je to nutné pro online hraní, hru pro více hráčů a DRM."
             },
             "native": "Původní",
-            "runtime": "In-Wine Steam runtime",
-            "installRuntime": "Nainstalujte runtime prostředí Steam",
+            "runtime": "Windows Steam",
+            "installRuntime": "Nainstalovat Windows Steam",
             "none": "Bez Steamu",
             "automatic": "Automatický",
             "fallback": "Do té doby služba Play využívá",
             "title": "Verze hry, která bude spuštěna",
             "host": "Spustit Steam",
-            "installDone": "",
-            "platformSwitchNoteNow": "",
-            "steamRunning": "",
-            "platformSwitchNote": "",
-            "signInOpened": "",
-            "openingFailed": "",
-            "signIn": "",
-            "opening": ""
+            "installDone": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste.",
+            "platformSwitchNoteNow": "Přepínací platforma si jej stáhne, jakmile zavřete nastavení.",
+            "steamRunning": "Je spuštěna aplikace Windows Steam. Přihlaste se v tomto okně.",
+            "platformSwitchNote": "Přehrávač si jej stáhne při příštím spuštění.",
+            "signInOpened": "Přihlaste se v okně Steam ve Windows. Tato stránka se automaticky aktualizuje.",
+            "openingFailed": "Windows Steam se neotevřel. Zkontrolujte protokol a zkuste to znovu.",
+            "signIn": "Přihlásit se do Windows Steam",
+            "opening": "Spouštím Windows Steam…"
         },
         "addgamestoapplications-description": "Při každé instalaci hry vytvořte zástupce.",
         "disableGOGAffiliateDescription": "Nákupem her na GOGu prostřednictvím Heroic přispíváte k podpoře tohoto projektu.",
         "addgamestosteam-real-description": "Každou nainstalovanou hru přidejte do své knihovny Steam jako zástupce.",
         "maxworkers-description": "Čím více workerů, tím rychlejší stahování, ale také vyšší zatížení procesoru a větší spotřeba šířky pásma. Max využívá všechna jádra.",
-        "backups-restore-confirm": "",
-        "backups": "",
-        "wineWayland-description": "",
-        "useOptiScaler": "",
-        "backups-error-removed": "",
-        "disableNTSync": "",
-        "useOptiScaler-description": "",
+        "backups-restore-confirm": "Obnovit uložené soubory z {{date}}?",
+        "backups": "Uložit zálohy",
+        "wineWayland-description": "Spusťte hru pomocí experimentálního ovladače Wine-Wayland",
+        "useOptiScaler": "Zapnout OptiScaler",
+        "backups-error-removed": "Tato záloha byla odstraněna z důvodu překročení limitu velikosti",
+        "disableNTSync": "Vypnout NTSync (řešení problémů)",
+        "useOptiScaler-description": "Vložte OptiScaler, abyste přenastavili upscalery DLSS, FSR a XeSS",
         "nvapiMode": {
-            "off": "",
-            "auto": "",
-            "label": "",
-            "force": ""
+            "off": "Vypnuto",
+            "auto": "Auto (doporučeno)",
+            "label": "NVAPI / DLSS",
+            "force": "Vynutit"
         },
-        "disableProtonFixes-description": "",
-        "backups-restore-failed": "",
+        "disableProtonFixes-description": "Přeskočit opravy umu-proton pro tuto hru",
+        "backups-restore-failed": "Zálohu se nepodařilo obnovit",
         "hdrMode": {
-            "off": "",
-            "auto": "",
-            "force": "",
-            "label": ""
+            "off": "Vypnuto",
+            "auto": "Auto (doporučeno)",
+            "force": "Vynutit",
+            "label": "HDR"
         },
-        "umuGameId": "",
-        "maxSaveBackupSize": "",
+        "umuGameId": "Přepsání GAMEID v UMU",
+        "maxSaveBackupSize": "Limit velikosti zálohy",
         "disableGuideButton": {
-            "description": ""
+            "description": "Zabraňte tomu, aby tlačítko Nápověda/PS otevíralo režim konzole. Do tohoto režimu se stále můžete dostat z knihovny."
         },
-        "backups-empty": "",
-        "wineprefix-save-warning": "",
-        "backups-current": "",
-        "disableNTSync-description": "",
-        "disableProtonFixes": "",
-        "backups-summary": "",
-        "backups-open-folder": "",
-        "backups-error-failed": "",
-        "backupSaves": "",
-        "backups-already-current-title": "",
-        "enable-controller-in-console-mode": "",
-        "backups-already-current-body": "",
-        "backups-restored-body": "",
-        "gamepad-deadzone": "",
-        "fsr4Upgrade-description": "",
+        "backups-empty": "Zatím nejsou k dispozici žádné zálohy",
+        "wineprefix-save-warning": "Změna předpony Wine nebo verze Wine/Proton může způsobit, že Heroic ztratí přehled o tom, kam tato hra ukládá svá data. Před spuštěním hry zkontrolujte záložku „Ukládání do cloudu“.",
+        "backups-current": "Odpovídá vašim aktuálním uloženým pozicím",
+        "disableNTSync-description": "V případě, že se hra při použití NTSync zasekne nebo začne trhat, přepněte na fsync/wineserver",
+        "disableProtonFixes": "Zakázat opravy her v UMU",
+        "backups-summary": "{{changed}} změněno, {{deleted}} smazáno",
+        "backups-open-folder": "Otevřít složku se zálohami",
+        "backups-error-failed": "Před obnovením se nepodařilo vytvořit bezpečnostní zálohu",
+        "backupSaves": "Při každé synchronizaci se zálohují uložené hry",
+        "backups-already-current-title": "Zálohy jsou již aktuální",
+        "enable-controller-in-console-mode": "Vždy zapnout ovladač v režimu konzole",
+        "backups-already-current-body": "Tato záloha odpovídá vašim aktuálním uloženým stavům",
+        "backups-restored-body": "Soubory s uloženými daty byly obnoveny z vybrané zálohy",
+        "gamepad-deadzone": "Mrtvá zóna páčky",
+        "fsr4Upgrade-description": "Pokud je to podporováno, nahraďte herní knihovnu FSR 3.1 DLL knihovnou FSR 4",
         "backupSize": "",
-        "dlssUpgrade-description": "",
-        "backups-error-incomplete": "",
-        "backups-restored-title": "",
-        "fsr4Upgrade": "",
-        "backupSaves-description": "",
-        "backups-error-location": "",
-        "disable_guide_button": "",
-        "dlssUpgrade": "",
-        "backups-restore-button": "",
-        "backups-restore": "",
+        "dlssUpgrade-description": "Použijte novější knihovny DLSS a Streamline, včetně generování více snímků",
+        "backups-error-incomplete": "Tato záloha je neúplná a nelze ji obnovit",
+        "backups-restored-title": "Obnovené zálohy",
+        "fsr4Upgrade": "Aktualizace z FSR 3.1 na FSR 4",
+        "backupSaves-description": "Při každé synchronizaci ukládat zálohu změněných souborů",
+        "backups-error-location": "Od pořízení této zálohy došlo ke změně umístění uložení",
+        "disable_guide_button": "Zrušit klávesovou zkratku pro přepnutí do režimu konzole",
+        "dlssUpgrade": "Aktualizace DLSS / Streamline",
+        "backups-restore-button": "Obnovit",
+        "backups-restore": "Obnovit uloženou zálohu",
         "steam_linux_runtime": {
-            "enabled-description": "",
-            "enabled": "",
-            "auto-install-description": "",
-            "auto-install": ""
+            "enabled-description": "Stejně jako Steam: nativní hry využívají runtime, který pro ně vybere Steam, zatímco Proton běží v runtime, který si sám vybere. Hry mohou toto nastavení přepsat ve svých vlastních nastaveních.",
+            "enabled": "Spouštějte hry ze Steamu v prostředí Steam Linux Runtime",
+            "auto-install-description": "Je-li tato funkce vypnutá, hra, u níž chybí runtime, se spustí i bez něj.",
+            "auto-install": "Před spuštěním si stáhněte chybějící runtime prostředí Steam pro Linux"
         },
         "windowsSteamRuntime": {
-            "openFailed": "",
-            "checking": "",
-            "loginOpened": "",
-            "notInstalled": "",
-            "running": "",
-            "notSignedIn": "",
-            "install": "",
-            "opening": "",
-            "signIn": "",
-            "ready": "",
-            "unsupported": "",
-            "openingFailed": "",
-            "installDone": ""
+            "openFailed": "Nepodařilo se otevřít Windows Steam.",
+            "checking": "Kontrola…",
+            "loginOpened": "Přihlaste se v okně Steamu ve Windows a poté tuto stránku aktualizujte.",
+            "notInstalled": "Windows Steam není nainstalován. Nainstalujte ho, abyste mohli na systému macOS hrát hry pro Windows chráněné technologií Steam-DRM.",
+            "running": "Je spuštěn Windows Steam. Přihlaste se v tomto okně.",
+            "notSignedIn": "Windows Steam je nainstalován, ale není v něm provedeno přihlášení.",
+            "install": "Nainstalovat Windows Steam",
+            "opening": "Spouštím Windows Steam…",
+            "signIn": "Přihlásit se do Windows Steam",
+            "ready": "Windows Steam je připraven.",
+            "unsupported": "Tato verze Aurelia nepodporuje Steam pro Windows.",
+            "openingFailed": "Windows Steam se neotevřel. Zkontrolujte protokol a zkuste to znovu.",
+            "installDone": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste."
         },
-        "units": "",
-        "steamPlatformSwitchInstall-description": "",
-        "units-description": "",
-        "windowsSteamPrefix": "",
+        "units": "Jednotky velikosti a rychlosti",
+        "steamPlatformSwitchInstall-description": "Stahování spusťte až po zavření nastavení hry poté, co si vyberete verzi hry na Steam pro Linux nebo Windows, a ne až při jejím příštím spuštění",
+        "units-description": "Jak se zobrazují velikosti a rychlosti.",
+        "windowsSteamPrefix": "Předpona pro Windows ve Steamu",
         "aureliaLinuxRuntime": {
-            "none": "",
-            "host": "",
-            "label": "",
-            "auto": "",
-            "autoNative": ""
+            "none": "Žádné (spuštění na hostitelském počítači)",
+            "host": "žádný kontejner",
+            "label": "Steam Linux Runtime",
+            "auto": "Auto",
+            "autoNative": "Auto ({{name}})"
         },
-        "legendary-api-timeout": "",
-        "units-option-mb": "",
-        "legendary-api-timeout-description": "",
-        "units-option-mib": "",
-        "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "legendary-api-timeout": "Časový limit API Epic (v sekundách)",
+        "units-option-mb": "{{unit}} (desítková)",
+        "legendary-api-timeout-description": "Jak dlouho má Legendary čekat na servery Epic, než to vzdá. Tuto hodnotu zvyšte, pokud se načítání vaší knihovny Epic nezdaří kvůli chybě časového limitu, k čemuž může docházet u rozsáhlých knihoven.",
+        "units-option-mib": "{{unit}} (binární)",
+        "units-info": "1 {{mib}} = 1 048 576 bajtů; 1 {{mb}} = 1 000 000 bajtů, takže stejná velikost nebo rychlost se v {{mb}} jeví o přibližně 5 % vyšší.",
+        "steamPlatformSwitchInstall": "Při přechodu na jinou platformu si stáhněte verze her ze Steamu"
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Instaluji BattleEye Runtime...",
             "name": "BattlEye AntiCheat Runtime",
-            "hint": "Nainstalujte si běhové prostředí požadované hrami chráněnými BattlEye"
+            "hint": "Starší runtime pro hry chráněné systémem BattlEye"
         },
         "clear-cache": "Vymazat mezipaměť Heroic",
         "copiedToClipboard": "Zkopírováno do schránky!",
@@ -1307,8 +1309,8 @@
                 "title": "Je vyžadován GameMode"
             },
             "installing": "Instaluji EAC Runtime...",
-            "name": "EasyAntiCheat Runtime",
-            "hint": "Nainstalujte si běhové prostředí požadované hrami chráněnými EasyAntiCheat"
+            "name": "Runtime EasyAntiCheat (starší verze)",
+            "hint": "Starší runtime pro hry chráněné systémem EasyAntiCheat"
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -1334,7 +1336,7 @@
             "tabs": "Sekce nastavení",
             "importExport": "Import / Export",
             "runners": "Běžci",
-            "gamepad": ""
+            "gamepad": "Gamepad"
         },
         "open-config-file": "Otevřít soubor konfigurace",
         "reset-heroic": "Resetovat Heroic",
@@ -1411,7 +1413,7 @@
             "title": "Vlastní styl CSS"
         },
         "launchOptions": "Možnosti spuštění",
-        "legacy_warning": "Upozornění: Nastavení na této kartě jsou většinou zastaralá a nemusí vůbec fungovat.",
+        "legacy_warning": "Upozornění: tato nastavení jsou zastaralá nebo se vztahují pouze na starší verze Protonu/Wine. Jsou zde ponechána pro účely řešení problémů.",
         "steamgriddb": {
             "apikey": {
                 "title": "SteamGridDB API Klíč",
@@ -1452,12 +1454,12 @@
             "eosOverlay": "Překryv EOS",
             "gamescopeAdditionalOptions": "Další možnosti",
             "gamescopeDisplay": "Zobrazované",
-            "legacyGraphics": "",
-            "umu": "",
-            "anticheat": "",
-            "gamescopeUpscaling": "",
-            "gamescopeLimiter": "",
-            "legacySync": ""
+            "legacyGraphics": "Grafika",
+            "umu": "UMU (Proton)",
+            "anticheat": "Runtime moduly proti podvádění",
+            "gamescopeUpscaling": "Zvětšení rozlišení",
+            "gamescopeLimiter": "Omezovač snímků",
+            "legacySync": "Synchronizace"
         },
         "pageSubtitle": {
             "advanced": "Binární soubory, experimentální funkce a údržba",
@@ -1467,7 +1469,7 @@
             "systeminfo": "Váš hardware a verze, na které běží Heroic",
             "importExport": "Zálohujte nebo obnovte nastavení Heroic",
             "runners": "Integrace obchodů a možnosti specifické pro běžce",
-            "gamepad": ""
+            "gamepad": "Ovládání, mrtvá zóna a přiřazení tlačítek"
         },
         "clear-images-cache": "Vymazat mezipaměť obrázků",
         "copySettings": {
@@ -1484,38 +1486,38 @@
                 "back": "Zpět",
                 "guide": "Konzolový Mód",
                 "reset": "Vrátit do výchozího",
-                "prevPage": "",
-                "unbound": "",
-                "alt": "",
-                "main": "",
-                "enter": "",
-                "context": "",
-                "nextPage": "",
-                "nextTab": "",
-                "prevTab": ""
+                "prevPage": "Stránka nahoru",
+                "unbound": "Není namapováno",
+                "alt": "Spustit / nainstalovat hru",
+                "main": "Potvrdit / vybrat",
+                "enter": "Odeslat / otevřít klávesnici",
+                "context": "Nabídka možností",
+                "nextPage": "Stránka dolů",
+                "nextTab": "Další karta",
+                "prevTab": "Předchozí karta"
             },
             "detected": {
-                "empty": "",
-                "custom": "",
-                "charging": "",
-                "full": "",
-                "device": "",
-                "mapping": "",
-                "index": "",
-                "discharging": "",
-                "copy": "",
-                "vendor": "",
-                "description": "",
-                "title": "",
-                "layout": "",
-                "battery": "",
-                "id": "",
-                "notReported": ""
+                "empty": "Nebyl zjištěn žádný ovladač. Stiskněte na něm tlačítko, aby jej systém rozpoznal.",
+                "custom": "Vlastní",
+                "charging": "Nabíjení",
+                "full": "Plné",
+                "device": "Zařízení",
+                "mapping": "Mapování prohlížeče",
+                "index": "Slot",
+                "discharging": "Na baterii",
+                "copy": "Kopírovat podrobnosti",
+                "vendor": "Dodavatel / produkt",
+                "description": "Co systém zobrazuje u každého připojeného ovladače. Hodí se to u ovladačů jiných výrobců, u nichž je přiřazení tlačítek nesprávné.",
+                "title": "Zjištěný ovladač",
+                "layout": "Rozvržení Heroic",
+                "battery": "Baterie",
+                "id": "ID systému",
+                "notReported": "Systém hlásí přítomnost baterie, ale ovladač zatím není pro Heroic viditelný. Stiskněte na něm nějaké tlačítko."
             },
-            "description": "",
+            "description": "Ovládání, rychlost opakování a jak jsou páčky citlivé",
             "buttonMapping": {
-                "title": "",
-                "description": ""
+                "title": "Přiřazení tlačítek",
+                "description": "Vyberte, které fyzické tlačítko spustí danou akci"
             }
         }
     },
@@ -1552,7 +1554,7 @@
     "tray": {
         "about": "O aplikaci",
         "quit": "Ukončit",
-        "reload": "Obnovit",
+        "reload": "Znovu načíst",
         "show": "Zobrazit"
     },
     "two_col_table": {
@@ -1680,7 +1682,7 @@
     "tour": {
         "library": {
             "end": {
-                "intro": "To je vše! Užijte si své hry a přejeme hodně zábavy!",
+                "intro": "A je to! Vaše knihovna je připravena – užijte si hry!",
                 "title": "Užijte si své hry!"
             },
             "filters": "Filtrujte své hry podle obchodu, platformy, oblíbených a dalších pomocí těchto možností.",
@@ -1690,26 +1692,26 @@
             "welcome": {
                 "title": "Vítejte v aplikaci Heroic!",
                 "title2": "Správa knihovny!",
-                "intro": "Vítejte v knihovně Heroic! Zde najdete všechny své hry napříč různými obchody.",
+                "intro": "Vaše knihovna sdružuje všechny připojené obchody. Zde jsou ovládací prvky, které budete používat nejčastěji.",
                 "intro2": "Pokud je knihovna prázdná, nezapomeňte se přihlásit pomocí svých účtů v okně Správa účtů na bočním panelu nebo přidejte vlastní hry pomocí tlačítka Přidat hru výše."
             },
             "categories": "Organizujte své hry do kategorií a udržte tak svou knihovnu přehlednou.",
             "addGame": "Kliknutím sem do knihovny přidáte své hry nebo aplikace. Může se jednat o prakticky cokoli, včetně webových adres.",
             "sortOptions": "Klikněte sem pro abecední řazení her.",
-            "search": "Použijte vyhledávací pole pro vyhledání vašich her.",
-            "gameCard": "Klikněte levým na kartu hry pro navigaci na stránku hry, zobrazení podrobností a úpravu nastavení nebo klikněte pravým pro otevření kontextové nabídky.",
+            "search": "Funkce vyhledávání filtruje obsah knihovny již během psaní a navrhuje hry podle názvu. Stisknutím klávesy / kdekoli v knihovně aktivujete vyhledávací pole a klávesou Esc z něj odejdete.",
+            "gameCard": "Kliknutím na kartu otevřete stránku hry, kde můžete hru nainstalovat, hrát a upravit nastavení. Kliknutím pravým tlačítkem myši zobrazíte kontextové menu s možnostmi instalace, úprav, přidání do oblíbených, skrytí a dalšími.",
             "steamInstall": "Pomocí tohoto tlačítka můžete nainstalovat verzi Steamu pro systém Windows a hrát hry pro systém Windows pomocí aplikací Crossover, Wine nebo GPTK.",
-            "sectionActionsTitle": "",
-            "filterControls": "",
-            "welcomeTitle": "",
-            "gameCardTitle": "",
-            "endTitle": "",
-            "sectionActions": "",
-            "filterControlsTitle": "",
-            "actions": "",
-            "empty": "",
-            "actionsTitle": "",
-            "emptyTitle": "",
+            "sectionActionsTitle": "Režim konzole a Přidat hru",
+            "filterControls": "Zde se nacházejí kategorie a filtry. Kategorie využívají zaškrtávací políčka a zobrazují, kolik z nich je vybráno; filtry zahrnují obchody, platformy a možnosti zobrazení a ukazují, kolik z nich je aktivních.",
+            "welcomeTitle": "Vaše knihovna",
+            "gameCardTitle": "Tvá herní karta",
+            "endTitle": "Bavte se!",
+            "sectionActions": "Režim konzole otevře rozhraní ovladače na celou obrazovku a volba „Přidat hru“ otevře průvodce pro instalaci aplikace, spustitelného souboru, skriptu nebo webové adresy.",
+            "filterControlsTitle": "Kategorie a filtry",
+            "actions": "Tato ikona přepíná mezi zobrazením v mřížce a seznamu, seřadí položky od A do Z, seskupí nainstalované hry na začátek, přepne lištu s abecedou, aktualizuje vaši knihovnu a znovu spustí tuto prohlídku.",
+            "empty": "Vaše knihovna je momentálně prázdná. Pomocí „Obchody“ v postranním panelu se přihlaste, pomocí „Přidat hru“ si nainstalujte libovolnou hru z externího zdroje nebo v nastavení obnovte zálohu z Heroic.",
+            "actionsTitle": "Akce v knihovně",
+            "emptyTitle": "Pojďme to doplnit",
             "searchTitle": "Hledat"
         },
         "next": "Další",
@@ -1720,20 +1722,20 @@
             "login": "Přihlaste se do svých účtů v herních obchodech a procházejte svou knihovnu.",
             "quit": "Bezpečně opusťte aplikaci.",
             "stores": "Procházejte a nakupujte hry v různých obchodech, včetně obchodů Epic, GOG a Amazon.",
-            "version": "Zkontrolujte svou aktuální verzi aplikace Heroic, klikněte pro zobrazení seznamu změn a znovu spusťte tuto prohlídku pomocí ikony nápovědy.",
+            "version": "Kliknutím na verzi si můžete přečíst seznam změn; tlačítko s otazníkem vedle ní spustí tuto prohlídku znovu.",
             "welcome": {
                 "title": "Postranní navigace",
-                "intro": "Vítejte v aplikaci Heroic! Tato postranní lišta obsahuje všechny navigační možnosti pro procházení aplikace."
+                "intro": "Vítejte v Heroic! Tento postranní panel slouží jako hlavní navigace na každé obrazovce."
             },
             "wine": "Spravujte nebo stáhněte novou verzi Wine/Proton/GPTK pro spuštění Windows her na Linuxu nebo macOS.",
             "settings": "Nastavte si nastavení aplikace Heroic, výchozí hodnoty her, zkontrolujte protokoly a další.",
             "accessibility": "Prozkoumejte nastavení přístupnosti pro přizpůsobení pro vaše potřeby.",
             "accounts": "Spravujte své připojené účty obchodů (Epic, GOG, Amazon), odhlaste se nebo se do nich přihlaste.",
             "community": "Připojte se k naší komunitě na Discordu a podpořte vývoj aplikace Heroic.",
-            "communityIntro": "",
-            "general": "",
-            "versionTitle": "",
-            "welcomeTitle": "Vítejte v aplikaci Heroic!",
+            "communityIntro": "Komunita spouští dokumentaci k Heroic, server na Discordu a stránku „Podpořte nás“.",
+            "general": "V sekci „Obecné“ máte přístup ke své knihovně, herním obchodům (včetně přihlášení), nabídkám, staženým souborům, nastavením přístupnosti a nastavením Heroic; v dolní části se nachází tlačítko „Ukončit“.",
+            "versionTitle": "Verze a nápověda",
+            "welcomeTitle": "Vítejte v Heroic",
             "communitySectionTitle": "Komunita",
             "generalTitle": "Obecné"
         },
@@ -1827,7 +1829,7 @@
             "wishlistOnly": "Pouze seznam přání",
             "platform": "Platforma",
             "platformAny": "Jakákoli platforma",
-            "showMature": ""
+            "showMature": "Zobrazit obsah nevhodný pro práci (NSFW)"
         },
         "sidebar": "Nabídky",
         "sort": {
@@ -1909,8 +1911,8 @@
             "navigate": "Vyhledat",
             "quit": "Ukončit",
             "change_store": "Změnit obchod",
-            "hold_quit": "",
-            "toggle_installed": ""
+            "hold_quit": "Podržte pro ukončení",
+            "toggle_installed": "Přepnout – Nainstalováno"
         },
         "launching": "Spouštění",
         "card": {
@@ -1951,12 +1953,12 @@
         "launchErrorNotLoggedIn": "Spuštění hry se nezdařilo. Nejprve se musíte přihlásit do Steamu.",
         "launchError": "Spuštění hry se nezdařilo. Podrobnosti najdete v protokolech.",
         "launchErrorPrefix": "Spuštění hry se nezdařilo:",
-        "quitting": "",
+        "quitting": "Ukončení konzole",
         "close": {
-            "hintSuffix": ""
+            "hintSuffix": "3 sekundy do konce hry"
         },
         "quitHold": {
-            "hintSuffix": ""
+            "hintSuffix": "3 sekundy, než se vypne"
         }
     },
     "next": "Další",
@@ -2267,25 +2269,27 @@
             "extrasSummary_other": "{{count}} souborů · {{size}}",
             "gameGroup": "Název hry",
             "close": "Zavřít",
-            "noBuild": "",
-            "noBuildHint": "",
-            "title": "",
-            "loading": "",
-            "selectedTotal": "",
-            "selectOne": "",
-            "changePlatform": "",
-            "loadError": "",
-            "noFiles": "",
-            "retry": "",
-            "description": ""
+            "noBuild": "Pro tuto platformu nejsou k dispozici žádné herní soubory.",
+            "noBuildHint": "Vyberte jinou platformu, abyste si mohli prohlédnout její soubory.",
+            "title": "Vyberte soubory k instalaci",
+            "loading": "Načítání souborů…",
+            "selectedTotal": "Vybráno: {{size}}",
+            "selectOne": "Vyberte alespoň jeden herní soubor, abyste mohli pokračovat.",
+            "changePlatform": "Změnit platformu",
+            "loadError": "Soubory se nepodařilo načíst.",
+            "noFiles": "Tento produkt neobsahuje žádné soubory k instalaci.",
+            "retry": "Zkusit znovu",
+            "description": "Tento produkt obsahuje více než jeden soubor. Vyberte si, co chcete nainstalovat."
         }
     },
     "carousel": {
-        "slide": "",
-        "show": "",
-        "roleDescription": "",
-        "pause": "",
-        "position": "",
-        "play": ""
+        "slide": "snímek",
+        "show": "Zobrazit obrázek {{index}}",
+        "roleDescription": "kolotoč",
+        "pause": "Pozastavit prezentaci",
+        "position": "{{index}} z {{total}}",
+        "play": "Přehrát prezentaci",
+        "next": "Další stránka",
+        "previous": "Předchozí stránka"
     }
 }
