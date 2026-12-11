@@ -32,6 +32,7 @@ import {
   normalizeTitle,
   countGames
 } from 'frontend/helpers/library'
+import { compareGameTitles } from 'frontend/helpers/gameSort'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
 import {
@@ -49,12 +50,6 @@ import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 const storage = window.localStorage
-
-// Cached games can lack a title
-function sortTitle(game: GameInfo): string {
-  const title = game.overrides?.title || game.title || game.app_name || ''
-  return title.toUpperCase().replace('THE ', '')
-}
 
 type SearchableGame = {
   original: GameInfo
@@ -425,11 +420,7 @@ export default React.memo(function Library(): JSX.Element {
         if (favouriteAppNames.includes(game.app_name)) tempArray.push(game)
       })
     }
-    return tempArray.sort((a, b) => {
-      const gameA = sortTitle(a)
-      const gameB = sortTitle(b)
-      return gameA.localeCompare(gameB)
-    })
+    return tempArray.sort(compareGameTitles)
   }, [
     showFavourites,
     showFavouritesLibrary,
@@ -706,13 +697,9 @@ export default React.memo(function Library(): JSX.Element {
     }
 
     // sort
-    library = library.sort((a, b) => {
-      const gameA = sortTitle(a)
-      const gameB = sortTitle(b)
-      return sortDescending
-        ? -gameA.localeCompare(gameB)
-        : gameA.localeCompare(gameB)
-    })
+    library = library.sort((a, b) =>
+      sortDescending ? compareGameTitles(b, a) : compareGameTitles(a, b)
+    )
     const installed = library.filter((game) => game?.is_installed)
     const notInstalled = library.filter(
       (game) => !game?.is_installed && !installing.includes(game?.app_name)
