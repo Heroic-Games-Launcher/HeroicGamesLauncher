@@ -55,8 +55,10 @@ export interface ContextType {
   refreshingInTheBackground: boolean
   hiddenGames: {
     list: HiddenGame[]
+    // Unhidden games hidden by default
+    shown: HiddenGame[]
     add: (appNameToHide: string, appTitle: string) => void
-    remove: (appNameToUnhide: string) => void
+    remove: (appNameToUnhide: string, appTitle?: string) => void
   }
   favouriteGames: {
     list: HiddenGame[]

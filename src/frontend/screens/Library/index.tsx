@@ -31,6 +31,7 @@ import {
   normalizeTitle,
   countGames
 } from 'frontend/helpers/library'
+import { isGameHidden } from 'frontend/helpers/hiddenGames'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
 import {
@@ -627,13 +628,9 @@ export default React.memo(function Library(): JSX.Element {
     }
 
     // hide hidden
-    const hiddenGamesAppNames = hiddenGames.list.map(
-      (hidden: HiddenGame) => hidden?.appName
-    )
-
     if (!showHidden) {
       library = library.filter(
-        (game) => !hiddenGamesAppNames.includes(game?.app_name)
+        (game) => !!game && !isGameHidden(game, hiddenGames)
       )
     }
 

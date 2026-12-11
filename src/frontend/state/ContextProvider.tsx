@@ -69,6 +69,7 @@ const initialContext: ContextType = {
   setLanguage: () => null,
   hiddenGames: {
     list: [],
+    shown: [],
     add: () => null,
     remove: () => null
   },

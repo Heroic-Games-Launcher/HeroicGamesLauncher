@@ -281,6 +281,8 @@ export interface GameInfo {
   itchio_classification?: ItchioGameClassification
   // Steam game pulled from the store
   storeStatus?: 'removed' | 'delisted'
+  // Steam licence, not in GetOwnedGames
+  licenseOnly?: boolean
   browserUrl?: string
   description?: string
   //used for store release versions. if remote !== local, then update
