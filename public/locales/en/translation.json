@@ -1650,6 +1650,7 @@
             "openingFailed": "Windows Steam did not open. Check the log and try again.",
             "prefix": "Prefix: {{path}}",
             "ready": "Windows Steam is ready.",
+            "runnerMissing": "Choose a Wine version for Windows Steam.",
             "runnerSaved": "Wine version saved.",
             "running": "Windows Steam is open. Sign in in that window.",
             "signIn": "Sign in to Windows Steam",

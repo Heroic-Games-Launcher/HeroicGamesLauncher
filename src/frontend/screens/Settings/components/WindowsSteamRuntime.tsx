@@ -170,20 +170,25 @@ export default function WindowsSteamRuntime() {
                   'setting.windowsSteamRuntime.notInstalled',
                   'Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.'
                 )
-              : !status.loggedIn && !status.savedLogin
-                ? status.running
-                  ? t(
-                      'setting.windowsSteamRuntime.running',
-                      'Windows Steam is open. Sign in in that window.'
-                    )
+              : !status.runnerConfigured
+                ? t(
+                    'setting.windowsSteamRuntime.runnerMissing',
+                    'Choose a Wine version for Windows Steam.'
+                  )
+                : !status.loggedIn && !status.savedLogin
+                  ? status.running
+                    ? t(
+                        'setting.windowsSteamRuntime.running',
+                        'Windows Steam is open. Sign in in that window.'
+                      )
+                    : t(
+                        'setting.windowsSteamRuntime.notSignedIn',
+                        'Windows Steam is installed but not signed in.'
+                      )
                   : t(
-                      'setting.windowsSteamRuntime.notSignedIn',
-                      'Windows Steam is installed but not signed in.'
-                    )
-                : t(
-                    'setting.windowsSteamRuntime.ready',
-                    'Windows Steam is ready.'
-                  )}
+                      'setting.windowsSteamRuntime.ready',
+                      'Windows Steam is ready.'
+                    )}
       </p>
       {status?.supported && (
         <>

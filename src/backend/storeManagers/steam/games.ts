@@ -114,6 +114,7 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 import { detectSteamDrm } from './drm'
+import { ensureSteamWineRunner } from './steam_wine_runner'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -185,8 +186,20 @@ export default class SteamGame implements Game {
    * (required by Steam DRM) or directly through Heroic's Wine setup.
    */
   private async macWindowsLaunchTargets(): Promise<AureliaLaunchTarget[]> {
-    const runtime = await getSteamRuntimeStatus()
-    const runtimeReady = runtime.installed
+    let runtime = await getSteamRuntimeStatus()
+    if (runtime.installed && !runtime.runnerConfigured) {
+      await ensureSteamWineRunner(false).catch((error) => {
+        logWarning(
+          [
+            'Could not configure the Windows Steam Wine runner',
+            describeError(error)
+          ],
+          LogPrefix.Steam
+        )
+      })
+      runtime = await getSteamRuntimeStatus()
+    }
+    const runtimeReady = runtime.installed && runtime.runnerConfigured
     const loggedIn = runtimeReady && (runtime.loggedIn || runtime.savedLogin)
     return [
       {
@@ -2172,7 +2185,7 @@ export default class SteamGame implements Game {
     if (this.isMacWindowsBuild()) {
       const gameSettings = await this.getSettings()
       const stopWine = macSteamRuntimeLaunches.has(this.id)
-        ? runAurelia(['stop', this.id])
+        ? runAurelia(['steam-wine', 'stop'])
         : gameSettings.wineVersion.type === 'crossover'
           ? runWineCommand({
               gameSettings,
