@@ -69,13 +69,17 @@ import React, {
   useState
 } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { AvailablePlatforms } from '../index'
 import { configStore } from 'frontend/helpers/electronStores'
 import DLCDownloadListing from './DLCDownloadListing'
 import BuildSelector from './BuildSelector'
 import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
-import { SteamInstallLibrary } from 'common/types/steam'
+import {
+  SteamInstallLibrary,
+  SteamWindowsRuntimeStatus
+} from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
 import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
@@ -109,6 +113,7 @@ type DiskSpaceInfo = {
 }
 
 const storage: Storage = window.localStorage
+const HUMBLE_WIN_WARNING_KEY = 'humble-windows-install-warning-hidden'
 
 function getUniqueKey(sdl: SelectiveDownload) {
   if (sdl.tags) {
@@ -146,9 +151,12 @@ export default function DownloadDialog({
   ) as InstallProgress
   const { libraryStatus, platform, showDialogModal } =
     useContext(ContextProvider)
+  const navigate = useNavigate()
 
   const isWin = platform === 'win32'
+  const isMac = platform === 'darwin'
   const isSteam = runner === 'steam'
+  const needsWindowsSteam = isSteam && isMac && platformToInstall === 'Windows'
 
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>(
     null
@@ -178,6 +186,12 @@ export default function DownloadDialog({
   const [steamLibraries, setSteamLibraries] = useState<
     SteamInstallLibrary[] | null
   >(null)
+  const [steamRuntime, setSteamRuntime] =
+    useState<SteamWindowsRuntimeStatus | null>(null)
+  const [steamRuntimeBusy, setSteamRuntimeBusy] = useState(false)
+  const [steamRuntimeMessage, setSteamRuntimeMessage] = useState('')
+  const [steamRuntimeError, setSteamRuntimeError] = useState('')
+  const [steamSigningIn, setSteamSigningIn] = useState(false)
 
   const [dlcsToInstall, setDlcsToInstall] = useState<string[]>([])
   const [sdls, setSdls] = useState<SelectiveDownload[]>([])
@@ -302,8 +316,69 @@ export default function DownloadDialog({
     }
   }
 
-  async function handleInstall(path?: string, ignoreAnticheat = false) {
+  function confirmHumbleWindowsInstall(
+    path: string | undefined,
+    ignoreAnticheat: boolean
+  ) {
+    showDialogModal({
+      title: t(
+        'install.humble-windows-warning.title',
+        'About to install a Humble Bundle game'
+      ),
+      message: (
+        <div>
+          <p>
+            {t(
+              'install.humble-windows-warning.intro',
+              'Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.'
+            )}
+          </p>
+          <p>
+            {t(
+              'install.humble-windows-warning.pick_folder',
+              'If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:'
+            )}
+          </p>
+          <code>{path || installFolder}</code>
+        </div>
+      ),
+      type: 'MESSAGE',
+      buttons: [
+        {
+          text: t('install.humble-windows-warning.continue', 'Continue'),
+          onClick: () => handleInstall(path, ignoreAnticheat, true)
+        },
+        {
+          text: t(
+            'install.humble-windows-warning.continue-no-again',
+            "Continue and don't show again"
+          ),
+          onClick: () => {
+            storage.setItem(HUMBLE_WIN_WARNING_KEY, 'true')
+            handleInstall(path, ignoreAnticheat, true)
+          }
+        },
+        { text: t('button.cancel', 'Cancel') }
+      ]
+    })
+  }
+
+  async function handleInstall(
+    path?: string,
+    ignoreAnticheat = false,
+    skipHumbleWindowsWarning = false
+  ) {
     if (!wineSelectionValid) return
+
+    if (
+      !skipHumbleWindowsWarning &&
+      runner === 'humble-bundle' &&
+      isWin &&
+      storage.getItem(HUMBLE_WIN_WARNING_KEY) !== 'true'
+    ) {
+      confirmHumbleWindowsInstall(path, ignoreAnticheat)
+      return
+    }
 
     if (
       isZoom &&
@@ -573,35 +648,224 @@ export default function DownloadDialog({
     zoomRetryKey
   ])
 
+  const loadSteamLibraries = useCallback(async () => {
+    setSteamLibraries(null)
+    try {
+      const libraries =
+        await window.api.getSteamInstallLibraries(platformToInstall)
+      setSteamLibraries(libraries)
+      if (!libraries.length) return
+      const configuredPath =
+        gameInstallInfo &&
+        'game' in gameInstallInfo &&
+        'path' in gameInstallInfo.game
+          ? gameInstallInfo.game.path
+          : ''
+      const preselected =
+        libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
+        libraries.find((lib) => lib.source === 'windows')?.path ??
+        libraries[0].path
+      setInstallPath(preselected)
+    } catch (error) {
+      window.api.logError(`Could not load Steam libraries: ${error}`)
+      setSteamLibraries([])
+    }
+  }, [gameInstallInfo, platformToInstall])
+
   useEffect(() => {
     if (!isSteam) return
+    void loadSteamLibraries()
+  }, [isSteam, loadSteamLibraries])
+
+  useEffect(() => {
+    if (!needsWindowsSteam) {
+      setSteamRuntime(null)
+      return
+    }
     let cancelled = false
     void window.api
-      .getSteamInstallLibraries()
-      .then((libraries) => {
-        if (cancelled) return
-        setSteamLibraries(libraries)
-        if (!libraries.length) return
-        const configuredPath =
-          gameInstallInfo &&
-          'game' in gameInstallInfo &&
-          'path' in gameInstallInfo.game
-            ? gameInstallInfo.game.path
-            : ''
-        const preselected =
-          libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
-          libraries[0].path
-        setInstallPath(preselected)
+      .getSteamRuntimeStatus()
+      .then((status) => {
+        if (!cancelled) setSteamRuntime(status)
       })
-      .catch((error) => {
-        if (cancelled) return
-        window.api.logError(`Could not load Steam libraries: ${error}`)
-        setSteamLibraries([])
+      .catch(() => {
+        if (!cancelled) setSteamRuntime(null)
       })
     return () => {
       cancelled = true
     }
-  }, [isSteam, gameInstallInfo])
+  }, [needsWindowsSteam, steamLibraries])
+
+  useEffect(() => {
+    if (!needsWindowsSteam || !steamSigningIn) return
+    const timer = setInterval(() => {
+      void window.api
+        .getSteamRuntimeStatus()
+        .then((status) => {
+          setSteamRuntime(status)
+          if (status.loggedIn || status.savedLogin) {
+            setSteamSigningIn(false)
+            setSteamRuntimeMessage(
+              t(
+                'install.steam.windows-signed-in',
+                'Windows Steam is signed in.'
+              )
+            )
+            void loadSteamLibraries()
+          }
+        })
+        .catch(() => undefined)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [needsWindowsSteam, steamSigningIn, loadSteamLibraries, t])
+
+  const runSteamRuntimeAction = async (
+    action: () => Promise<{ status: 'done' | 'error'; error?: string }>,
+    doneMessage: string
+  ): Promise<boolean> => {
+    setSteamRuntimeBusy(true)
+    setSteamRuntimeMessage('')
+    setSteamRuntimeError('')
+    try {
+      const result = await action()
+      if (result.status === 'error') {
+        setSteamRuntimeError(result.error ?? '')
+        return false
+      }
+      setSteamRuntimeMessage(doneMessage)
+      setSteamRuntime(await window.api.getSteamRuntimeStatus())
+      await loadSteamLibraries()
+      return true
+    } catch (error) {
+      setSteamRuntimeError(String(error))
+      return false
+    } finally {
+      setSteamRuntimeBusy(false)
+    }
+  }
+
+  const installWindowsSteam = () =>
+    runSteamRuntimeAction(
+      () => window.api.installSteamWineRuntime(),
+      t(
+        'install.steam.windows-installed',
+        'Windows Steam installed. Sign in to it before installing.'
+      )
+    )
+
+  const signInWindowsSteam = async () => {
+    setSteamSigningIn(true)
+    const started = await runSteamRuntimeAction(
+      () => window.api.loginSteamWineRuntime(),
+      t(
+        'install.steam.windows-sign-in-opened',
+        'Sign in in the Windows Steam window.'
+      )
+    )
+    if (!started) setSteamSigningIn(false)
+  }
+
+  const openSteamSettings = () => {
+    backdropClick()
+    navigate('/settings/runners')
+  }
+
+  const steamEmptyMessage =
+    steamRuntimeError ||
+    steamRuntimeMessage ||
+    (needsWindowsSteam
+      ? !steamRuntime
+        ? t('install.steam.checking-windows-steam', 'Checking Windows Steam…')
+        : !steamRuntime.supported
+          ? t(
+              'install.steam.windows-unsupported',
+              'This Aurelia version cannot run Windows Steam.'
+            )
+          : !steamRuntime.installed
+            ? t(
+                'install.steam.windows-not-installed',
+                'Windows Steam is not installed. Install it to play Steam games on macOS.'
+              )
+            : !steamRuntime.loggedIn && !steamRuntime.savedLogin
+              ? t(
+                  'install.steam.windows-not-signed-in',
+                  'Sign in to Windows Steam to find its library folders.'
+                )
+              : t(
+                  'install.steam-no-libraries',
+                  'No Steam library folders found — add a drive in Steam first.'
+                )
+      : t(
+          'install.steam-no-libraries',
+          'No Steam library folders found — add a drive in Steam first.'
+        ))
+
+  const steamEmptyActions = (
+    <>
+      {needsWindowsSteam &&
+        steamRuntime?.supported &&
+        !steamRuntime.installed && (
+          <Button
+            variant="secondary"
+            disabled={steamRuntimeBusy}
+            onClick={installWindowsSteam}
+          >
+            {t('install.steam.install-windows-steam', 'Install Windows Steam')}
+          </Button>
+        )}
+      {needsWindowsSteam &&
+        steamRuntime?.installed &&
+        !steamRuntime.loggedIn &&
+        !steamRuntime.savedLogin &&
+        !steamRuntime.running && (
+          <Button
+            variant="secondary"
+            disabled={steamRuntimeBusy}
+            onClick={signInWindowsSteam}
+          >
+            {t(
+              'install.steam.sign-in-windows-steam',
+              'Sign in to Windows Steam'
+            )}
+          </Button>
+        )}
+      {needsWindowsSteam &&
+        steamRuntime?.running &&
+        !steamRuntime.loggedIn &&
+        !steamRuntime.savedLogin && (
+          <span>
+            {t(
+              'install.steam.windows-steam-open',
+              'Windows Steam is open. Sign in in that window.'
+            )}
+          </span>
+        )}
+      {needsWindowsSteam &&
+        steamRuntime?.installed &&
+        (steamRuntime.loggedIn || steamRuntime.savedLogin) && (
+          <Button
+            variant="secondary"
+            disabled={steamRuntimeBusy}
+            onClick={signInWindowsSteam}
+          >
+            {t('install.steam.open-windows-steam', 'Open Windows Steam')}
+          </Button>
+        )}
+      <Button variant="secondary" onClick={openSteamSettings}>
+        {t('install.steam.open-settings', 'Open Steam settings')}
+      </Button>
+      {!needsWindowsSteam && (
+        <Button
+          variant="secondary"
+          onClick={() =>
+            window.api.openExternalUrl('https://store.steampowered.com/about/')
+          }
+        >
+          {t('install.steam.install-steam', 'Install Steam')}
+        </Button>
+      )}
+    </>
+  )
 
   useEffect(() => {
     const getGameSdl = async () => {
@@ -685,7 +949,9 @@ export default function DownloadDialog({
 
     if (
       gameInstallInfo?.manifest &&
-      'tag_download_size' in gameInstallInfo.manifest
+      'tag_download_size' in gameInstallInfo.manifest &&
+      gameInstallInfo.manifest.tag_download_size?.length &&
+      sdlList.length
     ) {
       let total = 0
       for (const tag of sdlList) {
@@ -694,7 +960,9 @@ export default function DownloadDialog({
             (tds) => tds.tag === tag
           )?.size ?? 0
       }
-      return size(total)
+      if (total) {
+        return size(total)
+      }
     }
 
     if (gameInstallInfo?.manifest?.download_size) {
@@ -752,7 +1020,11 @@ export default function DownloadDialog({
     }
 
     if (gameInstallInfo?.manifest) {
-      if ('tag_disk_size' in gameInstallInfo.manifest) {
+      if (
+        'tag_disk_size' in gameInstallInfo.manifest &&
+        gameInstallInfo.manifest.tag_disk_size?.length &&
+        sdlList.length
+      ) {
         let total = 0
         for (const tag of sdlList) {
           total +=
@@ -760,7 +1032,9 @@ export default function DownloadDialog({
               (tds) => tds.tag === tag
             )?.size ?? 0
         }
-        return size(total)
+        if (total) {
+          return size(total)
+        }
       }
 
       return size(gameInstallInfo.manifest.disk_size)
@@ -978,6 +1252,8 @@ export default function DownloadDialog({
             libraries={steamLibraries}
             selectedPath={installPath}
             onChange={setInstallPath}
+            emptyMessage={steamEmptyMessage}
+            emptyActions={steamEmptyActions}
           />
         )
       ) : (

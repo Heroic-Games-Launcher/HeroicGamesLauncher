@@ -317,7 +317,9 @@
             "queue-time": "Lisatud",
             "start-time": "Alustatud",
             "type": "Tüüp",
-            "status": "Olek"
+            "status": "Olek",
+            "move-down": "Liiguta alla",
+            "move-up": "Liiguta üles"
         },
         "title": "Allalaadimised",
         "ETA": "Eeldatav kellaaeg",
@@ -465,7 +467,9 @@
         "categories_selected_one": "{{count}} kategooria valitud",
         "filters_applied_one": "{{count}} filter rakendatud",
         "show_bundles_only": "Komplektidest",
-        "show_free_only": "Tasuta"
+        "show_free_only": "Tasuta",
+        "itchio_bundle_category": "Itch.io komplekt",
+        "itchio_software_category": "Itch.io tarkvara ja materjalid"
     },
     "help": {
         "amdfsr": "AMD FSR 1.0 täisekraani häkk töötab ainult GE-Proton/TKG-ga X11 aknaserveri all. See pole saadaval Valve Protoni või upstream Wine'i puhul ja ei tööta Wine-Waylandiga.",
@@ -541,7 +545,7 @@
             "login": "Logi sisse erinevatesse poodidesse.",
             "settingsDefault": "Näitab kõiki Heroicu seadeid ja mängude vaikimisi sätteid."
         },
-        "disablePlaytimeSync": "Keelab mänguajalist sünkroonimist antud poe serveritega (hetkel toetab ainult GOG poodi)",
+        "disablePlaytimeSync": "Keelab mänguajalist sünkroonimist antud poe serveritega",
         "msync": "Msync üritab vähendada wineserveri töökulu CPU-nõudlikes mängudes. Selle lubamine võib parandada jõudlust toetatud Linuxi kernelite puhul.",
         "button": {
             "close": "Sulge abi",
@@ -2285,6 +2289,11 @@
         "roleDescription": "karussell",
         "pause": "Pane slaidiesitlus pausile",
         "position": "{{index}}/{{total}}",
-        "play": "Mängi slaidiesitlust"
+        "play": "Mängi slaidiesitlust",
+        "next": "Järgmine lehekülg",
+        "previous": "Eelmine lehekülg",
+        "close": "Sulge täisekraanvaade",
+        "expand": "Näita pilti täisekraanis",
+        "loading": "Laen pilti"
     }
 }

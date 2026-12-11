@@ -2275,6 +2275,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Следующая страница",
+        "previous": "Предыдущая страница"
     }
 }

@@ -538,7 +538,8 @@
         "unavailable": "Niedostępna",
         "delisted": "Wycofana",
         "moving-preparing": "Przygotowywanie",
-        "moving-short": "Przenoszenie"
+        "moving-short": "Przenoszenie",
+        "paused": "Wstrzymano"
     },
     "submenu": {
         "addShortcut": "Dodaj skrót",

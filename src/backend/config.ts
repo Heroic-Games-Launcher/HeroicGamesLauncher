@@ -400,6 +400,7 @@ class GlobalConfigV0 extends GlobalConfig {
       hideChangelogsOnStartup: false,
       disableDiscounts: false,
       enableGOGAffiliate: false,
+      enableHumbleAffiliate: false,
       language: 'en',
       maxWorkers: 0,
       downloadUnits: 'mib',

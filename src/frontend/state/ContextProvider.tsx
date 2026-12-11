@@ -48,6 +48,11 @@ const initialContext: ContextType = {
     users: [],
     logoutUser: () => null
   },
+  humbleBundle: {
+    library: [],
+    login: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve()
+  },
   installingEpicGame: false,
   sideloadedLibrary: [],
   error: false,
@@ -114,6 +119,8 @@ const initialContext: ContextType = {
   setDisableDiscounts: () => null,
   disableGOGAffiliate: true,
   setDisableGOGAffiliate: () => null,
+  disableHumbleAffiliate: true,
+  setDisableHumbleAffiliate: () => null,
   lastChangelogShown: null,
   setLastChangelogShown: () => null,
   help: {

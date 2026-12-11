@@ -2274,6 +2274,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "次のページ",
+        "previous": "前のページ"
     }
 }

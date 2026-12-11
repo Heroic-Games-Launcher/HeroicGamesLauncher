@@ -48,6 +48,7 @@ import {
   getRunnerLogWriter
 } from 'backend/logger'
 import { GOGUser } from './user'
+import { toIntlLocale } from 'common/utils'
 import { parseGogdlOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import {
@@ -179,8 +180,9 @@ export default class GOGGame implements Game {
   }
 
   async getAchievements(lang = 'en-US'): Promise<GOGAchievement[]> {
+    const locale = toIntlLocale(lang)
     const cached = achievementStore.get(this.id)
-    if (cached) return cached
+    if (cached?.locale === locale) return cached.achievements
 
     if (!GOGUser.isLoggedIn()) return []
     const credentials = await GOGUser.getCredentials()
@@ -191,7 +193,7 @@ export default class GOGGame implements Game {
       .get(url, {
         headers: {
           Authorization: `Bearer ${credentials.access_token}`,
-          'X-Gog-Lc': lang
+          'X-Gog-Lc': locale
         }
       })
       .catch(() => {
@@ -203,7 +205,7 @@ export default class GOGGame implements Game {
     }
 
     const achievements: GOGAchievement[] = response.data.items
-    achievementStore.set(this.id, achievements)
+    achievementStore.set(this.id, { locale, achievements })
 
     return achievements
   }
