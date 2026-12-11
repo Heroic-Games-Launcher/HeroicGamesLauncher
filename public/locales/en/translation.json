@@ -1030,13 +1030,22 @@
     "library": {
         "alphabetFilter": "Filter by first letter",
         "backToTop": "Back to top",
+        "downloadAllExtraInfo": "Download All Extra Info",
+        "downloadAllExtraInfoConfirm": "This will download extra information for all games in your library. This might take a while depending on your internet connection and library size. Do you want to continue?",
+        "downloadingExtraInfo": "Downloading Extra Info",
+        "downloadingExtraInfoFor": "Downloading Extra Info for {{game}}",
+        "downloadingExtraInfoProgress": "{{completed}} / {{total}} games",
         "gamesCount_one": "{{count}} game",
         "gamesCount_other": "{{count}} games",
         "hideAlphabetFilter": "Hide alphabet filter",
         "showAlphabetFilter": "Show alphabet filter",
         "sortAscending": "Sort ascending",
+        "sortByReleaseDate": "Sort by release date",
         "sortByStatus": "Sort by status",
+        "sortByTitle": "Sort by title",
         "sortDescending": "Sort descending",
+        "sortNewestFirst": "Newest first",
+        "sortOldestFirst": "Oldest first",
         "toggleLayout": {
             "grid": "Toggle to a grid layout",
             "list": "Toggle to a list layout"

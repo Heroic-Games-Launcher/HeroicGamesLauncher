@@ -1,14 +1,16 @@
 import {
+  ArrowDown01,
+  ArrowDown10,
   ArrowDownAZ,
   ArrowDownZA,
+  CalendarDays,
+  FilterX,
   HardDrive,
   LayoutGrid,
   List,
   ListFilter,
-  FilterX,
   RefreshCw
 } from 'lucide-react'
-
 import React, { useContext, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -59,8 +61,19 @@ export default React.memo(function ActionIcons({
     sortInstalled,
     setSortInstalled,
     showAlphabetFilter,
-    onToggleAlphabetFilter
+    onToggleAlphabetFilter,
+    sortBy,
+    setSortBy
   } = useContext(LibraryContext)
+
+  const sortDirectionLabel =
+    sortBy === 'title'
+      ? sortDescending
+        ? t('library.sortDescending', 'Sort descending')
+        : t('library.sortAscending', 'Sort ascending')
+      : sortDescending
+        ? t('library.sortNewestFirst', 'Newest first')
+        : t('library.sortOldestFirst', 'Oldest first')
 
   return (
     <div className="ActionIcons" data-tour={dataTour}>
@@ -103,25 +116,26 @@ export default React.memo(function ActionIcons({
             </button>
           </Tooltip>
         )}
-        <Tooltip
-          content={
-            sortDescending
-              ? t('library.sortDescending', 'Sort descending')
-              : t('library.sortAscending', 'Sort ascending')
-          }
-          asChild
-        >
+        <Tooltip content={sortDirectionLabel} asChild>
           <button
-            aria-label={
-              sortDescending
-                ? t('library.sortDescending', 'Sort descending')
-                : t('library.sortAscending', 'Sort ascending')
-            }
+            aria-label={sortDirectionLabel}
             className="FormControl__button"
             data-tour="library-sort-az"
             onClick={() => setSortDescending(!sortDescending)}
           >
-            {sortDescending ? (
+            {sortBy === 'releaseDate' ? (
+              sortDescending ? (
+                <Icon
+                  glyph={ArrowDown10}
+                  className="FormControl__segmentedLucideIcon"
+                />
+              ) : (
+                <Icon
+                  glyph={ArrowDown01}
+                  className="FormControl__segmentedLucideIcon"
+                />
+              )
+            ) : sortDescending ? (
               <Icon
                 glyph={ArrowDownZA}
                 className="FormControl__segmentedLucideIcon"
@@ -132,6 +146,32 @@ export default React.memo(function ActionIcons({
                 className="FormControl__segmentedLucideIcon"
               />
             )}
+          </button>
+        </Tooltip>
+        <Tooltip
+          content={
+            sortBy === 'title'
+              ? t('library.sortByReleaseDate', 'Sort by release date')
+              : t('library.sortByTitle', 'Sort by title')
+          }
+          asChild
+        >
+          <button
+            aria-label={
+              sortBy === 'title'
+                ? t('library.sortByReleaseDate', 'Sort by release date')
+                : t('library.sortByTitle', 'Sort by title')
+            }
+            className="FormControl__button"
+            data-tour="library-sort-by"
+            onClick={() =>
+              setSortBy(sortBy === 'title' ? 'releaseDate' : 'title')
+            }
+          >
+            <Icon
+              glyph={sortBy === 'title' ? CalendarDays : ArrowDownAZ}
+              className="FormControl__segmentedLucideIcon"
+            />
           </button>
         </Tooltip>
         <Tooltip content={t('library.sortByStatus', 'Sort by status')} asChild>

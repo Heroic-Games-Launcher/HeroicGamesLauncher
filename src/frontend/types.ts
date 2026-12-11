@@ -294,6 +294,7 @@ export interface LibraryContextType {
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
+  handleDownloadAllExtraInfo: () => void
   showSteamOwnedOnly: boolean
   setShowSteamOwnedOnly: (value: boolean) => void
   setShowCategories: (value: boolean) => void
@@ -302,6 +303,8 @@ export interface LibraryContextType {
   alphabetFilterLetter: string | null
   setAlphabetFilterLetter: (letter: string | null) => void
   gamesForAlphabetFilter: GameInfo[]
+  sortBy: 'title' | 'releaseDate'
+  setSortBy: (value: 'title' | 'releaseDate') => void
 }
 
 export interface GameContextType {
