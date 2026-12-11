@@ -1,5 +1,5 @@
 import { join } from 'path'
-import { userInfo } from 'os'
+import { tmpdir, userInfo } from 'os'
 import { spawn } from 'child_process'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
@@ -80,7 +80,21 @@ interface AureliaDaemonStamp {
   mtimeMs: number
 }
 
-const aureliaDaemonInfoPath = join(aureliaConfigDir, 'daemon.info')
+/** Aurelia's Windows marker: temp, pipe-named. */
+export function windowsDaemonInfoPath(
+  pipe: string,
+  env: NodeJS.ProcessEnv = process.env
+): string {
+  // Rust's temp_dir checks TMP first
+  const temp = env.TMP || env.TEMP || tmpdir()
+  return join(temp, `${pipe.replace(/[^A-Za-z0-9.-]/gu, '-')}.info`)
+}
+
+/** Elsewhere it sits beside the socket. */
+const aureliaDaemonInfoPath =
+  process.platform === 'win32'
+    ? windowsDaemonInfoPath(aureliaDaemonSocket)
+    : join(aureliaConfigDir, 'daemon.info')
 
 /** Heroic's record of the daemon's binary. */
 const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.heroic.json')
@@ -123,7 +137,10 @@ function isProcessAlive(pid: number): boolean {
 }
 
 /** Run an aurelia subcommand to completion. */
-function runAureliaDirect(args: string[]): Promise<void> {
+function runAureliaDirect(
+  args: string[],
+  extraEnv: NodeJS.ProcessEnv = {}
+): Promise<void> {
   const { dir, bin } = getAureliaBin()
   return new Promise((resolve) => {
     try {
@@ -133,7 +150,8 @@ function runAureliaDirect(args: string[]): Promise<void> {
         env: {
           ...process.env,
           AURELIA_CONFIG_DIR: aureliaConfigDir,
-          AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
+          AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+          ...extraEnv
         }
       })
       child.on('error', () => resolve())
@@ -237,7 +255,7 @@ async function startAureliaDaemon(): Promise<void> {
   }
 }
 
-/** Config commands only: skips the daemon. */
+/** Local commands only: skips the daemon. */
 async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
   const { dir, bin } = getAureliaBin()
   const res = await callRunner(
@@ -309,6 +327,13 @@ export function hasAureliaSession(): boolean {
   return existsSync(join(aureliaConfigDir, 'session.json'))
 }
 
+/** Daemon only once logged in. */
+function runAureliaIfSession<T>(commandParts: string[]): Promise<T> {
+  return hasAureliaSession()
+    ? runAurelia<T>(commandParts)
+    : runAureliaLocal<T>(commandParts)
+}
+
 /** Safely stop an unneeded daemon. */
 export async function stopAureliaDaemonOnExit(): Promise<void> {
   const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
@@ -321,9 +346,9 @@ export async function stopAureliaDaemonOnExit(): Promise<void> {
     `Stopping the Aurelia daemon (pid ${info.pid}) on exit`,
     LogPrefix.Steam
   )
-  // Drain continues after we leave.
+  // Pipe drain; continues after exit.
   await Promise.race([
-    runAureliaDirect(['daemon', 'stop', String(info.pid)]),
+    runAureliaDirect(['daemon', 'drain'], { AURELIA_NO_SPAWN: '1' }),
     new Promise<void>((resolve) => setTimeout(resolve, DAEMON_STOP_WAIT_MS))
   ])
 }
@@ -760,7 +785,7 @@ export async function setSteamDownloadLimit(kbit: number): Promise<number> {
 type SteamPlatformSwitchInstall = 'play' | 'switch'
 
 export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwitchInstall> {
-  const result = await runAurelia<{
+  const result = await runAureliaIfSession<{
     platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install'])
   return result.platform_switch_install
@@ -769,7 +794,7 @@ export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwit
 export async function setSteamPlatformSwitchInstall(
   mode: SteamPlatformSwitchInstall
 ): Promise<SteamPlatformSwitchInstall> {
-  const result = await runAurelia<{
+  const result = await runAureliaIfSession<{
     platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install', mode])
   logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
@@ -779,7 +804,7 @@ export async function setSteamPlatformSwitchInstall(
 /** The in-Wine Windows Steam runtime status. */
 export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus> {
   try {
-    const status = await runAurelia<AureliaSteamRuntimeStatus>([
+    const status = await runAureliaIfSession<AureliaSteamRuntimeStatus>([
       'steam-wine',
       'status'
     ])
