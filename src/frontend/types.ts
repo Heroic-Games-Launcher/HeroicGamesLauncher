@@ -176,6 +176,7 @@ export type DialogModalOptions = {
   type?: DialogType
   className?: string
   onClose?: () => void
+  stopInstallAppName?: string
 }
 
 export interface ExternalLinkDialogOptions {
@@ -288,8 +289,6 @@ export interface LibraryContextType {
   setShowSupportOfflineOnly: (value: boolean) => void
   showThirdPartyManagedOnly: boolean
   setShowThirdPartyManagedOnly: (value: boolean) => void
-  showBundlesOnly: boolean
-  setShowBundlesOnly: (value: boolean) => void
   showFreeOnly: boolean
   setShowFreeOnly: (value: boolean) => void
   showUpdatesOnly: boolean

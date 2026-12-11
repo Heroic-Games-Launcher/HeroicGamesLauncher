@@ -28,7 +28,7 @@
   /* fr columns with a 0 minimum so every row resolves to the same widths
      and the rows line up under the column labels */
   --dm-columns: minmax(0, 2.6fr) minmax(0, 0.9fr) minmax(0, 0.5fr)
-    minmax(0, 1.1fr) 72px;
+    minmax(0, 1.1fr) minmax(72px, auto);
 
   display: flex;
   flex-direction: column;

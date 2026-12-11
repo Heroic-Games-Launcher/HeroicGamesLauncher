@@ -1,16 +1,19 @@
 import { join } from 'path'
-import { userInfo } from 'os'
+import { tmpdir, userInfo } from 'os'
 import { spawn } from 'child_process'
-import { readFileSync, statSync, writeFileSync } from 'graceful-fs'
+import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
+import { isCLINoGui } from 'backend/constants/environment'
 import { getAureliaBin, formatTime, sendProgressUpdate } from 'backend/utils'
 import { appFolder } from 'backend/constants/paths'
+import { configStore } from './electronStores'
 import { logError, logInfo, logWarning, LogPrefix } from 'backend/logger'
 import type { CallRunnerOptions, ExecResult, Status } from 'common/types'
 import type {
   AureliaCapabilitiesResponse,
   AureliaCloudSyncConfigResponse,
   AureliaConfigShowResponse,
+  AureliaDaemonIdleTimeoutResponse,
   AureliaDownloadLimitResponse,
   AureliaFeaturesResponse,
   AureliaInfoResponse,
@@ -55,6 +58,12 @@ const aureliaDaemonSocket =
 let daemonReady: Promise<void> | undefined
 /** When the current daemon was spawned (ms). */
 let daemonSpawnedAt = 0
+/** Pid of the daemon we spawned. */
+let spawnedDaemonPid: number | undefined
+/** Heroic's daemon idle default (minutes). */
+const DEFAULT_AURELIA_IDLE_MINUTES = 15
+/** Max exit wait for stop. */
+const DAEMON_STOP_WAIT_MS = 2_000
 /** Grace period before a freshly spawned daemon is expected to be up. */
 const DAEMON_STARTUP_GRACE_MS = 15_000
 
@@ -62,6 +71,8 @@ const DAEMON_STARTUP_GRACE_MS = 15_000
 interface AureliaDaemonInfo {
   version: string
   pid: number
+  /** Process the daemon exits with. */
+  owner_pid?: number
 }
 
 /** Binary a daemon started from. */
@@ -71,7 +82,21 @@ interface AureliaDaemonStamp {
   mtimeMs: number
 }
 
-const aureliaDaemonInfoPath = join(aureliaConfigDir, 'daemon.info')
+/** Aurelia's Windows marker: temp, pipe-named. */
+export function windowsDaemonInfoPath(
+  pipe: string,
+  env: NodeJS.ProcessEnv = process.env
+): string {
+  // Rust's temp_dir checks TMP first
+  const temp = env.TMP || env.TEMP || tmpdir()
+  return join(temp, `${pipe.replace(/[^A-Za-z0-9.-]/gu, '-')}.info`)
+}
+
+/** Elsewhere it sits beside the socket. */
+const aureliaDaemonInfoPath =
+  process.platform === 'win32'
+    ? windowsDaemonInfoPath(aureliaDaemonSocket)
+    : join(aureliaConfigDir, 'daemon.info')
 
 /** Heroic's record of the daemon's binary. */
 const aureliaDaemonStampPath = join(aureliaConfigDir, 'daemon.heroic.json')
@@ -114,7 +139,10 @@ function isProcessAlive(pid: number): boolean {
 }
 
 /** Run an aurelia subcommand to completion. */
-function runAureliaDirect(args: string[]): Promise<void> {
+function runAureliaDirect(
+  args: string[],
+  extraEnv: NodeJS.ProcessEnv = {}
+): Promise<void> {
   const { dir, bin } = getAureliaBin()
   return new Promise((resolve) => {
     try {
@@ -124,7 +152,8 @@ function runAureliaDirect(args: string[]): Promise<void> {
         env: {
           ...process.env,
           AURELIA_CONFIG_DIR: aureliaConfigDir,
-          AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
+          AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+          ...extraEnv
         }
       })
       child.on('error', () => resolve())
@@ -187,10 +216,14 @@ async function startAureliaDaemon(): Promise<void> {
 
   const stamp = currentDaemonStamp()
   await stopStaleAureliaDaemon(stamp)
+  await seedAureliaIdleTimeout()
   const { dir, bin } = getAureliaBin()
   daemonSpawnedAt = Date.now()
   try {
-    const child = spawn(dir ? join(dir, bin) : bin, ['daemon'], {
+    const ownerArgs = (await exitsWithHeroic())
+      ? ['--owner-pid', String(process.pid)]
+      : []
+    const child = spawn(dir ? join(dir, bin) : bin, ['daemon', ...ownerArgs], {
       detached: true,
       stdio: 'ignore',
       windowsHide: true,
@@ -200,6 +233,7 @@ async function startAureliaDaemon(): Promise<void> {
         AURELIA_DAEMON_SOCKET: aureliaDaemonSocket
       }
     })
+    spawnedDaemonPid = child.pid
     child.on('error', (error) =>
       logError(
         ['Unable to start the Aurelia daemon', String(error)],
@@ -224,6 +258,140 @@ async function startAureliaDaemon(): Promise<void> {
       LogPrefix.Steam
     )
   }
+}
+
+/** Local commands only: skips the daemon. */
+async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
+  const { dir, bin } = getAureliaBin()
+  const res = await callRunner(
+    [...commandParts, '--json'],
+    { name: 'steam', logPrefix: LogPrefix.Steam, bin, dir },
+    {
+      fullOutput: true,
+      env: {
+        AURELIA_CONFIG_DIR: aureliaConfigDir,
+        AURELIA_DAEMON_SOCKET: aureliaDaemonSocket,
+        AURELIA_NO_DAEMON: '1'
+      }
+    }
+  )
+  return parseAureliaJson<T>(res)
+}
+
+/** Idle minutes, 0 off; undefined unsupported. */
+export async function getAureliaIdleTimeout(): Promise<number | undefined> {
+  try {
+    const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
+      'config',
+      'daemon-idle-timeout'
+    ])
+    return result.daemon_idle_timeout_mins ?? 0
+  } catch (error) {
+    logWarning(
+      ['Unable to read the Aurelia daemon idle timeout', error],
+      LogPrefix.Steam
+    )
+    return undefined
+  }
+}
+
+/** Zero keeps the daemon running. */
+export async function setAureliaIdleTimeout(minutes: number): Promise<number> {
+  const value = minutes > 0 ? String(Math.round(minutes)) : 'off'
+  const result = await runAureliaLocal<AureliaDaemonIdleTimeoutResponse>([
+    'config',
+    'daemon-idle-timeout',
+    value
+  ])
+  configStore.set('aureliaIdleTimeoutSeeded', true)
+  logInfo(['Aurelia daemon idle timeout set to', value], LogPrefix.Steam)
+  return result.daemon_idle_timeout_mins ?? 0
+}
+
+/** Write Heroic's default once. */
+async function seedAureliaIdleTimeout(): Promise<void> {
+  if (configStore.get('aureliaIdleTimeoutSeeded', false)) return
+  // Older Aurelia: retried next start
+  const current = await getAureliaIdleTimeout()
+  if (current === undefined) return
+  try {
+    if (current === 0) {
+      await setAureliaIdleTimeout(DEFAULT_AURELIA_IDLE_MINUTES)
+    }
+    configStore.set('aureliaIdleTimeoutSeeded', true)
+  } catch (error) {
+    logWarning(
+      ['Unable to set the Aurelia daemon idle timeout', error],
+      LogPrefix.Steam
+    )
+  }
+}
+
+/** Aurelia feature for `daemon --owner-pid`. */
+const OWNER_PID_FEATURE = 'daemon.owner_pid'
+
+/** Stored choice; on by default. */
+function exitWithHeroicSetting(): boolean {
+  return configStore.get('aureliaExitWithHeroic', true)
+}
+
+/** Setting on and Aurelia supports it. */
+async function exitsWithHeroic(): Promise<boolean> {
+  if (!exitWithHeroicSetting()) return false
+  return aureliaHasFeature(OWNER_PID_FEATURE)
+}
+
+/** Exit-with-Heroic; undefined when unsupported. */
+export async function getAureliaExitWithHeroic(): Promise<boolean | undefined> {
+  if (!(await aureliaHasFeature(OWNER_PID_FEATURE))) return undefined
+  return exitWithHeroicSetting()
+}
+
+/** Applies from the next daemon start. */
+export function setAureliaExitWithHeroic(enabled: boolean): boolean {
+  configStore.set('aureliaExitWithHeroic', enabled)
+  logInfo(
+    ['Aurelia daemon exits with Heroic:', String(enabled)],
+    LogPrefix.Steam
+  )
+  return enabled
+}
+
+/** Whether Aurelia holds a Steam session. */
+export function hasAureliaSession(): boolean {
+  return existsSync(join(aureliaConfigDir, 'session.json'))
+}
+
+/** Daemon only once logged in. */
+function runAureliaIfSession<T>(commandParts: string[]): Promise<T> {
+  return hasAureliaSession()
+    ? runAurelia<T>(commandParts)
+    : runAureliaLocal<T>(commandParts)
+}
+
+/** Safely stop an unneeded daemon. */
+export async function stopAureliaDaemonOnExit(): Promise<void> {
+  const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
+  if (!info?.pid || !isProcessAlive(info.pid)) return
+  // Linked daemon exits by itself
+  if (info.owner_pid === process.pid) return
+  const startedHere = info.pid === spawnedDaemonPid
+  const keep =
+    hasAureliaSession() &&
+    !(await exitsWithHeroic()) &&
+    // Steam waits on --no-gui's children
+    !(isCLINoGui && startedHere)
+  if (keep) return
+
+  logInfo(
+    `Stopping the Aurelia daemon (pid ${info.pid}) on exit`,
+    LogPrefix.Steam
+  )
+  // Pipe drain; continues after exit.
+  await Promise.race([
+    runAureliaDirect(['daemon', 'drain'], { AURELIA_NO_SPAWN: '1' }),
+    new Promise<void>((resolve) => setTimeout(resolve, DAEMON_STOP_WAIT_MS))
+  ])
 }
 
 /**
@@ -658,7 +826,7 @@ export async function setSteamDownloadLimit(kbit: number): Promise<number> {
 type SteamPlatformSwitchInstall = 'play' | 'switch'
 
 export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwitchInstall> {
-  const result = await runAurelia<{
+  const result = await runAureliaIfSession<{
     platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install'])
   return result.platform_switch_install
@@ -667,7 +835,7 @@ export async function getSteamPlatformSwitchInstall(): Promise<SteamPlatformSwit
 export async function setSteamPlatformSwitchInstall(
   mode: SteamPlatformSwitchInstall
 ): Promise<SteamPlatformSwitchInstall> {
-  const result = await runAurelia<{
+  const result = await runAureliaIfSession<{
     platform_switch_install: SteamPlatformSwitchInstall
   }>(['config', 'platform-switch-install', mode])
   logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
@@ -677,7 +845,7 @@ export async function setSteamPlatformSwitchInstall(
 /** The in-Wine Windows Steam runtime status. */
 export async function getSteamRuntimeStatus(): Promise<SteamWindowsRuntimeStatus> {
   try {
-    const status = await runAurelia<AureliaSteamRuntimeStatus>([
+    const status = await runAureliaIfSession<AureliaSteamRuntimeStatus>([
       'steam-wine',
       'status'
     ])
@@ -729,7 +897,8 @@ export async function aureliaHasFeature(feature: string): Promise<boolean> {
   const stamp = aureliaBinaryStamp()
   if (featureCache?.stamp !== stamp) {
     try {
-      const { features } = await runAurelia<AureliaFeaturesResponse>([
+      // Local: must not start the daemon
+      const { features } = await runAureliaLocal<AureliaFeaturesResponse>([
         'capabilities'
       ])
       featureCache = { stamp, features: features ?? [] }

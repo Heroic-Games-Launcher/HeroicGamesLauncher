@@ -10,6 +10,7 @@ import {
 } from './types/legendary'
 import { NileInstallInfo, NileInstallPlatform } from './types/nile'
 import {
+  ItchioGameClassification,
   ItchioGameSource,
   ItchioGameStatus,
   ItchioInstallInfo
@@ -286,6 +287,7 @@ export interface GameInfo {
   isFamilyShare?: boolean
   itchio_source?: ItchioGameSource
   itchio_status?: ItchioGameStatus
+  itchio_classification?: ItchioGameClassification
   // Steam game pulled from the store
   storeStatus?: 'removed' | 'delisted'
   browserUrl?: string

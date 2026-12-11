@@ -3,6 +3,10 @@ import { SteamUser } from './user'
 import { libraryManagerMap } from '..'
 import {
   getSteamDownloadLimit,
+  getAureliaIdleTimeout,
+  setAureliaIdleTimeout,
+  getAureliaExitWithHeroic,
+  setAureliaExitWithHeroic,
   getSteamPlatformSwitchInstall,
   getSteamRuntimeStatus,
   runAurelia,
@@ -42,6 +46,14 @@ addHandler('getSteamInstallLibraries', async () =>
 )
 
 addHandler('getSteamDownloadLimit', async () => getSteamDownloadLimit())
+addHandler('getAureliaIdleTimeout', async () => getAureliaIdleTimeout())
+addHandler('setAureliaIdleTimeout', async (_e, minutes) =>
+  setAureliaIdleTimeout(minutes)
+)
+addHandler('getAureliaExitWithHeroic', async () => getAureliaExitWithHeroic())
+addHandler('setAureliaExitWithHeroic', async (_e, enabled) =>
+  Promise.resolve(setAureliaExitWithHeroic(enabled))
+)
 
 addHandler('setSteamDownloadLimit', async (_e, kbit) =>
   setSteamDownloadLimit(kbit)

@@ -106,7 +106,10 @@ import {
   logWarning,
   createGameLogWriter
 } from './logger'
-import { gameInfoStore } from 'backend/storeManagers/legendary/electronStores'
+import {
+  epicPlaytimeSyncQueue,
+  gameInfoStore
+} from 'backend/storeManagers/legendary/electronStores'
 import { launchEventCallback, runWineCommand, validWine } from './launcher'
 import { initQueue } from './downloadmanager/downloadqueue'
 import {
@@ -440,8 +443,12 @@ if (!gotTheLock) {
 
     // Make sure lock is not present when starting up
     playtimeSyncQueue.delete('lock')
+    epicPlaytimeSyncQueue.delete('lock')
     if (!settings.disablePlaytimeSync) {
       runOnceWhenOnline(() => libraryManagerMap['gog'].syncQueuedPlaytime())
+      runOnceWhenOnline(() =>
+        libraryManagerMap['legendary'].syncQueuedEpicPlaytime()
+      )
     } else {
       logDebug('Skipping playtime sync queue upload - playtime sync disabled', {
         prefix: LogPrefix.Backend
@@ -1733,6 +1740,13 @@ addHandler(
     }
     if (runner === 'gog') {
       return libraryManagerMap[runner].getGame(appName).getGOGPlaytime()
+    }
+    if (runner === 'itchio') {
+      return libraryManagerMap['itchio'].getItchioPlaytime(appName)
+    }
+
+    if (runner === 'legendary') {
+      return libraryManagerMap[runner].getEpicPlaytime(appName)
     }
 
     return

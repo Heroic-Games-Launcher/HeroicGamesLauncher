@@ -63,5 +63,11 @@ export const runnersSearchEntries: SettingsSearchEntry[] = [
     sectionKey: 'settings.section.steam',
     titleKey: 'setting.show_valve_proton.label',
     platforms: ['linux']
+  },
+  {
+    id: 'setting-aurelia-idle-timeout',
+    tab: 'runners',
+    sectionKey: 'settings.section.steam',
+    titleKey: 'setting.aurelia-idle-timeout'
   }
 ]

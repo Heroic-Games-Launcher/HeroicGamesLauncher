@@ -20,7 +20,7 @@
                 "title": "Spiel ist bereits installiert"
             },
             "steam-source": "Aktuelle Position",
-            "steam-confirm": "",
+            "steam-confirm": "Verschieben",
             "steam-destination": "Ziel",
             "steam-close": "Schließe Steam sollte es laufen. Es startet nur wieder falls es lief.",
             "steam-no-destination": "Es gibt keinen anderen Steam Bibliotheksordner um dieses Spiel dorthin zu verschieben. Füge in Steam zuerst eine Laufwerk hinzu."
@@ -179,14 +179,14 @@
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
         "installation": "Installation abbrechen",
-        "logoAlt": "",
+        "logoAlt": "{{title}} Logo",
         "backgroundAlt": "{{title}} Bild",
-        "showMore": "",
+        "showMore": "Mehr anzeigen",
         "showLess": "",
         "openStorePage": "",
-        "screenshotAlt": "",
-        "screenshots": "",
-        "coverAlt": ""
+        "screenshotAlt": "{{title}} Screenshot {{index}}",
+        "screenshots": "Screenshots",
+        "coverAlt": "{{title}} Titelbild"
     },
     "gamecard": {
         "moving": "Wird verschoben",
@@ -231,7 +231,7 @@
             "notBought": "Nicht im Besitz",
             "disabled": "Deaktiviert — klicken zum aktivieren"
         },
-        "scoreNotAvailable": "Keine Spieleerweiterungen verfügbar"
+        "scoreNotAvailable": "Keine DLC's verfügbar"
     },
     "install": {
         "disk-space-left": "Verfügbarer Speicherplatz",
@@ -257,16 +257,16 @@
         "steam-path": "Installationspfad (Steam Bibliothek)",
         "linux-arm-native-warning": "Native Linux-Spiele sind für x86 64 gebaut und benötigen einen Emulator wie FEX um auf ARM laufen. Die Installation der Windows-Version wird empfohlen.",
         "tabs": {
-            "dlcs": "DLCs",
+            "dlcs": "Spieleerweiterung",
             "installation": "Installation abbrechen",
             "wine": "Wine",
             "components": "",
             "ariaLabel": ""
         },
         "components": {
-            "required": ""
+            "required": "Erforderlich"
         },
-        "steam-single-library": ""
+        "steam-single-library": "Dieses Spiel wird in deiner Steam-Bibliothek installiert"
     },
     "label": {
         "game": {
@@ -622,8 +622,8 @@
         },
         "status": {
             "unowned": "Nicht im Besitz",
-            "free": "",
-            "bundle": ""
+            "free": "Kostenlos",
+            "bundle": "Bündel"
         },
         "catalog": {
             "failed": {
@@ -631,7 +631,7 @@
             },
             "added": {
                 "title": "",
-                "message": ""
+                "message": "Dieses Spiel wurde zu deiner \"heroic\" Sammlung in itch.io hinzugefügt."
             }
         },
         "locked": {
@@ -687,8 +687,8 @@
             "confirm-title": "",
             "failed": ""
         },
-        "added": "",
-        "button-short": "",
+        "added": "Hinzugefügt",
+        "button-short": "Spiele suchen",
         "rescan": "",
         "adding": "",
         "add-selected": "",
@@ -697,8 +697,8 @@
         "subtitle": "",
         "launch-via": "",
         "launch-direct": "",
-        "button": "Installierte Spiele",
-        "cancel": "Absagen",
+        "button": "Nach installierten Spielen suchen",
+        "cancel": "Abbrechen",
         "title": "Installierte Spiele"
     }
 }

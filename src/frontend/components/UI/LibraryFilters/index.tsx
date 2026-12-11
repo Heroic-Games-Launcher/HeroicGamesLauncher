@@ -37,8 +37,6 @@ export default function LibraryFilters() {
     setPlatformsFilters,
     showSupportOfflineOnly,
     setShowSupportOfflineOnly,
-    showBundlesOnly,
-    setShowBundlesOnly,
     showFreeOnly,
     setShowFreeOnly,
     showThirdPartyManagedOnly,
@@ -168,18 +166,6 @@ export default function LibraryFilters() {
       set: setShowUpdatesOnly,
       defaultChecked: false,
       show: true
-    },
-    {
-      key: 'bundles',
-      label: t('header.show_bundles_only', 'From bundles'),
-      checked: showBundlesOnly,
-      set: setShowBundlesOnly,
-      defaultChecked: false,
-      // Hidden only when there is nothing to filter and it is not active, so
-      // the library can never stay filtered by an option that is not rendered.
-      show:
-        showBundlesOnly ||
-        itchio.library.some((game) => game.itchio_source === 'bundle')
     },
     {
       key: 'free',
