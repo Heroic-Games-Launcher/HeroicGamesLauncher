@@ -121,6 +121,7 @@ interface StateProps {
   refreshing: boolean
   refreshingInTheBackground: boolean
   hiddenGames: HiddenGame[]
+  shownGames: HiddenGame[]
   favouriteGames: FavouriteGame[]
   customCategories: Record<string, string[]>
   currentCustomCategories: string[]
@@ -314,6 +315,7 @@ class GlobalState extends PureComponent<Props> {
     refreshing: false,
     refreshingInTheBackground: true,
     hiddenGames: configStore.get('games.hidden', []),
+    shownGames: configStore.get('games.shown', []),
     currentCustomCategories: loadCurrentCategories(),
     sidebarCollapsed: JSON.parse(
       storage.getItem('sidebar_collapsed') || 'false'
@@ -468,6 +470,9 @@ class GlobalState extends PureComponent<Props> {
       ...this.state.hiddenGames,
       { appName: appNameToHide, title: appTitle }
     ]
+    this.setShownGames(
+      this.state.shownGames.filter(({ appName }) => appName !== appNameToHide)
+    )
 
     this.setState({
       hiddenGames: newHiddenGames
@@ -475,15 +480,29 @@ class GlobalState extends PureComponent<Props> {
     configStore.set('games.hidden', newHiddenGames)
   }
 
-  unhideGame = (appNameToUnhide: string) => {
+  // Title keeps a default-hidden game shown
+  unhideGame = (appNameToUnhide: string, appTitle?: string) => {
     const newHiddenGames = this.state.hiddenGames.filter(
       ({ appName }) => appName !== appNameToUnhide
     )
+    if (appTitle !== undefined) {
+      this.setShownGames([
+        ...this.state.shownGames.filter(
+          ({ appName }) => appName !== appNameToUnhide
+        ),
+        { appName: appNameToUnhide, title: appTitle }
+      ])
+    }
 
     this.setState({
       hiddenGames: newHiddenGames
     })
     configStore.set('games.hidden', newHiddenGames)
+  }
+
+  setShownGames = (shownGames: HiddenGame[]) => {
+    this.setState({ shownGames })
+    configStore.set('games.shown', shownGames)
   }
 
   addGameToFavourites = (appNameToAdd: string, appTitle: string) => {
@@ -1614,6 +1633,7 @@ class GlobalState extends PureComponent<Props> {
       favouriteGames,
       customCategories,
       hiddenGames,
+      shownGames,
       hideChangelogsOnStartup,
       lastChangelogShown,
       libraryStatus
@@ -1687,6 +1707,7 @@ class GlobalState extends PureComponent<Props> {
           refreshLibrary: this.refreshLibrary,
           hiddenGames: {
             list: hiddenGames,
+            shown: shownGames,
             add: this.hideGame,
             remove: this.unhideGame
           },

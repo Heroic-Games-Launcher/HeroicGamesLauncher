@@ -61,6 +61,8 @@ export interface AureliaLibraryGame {
   size_on_disk?: number | null
   // Store type, or "Removed"/"Delisted"
   type?: string | null
+  // PICS type, `list --license` only
+  pics_type?: string | null
 }
 
 interface AureliaDlcEntry {

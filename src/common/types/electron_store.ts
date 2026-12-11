@@ -39,6 +39,8 @@ export interface StoreStructure {
     games: {
       recent: RecentGame[]
       hidden: HiddenGame[]
+      // Unhidden games hidden by default
+      shown?: HiddenGame[]
       favourites: FavouriteGame[]
       customCategories: Record<string, string[]>
     }
