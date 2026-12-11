@@ -278,6 +278,24 @@ async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
   return parseAureliaJson<T>(res)
 }
 
+export type AureliaPresence = 'online' | 'offline'
+
+/** Configured Steam chat presence. */
+export async function getAureliaPresence(): Promise<AureliaPresence> {
+  const result = await runAureliaLocal<{ chat_presence: AureliaPresence }>([
+    'config',
+    'presence'
+  ])
+  return result.chat_presence
+}
+
+/** Saves presence; daemon reads it lazily. */
+export async function setAureliaPresence(
+  presence: AureliaPresence
+): Promise<void> {
+  await runAureliaLocal(['config', 'presence', presence])
+}
+
 /** Idle minutes, 0 off; undefined unsupported. */
 export async function getAureliaIdleTimeout(): Promise<number | undefined> {
   try {

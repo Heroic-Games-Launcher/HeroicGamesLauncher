@@ -146,6 +146,8 @@ export default function GamesSettings({ initialTab }: Props = {}) {
       !isMacWindowsSteam)
   const isBrowserGame = gameInfo?.install.platform === 'Browser'
   const isSideloaded = gameInfo?.runner === 'sideload'
+  // Aurelia's Proton handles these itself
+  const isAureliaProton = isLinux && gameInfo?.runner === 'steam'
   // Steam uses Modify installation instead
   const showPreferredLanguage = !isSideloaded && gameInfo?.runner !== 'steam'
 
@@ -272,11 +274,11 @@ export default function GamesSettings({ initialTab }: Props = {}) {
               glyph={MonitorCog}
               title={t('settings.section.graphics', 'Graphics & translation')}
             >
-              <AutoDXVK />
+              {!isAureliaProton && <AutoDXVK />}
               {isLinux && (
                 <>
-                  {!window.isSteamDeck && <AutoDXVKNVAPI />}
-                  <AutoVKD3D />
+                  {!window.isSteamDeck && !isAureliaProton && <AutoDXVKNVAPI />}
+                  {!isAureliaProton && <AutoVKD3D />}
                   <ProtonNvapi />
                   <ProtonUpscaling />
                 </>
@@ -419,19 +421,23 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             <EnableFSR />
             <EnableDXVKFpsLimit />
           </SettingsCard>
-          <SettingsCard
-            glyph={ShieldAlert}
-            title={t('settings.section.anticheat', 'Anti-cheat runtimes')}
-          >
-            <EacRuntime />
-            <BattlEyeRuntime />
-          </SettingsCard>
-          <SettingsCard
-            glyph={FlaskConical}
-            title={t('settings.section.umu', 'UMU (Proton)')}
-          >
-            <DisableUMU />
-          </SettingsCard>
+          {!isAureliaProton && (
+            <>
+              <SettingsCard
+                glyph={ShieldAlert}
+                title={t('settings.section.anticheat', 'Anti-cheat runtimes')}
+              >
+                <EacRuntime />
+                <BattlEyeRuntime />
+              </SettingsCard>
+              <SettingsCard
+                glyph={FlaskConical}
+                title={t('settings.section.umu', 'UMU (Proton)')}
+              >
+                <DisableUMU />
+              </SettingsCard>
+            </>
+          )}
         </TabPanel>
       )}
 

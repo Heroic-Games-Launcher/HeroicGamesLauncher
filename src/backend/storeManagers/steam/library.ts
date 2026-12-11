@@ -60,6 +60,7 @@ import type {
   AureliaLaunchOptionsResponse,
   AureliaDryRunResponse
 } from './aurelia_types'
+import { recoverOfflinePresence } from './offline_presence'
 
 const library: Map<string, GameInfo> = new Map()
 
@@ -80,6 +81,8 @@ export default class SteamLibraryManager implements LibraryManager {
   async init(): Promise<void> {
     if (!isSteamSupported()) return
     await this.refresh()
+    // Heroic quit mid offline game
+    void recoverOfflinePresence()
     // Offline start keeps the cache
     if (!isOnline()) runOnceWhenOnline(async () => this.refresh())
   }

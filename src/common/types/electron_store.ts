@@ -105,6 +105,8 @@ export interface StoreStructure {
     steamLaunchTarget?: Record<string, string>
     // Last Cloud sync outcome per app id, so the library can show sync state
     cloudSync?: Record<string, SteamCloudSyncStatus>
+    // Offline mode hid presence
+    presenceRestore?: boolean
   }
   nileConfigStore: {
     userData?: NileUserData
