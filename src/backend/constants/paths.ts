@@ -9,19 +9,30 @@ let configFolder = app.getPath('appData')
 // If we're running tests, we want a config folder independent of the normal
 // user configuration
 if (process.env.CI === 'e2e') {
-  const temp_dir = dirSync({ unsafeCleanup: true })
-  console.log(
-    `CI is set to "e2e", storing Heroic config files in ${temp_dir.name}`
-  )
-  configFolder = temp_dir.name
-  mkdirSync(join(configFolder, 'heroic'))
+  const testHome = process.env.HEROIC_TEST_HOME
+  if (testHome) {
+    configFolder = testHome
+    mkdirSync(join(configFolder, 'heroic'), { recursive: true })
+    mkdirSync(join(configFolder, 'userData'), { recursive: true })
+    app.setPath('userData', join(configFolder, 'userData'))
+    console.log(
+      `CI is set to "e2e", storing Heroic config files in ${testHome}`
+    )
+  } else {
+    const temp_dir = dirSync({ unsafeCleanup: true })
+    console.log(
+      `CI is set to "e2e", storing Heroic config files in ${temp_dir.name}`
+    )
+    configFolder = temp_dir.name
+    mkdirSync(join(configFolder, 'heroic'))
 
-  // Isolate Electron's userData as well. It holds the renderer localStorage
-  // (language, session URLs, etc.) and the electron-store databases, so a
-  // developer's local setup would otherwise leak into the tests.
-  const userDataFolder = join(configFolder, 'userData')
-  mkdirSync(userDataFolder)
-  app.setPath('userData', userDataFolder)
+    // Isolate Electron's userData as well. It holds the renderer localStorage
+    // (language, session URLs, etc.) and the electron-store databases, so a
+    // developer's local setup would otherwise leak into the tests.
+    const userDataFolder = join(configFolder, 'userData')
+    mkdirSync(userDataFolder)
+    app.setPath('userData', userDataFolder)
+  }
 }
 
 export const flatpakHome = env.XDG_DATA_HOME?.replace('/data', '') || homedir()

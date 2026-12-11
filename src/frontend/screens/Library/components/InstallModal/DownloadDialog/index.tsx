@@ -113,6 +113,7 @@ type DiskSpaceInfo = {
 }
 
 const storage: Storage = window.localStorage
+const HUMBLE_WIN_WARNING_KEY = 'humble-windows-install-warning-hidden'
 
 function getUniqueKey(sdl: SelectiveDownload) {
   if (sdl.tags) {
@@ -315,8 +316,69 @@ export default function DownloadDialog({
     }
   }
 
-  async function handleInstall(path?: string, ignoreAnticheat = false) {
+  function confirmHumbleWindowsInstall(
+    path: string | undefined,
+    ignoreAnticheat: boolean
+  ) {
+    showDialogModal({
+      title: t(
+        'install.humble-windows-warning.title',
+        'About to install a Humble Bundle game'
+      ),
+      message: (
+        <div>
+          <p>
+            {t(
+              'install.humble-windows-warning.intro',
+              'Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.'
+            )}
+          </p>
+          <p>
+            {t(
+              'install.humble-windows-warning.pick_folder',
+              'If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:'
+            )}
+          </p>
+          <code>{path || installFolder}</code>
+        </div>
+      ),
+      type: 'MESSAGE',
+      buttons: [
+        {
+          text: t('install.humble-windows-warning.continue', 'Continue'),
+          onClick: () => handleInstall(path, ignoreAnticheat, true)
+        },
+        {
+          text: t(
+            'install.humble-windows-warning.continue-no-again',
+            "Continue and don't show again"
+          ),
+          onClick: () => {
+            storage.setItem(HUMBLE_WIN_WARNING_KEY, 'true')
+            handleInstall(path, ignoreAnticheat, true)
+          }
+        },
+        { text: t('button.cancel', 'Cancel') }
+      ]
+    })
+  }
+
+  async function handleInstall(
+    path?: string,
+    ignoreAnticheat = false,
+    skipHumbleWindowsWarning = false
+  ) {
     if (!wineSelectionValid) return
+
+    if (
+      !skipHumbleWindowsWarning &&
+      runner === 'humble-bundle' &&
+      isWin &&
+      storage.getItem(HUMBLE_WIN_WARNING_KEY) !== 'true'
+    ) {
+      confirmHumbleWindowsInstall(path, ignoreAnticheat)
+      return
+    }
 
     if (
       isZoom &&

@@ -152,6 +152,16 @@ const zoomInstalledGamesStore = new TypeCheckedStoreFrontend(
 const zoomConfigStore = new TypeCheckedStoreFrontend('zoomConfigStore', {
   cwd: 'zoom_store'
 })
+const humbleBundleLibraryStore = new CacheStore<GameInfo[], 'games'>(
+  'humble_bundle_library',
+  null
+)
+const humbleBundleConfigStore = new TypeCheckedStoreFrontend(
+  'humbleConfigStore',
+  {
+    cwd: 'humble_bundle_store'
+  }
+)
 
 const steamLibraryStore = new CacheStore<GameInfo[], 'games'>(
   'steam_library',
@@ -224,5 +234,7 @@ export {
   steamLibraryStore,
   steamInstalledGamesStore,
   steamConfigStore,
-  gameOverridesStore
+  gameOverridesStore,
+  humbleBundleLibraryStore,
+  humbleBundleConfigStore
 }

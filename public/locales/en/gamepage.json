@@ -262,6 +262,13 @@
         "disk-space-left": "Space Available",
         "flatpak-path-not-writtable": "Error: Sandbox access not granted to this path, data loss will occur.",
         "free": "free",
+        "humble-windows-warning": {
+            "continue": "Continue",
+            "continue-no-again": "Continue and don't show again",
+            "intro": "Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.",
+            "pick_folder": "If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:",
+            "title": "About to install a Humble Bundle game"
+        },
         "linux-arm-native-warning": "Native Linux games are built for x86_64 and need an emulator like FEX to run on ARM. Installing the Windows version is recommended.",
         "not-enough-disk-space": "Not enough disk space",
         "path": "Select Install Path",
@@ -362,6 +369,7 @@
         "amazon": "You are not logged in with an Amazon account in Heroic. Don't use the store page to login, click the following button instead:",
         "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+        "humble-bundle": "You are not logged in with an Humble bundle account in Heroic. Don't use the store page to login, click the following button instead:",
         "login": "Log in",
         "title": "You are NOT logged in",
         "zoom": "You are not logged in with a Zoom account in Heroic. Don't use the store page to login, click the following button instead:"

@@ -1154,6 +1154,9 @@ function setupWrapperEnvVars(wrapperEnv: WrapperEnv) {
       ret.HEROIC_APP_SOURCE = 'zoom'
       ret.STORE = 'zoomplatform'
       break
+    case 'humble-bundle':
+      ret.HEROIC_APP_SOURCE = 'humble-bundle'
+      break
   }
 
   return ret
@@ -1755,6 +1758,17 @@ function buildPowerShellCommand(
   commandParts: string[],
   fullRunnerPath: string
 ): string[] {
+  if (fullRunnerPath.toLowerCase().endsWith('.lnk')) {
+    const script =
+      `$process = Start-Process cmd.exe -ArgumentList '/c ""${fullRunnerPath}""' ` +
+      '-Wait -NoNewWindow -PassThru'
+    return [
+      '-NoProfile',
+      '-Command',
+      `${script}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
+    ]
+  }
+
   const argsAsString = commandParts
     .map((part) => part.replaceAll('\\', '\\\\'))
     .map((part) => `"\`"${part}\`""`)
