@@ -268,9 +268,14 @@
         "continue": "Continue"
     },
     "carousel": {
+        "close": "Close full screen view",
+        "expand": "View image full screen",
+        "loading": "Loading image",
+        "next": "Next image",
         "pause": "Pause slideshow",
         "play": "Play slideshow",
         "position": "{{index}} of {{total}}",
+        "previous": "Previous image",
         "roleDescription": "carousel",
         "show": "Show image {{index}}",
         "slide": "slide"
@@ -592,6 +597,8 @@
         "pageSubtitle": "What is installing now, what comes next and what is already done",
         "queue": {
             "end-time": "Finished at",
+            "move-down": "Move down",
+            "move-up": "Move up",
             "queue-time": "Added at",
             "start-time": "Started at",
             "status": "Status",
@@ -1268,6 +1275,12 @@
             "description": "Share anonymous usage data to help improve Heroic"
         },
         "analyticsOptIn": "Send anonymous data to help Heroic development",
+        "aurelia-idle-timeout": "Stop the Steam background service after",
+        "aurelia-idle-timeout-description": "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute. With \"Heroic closes\" it stops when Heroic exits.",
+        "aurelia-idle-timeout-heroic": "Heroic closes",
+        "aurelia-idle-timeout-minutes_one": "{{count}} minute",
+        "aurelia-idle-timeout-minutes_other": "{{count}} minutes",
+        "aurelia-idle-timeout-never": "Never",
         "aureliaLinuxRuntime": {
             "auto": "Auto",
             "autoNative": "Auto ({{name}})",

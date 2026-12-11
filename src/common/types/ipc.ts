@@ -141,6 +141,11 @@ interface SyncIPCFunctions {
   addShortcut: (appName: string, runner: Runner, fromMenu: boolean) => void
   removeShortcut: (appName: string, runner: Runner) => void
   removeFromDMQueue: (appName: string) => void
+  reorderDMQueueItem: (
+    appName: string,
+    targetAppName: string,
+    place: 'before' | 'after'
+  ) => void
   clearDMFinished: () => void
   abort: (id: string) => void
   'connectivity-changed': (newStatus: ConnectivityStatus) => void
@@ -200,6 +205,8 @@ interface TestSyncIPCFunctions {
   resetGogdlCommandStub: () => void
   setNileCommandStub: (stubs: RunnerCommandStub[]) => void
   resetNileCommandStub: () => void
+  setDMQueueStub: (elements: DMQueueElement[]) => void
+  resetDMQueueStub: () => void
 }
 
 // ts-prune-ignore-next
@@ -284,6 +291,10 @@ interface AsyncIPCFunctions {
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
   getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
+  getAureliaIdleTimeout: () => Promise<number | undefined>
+  setAureliaIdleTimeout: (minutes: number) => Promise<number>
+  getAureliaExitWithHeroic: () => Promise<boolean | undefined>
+  setAureliaExitWithHeroic: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (

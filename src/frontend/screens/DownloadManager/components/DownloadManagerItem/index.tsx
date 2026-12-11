@@ -1,12 +1,15 @@
 import './index.css'
 
-import { ReactNode, useContext, useEffect, useState } from 'react'
+import { DragEvent, ReactNode, useContext, useEffect, useState } from 'react'
 
 import { DMQueueElement, DownloadManagerState } from 'common/types'
 import {
+  ArrowDown,
+  ArrowUp,
   CircleCheck,
   CircleX,
   Gamepad2,
+  GripVertical,
   Loader,
   Pause,
   Play,
@@ -45,6 +48,18 @@ type Props = {
   extraAction?: ReactNode
   handleClearItem?: (appName: string) => void
   showStatusColumn?: boolean
+  reorder?: {
+    dragging: boolean
+    dropSide: 'above' | 'below' | null
+    canMoveUp: boolean
+    canMoveDown: boolean
+    onMove: (direction: 'up' | 'down') => void
+    onDragStart: (event: DragEvent<HTMLDivElement>) => void
+    onDragEnter: (event: DragEvent<HTMLDivElement>) => void
+    onDragOver: (event: DragEvent<HTMLDivElement>) => void
+    onDrop: (event: DragEvent<HTMLDivElement>) => void
+    onDragEnd: () => void
+  }
 }
 
 /*
@@ -56,6 +71,8 @@ type Props = {
   t('download-manager.ETA', 'Estimated time')
   t('download-manager.install-type.install', 'Install')
   t('download-manager.install-type.update', 'Update')
+  t('download-manager.queue.move-up', 'Move up')
+  t('download-manager.queue.move-down', 'Move down')
 */
 
 const options: Intl.DateTimeFormatOptions = {
@@ -82,7 +99,8 @@ const DownloadManagerItem = ({
   variant = 'row',
   extraAction,
   handleClearItem,
-  showStatusColumn = false
+  showStatusColumn = false,
+  reorder
 }: Props) => {
   const { amazon, epic, gog, itchio, zoom, steam, showDialogModal } =
     useContext(ContextProvider)
@@ -346,6 +364,28 @@ const DownloadManagerItem = ({
 
   const actionButtons = (
     <span className="DownloadItem__actions">
+      {reorder && (
+        <span className="DownloadItem__reorder">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => reorder.canMoveUp && reorder.onMove('up')}
+            aria-disabled={!reorder.canMoveUp}
+            className="DownloadItem__reorderButton"
+            aria-label={t2('download-manager.queue.move-up', 'Move up')}
+            icon={<Icon glyph={ArrowUp} size="md" />}
+          />
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => reorder.canMoveDown && reorder.onMove('down')}
+            aria-disabled={!reorder.canMoveDown}
+            className="DownloadItem__reorderButton"
+            aria-label={t2('download-manager.queue.move-down', 'Move down')}
+            icon={<Icon glyph={ArrowDown} size="md" />}
+          />
+        </span>
+      )}
       {current && (
         <Tooltip content={secondaryIconTitle()}>
           <Button
@@ -385,10 +425,26 @@ const DownloadManagerItem = ({
   return (
     <div
       className={classNames('DownloadItem', `DownloadItem--${variant}`, {
-        'DownloadItem--canceled': canceled
+        'DownloadItem--canceled': canceled,
+        'DownloadItem--dragging': reorder?.dragging,
+        'DownloadItem--dropAbove': reorder?.dropSide === 'above',
+        'DownloadItem--dropBelow': reorder?.dropSide === 'below'
+      })}
+      {...(reorder && {
+        draggable: true,
+        onDragStart: reorder.onDragStart,
+        onDragEnter: reorder.onDragEnter,
+        onDragOver: reorder.onDragOver,
+        onDrop: reorder.onDrop,
+        onDragEnd: reorder.onDragEnd
       })}
     >
       <div className="DownloadItem__game">
+        {reorder && (
+          <span className="DownloadItem__grip" aria-hidden="true">
+            <Icon glyph={GripVertical} size="sm" />
+          </span>
+        )}
         {position !== undefined && (
           <span className="DownloadItem__position">{position}</span>
         )}

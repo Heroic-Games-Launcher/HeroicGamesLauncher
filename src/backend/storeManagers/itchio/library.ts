@@ -7,6 +7,8 @@ import {
 } from 'common/types'
 import {
   ItchioGame,
+  ItchioGameInteraction,
+  ItchioGameInteractionResult,
   ItchioGameSource,
   ItchioGameStatus,
   ItchioInstallInfo,
@@ -91,8 +93,10 @@ const DISCOVERY_COLLECTION_NAMES = ['heroic', 'lutris']
 const CATALOG_COLLECTION_NAME = 'heroic'
 
 const MAX_PAGES = 50
+const PLAYTIME_CACHE_TTL_MS = 5 * 60 * 1000
 
 const inMemoryLibrary: Map<string, ItchioGameInfo> = new Map()
+const playtimeCache = new Map<string, { minutes: number; at: number }>()
 
 function gameToAppName(game: ItchioGame): string {
   return `itchio-${game.id}`
@@ -433,6 +437,39 @@ export function getGameInfo(appName: string): ItchioGameInfo | undefined {
   return inMemoryLibrary.get(appName)
 }
 
+async function getItchioPlaytime(appName: string): Promise<number | undefined> {
+  const profileId = configStore.get_nodefault('profileId')
+  if (profileId === undefined) return undefined
+
+  const gameId = gameIdFromAppName(appName)
+  if (gameId === undefined) return undefined
+
+  const cached = playtimeCache.get(appName)
+  if (cached && Date.now() - cached.at < PLAYTIME_CACHE_TTL_MS) {
+    return cached.minutes
+  }
+
+  try {
+    const client = await getClient()
+    const result = await client.call<ItchioGameInteractionResult>(
+      'Fetch.GameInteraction',
+      { profileId, gameId, fresh: true }
+    )
+    const interaction: ItchioGameInteraction | undefined = result.interaction
+    const secondsRun = interaction?.secondsRun ?? 0
+    if (result.stale || secondsRun < 60) return undefined
+    const minutes = Math.floor(secondsRun / 60)
+    playtimeCache.set(appName, { minutes, at: Date.now() })
+    return minutes
+  } catch (err) {
+    logWarning(
+      ['itch.io playtime lookup failed:', (err as Error).message],
+      LogPrefix.Itchio
+    )
+    return undefined
+  }
+}
+
 // Heroic's frontend runs values through `handleRunnersPlatforms` before they
 // reach non-legendary backends, so we may receive either Heroic's display
 // values ('Mac', 'Windows') or the runner-normalised ones ('osx', 'windows').
@@ -739,6 +776,10 @@ export default class ItchioLibraryManager implements LibraryManager {
 
   getLaunchOptions(appName: string): LaunchOption[] {
     return getLaunchOptions(appName)
+  }
+
+  getItchioPlaytime(appName: string): Promise<number | undefined> {
+    return getItchioPlaytime(appName)
   }
 
   getBackupPaths(): RunnerBackupPaths {
