@@ -81,11 +81,13 @@ const gameInfo = {
 
 const renderModal = (
   overrides: Partial<GameInfo>,
-  runner: GameInfo['runner'] = 'itchio'
+  runner: GameInfo['runner'] = 'itchio',
+  contextOverrides: Partial<ContextType> = {}
 ) => {
   const context = {
     platform: 'linux',
-    isLinuxArm: false
+    isLinuxArm: false,
+    ...contextOverrides
   } as unknown as ContextType
 
   mockModalState = {
@@ -150,5 +152,14 @@ describe('InstallModal default platform', () => {
     expect(
       screen.getByTestId('download-dialog').getAttribute('data-platforms')
     ).toBe('Windows')
+  })
+
+  it('defaults a Linux-native itch.io game to Windows on Linux ARM', async () => {
+    renderModal({ is_linux_native: true }, 'itchio', { isLinuxArm: true })
+
+    expect(await selectedPlatform()).toBe('Windows')
+    expect(
+      screen.getByTestId('download-dialog').getAttribute('data-platforms')
+    ).toBe('linux,Windows')
   })
 })
