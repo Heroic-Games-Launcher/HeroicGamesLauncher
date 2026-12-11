@@ -606,25 +606,32 @@ function getFormattedOsName(): string {
 
 export async function getSteamLibraries(): Promise<string[]> {
   const { defaultSteamPath } = GlobalConfig.get().getSettings()
-  const path = defaultSteamPath.replaceAll("'", '')
-  const vdfFile = join(path, 'steamapps', 'libraryfolders.vdf')
-  const libraries = ['/usr/share/steam']
+  const root = defaultSteamPath.replaceAll("'", '')
+  const libraries = new Set<string>()
+  if (root) libraries.add(root)
+  if (isLinux) libraries.add('/usr/share/steam')
 
+  const vdfFile = join(root, 'steamapps', 'libraryfolders.vdf')
   if (existsSync(vdfFile)) {
-    const json = parse(readFileSync(vdfFile, 'utf-8'))
-    if (!json.libraryfolders) {
-      return libraries
+    try {
+      const json = parse(readFileSync(vdfFile, 'utf-8'))
+      const folders: { path: string }[] = Object.values(
+        json.libraryfolders ?? {}
+      )
+      folders.forEach((folder) => {
+        if (folder.path) libraries.add(folder.path)
+      })
+    } catch (error) {
+      logWarning(['Unable to parse Steam libraries', error], LogPrefix.Backend)
     }
-    const folders: { path: string }[] = Object.values(json.libraryfolders)
-    return [...libraries, ...folders.map((folder) => folder.path)].filter(
-      (path) => existsSync(path)
+  } else {
+    logDebug(
+      'Unable to load Steam Libraries, libraryfolders.vdf not found',
+      LogPrefix.Backend
     )
   }
-  logDebug(
-    'Unable to load Steam Libraries, libraryfolders.vdf not found',
-    LogPrefix.Backend
-  )
-  return libraries
+
+  return [...libraries].filter((path) => existsSync(path))
 }
 
 function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {

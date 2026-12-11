@@ -119,6 +119,7 @@ export type Release = {
 export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
+  steamExperimentalSupport?: boolean
   umuSupport?: boolean
   /**
    * @deprecated Zoom Platform is no longer experimental. Nothing reads this

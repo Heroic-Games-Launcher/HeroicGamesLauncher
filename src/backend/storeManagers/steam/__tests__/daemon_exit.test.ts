@@ -3,6 +3,7 @@ import { tmpdir } from 'os'
 import { join } from 'path'
 import { spawn } from 'child_process'
 import { callRunner } from 'backend/launcher'
+import { windowsDaemonInfoPath } from '../daemon_paths'
 
 const mockAppFolder = mkdtempSync(join(tmpdir(), 'heroic-aurelia-'))
 const mockEnv = { noGui: false }
@@ -245,22 +246,19 @@ describe('session-less settings', () => {
 describe('windowsDaemonInfoPath', () => {
   // Name Aurelia wrote under Wine
   it("matches Aurelia's marker name", () => {
-    const path = load().windowsDaemonInfoPath(
-      '\\\\.\\pipe\\aurelia-heroic-alex',
-      {
-        TEMP: '/temp'
-      }
-    )
+    const path = windowsDaemonInfoPath('\\\\.\\pipe\\aurelia-heroic-alex', {
+      TEMP: '/temp'
+    })
     expect(path).toBe(join('/temp', '--.-pipe-aurelia-heroic-alex.info'))
   })
 
   it('prefers TMP like Rust', () => {
-    const path = load().windowsDaemonInfoPath('p', { TMP: '/a', TEMP: '/b' })
+    const path = windowsDaemonInfoPath('p', { TMP: '/a', TEMP: '/b' })
     expect(path).toBe(join('/a', 'p.info'))
   })
 
   it('maps each non-ASCII char once', () => {
-    const path = load().windowsDaemonInfoPath('ü😀', { TEMP: '/t' })
+    const path = windowsDaemonInfoPath('ü😀', { TEMP: '/t' })
     expect(path).toBe(join('/t', '--.info'))
   })
 })
