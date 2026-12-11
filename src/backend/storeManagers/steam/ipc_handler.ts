@@ -23,7 +23,7 @@ import {
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
 import { isGptkRunner } from './runtime_runner'
-import { ensureSteamWineRunner } from './steam_wine_runner'
+import { cancelSteamWineStop, ensureSteamWineRunner } from './steam_wine_runner'
 
 addHandler('getSteamUsers', () => SteamUser.getAccounts())
 
@@ -146,6 +146,7 @@ addHandler('getSteamRuntimeStatus', async () => {
 // Opens the Windows Steam installer under Wine
 addHandler('installSteamWineRuntime', async () => {
   try {
+    cancelSteamWineStop()
     await ensureSteamWineRunner()
     await runAurelia(['steam-wine', 'install'])
     return { status: 'done' as const }
@@ -161,6 +162,7 @@ addHandler('installSteamWineRuntime', async () => {
 // Opens the Windows Steam client so the user can sign in
 addHandler('loginSteamWineRuntime', async () => {
   try {
+    cancelSteamWineStop()
     await ensureSteamWineRunner()
     await runAurelia(['steam-wine', 'login'])
     return { status: 'done' as const }
@@ -193,6 +195,7 @@ addHandler('setSteamWineRunner', async (_e, bin) => {
 // Stops the Windows Steam client, including one left running after sign-in
 addHandler('stopSteamWineRuntime', async () => {
   try {
+    cancelSteamWineStop()
     await runAurelia(['steam-wine', 'stop'])
     return { status: 'done' as const }
   } catch (error) {

@@ -114,7 +114,11 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 import { detectSteamDrm } from './drm'
-import { ensureSteamWineRunner } from './steam_wine_runner'
+import {
+  cancelSteamWineStop,
+  ensureSteamWineRunner,
+  scheduleSteamWineStop
+} from './steam_wine_runner'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -1717,6 +1721,7 @@ export default class SteamGame implements Game {
     const target = await this.resolveLaunchTarget(logWriter)
     const useWindowsSteam = isMacWindows && target?.steam_mode === 'wine'
     if (useWindowsSteam) {
+      cancelSteamWineStop()
       macSteamRuntimeLaunches.add(this.id)
     } else {
       macSteamRuntimeLaunches.delete(this.id)
@@ -1803,6 +1808,8 @@ export default class SteamGame implements Game {
           LogPrefix.Steam
         )
         await this.showLaunchFailure(res, logWriter)
+        macSteamRuntimeLaunches.delete(this.id)
+        scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
         return false
       }
     } else if (isMacWindows) {
@@ -1888,6 +1895,9 @@ export default class SteamGame implements Game {
     }
 
     macSteamRuntimeLaunches.delete(this.id)
+    if (useWindowsSteam) {
+      scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
+    }
 
     // Sync after game stopped
     if (syncSaves && isOnline()) {
@@ -2184,6 +2194,7 @@ export default class SteamGame implements Game {
     logInfo(`Stopping ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
     if (this.isMacWindowsBuild()) {
       const gameSettings = await this.getSettings()
+      cancelSteamWineStop()
       const stopWine = macSteamRuntimeLaunches.has(this.id)
         ? runAurelia(['steam-wine', 'stop'])
         : gameSettings.wineVersion.type === 'crossover'

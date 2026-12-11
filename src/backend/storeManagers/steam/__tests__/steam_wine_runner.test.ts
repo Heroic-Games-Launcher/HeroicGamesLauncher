@@ -4,7 +4,11 @@ import {
   updateWineVersionInfos
 } from 'backend/wine/manager/utils'
 import { getSteamRuntimeStatus, runAurelia } from '../aurelia'
-import { ensureSteamWineRunner } from '../steam_wine_runner'
+import {
+  cancelSteamWineStop,
+  ensureSteamWineRunner,
+  scheduleSteamWineStop
+} from '../steam_wine_runner'
 
 jest.mock('../aurelia', () => ({
   getSteamRuntimeStatus: jest.fn(),
@@ -49,6 +53,7 @@ const getWines = jest.fn()
 
 beforeEach(() => {
   jest.clearAllMocks()
+  jest.mocked(runAurelia).mockResolvedValue(undefined)
   jest.mocked(GlobalConfig.get).mockReturnValue({
     getAlternativeWine: getWines
   } as never)
@@ -113,5 +118,37 @@ describe('ensureSteamWineRunner', () => {
       'steam-wine-runner',
       '/wines/Wine-11.5-DXMT/bin/wine'
     ])
+  })
+})
+
+describe('Steam-Wine exit', () => {
+  beforeEach(() => {
+    jest.useFakeTimers()
+  })
+
+  afterEach(() => {
+    jest.useRealTimers()
+  })
+
+  it('stops Steam after the game exits', async () => {
+    scheduleSteamWineStop(() => false)
+    jest.advanceTimersByTime(10_000)
+    await Promise.resolve()
+    expect(runAurelia).toHaveBeenCalledWith(['steam-wine', 'stop'])
+  })
+
+  it('keeps Steam while another game is running', async () => {
+    scheduleSteamWineStop(() => true)
+    jest.advanceTimersByTime(10_000)
+    await Promise.resolve()
+    expect(runAurelia).not.toHaveBeenCalled()
+  })
+
+  it('cancels the pending stop when a new game starts', async () => {
+    scheduleSteamWineStop(() => false)
+    cancelSteamWineStop()
+    jest.advanceTimersByTime(10_000)
+    await Promise.resolve()
+    expect(runAurelia).not.toHaveBeenCalled()
   })
 })
