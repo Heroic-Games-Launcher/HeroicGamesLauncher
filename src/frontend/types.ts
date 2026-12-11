@@ -291,6 +291,10 @@ export interface LibraryContextType {
   setShowThirdPartyManagedOnly: (value: boolean) => void
   showFreeOnly: boolean
   setShowFreeOnly: (value: boolean) => void
+  showBundlesOnly: boolean
+  setShowBundlesOnly: (value: boolean) => void
+  showItchioSoftwareOnly: boolean
+  setShowItchioSoftwareOnly: (value: boolean) => void
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
