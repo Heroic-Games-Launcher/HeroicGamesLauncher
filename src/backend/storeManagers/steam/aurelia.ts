@@ -1,5 +1,5 @@
 import { join } from 'path'
-import { tmpdir, userInfo } from 'os'
+import { userInfo } from 'os'
 import { spawn } from 'child_process'
 import { existsSync, readFileSync, statSync, writeFileSync } from 'graceful-fs'
 import { callRunner } from 'backend/launcher'
@@ -31,6 +31,7 @@ import type {
   AureliaProgressEvent,
   AureliaSteamRuntimeStatus
 } from './aurelia_types'
+import { windowsDaemonInfoPath } from './daemon_paths'
 import type {
   SteamInstallLibrary,
   SteamWindowsRuntimeStatus
@@ -90,16 +91,6 @@ interface AureliaDaemonStamp {
   binary: string
   size: number
   mtimeMs: number
-}
-
-/** Aurelia's Windows marker: temp, pipe-named. */
-export function windowsDaemonInfoPath(
-  pipe: string,
-  env: NodeJS.ProcessEnv = process.env
-): string {
-  // Rust's temp_dir checks TMP first
-  const temp = env.TMP || env.TEMP || tmpdir()
-  return join(temp, `${pipe.replace(/[^A-Za-z0-9.-]/gu, '-')}.info`)
 }
 
 /** Elsewhere it sits beside the socket. */
