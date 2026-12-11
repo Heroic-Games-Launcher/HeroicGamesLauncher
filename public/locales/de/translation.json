@@ -29,7 +29,15 @@
         "status": "Status",
         "title": "Dieses Spiel enthält Anticheat-Software",
         "multiplayer_may_not_work": "Multiplayer-Funktionen funktionieren möglicherweise nicht, da die Anticheat-Unterstützung abgelehnt wurde oder defekt ist.",
-        "removed": "Anticheat entfernt"
+        "removed": "Anticheat entfernt",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "Steam ist derzeit geöffnet. Schließen Sie Steam und versuchen Sie es erneut, oder starten Sie Steam einmal neu, damit Heroic die Verknüpfungen verwalten kann, während Steam läuft.",
                 "running-gamemode": "Bevor Heroic die Steam-Verknüpfungen auf diesem Gerät verwalten kann, muss Steam einmal neu gestartet werden. Starte Steam neu und versuche es erneut.",
                 "language-change": "Die Sprache von {{game}} konnte nicht geändert werden",
-                "language-change-unknown": "Aurelia lieferte keine Ursache. Das Steam-Log enthält Details."
+                "language-change-unknown": "Aurelia lieferte keine Ursache. Das Steam-Log enthält Details.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "Ausführbare Datei nicht gefunden",
             "executableNotFoundMessage": "Heroic konnte die Ausführdatei für dieses Spiel nicht finden. Bitte setze es manuell in den Spieleinstellungen.",
@@ -121,7 +132,11 @@
                     "title": "Fehler beim Entfernen eines Spiels aus Steam"
                 }
             },
-            "steam-running": "Steam läuft. Schließe Steam, dann versuche es erneut."
+            "steam-running": "Steam läuft. Schließe Steam, dann versuche es erneut.",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "Heroic hat festgestellt, das die ausführbare Datei für \"{{title}}\" ein Installations-Progamm ist ({{exe}}).\n\nHeroic wird versuchen diese im Hintergrund auszuführen und das Spiel in dieses Verzeichnis zu installieren:\n{{path}}\n\nSollte sich das Spiel danach nicht starten lassen, öffne die Spiel-Einstellungen > Erweitert > Alternative EXE zum Ausrühren wählen und wähle die tatsächliche Spiel-Binärdatei.\n\nAusführen fortsetzen?",
                     "title": "Installer erkannt"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Wine-Präfix-Ordner auswählen",
@@ -218,7 +236,7 @@
         "changelog": "Änderungsprotokoll",
         "shaderPreCachingDisabledMessage": "Der Shader-Pre-Cache von Steam ist deaktiviert. Bitte aktiviere ihn in den Steam-Einstellungen im Desktop-Modus, damit das Spiel mit UMU ordnungsgemäß funktioniert.",
         "shaderPreCachingDisabledTitle": "Shader-Pre-Cache deaktiviert",
-        "cancel": "Absagen",
+        "cancel": "Abbrechen",
         "steam": {
             "cloudIncomplete": {
                 "message": "Es konnten nicht alle Cloud Spielstsände für {{game}} heruntergeladen werden, daher sind die Spielstände auf diesem PC unvollständig. Wenn Du jetzt spielst können die aus der Cloud fehlenden Fortschritte überschrieben werden.\n\n{{details}}",
@@ -238,7 +256,8 @@
             "title": "Speicherkonflikt",
             "keepLocal": "Verwende die Spielstände des PCs",
             "detail": "Die Benutzung der Spielstände dieses PCs wird die Cloud-Kopie dauerhaft ersetzt. Cloud Spielstände sind nicht in lokalen Backups enthalten."
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Abbrechen",
@@ -274,7 +293,9 @@
             "next_page": "Nächste Seite",
             "previous_page": "Vorherige Seite",
             "search": "Suche",
-            "url_bar": "URL Zeile"
+            "url_bar": "URL Zeile",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentation",
@@ -286,7 +307,8 @@
         "label": {
             "disk": "Festplatte",
             "speed": "Download",
-            "unit": "MB/s"
+            "unit": "MB/s",
+            "disk-write": ""
         },
         "link": "Downloads",
         "queue": {
@@ -308,7 +330,9 @@
         "pageSubtitle": "Was jetzt installiert wird, was als nächstes kommt und was bereits getan ist",
         "limit": {
             "label": "Download Limit",
-            "unlimited": "Unbeschränkt"
+            "unlimited": "Unbeschränkt",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -334,9 +358,46 @@
         "context": {
             "error": "Fehler",
             "game": "Spiele",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "Unbekannter Fehler"
+        "unknown-error": "Unbekannter Fehler",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "Favoriten",
     "game": {
@@ -344,7 +405,19 @@
         "store": "Store",
         "title": "Spieltitel",
         "modify": "Installation anpassen",
-        "settings": "Spiel-Einstellungen"
+        "settings": "Spiel-Einstellungen",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -390,7 +463,9 @@
         "categories_selected_other": "{{count}} Kategorien ausgewählt",
         "filters_applied_other": "{{count}} Filter angewendet",
         "categories_selected_one": "{{count}} Kategorie ausgewählt",
-        "filters_applied_one": "{{count}} Filter angewendet"
+        "filters_applied_one": "{{count}} Filter angewendet",
+        "show_bundles_only": "",
+        "show_free_only": "Kostenlos"
     },
     "help": {
         "amdfsr": "AMDs FSR hilft bei der Verbesserung der Bildrate durch Hochskalieren niedrigerer Auflösungen im Vollbildmodus. Die Bildqualität wird von 5 auf 1 erhöht, allerdings auf Kosten einer leichten Leistungseinbuße. Das Aktivieren kann die Leistung verbessern.",
@@ -492,7 +567,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "NTSync wird automatisch ab Kernels 6.14 und neuer aktiviert. Deaktivieren ist nur sinnvoll, um Regressionen in bestimmten Spielen zu beheben.",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -520,12 +596,18 @@
             "message": "Wine verwendet einen sogenannten WINEPREFIX, um Windows-Anwendungen abzukapseln. Dieses Präfix enthält die Wine-Konfigurationsdateien und eine Nachbildung der Dateihierarchie von C: (der Hauptfestplatte eines Windows-Betriebssystems). In dieser Reproduktion des Laufwerks C: werden deine Spielstände und die über Winetricks installierten Abhängigkeiten gespeichert."
         },
         "wine-path-invalid": "Der Wine-Pfad ist ungültig. Bitte wähle einen anderen aus.",
-        "wine-path-none-found": "Es wurde keine Wine-Version gefunden. Lade eine vom Wine Manager herunter"
+        "wine-path-none-found": "Es wurde keine Wine-Version gefunden. Lade eine vom Wine Manager herunter",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Installationspfad auswählen",
         "anticheat": {
-            "details": "Details"
+            "details": "Details",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -544,7 +626,9 @@
         "hideAlphabetFilter": "Verstecke den Alphabet-Filter",
         "showAlphabetFilter": "Zeige den Alphabet-Filter",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Bibliothek",
     "loading": {
@@ -587,7 +671,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Synchronisation abgeschlossen",
@@ -1089,7 +1178,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1146,7 +1243,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1338,7 +1473,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1764,7 +1901,8 @@
             "navigate": "Navigieren",
             "quit": "Beenden",
             "change_store": "Wechsel Store",
-            "hold_quit": "halten um zu beenden"
+            "hold_quit": "halten um zu beenden",
+            "toggle_installed": ""
         },
         "launching": "Wird gestartet",
         "card": {
@@ -1880,7 +2018,7 @@
         "tags": {
             "gameKeys": "",
             "tip": "",
-            "bundles": "",
+            "bundles": "Bündel",
             "sponsor": "",
             "membership": "",
             "drmFree": "",
@@ -2121,7 +2259,26 @@
             "extrasSummary_one": "{{count}} Dateien · {{size}}",
             "extrasSummary_other": "{{count}} Dateien · {{size}}",
             "gameGroup": "Spieltitel",
-            "close": "Schließen"
+            "close": "Schließen",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

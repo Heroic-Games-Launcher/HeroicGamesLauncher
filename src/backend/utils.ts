@@ -48,6 +48,7 @@ import {
   libraryStore as GOGlibraryStore
 } from './storeManagers/gog/electronStores'
 import gogPresence from './storeManagers/gog/presence'
+import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import {
   installStore as nileInstallStore,
   libraryStore as nileLibraryStore
@@ -293,6 +294,7 @@ async function handleExit(relaunch = false) {
 
   mainWindow?.hide()
   await gogPresence.deletePresence()
+  await stopAureliaDaemonOnExit()
 
   if (relaunch) app.relaunch()
   app.exit()

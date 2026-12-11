@@ -95,6 +95,7 @@ import { gameAnticheatInfo } from './anticheat/utils'
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
 import { isEnabled } from './storeManagers/legendary/eos_overlay/eos_overlay'
+import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
@@ -301,17 +302,21 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   tsStore.set(`${appName}.totalPlayed`, Math.floor(totalPlaytime))
 
   const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
-  if (runner === 'gog') {
-    if (!disablePlaytimeSync) {
+  if (!disablePlaytimeSync) {
+    if (runner === 'gog') {
       await libraryManagerMap['gog']
         .getGame(appName)
         .updateGOGPlaytime(startPlayingDate, finishedPlayingDate)
-    } else {
-      logWarning(
-        'Posting playtime session to server skipped - playtime sync disabled',
-        { prefix: LogPrefix.Backend }
-      )
+    } else if (runner === 'legendary') {
+      await libraryManagerMap['legendary']
+        .getGame(appName)
+        .updateEpicPlaytime(startPlayingDate, finishedPlayingDate)
     }
+  } else if (runner === 'gog' || runner === 'legendary') {
+    logWarning(
+      'Posting playtime session to server skipped - playtime sync disabled',
+      { prefix: LogPrefix.Backend }
+    )
   }
   await addRecentGame(gameInfo)
 
@@ -361,6 +366,7 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
+    await stopAureliaDaemonOnExit()
     app.exit()
   }
 

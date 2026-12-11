@@ -79,6 +79,10 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
               : '...'
           }`
 
+    if (statusContext === 'paused') {
+      return t('status.paused', 'Paused')
+    }
+
     if (is.updating && is_installed) {
       if (!currentProgress) {
         return `${t('status.processing', 'Processing files, please wait')}...`
@@ -137,9 +141,11 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
           className="installProgress"
           value={preparingMove ? undefined : getProgress(progress)}
           label={
-            is.moving
-              ? t('status.moving-short', 'Moving')
-              : t('status.installing', 'Installing')
+            statusContext === 'paused'
+              ? t('status.paused', 'Paused')
+              : is.moving
+                ? t('status.moving-short', 'Moving')
+                : t('status.installing', 'Installing')
           }
         />
       )}

@@ -36,7 +36,16 @@
         "dlcs": "Ábhar In-íoslódáilte",
         "detailsSection": "Sonraí",
         "heroicLogoAlt": "Tosaitheoir Cluichí Heroic",
-        "installation": "Suiteáil"
+        "installation": "Suiteáil",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "box": {
         "change": {
@@ -51,7 +60,19 @@
             "message": "D’fhéadfadh sé seo tamall fada a thógáil, an bhfuil tú cinnte?",
             "path": "Roghnaigh cá háit ar mhaith leat bogadh",
             "title": "Suiteáil Cluiche Bog",
-            "steamMessage": "Osclófar Bainisteoir Stórála Steam chun an cluiche seo a aistriú chuig tiomántán eile. Déanann Heroic athnuachan nuair a bhíonn sé críochnaithe."
+            "steamMessage": "Osclófar Bainisteoir Stórála Steam chun an cluiche seo a aistriú chuig tiomántán eile. Déanann Heroic athnuachan nuair a bhíonn sé críochnaithe.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NÍL",
         "repair": {
@@ -66,7 +87,8 @@
             "prefix_warning": "Is é an réimír Wine don chluiche seo an réimír réamhshocraithe. Más mian leat é a scriosadh i ndáiríre, caithfidh tú é sin a dhéanamh de láimh.",
             "cannotUninstallEpic": "Ní féidir cluichí Epic a dhíshuiteáil agus cluiche Epic eile á shuiteáil.",
             "settingcheckbox": "Scrios socruithe agus bain an loga{{newLine}}Nóta: Ní féidir é seo a chealú. Déanfar dearmad ar aon socruithe modhnaithe agus scriosfar an loga.",
-            "title": "Díshuiteáil"
+            "title": "Díshuiteáil",
+            "shared_prefix_warning": ""
         },
         "runexe": {
             "title": "Roghnaigh EXE le Rith"
@@ -77,7 +99,8 @@
         },
         "select-install-path": "Roghnaigh Cosán Suiteála Steam",
         "sideload": {
-            "exe": "Roghnaigh Inrite"
+            "exe": "Roghnaigh Inrite",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Lean ort ag Suiteáil",
@@ -86,7 +109,8 @@
             "stopDeleteFiles": "Stad agus scrios comhaid",
             "stopKeepFiles": "Stad agus coinnigh comhaid",
             "removeFromQueue": "Bain den Scuaine",
-            "titleQueued": "Bain den Scuaine"
+            "titleQueued": "Bain den Scuaine",
+            "messageQueued": ""
         },
         "update": {
             "message": "Tá nuashonrú ar an gcluiche seo, an bhfuil tú ag iarraidh an nuashonrú a chur i bhfeidhm anois?",
@@ -110,7 +134,8 @@
             "message": "B’fhéidir nach n-oibreoidh an cluiche seo i gceart as líne. Ar mhaith leat imirt ar aon nós?",
             "title": "Rabhadh As Líne",
             "playAnyway": "Seinn ar aon nós"
-        }
+        },
+        "cancel": "Cealaigh"
     },
     "button": {
         "add_to_favourites": "Cuir le Rogha",
@@ -238,8 +263,14 @@
         "tabs": {
             "dlcs": "Ábhar In-íoslódáilte",
             "installation": "Suiteáil",
-            "wine": "Wine"
-        }
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -353,7 +384,13 @@
                 "subtitle": "Níor aimsigh Heroic aon bhogearraí suiteáilte. Roghnaigh an comhad inrite de láimh ina áit sin, le do thoil.",
                 "title": "Níor aimsíodh aon aicearraí"
             },
-            "proton-shortcuts": "Bogearraí braite"
+            "proton-shortcuts": "Bogearraí braite",
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Greamaigh URL Íomhá nó roghnaigh ceann ó do ríomhaire",
@@ -382,6 +419,108 @@
         "install": {
             "installing": "Ag suiteáil {{title}}…",
             "waiting-log": "Ag fanacht le haschur ón suiteálaí…"
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "install": "Suiteáil",
+                "options": "Roghanna",
+                "options-desc": "Comhad inrite agus roghanna"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "description": "",
+                "waiting-log": "Ag fanacht le haschur ón suiteálaí…"
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Lean ort ag Suiteáil"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Cealaigh"
+            },
+            "downloading": "",
+            "cancel": "Cealaigh",
+            "installed": "Suiteáilte",
+            "add": "Cuir",
+            "badge-launcher": "Seoladh"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Ardleibhéil"
         }
     },
     "specs": {
@@ -421,7 +560,8 @@
         "removed": "Bain",
         "unavailable": "Níl ar fáil",
         "moving-preparing": "Ag ullmhú…",
-        "moving-short": "Ag Bogadh"
+        "moving-short": "Ag Bogadh",
+        "delisted": ""
     },
     "submenu": {
         "addShortcut": "Cuir aicearra leis",
@@ -471,7 +611,24 @@
             "warning": "Déantar fillteáin a shuiteáiltear tríd an aip itch.io a iompórtáil go hiomlán, nuashonruithe san áireamh. I gcás aon fhillteáin eile, ní féidir le Heroic seiceáil an bhfuil nuashonruithe ar fáil, agus ní scriosfar comhaid an chluiche má dhéantar an clár a dhíshuiteáil."
         },
         "status": {
-            "unowned": "Gan úinéir"
+            "unowned": "Gan úinéir",
+            "free": "",
+            "bundle": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
         }
     },
     "steam": {
@@ -491,6 +648,47 @@
     "store_status_warning": {
         "agree": "Aontaím",
         "cancel": "Cealaigh",
-        "title": "Aird"
+        "title": "Aird",
+        "removed": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": "",
+        "cancel": "Cealaigh"
     }
 }

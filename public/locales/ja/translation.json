@@ -29,7 +29,15 @@
         "status": "状態",
         "title": "このゲームにはアンチチートソフトウェアが含まれています",
         "multiplayer_may_not_work": "マルチプレイ機能は、アンチチートのサポートが拒否されているか壊れているため、動作しない場合があります。",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -103,7 +111,12 @@
             "steam": {
                 "message": "Steamのインストールに失敗しました！説明をよく読んで、もう一度お試しください！",
                 "running": "Steamが実行中です。Steamを終了してから再試行するか、Steamを一度再起動して、Steamの実行中にHeroicがショートカットを管理できるようにしてください。",
-                "running-gamemode": "このデバイスでHeroicがSteamのショートカットを管理できるようになる前に、Steamを一度再起動する必要があります。Steamを再起動して、もう一度お試しください。"
+                "running-gamemode": "このデバイスでHeroicがSteamのショートカットを管理できるようになる前に、Steamを一度再起動する必要があります。Steamを再起動して、もう一度お試しください。",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "実行ファイルが見つかりません",
             "dxmt": {
@@ -117,7 +130,11 @@
                     "title": "Steamからゲームを削除する際にエラーが発生しました"
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -202,6 +219,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "WinePrefixフォルダを選択",
@@ -232,7 +252,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "キャンセル",
@@ -268,7 +289,9 @@
             "move_focus": "フォーカスを移動",
             "previous_page": "前のページ",
             "search": "検索",
-            "url_bar": "URLバー"
+            "url_bar": "URLバー",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "ドキュメント",
@@ -280,7 +303,8 @@
         "label": {
             "disk": "ディスク",
             "speed": "ダウンロード",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "ダウンロード",
         "queue": {
@@ -302,7 +326,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -327,9 +353,47 @@
         "context": {
             "error": "Error",
             "game": "ゲーム",
-            "store": "Store"
+            "store": "Store",
+            "runner": ""
         },
-        "unknown-error": "不明なエラー"
+        "unknown-error": "不明なエラー",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "お気に入り",
     "game": {
@@ -337,7 +401,19 @@
         "store": "ストア",
         "title": "ゲームタイトル",
         "modify": "インストールの変更",
-        "settings": "ゲームの設定"
+        "settings": "ゲームの設定",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -383,7 +459,9 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMDのFSRは、フルスクリーンモードで低い解像度をアップスケーリングすることでフレームレートを向上させます。パフォーマンスに若干の影響を及ぼしますが、画質は5から1に向上します。有効にするとパフォーマンスが向上する可能性があります。",
@@ -485,7 +563,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -513,12 +592,18 @@
             "message": "Wineは、Wine環境（WINEPREFIX）と呼ばれるものを使用してWindowsアプリケーションをカプセル化します。この環境には、Wine構成ファイルとC:（Windows OSのメインディスク）を再現したファイル階層が含まれています。このC:ドライブの再現には、ゲームのセーブデータファイルとWinetricks経由でインストールされた依存関係が保存されます。"
         },
         "wine-path-invalid": "Wineパスが無効です。別のパスを選択してください。",
-        "wine-path-none-found": "Wine バージョンが見つかりませんでした。Wine Manager からダウンロードしてください"
+        "wine-path-none-found": "Wine バージョンが見つかりませんでした。Wine Manager からダウンロードしてください",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Select Install Path",
         "anticheat": {
-            "details": "詳細"
+            "details": "詳細",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -537,7 +622,9 @@
         "hideAlphabetFilter": "アルファベットフィルターを非表示",
         "showAlphabetFilter": "アルファベットフィルターを表示",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "ライブラリ",
     "loading": {
@@ -580,7 +667,12 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "同期を完了しました",
@@ -1082,7 +1174,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1139,7 +1239,45 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1331,7 +1469,9 @@
                 "main": "",
                 "enter": "",
                 "context": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1635,7 +1775,8 @@
             "navigate": "ナビゲート",
             "quit": "終了",
             "sort": "並び替え",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "開始",
         "loading": "ライブラリを読み込んでいます…",
@@ -2110,7 +2251,29 @@
     "zoom": {
         "collections": {
             "gameGroup": "ゲームタイトル",
-            "close": "閉じる"
+            "close": "閉じる",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

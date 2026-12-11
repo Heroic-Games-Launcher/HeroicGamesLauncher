@@ -45,3 +45,6 @@ debug-storybook.log
 
 # playwright artifacts
 /test-results
+
+# others
+.pnpm-store

@@ -8,7 +8,8 @@
             "message": "אתם רוצים להסיר את {{title}}?",
             "settingcheckbox": "מחק הגדרות ומחק לוג{{newLine}}שימו לב: פעולה זאת לא ניתנת לביטול. כל הגדרות ששונו יישכחו והלוג יימחק.",
             "gameIsRunning": "{{title}} עדיין רץ. צריך לסגור אותו קודם לפני שניתן יהיה להסירו.",
-            "cannotUninstallEpic": ""
+            "cannotUninstallEpic": "",
+            "shared_prefix_warning": ""
         },
         "change": {
             "message": "‌זה ישנה את מיקום ההתקנה של המשחק הזה, אתם בטוחים?",
@@ -21,7 +22,19 @@
             "path": "בחרו לאיפה אתם רוצים להזיז",
             "title": "הזז מיקום התקנה של המשחק",
             "message": "זה עלול לקחת זמן רב, אתם בטוחים?",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "לא",
         "repair": {
@@ -33,7 +46,10 @@
             "message": "אתם מעוניינים לשמר את הקבצים שירדו?",
             "title": "הפסק התקנה",
             "removeFromQueue": "הסר מהתור",
-            "titleQueued": "הסר מהתור"
+            "titleQueued": "הסר מהתור",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "select": {
             "button": "בחרו",
@@ -43,7 +59,8 @@
             "title": "בחרו קובץ EXE להפעיל"
         },
         "sideload": {
-            "exe": "בחרו קובץ הרצה"
+            "exe": "בחרו קובץ הרצה",
+            "launcher-exe": ""
         },
         "update": {
             "message": "למשחק זה יש עדכון, החל עדכון עכשיו?",
@@ -68,7 +85,8 @@
         "sync": {
             "force_download_warning": "קבצים מקומיים שנשמרו ימחקו. מעוניין להמשיך?",
             "force_upload_warning": ""
-        }
+        },
+        "cancel": "בטל"
     },
     "button": {
         "install": "התקן",
@@ -147,7 +165,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": ""
     },
     "sideload": {
         "info": {
@@ -163,7 +182,13 @@
             "no-proton-shortcuts": {
                 "title": "",
                 "subtitle": ""
-            }
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "title": "הוסיפו כותרת למשחק/אפליקציה שלכם",
@@ -199,6 +224,108 @@
         "install": {
             "installing": "",
             "waiting-log": ""
+        },
+        "advanced": {
+            "title": "מתקדם",
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
+        },
+        "presets": {
+            "cancel": "בטל",
+            "closing": {
+                "cancel": "המשך התקנה",
+                "title": "",
+                "message": "",
+                "continue": ""
+            },
+            "installed": "מותקן",
+            "step": {
+                "install": "הפסק התקנה",
+                "options": "אפשרויות",
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": ""
+            },
+            "warning": {
+                "cancel": "בטל",
+                "continue": ""
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": ""
         }
     },
     "status": {
@@ -229,7 +356,12 @@
         "uninstalling": "מסיר התקנה",
         "redist": "",
         "winetricks": "",
-        "importing": "ייבא"
+        "importing": "ייבא",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": "",
+        "moving-short": "מזיז"
     },
     "submenu": {
         "settings": "הגדרות",
@@ -288,7 +420,16 @@
         "about": "אודות",
         "detailsSection": "פרטים",
         "heroicLogoAlt": "לאוונצ'ר המשחקים הרואיק",
-        "installation": "הפסק התקנה"
+        "installation": "הפסק התקנה",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "dlc": {
         "installDlcs": "התקן את כל הDLCים"
@@ -364,8 +505,15 @@
         "linux-arm-native-warning": "",
         "tabs": {
             "dlcs": "DLCים",
-            "installation": "הפסק התקנה"
-        }
+            "installation": "הפסק התקנה",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "not_logged_in": {
         "amazon": "אתה לא מחובר לחשבון אמזון בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
@@ -411,7 +559,12 @@
             "enable": ""
         },
         "nodlcs": "",
-        "versionCollapsable": ""
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "",
@@ -441,6 +594,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -458,6 +631,49 @@
         }
     },
     "store_status_warning": {
-        "cancel": "בטל"
+        "cancel": "בטל",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "cancel": "בטל",
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": ""
     }
 }
