@@ -7,7 +7,7 @@ import {
   TabPanel
 } from 'frontend/components/UI'
 import { getInstallInfo, getPreferredInstallLanguage } from 'frontend/helpers'
-import DLCDownloadListing from 'frontend/screens/Library/components/InstallModal/DownloadDialog/DLCDownloadListing'
+import GameDlcList, { useDlcCatalog } from 'frontend/components/GameDlcList'
 import { useEffect, useState } from 'react'
 import { Tabs, Tab } from '@mui/material'
 import { useTranslation } from 'react-i18next'
@@ -230,6 +230,7 @@ export default function GOGModifyInstallModal({
   }, [redModInstalled])
 
   const DLCList = gameInstallInfo?.game.owned_dlc || []
+  const catalog = useDlcCatalog('gog', gameInfo.app_name)
 
   return gameInstallInfo ? (
     <>
@@ -295,11 +296,17 @@ export default function GOGModifyInstallModal({
         </TabPanel>
         <TabPanel value={currentTab} index={'dlc'}>
           <div className="ModifyInstall__gogDlcs">
-            {DLCList.length > 0 ? (
-              <DLCDownloadListing
-                DLCList={DLCList}
-                dlcsToInstall={installedDlcs}
-                setDlcsToInstall={setInstalledDlcs}
+            {DLCList.length > 0 || catalog.length > 0 ? (
+              <GameDlcList
+                gameInfo={gameInfo}
+                dlcs={DLCList}
+                catalog={catalog}
+                selection={{
+                  selected: installedDlcs,
+                  onChange: setInstalledDlcs
+                }}
+                language={installLanguage}
+                onClose={onClose}
               />
             ) : (
               <div className="emptyState">

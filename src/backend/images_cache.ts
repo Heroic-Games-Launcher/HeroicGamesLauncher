@@ -2,6 +2,7 @@ import {
   existsSync,
   createWriteStream,
   mkdirSync,
+  renameSync,
   statSync,
   unlinkSync,
   rmSync
@@ -150,6 +151,8 @@ async function downloadImage(
     }
   }
   const cachePath = join(imagesCachePath, digest)
+  // Never serve a half-written file
+  const partPath = `${cachePath}.part`
 
   await acquireSlot()
   try {
@@ -163,13 +166,20 @@ async function downloadImage(
       timeout: 15000
     })
     await new Promise<void>((resolve, reject) => {
-      const stream = createWriteStream(cachePath)
+      const stream = createWriteStream(partPath)
       response.data.pipe(stream)
+      response.data.on('error', reject)
       stream.on('finish', () => resolve())
       stream.on('error', reject)
     })
+    renameSync(partPath, cachePath)
     return true
   } catch {
+    try {
+      if (existsSync(partPath)) unlinkSync(partPath)
+    } catch {
+      // ignore
+    }
     // Negative-cache this failure
     markFailed(digest)
     return false

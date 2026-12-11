@@ -886,6 +886,19 @@ addHandler('getGOGLinuxInstallersLangs', async (event, appName) =>
   libraryManagerMap['gog'].getLinuxInstallersLanguages(appName)
 )
 
+addHandler('getDlcCatalog', async (event, runner, appName) => {
+  switch (runner) {
+    case 'gog':
+      return libraryManagerMap['gog'].getDlcCatalog(appName)
+    case 'legendary':
+      return libraryManagerMap['legendary'].getDlcCatalog(appName)
+    case 'steam':
+      return libraryManagerMap['steam'].getDlcCatalog(appName)
+    default:
+      return []
+  }
+})
+
 addHandler(
   'getInstallInfo',
   async (event, appName, runner, installPlatform, build, branch) => {

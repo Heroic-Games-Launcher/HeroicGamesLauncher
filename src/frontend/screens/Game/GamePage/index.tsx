@@ -4,6 +4,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -68,7 +69,6 @@ import {
   GameStatus,
   HLTB,
   InstalledInfo,
-  DlcList,
   ReportIssue,
   Requirements,
   Scores,
@@ -85,6 +85,10 @@ import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import { LaunchOptionSelector } from 'frontend/screens/Settings/components'
+import GameDlcList, {
+  getOwnedDlcs,
+  useDlcCatalog
+} from 'frontend/components/GameDlcList'
 
 type GameTab =
   | 'overview'
@@ -162,6 +166,10 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const [installInfoError, setInstallInfoError] = useState<string | null>(null)
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>(
     null
+  )
+  const ownedDlcs = useMemo(
+    () => getOwnedDlcs(gameInstallInfo),
+    [gameInstallInfo]
   )
 
   const [hasError, setHasError] = useState<{
@@ -249,6 +257,9 @@ export default React.memo(function GamePage(): JSX.Element | null {
   useEffect(() => {
     void loadDlcs(true)
   }, [loadDlcs])
+
+  // Steam loads its own list
+  const dlcCatalog = useDlcCatalog(runner, appName, runner !== 'steam')
 
   const previousIsPlaying = useRef<boolean>(isPlaying)
   useEffect(() => {
@@ -620,6 +631,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
 
     const hasRequirements = extraInfo ? extraInfo.reqs.length > 0 : false
 
+    const hasDlcs =
+      runner === 'steam'
+        ? dlcs.length > 0
+        : ownedDlcs.length > 0 || dlcCatalog.length > 0
+
     const genres =
       [extraInfo?.genres, wikiInfo?.pcgamingwiki?.genres].find((list) =>
         list?.some((genre) => genre.trim() !== '')
@@ -633,7 +649,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
       }
     ]
 
-    if (dlcs.length > 0) {
+    if (hasDlcs) {
       tabs.push({ value: 'dlcs', label: t('game.dlcs', 'DLCs') })
     }
 
@@ -817,9 +833,13 @@ export default React.memo(function GamePage(): JSX.Element | null {
                   </TabPanel>
 
                   <TabPanel value={activeTab} index="dlcs" className="dlcsTab">
-                    <Panel tone="glass" className="installationInfo">
-                      <DlcList dlcs={dlcs} onChange={() => loadDlcs()} />
-                    </Panel>
+                    <GameDlcList
+                      gameInfo={gameInfo}
+                      dlcs={ownedDlcs}
+                      steamDlcs={dlcs}
+                      catalog={dlcCatalog}
+                      onSteamChange={() => loadDlcs()}
+                    />
                   </TabPanel>
 
                   <TabPanel

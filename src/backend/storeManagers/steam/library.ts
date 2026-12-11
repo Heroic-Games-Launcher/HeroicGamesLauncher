@@ -1,5 +1,6 @@
 import {
   CallRunnerOptions,
+  DlcCatalogEntry,
   ExecResult,
   GameInfo,
   InstallInfo,
@@ -320,6 +321,18 @@ export default class SteamLibraryManager implements LibraryManager {
    * files are installed, via `aurelia dlc <id>`.
    * `noCache` makes Aurelia skip its DLC cache (fresh ownership).
    */
+  // Every DLC, as catalog entries
+  async getDlcCatalog(appId: string): Promise<DlcCatalogEntry[]> {
+    const dlcs = await this.getDLCInfo(appId).catch(() => [])
+    return dlcs.map((dlc) => ({
+      app_name: dlc.appId,
+      title: dlc.title,
+      imageUrl: dlc.imageUrl || undefined,
+      imageFallbackUrl: dlc.imageFallbackUrl || undefined,
+      storeUrl: dlc.storeUrl || undefined
+    }))
+  }
+
   async getDLCInfo(appId: string, noCache = false): Promise<SteamDLCInfo[]> {
     return steamCall(
       async () => {

@@ -568,11 +568,13 @@
         "titleMulti": "Deals"
     },
     "dlc": {
-        "actions": "Actions",
+        "buy": "Buy",
         "installDlcs": "Install all DLCs",
+        "manageTitle": "Manage DLCs",
         "noDlcFound": "No DLCs found",
-        "size": "Size",
-        "title": "Title"
+        "notOwned": "Not owned",
+        "openLink": "Open link",
+        "openStore": "Open store page"
     },
     "docs": "Documentation",
     "download-manager": {
