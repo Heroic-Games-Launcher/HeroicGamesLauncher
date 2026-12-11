@@ -1521,7 +1521,8 @@
                     "content": "Uploading log file...",
                     "title": "Uploading"
                 }
-            }
+            },
+            "wrap-lines": "Wrap long lines"
         },
         "mangohud": "Enable Mangohud (Mangohud needs to be installed)",
         "mangohud-description": "Show an overlay with frame rate, temperatures and system load",

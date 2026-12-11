@@ -1,4 +1,11 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
@@ -13,7 +20,8 @@ import {
   Cloud,
   FolderOpen,
   LifeBuoy,
-  Upload
+  Upload,
+  WrapText
 } from 'lucide-react'
 import SettingsContext from '../../SettingsContext'
 import './index.css'
@@ -28,13 +36,23 @@ import type { GetLogFileArgs } from 'backend/logger/paths'
 
 interface LogBoxProps {
   logFileContent: string
+  wrapLines: boolean
+  showWrapToggle: boolean
+  onToggleWrap: () => void
 }
 
-const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
+const LogBox: React.FC<LogBoxProps> = ({
+  logFileContent,
+  wrapLines,
+  showWrapToggle,
+  onToggleWrap
+}) => {
   const { t } = useTranslation()
   const boxRef = useRef<HTMLSpanElement>(null)
   const [atEnd, setAtEnd] = useState(false)
   const [scrollable, setScrollable] = useState(false)
+  const atEndRef = useRef(atEnd)
+  const prevWrapLines = useRef(wrapLines)
   const maxLines = 1000
   let sliced = false
   let lines = logFileContent.split('\n')
@@ -43,15 +61,28 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
     sliced = true
   }
 
-  const syncScrollState = () => {
+  const syncScrollState = useCallback(() => {
     const box = boxRef.current
     if (!box) return
     const overflow = box.scrollHeight - box.clientHeight
     setScrollable(overflow > 8)
-    setAtEnd(box.scrollTop >= overflow - 8)
-  }
+    const nextAtEnd = box.scrollTop >= overflow - 8
+    atEndRef.current = nextAtEnd
+    setAtEnd(nextAtEnd)
+  }, [])
 
-  useEffect(syncScrollState, [logFileContent])
+  useEffect(() => {
+    const box = boxRef.current
+    if (prevWrapLines.current !== wrapLines) {
+      prevWrapLines.current = wrapLines
+      // wrapping reflows the content: keep the view pinned to the end when
+      // the user was already there, otherwise preserve the scroll position
+      if (box && atEndRef.current) {
+        box.scrollTop = box.scrollHeight
+      }
+    }
+    syncScrollState()
+  }, [logFileContent, wrapLines, syncScrollState])
 
   const jump = () => {
     const box = boxRef.current
@@ -66,6 +97,8 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
     ? t('setting.log.jump-to-start', 'Jump to the start of the log')
     : t('setting.log.jump-to-end', 'Jump to the end of the log')
 
+  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
+
   return (
     <>
       {sliced && (
@@ -77,13 +110,29 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
         </span>
       )}
       <div className="log-box-wrapper">
+        {showWrapToggle && (
+          <Button
+            className="log-wrap"
+            variant="secondary"
+            size="sm"
+            icon={<Icon glyph={WrapText} size="md" strokeWidth={2} />}
+            onClick={onToggleWrap}
+            aria-pressed={wrapLines}
+            title={wrapLabel}
+            aria-label={wrapLabel}
+          />
+        )}
         {scrollable && (
           <Button
             className="log-jump"
             variant="secondary"
             size="sm"
             icon={
-              <Icon glyph={atEnd ? ArrowUpToLine : ArrowDownToLine} size="sm" />
+              <Icon
+                glyph={atEnd ? ArrowUpToLine : ArrowDownToLine}
+                size="md"
+                strokeWidth={2}
+              />
             }
             onClick={jump}
             title={jumpLabel}
@@ -91,7 +140,9 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
           />
         )}
         <span
-          className="setting log-box"
+          className={classNames('setting log-box', {
+            'is-wrapped': wrapLines
+          })}
           ref={boxRef}
           onScroll={syncScrollState}
         >
@@ -134,6 +185,7 @@ export default function LogSettings() {
     !runner ? {} : { appName, runner }
   )
   const [refreshing, setRefreshing] = useState<boolean>(true)
+  const [wrapLines, setWrapLines] = useState<boolean>(false)
 
   const {
     epic,
@@ -315,7 +367,12 @@ export default function LogSettings() {
             <UpdateComponent />
           </span>
         ) : (
-          <LogBox logFileContent={logFileContent} />
+          <LogBox
+            logFileContent={logFileContent}
+            wrapLines={wrapLines}
+            showWrapToggle={logFileExist}
+            onToggleWrap={() => setWrapLines((prev) => !prev)}
+          />
         )}
       </div>
       <span className="footerFlex">
