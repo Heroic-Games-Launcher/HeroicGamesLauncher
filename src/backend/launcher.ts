@@ -1411,6 +1411,34 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
   return ret
 }
 
+// Heroic's own prefix and identity
+const PROTON_LAUNCH_KEYS = [
+  'STEAM_COMPAT_CLIENT_INSTALL_PATH',
+  'WINEPREFIX',
+  'STEAM_COMPAT_DATA_PATH',
+  'PROTONPATH',
+  'STEAM_COMPAT_APP_ID',
+  'SteamAppId',
+  'SteamGameId',
+  'PROTON_LOG_DIR',
+  'PROTON_EAC_RUNTIME',
+  'PROTON_BATTLEYE_RUNTIME'
+]
+
+/** Proton tweaks for an external launcher. */
+function setupProtonSettingsEnvVars(
+  gameSettings: GameSettings
+): Record<string, string> {
+  const { wineVersion } = gameSettings
+  const proton: WineInstallation =
+    wineVersion?.type === 'proton'
+      ? wineVersion
+      : { bin: '', name: '', type: 'proton' }
+  const env = setupWineEnvVars({ ...gameSettings, wineVersion: proton })
+  for (const key of PROTON_LAUNCH_KEYS) delete env[key]
+  return env
+}
+
 function setupWrappers(
   gameSettings: GameSettings,
   mangoHudCommand?: string[],
@@ -2177,6 +2205,7 @@ export {
   setupEnvVars,
   setupWrapperEnvVars,
   setupWineEnvVars,
+  setupProtonSettingsEnvVars,
   setupWrappers,
   runWineCommand,
   callRunner,

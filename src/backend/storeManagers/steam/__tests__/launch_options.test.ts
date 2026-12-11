@@ -1,7 +1,8 @@
 import {
   aureliaPrefixArgs,
   buildAureliaLaunchOptions,
-  quoteToken
+  quoteToken,
+  steamToolPrefix
 } from '../launch_options'
 
 describe('quoteToken', () => {
@@ -150,5 +151,44 @@ describe('aureliaPrefixArgs', () => {
       '--prefix',
       '~bob/x'
     ])
+  })
+})
+
+describe('steamToolPrefix', () => {
+  const proton = {
+    bin: '/p/proton',
+    name: 'GE-Proton10',
+    type: 'proton' as const
+  }
+  const wine = { bin: '/usr/bin/wine', name: 'Wine', type: 'wine' as const }
+  const install = '/lib/steamapps/common/Game'
+
+  it('uses the compatdata folder for Proton', () => {
+    expect(
+      steamToolPrefix({ wineVersion: proton }, install, '10', '/home/u')
+    ).toBe('/lib/steamapps/compatdata/10')
+  })
+
+  it('points plain Wine at pfx', () => {
+    expect(
+      steamToolPrefix({ wineVersion: wine }, install, '10', '/home/u')
+    ).toBe('/lib/steamapps/compatdata/10/pfx')
+  })
+
+  it('prefers the custom prefix', () => {
+    expect(
+      steamToolPrefix(
+        { wineVersion: proton, steamPrefix: '~/pfx/game' },
+        install,
+        '10',
+        '/home/u'
+      )
+    ).toBe('/home/u/pfx/game')
+  })
+
+  it('gives up without a Steam library path', () => {
+    expect(
+      steamToolPrefix({ wineVersion: proton }, '/games/Game', '10', '/home/u')
+    ).toBeUndefined()
   })
 })
