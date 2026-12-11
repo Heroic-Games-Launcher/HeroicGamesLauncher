@@ -25,6 +25,19 @@ jest.mock('backend/logger', () => ({
   LogPrefix: { Steam: 'Steam' }
 }))
 jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/heroic' }))
+// Idle default already written
+jest.mock('../electronStores', () => ({
+  configStore: {
+    // Seeded; owner link off
+    get: (key: string, fallback: unknown) =>
+      key === 'aureliaIdleTimeoutSeeded'
+        ? true
+        : key === 'aureliaExitWithHeroic'
+          ? false
+          : fallback,
+    set: () => undefined
+  }
+}))
 
 function exec(stdout: string, stderr = ''): ExecResult {
   return { stdout, stderr }
