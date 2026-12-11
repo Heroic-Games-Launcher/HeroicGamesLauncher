@@ -317,7 +317,9 @@
             "queue-time": "Dodano o",
             "start-time": "Rozpoczęto o",
             "type": "Typ",
-            "status": "Stan"
+            "status": "Stan",
+            "move-down": "Przesuń w dół",
+            "move-up": "Przesuń w górę"
         },
         "title": "Pobrane",
         "ETA": "Szacowany czas",
@@ -465,7 +467,9 @@
         "categories_selected_one": "Wybrano {{count}} kategorię",
         "filters_applied_one": "Zastosowano {{count}} filtr",
         "show_bundles_only": "Z zestawów",
-        "show_free_only": "Darmowe"
+        "show_free_only": "Darmowe",
+        "itchio_bundle_category": "Zestaw itch.io",
+        "itchio_software_category": "Programy i assety itch.io"
     },
     "help": {
         "amdfsr": "Pełnoekranowy hack AMD FSR 1.0 działa tylko z GE-Proton/TKG na X11. Nie jest on dostępny w Protonie od Valve lub głównej gałęzi Wine i jest niekompatybilny z Wine-Wayland.",
@@ -508,7 +512,7 @@
         },
         "disable_logs": "Zaznacz to pole, aby wyłączyć większość zapisów w logach (krytyczne informacje są zawsze rejestrowane). Pamiętaj, aby ODZNACZYĆ to ustawienie przed zgłoszeniem jakiegokolwiek problemu.",
         "dxvknvapi": "DXVK-NVAPI jest implementacją NVAPI zbudowaną na postawie DXVK i natywnego NVAPI Linuksa, pozwala na używanie DLSS na GPU Nvidii.",
-        "disablePlaytimeSync": "Wyłącza synchronizację czasu gry z serwerem danego sklepu (obecnie jedynie GOG jest wspierany)",
+        "disablePlaytimeSync": "Wyłącza synchronizację czasu gry z serwerem danego sklepu",
         "gamescope": {
             "fpsLimiterNoFocus": "Limit klatek na sekundę, który gamescope powinien zastosować, jeżeli kursor nie jest skupiony na grze.",
             "upscaleMethod": "Metoda skalowania, która powinna być stosowana przez gamescope.",
@@ -2265,7 +2269,12 @@
         "position": "{{index}} z {{total}}",
         "roleDescription": "karuzela",
         "show": "Pokaż obraz {{index}}",
-        "slide": "slajd"
+        "slide": "slajd",
+        "next": "Następny obraz",
+        "previous": "Poprzedni obraz",
+        "close": "Zamknij widok pełnoekranowy",
+        "expand": "Wyświetl obraz na pełnym ekranie",
+        "loading": "Ładowanie obrazu"
     },
     "uncategorized": "Bez kategorii",
     "zoom": {
