@@ -159,9 +159,12 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
     }
   }
 
-  const launch = async (withLogs: boolean) => {
-    if (verboseLogs !== withLogs) {
-      setVerboseLogs(withLogs)
+  // The main Play button launches with the game's verboseLogs setting as-is,
+  // so enabling it in the settings is not undone by pressing Play. Only
+  // "Play with logs" turns it on (and it is hidden while it is already on).
+  const launchWithLogs = async () => {
+    if (!verboseLogs) {
+      setVerboseLogs(true)
     }
     await handlePlay(gameInfo)
   }
@@ -188,9 +191,9 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
         {renderButton(getPlayContent(), {
           disabled: disabledPlayButtons,
           autoFocus: true,
-          onClick: async () => launch(false)
+          onClick: async () => handlePlay(gameInfo)
         })}
-        {!disabledPlayButtons && !is.playing && (
+        {!disabledPlayButtons && !is.playing && !verboseLogs && (
           <Button
             variant="ghost"
             className="mainBtn playWithLogs"
@@ -198,7 +201,7 @@ const MainButton = ({ gameInfo, handlePlay, handleInstall }: Props) => {
               'label.playing.start_with_logs_hint',
               'Launches the game while recording a detailed log, useful when you need to report a problem'
             )}
-            onClick={async () => launch(true)}
+            onClick={async () => launchWithLogs()}
             icon={<Icon glyph={ScrollText} size="lg" strokeWidth={2} />}
           >
             {t('label.playing.start_with_logs', 'Play with logs')}

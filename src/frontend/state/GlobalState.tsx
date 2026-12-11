@@ -16,7 +16,8 @@ import {
 import {
   DialogModalOptions,
   ExternalLinkDialogOptions,
-  HelpItem
+  HelpItem,
+  StoresFilters
 } from 'frontend/types'
 import { withTranslation } from 'react-i18next'
 import { getGameInfo, getLegendaryConfig } from '../helpers'
@@ -48,6 +49,7 @@ import {
   steamLibraryStore
 } from '../helpers/electronStores'
 import { DEFAULT_THEME, isBuiltinTheme, migrateTheme } from '../helpers/themes'
+import { withStoreEnabled } from '../helpers/storesFilters'
 import { NileRegisterData } from 'common/types/nile'
 import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
@@ -685,8 +687,25 @@ class GlobalState extends PureComponent<Props> {
     }
   }
 
-  handleSuccessfulLogin = (runner: Runner) => {
+  enableStoreFilter = (runner: Runner) => {
     storage.setItem('category', 'all')
+    let storedFilters: Partial<StoresFilters> | null = null
+    try {
+      const stored = storage.getItem('storesFilters')
+      storedFilters = stored
+        ? (JSON.parse(stored) as Partial<StoresFilters>)
+        : null
+    } catch {
+      storedFilters = null
+    }
+    storage.setItem(
+      'storesFilters',
+      JSON.stringify(withStoreEnabled(storedFilters, runner))
+    )
+  }
+
+  handleSuccessfulLogin = (runner: Runner) => {
+    this.enableStoreFilter(runner)
     this.refreshLibrary({
       runInBackground: false,
       library: runner
@@ -924,7 +943,7 @@ class GlobalState extends PureComponent<Props> {
       })
 
       await this.loadSteamUsers()
-      storage.setItem('category', 'all')
+      this.enableStoreFilter('steam')
       // The startup refresh may still be running; refresh Steam directly so the
       // new session's library is not dropped by refreshLibrary's guard.
       try {

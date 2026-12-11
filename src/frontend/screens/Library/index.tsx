@@ -34,12 +34,7 @@ import {
 } from 'frontend/helpers/library'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
-import {
-  automaticCategoryIds,
-  hasAutomaticCategory,
-  isGameInAutomaticCategory,
-  PRESET_UNCATEGORIZED
-} from './automaticCategories'
+import { matchesItchioFilters } from './itchioFilters'
 import { Category, PlatformsFilters, StoresFilters } from 'frontend/types'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import EmptyLibraryMessage from './components/EmptyLibrary'
@@ -47,6 +42,7 @@ import CategoriesManager from './components/CategoriesManager'
 import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
+import { normalizeStoresFilters } from 'frontend/helpers/storesFilters'
 
 const storage = window.localStorage
 
@@ -102,7 +98,9 @@ export default React.memo(function Library(): JSX.Element {
   const storesFiltersString = storage.getItem('storesFilters')
   if (storesFiltersString) {
     // If we have something stored, use that
-    initialStoresfilters = JSON.parse(storesFiltersString) as StoresFilters
+    initialStoresfilters = normalizeStoresFilters(
+      JSON.parse(storesFiltersString) as Partial<StoresFilters>
+    )
   } else {
     // Else, use the old `category` filter
     // TODO: we can remove this eventually after a few releases and just use the code of the if
@@ -112,9 +110,9 @@ export default React.memo(function Library(): JSX.Element {
       gog: gogCategories.includes(storedCategory),
       nile: amazonCategories.includes(storedCategory),
       sideload: sideloadedCategories.includes(storedCategory),
-      zoom: zoom.enabled && zoomCategories.includes(storedCategory),
+      zoom: zoomCategories.includes(storedCategory),
       itchio: itchioCategories.includes(storedCategory),
-      steam: steam.enabled && steamCategories.includes(storedCategory),
+      steam: steamCategories.includes(storedCategory),
       'humble-bundle': humbleBundleCategories.includes(storedCategory)
     }
   }
@@ -222,14 +220,32 @@ export default React.memo(function Library(): JSX.Element {
     setShowSteamOwnedOnly(value)
   }
 
-  // Free itch.io games are owned like any other, so this narrows the list
-  // instead of adding a store. Bundles get their own automatic category.
+  // Provenance of itch.io games: free, bundle and software games are owned
+  // like any other, so these narrow the list instead of adding a store.
+  // Bundle and software games are hidden unless their filter is on, so
+  // libraries with large bundles are not flooded by them.
   const [showFreeOnly, setShowFreeOnly] = useState(
     JSON.parse(storage.getItem('show_free_only') || 'false')
   )
   const handleShowFreeOnly = (value: boolean) => {
     storage.setItem('show_free_only', JSON.stringify(value))
     setShowFreeOnly(value)
+  }
+
+  const [showBundlesOnly, setShowBundlesOnly] = useState(
+    JSON.parse(storage.getItem('show_bundles_only') || 'false')
+  )
+  const handleShowBundlesOnly = (value: boolean) => {
+    storage.setItem('show_bundles_only', JSON.stringify(value))
+    setShowBundlesOnly(value)
+  }
+
+  const [showItchioSoftwareOnly, setShowItchioSoftwareOnly] = useState(
+    JSON.parse(storage.getItem('show_itchio_software_only') || 'false')
+  )
+  const handleShowItchioSoftwareOnly = (value: boolean) => {
+    storage.setItem('show_itchio_software_only', JSON.stringify(value))
+    setShowItchioSoftwareOnly(value)
   }
 
   const [showCategories, setShowCategories] = useState(false)
@@ -529,22 +545,13 @@ export default React.memo(function Library(): JSX.Element {
 
         // loop through selected categories and add all games in all those categories
         currentCustomCategories.forEach((category) => {
-          if (category === PRESET_UNCATEGORIZED) {
+          if (category === 'preset_uncategorized') {
             // in the case of the special "uncategorized" category, we read all
             // the categorized games and add the others to the list to show
             library.forEach((game) => {
               const gameId = `${game.app_name}_${game.runner}`
-              if (
-                !categorizedGames.has(gameId) &&
-                !hasAutomaticCategory(game)
-              ) {
+              if (!categorizedGames.has(gameId)) {
                 gamesInSelectedCategories.add(gameId)
-              }
-            })
-          } else if (automaticCategoryIds.includes(category)) {
-            library.forEach((game) => {
-              if (isGameInAutomaticCategory(game, category)) {
-                gamesInSelectedCategories.add(`${game.app_name}_${game.runner}`)
               }
             })
           } else {
@@ -581,8 +588,14 @@ export default React.memo(function Library(): JSX.Element {
         library = library.filter((game) => !game.isFamilyShare)
       }
 
-      if (showFreeOnly) {
+      if (showFreeOnly && itchio.username) {
         library = library.filter((game) => game.itchio_status === 'free')
+      }
+
+      if (itchio.username) {
+        library = library.filter((game) =>
+          matchesItchioFilters(game, showBundlesOnly, showItchioSoftwareOnly)
+        )
       }
 
       if (!showNonAvailable) {
@@ -660,6 +673,7 @@ export default React.memo(function Library(): JSX.Element {
     amazon.library,
     zoom.library,
     itchio.library,
+    itchio.username,
     steam.library,
     steam.enabled,
     humbleBundle.library,
@@ -679,6 +693,8 @@ export default React.memo(function Library(): JSX.Element {
     showUpdatesOnly,
     showSteamOwnedOnly,
     showFreeOnly,
+    showBundlesOnly,
+    showItchioSoftwareOnly,
     gameUpdates
   ])
 
@@ -776,6 +792,10 @@ export default React.memo(function Library(): JSX.Element {
         setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
         showFreeOnly,
         setShowFreeOnly: handleShowFreeOnly,
+        showBundlesOnly,
+        setShowBundlesOnly: handleShowBundlesOnly,
+        showItchioSoftwareOnly,
+        setShowItchioSoftwareOnly: handleShowItchioSoftwareOnly,
         sortDescending,
         sortInstalled,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),

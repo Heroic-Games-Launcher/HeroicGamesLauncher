@@ -155,7 +155,7 @@ export const Official: Story = {
     <Page>
       <Section
         title="Official · Windows and Linux"
-        description="Full-bleed artwork, used as-is for the Windows installer and taskbar, the Linux icon set, Flatpak and the window icon."
+        description="Transparent artwork with no background plate, used for the Windows installer and taskbar, the Linux icon set, Flatpak and the window icon."
       >
         {[SYSTEM_SURFACES.light, SYSTEM_SURFACES.dark].map((background) => (
           <Swatch key={background} background={background}>
@@ -180,7 +180,7 @@ export const MacOS: Story = {
     <Page>
       <Section
         title="macOS"
-        description="Same artwork on Apple's icon grid: an 824px squircle body inside the 1024px canvas, so it matches the size of the other Dock icons."
+        description="Same artwork sized to Apple's icon grid: the glyph fills the 824px body inside the 1024px canvas with no background plate, so it matches the size of the other Dock icons."
       >
         <Swatch background={SYSTEM_SURFACES.desktop}>
           <div

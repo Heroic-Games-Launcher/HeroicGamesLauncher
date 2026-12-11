@@ -949,7 +949,9 @@ export default function DownloadDialog({
 
     if (
       gameInstallInfo?.manifest &&
-      'tag_download_size' in gameInstallInfo.manifest
+      'tag_download_size' in gameInstallInfo.manifest &&
+      gameInstallInfo.manifest.tag_download_size?.length &&
+      sdlList.length
     ) {
       let total = 0
       for (const tag of sdlList) {
@@ -958,7 +960,9 @@ export default function DownloadDialog({
             (tds) => tds.tag === tag
           )?.size ?? 0
       }
-      return size(total)
+      if (total) {
+        return size(total)
+      }
     }
 
     if (gameInstallInfo?.manifest?.download_size) {
@@ -1016,7 +1020,11 @@ export default function DownloadDialog({
     }
 
     if (gameInstallInfo?.manifest) {
-      if ('tag_disk_size' in gameInstallInfo.manifest) {
+      if (
+        'tag_disk_size' in gameInstallInfo.manifest &&
+        gameInstallInfo.manifest.tag_disk_size?.length &&
+        sdlList.length
+      ) {
         let total = 0
         for (const tag of sdlList) {
           total +=
@@ -1024,7 +1032,9 @@ export default function DownloadDialog({
               (tds) => tds.tag === tag
             )?.size ?? 0
         }
-        return size(total)
+        if (total) {
+          return size(total)
+        }
       }
 
       return size(gameInstallInfo.manifest.disk_size)

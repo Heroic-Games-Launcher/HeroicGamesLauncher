@@ -6,7 +6,12 @@ import ContextProvider from 'frontend/state/ContextProvider'
 import Dropdown from '../Dropdown'
 import FilterOption, { FilterOptionList } from '../FilterOption'
 import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
+import {
+  isItchioBundleGame,
+  isItchioSoftwareGame
+} from 'frontend/screens/Library/itchioFilters'
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
+import { defaultStoresFilters } from 'frontend/helpers/storesFilters'
 import './index.css'
 
 type StoreKey =
@@ -40,6 +45,10 @@ export default function LibraryFilters() {
     setShowSupportOfflineOnly,
     showFreeOnly,
     setShowFreeOnly,
+    showBundlesOnly,
+    setShowBundlesOnly,
+    showItchioSoftwareOnly,
+    setShowItchioSoftwareOnly,
     showThirdPartyManagedOnly,
     setShowThirdPartyManagedOnly,
     showUpdatesOnly,
@@ -174,14 +183,37 @@ export default function LibraryFilters() {
       show: true
     },
     {
+      key: 'bundles',
+      label: t('header.show_bundles_only', 'From bundles'),
+      checked: showBundlesOnly,
+      set: setShowBundlesOnly,
+      defaultChecked: false,
+      show:
+        !!itchio.username &&
+        (showBundlesOnly ||
+          itchio.library.some((game) => isItchioBundleGame(game)))
+    },
+    {
       key: 'free',
       label: t('header.show_free_only', 'Free'),
       checked: showFreeOnly,
       set: setShowFreeOnly,
       defaultChecked: false,
       show:
-        showFreeOnly ||
-        itchio.library.some((game) => game.itchio_status === 'free')
+        !!itchio.username &&
+        (showFreeOnly ||
+          itchio.library.some((game) => game.itchio_status === 'free'))
+    },
+    {
+      key: 'itchioSoftware',
+      label: t('header.show_itchio_software_only', 'Itch.io Software & Assets'),
+      checked: showItchioSoftwareOnly,
+      set: setShowItchioSoftwareOnly,
+      defaultChecked: false,
+      show:
+        !!itchio.username &&
+        (showItchioSoftwareOnly ||
+          itchio.library.some((game) => isItchioSoftwareGame(game)))
     },
     {
       key: 'steamOwned',
@@ -226,16 +258,7 @@ export default function LibraryFilters() {
   ]
 
   const resetFilters = () => {
-    setStoresFilters({
-      legendary: true,
-      gog: true,
-      nile: true,
-      sideload: true,
-      zoom: true,
-      itchio: true,
-      steam: true,
-      'humble-bundle': true
-    })
+    setStoresFilters({ ...defaultStoresFilters })
     setPlatformsFilters({ win: true, linux: true, mac: true, browser: true })
     displayOptions.forEach((option) => option.set(option.defaultChecked))
   }
