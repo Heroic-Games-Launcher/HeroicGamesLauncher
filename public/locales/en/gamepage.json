@@ -75,6 +75,7 @@
             "prefix_warning": "The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
             "shared_prefix_warning": "This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.",
+            "steam_restart": "Steam closes while the game is removed and starts again if it was running.",
             "title": "Uninstall"
         },
         "update": {
