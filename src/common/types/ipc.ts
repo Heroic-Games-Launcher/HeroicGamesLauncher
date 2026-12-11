@@ -286,6 +286,8 @@ interface AsyncIPCFunctions {
   getSteamDownloadLimit: () => Promise<number>
   getAureliaIdleTimeout: () => Promise<number | undefined>
   setAureliaIdleTimeout: (minutes: number) => Promise<number>
+  getAureliaExitWithHeroic: () => Promise<boolean | undefined>
+  setAureliaExitWithHeroic: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (

@@ -71,6 +71,8 @@ const DAEMON_STARTUP_GRACE_MS = 15_000
 interface AureliaDaemonInfo {
   version: string
   pid: number
+  /** Process the daemon exits with. */
+  owner_pid?: number
 }
 
 /** Binary a daemon started from. */
@@ -218,7 +220,10 @@ async function startAureliaDaemon(): Promise<void> {
   const { dir, bin } = getAureliaBin()
   daemonSpawnedAt = Date.now()
   try {
-    const child = spawn(dir ? join(dir, bin) : bin, ['daemon'], {
+    const ownerArgs = (await exitsWithHeroic())
+      ? ['--owner-pid', String(process.pid)]
+      : []
+    const child = spawn(dir ? join(dir, bin) : bin, ['daemon', ...ownerArgs], {
       detached: true,
       stdio: 'ignore',
       windowsHide: true,
@@ -322,6 +327,31 @@ async function seedAureliaIdleTimeout(): Promise<void> {
   }
 }
 
+/** Aurelia feature for `daemon --owner-pid`. */
+const OWNER_PID_FEATURE = 'daemon.owner_pid'
+
+/** Setting on and Aurelia supports it. */
+async function exitsWithHeroic(): Promise<boolean> {
+  if (!configStore.get('aureliaExitWithHeroic', false)) return false
+  return aureliaHasFeature(OWNER_PID_FEATURE)
+}
+
+/** Exit-with-Heroic; undefined when unsupported. */
+export async function getAureliaExitWithHeroic(): Promise<boolean | undefined> {
+  if (!(await aureliaHasFeature(OWNER_PID_FEATURE))) return undefined
+  return configStore.get('aureliaExitWithHeroic', false)
+}
+
+/** Applies from the next daemon start. */
+export function setAureliaExitWithHeroic(enabled: boolean): boolean {
+  configStore.set('aureliaExitWithHeroic', enabled)
+  logInfo(
+    ['Aurelia daemon exits with Heroic:', String(enabled)],
+    LogPrefix.Steam
+  )
+  return enabled
+}
+
 /** Whether Aurelia holds a Steam session. */
 export function hasAureliaSession(): boolean {
   return existsSync(join(aureliaConfigDir, 'session.json'))
@@ -338,9 +368,15 @@ function runAureliaIfSession<T>(commandParts: string[]): Promise<T> {
 export async function stopAureliaDaemonOnExit(): Promise<void> {
   const info = readJsonFile<AureliaDaemonInfo>(aureliaDaemonInfoPath)
   if (!info?.pid || !isProcessAlive(info.pid)) return
+  // Linked daemon exits by itself
+  if (info.owner_pid === process.pid) return
   const startedHere = info.pid === spawnedDaemonPid
-  // Steam waits on --no-gui's children
-  if (hasAureliaSession() && !(isCLINoGui && startedHere)) return
+  const keep =
+    hasAureliaSession() &&
+    !configStore.get('aureliaExitWithHeroic', false) &&
+    // Steam waits on --no-gui's children
+    !(isCLINoGui && startedHere)
+  if (keep) return
 
   logInfo(
     `Stopping the Aurelia daemon (pid ${info.pid}) on exit`,
@@ -856,7 +892,8 @@ export async function aureliaHasFeature(feature: string): Promise<boolean> {
   const stamp = aureliaBinaryStamp()
   if (featureCache?.stamp !== stamp) {
     try {
-      const { features } = await runAurelia<AureliaFeaturesResponse>([
+      // Local: must not start the daemon
+      const { features } = await runAureliaLocal<AureliaFeaturesResponse>([
         'capabilities'
       ])
       featureCache = { stamp, features: features ?? [] }

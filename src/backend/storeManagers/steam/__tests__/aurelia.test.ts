@@ -27,7 +27,11 @@ jest.mock('backend/logger', () => ({
 jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/heroic' }))
 // Idle default already written
 jest.mock('../electronStores', () => ({
-  configStore: { get: () => true, set: () => undefined }
+  configStore: {
+    get: (key: string, fallback: unknown) =>
+      key === 'aureliaIdleTimeoutSeeded' ? true : fallback,
+    set: () => undefined
+  }
 }))
 
 function exec(stdout: string, stderr = ''): ExecResult {

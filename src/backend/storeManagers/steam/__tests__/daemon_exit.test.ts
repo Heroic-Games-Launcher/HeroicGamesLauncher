@@ -6,6 +6,7 @@ import { callRunner } from 'backend/launcher'
 
 const mockAppFolder = mkdtempSync(join(tmpdir(), 'heroic-aurelia-'))
 const mockEnv = { noGui: false }
+const mockStore = new Map<string, unknown>()
 
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('child_process', () => ({ spawn: jest.fn() }))
@@ -26,9 +27,13 @@ jest.mock('backend/logger', () => ({
   LogPrefix: { Steam: 'Steam' }
 }))
 jest.mock('backend/constants/paths', () => ({ appFolder: mockAppFolder }))
-// Idle default already written
 jest.mock('../electronStores', () => ({
-  configStore: { get: () => true, set: () => undefined }
+  configStore: {
+    get: (key: string, fallback: unknown) => mockStore.get(key) ?? fallback,
+    set: (key: string, value: unknown) => {
+      mockStore.set(key, value)
+    }
+  }
 }))
 
 const spawned = spawn as jest.MockedFunction<typeof spawn>
@@ -45,10 +50,21 @@ function load(): typeof import('../aurelia') {
 }
 
 /** Marker naming a live pid. */
-function writeMarker() {
+function writeMarker(ownerPid?: number) {
   writeFileSync(
     join(configDir, 'daemon.info'),
-    JSON.stringify({ version: '0.5.7', pid: process.pid })
+    JSON.stringify({ version: '0.5.7', pid: process.pid, owner_pid: ownerPid })
+  )
+}
+
+/** Aurelia reports these features. */
+function features(...list: string[]) {
+  run.mockImplementation(async (args) =>
+    Promise.resolve({
+      stdout:
+        args[0] === 'capabilities' ? JSON.stringify({ features: list }) : '{}',
+      stderr: ''
+    })
   )
 }
 
@@ -67,6 +83,9 @@ beforeEach(() => {
   rmSync(configDir, { recursive: true, force: true })
   mkdirSync(configDir, { recursive: true })
   mockEnv.noGui = false
+  mockStore.clear()
+  // Idle default already written
+  mockStore.set('aureliaIdleTimeoutSeeded', true)
   // Config resets mocks per test
   spawned.mockImplementation(
     () =>
@@ -127,6 +146,54 @@ describe('stopAureliaDaemonOnExit', () => {
   it('does nothing without a daemon', async () => {
     await load().stopAureliaDaemonOnExit()
     expect(spawnsOf('daemon', 'drain')).toHaveLength(0)
+  })
+})
+
+describe('exit with Heroic', () => {
+  it('links the daemon when supported', async () => {
+    mockStore.set('aureliaExitWithHeroic', true)
+    features('daemon.owner_pid')
+    await load().runAureliaCommand(['list'])
+
+    expect(spawnsOf('daemon', '--owner-pid', String(process.pid))).toHaveLength(
+      1
+    )
+  })
+
+  it('plain daemon on older Aurelia', async () => {
+    mockStore.set('aureliaExitWithHeroic', true)
+    features()
+    await load().runAureliaCommand(['list'])
+
+    expect(spawnsOf('daemon')).toHaveLength(1)
+  })
+
+  it('plain daemon when off', async () => {
+    features('daemon.owner_pid')
+    await load().runAureliaCommand(['list'])
+
+    expect(spawnsOf('daemon')).toHaveLength(1)
+  })
+
+  it('leaves a linked daemon alone', async () => {
+    writeMarker(process.pid)
+    await load().stopAureliaDaemonOnExit()
+
+    expect(spawnsOf('daemon', 'drain')).toHaveLength(0)
+  })
+
+  it('drains an unlinked daemon despite session', async () => {
+    mockStore.set('aureliaExitWithHeroic', true)
+    writeMarker()
+    login()
+    await load().stopAureliaDaemonOnExit()
+
+    expect(spawnsOf('daemon', 'drain')).toHaveLength(1)
+  })
+
+  it('reports unsupported as undefined', async () => {
+    features()
+    await expect(load().getAureliaExitWithHeroic()).resolves.toBeUndefined()
   })
 })
 
