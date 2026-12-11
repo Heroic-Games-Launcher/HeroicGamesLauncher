@@ -330,16 +330,21 @@ async function seedAureliaIdleTimeout(): Promise<void> {
 /** Aurelia feature for `daemon --owner-pid`. */
 const OWNER_PID_FEATURE = 'daemon.owner_pid'
 
+/** Stored choice; on by default. */
+function exitWithHeroicSetting(): boolean {
+  return configStore.get('aureliaExitWithHeroic', true)
+}
+
 /** Setting on and Aurelia supports it. */
 async function exitsWithHeroic(): Promise<boolean> {
-  if (!configStore.get('aureliaExitWithHeroic', false)) return false
+  if (!exitWithHeroicSetting()) return false
   return aureliaHasFeature(OWNER_PID_FEATURE)
 }
 
 /** Exit-with-Heroic; undefined when unsupported. */
 export async function getAureliaExitWithHeroic(): Promise<boolean | undefined> {
   if (!(await aureliaHasFeature(OWNER_PID_FEATURE))) return undefined
-  return configStore.get('aureliaExitWithHeroic', false)
+  return exitWithHeroicSetting()
 }
 
 /** Applies from the next daemon start. */
@@ -373,7 +378,7 @@ export async function stopAureliaDaemonOnExit(): Promise<void> {
   const startedHere = info.pid === spawnedDaemonPid
   const keep =
     hasAureliaSession() &&
-    !configStore.get('aureliaExitWithHeroic', false) &&
+    !(await exitsWithHeroic()) &&
     // Steam waits on --no-gui's children
     !(isCLINoGui && startedHere)
   if (keep) return

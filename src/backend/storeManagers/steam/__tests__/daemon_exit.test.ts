@@ -115,6 +115,17 @@ describe('stopAureliaDaemonOnExit', () => {
   })
 
   it('keeps the daemon with a session', async () => {
+    mockStore.set('aureliaExitWithHeroic', false)
+    features('daemon.owner_pid')
+    writeMarker()
+    login()
+    await load().stopAureliaDaemonOnExit()
+
+    expect(spawnsOf('daemon', 'drain')).toHaveLength(0)
+  })
+
+  it('keeps it on older Aurelia', async () => {
+    features()
     writeMarker()
     login()
     await load().stopAureliaDaemonOnExit()
@@ -168,7 +179,17 @@ describe('exit with Heroic', () => {
     expect(spawnsOf('daemon')).toHaveLength(1)
   })
 
+  it('links by default', async () => {
+    features('daemon.owner_pid')
+    await load().runAureliaCommand(['list'])
+
+    expect(spawnsOf('daemon', '--owner-pid', String(process.pid))).toHaveLength(
+      1
+    )
+  })
+
   it('plain daemon when off', async () => {
+    mockStore.set('aureliaExitWithHeroic', false)
     features('daemon.owner_pid')
     await load().runAureliaCommand(['list'])
 
@@ -183,7 +204,7 @@ describe('exit with Heroic', () => {
   })
 
   it('drains an unlinked daemon despite session', async () => {
-    mockStore.set('aureliaExitWithHeroic', true)
+    features('daemon.owner_pid')
     writeMarker()
     login()
     await load().stopAureliaDaemonOnExit()
