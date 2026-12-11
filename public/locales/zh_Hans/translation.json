@@ -55,7 +55,7 @@
         "error": {
             "add": {
                 "steam": {
-                    "body": "添加 {{game}} 到 Steam 失败，错误：{{newLine}} {{error}}",
+                    "body": "添加游戏 {{game}} 到 Steam 失败。错误信息：{{newLine}} {{error}}",
                     "title": "添加错误"
                 }
             },
@@ -100,7 +100,7 @@
                 "message": "Winetricks 在执行期间返回以下错误：{{newLine}}{{error}}",
                 "title": "Winetricks 错误"
             },
-            "moving": "移动游戏出错 {{error}}",
+            "moving": "迁移游戏时出错 {{error}}",
             "ubisoft-connect": {
                 "message": "在游戏前缀中安装 Ubisoft Connect 失败。查看我们的 wiki 页面 https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac 来手动安装它。",
                 "title": "Ubisoft Connect"
@@ -116,7 +116,7 @@
                 "running-gamemode": "Heroic 需要重启一次 Steam 才能管理此设备上的 Steam 快捷方式。请重启 Steam 后重试。",
                 "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",
                 "no-windows-build": "未找到启动该 Steam 游戏的任何 Windows 条目。",
-                "language-change": "无法更改 {{game}} 的游戏语言",
+                "language-change": "无法更改游戏 {{game}} 的语言设置",
                 "language-change-unknown": "",
                 "wine-not-ready": "Wine 的配置与此游戏不兼容。"
             },
@@ -136,7 +136,7 @@
             "steam-platform-switch": {
                 "title": "无法切换游戏版本"
             },
-            "steam-move-no-library": "选择要将游戏移动到的 Steam 库目录。"
+            "steam-move-no-library": "选择一个 Steam 库文件夹以迁移游戏。"
         },
         "info": {
             "update": {
@@ -249,14 +249,14 @@
                 "message": "游戏 {{game}} 的云端存档和本地存档发生冲突。请选择要保留的副本：\n\n{{files}}"
             }
         },
-        "choose-aurelia-binary": "",
+        "choose-aurelia-binary": "选择 Aurelia 二进制文件",
         "saveConflict": {
             "cancel": "取消",
             "title": "存档冲突",
             "keepCloud": "使用云端存档",
             "keepLocal": "使用本地存档",
-            "message": "游戏 {{game}} 的云端存档和本地存档发生冲突。请选择要保留的副本。",
-            "detail": "若使用本地存档，云端存档将被永久性覆盖。云端存档并未保留在本地备份中。"
+            "message": "游戏 {{game}} 的云端存档与本地存档发生冲突。请选择要保留的存档副本。",
+            "detail": "若使用本地存档，云端存档将被永久性覆盖。云端存档并没有本地备份。"
         },
         "windowsSteamPrefix": "选择 Windows Steam 前缀文件夹"
     },
@@ -317,7 +317,9 @@
             "queue-time": "添加于",
             "start-time": "启动于",
             "type": "类型",
-            "status": "状态"
+            "status": "状态",
+            "move-down": "下移",
+            "move-up": "上移"
         },
         "title": "下载",
         "ETA": "预计时间",
@@ -356,7 +358,7 @@
         "recovery": "刷新游戏库通常能解决问题。若问题依旧存在，请尝试清理缓存或重置 Heroic。",
         "version-caption": "Heroic {{version}}",
         "context": {
-            "error": "Error",
+            "error": "错误",
             "game": "游戏",
             "store": "商店",
             "runner": ""
@@ -366,7 +368,7 @@
         "install-info": {
             "trying-again": "正在重试……",
             "still-unavailable": "仍然不可用。尝试刷新游戏库，或从“更多”页面清理缓存。",
-            "description": "",
+            "description": "Heroic 无法从商店 {{store}} 加载游戏 {{game}} 的安装信息。",
             "title": "安装信息不可用",
             "try-again": "重试"
         },
@@ -383,11 +385,11 @@
         "copy-report": "",
         "unknown-game": "未知游戏",
         "boundary": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "Heroic 无法加载当前页面。刷新页面通常可以解决问题。",
+            "title": "遇到了某些问题"
         },
         "page": {
-            "subtitle": "Heroic 的其余部分仍可以正常工作。请返回您的游戏库，或稍后重试此页面。",
+            "subtitle": "Heroic 的其余部分仍在正常运行。请返回您的游戏库，或稍后重试此页面。",
             "title": "页面无法加载"
         },
         "report-download-failed": "错误报告下载失败，请重试。",
@@ -469,10 +471,10 @@
         "show_free_only": "免费"
     },
     "help": {
-        "amdfsr": "AMD FSR 1.0 全屏破解只支持 X11 下的 GE-Proton/TKG。它不支持 Valve Proton 或上游 Wine，并且不兼容 Wine-Wayland。",
+        "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
         "custom_themes_path": "请勿使用不可信来源的 CSS 文件。如有疑问，请在我们的 Discord 频道申请审核。",
         "custom_themes_wiki": "单击此处查看 Wiki，了解添加定制主题的更多详情。",
-        "dxvk": "DXVK 是一个基于 Vulkan 的转译层，适用于基于 DirectX 9, 10, 11 的游戏。启用它可能会改善兼容性，但也有概率带来一些问题（特别是基于旧版 DirectX 的游戏）。",
+        "dxvk": "DXVK 是一款基于 Vulkan 实现 DirectX 9/10/11 的游戏兼容层。启用此项可能会改善兼容性，但也有概率带来一些问题（特别是基于旧版 DirectX 的游戏）。",
         "dxvkfpslimit": "设置 DXVK 游戏帧率上限",
         "esync": "Esync 只支持 Proton 10 及更早的 Wine 补丁版本。它已从 Proton 11 中移除，并被上游 Wine 版本忽略。",
         "fsync": "仅当 NTSync 不可用时（例如内核版本早于 6.14，或 /dev/ntsync 不可用），才会使用 Fsync 作为备用方案。",
@@ -502,14 +504,14 @@
             "part3": "手动同步：选择下载以下载存储在云端的存档。选择上传将会把本地存档上传到云端。强制下载将会忽略本地版本，强制上传将会忽略云端版本。",
             "part4": "自动同步存档功能将会在每次开始和结束游戏时触发。"
         },
-        "vkd3d": "VKD3D 是一个基于 Vulkan 的 DirectX 12 游戏转译层。启用此项可能会显著提高兼容性。但它对于旧版 DirectX 游戏没有效果，这需要 DXVK。",
+        "vkd3d": "VKD3D 是一款基于 Vulkan 实现 DirectX 12 的游戏兼容层。启用此项可能会显著改善兼容性。不适用于基于旧版 DirectX 的游戏（需要 DXVK）。",
         "wine": {
             "part1": "Heroic 启动器会在以下文件夹中查找现有的 Wine/Proton/CrossOver：",
             "part2": "如果在其它位置，请使用软链接连接到其中一个文件夹"
         },
         "disable_logs": "复选框切换为“开启”，可禁用大多数的日志信息写入（不包括关键信息）。请务必在上报任何问题之前关闭此设置。",
         "dxvknvapi": "DXVK-NVAPI 是基于 DXVK 和 linux 原生 NVAPI 构建的 NVAPI 实现，它允许在 Nvidia GPU 上使用 DLSS。",
-        "disablePlaytimeSync": "不再与指定的游戏商店服务器同步游戏时长（目前仅支持 GOG）",
+        "disablePlaytimeSync": "不再与指定游戏商店服务器同步游戏时长",
         "gamescope": {
             "fpsLimiterNoFocus": "游戏失去焦点时，Gamescope 的帧率限制。",
             "upscaleMethod": "Gamescope 采用的超采样方式。",
@@ -552,7 +554,7 @@
         "dxfpslimit": "设置基于 DirectX (9-12) 的游戏的帧率上限",
         "advertiseAvxForRosetta": "在 Apple Silicon Mac 机器上通过 Rosetta 运行 Windows 游戏时启用 AVX 指令集支持。这对于一些需要 AVX 支持的游戏如《死亡搁浅》等来说可能是必需的。",
         "wine-hdr": "HDR 提供更明亮的高潮和更深的对比增强色彩。要让 HDR 工作，显示器和游戏都必须支持 HDR。",
-        "wine-wayland": "Wine-Wayland 驱动程序允许游戏在 Wayland 显示协议下原生运行。它仍处于实验阶段，可能会导致部分游戏无法正常运行。在 GE-Proton 和 Proton-CachyOS 上，该驱动程序使用 `PROTON_ENABLE_WAYLAND` 参数；Valve Proton 可能会忽略此参数。",
+        "wine-wayland": "Wine-Wayland 驱动支持在 Wayland 显示协议下原生运行游戏。该功能仍处于实验阶段，可能会导致部分游戏无法正常运行。对于 GE-Proton / Proton-CachyOS 版本，使用 `PROTON_ENABLE_WAYLAND` 变量开启功能；Valve 版 Proton 可能会忽略该变量。",
         "analytics": "允许 Heroic 收集所有匿名使用数据，以帮助改进应用。需要重启才能生效。",
         "WoW64": "新版 WoW64 模式允许在 64 位 Wine 前缀下运行 32 位 Windows 游戏，而无需 32 位主机库。Wine 11 完全支持此功能，但 Proton 仍需手动启用。",
         "nvidiaprime": {
@@ -560,9 +562,9 @@
             "link": "前往 wiki 获取更多详情"
         },
         "hide-window-on-protocol-launch": "从外部启动游戏时，保持 Heroic 窗口隐藏（比如从 Steam 启动被“添加到 Steam”的游戏）。",
-        "dlssUpgrade": "需要 GE-Proton / Proton-CachyOS 以及 NVIDIA RTX GPU。Valve Proton 会忽略这些变量。",
-        "disableProtonFixes": "",
-        "fsr4Upgrade": "",
+        "dlssUpgrade": "需要 GE-Proton / Proton-CachyOS 版本以及 NVIDIA RTX GPU。Valve 版 Proton 会忽略当前变量。",
+        "disableProtonFixes": "当 Proton fix 导致游戏崩溃时，请启用此开关。这项设置仅影响由 UMU 应用的修复程序，不会影响 Proton 本身。",
+        "fsr4Upgrade": "需要 GE-Proton / Proton-CachyOS 版本或 umu-protonfixes。Valve 版 Proton 可能已包含更新后的 DLL 文件。",
         "nvapiMode": "Proton 默认启用 NVAPI。若游戏在非 NVIDIA GPU 上崩溃或卡顿，请选择“禁用”；若游戏未自动启用 DLSS，请选择“强制开启”。",
         "backupSaves": "存档采用增量备份，保存到默认安装路径下的 Saves_Backup 文件夹中",
         "useOptiScaler": "",
@@ -988,7 +990,7 @@
             "detect-failed": "无法自动检测到存档路径。请在下方手动选择路径，或查看 Heroic 日志以了解详情。"
         },
         "select_theme": "选择主题",
-        "showfps": "显示帧率（DX 9, 10, 11）",
+        "showfps": "显示帧率（DX9/10/11）",
         "start-in-tray": "启动时最小化",
         "steamruntime": "使用 Steam 运行时",
         "winecrossoverbottle": "CrossOver 容器",
@@ -1072,13 +1074,13 @@
         "show_valve_proton": {
             "confirmation": {
                 "dont_show": "不再显示",
-                "message": "建议在 Heroic 中使用定制 Proton 分支（例如 GE-Proton、Proton-CachyOS 等），因为 Valve 的 Proton 版本缺少 winetricks 和 protofixes。当然，如有需要，您仍可以使用 Valve 的版本。",
+                "message": "建议在 Heroic 中使用 Proton 定制版（例如 GE-Proton、Proton-CachyOS 等），因为 Valve 版 Proton 缺少 winetricks 和 protofixes。当然，您仍可以按需使用 Valve 版本。",
                 "show": "我明白了，显示它们",
                 "title": "是否继续？"
             },
-            "info_label": "已忽略 Valve Proton",
-            "label": "允许使用 Valve Proton 构建运行游戏",
-            "wine_selector_warning": "默认忽略 Valve 版本的 Proton，可在高级全局设置中选择启用"
+            "info_label": "已忽略 Valve 版 Proton",
+            "label": "允许使用 Valve 版 Proton 构建运行游戏",
+            "wine_selector_warning": "默认忽略 Valve 版 Proton，可在高级全局设置中选择启用"
         },
         "WoW64": "强制启用 WoW64 模式",
         "scripts": "脚本",
@@ -1300,7 +1302,7 @@
         "clear-cache": "清理 Heroic 缓存",
         "copiedToClipboard": "已复制到剪贴板！",
         "copyToClipboard": "复制所有设置到剪贴板",
-        "default_hint": "此部分的更改仅在安装游戏时作为默认值应用。如果你想改变一个已经安装的游戏的设置，使用游戏页面的设置按钮。",
+        "default_hint": "本小节仅用于更改游戏安装时的默认设置。若您想更改已安装游戏的设置，请前往游戏页面进行设置。",
         "eacRuntime": {
             "gameModeRequired": {
                 "message": "需要 GameMode 才能让 EAC runtime 在 Flatpak 上工作。是否立即启用 GameMode？",
@@ -1578,7 +1580,7 @@
             "back": "返回",
             "forward": "前进",
             "openInBrowser": "在浏览器中打开",
-            "reload": "重新加载页面",
+            "reload": "刷新页面",
             "enableGameInput": "",
             "home": "前往商店主页",
             "disableGameInput": ""
@@ -1639,7 +1641,7 @@
     },
     "category-settings": {
         "remove-category": "删除分类",
-        "delete-question": "继续操作将永久删除此分类且所有先前该分类下的游戏将不再属于此分类。继续吗？",
+        "delete-question": "这将永久删除此分类，它将从所有游戏的分类标签中移除。确认继续？",
         "new-category": "新分类",
         "add-new-category": "添加新分类",
         "cancel": "取消",
@@ -1657,7 +1659,7 @@
         "noGames": "你的仓库是空的。<br /><br />单击<4>此处</4>登录你的 Epic、GOG.com 或 Amazon 账号。登录后，你的游戏会出现在库中。<br /><br />要使用其它来源的应用或游戏，请单击手动添加。",
         "noResultsTitle": "未找到游戏",
         "description": "<0>登录</0>您的 Epic、GOG、Amazon、itch.io 或 Zoom 账户，随后您的游戏将在此显示。您也可以手动添加其他来源的游戏。",
-        "title": "您的游戏库目前为空。",
+        "title": "当前游戏库为空。",
         "backupHint": "拥有 Heroic 备份？<2>从备份恢复后，即可从上次中断的地方继续</2>。"
     },
     "adtraction-locked": {
@@ -2282,10 +2284,15 @@
     },
     "carousel": {
         "slide": "",
-        "show": "",
+        "show": "跳转到第 {{index}} 张",
         "roleDescription": "",
-        "pause": "",
-        "position": "",
-        "play": ""
+        "pause": "暂停幻灯片",
+        "position": "{{index}} / {{total}}",
+        "play": "播放幻灯片",
+        "next": "下一张",
+        "previous": "上一张",
+        "loading": "正在加载图片",
+        "expand": "全屏",
+        "close": "退出全屏"
     }
 }

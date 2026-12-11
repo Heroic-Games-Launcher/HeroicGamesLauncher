@@ -536,7 +536,8 @@
         "unavailable": "Nem érhető el",
         "delisted": "Már nincs listázva",
         "moving-preparing": "Előkészítés…",
-        "moving-short": "Áthelyezés"
+        "moving-short": "Áthelyezés",
+        "paused": "Szüneteltetve"
     },
     "submenu": {
         "addShortcut": "Parancsikon hozzáadása",

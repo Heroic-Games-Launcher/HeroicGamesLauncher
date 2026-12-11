@@ -2279,6 +2279,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Pàgina següent",
+        "previous": "Pàgina anterior"
     }
 }

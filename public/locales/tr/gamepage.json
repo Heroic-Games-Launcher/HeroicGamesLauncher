@@ -538,7 +538,8 @@
         "unavailable": "DLC yok",
         "moving-preparing": "Hazırlanıyor…",
         "moving-short": "Taşınıyor",
-        "delisted": ""
+        "delisted": "",
+        "paused": "Duraklatıldı"
     },
     "submenu": {
         "addShortcut": "Kısayol ekle",
