@@ -942,7 +942,7 @@ class GlobalState extends PureComponent<Props> {
     let gogLibrary = this.loadGOGLibrary(overrides)
     if (gog.username && (!gogLibrary.length || !gog.library.length)) {
       window.api.logInfo('No cache found, getting data from gog...')
-      await window.api.refreshLibrary('gog')
+      await window.api.refreshLibrary({ library: 'gog' })
       gogLibrary = this.loadGOGLibrary(overrides)
     }
 
@@ -951,7 +951,7 @@ class GlobalState extends PureComponent<Props> {
       zoomLibrary = this.loadZoomLibrary(overrides)
       if (zoom.username && (!zoomLibrary.length || !zoom.library.length)) {
         window.api.logInfo('No cache found, getting data from zoom...')
-        await window.api.refreshLibrary('zoom')
+        await window.api.refreshLibrary({ library: 'zoom' })
         zoomLibrary = this.loadZoomLibrary(overrides)
       }
     }
@@ -962,7 +962,7 @@ class GlobalState extends PureComponent<Props> {
       steamLibrary = this.loadSteamLibrary(overrides)
       if (!steamLibrary.length || !steam.library.length) {
         window.api.logInfo('No cache found, getting data from steam...')
-        await window.api.refreshLibrary('steam')
+        await window.api.refreshLibrary({ library: 'steam' })
         steamLibrary = this.loadSteamLibrary(overrides)
       }
     }
@@ -970,14 +970,14 @@ class GlobalState extends PureComponent<Props> {
     let amazonLibrary = nileLibraryStore.get('library', [])
     if (amazon.user_id && (!amazonLibrary.length || !amazon.library.length)) {
       window.api.logInfo('No cache found, getting data from nile...')
-      await window.api.refreshLibrary('nile')
+      await window.api.refreshLibrary({ library: 'nile' })
       amazonLibrary = this.loadAmazonLibrary(overrides)
     }
 
     let itchioLibrary = this.loadItchioLibrary(overrides)
     if (itchio.username && (!itchioLibrary.length || !itchio.library.length)) {
       window.api.logInfo('No cache found, getting data from itch.io...')
-      await window.api.refreshLibrary('itchio')
+      await window.api.refreshLibrary({ library: 'itchio' })
       itchioLibrary = this.loadItchioLibrary(overrides)
     }
 
@@ -1031,7 +1031,8 @@ class GlobalState extends PureComponent<Props> {
   refreshLibrary = async ({
     checkForUpdates,
     runInBackground = true,
-    library = undefined
+    library = undefined,
+    localOnly = false
   }: RefreshOptions): Promise<void> => {
     if (this.state.refreshing) return
 
@@ -1041,7 +1042,7 @@ class GlobalState extends PureComponent<Props> {
     })
     window.api.logInfo(`Refreshing ${library} Library`)
     try {
-      await window.api.refreshLibrary(library)
+      await window.api.refreshLibrary({ library, localOnly })
       return await this.refresh(library, checkForUpdates)
     } catch (error) {
       window.api.logError(`Library refresh failed: ${String(error)}`)
@@ -1123,7 +1124,6 @@ class GlobalState extends PureComponent<Props> {
         const updatedGamesUpdates = gameUpdates.filter(
           (game) => game !== appName
         )
-        // This avoids calling legendary again before the previous process is killed when canceling
         this.refreshLibrary({
           checkForUpdates: true,
           runInBackground: true,
@@ -1138,7 +1138,11 @@ class GlobalState extends PureComponent<Props> {
         })
       }
 
-      this.refreshLibrary({ runInBackground: true, library: runner })
+      this.refreshLibrary({
+        runInBackground: true,
+        library: runner,
+        localOnly: runner === 'legendary'
+      })
 
       this.setState({ libraryStatus: newLibraryStatus, ...closedDialogState })
     }
@@ -1209,7 +1213,8 @@ class GlobalState extends PureComponent<Props> {
       this.refreshLibrary({
         checkForUpdates: false,
         runInBackground: true,
-        library: runner
+        library: runner,
+        localOnly: runner === 'legendary'
       })
     })
 
