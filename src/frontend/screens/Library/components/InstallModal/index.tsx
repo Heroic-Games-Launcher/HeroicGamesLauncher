@@ -153,7 +153,10 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
       return 'Mac'
     }
 
-    if (isLinux && gameInfo?.is_linux_native) {
+    // When a game has a Linux upload, prefer it on Linux. Windows stays
+    // selectable through Wine, like other stores' Windows default.
+    // Skip ARM: Linux uploads are x86_64 and need FEX/box64 there.
+    if (isLinux && !isLinuxArm && gameInfo?.is_linux_native) {
       return 'linux'
     }
 
