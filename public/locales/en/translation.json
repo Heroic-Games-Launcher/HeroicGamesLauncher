@@ -28,6 +28,11 @@
             "description": "Heroic can use GOG affiliate links when you visit the GOG store. If you buy something after clicking through from Heroic, GOG shares a small commission with us — at no extra cost to you. We don't see or track which games you buy, or anything else about your purchases: GOG only knows that someone came from Heroic. This is off by default, and you can change it whenever you like in Heroic's advanced settings.",
             "title": "Support Heroic with your GOG purchases",
             "toggle": "Use GOG affiliate links"
+        },
+        "humblePrompt": {
+            "description": "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings.",
+            "title": "Support Heroic with your Humble purchases",
+            "toggle": "Use Humble Bundle affiliate links"
         }
     },
     "analyticsModal": {
@@ -826,6 +831,10 @@
         "wine-wayland": "The Wine-Wayland driver allows games to run natively under the Wayland display protocol. It is still experimental and may break some games. On GE-Proton and Proton-CachyOS this uses PROTON_ENABLE_WAYLAND; Valve Proton may ignore it.",
         "WoW64": "The new WoW64 mode runs 32-bit Windows games on a 64-bit Wine prefix without 32-bit host libraries. It is fully supported in Wine 11, but still opt-in in Proton."
     },
+    "humble": {
+        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings.",
+        "thirty_two_bit": "This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog."
+    },
     "import-export": {
         "action": {
             "browse": "Browse",
@@ -1054,6 +1063,7 @@
         "description_amazon": "Claim and play games with Amazon Prime Gaming.",
         "description_epic": "Buy and play games from the Epic Games Store.",
         "description_gog": "Buy and play DRM free games from GOG.com.",
+        "description_humble_bundle": "Play games from your Humble Bundle library.",
         "description_itchio": "Discover and play indie games from itch.io.",
         "description_steam": "Buy and play games from Steam.",
         "description_zoom": "Buy and play DRM free games from Zoom Platform.",
@@ -1079,6 +1089,7 @@
         "title_amazon": "Amazon Games",
         "title_epic": "Epic Games",
         "title_gog": "GOG",
+        "title_humble_bundle": "Humble Bundle",
         "title_itchio": "itch.io",
         "title_steam": "Steam",
         "title_zoom": "Zoom Platform"
@@ -1349,6 +1360,8 @@
         "disableGuideButton": {
             "description": "Stop the Guide/PS button from opening console mode. You can still enter it from the library."
         },
+        "disableHumbleAffiliate": "Disable Humble affiliate link",
+        "disableHumbleAffiliateDescription": "Buying Humble Bundle games through Heroic helps support the project.",
         "disableNTSync": "Disable NTSync (troubleshooting)",
         "disableNTSync-description": "Fall back to fsync/wineserver when a game hangs or stutters with NTSync",
         "disablePlaytimeSync": "Disable playtime synchronization",
@@ -1462,6 +1475,7 @@
                 "game-log": "Game log of {{gameTitle}}",
                 "gog": "GOG log",
                 "heroic": "General Heroic log",
+                "humble": "Humble Bundle log",
                 "itchio": "itch.io log",
                 "legendary": "Epic Games / Legendary log",
                 "nile": "Amazon / Nile log",
