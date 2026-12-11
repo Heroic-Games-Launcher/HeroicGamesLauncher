@@ -95,6 +95,13 @@
   color: var(--text-secondary);
 }
 
+.InstallModal__steamLibraryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+}
+
 .InstallModal__toggle {
   display: flex;
   align-items: center;

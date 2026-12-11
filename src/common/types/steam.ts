@@ -52,6 +52,8 @@ export interface SteamLaunchTargets {
 export interface SteamInstallLibrary {
   path: string
   free_bytes: number | null
+  /** Which Steam client owns this library. */
+  source?: 'host' | 'windows'
 }
 
 /** Best-effort DRM information for an installed Steam game. */
@@ -77,6 +79,7 @@ export interface SteamWindowsRuntimeStatus {
   supported: boolean
   runnerConfigured: boolean
   runnerPath?: string
+  winePrefix?: string
 }
 
 export interface SteamInstallLanguages {

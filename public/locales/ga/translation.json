@@ -2219,6 +2219,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "An chéad leathanach eile",
+        "previous": "Leathanach roimhe seo"
     }
 }

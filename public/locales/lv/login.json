@@ -55,7 +55,8 @@
         "signingIn": "Notiek pieteikšanās…",
         "submitCode": "Iesniegt kodu",
         "username": "Lietotājvārds",
-        "welcome": "Pieteikšanās Steam"
+        "welcome": "Pieteikšanās Steam",
+        "loadingLibrary": "Pieteikšanās izdevusies, ielādē jūsu bibliotēku…"
     },
     "welcome": "Laipni lūdzam!"
 }

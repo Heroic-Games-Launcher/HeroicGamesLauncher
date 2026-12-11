@@ -27,10 +27,10 @@ export default function CategoryFilter() {
     }
   }
 
+  const categoriesList = customCategories.listCategories()
+
   const selectAll = () => {
-    setCurrentCustomCategories(
-      ['preset_uncategorized'].concat(customCategories.listCategories())
-    )
+    setCurrentCustomCategories(['preset_uncategorized'].concat(categoriesList))
   }
 
   const categoryRow = (label: string, value?: string) => {
@@ -47,8 +47,6 @@ export default function CategoryFilter() {
       />
     )
   }
-
-  const categoriesList = customCategories.listCategories()
 
   return (
     <Dropdown

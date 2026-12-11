@@ -2276,6 +2276,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "Neste side",
+        "previous": "Forrige side"
     }
 }

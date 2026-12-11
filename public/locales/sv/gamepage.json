@@ -518,7 +518,8 @@
         "unavailable": "Inte tillgängligt",
         "delisted": "Säljs inte längre",
         "moving-preparing": "Förbereder…",
-        "moving-short": "Flyttar"
+        "moving-short": "Flyttar",
+        "paused": "Pausad"
     },
     "submenu": {
         "addShortcut": "Skapa genväg",

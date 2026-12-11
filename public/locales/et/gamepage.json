@@ -5,25 +5,25 @@
             "path": "Valige uus paigalduskoht",
             "title": "Muuda mängude paigaldamiskohta"
         },
-        "choose": "Valige",
+        "choose": "Vali",
         "importpath": "Valige mängude kaust, mida importida",
         "move": {
             "message": "See võib võtta kaua aega, kas olete kindel?",
             "path": "Valige, kuhu soovite liigutada",
             "title": "Liiguta mängu paigaldus",
             "steamMessage": "Steami Storage Manager avaneb selleks, et kolida see mäng teisele draivile. Heroic värskendab ennast, kui see tehtud saab.",
-            "steam-warning": "",
+            "steam-warning": "Olge teadlik, et see võib kaua aega võtta. Steam peab liigutamise ajal olema suletud.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "Jäta sihtkoha koopia alles",
+                "keep-source": "Jäta praegune koopia alles",
+                "message": "{{game}} on juba paigaldatud sihtkoha varamus:\n{{destination}}\n\nMillise koopia soovite te alles jätta? Teine kustutatakse.",
+                "title": "Mäng on juba paigaldatud"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Praegune asukoht",
+            "steam-confirm": "Liiguta",
+            "steam-destination": "Sihtkoht",
+            "steam-close": "Sulgege Steam, kui see jookseb taustal. See käivitub uuesti vaid juhul, kui see jooksis taustal.",
+            "steam-no-destination": "Ühtegi teist Steami varamu kausta pole olemas, kuhu see liigutada. Lisage enne ketas Steami."
         },
         "no": "EI",
         "repair": {
@@ -38,8 +38,8 @@
             "image": "Vali pilt"
         },
         "sideload": {
-            "exe": "Vali käivitatav programm",
-            "launcher-exe": ""
+            "exe": "Vali programmifail",
+            "launcher-exe": "Vali käivitaja programmifail"
         },
         "stopInstall": {
             "keepInstalling": "Jätka paigaldamist",
@@ -56,11 +56,11 @@
             "message": "Kas soovite desinstalleerida \"{{title}}\"?",
             "settingcheckbox": "Kustuta seaded ja eemalda logi{{newLine}}Märkus: seda ei saa tagasi võtta. Kõik muudetud seaded unustatakse ja logi kustutatakse.",
             "title": "Desinstalleeri",
-            "prefix_warning": "Selle mängu WinePrefiks on vaikimisi prefiks. Kui soovite seda tõesti kustutada, peate seda käsitsi tegema.",
+            "prefix_warning": "Selle mängu Wine'i prefiks on vaikimisi prefiks. Kui soovite seda tõesti kustutada, peate seda käsitsi tegema.",
             "dlc": "Kas soovite desinstalleerida \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Epicu mänge ei saa desinstalleerida samal ajal, kui teist Epicu mängu paigaldatakse.",
             "gameIsRunning": "{{title}} hetkel jookseb. Sulgege mäng, et see desinstalleerida.",
-            "shared_prefix_warning": ""
+            "shared_prefix_warning": "See mäng kasutab käivitaja prefiksi, mida võivad teised skaneeritud mängu jagada. Eemaldage käivitaja, et see prefiks kustutada."
         },
         "update": {
             "message": "Sellele mängule on saadaval uuendus, rakenda uuendus kohe?",
@@ -71,8 +71,8 @@
         "close": "Sulge",
         "select-install-path": "Vali Steami paigaldusasukoht",
         "selectLaunchOption": {
-            "body": "Palun valige selle mängu jaoks käivitusvalik (seda saab mängu sätetest hiljem muuta):",
-            "title": "Valige käivitusvalik ({{seconds}}s)"
+            "body": "Palun valige selle mängu jaoks käivitusvalik (seda saab mängu seadetest hiljem muuta):",
+            "title": "Vali käivitusvalik ({{seconds}}s)"
         },
         "warning": {
             "title": "Hoiatus"
@@ -127,7 +127,7 @@
         "next": "Järgmine",
         "skip-installer": {
             "title": "Jäta vahele",
-            "subtitle": "Mul juba on käivitatav mänguprogramm, millega saan mängu mängida"
+            "subtitle": "Mul juba on mängu programmifail, millega saan mängu mängida"
         },
         "run-installer": {
             "subtitle": "Mängul on paigaldusprogramm, mida pean käitama, enne kui seda mängida saan",
@@ -145,15 +145,15 @@
         "downloadSize": "Allalaadimise suurus",
         "firstPlayed": "Esimest korda mängitud",
         "getting-download-size": "Allalaadimise suuruse pärimine",
-        "getting-install-size": "Installatsiooni suuruse pärimine",
+        "getting-install-size": "Paigalduse suuruse pärimine",
         "installSize": "Paigaldamise suurus",
         "language": "Keel",
         "lastPlayed": "Viimati mängitud",
         "neverPlayed": "Mitte kunagi",
-        "platform": "Valige paigaldatava platvormi versioon",
+        "platform": "Vali platvormi versioon, mida paigaldada",
         "requirements": "Süsteeminõuded",
         "totalPlayed": "Mängitud aeg",
-        "dlcs": "DLC'd",
+        "dlcs": "DLC-d",
         "branch": {
             "disabled": "Keelatud",
             "select": "Vali beetakanal",
@@ -171,29 +171,29 @@
         "install_info": "Paigaldamise info",
         "achievements": "Saavutused",
         "details": "Mängu üksikasjad",
-        "about": "Info",
+        "about": "Teave",
         "hoursPlayedShort": "{{hours}} tundi",
         "overview": "Ülevaade",
         "tabs": "Teave mängu kohta",
         "detailsSection": "Üksikasjad",
-        "heroicLogoAlt": "Heroic Games Launcher",
-        "info": "Info",
-        "installation": "Peata paigaldamine",
-        "logoAlt": "",
-        "backgroundAlt": "",
-        "showMore": "",
-        "showLess": "",
-        "openStorePage": "",
-        "screenshotAlt": "",
-        "screenshots": "",
-        "coverAlt": ""
+        "heroicLogoAlt": "Heroic Games Launcher logo",
+        "info": "Teave",
+        "installation": "Paigaldamine",
+        "logoAlt": "{{title}} logo",
+        "backgroundAlt": "{{title}} kunst",
+        "showMore": "Näita rohkem",
+        "showLess": "Näita vähem",
+        "openStorePage": "Ava mängu lehekülg",
+        "screenshotAlt": "{{title}} kuvatõmmis {{index}}",
+        "screenshots": "Kuvatõmmised",
+        "coverAlt": "{{title}} kaanekunst"
     },
     "gamecard": {
         "moving": "Liigutamine",
         "repairing": "Parandamine"
     },
     "generic": {
-        "error": "Teadmata viga",
+        "error": "Tundmatu viga",
         "noDescription": "Kirjeldus puudub"
     },
     "hours": "Tunnid",
@@ -204,14 +204,14 @@
     },
     "howLongToBeat": "Kui kaua, et lõpuni mängida",
     "info": {
-        "canRunOffline": "Võrguühendus nõutud",
+        "canRunOffline": "Võrguühendus vajalik",
         "installedPlatform": "Paigaldatud platvorm",
         "path": "Paigalduskoht",
         "size": "Suurus",
-        "syncsaves": "Sünkrooni salvestised",
+        "syncsaves": "Salvestuste sünkroonimine",
         "version": "Versioon",
         "apple-gaming-wiki": "AppleGamingWiki hinne",
-        "clickToOpen": "Avamiseks klõpsake",
+        "clickToOpen": "Klikkige, et avada",
         "game-scores": "Mängu skoorid",
         "installedInfo": "Paigaldatud teave",
         "protondb-compatibility-info": "Protoni ühilduvustase",
@@ -219,7 +219,7 @@
         "third-party-app": "Kolmanda osapoole haldur",
         "genres": "Žanrid",
         "steamdeck": {
-            "unsupported": "Mitte toetatud",
+            "unsupported": "Ei ole toetatud",
             "playable": "Mängitav",
             "unknown": "Tundmatu",
             "verified": "Kinnitatud"
@@ -236,7 +236,7 @@
     "install": {
         "disk-space-left": "Vaba ruumi",
         "not-enough-disk-space": "Ei ole piisavalt kettaruumi",
-        "path": "Valige paigaldustee",
+        "path": "Vali paigaldustee",
         "path-not-writtable": "Hoiatus: tee ei pruugi olla kirjutatav.",
         "space-after-install": "Pärast paigaldamist",
         "wineprefix": "WinePrefiks",
@@ -253,20 +253,20 @@
         },
         "flatpak-path-not-writtable": "Viga: Liivakasti ligipääsu ei ole antud sellele asukohale, jätkates esineb andmete kadumine.",
         "free": "vaba",
-        "steam-no-libraries": "Steami varamu kaustasi ei leitud — lisage enne Steami draiv.",
+        "steam-no-libraries": "Steami varamu kaustu ei leitud — lisage enne Steami draiv.",
         "steam-path": "Paigalduskoht (Steami varamu)",
         "linux-arm-native-warning": "Natiivsed Linuxi mängud on kompileeritud x86_64 jaoks ja vajavad emulaatorit, näiteks FEX, et olla ARMi arhitektuuril mängitavad. Windowsi versiooni paigaldamine on soovitatav.",
         "tabs": {
-            "dlcs": "DLC'd",
-            "installation": "Peata paigaldamine",
+            "dlcs": "DLC-d",
+            "installation": "Paigaldamine",
             "wine": "Wine",
-            "components": "",
-            "ariaLabel": ""
+            "components": "Komponendid",
+            "ariaLabel": "Paigalda sektsioonid"
         },
         "components": {
-            "required": ""
+            "required": "Vajalik"
         },
-        "steam-single-library": ""
+        "steam-single-library": "See mäng paigaldatakse teie Steami varamusse"
     },
     "label": {
         "game": {
@@ -284,7 +284,7 @@
         },
         "launching": "Käivitamine",
         "ubisoft": "Ubisoft Connecti installimine",
-        "redist": "Vajalike pakkide paigaldamine",
+        "redist": "Vajaliku tarkvara paigaldamine",
         "winetricks": "Winetricksi pakkide paigaldamine",
         "steam": {
             "installing": "Paigaldamine",
@@ -320,20 +320,20 @@
         "default": "Vaikimisi"
     },
     "not_logged_in": {
-        "epic": "Te pole Epic kontoga Heroicusse sisse logitud. Ärge kasutage sisse logimiseks poelehte, vaid klikkige sellele nupule:",
-        "gog": "Te pole GOG kontoga Heroicusse sisse logitud. Ärge kasutage sisse logimiseks poelehte, vaid klikkige sellele nupule:",
-        "login": "Log in",
+        "epic": "Te ei ole Heroicus Epicu kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+        "gog": "Te ei ole Heroicus GOG kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+        "login": "Logi sisse",
         "title": "Te EI OLE sisse logitud",
         "amazon": "Te ei ole Heroicus Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
         "zoom": "Te ei ole Heroicus Zoomi kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
     },
-    "report_problem": "Teatage selle mängu käivitamise probleemist",
+    "report_problem": "Teatage selle mängu töötamise probleemist",
     "sdl": {
         "title": "Valige komponendid, mida paigaldada"
     },
     "setting": {
         "winecrossoverbottle": "CrossOveri pudel",
-        "warn-use-shared-wine-config": "Kasutage seda valikut ainult siis, kui teate, mida teete.<br/>Sama prefiksi jagamine mitme mängu puhul võib luua probleeme, kui pakid, millel need mängud sõltuvad, ei sobi kokku.",
+        "warn-use-shared-wine-config": "Kasutage seda valikut ainult siis, kui teate, mida teete.<br />Sama prefiksi jagamine mitme mängu puhul võib luua probleeme, kui komponendid, millest need mängud sõltuvad, ei sobi kokku.",
         "show-wine-settings": "Näita Wine'i seadeid",
         "use-shared-wine-config": "Kasuta jagatud Wine'i prefiksi"
     },
@@ -342,25 +342,25 @@
             "title": "Pealkiri"
         },
         "info": {
-            "exe": "Vali käivitatav programm",
+            "exe": "Vali programmifail",
             "image": "Rakenduse pilt",
             "title": "Mängu/rakenduse pealkiri",
             "broser": "BrowserURL",
-            "fullscreen": "Käivita täisekraanis (sulge klahviga F11)",
+            "fullscreen": "Käivita täisekraanis (välju klahviga F11)",
             "useragent": "Kohandatud User Agent",
             "cover-hint": "Kaane/Sangarikunst (klikkige pildile, et otsida SteamGridDB-st)",
             "image-hint": "Ruudukujuline kunst (klikkige pildile, et otsida SteamGridDB-st)",
             "proton-shortcuts": "Tuvastatud tarkvara",
             "no-proton-shortcuts": {
                 "title": "Ühtegi otseteed ei leitud",
-                "subtitle": "Heroic ei tuvastanud paigaldatud tarkvara. Palun valige käivitatav programm käsitsi."
+                "subtitle": "Heroic ei tuvastanud paigaldatud tarkvara. Palun valige programmifail käsitsi."
             },
-            "launcher-shortcuts-hint": "",
-            "launcher-exe": "",
-            "launcher-exe-label": "",
-            "launcher-exe-placeholder": "",
-            "game-executable": "",
-            "launcher-shortcuts-title": ""
+            "launcher-shortcuts-hint": "Heroic leidis allolevad programmifailid. Hoidke käivitaja ({{title}}) valituna; mängu programmifailid lisatakse pärast kasutades Skaneeri mänge funktsiooni.",
+            "launcher-exe": "Heroic tuvastas programmifailid selles prefiksis, aga see kirje peab käivitama käivitaja enda ({{title}}). Ärge valige siin mängu programmifaili; paigaldatud mänge võib pärast lisada kasutades Skaneeri mänge käivitaja lehel.",
+            "launcher-exe-label": "Käivitaja programmifail",
+            "launcher-exe-placeholder": "Käivitaja programmifail",
+            "game-executable": "Mängu programmifail",
+            "launcher-shortcuts-title": "Tuvastatud tarkvara — valige käivitaja"
         },
         "placeholder": {
             "image": "Kleepige pildi URL siia või valige üks oma arvutist",
@@ -384,7 +384,7 @@
             "images": "Pildid",
             "install": "Peata paigaldamine",
             "install-desc": "Käivita paigaldusprogramm",
-            "finish-desc": "Käivitatav programm ja valikud",
+            "finish-desc": "Programmifail ja valikud",
             "meta": "Metaandmed",
             "meta-desc": "Nimi ja platvorm",
             "compat-desc": "Wine / Proton ülesseadmine",
@@ -396,104 +396,104 @@
         },
         "presets": {
             "step": {
-                "setup-desc": "",
-                "install-desc": "",
-                "install-options": "",
-                "setup": "",
-                "install-options-desc": "",
+                "setup-desc": "Wine'i prefiks ja versioon",
+                "install-desc": "Lae paigaldaja alla ja käivita see",
+                "install-options": "Paigaldamise valikud",
+                "setup": "Ülesseadmine",
+                "install-options-desc": "Vaikne paigaldus",
                 "install": "Peata paigaldamine",
                 "options": "Valikud",
-                "options-desc": "Käivitatav programm ja valikud"
+                "options-desc": "Programmifail ja käivitamise valikud"
             },
             "error": {
-                "description": "",
-                "title": ""
+                "description": "Heroic ei suutnud {{title}} ülesseadmist lõpuni viia. Võite uuesti proovida või valida programmifail käsitsi.",
+                "title": "Midagi läks valesti"
             },
             "running": {
-                "title": "",
-                "description": "",
+                "title": "Vii {{title}} paigaldamine lõpuni",
+                "description": "Viige paigaldamine äsja avanenud aknas lõpuni. Kui paigaldaja käivitab lõpuks {{title}}, sulgege see, et Heroic saaks jätkata. Võite ka kohe jätkata ja valida programmifaili käsitsi.",
                 "waiting-log": "Ootan paigaldaja väljundit…"
             },
             "installed-warning": {
-                "message": "",
-                "title": "",
-                "no-prefix-message": ""
+                "message": "Jätkamine käivitab preseti uuesti ja võib uuesti paigaldada või üle kirjutada faile {{prefix}} prefiksis. Võite valida teise prefiksi järgmisel sammul.",
+                "title": "{{title}} on juba paigaldatud",
+                "no-prefix-message": "Jätkamine käivitab prefiksi uuesti. Võite muuta ülesseadmise valikuid järgmisel sammul."
             },
-            "select-manually": "",
-            "continue": "",
+            "select-manually": "Vali programmifail käsitsi",
+            "continue": "Jätka ikkagi",
             "ea-app": {
-                "description": "",
-                "note": ""
+                "description": "Electronic Artsi käivitaja EA mängude jaoks.",
+                "note": "EA äpp vajab hiljutist Wine'i versiooni. Kui paigaldaja ebaõnnestub, proovige mõnda muud Wine'i või Protoni versiooni ülesseadmise sammul."
             },
-            "scan-platform-note": "",
-            "disclaimer-short": "",
-            "retry-interactive": "",
+            "scan-platform-note": "Paigaldatud mängude skaneerimine on hetkel saadaval vaid Linuxi ja macOS-i platvormidel. Windowsi puhul lisage mänge läbi kohandatud kasutajaliidese.",
+            "disclaimer-short": "Presetid laevad ametliku paigaldaja otse pakkujalt alla. Kolmanda osapoole tarkvara kaasa ei tule.",
+            "retry-interactive": "Käivita paigaldaja interaktiivselt",
             "battlenet": {
-                "description": ""
+                "description": "Blizzardi käivitaja World of Warcrafti, Diablo, Overwatchi ja muu jaoks."
             },
-            "check-again": "",
-            "macos-requires-crossover": "",
-            "title": "",
+            "check-again": "Kontrolli uuesti",
+            "macos-requires-crossover": "macOS: see käivitaja vajab CrossOveri kommertsliku versiooni. Vabavaralised Wine'i versioonid võivad seda paigaldada, aga selle aken ei avane.",
+            "title": "Lisa mäng või äpp",
             "custom": {
-                "store-hint": "",
-                "title": "",
-                "description": "",
+                "store-hint": "Epic, GOG ja Amazon mängud peaksid olema imporditud teie varamust pärast sisselogimist, mitte siia lisatud.",
+                "title": "Lisa omal valikul äpp, mäng või skript",
+                "description": "Kasuta mis tahes programmifaili, skripti või veebi URL-i.",
                 "action": "Kohandatud"
             },
-            "subtitle": "",
-            "badge-web": "",
-            "done": "",
-            "preparing": "",
+            "subtitle": "Alusta presetiga või lisage omaenda programmifail või veebi-URL.",
+            "badge-web": "Veebiäpp",
+            "done": "Programmifail leitud. Võite ülesseadmise lõpuni viia.",
+            "preparing": "Paigaldaja ettevalmistamine…",
             "ubisoft-connect": {
-                "description": "",
-                "note": ""
+                "description": "Ubisofti käivitaja Assassin's Creedi, Far Cry ja muu jaoks.",
+                "note": "Ubisoft Connect võib olla Wine'i versioonidega tõrges. Kui see ei käivitu, kontrollige Heroicu viki lehekülge Ubisoft Connecti teemal."
             },
             "prefix-warning": {
-                "message": "",
-                "title": ""
+                "message": "Heroic leidis olemasoleva prefiksi asukohas {{prefix}}. Kui jätkate, kasutatakse seda uuesti. Võite seda järgmisel sammul muuta.",
+                "title": "Wine'i prefiks on juba olemas"
             },
             "closing": {
-                "title": "",
-                "message": "",
-                "continue": "",
+                "title": "Paigaldamine veel käib",
+                "message": "Paigaldaja veel töötab. Sulge aken? On võimalik, et paigaldaja jätkab taustal.",
+                "continue": "Sulge ikkagi",
                 "cancel": "Jätka paigaldamist"
             },
-            "downloading-hint": "",
-            "detecting": "",
-            "or-use-presets": "",
+            "downloading-hint": "Heroic laeb {{title}} alla otse müüja lõpppunktist. Äpiga koos ei tule midagi lisaks.",
+            "detecting": "Otsin paigaldatud rakendust…",
+            "or-use-presets": "Või kasutage mõnda meie preseti",
             "silent-install": {
-                "title": "",
-                "description": ""
+                "title": "Vaikne paigaldus",
+                "description": "Käivita paigaldaja selle akent näitamata. Lülitage see välja, kui vaikne paigaldus ebaõnnestub."
             },
             "xbox-cloud": {
-                "note": "",
-                "description": ""
+                "note": "Xbox Cloud Gaming on ametlikult toetatud Edge ja Chrome brauserites Windowsil ja macOS-il. Linuxil võib Microsoft blokeerida striimingut ning mängupuldi tugi oleneb olukorrast.",
+                "description": "Striimi Xboxi mänge läbi pilve või pühendunud täisekraani aknas."
             },
-            "macos-installer-notice": "",
-            "retry": "",
-            "add-again": "",
-            "next-steps": "",
+            "macos-installer-notice": "macOS: paigaldaja käivitab lõpus {{title}}. See aken võib jääda tühjaks, sest paigaldaja ei kasuta Heroicu graafikaseadeid. Sulgege see, viige ülesseadmine lõpuni ja käivitage {{title}} läbi Heroicu.",
+            "retry": "Proovi uuesti",
+            "add-again": "Lisa uuesti",
+            "next-steps": "Avage {{title}}, logige sisse, paigaldage seal mõni mäng, siis tulge sellele lehele tagasi ja kasutage \"Skaneeri mänge\", et see Heroicusse lisada.",
             "not-found": {
-                "title": "",
-                "description": ""
+                "title": "Me ei leidnud paigaldatud äppi",
+                "description": "Paigaldaja lõpetas, aga Heroic ei leidnud {{title}} Wine'i prefiksis üles. Võite uuesti proovida või valida programmifaili käsitsi."
             },
             "warning": {
-                "continue": "",
+                "continue": "Jätka ikkagi",
                 "cancel": "Tühista"
             },
-            "downloading": "",
+            "downloading": "Laen paigaldajat alla…",
             "cancel": "Tühista",
             "installed": "Paigaldatud",
             "add": "Lisa",
             "badge-launcher": "Käivita"
         },
         "advanced": {
-            "hint": "",
-            "umu-placeholder": "",
-            "umu-info": "",
-            "umu-id": "",
-            "winetricks": "",
-            "winetricks-description": "",
+            "hint": "Valikuline. Enne paigaldamist seadke üles vajalikud Wine'i komponendid, UMU GAMEID ja keskkonnamuutujad.",
+            "umu-placeholder": "Jätke tühjaks, et kasutada vaikimisi väärtust",
+            "umu-info": "UMU kasutab GAMEID-d, et rakendada Protoni parandusi ja hoiustada metaandmeid. Seadke see üles, kui mäng või käivitaja puudub UMU andmebaasist.",
+            "umu-id": "UMU GAMEID",
+            "winetricks": "Käivita winetricks",
+            "winetricks-description": "Paigaldage vajalikud Wine'i komponendid valitud prefiksis. Neid kasutavad paigaldaja ja äpp pärast selle lisamist.",
             "title": "Täpsem"
         }
     },
@@ -532,11 +532,12 @@
         "redist": "Vajalike pakkide paigaldamine ({{redist}})",
         "winetricks": "Winetricksi paranduste rakendamine",
         "importing": "Importimine",
-        "removed": "Eemalda",
+        "removed": "Eemaldatud",
         "unavailable": "Ei ole saadaval",
-        "moving-preparing": "Ette valmistumas…",
+        "moving-preparing": "Ette valmistumas",
         "moving-short": "Liigutamine",
-        "delisted": ""
+        "delisted": "Poest eemaldatud",
+        "paused": "Pausil"
     },
     "submenu": {
         "addShortcut": "Lisa otsetee",
@@ -599,7 +600,7 @@
     "edit-game": {
         "advanced": "Täpsem",
         "placeholder": {
-            "image": "Kleepige pildi URL siia"
+            "image": "Kleebi pildi URL"
         },
         "title": "Muuda mängu",
         "cover": "Kaanekunst",
@@ -619,24 +620,24 @@
             "warning": "itch.io äpi poolt paigaldatud kaustad on täielikult imporditud, koos uuendustega. Teiste kaustade puhul ei saa Heroic kontrollida uuendusi, ning desinstalleerimine ei kustuta mängu faile."
         },
         "status": {
-            "bundle": "Komplektid",
+            "bundle": "Komplekt",
             "unowned": "Pole omatud",
-            "free": ""
+            "free": "Tasuta"
         },
         "catalog": {
             "failed": {
-                "title": ""
+                "title": "Ei suutnud lisada teie kataloogi"
             },
             "added": {
-                "title": "",
-                "message": ""
+                "title": "Lisatud teie kataloogi",
+                "message": "Mäng lisati teie \"heroic\" kollektsiooni itch.io veebilehel."
             }
         },
         "locked": {
-            "open": "",
-            "title": "",
-            "message": "",
-            "add": ""
+            "open": "Ava itch.io lehel",
+            "title": "Ei ole Heroicus saadaval",
+            "message": "Heroic ei suuda seda mängu paigaldada, sest see ei kuulu teile ning ei ole itch.io veebilehel tasuta. Võite selle lisada oma itch.io kataloogi, et see oma varamus alles hoida.",
+            "add": "Lisa kataloogi"
         }
     },
     "steam": {
@@ -657,46 +658,46 @@
         "agree": "Nõustun",
         "cancel": "Tühista",
         "title": "Tähelepanu",
-        "removed": "",
-        "delisted": ""
+        "removed": "{{title}} on Steamist eemaldatud.\n\nOnline funktsioonid ei pruugi toimida ning mäng ei pruugi käivituda.",
+        "delisted": "{{title}} on Steami poest eemaldatud.\n\nSee peaks käivituma, aga ei pruugi enam uuendusi saada."
     },
     "scan-games": {
         "success": {
-            "title": "",
-            "message_other": "",
-            "none": "",
-            "message_one": ""
+            "title": "Lisatud teie varamusse",
+            "message_other": "{{count}} mängu lisati teie varamusse.",
+            "none": "Ühtegi uut mängu ei lisatud; need on juba teie varamus.",
+            "message_one": "Mäng lisati teie varamusse."
         },
-        "empty": "",
+        "empty": "Paigaldatud mänge ei leitud. Paigalda mäng läbi {{launcher}}, siis Skaneeri uuesti.",
         "error": {
-            "title": "",
-            "generic": "",
-            "unsupported-platform": "",
-            "prefix-not-found": "",
-            "registry-not-found": "",
-            "add": ""
+            "title": "Ei suutnud mänge lisada",
+            "generic": "Ei suutnud skaneerida käivitaja prefiksi: {{error}}",
+            "unsupported-platform": "Paigaldatud mängude skaneerimine on saadaval vaid Wine/Proton prefikside puhul.",
+            "prefix-not-found": "Ei leidnud Wine'i prefiksi, mida {{launcher}} kasutab.",
+            "registry-not-found": "Ei suutnud lugeda Wine'i registrit selle prefiksi jaoks.",
+            "add": "Ei suutnud lisada valitud mänge: {{error}}"
         },
         "missing": {
-            "removing": "",
-            "remove": "",
-            "banner": "",
-            "title": "",
-            "confirm-message": "",
-            "confirm-title": "",
-            "failed": ""
+            "removing": "Eemaldan…",
+            "remove": "Eemalda Heroicust",
+            "banner": "Jääb teie Heroicu varamusse, aga ei ole enam {{launcher}} poolt paigaldatud:",
+            "title": "Mängud, mis pole enam paigaldatud",
+            "confirm-message": "Need mängud eemaldati {{launcher}} käivitajast, aga on jätkuvalt teie Heroicu varamus:",
+            "confirm-title": "Eemalda Heroicust?",
+            "failed": "Ei suutnud mänge Heroicust eemaldada: {{error}}"
         },
-        "added": "",
-        "button-short": "",
-        "rescan": "",
-        "adding": "",
-        "add-selected": "",
-        "select": "",
-        "loading": "",
-        "subtitle": "",
-        "launch-via": "",
-        "launch-direct": "",
-        "button": "Paigaldatud mängud",
+        "added": "Lisatud",
+        "button-short": "Skaneeri mänge",
+        "rescan": "Skaneeri uuesti",
+        "adding": "Lisan…",
+        "add-selected": "Lisa valitud",
+        "select": "Vali {{title}}",
+        "loading": "Skaneerin prefiksi…",
+        "subtitle": "Mängud paigaldatud {{launcher}} poolt selles prefiksis:",
+        "launch-via": "Käivitub läbi {{launcher}}",
+        "launch-direct": "Otsene programmifail",
+        "button": "Skaneeri paigaldatud mänge",
         "cancel": "Tühista",
-        "title": "Paigaldatud mängud"
+        "title": "Skaneeri paigaldatud mänge"
     }
 }

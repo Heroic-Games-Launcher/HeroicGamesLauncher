@@ -20,7 +20,8 @@ export const runnerCapabilities: Record<Runner, RunnerCapabilities> = {
   steam: { update: true, repair: true, cloudSaves: true },
   itchio: { update: true, repair: true, cloudSaves: false },
   sideload: { update: false, repair: false, cloudSaves: false },
-  zoom: { update: false, repair: false, cloudSaves: false }
+  zoom: { update: false, repair: false, cloudSaves: false },
+  'humble-bundle': { update: true, repair: true, cloudSaves: false }
 }
 
 export function supportsCapability(

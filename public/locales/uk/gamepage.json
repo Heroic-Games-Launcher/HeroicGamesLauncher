@@ -12,18 +12,18 @@
             "path": "Виберіть, куди ви хочете перемістити",
             "title": "Перемістити встановлену гру",
             "steamMessage": "",
-            "steam-warning": "",
+            "steam-warning": "Майте на увазі, що це може зайняти багато часу. Під час перенесення Steam має бути закритий.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "Зберегти копію в місці призначення",
+                "keep-source": "Зберегти поточну копію",
+                "message": "{{game}} уже встановлено в місці призначення бібліотеки:\n{{destination}}\n\nЯку копію залишити? Іншу буде видалено.",
+                "title": "Гру вже встановлено"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Поточне розташування",
+            "steam-confirm": "Пересування",
+            "steam-destination": "Місце призначення",
+            "steam-close": "Закрийте Steam, якщо він працює. Повторний запуск відбудеться лише тоді, коли Steam був запущений.",
+            "steam-no-destination": "Немає іншої теки бібліотеки Steam, куди можна перемістити цю гру. Спочатку додайте диск у Steam."
         },
         "no": "НІ",
         "repair": {
@@ -39,7 +39,7 @@
         },
         "sideload": {
             "exe": "Вибрати виконуваний файл",
-            "launcher-exe": ""
+            "launcher-exe": "Виберіть виконуваний файл лаунчера"
         },
         "stopInstall": {
             "keepInstalling": "Продовжити Встановлення",
@@ -408,7 +408,7 @@
             },
             "error": {
                 "description": "",
-                "title": ""
+                "title": "Щось пішло не так"
             },
             "running": {
                 "title": "",
@@ -471,7 +471,7 @@
                 "description": ""
             },
             "macos-installer-notice": "",
-            "retry": "",
+            "retry": "Спробувати ще раз",
             "add-again": "",
             "next-steps": "",
             "not-found": {
@@ -538,7 +538,8 @@
         "unavailable": "DLC недоступні",
         "delisted": "",
         "moving-preparing": "Підготовка…",
-        "moving-short": "Переміщення"
+        "moving-short": "Переміщення",
+        "paused": "Призупинено"
     },
     "submenu": {
         "addShortcut": "Додати ярлик",
@@ -622,7 +623,7 @@
         },
         "status": {
             "bundle": "Набори",
-            "free": "",
+            "free": "Безплатно",
             "unowned": ""
         },
         "catalog": {

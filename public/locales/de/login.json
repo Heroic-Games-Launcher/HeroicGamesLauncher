@@ -60,6 +60,7 @@
         "accountName": "Anmelden mit Konto Name",
         "signingIn": "Anmeldung…",
         "password": "Passwort",
-        "welcome": "In Steam anmelden"
+        "welcome": "In Steam anmelden",
+        "loadingLibrary": ""
     }
 }

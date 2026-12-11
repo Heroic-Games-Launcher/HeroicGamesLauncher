@@ -518,11 +518,13 @@ export default class SteamLibraryManager implements LibraryManager {
    * installed into, with each drive's free space. Backs the install dialog's
    * drive-selection dropdown.
    */
-  async getInstallLibraries(): Promise<SteamInstallLibrary[]> {
+  async getInstallLibraries(
+    platform?: InstallPlatform
+  ): Promise<SteamInstallLibrary[]> {
     if (!isSteamSupported()) {
       return []
     }
-    return getSteamInstallLibraries()
+    return getSteamInstallLibraries(platform)
   }
 
   async getLaunchOptions(appName: string): Promise<LaunchOption[]> {

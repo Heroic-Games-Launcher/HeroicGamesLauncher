@@ -1,6 +1,12 @@
 import { sendFrontendMessage } from '../../ipc'
 import { ZoomUser } from './user'
-import { GameInfo, InstalledInfo, ExecResult, LaunchOption } from 'common/types'
+import {
+  GameInfo,
+  InstalledInfo,
+  ExecResult,
+  InstallPlatform,
+  LaunchOption
+} from 'common/types'
 import {
   ZoomGameInfo,
   ZoomLibraryResponse,
@@ -142,6 +148,13 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   zoomToUnifiedInfo(zoomGame: ZoomGameInfo): GameInfo {
+    const isMacNative = zoomGame.operating_systems.includes('osx')
+    const isLinuxNative = zoomGame.operating_systems.includes('linux')
+    const availablePlatforms: InstallPlatform[] = []
+    if (isLinuxNative) availablePlatforms.push('linux')
+    if (isMacNative) availablePlatforms.push('Mac')
+    availablePlatforms.push('Windows')
+
     const object: GameInfo = {
       runner: 'zoom',
       app_name: String(zoomGame.id),
@@ -164,8 +177,9 @@ export default class ZoomLibraryManager implements LibraryManager {
       is_installed: false,
       save_folder: '',
       canRunOffline: true, // Assuming DRM-free as per zoom.py
-      is_mac_native: zoomGame.operating_systems.includes('osx'),
-      is_linux_native: zoomGame.operating_systems.includes('linux'),
+      is_mac_native: isMacNative,
+      is_linux_native: isLinuxNative,
+      availablePlatforms,
       thirdPartyManagedApp: undefined
     }
     return object

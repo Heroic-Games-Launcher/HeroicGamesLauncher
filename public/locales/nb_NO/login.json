@@ -60,6 +60,7 @@
         "signingIn": "Logger inn…",
         "submitCode": "Skriv inn kode",
         "username": "Brukernavn",
-        "welcome": "Logg inn på Steam"
+        "welcome": "Logg inn på Steam",
+        "loadingLibrary": ""
     }
 }

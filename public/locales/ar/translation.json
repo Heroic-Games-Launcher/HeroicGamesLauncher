@@ -2266,6 +2266,8 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "next": "الصفحة التالية",
+        "previous": "الصفحة السابقة"
     }
 }

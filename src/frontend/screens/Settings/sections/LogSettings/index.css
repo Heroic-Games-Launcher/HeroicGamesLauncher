@@ -29,6 +29,15 @@
     min-width: 0;
     min-height: 0;
     height: 100%;
+
+    /* The log box is dark in every theme, so the floating controls cannot use
+       the theme panel colours (light themes end up with dark-on-dark icons).
+       They get their own light-on-dark palette instead. */
+    --log-control-surface: rgb(255 255 255 / 18%);
+    --log-control-surface-hover: rgb(255 255 255 / 30%);
+    --log-control-border: rgb(255 255 255 / 34%);
+    --log-control-ink: #f7f7f7;
+    --focus-ring: rgb(255 255 255 / 70%);
   }
 
   .setting.log-box {
@@ -40,6 +49,11 @@
     overflow: auto;
     user-select: text;
     height: 100%;
+  }
+
+  .setting.log-box.is-wrapped {
+    overflow-x: hidden;
+    padding-inline: 8px;
   }
 }
 
@@ -103,6 +117,16 @@ dialog .logs-wrapper {
   font-family: monospace;
 }
 
+.log-box.is-wrapped .log-info,
+.log-box.is-wrapped .log-warning,
+.log-box.is-wrapped .log-error {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  padding-inline-start: 2ch;
+  text-indent: -2ch;
+}
+
 .log-error {
   color: #c18672;
 }
@@ -130,10 +154,55 @@ dialog .logs-wrapper {
   max-width: 513px;
 }
 
-.log-jump {
+.log-jump,
+.log-wrap {
   position: absolute;
   z-index: 1;
+  opacity: 1;
+}
+
+.log-jump {
   inset-block-end: var(--space-sm-fixed);
   inset-inline-end: var(--space-md-fixed);
-  opacity: 1;
+}
+
+.log-wrap {
+  inset-block-start: var(--space-sm-fixed);
+  inset-inline-end: var(--space-md-fixed);
+}
+
+.logs-wrapper .log-box-wrapper .log-jump:not(:disabled),
+.logs-wrapper .log-box-wrapper .log-wrap:not(:disabled) {
+  background: var(--log-control-surface);
+  border-color: var(--log-control-border);
+  color: var(--log-control-ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 45%);
+}
+
+.logs-wrapper .log-box-wrapper .log-jump:not(:disabled):hover,
+.logs-wrapper .log-box-wrapper .log-jump:not(:disabled):focus-visible,
+.logs-wrapper .log-box-wrapper .log-wrap:not(:disabled):hover,
+.logs-wrapper .log-box-wrapper .log-wrap:not(:disabled):focus-visible {
+  background: var(--log-control-surface-hover);
+  border-color: var(--log-control-border);
+  color: #fff;
+}
+
+.logs-wrapper .log-box-wrapper .log-wrap[aria-pressed='true']:not(:disabled) {
+  /* the pressed state is a near-white tint of the theme accent: a solid accent
+     fill can end up darker than the log box in some themes */
+  background: color-mix(in oklab, var(--accent) 22%, #f5f5f5);
+  border-color: color-mix(in oklab, var(--accent) 45%, #ffffff);
+  color: #1e1e1e;
+}
+
+.logs-wrapper
+  .log-box-wrapper
+  .log-wrap[aria-pressed='true']:not(:disabled):hover,
+.logs-wrapper
+  .log-box-wrapper
+  .log-wrap[aria-pressed='true']:not(:disabled):focus-visible {
+  background: color-mix(in oklab, var(--accent) 30%, #ffffff);
+  border-color: color-mix(in oklab, var(--accent) 55%, #ffffff);
+  color: #111;
 }

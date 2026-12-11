@@ -48,13 +48,14 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { join } from 'path'
-import { gameInfoStore } from './electronStores'
+import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { t } from 'i18next'
-import { isOnline } from '../../online_monitor'
+import { isOnline, runOnceWhenOnline } from '../../online_monitor'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { Catalog, Product } from 'common/types/epic-graphql'
+import { EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
 import { Game } from 'common/types/game_manager'
 import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
@@ -71,6 +72,8 @@ import {
   PositiveInteger
 } from './commands/base'
 import { LegendaryCommand } from './commands'
+import { isRetryableStatus } from './playtime'
+import { LegendaryUser } from './user'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import thirdParty from './thirdParty'
 import { Path } from 'backend/schemas'
@@ -83,6 +86,15 @@ import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
+
+function queuePlaytimeSession(
+  session: EpicPlaytimeSession,
+  accountId?: string
+) {
+  const queue = epicPlaytimeSyncQueue.get('queue', [])
+  queue.push({ session, accountId })
+  epicPlaytimeSyncQueue.set('queue', queue)
+}
 
 export default class LegendaryGame implements Game {
   private readonly appName: LegendaryAppName
@@ -637,12 +649,19 @@ export default class LegendaryGame implements Game {
     else command['--skip-sdl'] = true
 
     let downloadSize = info.manifest.download_size
-    if ('tag_download_size' in info.manifest && sdlList?.length) {
-      downloadSize = 0
+    if (
+      'tag_download_size' in info.manifest &&
+      info.manifest.tag_download_size?.length &&
+      sdlList?.length
+    ) {
+      let taggedSize = 0
       for (const tag of sdlList) {
-        downloadSize +=
+        taggedSize +=
           info.manifest.tag_download_size.find((tds) => tds.tag === tag)
             ?.size ?? 0
+      }
+      if (taggedSize) {
+        downloadSize = taggedSize
       }
     }
 
@@ -1188,5 +1207,66 @@ export default class LegendaryGame implements Game {
     if (info.install.install_path && existsSync(info.install.install_path))
       return true
     return false
+  }
+
+  async updateEpicPlaytime(startPlayingDate: Date, finishedPlayingDate: Date) {
+    const sessionMinutes =
+      (finishedPlayingDate.getTime() - startPlayingDate.getTime()) / 1000 / 60
+
+    if (sessionMinutes < 1) {
+      return
+    }
+
+    const session: EpicPlaytimeSession = {
+      appName: this.appName,
+      startTime: startPlayingDate.toISOString(),
+      endTime: finishedPlayingDate.toISOString()
+    }
+
+    if (!isOnline()) {
+      logWarning('App offline, unable to post new session at this time', {
+        prefix: LogPrefix.Legendary
+      })
+      queuePlaytimeSession(session)
+      runOnceWhenOnline(() =>
+        libraryManagerMap['legendary'].syncQueuedEpicPlaytime()
+      )
+      return
+    }
+
+    const auth = await LegendaryUser.getAuthToken()
+    if (!auth) {
+      logWarning('Unable to post session, credentials not present', {
+        prefix: LogPrefix.Legendary
+      })
+      queuePlaytimeSession(session)
+      return
+    }
+
+    const response = await libraryManagerMap['legendary']
+      .postEpicPlaytimeSession(session)
+      .catch(() => null)
+
+    if (!response) {
+      logError('Failed to post session', { prefix: LogPrefix.Legendary })
+      queuePlaytimeSession(session, auth.accountId)
+      return
+    }
+
+    if (response.status < 200 || response.status >= 300) {
+      if (!isRetryableStatus(response.status)) {
+        logWarning(
+          ['Discarding playtime session rejected with HTTP', response.status],
+          LogPrefix.Legendary
+        )
+        return
+      }
+
+      logError('Failed to post session', { prefix: LogPrefix.Legendary })
+      queuePlaytimeSession(session, auth.accountId)
+      return
+    }
+
+    logInfo('Posted session to Epic', { prefix: LogPrefix.Legendary })
   }
 }

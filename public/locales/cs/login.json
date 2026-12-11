@@ -60,6 +60,7 @@
         "accountName": "Přihlásit se pomocí názvu účtu",
         "signingIn": "Přihlašuji se…",
         "password": "Heslo",
-        "welcome": "Přihlaste se na Steam"
+        "welcome": "Přihlaste se na Steam",
+        "loadingLibrary": "Přihlášeno, načítá se vaše knihovna…"
     }
 }

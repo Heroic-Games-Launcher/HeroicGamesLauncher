@@ -67,6 +67,7 @@ import {
   disableAureliaCloudSync,
   getSteamRuntimeStatus,
   runAurelia,
+  runAureliaCommand,
   fetchAureliaInfo,
   parseAureliaJson,
   makeAureliaProgressHandler,
@@ -115,6 +116,11 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 import { detectSteamDrm } from './drm'
+import {
+  cancelSteamWineStop,
+  ensureSteamWineRunner,
+  scheduleSteamWineStop
+} from './steam_wine_runner'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -186,8 +192,20 @@ export default class SteamGame implements Game {
    * (required by Steam DRM) or directly through Heroic's Wine setup.
    */
   private async macWindowsLaunchTargets(): Promise<AureliaLaunchTarget[]> {
-    const runtime = await getSteamRuntimeStatus()
-    const runtimeReady = runtime.installed
+    let runtime = await getSteamRuntimeStatus()
+    if (runtime.installed && !runtime.runnerConfigured) {
+      await ensureSteamWineRunner(false).catch((error) => {
+        logWarning(
+          [
+            'Could not configure the Windows Steam Wine runner',
+            describeError(error)
+          ],
+          LogPrefix.Steam
+        )
+      })
+      runtime = await getSteamRuntimeStatus()
+    }
+    const runtimeReady = runtime.installed && runtime.runnerConfigured
     const loggedIn = runtimeReady && (runtime.loggedIn || runtime.savedLogin)
     return [
       {
@@ -1708,6 +1726,7 @@ export default class SteamGame implements Game {
     const target = await this.resolveLaunchTarget(logWriter)
     const useWindowsSteam = isMacWindows && target?.steam_mode === 'wine'
     if (useWindowsSteam) {
+      cancelSteamWineStop()
       macSteamRuntimeLaunches.add(this.id)
     } else {
       macSteamRuntimeLaunches.delete(this.id)
@@ -1794,6 +1813,8 @@ export default class SteamGame implements Game {
           LogPrefix.Steam
         )
         await this.showLaunchFailure(res, logWriter)
+        macSteamRuntimeLaunches.delete(this.id)
+        scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
         return false
       }
     } else if (isMacWindows) {
@@ -1879,6 +1900,9 @@ export default class SteamGame implements Game {
     }
 
     macSteamRuntimeLaunches.delete(this.id)
+    if (useWindowsSteam) {
+      scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
+    }
 
     // Sync after game stopped
     if (syncSaves && isOnline()) {
@@ -2073,19 +2097,34 @@ export default class SteamGame implements Game {
     const gameInfo = this.getGameInfo()
     logInfo(`Uninstalling ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
 
+    // `deleteFiles` here means "remove the Wine prefix/compat data".
+    const args = [
+      'uninstall',
+      this.id,
+      ...(deleteFiles ? ['--delete-prefix'] : [])
+    ]
+    const run = async (extra: string[]) =>
+      runAureliaCommand([...args, ...extra, '--json'], { fullOutput: true })
     try {
-      // `deleteFiles` here means "remove the Wine prefix/compat data".
-      await runAurelia([
-        'uninstall',
-        this.id,
-        ...(deleteFiles ? ['--delete-prefix'] : [])
-      ])
+      // Running Steam would restore the files.
+      let res = await run(['--restart-steam'])
+      // Older Aurelia lacks the flag.
+      if (res.stderr.includes("unexpected argument '--restart-steam'")) {
+        res = await run([])
+      }
+      parseAureliaJson(res)
     } catch (error) {
-      logError(
-        [`Failed to uninstall ${this.id}`, describeError(error)],
-        LogPrefix.Steam
-      )
-      return { stdout: '', stderr: describeError(error) }
+      const message = isSteamRunningError(error)
+        ? steamRunningMessage()
+        : describeError(error)
+      logError([`Failed to uninstall ${this.id}`, message], LogPrefix.Steam)
+      showDialogBoxModalAuto({
+        title: t('box.error.title', 'Error'),
+        message,
+        type: 'ERROR'
+      })
+      // Caller reports the failure.
+      throw new Error(message)
     }
 
     this.invalidateExtraInfoCache()
@@ -2175,8 +2214,9 @@ export default class SteamGame implements Game {
     logInfo(`Stopping ${gameInfo.title} (${this.id})`, LogPrefix.Steam)
     if (this.isMacWindowsBuild()) {
       const gameSettings = await this.getSettings()
+      cancelSteamWineStop()
       const stopWine = macSteamRuntimeLaunches.has(this.id)
-        ? runAurelia(['stop', this.id])
+        ? runAurelia(['steam-wine', 'stop'])
         : gameSettings.wineVersion.type === 'crossover'
           ? runWineCommand({
               gameSettings,
