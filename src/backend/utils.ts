@@ -47,6 +47,10 @@ import {
   installInfoStore as GOGinstallInfoStore,
   libraryStore as GOGlibraryStore
 } from './storeManagers/gog/electronStores'
+import {
+  itemsCache as humbleBundleItemsCache,
+  libraryStore as humbleBundleLibraryStore
+} from './storeManagers/humble_bundle/electronStores'
 import gogPresence from './storeManagers/gog/presence'
 import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import {
@@ -392,7 +396,7 @@ async function openUrlOrFile(url: string): Promise<string | void> {
 }
 
 function clearCache(
-  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam',
+  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam' | 'humble-bundle',
   fromVersionChange = false
 ) {
   wikiGameInfoStore.clear()
@@ -419,6 +423,11 @@ function clearCache(
     steamInstallInfoStore.clear()
     steamLibraryStore.clear()
     steamExtraInfoStore.clear()
+  }
+
+  if (library == 'humble-bundle' || !library) {
+    humbleBundleLibraryStore.clear()
+    humbleBundleItemsCache.clear()
   }
 
   if (!fromVersionChange) {

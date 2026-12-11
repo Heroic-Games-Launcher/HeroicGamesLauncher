@@ -63,7 +63,8 @@ export const ShowsActiveFilterCount: Story = {
           sideload: false,
           zoom: true,
           itchio: true,
-          steam: true
+          steam: true,
+          'humble-bundle': true
         },
         platformsFilters: {
           win: true,

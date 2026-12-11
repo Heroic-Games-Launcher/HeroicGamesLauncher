@@ -153,6 +153,8 @@ const getStoreName = (runner: Runner, other: string) => {
       return 'Zoom Platform'
     case 'sideload':
       return 'Sideloaded'
+    case 'humble-bundle':
+      return 'Humble Bundle'
     default:
       return other
   }

@@ -127,10 +127,10 @@ describe('InstallModal default platform', () => {
     ).toBe('linux,Windows')
   })
 
-  it('keeps a Linux-native GOG game on Windows with both platforms', async () => {
+  it('defaults a Linux-native GOG game to Linux with both platforms', async () => {
     renderModal({ is_linux_native: true }, 'gog')
 
-    expect(await selectedPlatform()).toBe('Windows')
+    expect(await selectedPlatform()).toBe('linux')
     expect(
       screen.getByTestId('download-dialog').getAttribute('data-platforms')
     ).toBe('linux,Windows')

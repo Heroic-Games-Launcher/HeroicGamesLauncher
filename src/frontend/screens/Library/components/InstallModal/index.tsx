@@ -153,15 +153,10 @@ function InstallModal({ appName, runner, gameInfo = null }: Props) {
       return 'Mac'
     }
 
-    // When an itch.io game has a Linux upload, prefer it on Linux. Windows
-    // stays selectable through Wine, like other stores' Windows default.
-    // Skip ARM: itch.io Linux uploads are x86_64 and need FEX/box64 there.
-    if (
-      runner === 'itchio' &&
-      isLinux &&
-      !isLinuxArm &&
-      gameInfo?.is_linux_native
-    ) {
+    // When a game has a Linux upload, prefer it on Linux. Windows stays
+    // selectable through Wine, like other stores' Windows default.
+    // Skip ARM: Linux uploads are x86_64 and need FEX/box64 there.
+    if (isLinux && !isLinuxArm && gameInfo?.is_linux_native) {
       return 'linux'
     }
 
