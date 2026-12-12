@@ -84,6 +84,7 @@ function GameRequirements({ reqs }: Props) {
         >
           <h3 className="gameRequirements__title">{t('specs.minimum')}</h3>
           <DetailList
+            layout="inline"
             items={toItems(specs, 'minimum')}
             className="gameRequirements__list"
           />
@@ -96,6 +97,7 @@ function GameRequirements({ reqs }: Props) {
         >
           <h3 className="gameRequirements__title">{t('specs.recommended')}</h3>
           <DetailList
+            layout="inline"
             items={toItems(specs, 'recommended')}
             className="gameRequirements__list"
           />

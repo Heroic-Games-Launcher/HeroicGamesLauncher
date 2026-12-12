@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import { ChangeEventHandler, ReactNode } from 'react'
+import { ChangeEventHandler, ReactNode, useEffect, useRef } from 'react'
 import InfoTooltip from '../InfoTooltip'
 import SettingRow from '../SettingRow'
 import './index.css'
@@ -14,6 +14,8 @@ interface Props {
   description?: string
   info?: ReactNode
   fading?: boolean
+  // Shows the mixed state of a checkbox that controls a list of items.
+  indeterminate?: boolean
 }
 
 export default function ToggleSwitch({
@@ -25,9 +27,17 @@ export default function ToggleSwitch({
   extraClass,
   description,
   info,
-  fading
+  fading,
+  indeterminate = false
 }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
   const infoAsDescription = !description && info
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.indeterminate = indeterminate
+    }
+  }, [indeterminate])
 
   return (
     <SettingRow
@@ -44,12 +54,14 @@ export default function ToggleSwitch({
       })}
     >
       <input
+        ref={inputRef}
         id={htmlId}
         disabled={disabled}
         checked={Boolean(value)}
         type="checkbox"
         onChange={handleChange}
         aria-label={title}
+        aria-checked={indeterminate ? 'mixed' : undefined}
         className="ToggleSwitch__input hiddenCheckbox"
       />
       <label className="ToggleSwitch__track" htmlFor={htmlId} tabIndex={-1}>

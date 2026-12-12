@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { SelectField } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
@@ -8,6 +9,12 @@ interface SteamLibrarySelectorProps {
   libraries: SteamInstallLibrary[]
   selectedPath: string
   onChange: (path: string) => void
+  /** Overrides the default "Install Path" label. */
+  label?: string
+  /** Replaces the default no-library message. */
+  emptyMessage?: string
+  /** Actions shown under the no-library message. */
+  emptyActions?: ReactNode
 }
 
 /**
@@ -19,27 +26,58 @@ interface SteamLibrarySelectorProps {
 export default function SteamLibrarySelector({
   libraries,
   selectedPath,
-  onChange
+  onChange,
+  label: customLabel,
+  emptyMessage,
+  emptyActions
 }: SteamLibrarySelectorProps) {
   const { t } = useTranslation('gamepage')
-  const label = t('install.steam-path', 'Install Path (Steam library)')
+  const label =
+    customLabel ?? t('install.steam-path', 'Install Path (Steam library)')
+
+  const sourceLabel = (library: SteamInstallLibrary) =>
+    library.source === 'windows'
+      ? ` (${t('install.steam-windows-library', 'Windows Steam')})`
+      : ''
 
   if (!libraries.length) {
     return (
-      <SelectField
-        label={label}
-        htmlId="steamLibrarySelector"
-        value=""
-        disabled
-        onChange={() => undefined}
-      >
-        <MenuItem value="">
+      <div className="InstallModal__steamLibraryNotice">
+        <span>
+          {emptyMessage ??
+            t(
+              'install.steam-no-libraries',
+              'No Steam library folders found — add a drive in Steam first.'
+            )}
+        </span>
+        {emptyActions && (
+          <div className="InstallModal__steamLibraryActions">
+            {emptyActions}
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  if (libraries.length === 1) {
+    const library = libraries[0]
+    return (
+      <div className="InstallModal__steamLibraryNotice">
+        <span>
           {t(
-            'install.steam-no-libraries',
-            'No Steam library folders found — add a drive in Steam first.'
+            'install.steam-single-library',
+            'This game will be installed on your Steam library'
           )}
-        </MenuItem>
-      </SelectField>
+        </span>
+        <span className="smallInputInfo">
+          {library.free_bytes !== null
+            ? `${library.path} (${size(library.free_bytes)} ${t(
+                'install.free',
+                'free'
+              )})${sourceLabel(library)}`
+            : `${library.path}${sourceLabel(library)}`}
+        </span>
+      </div>
     )
   }
 
@@ -54,7 +92,6 @@ export default function SteamLibrarySelector({
       label={label}
       htmlId="steamLibrarySelector"
       value={value}
-      disabled={libraries.length <= 1}
       onChange={(e) => onChange(e.target.value)}
     >
       {libraries.map((lib) => (
@@ -63,8 +100,8 @@ export default function SteamLibrarySelector({
             ? `${lib.path}  (${size(lib.free_bytes)} ${t(
                 'install.free',
                 'free'
-              )})`
-            : lib.path}
+              )})${sourceLabel(lib)}`
+            : `${lib.path}${sourceLabel(lib)}`}
         </MenuItem>
       ))}
     </SelectField>

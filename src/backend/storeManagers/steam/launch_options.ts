@@ -1,4 +1,6 @@
 import { split } from 'shlex'
+import type { GameSettings } from 'common/types'
+import { steamCompatdataPrefix } from 'common/steamPrefix'
 
 /** Aurelia's placeholder for the game command. */
 const COMMAND_MARKER = '%command%'
@@ -35,6 +37,12 @@ interface SteamLine {
   env: [string, string][]
   wrappers: string[]
   args: string[]
+}
+
+/** Split a Steam launch line around `%command%`. */
+export function parseSteamLaunchLine(line: string): SteamLine | undefined {
+  if (!line.includes(COMMAND_MARKER)) return undefined
+  return splitSteamLine(line)
 }
 
 /** `NAME=value` with a shell name. */
@@ -123,4 +131,19 @@ export function aureliaPrefixArgs(
   if (!trimmed) return ['--no-prefix']
   // Expand a leading ~ only.
   return ['--prefix', trimmed.replace(/^~(?=\/|$)/, home)]
+}
+
+/** Steam prefix for Heroic's Wine tools. */
+export function steamToolPrefix(
+  settings: Pick<GameSettings, 'steamPrefix' | 'wineVersion'>,
+  installPath: string | undefined,
+  appId: string,
+  home: string
+): string | undefined {
+  const [, custom] = aureliaPrefixArgs(settings.steamPrefix, home)
+  const compatdata = custom || steamCompatdataPrefix(installPath, appId)
+  if (!compatdata) return undefined
+  return settings.wineVersion?.type === 'proton'
+    ? compatdata
+    : `${compatdata}/pfx`
 }

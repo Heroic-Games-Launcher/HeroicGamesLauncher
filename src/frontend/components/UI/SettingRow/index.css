@@ -1,3 +1,19 @@
+:root {
+  --gamepad-focus-ring: var(--accent, var(--navbar-accent));
+}
+
+/* Themes set --accent on the body; declare the ring there so Hexa and high
+   contrast keep their own accent. :root stays as a fallback. */
+body {
+  --gamepad-focus-ring: var(--accent, var(--navbar-accent));
+}
+
+/* The yellow accent loses contrast on the warm light theme. Use its dark
+   counterpart for the controller ring there. */
+body.heroicHexaLight {
+  --gamepad-focus-ring: var(--color-hexa-yellow-700, var(--accent));
+}
+
 .SettingRow {
   display: flex;
   width: 100%;
@@ -78,4 +94,57 @@
 
 .SettingRow--stacked > .SettingRow__control > .Button {
   flex: 0 0 auto;
+}
+
+/* Gamepad navigation paints the focused row and its control. The row class is
+   only added by the controller focus helpers, so keyboard focus keeps its own
+   ring without the accent tint. */
+body.gamepad-active .SettingRow.gamepad-focus {
+  border-radius: var(--radius-sm);
+  background-color: color-mix(
+    in oklab,
+    var(--accent, var(--navbar-accent)) 8%,
+    transparent
+  );
+}
+
+body.gamepad-active [data-gamepad-focused] {
+  outline: 3px solid var(--gamepad-focus-ring);
+  outline-offset: 2px;
+}
+
+body.gamepad-active
+  .SettingRow.gamepad-focus
+  .ToggleSwitch__input:focus
+  + .ToggleSwitch__track {
+  outline: 3px solid var(--gamepad-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Shared by the Settings page and the eager settings modal: stack the manual
+   sync row when its container is narrow (the modal is narrower than the
+   viewport). */
+.settingsManualSyncRowContainer {
+  container-type: inline-size;
+  width: 100%;
+}
+
+@container (max-width: 600px) {
+  .SettingRow.settingsManualSyncRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-xs);
+  }
+
+  .SettingRow.settingsManualSyncRow > .SettingRow__control {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .SettingRow.settingsManualSyncRow .SettingRow__description {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 }

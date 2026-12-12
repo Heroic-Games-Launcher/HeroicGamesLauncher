@@ -9,6 +9,7 @@ import {
 import { libraryStore } from './electronStores'
 import { GameConfig } from '../../game_config'
 import { killPattern, sendGameStatusUpdate, shutdownWine } from '../../utils'
+import { sendFrontendMessage } from '../../ipc'
 import { logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { dirname } from 'path'
 import { existsSync, rmSync } from 'graceful-fs'
@@ -24,6 +25,7 @@ import { removePrefix } from 'backend/utils/uninstaller'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { removeNonSteamGame } from 'backend/shortcuts/nonesteamgame/nonesteamgame'
+import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCommon/steam_storefront'
 
 import type LogWriter from 'backend/logger/log_writer'
 
@@ -61,15 +63,24 @@ export default class SideloadGame implements Game {
 
   async isGameAvailable(): Promise<boolean> {
     return new Promise((resolve) => {
-      const { install } = this.getGameInfo()
+      const { install, launchUrl } = this.getGameInfo()
+
+      if (launchUrl) {
+        resolve(true)
+        return
+      }
 
       if (install && install.platform === 'Browser') {
         resolve(true)
+        return
       }
 
       if (install && install.executable) {
         resolve(existsSync(install.executable))
+        return
       }
+
+      resolve(false)
     })
   }
 
@@ -83,18 +94,19 @@ export default class SideloadGame implements Game {
 
   async stop(): Promise<void> {
     const {
-      install: { executable = undefined }
+      install: { executable = undefined },
+      launchUrl
     } = this.getGameInfo()
 
     if (executable) {
       const split = executable.split('/')
       const exe = split[split.length - 1]
       killPattern(exe)
+    }
 
-      if (!this.isNative()) {
-        const gameSettings = await this.getSettings()
-        shutdownWine(gameSettings)
-      }
+    if ((executable || launchUrl) && !this.isNative()) {
+      const gameSettings = await this.getSettings()
+      shutdownWine(gameSettings)
     }
   }
 
@@ -121,6 +133,7 @@ export default class SideloadGame implements Game {
       removePrefix(this.id, 'sideload')
     }
     libraryStore.set('games', current)
+    sendFrontendMessage('refreshLibrary', 'sideload')
 
     if (deleteFiles && executable !== undefined) {
       rmSync(dirname(executable), { recursive: true })
@@ -170,16 +183,17 @@ export default class SideloadGame implements Game {
   }
 
   async getExtraInfo(): Promise<ExtraInfo> {
-    logWarning(
-      `getExtraInfo not implemented on Sideload Game Manager. called for ID = ${this.id}`
-    )
+    const title = this.getGameInfo().title ?? ''
+    const screenshots = await getSteamScreenshotsByTitle(title)
+
     return {
       about: {
         description: '',
         shortDescription: ''
       },
       reqs: [],
-      storeUrl: ''
+      storeUrl: '',
+      screenshots
     }
   }
 

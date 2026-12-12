@@ -45,6 +45,17 @@ export const WithoutIcons: Story = {
   }
 }
 
+export const Inline: Story = {
+  args: { layout: 'inline' }
+}
+
+export const InlineWithoutIcons: Story = {
+  args: {
+    layout: 'inline',
+    items: items.map(({ label, value }) => ({ label, value }))
+  }
+}
+
 export const ClickableRow: Story = {
   args: {
     items: [

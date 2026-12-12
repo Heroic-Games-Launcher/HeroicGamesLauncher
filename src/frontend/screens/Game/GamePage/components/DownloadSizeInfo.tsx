@@ -29,6 +29,7 @@ const DownloadSizeInfo = ({ gameInfo }: Props) => {
     return (
       <div className="downloadSizeInfo">
         <DetailList
+          layout="inline"
           items={[
             {
               glyph: Package,
@@ -65,7 +66,7 @@ const DownloadSizeInfo = ({ gameInfo }: Props) => {
 
   return (
     <div className="downloadSizeInfo">
-      <DetailList items={items} columns={2} />
+      <DetailList layout="inline" items={items} columns={2} />
     </div>
   )
 }

@@ -85,6 +85,21 @@ const getInstallInfo = async (
     branch
   )
 }
+const getInstallInfoResult = async (
+  appName: string,
+  runner: Runner,
+  installPlatform: InstallPlatform,
+  build?: string,
+  branch?: string
+): Promise<{ info: InstallInfo | null; error?: string }> => {
+  return window.api.getInstallInfoResult(
+    appName,
+    runner,
+    handleRunnersPlatforms(installPlatform, runner),
+    build,
+    branch
+  )
+}
 
 function handleRunnersPlatforms(
   platform: InstallPlatform,
@@ -134,6 +149,12 @@ const getStoreName = (runner: Runner, other: string) => {
       return 'itch.io'
     case 'steam':
       return 'Steam'
+    case 'zoom':
+      return 'Zoom Platform'
+    case 'sideload':
+      return 'Sideloaded'
+    case 'humble-bundle':
+      return 'Humble Bundle'
     default:
       return other
   }
@@ -162,6 +183,7 @@ export {
   getGameInfo,
   getGameSettings,
   getInstallInfo,
+  getInstallInfoResult,
   getLegendaryConfig,
   getProgress,
   handleQuit,

@@ -45,6 +45,7 @@ export function getCardStatus(status: string | undefined) {
     isInstallingRedist
   return {
     isInstalling,
+    isMoving,
     notSupportedGame,
     isUninstalling,
     isQueued,

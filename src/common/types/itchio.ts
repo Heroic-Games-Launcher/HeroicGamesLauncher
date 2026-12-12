@@ -19,6 +19,15 @@ import type { LaunchOption } from 'common/types'
 // itch.io upload platforms exposed by butlerd. Lower-case in the wire format.
 type ItchioInstallPlatform = 'windows' | 'linux' | 'osx'
 
+// Where a library entry came from. Owned keys are games with a materialized
+// download key, bundles are owned but not claimed yet, collections are the
+// user's own lists (which may contain games they don't own).
+export type ItchioGameSource = 'owned' | 'bundle' | 'collection'
+
+// Whether Heroic can install the game: owned (key or bundle), free (no payment
+// needed) or unowned (paid and not owned).
+export type ItchioGameStatus = 'owned' | 'free' | 'unowned'
+
 export interface ItchioUserData {
   id: number
   username: string
@@ -56,6 +65,17 @@ interface ItchioGameUser {
   url: string
 }
 
+export type ItchioGameClassification =
+  | 'game'
+  | 'tool'
+  | 'assets'
+  | 'game_mod'
+  | 'physical_game'
+  | 'soundtrack'
+  | 'other'
+  | 'comic'
+  | 'book'
+
 export interface ItchioGame {
   id: number
   title: string
@@ -63,21 +83,15 @@ export interface ItchioGame {
   shortText?: string
   coverUrl?: string
   stillCoverUrl?: string
-  classification?:
-    | 'game'
-    | 'tool'
-    | 'assets'
-    | 'game_mod'
-    | 'physical_game'
-    | 'soundtrack'
-    | 'other'
-    | 'comic'
-    | 'book'
+  classification?: ItchioGameClassification
   user: ItchioGameUser
   // butlerd reports platform support as a map keyed by 'windows' | 'linux'
   // | 'osx'. Values can be booleans or arch strings ("all", "x64"); we
   // treat any truthy value as supported.
   platforms?: Partial<Record<ItchioInstallPlatform, unknown>>
+  // Price in cents; `canBeBought` is true when payments are accepted.
+  minPrice?: number
+  canBeBought?: boolean
   // itch.io has no DLC concept; declared as a required empty array so
   // the generic `InstallInfo['game'].owned_dlc` access in DownloadDialog
   // narrows cleanly across all union variants.
@@ -91,6 +105,19 @@ export interface ItchioUpload {
   size: number
   channelName?: string
   platforms: Partial<Record<ItchioInstallPlatform, boolean>>
+}
+
+export interface ItchioGameInteraction {
+  userId: number
+  gameId: number
+  secondsRun: number
+  lastRunAt?: string
+  syncedAt?: string
+}
+
+export interface ItchioGameInteractionResult {
+  interaction?: ItchioGameInteraction
+  stale?: boolean
 }
 
 export interface ItchioInstallInfo {

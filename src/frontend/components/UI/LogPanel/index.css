@@ -55,10 +55,5 @@
   z-index: 1;
   inset-block-end: var(--space-sm-fixed);
   inset-inline-end: var(--space-md-fixed);
-  opacity: 0.85;
-}
-
-.LogPanel__jump:hover,
-.LogPanel__jump:focus-visible {
   opacity: 1;
 }

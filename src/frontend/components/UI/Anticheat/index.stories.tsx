@@ -63,8 +63,31 @@ export const NothingWhenUnknown: Story = {
   }
 }
 
+export const CompactExpandedShowsOneNotice: Story = {
+  args: {
+    compact: true,
+    anticheatInfo: { ...base, status: 'Broken' }
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Details' }))
+
+    await expect(
+      canvas.getAllByText(/Multiplayer features may not work/)
+    ).toHaveLength(1)
+  }
+}
+
 export const UsesTheAlertComponent: Story = {
   play: async ({ canvasElement }) => {
     await expect(canvasElement.querySelector('.Alert')).not.toBeNull()
+  }
+}
+
+export const FortniteOnLinux: Story = {
+  args: {
+    anticheatInfo: { ...base, status: 'Denied' },
+    appName: 'Fortnite',
+    runner: 'legendary',
+    platform: 'linux'
   }
 }

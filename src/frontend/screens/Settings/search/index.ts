@@ -1,5 +1,6 @@
 import { advancedSearchEntries } from './advanced'
 import { gamepadSearchEntries } from './gamepad'
+import { gamesSettingsSearchEntries } from './gamesSettings'
 import { generalSearchEntries } from './general'
 import { runnersSearchEntries } from './runners'
 import type {
@@ -14,10 +15,20 @@ const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
   ...generalSearchEntries,
   ...gamepadSearchEntries,
   ...runnersSearchEntries,
-  ...advancedSearchEntries
+  ...advancedSearchEntries,
+  ...gamesSettingsSearchEntries
 ]
 
 type Translate = (key: string) => string
+
+const GAMES_PANEL_LABEL_KEYS: Record<string, string> = {
+  wine: 'settings.section.wineVersion',
+  other: 'settings.navbar.other',
+  advanced: 'settings.navbar.advanced',
+  saves: 'settings.navbar.sync',
+  gamescope: 'settings.navbar.gamescope',
+  legacy: 'settings.navbar.legacy'
+}
 
 const normalize = (value: string) =>
   value
@@ -39,7 +50,11 @@ export const resolveSettingsSearchEntries = (
   ).map((entry) => ({
     ...entry,
     title: t(entry.titleKey),
-    section: t(entry.sectionKey)
+    section: t(entry.sectionKey),
+    aliases:
+      entry.tab === 'games_settings' && entry.panel
+        ? [t(GAMES_PANEL_LABEL_KEYS[entry.panel])]
+        : []
   }))
 
 export const searchSettings = (
@@ -57,6 +72,7 @@ export const searchSettings = (
 
   for (const entry of entries) {
     const title = normalize(entry.title)
+    const aliases = entry.aliases.map(normalize)
     let score: number | null = null
 
     if (title === normalizedQuery) {
@@ -65,8 +81,18 @@ export const searchSettings = (
       score = 1
     } else if (title.includes(normalizedQuery)) {
       score = 2
-    } else if (tokens.every((token) => title.includes(token))) {
+    } else if (aliases.includes(normalizedQuery)) {
+      score = 2
+    } else if (aliases.some((alias) => alias.includes(normalizedQuery))) {
       score = 3
+    } else if (
+      tokens.every(
+        (token) =>
+          title.includes(token) ||
+          aliases.some((alias) => alias.includes(token))
+      )
+    ) {
+      score = 4
     }
 
     if (score !== null) {

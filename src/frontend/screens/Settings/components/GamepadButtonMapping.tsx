@@ -15,6 +15,8 @@ const ACTIONS: RemappableGamepadAction[] = [
   'rightClick',
   'prevPage',
   'nextPage',
+  'prevTab',
+  'nextTab',
   'enter',
   'guide'
 ]
@@ -47,6 +49,8 @@ const GamepadButtonMapping = () => {
     rightClick: t('settings.gamepad.button.context', 'Options menu'),
     prevPage: t('settings.gamepad.button.prevPage', 'Page up'),
     nextPage: t('settings.gamepad.button.nextPage', 'Page down'),
+    prevTab: t('settings.gamepad.button.prevTab', 'Previous tab'),
+    nextTab: t('settings.gamepad.button.nextTab', 'Next tab'),
     enter: t('settings.gamepad.button.enter', 'Submit / open keyboard'),
     guide: t('settings.gamepad.button.guide', 'Console mode')
   }

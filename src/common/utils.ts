@@ -7,7 +7,8 @@ export const storeMap = {
   sideload: undefined,
   zoom: 'zoom',
   itchio: 'itchio',
-  steam: 'steam'
+  steam: 'steam',
+  'humble-bundle': 'humble-bundle'
 } as const satisfies Record<Runner, string | undefined>
 
 // Sentinel `Reqs.title` values for rows that aren't a Minimum/Recommended spec
@@ -58,5 +59,24 @@ export const toIntlLocale = (language: string): string => {
       : 'en'
   } catch {
     return 'en'
+  }
+}
+
+// IPC-safe description of an install info failure. Keep it a string so it can
+// cross the Electron boundary without relying on Error serialization.
+export const serializeInstallInfoError = (error: unknown): string => {
+  if (error instanceof Error) {
+    return error.message || error.name || 'Unknown error'
+  }
+
+  if (typeof error === 'string') {
+    return error || 'Unknown error'
+  }
+
+  try {
+    const serialized = JSON.stringify(error)
+    return serialized && serialized !== '{}' ? serialized : 'Unknown error'
+  } catch {
+    return 'Unknown error'
   }
 }

@@ -9,7 +9,7 @@ import {
   useEffect
 } from 'react'
 
-import { FavouriteGame, GameInfo, HiddenGame, Runner } from 'common/types'
+import { FavouriteGame, GameInfo, Runner } from 'common/types'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowUpCircle,
@@ -37,6 +37,7 @@ import {
   sendKill
 } from 'frontend/helpers'
 import { install, launch, updateGame } from 'frontend/helpers/library'
+import { isGameHidden, isHiddenByDefault } from 'frontend/helpers/hiddenGames'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import {
@@ -177,6 +178,13 @@ const GameCard = ({
   const isInstallable =
     gameInfo.installable === undefined || gameInfo.installable // If it's undefined we assume it's installable
 
+  const itchioStatus = gameInfo.itchio_status
+  // Owned games need no tag; only hint when the game is free or not owned.
+  const showItchioStatus =
+    !!gameInfo.itchio_source &&
+    (itchioStatus === 'free' || itchioStatus === 'unowned')
+  const itchioLocked = itchioStatus === 'unowned' && !isInstalled
+
   const [progress, previousProgress] = hasProgress(appName, runner)
   const units = useDisplayUnits((state) => state.units)
   const installSizeBytes = gameInstallInfo?.install_size_bytes
@@ -205,10 +213,72 @@ const GameCard = ({
       updateGame({ appName, runner, gameInfo })
   }
 
+  const itchioBundle = gameInfo.itchio_source === 'bundle'
+
+  const itchioStatusLabel =
+    itchioStatus === 'free'
+      ? t('itchio.status.free', 'Free')
+      : itchioStatus === 'unowned'
+        ? t('itchio.status.unowned', 'Not owned')
+        : ''
+
+  function openGameDetails() {
+    if (itchioLocked) {
+      openItchioLockedModal()
+      return
+    }
+    void navigate(`/gamepage/${runner}/${appName}`, { state: { gameInfo } })
+  }
+
+  async function addItchioGameToCatalog() {
+    const result = await window.api.itchioAddGameToCatalog(appName)
+    if (result.status === 'done') {
+      showDialogModal({
+        title: t('itchio.catalog.added.title', 'Added to your catalog'),
+        message: t(
+          'itchio.catalog.added.message',
+          'The game was added to your "heroic" collection on itch.io.'
+        ),
+        buttons: [{ text: t2('box.ok', 'OK') }]
+      })
+      return
+    }
+    showDialogModal({
+      title: t('itchio.catalog.failed.title', 'Could not add to your catalog'),
+      message: result.error ?? '',
+      buttons: [{ text: t2('box.ok', 'OK') }]
+    })
+  }
+
+  function openItchioLockedModal() {
+    showDialogModal({
+      title: t('itchio.locked.title', 'Not available in Heroic'),
+      message: t(
+        'itchio.locked.message',
+        "Heroic can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library."
+      ),
+      buttons: [
+        {
+          text: t('itchio.locked.add', 'Add to catalog'),
+          onClick: () => void addItchioGameToCatalog()
+        },
+        {
+          text: t('itchio.locked.open', 'Open on itch.io'),
+          onClick: () => {
+            if (gameInfo.store_url)
+              window.api.openExternalUrl(gameInfo.store_url)
+          }
+        },
+        { text: t2('box.cancel', 'Cancel') }
+      ]
+    })
+  }
+
   const grid = forceCard || layout === 'grid'
 
   const {
     isInstalling,
+    isMoving,
     notSupportedGame,
     isUninstalling,
     isQueued,
@@ -218,9 +288,9 @@ const GameCard = ({
     haveStatus
   } = getCardStatus(status)
 
-  const installingGrayscale = isInstalling
-    ? `${125 - getProgress(progress)}%`
-    : '100%'
+  // A move fills the cover in like an install does.
+  const installingGrayscale =
+    isInstalling || isMoving ? `${125 - getProgress(progress)}%` : '100%'
 
   const handleRemoveFromQueue = () => {
     window.api.removeFromDMQueue(appName)
@@ -301,8 +371,16 @@ const GameCard = ({
         <GameActionButton
           iconOnly={grid}
           action={notAvailable ? 'unavailable' : 'play'}
-          label={t('button.play', 'Play')}
-          title={`${t('label.playing.start')} (${title})`}
+          label={
+            notAvailable
+              ? t('status.unavailable', 'Not available')
+              : t('button.play', 'Play')
+          }
+          title={
+            notAvailable
+              ? t('status.unavailable', 'Not available')
+              : `${t('label.playing.start')} (${title})`
+          }
           disabled={disabled}
           onClick={() => handlePlay(runner)}
         />
@@ -320,11 +398,10 @@ const GameCard = ({
     )
   }
 
-  const isHiddenGame = useMemo(() => {
-    return !!hiddenGames.list.find(
-      (hiddenGame: HiddenGame) => hiddenGame.appName === appName
-    )
-  }, [hiddenGames, appName])
+  const isHiddenGame = useMemo(
+    () => isGameHidden(gameInfo, hiddenGames),
+    [hiddenGames, gameInfo]
+  )
 
   const isFavouriteGame = useMemo(() => {
     return !!favouriteGames.list.find(
@@ -402,8 +479,7 @@ const GameCard = ({
     {
       // open the game page
       label: t('button.details', 'Details'),
-      onclick: () =>
-        navigate(`/gamepage/${runner}/${appName}`, { state: { gameInfo } }),
+      onclick: openGameDetails,
       show: true,
       icon: <Icon glyph={ExternalLink} size="md" />
     },
@@ -438,7 +514,11 @@ const GameCard = ({
     {
       // unhide
       label: t('button.unhide_game', 'Unhide Game'),
-      onclick: () => hiddenGames.remove(appName),
+      onclick: () =>
+        hiddenGames.remove(
+          appName,
+          isHiddenByDefault(gameInfo) ? title : undefined
+        ),
       show: isHiddenGame,
       icon: <Icon glyph={Eye} size="md" />
     },
@@ -517,7 +597,7 @@ const GameCard = ({
           data-app-name={appName}
           data-tour={dataTour}
         >
-          {haveStatus && (
+          {haveStatus && !notAvailable ? (
             <Badge
               variant="success"
               onOverlay
@@ -527,10 +607,27 @@ const GameCard = ({
             >
               {label}
             </Badge>
+          ) : (
+            gameInfo.storeStatus && (
+              <Badge
+                variant="warning"
+                onOverlay
+                className="gameCardStatus gameCardStatus--store"
+              >
+                {gameInfo.storeStatus === 'removed'
+                  ? t('status.removed', 'Removed')
+                  : t('status.delisted', 'Delisted')}
+              </Badge>
+            )
           )}
           <Link
             to={`/gamepage/${runner}/${appName}`}
             state={{ gameInfo }}
+            onClick={(event) => {
+              if (!itchioLocked) return
+              event.preventDefault()
+              openItchioLockedModal()
+            }}
             style={
               { '--installing-effect': installingGrayscale } as CSSProperties
             }
@@ -593,6 +690,23 @@ const GameCard = ({
             >
               <span>{title}</span>
             </span>
+            {(itchioBundle || (showItchioStatus && itchioStatusLabel)) && (
+              <div className="itchioTags">
+                {itchioBundle && (
+                  <Badge variant="neutral" className="itchioStatus">
+                    {t('itchio.status.bundle', 'Bundle')}
+                  </Badge>
+                )}
+                {showItchioStatus && itchioStatusLabel && (
+                  <Badge
+                    variant={itchioStatus === 'unowned' ? 'warning' : 'info'}
+                    className="itchioStatus"
+                  >
+                    {itchioStatusLabel}
+                  </Badge>
+                )}
+              </div>
+            )}
             <span
               className={classNames('runner', {
                 active: haveStatus,

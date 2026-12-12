@@ -1,6 +1,12 @@
 import { sendFrontendMessage } from '../../ipc'
 import { ZoomUser } from './user'
-import { GameInfo, InstalledInfo, ExecResult, LaunchOption } from 'common/types'
+import {
+  GameInfo,
+  InstalledInfo,
+  ExecResult,
+  InstallPlatform,
+  LaunchOption
+} from 'common/types'
 import {
   ZoomGameInfo,
   ZoomLibraryResponse,
@@ -23,11 +29,15 @@ import CacheStore from '../../cache'
 import {
   libraryStore,
   installedGamesStore,
-  installInfoStore
+  installInfoStore,
+  configStore
 } from './electronStores'
 import { isOnline } from '../../online_monitor'
 import { apiUrl, tokenPath, zoomConfigPath } from './constants'
-import { GlobalConfig } from 'backend/config'
+import { isAxiosError } from 'axios'
+import { installerLookupError } from './errors'
+import { isInstallableZoomFile } from 'common/zoomFiles'
+import { remapInstallPath, withInstallPath } from './move'
 import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
 
@@ -37,9 +47,6 @@ const installedGames: Map<string, InstalledInfo> = new Map()
 
 export default class ZoomLibraryManager implements LibraryManager {
   async init() {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
-
     await this.refresh()
   }
 
@@ -48,8 +55,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   async refresh(): Promise<ExecResult> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return { stdout: '', stderr: 'Zoom Support disabled' }
     libraryCache.clear()
     this.refreshInstalled()
     if (!(await ZoomUser.isLoggedIn())) {
@@ -112,8 +117,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   private async getZoomLibrary(): Promise<ZoomGameInfo[]> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return []
     const cachedGames = libraryCache.get('library')
     if (cachedGames) {
       logDebug('Returning cached Zoom library', LogPrefix.Zoom)
@@ -145,8 +148,13 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   zoomToUnifiedInfo(zoomGame: ZoomGameInfo): GameInfo {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return {} as GameInfo
+    const isMacNative = zoomGame.operating_systems.includes('osx')
+    const isLinuxNative = zoomGame.operating_systems.includes('linux')
+    const availablePlatforms: InstallPlatform[] = []
+    if (isLinuxNative) availablePlatforms.push('linux')
+    if (isMacNative) availablePlatforms.push('Mac')
+    availablePlatforms.push('Windows')
+
     const object: GameInfo = {
       runner: 'zoom',
       app_name: String(zoomGame.id),
@@ -169,23 +177,19 @@ export default class ZoomLibraryManager implements LibraryManager {
       is_installed: false,
       save_folder: '',
       canRunOffline: true, // Assuming DRM-free as per zoom.py
-      is_mac_native: zoomGame.operating_systems.includes('osx'),
-      is_linux_native: zoomGame.operating_systems.includes('linux'),
+      is_mac_native: isMacNative,
+      is_linux_native: isLinuxNative,
+      availablePlatforms,
       thirdPartyManagedApp: undefined
     }
     return object
   }
 
   getGameInfo(slug: string): GameInfo | undefined {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
-
     return library.get(slug) || this.getInstallAndGameInfo(slug)
   }
 
   getInstallAndGameInfo(slug: string): GameInfo | undefined {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
     const lib = libraryStore.get('games', [])
     const game = lib.find((value) => value.app_name === slug)
 
@@ -205,9 +209,6 @@ export default class ZoomLibraryManager implements LibraryManager {
     appName: string,
     installPlatform = 'windows'
   ): Promise<ZoomInstallInfo | undefined> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
-
     logInfo(
       `Getting install info for ${appName} on ${installPlatform}`,
       LogPrefix.Zoom
@@ -220,23 +221,26 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
 
     try {
-      const filesRequest = await ZoomUser.makeRequest<ZoomFilesResponse>(
-        `${apiUrl}/li/game/${appName}/files`
-      )
-      const files =
-        filesRequest[installPlatform as keyof ZoomFilesResponse] || []
+      const files = await this.getFiles(appName, installPlatform)
 
-      if (files.length === 0) {
+      if (!files.game.length) {
         logWarning(
-          `No installer files found for ${appName} on platform ${installPlatform}`,
+          `No game files found for ${appName} on platform ${installPlatform}`,
           LogPrefix.Zoom
         )
-        return
       }
 
-      const sizeInBytes = files
-        .map((file) => parseSize(file.size))
+      // Only game files count towards the size of the installation, extras
+      // are optional bonus content.
+      const sizeInBytes = files.game
+        .map((file) => file.total_size)
         .reduce((acc, num) => acc + num, 0)
+
+      const knownIds = new Set(
+        [...files.game, ...files.extras].map((file) => file.id)
+      )
+      const storedIds = this.getInstalledFileIds(appName, installPlatform)
+
       const info: ZoomInstallInfo = {
         game: {
           app_name: appName,
@@ -257,7 +261,9 @@ export default class ZoomLibraryManager implements LibraryManager {
           perLangSize: {
             '*': { download_size: sizeInBytes, disk_size: sizeInBytes }
           }
-        }
+        },
+        files,
+        installedFileIds: storedIds?.filter((id) => knownIds.has(id))
       }
       installInfoStore.set(appName, info)
       return info
@@ -267,9 +273,20 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
   }
 
+  getInstalledFileIds(appName: string, platform: string): string[] | undefined {
+    return configStore.get('installedFileIds', {})[appName]?.[platform]
+  }
+
+  saveInstalledFileIds(appName: string, platform: string, ids: string[]) {
+    const stored = configStore.get('installedFileIds', {})
+
+    configStore.set('installedFileIds', {
+      ...stored,
+      [appName]: { ...stored[appName], [platform]: ids }
+    })
+  }
+
   refreshInstalled() {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
     const installedArray = installedGamesStore.get('installed', [])
     installedGames.clear()
     installedArray.forEach((value) => {
@@ -281,8 +298,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   async getExtras(appName: string) {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return { extras: [] }
     logDebug(`Fetching extras for Zoom ID ${appName}`, LogPrefix.Zoom)
     try {
       const filesRequest = await ZoomUser.makeRequest<ZoomFilesResponse>(
@@ -316,50 +331,72 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
   }
 
-  async getInstallers(
-    platform: string,
-    appName: string
-  ): Promise<ZoomDownloadFile[]> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return []
+  // Game files for the platform plus every optional extra
+  async getFiles(
+    appName: string,
+    platform: string
+  ): Promise<{ game: ZoomDownloadFile[]; extras: ZoomDownloadFile[] }> {
+    const endpoint = `${apiUrl}/li/game/${appName}/files`
 
     logDebug(
-      `Fetching installers for ${appName} on platform ${platform}`,
+      `Fetching files for ${appName} on platform ${platform}`,
       LogPrefix.Zoom
     )
     try {
-      const filesRequest: ZoomFilesResponse = await ZoomUser.makeRequest(
-        `${apiUrl}/li/game/${appName}/files`
-      )
-      const files = filesRequest[platform as keyof ZoomFilesResponse] || []
+      const filesRequest: ZoomFilesResponse =
+        await ZoomUser.makeRequest(endpoint)
 
-      if (files.length === 0) {
-        logWarning(
-          `No installer files found for ${appName} on platform ${platform}`,
-          LogPrefix.Zoom
-        )
-        return []
+      const toDownloadFile = (file: ZoomDownloadFile): ZoomDownloadFile => ({
+        url: file.url,
+        filename: file.name,
+        total_size: parseSize(file.size),
+        id: file.id,
+        name: file.name,
+        size: file.size
+      })
+
+      const platformKey = platform.toLowerCase() as 'windows' | 'linux'
+
+      return {
+        game: (filesRequest[platformKey] || [])
+          .filter((file) => isInstallableZoomFile(file.name, platformKey))
+          .map(toDownloadFile),
+        extras: [
+          ...(filesRequest.manual || []),
+          ...(filesRequest.misc || []),
+          ...(filesRequest.soundtrack || [])
+        ].map(toDownloadFile)
       }
-
-      const returnValue = []
-      for (const file of files) {
-        const downloadRequest = await ZoomUser.makeRequest<{ url: string }>(
-          `${apiUrl}/li/download/${file.id}`
-        )
-
-        returnValue.push({
-          url: downloadRequest.url,
-          filename: file.name,
-          total_size: parseSize(file.size),
-          id: file.id,
-          name: file.name,
-          size: file.size
-        })
-      }
-      return returnValue
     } catch (error) {
-      logError(['Error fetching Zoom installers:', error], LogPrefix.Zoom)
-      return []
+      const status = isAxiosError(error) ? error.response?.status : undefined
+      logError(
+        [
+          `Zoom file lookup failed for ${appName} on ${platform}`,
+          endpoint,
+          `status=${status ?? 'unknown'}`,
+          error
+        ],
+        LogPrefix.Zoom
+      )
+      throw new Error(installerLookupError(status))
+    }
+  }
+
+  async getDownloadUrl(fileId: string): Promise<string> {
+    const endpoint = `${apiUrl}/li/download/${fileId}`
+
+    try {
+      const downloadRequest = await ZoomUser.makeRequest<{ url: string }>(
+        endpoint
+      )
+      return downloadRequest.url
+    } catch (error) {
+      const status = isAxiosError(error) ? error.response?.status : undefined
+      logError(
+        [`Zoom download link failed for ${fileId}`, endpoint, status, error],
+        LogPrefix.Zoom
+      )
+      throw new Error(installerLookupError(status))
     }
   }
 
@@ -373,9 +410,6 @@ export default class ZoomLibraryManager implements LibraryManager {
     appName: string,
     newInstallPath: string
   ): Promise<void> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
-
     const cachedGameData = library.get(appName)
     if (!cachedGameData || !cachedGameData.install) {
       logError(
@@ -386,18 +420,33 @@ export default class ZoomLibraryManager implements LibraryManager {
     }
 
     const installedArray = installedGamesStore.get('installed', [])
-    const gameIndex = installedArray.findIndex(
-      (value) => value.appName === appName
+    const updatedArray = withInstallPath(
+      installedArray,
+      appName,
+      newInstallPath
     )
 
-    installedArray[gameIndex].install_path = newInstallPath
+    if (!updatedArray) {
+      logError(
+        `Changing install path failed: ${appName} is not installed`,
+        LogPrefix.Zoom
+      )
+      return
+    }
+
+    installedGamesStore.set('installed', updatedArray)
+    cachedGameData.install.executable =
+      remapInstallPath(
+        cachedGameData.install.executable,
+        cachedGameData.install.install_path ?? '',
+        newInstallPath
+      ) ?? cachedGameData.install.executable
     cachedGameData.install.install_path = newInstallPath
-    installedGamesStore.set('installed', installedArray)
+    this.refreshInstalled()
+    sendFrontendMessage('pushGameToLibrary', cachedGameData)
   }
 
   installState() {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
     logWarning(
       `installState not implemented on Zoom Library Manager`,
       LogPrefix.Zoom
@@ -405,8 +454,6 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   changeVersionPinnedStatus(appName: string, status: boolean) {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
     const game = library.get(appName)
     const installed = installedGames.get(appName)
     if (!game || !installed) {
@@ -428,16 +475,12 @@ export default class ZoomLibraryManager implements LibraryManager {
     sendFrontendMessage('pushGameToLibrary', game)
   }
 
+  // Zoom has no update flow yet, so no game is ever reported as updateable
   async listUpdateableGames(): Promise<string[]> {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return []
-    logWarning('listUpdateableGames not implemented for Zoom', LogPrefix.Zoom)
     return []
   }
 
   updateGameInLibrary(game: GameInfo) {
-    if (!GlobalConfig.get().getSettings().experimentalFeatures?.zoomPlatform)
-      return
     if (library.has(game.app_name)) {
       library.set(game.app_name, game)
     }

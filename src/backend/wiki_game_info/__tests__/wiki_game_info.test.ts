@@ -27,6 +27,9 @@ jest.mock('../howlongtobeat/utils', () => ({
 jest.mock('../umu/utils', () => ({
   getUmuId: jest.fn().mockResolvedValue(null)
 }))
+jest.mock('../scores', () => ({
+  getGameScores: jest.fn().mockResolvedValue({})
+}))
 jest.mock('backend/constants/environment', () => ({
   isLinux: false,
   isMac: false
@@ -56,7 +59,10 @@ describe('getWikiGameInfo cache', () => {
     const result = await getWikiGameInfo(makeGame('legendary'))
 
     expect(result?.pcgamingwiki).toBe(pcgwInfo)
-    expect(mockSet).toHaveBeenCalledWith('Minit', result)
+    expect(mockSet).toHaveBeenCalledWith(
+      'Minit',
+      expect.objectContaining({ pcgamingwiki: pcgwInfo })
+    )
   })
 
   test('caches the result when the game has no PCGamingWiki page', async () => {

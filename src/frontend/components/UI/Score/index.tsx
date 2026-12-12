@@ -43,14 +43,27 @@ export default function Score({
       })}
     >
       <span className="Score__label">{label}</span>
-      <span
-        className={classNames(
-          'Score__value',
-          `Score__value--${toneFor(value)}`
-        )}
-      >
-        {value ?? '?'}
-      </span>
+      <ScoreValue value={value} />
     </Element>
+  )
+}
+
+export function ScoreValue({
+  value,
+  className
+}: {
+  value?: string | null
+  className?: string
+}) {
+  return (
+    <span
+      className={classNames(
+        'Score__value',
+        `Score__value--${toneFor(value)}`,
+        className
+      )}
+    >
+      {value ?? '?'}
+    </span>
   )
 }

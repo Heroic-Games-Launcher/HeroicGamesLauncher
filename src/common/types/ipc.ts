@@ -30,6 +30,7 @@ import type {
   LaunchOption,
   LaunchParams,
   MoveGameArgs,
+  MoveGameOutcome,
   RecentGame,
   Release,
   Runner,
@@ -49,6 +50,10 @@ import type {
   WineManagerStatus,
   WineVersionInfo
 } from '../types'
+import type {
+  MissingSideloadGame,
+  ScannedSideloadGame
+} from '../sideload_presets'
 import type {
   CatalogLocaleSettings,
   CatalogProduct,
@@ -83,9 +88,15 @@ import type {
   SteamDLCInfo,
   SteamInstallLibrary,
   SteamLaunchTargets,
-  SteamLoginData
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame,
+  SteamLinuxRuntimeSettings,
+  SteamLoginData,
+  SteamWindowsRuntimeStatus
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
+import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
+import { HumbleBundleUserInfo } from './humble_bundle'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
@@ -131,6 +142,11 @@ interface SyncIPCFunctions {
   addShortcut: (appName: string, runner: Runner, fromMenu: boolean) => void
   removeShortcut: (appName: string, runner: Runner) => void
   removeFromDMQueue: (appName: string) => void
+  reorderDMQueueItem: (
+    appName: string,
+    targetAppName: string,
+    place: 'before' | 'after'
+  ) => void
   clearDMFinished: () => void
   abort: (id: string) => void
   'connectivity-changed': (newStatus: ConnectivityStatus) => void
@@ -190,6 +206,8 @@ interface TestSyncIPCFunctions {
   resetGogdlCommandStub: () => void
   setNileCommandStub: (stubs: RunnerCommandStub[]) => void
   resetNileCommandStub: () => void
+  setDMQueueStub: (elements: DMQueueElement[]) => void
+  resetDMQueueStub: () => void
 }
 
 // ts-prune-ignore-next
@@ -245,11 +263,19 @@ interface AsyncIPCFunctions {
     branch?: string,
     build?: string
   ) => Promise<InstallInfo | null>
+  getInstallInfoResult: (
+    appName: string,
+    runner: Runner,
+    installPlatform: InstallPlatform,
+    build?: string,
+    branch?: string
+  ) => Promise<{ info: InstallInfo | null; error?: string }>
   getUserInfo: () => Promise<UserInfo | undefined>
   getAmazonUserInfo: () => Promise<NileUserData | undefined>
   getItchioUserInfo: () => Promise<ItchioUserData | undefined>
   getZoomUserInfo: () => Promise<{ username: string } | undefined>
   getSteamUserInfo: () => Promise<{ username: string } | undefined>
+  isSteamSupported: () => Promise<boolean>
   getSteamDlcInfo: (
     appName: string,
     noCache?: boolean
@@ -264,17 +290,52 @@ interface AsyncIPCFunctions {
     resolve: 'cloud' | 'local'
   ) => Promise<SteamCloudSyncStatus>
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
-  getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
+  getSteamInstallLibraries: (
+    platform?: InstallPlatform
+  ) => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
+  getAureliaIdleTimeout: () => Promise<number | undefined>
+  setAureliaIdleTimeout: (minutes: number) => Promise<number>
+  getAureliaExitWithHeroic: () => Promise<boolean | undefined>
+  setAureliaExitWithHeroic: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
+  getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
+  setSteamPlatformSwitchInstall: (
+    mode: 'play' | 'switch'
+  ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
+  getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
+  setSteamLinuxRuntimeSetting: (
+    key: 'enabled' | 'autoInstall',
+    value: boolean
+  ) => Promise<SteamLinuxRuntimeSettings>
+  getSteamLinuxRuntime: (appName: string) => Promise<SteamLinuxRuntimeGame>
+  setSteamLinuxRuntime: (
+    appName: string,
+    choice: SteamLinuxRuntimeChoice
+  ) => Promise<SteamLinuxRuntimeGame>
   getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
   setSteamLaunchTarget: (appName: string, targetId: string) => void
+  applySteamLaunchTarget: (appName: string) => void
+  getSteamRuntimeStatus: () => Promise<SteamWindowsRuntimeStatus>
   installSteamWineRuntime: () => Promise<{
     status: 'done' | 'error'
     error?: string
   }>
+  loginSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  setSteamWineRunner: (bin: string) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  stopSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
   isLoggedIn: () => boolean
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
@@ -284,6 +345,10 @@ interface AsyncIPCFunctions {
     status: 'done' | 'error'
     data?: UserData
   }>
+  authHumbleBundle: () => Promise<{
+    status: 'done' | 'error'
+    data?: HumbleBundleUserInfo
+  }>
   authAmazon: (data: NileRegisterData) => Promise<{
     status: 'done' | 'failed'
     user: NileUserData | undefined
@@ -291,6 +356,10 @@ interface AsyncIPCFunctions {
   authItchio: (data: ItchioRegisterData) => Promise<{
     status: 'done' | 'failed'
     user: ItchioUserData | undefined
+  }>
+  itchioAddGameToCatalog: (appName: string) => Promise<{
+    status: 'done' | 'failed'
+    error?: string
   }>
   getItchioOAuthUrl: () => Promise<ItchioOAuthLoginData>
   authItchioOAuth: (data: ItchioOAuthCodeData) => Promise<{
@@ -306,6 +375,7 @@ interface AsyncIPCFunctions {
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
   logoutItchio: () => Promise<void>
+  logoutHumble: () => Promise<void>
 
   getAlternativeWine: () => Promise<WineInstallation[]>
   readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>
@@ -323,7 +393,7 @@ interface AsyncIPCFunctions {
     shoudlRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
-  moveInstall: (args: MoveGameArgs) => Promise<void>
+  moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
   importGame: (args: ImportGameArgs) => StatusPromise
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>
@@ -474,6 +544,7 @@ interface AsyncIPCFunctions {
   getGogWishlist: () => Promise<string[]>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
+  sanitizeHtml: (input: string, options?: SanitizeHtmlOptions) => string
   'steamgriddb.hasApiKey': () => Promise<boolean>
   'steamgriddb.setApiKey': (key: string) => Promise<void>
   'steamgriddb.searchGame': (
@@ -507,6 +578,34 @@ interface AsyncIPCFunctions {
   getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
   rollbackHeroicBackup: () => Promise<HeroicApplyResult>
   restartHeroic: () => Promise<void>
+  getSideloadPresetArtwork: (presetId: string) => Promise<{
+    square: string
+    hero: string
+  }>
+  downloadSideloadPresetInstaller: (
+    presetId: string
+  ) => Promise<{ installerPath: string }>
+  runSideloadPresetInstaller: (
+    presetId: string,
+    silent?: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
+  getSideloadPresetStatuses: () => Promise<
+    Record<
+      string,
+      { installed: boolean; prefixExists: boolean; prefix?: string }
+    >
+  >
+  scanSideloadPresetGames: (presetId: string) => Promise<{
+    games: ScannedSideloadGame[]
+    missing: MissingSideloadGame[]
+    prefix?: string
+    error?: string
+  }>
+  addScannedSideloadGames: (
+    presetId: string,
+    gameIds: string[]
+  ) => Promise<{ added: string[]; error?: string }>
 }
 
 interface FrontendMessages {
@@ -562,6 +661,10 @@ interface FrontendMessages {
     >
   ) => void
   itchioOAuthCallback: (url: string) => void
+  presetDownloadProgress: (progress: {
+    presetId: string
+    progress: number
+  }) => void
 
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void

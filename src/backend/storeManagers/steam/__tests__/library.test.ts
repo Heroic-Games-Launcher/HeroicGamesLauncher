@@ -45,6 +45,7 @@ jest.mock('../utils', () => ({
   currentOsList: 'linux',
   describeError: String,
   installedPlatformFor: jest.fn(),
+  isLibraryApp: (game: { type?: string | null }) => game.type !== 'Soundtrack',
   isSteamSupported: () => true,
   platformArgs: jest.fn(),
   steamCall: <T>(task: () => Promise<T>) => task(),
@@ -190,6 +191,92 @@ describe('SteamLibraryManager.refresh', () => {
     ])
     expect(mockTagRecent).toHaveBeenLastCalledWith('steam', new Set(['312200']))
     expect(mockNotifyRecent).toHaveBeenCalled()
+  })
+
+  it('leaves soundtracks out of the library', async () => {
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
+    jest.mocked(runAurelia).mockResolvedValue([
+      { app_id: 1501750, name: 'Lords of the Fallen', type: 'Game' },
+      {
+        app_id: 2387900,
+        name: 'Lords of the Fallen Soundtrack',
+        type: 'Soundtrack',
+        is_installed: true,
+        install_path: '/lib/steamapps/music/Lords of the Fallen - Soundtrack'
+      }
+    ])
+    await new SteamLibraryManager().refresh()
+    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
+    expect(games.map((g) => g.app_name)).toEqual(['1501750'])
+  })
+
+  it('flags removed and delisted games', async () => {
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
+    jest.mocked(runAurelia).mockResolvedValue([
+      { app_id: 227700, name: 'Firefall', type: 'Delisted' },
+      { app_id: 12345, name: 'Gone Game', type: 'Removed' },
+      { app_id: 1501750, name: 'Lords of the Fallen', type: 'Game' }
+    ])
+    await new SteamLibraryManager().refresh()
+    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
+    expect(games.map((g) => [g.app_name, g.storeStatus])).toEqual([
+      ['227700', 'delisted'],
+      ['12345', 'removed'],
+      ['1501750', undefined]
+    ])
+  })
+
+  it('adds licence-only games, flagged', async () => {
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
+    jest.mocked(runAurelia).mockImplementation((args: string[]) =>
+      Promise.resolve(
+        args.includes('--license')
+          ? [
+              { app_id: 312200, name: 'Chasm', pics_type: 'Game' },
+              { app_id: 570, name: 'Dota 2', type: 'game', pics_type: 'game' },
+              {
+                app_id: 480,
+                name: 'Spacewar',
+                type: 'Removed',
+                pics_type: 'Game'
+              },
+              { app_id: 640, name: 'SDK', type: 'Removed', pics_type: 'Tool' },
+              { app_id: 5, name: 'App 5', type: 'Removed', pics_type: null }
+            ]
+          : [{ app_id: 312200, name: 'Chasm', type: 'Game' }]
+      )
+    )
+    await new SteamLibraryManager().refresh()
+    expect(runAurelia).toHaveBeenCalledWith([
+      'list',
+      '--license',
+      '--filter',
+      'Game;Delisted;Removed'
+    ])
+    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
+    expect(
+      games.map((g) => [g.app_name, g.licenseOnly, g.storeStatus])
+    ).toEqual([
+      ['312200', undefined, undefined],
+      ['570', true, undefined],
+      ['480', true, 'removed']
+    ])
+  })
+
+  it('keeps owned games if licences fail', async () => {
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
+    jest
+      .mocked(runAurelia)
+      .mockResolvedValueOnce([{ app_id: 312200, name: 'Chasm' }])
+      .mockRejectedValueOnce(new Error('offline session'))
+    const res = await new SteamLibraryManager().refresh()
+    expect(res?.stderr).toBe('')
+    const [, games] = mockLibrarySet.mock.calls[0] as [string, GameInfo[]]
+    expect(games.map((g) => g.app_name)).toEqual(['312200'])
   })
 
   it('reports an error when the list is not an array', async () => {

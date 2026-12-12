@@ -25,19 +25,19 @@
     },
     "welcome": "Добро пожаловать!",
     "itchio": {
-        "paste_and_login": "",
-        "api_key_placeholder": "",
+        "paste_and_login": "Вставить из буфера обмена и войти",
+        "api_key_placeholder": "Вставьте ваш API ключ",
         "instructions": ""
     },
     "sid": {
-        "paste_and_login": "",
+        "paste_and_login": "Вставить из буфера обмена и войти",
         "placeholder": ""
     },
     "steam": {
         "notice": {
             "text": "",
-            "title": "",
-            "agree": ""
+            "title": "Внимание",
+            "agree": "Я согласен"
         },
         "qr": {
             "denied": "",
@@ -49,17 +49,18 @@
             "error": ""
         },
         "error": "",
-        "username": "",
+        "username": "Имя пользователя",
         "guard": {
             "email": "",
-            "device": "",
-            "placeholder": "",
+            "device": "Вставьте ваш Steam Guard код",
+            "placeholder": "Код Steam Guard",
             "deviceConfirmation": ""
         },
         "submitCode": "",
         "accountName": "",
         "signingIn": "",
-        "password": "",
-        "welcome": ""
+        "password": "Пароль",
+        "welcome": "",
+        "loadingLibrary": ""
     }
 }

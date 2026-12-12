@@ -35,6 +35,7 @@ import InstallOverlay from './InstallOverlay'
 import {
   BTN_L1,
   BTN_R1,
+  BTN_L2,
   BTN_R2,
   BTN_SELECT,
   getActionButtonLabel,
@@ -97,6 +98,7 @@ export default function ConsoleMode() {
     steam,
     zoom,
     itchio,
+    humbleBundle,
     libraryStatus,
     sideloadedLibrary,
     refreshLibrary,
@@ -113,7 +115,7 @@ export default function ConsoleMode() {
 
   const [activeStore, setActiveStore] = useState<StoreKey>('all')
   const [sortMode, setSortMode] = useState<ConsoleSortMode>('last_played')
-  const [filteringByInstalled, setFilteringByInstalled] = useState(false)
+  const [filteringByInstalled, setFilteringByInstalled] = useState(true)
   const [focusedIndex, setFocusedIndex] = useState(0)
   const [launchingGame, setLaunchingGame] = useState<GameInfo | null>(null)
   const [installingGame, setInstallingGame] = useState<GameInfo | null>(null)
@@ -154,7 +156,8 @@ export default function ConsoleMode() {
       amazon.library.length === 0 &&
       zoom.library.length === 0 &&
       itchio.library.length === 0 &&
-      steam.library.length === 0
+      steam.library.length === 0 &&
+      humbleBundle.library.length === 0
     ) {
       void refreshLibrary({ runInBackground: true })
     }
@@ -175,13 +178,16 @@ export default function ConsoleMode() {
       ...steam.library,
       ...zoom.library,
       ...itchio.library,
+      ...humbleBundle.library,
       ...sideloadedLibrary
     ]
     return all.filter(
       (g) =>
         !g.install?.is_dlc &&
-        !g.thirdPartyManagedApp &&
-        !hiddenAppNames.has(g.app_name)
+        !hiddenAppNames.has(g.app_name) &&
+        // Validate it's a supported 3rd party app
+        // TODO: This should probably be abstracted
+        (!g.thirdPartyManagedApp || g.isEAManaged || g.isUbisoftManaged)
     )
   }, [
     epic.library,
@@ -190,6 +196,7 @@ export default function ConsoleMode() {
     steam.library,
     zoom.library,
     itchio.library,
+    humbleBundle.library,
     sideloadedLibrary,
     hiddenGames
   ])
@@ -252,6 +259,11 @@ export default function ConsoleMode() {
         enabled: storesWithGames.has('sideload')
       },
       { key: 'zoom', label: 'ZOOM', enabled: storesWithGames.has('zoom') },
+      {
+        key: 'humble-bundle',
+        label: 'Humble',
+        enabled: storesWithGames.has('humble-bundle')
+      },
       {
         key: 'itchio',
         label: 'itch.io',
@@ -511,8 +523,14 @@ export default function ConsoleMode() {
     })
   }, [])
 
+  const toggleInstalledGames = useCallback(
+    () => setFilteringByInstalled((v) => !v),
+    []
+  )
+
   useGamepadButtonPress(BTN_L1, () => cycleStore(-1), idle)
   useGamepadButtonPress(BTN_R1, () => cycleStore(1), idle)
+  useGamepadButtonPress(BTN_L2, toggleInstalledGames, idle)
   // Skip sort during quit combo
   useGamepadButtonPress(
     BTN_R2,

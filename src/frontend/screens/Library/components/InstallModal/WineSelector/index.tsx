@@ -32,6 +32,7 @@ type Props = {
   onWineVersionPicked: () => void
   useSharedPrefix: boolean
   setUseSharedPrefix: (value: boolean) => void
+  preferredWineType?: WineInstallation['type']
 }
 
 export default function WineSelector({
@@ -49,7 +50,8 @@ export default function WineSelector({
   userPickedWineVersion,
   onWineVersionPicked,
   useSharedPrefix,
-  setUseSharedPrefix
+  setUseSharedPrefix,
+  preferredWineType
 }: Props) {
   const { t, i18n } = useTranslation('gamepage')
 
@@ -84,9 +86,16 @@ export default function WineSelector({
   useEffect(() => {
     if (!globalConfig || useSharedPrefix) return
 
+    // Presets can ask for a specific Wine flavour (plain Wine on macOS, for
+    // example). When one is requested and installed it takes precedence over
+    // the configured Game Defaults version.
+    const preferredVersion = preferredWineType
+      ? wineVersionList.find((version) => version.type === preferredWineType)
+      : undefined
+
     const nextWineVersion = repickWineVersion(
       wineVersion,
-      globalConfig.wineVersion,
+      preferredVersion ?? globalConfig.wineVersion,
       wineVersionList,
       userPickedWineVersion
     )
@@ -100,7 +109,8 @@ export default function WineSelector({
     globalConfig,
     setWineVersion,
     useSharedPrefix,
-    userPickedWineVersion
+    userPickedWineVersion,
+    preferredWineType
   ])
 
   const showPrefix = wineVersion?.type !== 'crossover'

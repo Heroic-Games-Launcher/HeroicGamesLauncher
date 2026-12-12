@@ -56,6 +56,7 @@
         "accountName": "Logáil isteach le hainm cuntais",
         "signingIn": "Ag logáil isteach…",
         "password": "Focal faire",
-        "welcome": "Logáil isteach i Steam"
+        "welcome": "Logáil isteach i Steam",
+        "loadingLibrary": ""
     }
 }

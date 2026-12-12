@@ -6,7 +6,7 @@
   gap: var(--space-sm-fixed);
   width: 100%;
   padding: var(--space-md-fixed) var(--space-md-fixed);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-none);
   background: color-mix(in oklab, var(--alert-tone) 14%, var(--panel-base));
   font-family: var(--primary-font-family);
   font-size: var(--body-md);
@@ -36,6 +36,11 @@
 
 .Alert__message {
   color: var(--text-neutral-muted);
+}
+
+.Alert__message a {
+  color: var(--text-neutral);
+  text-decoration: underline;
 }
 
 .Alert__actions {

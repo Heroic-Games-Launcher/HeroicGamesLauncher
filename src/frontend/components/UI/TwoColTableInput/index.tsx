@@ -147,13 +147,17 @@ export function TableInput({
         <ul className="tableFieldWrapper__rows">
           {rowData.map((row: ColumnProps, key) => (
             <li key={key} className="tableFieldWrapper__row">
-              <span className="tableFieldWrapper__key">{row.key}</span>
+              <span className="tableFieldWrapper__key" title={row.key}>
+                {row.key}
+              </span>
               {connector && (
                 <span className="tableFieldWrapper__connector">
                   {connector}
                 </span>
               )}
-              <span className="tableFieldWrapper__value">{row.value}</span>
+              <span className="tableFieldWrapper__value" title={row.value}>
+                {row.value}
+              </span>
               <span className="tableFieldWrapper__rowActions">
                 <SvgButton
                   className="tableFieldWrapper__editButton"
@@ -182,6 +186,7 @@ export function TableInput({
           htmlId={`${header.key}-key`}
           placeholder={inputPlaceHolder.key}
           extraClass={keyError ? 'error' : ''}
+          title={newVarName}
           onChange={(newValue) => setNewVarName(newValue)}
         />
         {connector && (
@@ -192,6 +197,7 @@ export function TableInput({
           value={newVarValue}
           htmlId={`${header.value}-key`}
           placeholder={inputPlaceHolder.value}
+          title={newVarValue}
           onChange={(newValue) => setNewVarValue(newValue)}
         />
         <Button

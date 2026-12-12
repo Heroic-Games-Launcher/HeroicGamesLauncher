@@ -1,4 +1,4 @@
-import { GameInfo } from 'common/types'
+import { GameInfo, InstallPlatform } from 'common/types'
 import { ProductsEndpointData } from 'common/types/gog'
 
 function normalizeImageUrl(url?: string): string {
@@ -15,6 +15,12 @@ export function productToGameInfo(
     info.images.icon || info.images.sidebarIcon || info.images.logo
   )
   const description = info.description?.full || info.description?.lead || ''
+  const isMacNative = info.content_system_compatibility.osx
+  const isLinuxNative = info.content_system_compatibility.linux
+  const availablePlatforms: InstallPlatform[] = []
+  if (isLinuxNative) availablePlatforms.push('linux')
+  if (isMacNative) availablePlatforms.push('Mac')
+  availablePlatforms.push('Windows')
 
   return {
     runner: 'gog',
@@ -41,7 +47,8 @@ export function productToGameInfo(
     save_folder: '',
     title: info.title.trim(),
     canRunOffline: true,
-    is_mac_native: info.content_system_compatibility.osx,
-    is_linux_native: info.content_system_compatibility.linux
+    is_mac_native: isMacNative,
+    is_linux_native: isLinuxNative,
+    availablePlatforms
   }
 }

@@ -33,6 +33,7 @@ import {
   PreferSystemLibs,
   ShowFPS,
   SteamRuntime,
+  AureliaLinuxRuntime,
   SteamLaunchTarget,
   WinePrefix,
   WineVersionSelector,
@@ -70,6 +71,7 @@ import FooterInfo from '../FooterInfo'
 import { GameInfo } from 'common/types'
 import DisableUMU from '../../components/DisableUMU'
 import VerboseLogs from '../../components/VerboseLogs'
+import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
 
 const windowsPlatforms = ['Win32', 'Windows', 'windows']
 function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
@@ -102,25 +104,50 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const [wineVersion] = useSetting('wineVersion', defaultWineVersion)
   const [disableUMU] = useSetting('disableUMU', false)
   const [nativeFromApi, setIsNative] = useState(false)
+
+  useEffect(() => {
+    if (!document.body.classList.contains('gamepad-active')) return
+
+    const frame = requestAnimationFrame(() => focusFirstSettingsControl())
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const isLinux = platform === 'linux'
-  const steamTargets = useSteamLaunchTargets(appName, gameInfo, isLinux)
+  const isWin = platform === 'win32'
+  const isMac = platform === 'darwin'
+  const steamTargets = useSteamLaunchTargets(
+    appName,
+    gameInfo,
+    isLinux || isMac
+  )
+  // Windows Steam games run through Wine on macOS, not through Aurelia
+  const isMacWindowsSteam =
+    gameInfo?.runner === 'steam' &&
+    isMac &&
+    gameInfo?.install?.platform === 'windows'
   // Steam: follows the chosen game version
   const steamPlatform = steamTargets.platform
-  const isNative = steamPlatform ? steamPlatform === 'linux' : nativeFromApi
+  const isNative =
+    isMac && gameInfo?.runner === 'steam'
+      ? !isMacWindowsSteam
+      : steamPlatform
+        ? steamPlatform === 'linux'
+        : nativeFromApi
   // Hide card when both rows hide
   const showSteamCard =
     gameInfo?.runner === 'steam' &&
     !isDefault &&
-    (isLinux || steamTargets.targets.length > 1)
-  const isWin = platform === 'win32'
-  const isMac = platform === 'darwin'
+    (isLinux || (isMac && steamTargets.targets.length > 1))
   const isCrossover = wineVersion?.type === 'crossover'
   const showCloudSavesTab =
     gameInfo?.runner === 'gog' ||
     gameInfo?.runner === 'legendary' ||
-    (gameInfo?.runner === 'steam' && gameInfo.is_installed)
+    (gameInfo?.runner === 'steam' &&
+      gameInfo.is_installed &&
+      !isMacWindowsSteam)
   const isBrowserGame = gameInfo?.install.platform === 'Browser'
   const isSideloaded = gameInfo?.runner === 'sideload'
+  // Aurelia's Proton handles these itself
+  const isAureliaProton = isLinux && gameInfo?.runner === 'steam'
   // Steam uses Modify installation instead
   const showPreferredLanguage = !isSideloaded && gameInfo?.runner !== 'steam'
 
@@ -153,6 +180,11 @@ export default function GamesSettings({ initialTab }: Props = {}) {
     // Store the latest used tab index for the current game
     localStorage.setItem(localStorageKey, newValue.toString())
   }
+
+  useEffect(() => {
+    if (!initialTab) return
+    setValue(initialTab)
+  }, [initialTab])
 
   useEffect(() => {
     if (gameInfo) {
@@ -213,6 +245,9 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         onChange={handleChange}
         aria-label={t('settings.navbar.tabs', 'Settings sections')}
         className="settingsTabs"
+        idPrefix="settings-games"
+        activation="manual"
+        gamepadNavigation
       />
 
       {isDefault && (
@@ -224,7 +259,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </Alert>
       )}
 
-      <TabPanel value={activeTab} index={'wine'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
         <SettingsCard
           glyph={WineIcon}
           title={t('settings.section.wineVersion', 'Wine')}
@@ -239,11 +274,11 @@ export default function GamesSettings({ initialTab }: Props = {}) {
               glyph={MonitorCog}
               title={t('settings.section.graphics', 'Graphics & translation')}
             >
-              <AutoDXVK />
+              {!isAureliaProton && <AutoDXVK />}
               {isLinux && (
                 <>
-                  {!window.isSteamDeck && <AutoDXVKNVAPI />}
-                  <AutoVKD3D />
+                  {!window.isSteamDeck && !isAureliaProton && <AutoDXVKNVAPI />}
+                  {!isAureliaProton && <AutoVKD3D />}
                   <ProtonNvapi />
                   <ProtonUpscaling />
                 </>
@@ -272,7 +307,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'other'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'other'}>
         <SettingsCard
           glyph={Gauge}
           title={t('settings.section.performance', 'Performance & overlays')}
@@ -288,6 +323,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         >
           {isLinux && <PreferSystemLibs />}
           <SteamRuntime />
+          <AureliaLinuxRuntime />
         </SettingsCard>
         {showSteamCard && (
           <SettingsCard
@@ -299,7 +335,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'advanced'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'advanced'}>
         <SettingsCard
           glyph={SlidersHorizontal}
           title={t('settings.section.launch', 'Launch options')}
@@ -351,7 +387,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         )}
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'saves'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'saves'}>
         <SettingsCard
           glyph={Save}
           title={t('settings.navbar.sync', 'Cloud saves sync')}
@@ -360,12 +396,12 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </SettingsCard>
       </TabPanel>
 
-      <TabPanel value={activeTab} index={'gamescope'}>
+      <TabPanel value={activeTab} idPrefix="settings-games" index={'gamescope'}>
         <Gamescope />
       </TabPanel>
 
       {isLinux && (
-        <TabPanel value={activeTab} index={'legacy'}>
+        <TabPanel value={activeTab} idPrefix="settings-games" index={'legacy'}>
           <Alert variant="warning">
             {t(
               'settings.legacy_warning',
@@ -385,19 +421,23 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             <EnableFSR />
             <EnableDXVKFpsLimit />
           </SettingsCard>
-          <SettingsCard
-            glyph={ShieldAlert}
-            title={t('settings.section.anticheat', 'Anti-cheat runtimes')}
-          >
-            <EacRuntime />
-            <BattlEyeRuntime />
-          </SettingsCard>
-          <SettingsCard
-            glyph={FlaskConical}
-            title={t('settings.section.umu', 'UMU (Proton)')}
-          >
-            <DisableUMU />
-          </SettingsCard>
+          {!isAureliaProton && (
+            <>
+              <SettingsCard
+                glyph={ShieldAlert}
+                title={t('settings.section.anticheat', 'Anti-cheat runtimes')}
+              >
+                <EacRuntime />
+                <BattlEyeRuntime />
+              </SettingsCard>
+              <SettingsCard
+                glyph={FlaskConical}
+                title={t('settings.section.umu', 'UMU (Proton)')}
+              >
+                <DisableUMU />
+              </SettingsCard>
+            </>
+          )}
         </TabPanel>
       )}
 

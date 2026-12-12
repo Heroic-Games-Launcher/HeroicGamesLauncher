@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next'
-import type { ButtonOptions, InstallProgress } from 'common/types'
+import type { ButtonOptions, InstallProgress, Status } from 'common/types'
 import type { DialogModalOptions } from 'frontend/types'
 
 type StopInstallationCancelApi = {
@@ -120,8 +120,8 @@ export function openStopInstallationDialog(params: {
     queued = false
   } = params
 
-  showDialogModal(
-    getStopInstallationDialog(
+  showDialogModal({
+    ...getStopInstallationDialog(
       t,
       progress,
       {
@@ -134,6 +134,19 @@ export function openStopInstallationDialog(params: {
         removeProgress: () => storage.removeItem(appName)
       },
       queued
-    )
+    ),
+    stopInstallAppName: appName
+  })
+}
+
+export function shouldCloseStopInstallationDialog(
+  dialogModalOptions: DialogModalOptions,
+  appName: string,
+  status: Status
+): boolean {
+  return (
+    ['error', 'done'].includes(status) &&
+    Boolean(dialogModalOptions.showDialog) &&
+    dialogModalOptions.stopInstallAppName === appName
   )
 }

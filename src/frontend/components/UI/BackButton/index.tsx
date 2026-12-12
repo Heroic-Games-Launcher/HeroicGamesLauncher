@@ -7,18 +7,29 @@ import './index.css'
 interface BackButtonProps {
   to: string
   label: string
+  iconOnly?: boolean
   className?: string
 }
 
-export default function BackButton({ to, label, className }: BackButtonProps) {
+export default function BackButton({
+  to,
+  label,
+  iconOnly = false,
+  className
+}: BackButtonProps) {
   return (
     <NavLink
       to={to}
       title={label}
-      className={classNames('BackButton', className)}
+      aria-label={iconOnly ? label : undefined}
+      className={classNames(
+        'BackButton',
+        { 'BackButton--iconOnly': iconOnly },
+        className
+      )}
     >
       <Icon glyph={ArrowLeft} size="md" />
-      <span className="BackButton__label">{label}</span>
+      {!iconOnly && <span className="BackButton__label">{label}</span>}
     </NavLink>
   )
 }

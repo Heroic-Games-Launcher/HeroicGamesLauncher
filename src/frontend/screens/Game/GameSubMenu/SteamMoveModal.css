@@ -1,0 +1,58 @@
+/* Sits right below the title. */
+.SteamMoveModal__warning {
+  margin-bottom: var(--space-md);
+}
+
+/* The picker keeps SelectField's default look: label above the dropdown. */
+.SteamMoveModal .selectFieldWrapper {
+  width: 100%;
+  margin-bottom: var(--space-md);
+}
+
+/* Read-only row matching the select's label and value text. */
+.SteamMoveModal__source {
+  display: grid;
+  margin-bottom: var(--space-md);
+}
+
+.SteamMoveModal__sourceLabel {
+  margin-bottom: var(--space-xs-fixed);
+  font-family: var(--primary-font-family);
+  font-size: var(--body-sm);
+  font-weight: var(--medium);
+  color: var(--field-label-color);
+}
+
+.SteamMoveModal__sourcePath {
+  font-family: var(--primary-font-family);
+  font-size: var(--body-md);
+  color: var(--text-default);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Library paths can be long. */
+.SteamMoveModal .selectFieldWrapper .MuiSelect-select.MuiSelect-select {
+  display: block;
+  line-height: var(--field-height);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.SteamMoveModal__text {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: var(--leading-normal, 1.5);
+}
+
+.SteamMoveModal__closeSteam {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs-fixed);
+  font-family: var(--primary-font-family);
+  font-size: var(--body-md);
+  color: var(--text-default);
+  cursor: pointer;
+}

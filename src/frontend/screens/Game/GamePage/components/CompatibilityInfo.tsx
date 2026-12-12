@@ -82,7 +82,7 @@ const CompatibilityInfo = ({ gameInfo }: Props) => {
 
   return (
     <Panel tone="glass" className="compatibilityInfo">
-      <DetailList items={items} />
+      <DetailList layout="inline" items={items} />
     </Panel>
   )
 }

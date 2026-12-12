@@ -8,6 +8,12 @@ export const runnersSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.alt-legendary-bin'
   },
   {
+    id: 'setting-legendary-api-timeout',
+    tab: 'runners',
+    sectionKey: 'settings.section.epic',
+    titleKey: 'setting.legendary-api-timeout'
+  },
+  {
     id: 'syncToggle',
     tab: 'runners',
     sectionKey: 'settings.section.epic',
@@ -57,5 +63,11 @@ export const runnersSearchEntries: SettingsSearchEntry[] = [
     sectionKey: 'settings.section.steam',
     titleKey: 'setting.show_valve_proton.label',
     platforms: ['linux']
+  },
+  {
+    id: 'setting-aurelia-idle-timeout',
+    tab: 'runners',
+    sectionKey: 'settings.section.steam',
+    titleKey: 'setting.aurelia-idle-timeout'
   }
 ]

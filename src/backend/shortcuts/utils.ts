@@ -1,6 +1,13 @@
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'graceful-fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  unlinkSync,
+  writeFileSync
+} from 'graceful-fs'
 import { GameInfo } from 'common/types'
 import { basename, dirname, extname, join } from 'path'
+import { fileURLToPath } from 'url'
 import { libraryManagerMap } from '../storeManagers'
 import { downloadFile } from 'backend/utils'
 import { createAbortController } from 'backend/utils/aborthandler/aborthandler'
@@ -25,10 +32,17 @@ function downloadImage(
   outputFilePath: string
 ): string | undefined {
   try {
-    downloadFile({
+    // Preset artwork and user-picked images live on disk, not on the network.
+    if (imageURL.startsWith('file://')) {
+      copyFileSync(fileURLToPath(imageURL), outputFilePath)
+      return
+    }
+    void downloadFile({
       url: imageURL,
       dest: outputFilePath,
       abortSignal: createAbortController(imageURL).signal
+    }).catch((error) => {
+      console.log(`Downloading of ${imageURL} failed:`, error)
     })
   } catch (error) {
     return `Donwloading of ${imageURL} failed with:\n${error}`

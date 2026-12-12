@@ -11,7 +11,19 @@
             "message": "Quest'operazione può richiedere molto tempo, sei sicuro?",
             "path": "Seleziona dove vuoi spostarla",
             "title": "Sposta l'installazione del gioco",
-            "steamMessage": ""
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NO",
         "repair": {
@@ -26,12 +38,18 @@
             "image": "Seleziona un'immagine"
         },
         "sideload": {
-            "exe": "Seleziona Eseguibile"
+            "exe": "Seleziona Eseguibile",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Continua l'installazione",
             "message": "Desideri CONSERVARE i file scaricati?",
-            "title": "Ferma l'installazione"
+            "title": "Ferma l'installazione",
+            "removeFromQueue": "Rimuovi dalla coda",
+            "titleQueued": "Rimuovi dalla coda",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Rimuovi prefisso: {{prefix}}{{newLine}}Nota: Questa operazione è irreversibile e verranno rimossi anche i salvataggi di cui non si è effettuato il backup.",
@@ -41,7 +59,8 @@
             "prefix_warning": "Il prefisso Wine per questo gioco è il prefisso predefinito. Se vuoi davvero eliminarlo, devi farlo manualmente.",
             "dlc": "Vuoi disinstallare \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "I giochi Epic non possono essere disinstallati mentre è in corso l'installazione di un altro gioco Epic.",
-            "gameIsRunning": "{{title}} è in esecuzione. Chiudi il gioco per disinstallarlo."
+            "gameIsRunning": "{{title}} è in esecuzione. Chiudi il gioco per disinstallarlo.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Questo gioco ha un aggiornamento, desideri aggiornarlo ora?",
@@ -67,7 +86,8 @@
         "sync": {
             "force_download_warning": "I salvataggi locali verranno eliminati. Vuoi procedere?",
             "force_upload_warning": "I salvataggi nel cloud verranno sovrascritti. Vuoi procedere?"
-        }
+        },
+        "cancel": "Annulla"
     },
     "button": {
         "add_to_favourites": "Aggiungi Ai Preferiti",
@@ -106,8 +126,14 @@
         "back": "Indietro",
         "next": "Prossimo",
         "skip-installer": {
-            "title": "Salta"
-        }
+            "title": "Salta",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Non supportato",
     "disabled": "Disattivato",
@@ -148,7 +174,19 @@
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
-        "about": "Informazioni su"
+        "about": "Informazioni su",
+        "detailsSection": "Dettagli",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Ferma l'installazione",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Spostamento in corso",
@@ -192,7 +230,8 @@
             "enabled": "",
             "notBought": "",
             "disabled": ""
-        }
+        },
+        "scoreNotAvailable": "Nessun DLC disponibile"
     },
     "install": {
         "disk-space-left": "Spazio Disponibile",
@@ -215,7 +254,19 @@
         "flatpak-path-not-writtable": "Errore: accesso a Sandbox non garantito su questa posizione, i dati andranno persi.",
         "free": "",
         "steam-no-libraries": "",
-        "steam-path": ""
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Ferma l'installazione",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -298,7 +349,18 @@
             "useragent": "Agente Utente Personalizzato",
             "fullscreen": "Apri schermo intero (F11 per uscire)",
             "cover-hint": "Grafica (clicca sull'immagine per cercare su SteamGridDB)",
-            "image-hint": "Grafica quadrata (clicca sull'immagine per cercare su SteamGridDB)"
+            "image-hint": "Grafica quadrata (clicca sull'immagine per cercare su SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Incolla qui l'URL di un'Immagine o seleziona un'immagine dal computer",
@@ -311,13 +373,128 @@
             "content": "NON utilizzare questa funzionalità per fare questo.<br />Invece, <3>accedi</3> al negozio, cerca il gioco nella tua libreria, apri la finestra d'installazione e clicca il tasto &quot;Importa Gioco&quot;"
         },
         "images": {
-            "summary": "Immagini"
+            "summary": "Immagini",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
         },
         "step": {
             "compat": "Controlla compatibilità",
             "finish": "Termina",
             "images": "Immagini",
-            "install": "Ferma l'installazione"
+            "install": "Ferma l'installazione",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "advanced": {
+            "title": "Avanzate",
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
+        },
+        "presets": {
+            "add": "Aggiungi",
+            "badge-launcher": "Lancia",
+            "cancel": "Annulla",
+            "closing": {
+                "cancel": "Continua l'installazione",
+                "title": "",
+                "message": "",
+                "continue": ""
+            },
+            "installed": "Installata",
+            "step": {
+                "install": "Ferma l'installazione",
+                "options": "Options",
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": ""
+            },
+            "warning": {
+                "cancel": "Annulla",
+                "continue": ""
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": ""
         }
     },
     "specs": {
@@ -354,7 +531,12 @@
         "goodie": "Non installabile",
         "redist": "Installazione ridistribuibili ({{redist}})",
         "winetricks": "Applicazione correzioni Winetricks",
-        "importing": "Importando"
+        "importing": "Importando",
+        "unavailable": "Nessun DLC disponibile",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": "",
+        "moving-short": "Spostamento in corso"
     },
     "submenu": {
         "addShortcut": "Aggiungi scorciatoia",
@@ -391,7 +573,12 @@
             "collapsible": "Integrazione REDmod",
             "enable": "Abilita mods"
         },
-        "versionCollapsable": "Versione Gioco"
+        "versionCollapsable": "Versione Gioco",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Questo gioco è gestito da un'applicazione di terze parti",
@@ -430,6 +617,26 @@
     "itchio": {
         "import": {
             "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
         }
     },
     "steam": {
@@ -445,5 +652,51 @@
             "message": "",
             "title": ""
         }
+    },
+    "store_status_warning": {
+        "cancel": "Annulla",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "button": "Giochi installati",
+        "cancel": "Annulla",
+        "title": "Giochi installati",
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": ""
     }
 }

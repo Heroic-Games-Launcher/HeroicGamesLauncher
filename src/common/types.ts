@@ -9,14 +9,23 @@ import {
   LegendaryInstallInfo
 } from './types/legendary'
 import { NileInstallInfo, NileInstallPlatform } from './types/nile'
-import { ItchioInstallInfo } from './types/itchio'
+import {
+  ItchioGameClassification,
+  ItchioGameSource,
+  ItchioGameStatus,
+  ItchioInstallInfo
+} from './types/itchio'
 import type { DisplayUnits } from './format'
 import {
   ZoomInstallPlatform,
   ZoomInstalledInfo,
   ZoomInstallInfo
 } from './types/zoom'
-import { SteamInstallInfo } from './types/steam'
+import {
+  SteamDrmInfo,
+  SteamInstallInfo,
+  SteamLinuxRuntimeChoice
+} from './types/steam'
 import { TitleBarOverlay } from 'electron'
 import { ChildProcess } from 'child_process'
 import type { HeroicHowLongToBeatEntry } from 'backend/wiki_game_info/howlongtobeat/utils'
@@ -32,6 +41,7 @@ export type Runner =
   | 'zoom'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 // NOTE: Do not put enum's in this module or it will break imports
 
@@ -109,7 +119,12 @@ export type Release = {
 export type ExperimentalFeatures = {
   enableHelp: boolean
   cometSupport: boolean
+  steamExperimentalSupport?: boolean
   umuSupport?: boolean
+  /**
+   * @deprecated Zoom Platform is no longer experimental. Nothing reads this
+   * flag; it stays optional so old configs keep loading until it is removed.
+   */
   zoomPlatform?: boolean
 }
 
@@ -121,6 +136,7 @@ export interface AppSettings extends GameSettings {
   altGogdlBin: string
   altCometBin: string
   altLegendaryBin: string
+  legendaryApiTimeout?: number
   altNileBin: string
   altButlerBin: string
   altAureliaBin: string
@@ -145,6 +161,7 @@ export interface AppSettings extends GameSettings {
   disableLogs: boolean
   disableDiscounts: boolean
   enableGOGAffiliate: boolean
+  enableHumbleAffiliate: boolean
   disableAnimations: boolean
   discordRPC: boolean
   disableGOGPresence: boolean
@@ -190,6 +207,7 @@ export type ExecResult = {
   fullCommand?: string
   error?: string
   abort?: boolean
+  exitCode?: number
 }
 
 export interface ExtraInfo {
@@ -203,6 +221,13 @@ export interface ExtraInfo {
   cover?: string
   score?: string
   platforms?: InstallPlatform[]
+  screenshots?: GameScreenshot[]
+  steamDrm?: SteamDrmInfo
+}
+
+export interface GameScreenshot {
+  full: string
+  thumbnail?: string
 }
 
 export type GameConfigVersion = 'auto' | 'v0' | 'v0.1'
@@ -252,8 +277,16 @@ export interface GameInfo {
   isUbisoftManaged?: boolean
   is_mac_native?: boolean
   is_linux_native?: boolean
+  availablePlatforms?: InstallPlatform[]
   // True for Steam games that come from a Steam Family member's library
   isFamilyShare?: boolean
+  itchio_source?: ItchioGameSource
+  itchio_status?: ItchioGameStatus
+  itchio_classification?: ItchioGameClassification
+  // Steam game pulled from the store
+  storeStatus?: 'removed' | 'delisted'
+  // Steam licence, not in GetOwnedGames
+  licenseOnly?: boolean
   browserUrl?: string
   description?: string
   //used for store release versions. if remote !== local, then update
@@ -261,6 +294,14 @@ export interface GameInfo {
   dlcList?: GameMetadataInner[]
   customUserAgent?: string
   launchFullScreen?: boolean
+  /** Id of the Add Game preset this entry was created from, if any. */
+  presetId?: string
+  /** Launcher preset this game was discovered from. */
+  sourcePresetId?: string
+  /** Store-specific id (e.g. Ubisoft game id) for scanned games. */
+  storeGameId?: string
+  /** Protocol URL used to launch a game through its store client. */
+  launchUrl?: string
   overrides?: {
     title?: string
     art_cover?: string
@@ -312,6 +353,8 @@ export interface GameSettings {
   targetExe: string
   useGameMode: boolean
   steamRuntime: SteamRuntimeName | false
+  // Steam games: Aurelia's runtime container
+  aureliaLinuxRuntime?: SteamLinuxRuntimeChoice
   // Steam games: custom compatdata folder
   steamPrefix?: string
   wineCrossoverBottle: string
@@ -486,11 +529,14 @@ export interface InstallArgs {
   path: string
   platformToInstall: InstallPlatform
   installDlcs?: Array<string>
+  // DLCs left out, Steam only
+  skippedDlcs?: Array<string>
   sdlList?: string[]
   installLanguage?: string
   branch?: string
   build?: string
   dependencies?: string[]
+  zoomFileIds?: string[]
 }
 
 export interface InstallParams extends InstallArgs {
@@ -555,13 +601,19 @@ export interface RpcClient {
   destroy(): void
 }
 
+export type OutputStream = 'stdout' | 'stderr'
+
 export interface CallRunnerOptions {
   logMessagePrefix?: string
   logWriters?: LogWriter[]
   logSanitizer?: (line: string) => string
   env?: Record<string, string> | NodeJS.ProcessEnv
   wrappers?: string[]
-  onOutput?: (output: string, child: ChildProcess) => void
+  onOutput?: (
+    output: string,
+    child: ChildProcess,
+    stream?: OutputStream
+  ) => void
   abortId?: string
   cwd?: string
   waitForChildProcesses?: boolean
@@ -678,6 +730,8 @@ export type RemappableGamepadAction =
   | 'rightClick'
   | 'prevPage'
   | 'nextPage'
+  | 'prevTab'
+  | 'nextTab'
   | 'enter'
   | 'guide'
 
@@ -722,6 +776,8 @@ interface GamepadActionArgsWithoutMetadata {
     | 'rightStickDown'
     | 'rightStickLeft'
     | 'rightStickRight'
+    | 'prevTab'
+    | 'nextTab'
     | 'mainAction'
     | 'back'
     | 'altAction'
@@ -820,6 +876,21 @@ export interface MoveGameArgs {
   appName: string
   path: string
   runner: Runner
+  /** Steam only: close a running Steam for the move and start it again after. */
+  restartSteam?: boolean
+  /** Steam only: which copy to keep when the destination has one too. */
+  unify?: MoveUnify
+}
+
+/** `destination`: delete the copy being moved. `source`: replace the other one. */
+export type MoveUnify = 'destination' | 'source'
+
+/** Steam move result for the frontend. */
+export interface MoveGameOutcome {
+  /** Already installed at the destination. */
+  duplicate?: boolean
+  /** Notes from a finished move. */
+  warnings?: string[]
 }
 
 export interface DiskSpaceData {
@@ -843,6 +914,15 @@ export type StatusPromise = Promise<{
 export interface GameScoreInfo {
   score: string
   urlid: string
+}
+
+/**
+ * Critic scores resolved from third-party providers (Metacritic, OpenCritic),
+ * independently of PCGamingWiki.
+ */
+export interface GameScores {
+  metacritic?: GameScoreInfo
+  opencritic?: GameScoreInfo
 }
 export interface PCGamingWikiInfo {
   steamID: string
@@ -886,6 +966,7 @@ export interface WikiInfo {
   gamesdb: GamesDBInfo | null
   steamInfo: SteamInfo | null
   umuId: string | null
+  scores?: GameScores
 }
 
 /**
@@ -996,6 +1077,7 @@ export interface KnownFixesFile {
   zoom: Record<string, KnownFixesInfo>
   // Not published upstream yet
   steam?: Record<string, KnownFixesInfo>
+  'humble-bundle'?: Record<string, KnownFixesInfo>
 }
 
 export interface UploadedLogData {

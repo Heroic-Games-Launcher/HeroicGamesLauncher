@@ -213,7 +213,6 @@ export default function GOGSyncSaves({
                   <ul>
                     <li>{t('help.sync.part1')}</li>
                     {!isWin && <li>{t('help.sync.part2')}</li>}
-                    <li>{t('help.sync.part3')}</li>
                     <li>{t('help.sync.part4')}</li>
                   </ul>
                 }
@@ -243,35 +242,41 @@ export default function GOGSyncSaves({
             </div>
           ))}
 
-          <SettingRow
-            label={t('setting.manualsync.title')}
-            htmlFor="selectSyncType"
-          >
-            <SelectField
-              htmlId="selectSyncType"
-              onChange={(event) => setSyncType(event.target.value as SyncType)}
-              value={syncType}
-              disabled={!gogSaves.every((value) => value.location.length)}
+          <div className="settingsManualSyncRowContainer">
+            <SettingRow
+              className="settingsManualSyncRow"
+              label={t('setting.manualsync.title')}
+              description={t('help.sync.part3')}
+              htmlFor="selectSyncType"
             >
-              {syncCommands.map((el, i) => (
-                <MenuItem value={el.value} key={i}>
-                  {el.name}
-                </MenuItem>
-              ))}
-            </SelectField>
-            <Button
-              variant="ghost"
-              data-testid="setSync"
-              onClick={async () => handleSync()}
-              disabled={
-                isSyncing || !gogSaves.every((value) => value.location.length)
-              }
-            >
-              {isSyncing
-                ? t('setting.manualsync.syncing')
-                : t('setting.manualsync.sync')}
-            </Button>
-          </SettingRow>
+              <SelectField
+                htmlId="selectSyncType"
+                onChange={(event) =>
+                  setSyncType(event.target.value as SyncType)
+                }
+                value={syncType}
+                disabled={!gogSaves.every((value) => value.location.length)}
+              >
+                {syncCommands.map((el, i) => (
+                  <MenuItem value={el.value} key={i}>
+                    {el.name}
+                  </MenuItem>
+                ))}
+              </SelectField>
+              <Button
+                variant="ghost"
+                data-testid="setSync"
+                onClick={async () => handleSync()}
+                disabled={
+                  isSyncing || !gogSaves.every((value) => value.location.length)
+                }
+              >
+                {isSyncing
+                  ? t('setting.manualsync.syncing')
+                  : t('setting.manualsync.sync')}
+              </Button>
+            </SettingRow>
+          </div>
           <ToggleSwitch
             htmlId="autosync"
             value={autoSyncSaves}

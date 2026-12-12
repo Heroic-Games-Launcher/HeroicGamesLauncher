@@ -28,6 +28,11 @@
             "description": "Heroic can use GOG affiliate links when you visit the GOG store. If you buy something after clicking through from Heroic, GOG shares a small commission with us — at no extra cost to you. We don't see or track which games you buy, or anything else about your purchases: GOG only knows that someone came from Heroic. This is off by default, and you can change it whenever you like in Heroic's advanced settings.",
             "title": "Support Heroic with your GOG purchases",
             "toggle": "Use GOG affiliate links"
+        },
+        "humblePrompt": {
+            "description": "Heroic can use Humble Bundle affiliate links when you visit the Humble store. If you buy something after clicking through from Heroic, Humble shares a small commission with us — at no extra cost to you. We don't see or track which games you buy. This is off by default, and you can change it whenever you like in Heroic's advanced settings.",
+            "title": "Support Heroic with your Humble purchases",
+            "toggle": "Use Humble Bundle affiliate links"
         }
     },
     "analyticsModal": {
@@ -46,6 +51,14 @@
     },
     "anticheat": {
         "anticheats": "Anticheats",
+        "fortnite_linux": {
+            "body": "Epic has enabled Easy Anti-Cheat for Linux in Fortnite. Fortnite runs in Heroic through Proton on systems that meet Epic's requirements: Secure Boot (using your distro's keys), TPM 2.0, and IOMMU enabled.",
+            "caveat": "Steam Deck and SteamOS are not supported for Fortnite yet.",
+            "continue_installation": "Continue installation",
+            "guide": "Read Epic's Linux setup guide",
+            "title": "Fortnite on Linux (beta)",
+            "tracker_note": "AreWeAntiCheatYet may still list Fortnite as unsupported."
+        },
         "multiplayer_may_not_work": "Multiplayer features may not work due to denied or broken anticheat support.",
         "reference": "Reference",
         "removed": "Anticheat removed",
@@ -114,10 +127,17 @@
                 }
             },
             "steam": {
+                "exe-not-found": "The game executable was not found at {{path}}",
                 "language-change": "Could not change the language of {{game}}",
                 "language-change-unknown": "Aurelia gave no reason. The Steam log has details.",
+                "no-windows-build": "This Steam game has no Windows launch entry to start.",
                 "running": "Steam is running. Close Steam and try again, or restart Steam once to let Heroic manage shortcuts while Steam is running.",
-                "running-gamemode": "A one-time Steam restart is required before Heroic can manage Steam shortcuts on this device. Restart Steam and try again."
+                "running-gamemode": "A one-time Steam restart is required before Heroic can manage Steam shortcuts on this device. Restart Steam and try again.",
+                "wine-not-ready": "Wine is not configured correctly for this game."
+            },
+            "steam-move-no-library": "Choose a Steam library folder to move the game to.",
+            "steam-platform-switch": {
+                "title": "Could not switch the game version"
             },
             "steam-running": "Steam is running. Close Steam, then try again.",
             "title": "Error",
@@ -233,12 +253,16 @@
                     "title": "Are you sure you want to quit?"
                 }
             },
+            "steam": {
+                "dlcChangeFailed": "Steam could not apply the DLC change for {{ids}} after {{attempts}} attempts. Toggle the DLC again to retry."
+            },
             "title": "Warning",
             "wine-change": {
                 "message": "We could not find the selected wine version to launch this title ({{selectedWine}}). {{newline}} We found another one, do you want to continue launching using {{foundWine}} ?",
                 "title": "Wine not found!"
             }
         },
+        "windowsSteamPrefix": "Select Windows Steam prefix folder",
         "wineprefix": "Select WinePrefix folder",
         "yes": "YES"
     },
@@ -247,6 +271,19 @@
         "cancel": "Cancel",
         "close": "Close",
         "continue": "Continue"
+    },
+    "carousel": {
+        "close": "Close full screen view",
+        "expand": "View image full screen",
+        "loading": "Loading image",
+        "next": "Next image",
+        "pause": "Pause slideshow",
+        "play": "Play slideshow",
+        "position": "{{index}} of {{total}}",
+        "previous": "Previous image",
+        "roleDescription": "carousel",
+        "show": "Show image {{index}}",
+        "slide": "slide"
     },
     "categories-manager": {
         "add": "Add",
@@ -376,7 +413,8 @@
             "hold_quit": "Hold to quit",
             "launch": "Launch",
             "navigate": "Navigate",
-            "sort": "Sort"
+            "sort": "Sort",
+            "toggle_installed": "Toggle Installed"
         },
         "install": {
             "path": "Install to",
@@ -429,6 +467,8 @@
             "search": "Search",
             "select": "Select",
             "space": "Space",
+            "switch_tab": "Switch tab",
+            "toggle": "Toggle",
             "update_game": "Update game",
             "url_bar": "URL bar"
         }
@@ -562,6 +602,8 @@
         "pageSubtitle": "What is installing now, what comes next and what is already done",
         "queue": {
             "end-time": "Finished at",
+            "move-down": "Move down",
+            "move-up": "Move up",
             "queue-time": "Added at",
             "start-time": "Started at",
             "status": "Status",
@@ -581,7 +623,52 @@
         "offline-notification-title": "offline"
     },
     "error": {
-        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not."
+        "back-to-library": "Back to library",
+        "boundary": {
+            "subtitle": "Heroic couldn't finish loading this screen. Reloading usually fixes it.",
+            "title": "Something went wrong"
+        },
+        "context": {
+            "error": "Error",
+            "game": "Game",
+            "runner": "Runner",
+            "store": "Store"
+        },
+        "copy-failed": "Could not copy. Try again, or open the log folder.",
+        "copy-report": "Copy error report",
+        "download-report": "Download error report",
+        "install-info": {
+            "description": "Heroic couldn't load the install information for {{game}} from {{store}}.",
+            "still-unavailable": "Still unavailable. Try Refresh library or Clear cache from More.",
+            "title": "Install info unavailable",
+            "try-again": "Try again",
+            "trying-again": "Trying again…"
+        },
+        "more-actions": "More actions",
+        "open-log-folder": "Open log folder",
+        "page": {
+            "subtitle": "The rest of Heroic is still working. Go back to your library, or try this page again.",
+            "title": "This page couldn't load"
+        },
+        "preparing-report": "Preparing…",
+        "recovery": "Refreshing the library usually fixes it. Clearing the cache or resetting Heroic are the next steps if it does not.",
+        "reload": "Reload Heroic",
+        "report-copied": "Error report copied. Paste it into your issue on GitHub.",
+        "report-copied-no-log": "Error report copied, without the Heroic log (none was found).",
+        "report-download-failed": "Could not download the report. Try again.",
+        "report-downloaded": "Error report downloaded. Attach it to your issue on GitHub.",
+        "report-issue": "Report on GitHub",
+        "reset-heroic": {
+            "message": "Reset Heroic removes Heroic's settings and per-game configurations, then restarts the app. Installed games, game prefixes, downloaded files and store logins are kept."
+        },
+        "retry-page": "Try this page again",
+        "show-full-message": "Show full message",
+        "technical-details": "Technical details",
+        "unknown-error": "Unknown error",
+        "unknown-game": "Unknown game",
+        "unknown-runner": "Unknown runner",
+        "unknown-store": "Unknown store",
+        "version-caption": "Heroic {{version}}"
     },
     "externalLink": {
         "dontAskAgain": "Don't ask again",
@@ -589,6 +676,18 @@
     },
     "favourites": "Favourites",
     "game": {
+        "drm": {
+            "denuvo": "Denuvo",
+            "none": "No DRM found",
+            "noneHint": "No Steam DRM or third-party DRM notice found. This does not guarantee the game runs without Steam.",
+            "noSteam": "No Steam DRM",
+            "noSteamHint": "No Steam DRM wrapper found. Third-party DRM was not checked.",
+            "steam": "Steam DRM",
+            "steamHint": "Steam DRM wrapper detected. This game needs the Steam client.",
+            "steamworks": "Needs Steam",
+            "steamworksHint": "Steamworks API detected. This game may need the Steam client.",
+            "thirdParty": "Third-party DRM"
+        },
         "modify": "Modify installation",
         "settings": "Game settings",
         "store": "Store",
@@ -622,19 +721,21 @@
         "platforms": "Platforms",
         "reset": "Reset",
         "select_all": "Select all",
+        "show_bundles_only": "From bundles",
         "show_favourites_only": "Show favourites only",
+        "show_free_only": "Free",
         "show_installed_only": "Show installed only",
+        "show_itchio_software_only": "Itch.io Software & Assets",
         "show_steam_owned_only": "Show Steam owned games only",
         "show_support_offline_only": "Show offline-supported only",
         "show_third_party_managed_only": "Show third-party managed only",
-        "show_updates_only": "Show games with updates only",
-        "stores": "Stores",
-        "uncategorized": "Uncategorized"
+        "show_updates_only": "Show games with updates only"
     },
     "help": {
         "advertiseAvxForRosetta": "Enables AVX instruction set support when running windows games through Rosetta on Apple Silicon macs. This may be required for some games like Death Stranding that need AVX support.",
         "amdfsr": "AMD's FSR 1.0 fullscreen hack only works with GE-Proton/TKG under X11. It is not available in Valve Proton or upstream Wine and is incompatible with Wine-Wayland.",
         "analytics": "Enables Heroic to collect 100% anonymous usage data to help improve the application. Needs restart to take effect.",
+        "aureliaLinuxRuntime": "Aurelia runs Steam games in the container Steam would use. Pick another runtime, or none to run the game on the host. Applies on the next launch.",
         "backupSaves": "Backups are incremental and stored in the Saves_Backup folder inside your default install path",
         "button": {
             "close": "Close help",
@@ -655,7 +756,7 @@
         "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
         "disable_logs": "Toggle this checkbox ON to disable most of the writes to log files (critical information is always logged). Make sure to turn OFF this setting before reporting any issue.",
         "disableNTSync": "NTSync is enabled automatically on kernels 6.14 and newer. Disabling it is only useful for troubleshooting regressions in specific games.",
-        "disablePlaytimeSync": "Disables playtime synchronization with given store's servers (currently only GOG is supported)",
+        "disablePlaytimeSync": "Disables playtime synchronization with given store's servers",
         "disableProtonFixes": "Use this when a Proton fix breaks the game. It only affects fixes applied by umu, not Proton itself.",
         "dlssUpgrade": "Requires GE-Proton or Proton-CachyOS and an NVIDIA RTX GPU. Valve Proton ignores these variables.",
         "download_proton_steam": "When enabled, GE-Proton will be downloaded directly to the Steam compatibility tools directory instead of the default Heroic path. It will use the Steam path set in the 'default Steam path' setting above.",
@@ -729,6 +830,10 @@
         },
         "wine-wayland": "The Wine-Wayland driver allows games to run natively under the Wayland display protocol. It is still experimental and may break some games. On GE-Proton and Proton-CachyOS this uses PROTON_ENABLE_WAYLAND; Valve Proton may ignore it.",
         "WoW64": "The new WoW64 mode runs 32-bit Windows games on a 64-bit Wine prefix without 32-bit host libraries. It is fully supported in Wine 11, but still opt-in in Proton."
+    },
+    "humble": {
+        "no_executable": "Heroic could not find a launcher for this Humble game. Set the target executable in the game settings.",
+        "thirty_two_bit": "This game is a 32-bit Intel build and cannot run on this version of macOS. You can try the Windows version with Wine from the install dialog."
     },
     "import-export": {
         "action": {
@@ -915,6 +1020,16 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         }
     },
+    "install": {
+        "anticheat": {
+            "details": "Details",
+            "hideDetails": "Hide details"
+        },
+        "dlc": {
+            "selectAllDescription": "Select every DLC available for this game.",
+            "title": "Select to install"
+        }
+    },
     "label": {
         "loading": "Loading"
     },
@@ -948,6 +1063,7 @@
         "description_amazon": "Claim and play games with Amazon Prime Gaming.",
         "description_epic": "Buy and play games from the Epic Games Store.",
         "description_gog": "Buy and play DRM free games from GOG.com.",
+        "description_humble_bundle": "Play games from your Humble Bundle library.",
         "description_itchio": "Discover and play indie games from itch.io.",
         "description_steam": "Buy and play games from Steam.",
         "description_zoom": "Buy and play DRM free games from Zoom Platform.",
@@ -973,6 +1089,7 @@
         "title_amazon": "Amazon Games",
         "title_epic": "Epic Games",
         "title_gog": "GOG",
+        "title_humble_bundle": "Humble Bundle",
         "title_itchio": "itch.io",
         "title_steam": "Steam",
         "title_zoom": "Zoom Platform"
@@ -1169,6 +1286,19 @@
             "description": "Share anonymous usage data to help improve Heroic"
         },
         "analyticsOptIn": "Send anonymous data to help Heroic development",
+        "aurelia-idle-timeout": "Stop the Steam background service after",
+        "aurelia-idle-timeout-description": "Aurelia's background service keeps your Steam session ready and exits once idle this long. It never stops in the middle of a download or a move. A running service follows a change within a minute. With \"Heroic closes\" it stops when Heroic exits.",
+        "aurelia-idle-timeout-heroic": "Heroic closes",
+        "aurelia-idle-timeout-minutes_one": "{{count}} minute",
+        "aurelia-idle-timeout-minutes_other": "{{count}} minutes",
+        "aurelia-idle-timeout-never": "Never",
+        "aureliaLinuxRuntime": {
+            "auto": "Auto",
+            "autoNative": "Auto ({{name}})",
+            "host": "no container",
+            "label": "Steam Linux Runtime",
+            "none": "None (run on host)"
+        },
         "autodxvk": "Auto install/update DXVK on prefix",
         "autodxvk-description": "Translate DirectX 9, 10 and 11 calls to Vulkan for better performance",
         "autodxvknvapi": "Auto install/update DXVK-NVAPI on prefix",
@@ -1197,7 +1327,6 @@
         "backups-summary": "{{changed}} changed, {{deleted}} deleted",
         "backupSaves": "Back up saves on every sync",
         "backupSaves-description": "Store a backup of changed save files on every sync",
-        "backupSize": "{{size}} GB",
         "before-launch-script-path": "Select a script to run before the game is launched",
         "change-target-exe": "Select an alternative EXE to run",
         "checkForUpdatesOnStartup": "Check for Heroic updates on startup",
@@ -1231,6 +1360,8 @@
         "disableGuideButton": {
             "description": "Stop the Guide/PS button from opening console mode. You can still enter it from the library."
         },
+        "disableHumbleAffiliate": "Disable Humble affiliate link",
+        "disableHumbleAffiliateDescription": "Buying Humble Bundle games through Heroic helps support the project.",
         "disableNTSync": "Disable NTSync (troubleshooting)",
         "disableNTSync-description": "Fall back to fsync/wineserver when a game hangs or stutters with NTSync",
         "disablePlaytimeSync": "Disable playtime synchronization",
@@ -1280,12 +1411,12 @@
             "cometSupport": "Comet support",
             "enableHelp": "Help component",
             "enableNewDesign": "New design",
-            "zoomPlatform": "Zoom Platform support (only linux)"
+            "steamExperimentalSupport": "Steam integration (experimental)"
         },
         "experimental_features_description": {
             "cometSupport": "Enable GOG Galaxy features such as achievements and multiplayer",
             "enableHelp": "Show an in-app help panel explaining the setting you are hovering",
-            "zoomPlatform": "Add the Zoom Platform store to your library"
+            "steamExperimentalSupport": "Enable Steam integration on macOS and Flatpak. It is still unstable and may not work correctly."
         },
         "frameless-window": {
             "confirmation": {
@@ -1332,6 +1463,8 @@
         "ignoreGameUpdates": "Ignore game updates",
         "ignoreGameUpdates-description": "Never update this game, even when a new version is available",
         "language": "Choose app language",
+        "legendary-api-timeout": "Epic API timeout (seconds)",
+        "legendary-api-timeout-description": "How long Legendary waits for Epic's servers before giving up. Increase it if loading your Epic library fails with a timeout error, which can happen with large libraries.",
         "library_top_option": {
             "disabled": "Disabled",
             "favourites": "Favourite games",
@@ -1344,6 +1477,7 @@
                 "game-log": "Game log of {{gameTitle}}",
                 "gog": "GOG log",
                 "heroic": "General Heroic log",
+                "humble": "Humble Bundle log",
                 "itchio": "itch.io log",
                 "legendary": "Epic Games / Legendary log",
                 "nile": "Amazon / Nile log",
@@ -1387,7 +1521,8 @@
                     "content": "Uploading log file...",
                     "title": "Uploading"
                 }
-            }
+            },
+            "wrap-lines": "Wrap long lines"
         },
         "mangohud": "Enable Mangohud (Mangohud needs to be installed)",
         "mangohud-description": "Show an overlay with frame rate, temperatures and system load",
@@ -1462,6 +1597,12 @@
         "start-in-console-mode": "Start in console mode",
         "start-in-console-mode-description": "Open Heroic in the big-picture interface built for controllers",
         "start-in-tray": "Start minimized",
+        "steam_linux_runtime": {
+            "auto-install": "Download missing Steam Linux Runtimes before launching",
+            "auto-install-description": "When off, a game whose runtime is missing runs without it.",
+            "enabled": "Run Steam games in the Steam Linux Runtime",
+            "enabled-description": "Like Steam: native games use the runtime Steam picks for them, Proton runs in the runtime it requires. Games can override this in their settings."
+        },
         "steamLaunchTarget": {
             "automatic": "Automatic",
             "downloadBuild": "Download",
@@ -1470,16 +1611,24 @@
             "info": {
                 "host": "Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.",
                 "none": "No Steam: starts the game without Steam. Online features and DRM-protected games may not work.",
-                "runtime": "In-Wine Steam runtime: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
+                "runtime": "Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
             },
-            "installRuntime": "Install Steam runtime",
-            "missingBuild": "not downloaded",
-            "missingRuntime": "Steam runtime not installed",
+            "installDone": "Windows Steam installed. Sign in to it before launching.",
+            "installRuntime": "Install Windows Steam",
             "native": "Native",
             "none": "No Steam",
-            "runtime": "In-Wine Steam runtime",
+            "opening": "Opening Windows Steam…",
+            "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "platformSwitchNote": "Switching platform downloads it on next launch.",
+            "platformSwitchNoteNow": "Switching platform downloads it when you close the settings.",
+            "runtime": "Windows Steam",
+            "signIn": "Sign in to Windows Steam",
+            "signInOpened": "Sign in in the Windows Steam window. This page will update automatically.",
+            "steamRunning": "Windows Steam is open. Sign in in that window.",
             "title": "Game version to launch"
         },
+        "steamPlatformSwitchInstall": "Download Steam game versions when switching",
+        "steamPlatformSwitchInstall-description": "Start the download when you close the game settings after picking the Linux or Windows version of a Steam game, instead of on its next launch",
         "steamRuntime": {
             "defaultLabel": "Default Steam runtime (native Linux games)",
             "label": "Steam runtime (native Linux games)",
@@ -1501,6 +1650,32 @@
         "verboseLogs": {
             "description": "Enable verbose logs",
             "hint": "Record a detailed log on every launch, useful for reporting problems"
+        },
+        "windowsSteamPrefix": "Windows Steam prefix",
+        "windowsSteamRuntime": {
+            "blackWindow": "If the Steam window stays black, stop Windows Steam and try again.",
+            "checking": "Checking…",
+            "install": "Install Windows Steam",
+            "installDone": "Windows Steam installed. Sign in to it before launching.",
+            "loginOpened": "Sign in in the Windows Steam window, then refresh this page.",
+            "notInstalled": "Windows Steam is not installed. Install it to play Steam-DRM Windows games on macOS.",
+            "notSignedIn": "Windows Steam is installed but not signed in.",
+            "openFailed": "Could not open Windows Steam.",
+            "opening": "Opening Windows Steam…",
+            "openingFailed": "Windows Steam did not open. Check the log and try again.",
+            "prefix": "Prefix: {{path}}",
+            "ready": "Windows Steam is ready.",
+            "runnerMissing": "Choose a Wine version for Windows Steam.",
+            "runnerSaved": "Wine version saved.",
+            "running": "Windows Steam is open. Sign in in that window.",
+            "signIn": "Sign in to Windows Steam",
+            "stop": "Stop Windows Steam",
+            "stopped": "Windows Steam stopped.",
+            "unsupported": "This Aurelia version does not support Windows Steam.",
+            "wineVersion": "Wine version for Windows Steam",
+            "wineVersionAutomatic": "Automatic (recommended)",
+            "wineVersionDescription": "Wine build used to install and run the Windows Steam client.",
+            "wineVersionInstalled": "Changing this after installing Windows Steam may require reinstalling it."
         },
         "winecfg": {
             "description": "Open the Wine configuration panel for this prefix"
@@ -1588,7 +1763,9 @@
                 "guide": "Console mode",
                 "main": "Confirm / select",
                 "nextPage": "Page down",
+                "nextTab": "Next tab",
                 "prevPage": "Page up",
+                "prevTab": "Previous tab",
                 "reset": "Reset to defaults",
                 "unbound": "Not bound"
             },
@@ -1875,6 +2052,7 @@
         "remove": "Remove",
         "save_hint": "Changes in this table are not saved automatically. Click the + button"
     },
+    "uncategorized": "Uncategorized",
     "Update available!": "Update available!",
     "userselector": {
         "cancel": "Cancel",
@@ -1937,5 +2115,25 @@
         "nothingYet": "Nothing was installed by winetricks yet",
         "openGUI": "Open winetricks GUI",
         "search": "Search fonts or components"
+    },
+    "zoom": {
+        "collections": {
+            "changePlatform": "Change platform",
+            "close": "Close",
+            "description": "This product includes more than one file. Pick what you want to install.",
+            "extrasGroup": "Extras",
+            "extrasSummary_one": "{{count}} files · {{size}}",
+            "extrasSummary_other": "{{count}} files · {{size}}",
+            "gameGroup": "Game files",
+            "loadError": "Could not load the files.",
+            "loading": "Loading files…",
+            "noBuild": "No game files are available for this platform.",
+            "noBuildHint": "Choose another platform to see its files.",
+            "noFiles": "This product has no files to install.",
+            "retry": "Try again",
+            "selectedTotal": "Selected: {{size}}",
+            "selectOne": "Select at least one game file to continue.",
+            "title": "Select files to install"
+        }
     }
 }

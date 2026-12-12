@@ -18,7 +18,13 @@ import {
   SpawnOptions,
   spawnSync
 } from 'child_process'
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'graceful-fs'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync
+} from 'graceful-fs'
 import { promisify } from 'util'
 import i18next, { t } from 'i18next'
 
@@ -29,7 +35,7 @@ import {
   logWarning,
   logDebug
 } from 'backend/logger'
-import { basename, dirname, join, normalize } from 'path'
+import { basename, dirname, join, normalize, resolve, sep } from 'path'
 import {
   gameInfoStore,
   installStore,
@@ -41,7 +47,12 @@ import {
   installInfoStore as GOGinstallInfoStore,
   libraryStore as GOGlibraryStore
 } from './storeManagers/gog/electronStores'
+import {
+  itemsCache as humbleBundleItemsCache,
+  libraryStore as humbleBundleLibraryStore
+} from './storeManagers/humble_bundle/electronStores'
 import gogPresence from './storeManagers/gog/presence'
+import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import {
   installStore as nileInstallStore,
   libraryStore as nileLibraryStore
@@ -287,6 +298,7 @@ async function handleExit(relaunch = false) {
 
   mainWindow?.hide()
   await gogPresence.deletePresence()
+  await stopAureliaDaemonOnExit()
 
   if (relaunch) app.relaunch()
   app.exit()
@@ -384,7 +396,7 @@ async function openUrlOrFile(url: string): Promise<string | void> {
 }
 
 function clearCache(
-  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam',
+  library?: 'gog' | 'legendary' | 'nile' | 'zoom' | 'steam' | 'humble-bundle',
   fromVersionChange = false
 ) {
   wikiGameInfoStore.clear()
@@ -411,6 +423,11 @@ function clearCache(
     steamInstallInfoStore.clear()
     steamLibraryStore.clear()
     steamExtraInfoStore.clear()
+  }
+
+  if (library == 'humble-bundle' || !library) {
+    humbleBundleLibraryStore.clear()
+    humbleBundleItemsCache.clear()
   }
 
   if (!fromVersionChange) {
@@ -589,25 +606,32 @@ function getFormattedOsName(): string {
 
 export async function getSteamLibraries(): Promise<string[]> {
   const { defaultSteamPath } = GlobalConfig.get().getSettings()
-  const path = defaultSteamPath.replaceAll("'", '')
-  const vdfFile = join(path, 'steamapps', 'libraryfolders.vdf')
-  const libraries = ['/usr/share/steam']
+  const root = defaultSteamPath.replaceAll("'", '')
+  const libraries = new Set<string>()
+  if (root) libraries.add(root)
+  if (isLinux) libraries.add('/usr/share/steam')
 
+  const vdfFile = join(root, 'steamapps', 'libraryfolders.vdf')
   if (existsSync(vdfFile)) {
-    const json = parse(readFileSync(vdfFile, 'utf-8'))
-    if (!json.libraryfolders) {
-      return libraries
+    try {
+      const json = parse(readFileSync(vdfFile, 'utf-8'))
+      const folders: { path: string }[] = Object.values(
+        json.libraryfolders ?? {}
+      )
+      folders.forEach((folder) => {
+        if (folder.path) libraries.add(folder.path)
+      })
+    } catch (error) {
+      logWarning(['Unable to parse Steam libraries', error], LogPrefix.Backend)
     }
-    const folders: { path: string }[] = Object.values(json.libraryfolders)
-    return [...libraries, ...folders.map((folder) => folder.path)].filter(
-      (path) => existsSync(path)
+  } else {
+    logDebug(
+      'Unable to load Steam Libraries, libraryfolders.vdf not found',
+      LogPrefix.Backend
     )
   }
-  logDebug(
-    'Unable to load Steam Libraries, libraryfolders.vdf not found',
-    LogPrefix.Backend
-  )
-  return libraries
+
+  return [...libraries].filter((path) => existsSync(path))
 }
 
 function constructAndUpdateRPC(gameInfo: GameInfo): RpcClient {
@@ -1163,6 +1187,35 @@ export async function moveOnUnix(
 
   const destination = join(newInstallPath, basename(install_path))
 
+  // Copying a folder into itself, or into one of its own subfolders, ends with
+  // rsync reporting success and the cleanup deleting the game (#6031). The
+  // comparison follows symlinks, because the same folder can be named twice on
+  // systems where /home is a symlink (Fedora Atomic, Bazzite).
+  let resolvedInstall: string
+  let resolvedDestination: string
+  try {
+    resolvedInstall = realpathSync(install_path)
+    resolvedDestination = join(
+      realpathSync(dirname(destination)),
+      basename(destination)
+    )
+  } catch {
+    resolvedInstall = resolve(install_path)
+    resolvedDestination = resolve(destination)
+  }
+  if (resolvedDestination === resolvedInstall) {
+    return {
+      status: 'error',
+      error: 'The destination is the folder the game is already installed in'
+    }
+  }
+  if (resolvedDestination.startsWith(resolvedInstall + sep)) {
+    return {
+      status: 'error',
+      error: 'The destination is inside the folder the game is installed in'
+    }
+  }
+
   let currentFile = ''
 
   let rsyncExists = false
@@ -1175,7 +1228,7 @@ export async function moveOnUnix(
   if (rsyncExists) {
     const origin = install_path + '/'
     logInfo(
-      `moving command: rsync --archive --compress --no-human-readable --remove-source-files --info=name,progress ${origin} ${destination} `,
+      `moving command: rsync --archive --compress --no-human-readable --info=name,progress ${origin} ${destination} `,
       LogPrefix.Backend
     )
     const { code, stderr } = await spawnAsync(
@@ -1184,7 +1237,6 @@ export async function moveOnUnix(
         '--archive',
         '--compress',
         '--no-human-readable',
-        '--remove-source-files',
         '--info=name,progress',
         origin,
         destination
@@ -1243,26 +1295,42 @@ export async function moveOnUnix(
         })
       }
     )
-    if (code !== 1) {
-      logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
-      // remove the old install path
-      await spawnAsync('rm', ['-rf', install_path])
-    } else {
-      logError(`Error: ${stderr}`, LogPrefix.Backend)
-      return { status: 'error', error: stderr }
+    // The copy leaves the source untouched, so a failure can return here with
+    // the game still installed and playable. Only a zero exit code with a
+    // destination on disk may reach the rm below.
+    if (code !== 0) {
+      const reason = (
+        stderr || `rsync exited with ${code ?? 'a signal'}`
+      ).trim()
+      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+      return {
+        status: 'error',
+        error: `${reason}. A partial copy may be in ${destination}`
+      }
     }
+
+    if (!existsSync(destination)) {
+      const reason = `rsync finished but ${destination} is missing`
+      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+      return { status: 'error', error: reason }
+    }
+
+    logInfo(`Finished Moving ${title}`, LogPrefix.Backend)
+    // remove the old install path
+    await spawnAsync('rm', ['-rf', install_path])
   } else {
     const { code, stderr } = await spawnAsync('mv', [
       '-f',
       install_path,
       destination
     ])
-    if (code !== 1) {
-      return { status: 'done', installPath: destination }
-    } else {
-      logError(`Error: ${stderr}`, LogPrefix.Backend)
-      return { status: 'error', error: stderr }
+    if (code !== 0 || !existsSync(destination)) {
+      const reason = stderr || `mv exited with ${code ?? 'a signal'}`
+      logError([`Error moving ${title}`, reason], LogPrefix.Backend)
+      return { status: 'error', error: reason }
     }
+
+    return { status: 'done', installPath: destination }
   }
   return { status: 'done', installPath: destination }
 }

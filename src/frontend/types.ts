@@ -34,6 +34,7 @@ export type Category =
   | 'zoom'
   | 'itchio'
   | 'steam'
+  | 'humble-bundle'
 
 export interface ContextType {
   error: boolean
@@ -55,8 +56,10 @@ export interface ContextType {
   refreshingInTheBackground: boolean
   hiddenGames: {
     list: HiddenGame[]
+    // Unhidden games hidden by default
+    shown: HiddenGame[]
     add: (appNameToHide: string, appTitle: string) => void
-    remove: (appNameToUnhide: string) => void
+    remove: (appNameToUnhide: string, appTitle?: string) => void
   }
   favouriteGames: {
     list: HiddenGame[]
@@ -118,13 +121,22 @@ export interface ContextType {
     library: GameInfo[]
     username?: string
     login: (
-      credentials: SteamLoginData
+      credentials: SteamLoginData,
+      onAuthenticated?: () => void
     ) => Promise<{ status: 'done' | 'error'; error?: string }>
-    loginQr: () => Promise<{ status: 'done' | 'error'; error?: string }>
+    loginQr: (
+      onAuthenticated?: () => void
+    ) => Promise<{ status: 'done' | 'error'; error?: string }>
     logout: () => Promise<void>
     enabled: boolean
     users: SteamAccount[]
     logoutUser: (steamId: string) => void
+  }
+  humbleBundle: {
+    library: GameInfo[]
+    email?: string
+    login: () => Promise<string>
+    logout: () => Promise<void>
   }
   installingEpicGame: boolean
   allTilesInColor: boolean
@@ -149,6 +161,8 @@ export interface ContextType {
   setDisableDiscounts: (value: boolean) => void
   disableGOGAffiliate: boolean
   setDisableGOGAffiliate: (value: boolean) => void
+  disableHumbleAffiliate: boolean
+  setDisableHumbleAffiliate: (value: boolean) => void
   lastChangelogShown: string | null
   setLastChangelogShown: (value: string) => void
   help: {
@@ -173,6 +187,7 @@ export type DialogModalOptions = {
   type?: DialogType
   className?: string
   onClose?: () => void
+  stopInstallAppName?: string
 }
 
 export interface ExternalLinkDialogOptions {
@@ -221,6 +236,7 @@ declare global {
   interface WindowEventMap {
     'visible-cards': CustomEvent<{ appNames: string[] }>
     'controller-changed': CustomEvent<{ controllerId: string }>
+    'steam-launch-target-changed': CustomEvent<{ appName: string }>
   }
 }
 
@@ -250,6 +266,7 @@ export interface StoresFilters {
   zoom: boolean
   itchio: boolean
   steam: boolean
+  'humble-bundle': boolean
 }
 
 export interface PlatformsFilters {
@@ -284,6 +301,12 @@ export interface LibraryContextType {
   setShowSupportOfflineOnly: (value: boolean) => void
   showThirdPartyManagedOnly: boolean
   setShowThirdPartyManagedOnly: (value: boolean) => void
+  showFreeOnly: boolean
+  setShowFreeOnly: (value: boolean) => void
+  showBundlesOnly: boolean
+  setShowBundlesOnly: (value: boolean) => void
+  showItchioSoftwareOnly: boolean
+  setShowItchioSoftwareOnly: (value: boolean) => void
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void

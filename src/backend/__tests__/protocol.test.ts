@@ -73,6 +73,12 @@ jest.mock('../storeManagers', () => ({
     },
     steam: {
       getGame: jest.fn()
+    },
+    itchio: {
+      getGame: jest.fn()
+    },
+    'humble-bundle': {
+      getGame: jest.fn()
     }
   }
 }))
@@ -156,6 +162,12 @@ describe('protocol.ts --no-gui behavior', () => {
       emptyGameInfoMock
     )
     ;(libraryManagerMap.steam.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap.itchio.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap['humble-bundle'].getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
   })
@@ -242,6 +254,32 @@ describe('protocol.ts --no-gui behavior', () => {
       // Should not show dialog for installed games
       expect(dialog.showMessageBox).not.toHaveBeenCalled()
       expect(app.quit).not.toHaveBeenCalled()
+    })
+
+    test('should launch a Humble game from a heroic:// shortcut', async () => {
+      const humbleGameInfo = {
+        app_name: 'humble-game',
+        title: 'Humble Game',
+        runner: 'humble-bundle' as const,
+        is_installed: true
+      }
+
+      ;(
+        libraryManagerMap['humble-bundle'].getGame as jest.Mock
+      ).mockReturnValue({
+        getGameInfo: () => humbleGameInfo,
+        getSettings: () => mockGameSettings
+      })
+      mockIsCLINoGui.mockReturnValue(true)
+
+      await handleProtocol([
+        'heroic://launch?appName=humble-game&runner=humble-bundle&gui=false'
+      ])
+
+      expect(libraryManagerMap['humble-bundle'].getGame).toHaveBeenCalledWith(
+        'humble-game'
+      )
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
     })
   })
 

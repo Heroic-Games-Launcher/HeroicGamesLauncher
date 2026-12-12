@@ -18,6 +18,13 @@
     color 150ms ease;
 }
 
+.BackButton--iconOnly {
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
 .BackButton:hover,
 .BackButton:focus-visible {
   background: var(--background-lighter, #1a2030);

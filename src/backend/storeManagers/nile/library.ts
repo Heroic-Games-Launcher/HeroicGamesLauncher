@@ -35,6 +35,7 @@ import type {
   RunnerBackupPaths
 } from 'common/types/game_manager'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { getUrlScreenshots } from '../storeManagerCommon/screenshots'
 
 export default class NileLibraryManager implements LibraryManager {
   private installedGames: Map<string, NileInstallMetadataInfo> = new Map()
@@ -90,7 +91,8 @@ export default class NileLibraryManager implements LibraryManager {
           releaseDate,
           backgroundUrl1,
           backgroundUrl2,
-          logoUrl
+          logoUrl,
+          screenshots
         },
         iconUrl
       } = productDetail
@@ -125,7 +127,8 @@ export default class NileLibraryManager implements LibraryManager {
         extra: {
           reqs: [],
           genres,
-          releaseDate
+          releaseDate,
+          screenshots: getUrlScreenshots(screenshots)
         },
         is_linux_native: false,
         is_mac_native: false

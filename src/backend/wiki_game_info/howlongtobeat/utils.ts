@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { logError, logInfo, LogPrefix } from 'backend/logger'
+import { logDebug, logError, logInfo, LogPrefix } from 'backend/logger'
 import type { Game } from 'common/types/game_manager'
 
 export interface HeroicHowLongToBeatEntry {
@@ -198,7 +198,7 @@ export async function getHowLongToBeat(
     )
   }
 
-  logInfo(
+  logDebug(
     `No HLTB ID available for ${gameInfo.title}, cannot fetch data`,
     LogPrefix.ExtraGameInfo
   )

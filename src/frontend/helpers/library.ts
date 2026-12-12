@@ -11,6 +11,7 @@ import {
 import { TFunction } from 'i18next'
 import { getGameInfo } from './index'
 import { DialogModalOptions } from 'frontend/types'
+import { confirmStoreStatus } from 'frontend/state/StoreStatusWarning'
 import { openStopInstallationDialog } from './stopInstallation'
 
 const storage: Storage = window.localStorage
@@ -22,6 +23,7 @@ type InstallArgs = {
   previousProgress: InstallProgress | null
   progress: InstallProgress
   installDlcs?: Array<string>
+  skippedDlcs?: Array<string>
   t: TFunction<'gamepage'>
   showDialogModal: (options: DialogModalOptions) => void
   setInstallPath?: (path: string) => void
@@ -30,6 +32,7 @@ type InstallArgs = {
   installLanguage?: string
   build?: string
   branch?: string
+  zoomFileIds?: string[]
 }
 
 async function install({
@@ -42,10 +45,12 @@ async function install({
   setInstallPath,
   sdlList = [],
   installDlcs = [],
+  skippedDlcs,
   installLanguage = 'en-US',
   platformToInstall = 'Windows',
   build,
   branch,
+  zoomFileIds,
   showDialogModal
 }: InstallArgs) {
   if (!installPath) {
@@ -71,6 +76,8 @@ async function install({
     return
   }
 
+  if (!(await confirmStoreStatus(gameInfo))) return
+
   if (installPath !== 'default') {
     if (setInstallPath) setInstallPath(installPath)
   }
@@ -90,13 +97,15 @@ async function install({
     appName,
     path: installPath,
     installDlcs,
+    skippedDlcs,
     sdlList,
     installLanguage,
     runner,
     platformToInstall,
     gameInfo,
     build,
-    branch
+    branch,
+    zoomFileIds
   })
 }
 
@@ -148,6 +157,14 @@ const launch = async ({
   status: 'done' | 'error' | 'abort'
   error?: string
 }> => {
+  // Only Steam reports store status
+  if (
+    runner === 'steam' &&
+    !(await confirmStoreStatus(await getGameInfo(appName, runner)))
+  ) {
+    return { status: 'abort' }
+  }
+
   const proceedToLaunch = async () => {
     // First handle update dialog if needed
     if (hasUpdate) {
@@ -474,6 +491,7 @@ export const normalizeTitle = (title: string) => {
 
 export const epicCategories = ['all', 'legendary', 'epic']
 export const gogCategories = ['all', 'gog']
+export const humbleBundleCategories = ['all', 'humble-bundle']
 export const sideloadedCategories = ['all', 'sideload']
 export const amazonCategories = ['all', 'nile', 'amazon']
 export const zoomCategories = ['all', 'zoom']

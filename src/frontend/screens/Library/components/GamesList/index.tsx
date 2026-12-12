@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useRef } from 'react'
 import { GameInfo, Runner } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 import cx from 'classnames'
 import GameCard from '../GameCard'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -139,7 +140,10 @@ const GamesList = ({
             return null
           }
 
-          const hasUpdate = is_installed && gameUpdates?.includes(app_name)
+          const hasUpdate =
+            supportsCapability(runner, 'update') &&
+            is_installed &&
+            gameUpdates?.includes(app_name)
           return (
             <GameCard
               key={`${runner}_${app_name}${isFirstLane ? '_firstlane' : ''}`}

@@ -19,8 +19,26 @@ import {
   DLCInfo as LegendaryDLCInfo
 } from 'common/types/legendary'
 import { BuildItem, DLCInfo as GOGDLCInfo } from 'common/types/gog'
-import { PathSelectionBox, ToggleSwitch } from 'frontend/components/UI'
+import { ZoomInstallInfo } from 'common/types/zoom'
+import {
+  canInstallZoomSelection,
+  carryZoomSelection,
+  hasSelectedGameFile,
+  selectedZoomFileGroups,
+  shouldShowZoomCollections,
+  ZoomFileGroups,
+  zoomFilesBytes
+} from 'common/zoomFiles'
+import {
+  PathSelectionBox,
+  SettingsCard,
+  TabPanel,
+  Tabs,
+  ToggleSwitch
+} from 'frontend/components/UI'
+import type { TabItem } from 'frontend/components/UI/Tabs'
 import Anticheat from 'frontend/components/UI/Anticheat'
+import { getFortniteLinuxConfirmOptions } from 'frontend/components/UI/Anticheat/FortniteLinux'
 import {
   ModalHeader,
   ModalFooter,
@@ -35,6 +53,11 @@ import {
   getPreferredInstallLanguage
 } from 'frontend/helpers'
 import { install } from 'frontend/helpers/library'
+import { isUsingGamepad } from 'frontend/helpers/gamepad'
+import {
+  GAMEPAD_TABLIST_EVENT,
+  rememberGamepadTabListForFocus
+} from 'frontend/helpers/settingsFocus'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { InstallProgress } from 'frontend/types'
 import React, {
@@ -42,18 +65,32 @@ import React, {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState
 } from 'react'
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { AvailablePlatforms } from '../index'
 import { configStore } from 'frontend/helpers/electronStores'
 import DLCDownloadListing from './DLCDownloadListing'
 import BuildSelector from './BuildSelector'
 import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
-import { SteamInstallLibrary } from 'common/types/steam'
+import {
+  SteamInstallDlcInfo,
+  SteamInstallLibrary,
+  SteamWindowsRuntimeStatus
+} from 'common/types/steam'
 import { hasAnticheatInfo } from 'frontend/hooks/hasAnticheatInfo'
+import { anticheatConfirmationFor } from 'frontend/helpers/anticheat'
 import BranchSelector from './BranchSelector'
+import ZoomCollections, { type ZoomCollectionsStatus } from './ZoomCollections'
+import AnticheatDisabledMessage from './AnticheatDisabledMessage'
+import {
+  getVisibleInstallTabs,
+  InstallTab,
+  selectedInstallSize
+} from './installTabs'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Props {
@@ -67,7 +104,8 @@ interface Props {
   crossoverBottle: string
   wineVersion: WineInstallation | undefined
   wineSelectionValid: boolean
-  children: React.ReactNode
+  platformSelection: React.ReactNode
+  wineSelector?: React.ReactNode
   gameInfo: GameInfo
 }
 
@@ -80,6 +118,7 @@ type DiskSpaceInfo = {
 }
 
 const storage: Storage = window.localStorage
+const HUMBLE_WIN_WARNING_KEY = 'humble-windows-install-warning-hidden'
 
 function getUniqueKey(sdl: SelectiveDownload) {
   if (sdl.tags) {
@@ -107,7 +146,8 @@ export default function DownloadDialog({
   winePrefix,
   wineVersion,
   wineSelectionValid,
-  children,
+  platformSelection,
+  wineSelector,
   gameInfo,
   crossoverBottle
 }: Props) {
@@ -116,9 +156,12 @@ export default function DownloadDialog({
   ) as InstallProgress
   const { libraryStatus, platform, showDialogModal } =
     useContext(ContextProvider)
+  const navigate = useNavigate()
 
   const isWin = platform === 'win32'
+  const isMac = platform === 'darwin'
   const isSteam = runner === 'steam'
+  const needsWindowsSteam = isSteam && isMac && platformToInstall === 'Windows'
 
   const [gameInstallInfo, setGameInstallInfo] = useState<InstallInfo | null>(
     null
@@ -145,9 +188,15 @@ export default function DownloadDialog({
     (game: GameStatus) => game.appName === appName
   )[0]
 
-  const [steamLibraries, setSteamLibraries] = useState<SteamInstallLibrary[]>(
-    []
-  )
+  const [steamLibraries, setSteamLibraries] = useState<
+    SteamInstallLibrary[] | null
+  >(null)
+  const [steamRuntime, setSteamRuntime] =
+    useState<SteamWindowsRuntimeStatus | null>(null)
+  const [steamRuntimeBusy, setSteamRuntimeBusy] = useState(false)
+  const [steamRuntimeMessage, setSteamRuntimeMessage] = useState('')
+  const [steamRuntimeError, setSteamRuntimeError] = useState('')
+  const [steamSigningIn, setSteamSigningIn] = useState(false)
 
   const [dlcsToInstall, setDlcsToInstall] = useState<string[]>([])
   const [sdls, setSdls] = useState<SelectiveDownload[]>([])
@@ -155,6 +204,35 @@ export default function DownloadDialog({
     {}
   )
   const [gettingInstallInfo, setGettingInstallInfo] = useState(false)
+
+  const isZoom = runner === 'zoom'
+  const [zoomFiles, setZoomFiles] = useState<ZoomFileGroups>({
+    game: [],
+    extras: []
+  })
+  const [selectedZoomFiles, setSelectedZoomFiles] = useState<string[]>([])
+  const [zoomFilesError, setZoomFilesError] = useState<string | null>(null)
+  const [zoomFilesLoaded, setZoomFilesLoaded] = useState(false)
+  const [zoomRetryKey, setZoomRetryKey] = useState(0)
+
+  function focusPlatformPicker() {
+    const picker = document.getElementById('platformPick')
+    if (!picker) return
+
+    picker.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    picker.focus({ preventScroll: true })
+  }
+
+  const handleZoomFileToggle = useCallback((fileId: string) => {
+    setSelectedZoomFiles((current) =>
+      current.includes(fileId)
+        ? current.filter((id) => id !== fileId)
+        : [...current, fileId]
+    )
+  }, [])
+
+  const [activeTab, setActiveTab] = useState<InstallTab>('installation')
+  const panelAreaRef = useRef<HTMLDivElement>(null)
 
   const installFolder = gameStatus?.folder || installPath
 
@@ -174,17 +252,11 @@ export default function DownloadDialog({
   const haveSDL = sdls.length > 0
 
   const sdlList = useMemo(() => {
-    const list = []
-    if (haveSDL) {
-      for (const sdl of sdls) {
-        if (sdl.required || selectedSdls[getUniqueKey(sdl)]) {
-          if (Array.isArray(sdl.tags)) {
-            list.push(...sdl.tags)
-          }
-        }
-      }
-    }
-    return list
+    return Array.from(
+      sdls
+        .filter((sdl) => sdl.required || selectedSdls[getUniqueKey(sdl)])
+        .reduce((tags, sdl) => tags.union(new Set(sdl.tags)), new Set<string>())
+    )
   }, [selectedSdls, sdls])
 
   useEffect(() => {
@@ -238,26 +310,7 @@ export default function DownloadDialog({
     } else {
       showDialogModal({
         title,
-        message: (
-          <Trans
-            key="install.anticheat-warning.disabled_installation"
-            i18n={i18n}
-          >
-            This game uses anticheat software that is not compatible with your
-            operating system or the support was not enabled by the game
-            developers. This means that the multiplayer features will not work,
-            and there is nothing you (or the Heroic team) can do about it.
-            <br />
-            <br />
-            To install this game and try it anyway, go to Settings, Advanced,
-            and check the option to allow the installation of games with broken
-            or denied anticheat.
-            <br />
-            <br />
-            Note that there is no solution for this and you will risk getting
-            banned in the game.
-          </Trans>
-        ),
+        message: <AnticheatDisabledMessage />,
         buttons: [
           {
             text: t('install.anticheat-warning.ok', 'Ok'),
@@ -268,17 +321,97 @@ export default function DownloadDialog({
     }
   }
 
-  async function handleInstall(path?: string, ignoreAnticheat = false) {
+  function confirmHumbleWindowsInstall(
+    path: string | undefined,
+    ignoreAnticheat: boolean
+  ) {
+    showDialogModal({
+      title: t(
+        'install.humble-windows-warning.title',
+        'About to install a Humble Bundle game'
+      ),
+      message: (
+        <div>
+          <p>
+            {t(
+              'install.humble-windows-warning.intro',
+              'Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.'
+            )}
+          </p>
+          <p>
+            {t(
+              'install.humble-windows-warning.pick_folder',
+              'If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:'
+            )}
+          </p>
+          <code>{path || installFolder}</code>
+        </div>
+      ),
+      type: 'MESSAGE',
+      buttons: [
+        {
+          text: t('install.humble-windows-warning.continue', 'Continue'),
+          onClick: () => handleInstall(path, ignoreAnticheat, true)
+        },
+        {
+          text: t(
+            'install.humble-windows-warning.continue-no-again',
+            "Continue and don't show again"
+          ),
+          onClick: () => {
+            storage.setItem(HUMBLE_WIN_WARNING_KEY, 'true')
+            handleInstall(path, ignoreAnticheat, true)
+          }
+        },
+        { text: t('button.cancel', 'Cancel') }
+      ]
+    })
+  }
+
+  async function handleInstall(
+    path?: string,
+    ignoreAnticheat = false,
+    skipHumbleWindowsWarning = false
+  ) {
     if (!wineSelectionValid) return
 
     if (
-      anticheatInfo &&
-      ['Denied', 'Broken', 'Unknown'].includes(anticheatInfo.status)
+      !skipHumbleWindowsWarning &&
+      runner === 'humble-bundle' &&
+      isWin &&
+      storage.getItem(HUMBLE_WIN_WARNING_KEY) !== 'true'
     ) {
-      if (!ignoreAnticheat) {
-        confirmInstallBrokenAnticheat(path)
-        return
-      }
+      confirmHumbleWindowsInstall(path, ignoreAnticheat)
+      return
+    }
+
+    if (
+      isZoom &&
+      !canInstallZoomSelection(
+        zoomFiles,
+        selectedZoomFiles,
+        zoomFilesError,
+        zoomFilesLoaded
+      )
+    ) {
+      return
+    }
+
+    const confirmation = ignoreAnticheat
+      ? null
+      : anticheatConfirmationFor(anticheatInfo, platform, {
+          appName: gameInfo.app_name,
+          runner: gameInfo.runner
+        })
+
+    if (confirmation === 'fortnite') {
+      showDialogModal(getFortniteLinuxConfirmOptions(tr, handleInstall, path))
+      return
+    }
+
+    if (confirmation === 'generic') {
+      void confirmInstallBrokenAnticheat(path)
+      return
     }
 
     backdropClick()
@@ -309,10 +442,16 @@ export default function DownloadDialog({
       t,
       sdlList,
       installDlcs: dlcsToInstall,
+      skippedDlcs: isSteam
+        ? DLCList.map(({ app_name }) => app_name).filter(
+            (id) => !dlcsToInstall.includes(id)
+          )
+        : undefined,
       installLanguage,
       platformToInstall,
       build: selectedBuild,
       branch,
+      zoomFileIds: selectedZoomFiles,
       showDialogModal: () => backdropClick()
     })
   }
@@ -333,6 +472,10 @@ export default function DownloadDialog({
         const fetchedPlatform = platformToInstall
         const fetchedBuild = selectedBuild
         setGettingInstallInfo(true)
+        if (isZoom) {
+          setZoomFilesError(null)
+          setZoomFilesLoaded(false)
+        }
         const gameInstallInfo = await getInstallInfo(
           appName,
           runner,
@@ -359,7 +502,16 @@ export default function DownloadDialog({
           return
         }
 
-        if (noContent) {
+        if (isZoom && !gameInstallInfo) {
+          setZoomFilesError(
+            tr('zoom.collections.loadError', 'Could not load the files.')
+          )
+          setZoomFilesLoaded(true)
+          setGettingInstallInfo(false)
+          return
+        }
+
+        if (noContent && !isZoom) {
           showDialogModal({
             showDialog: true,
             title: t(
@@ -379,6 +531,17 @@ export default function DownloadDialog({
           })
           backdropClick()
           return
+        }
+
+        if (isZoom) {
+          const zoomInfo = gameInstallInfo as ZoomInstallInfo | null
+          const files = zoomInfo?.files ?? { game: [], extras: [] }
+          setZoomFilesError(null)
+          setZoomFilesLoaded(true)
+          setZoomFiles(files)
+          setSelectedZoomFiles((previous) =>
+            carryZoomSelection(files, previous, zoomInfo?.installedFileIds)
+          )
         }
 
         setGameInstallInfo(gameInstallInfo)
@@ -464,6 +627,15 @@ export default function DownloadDialog({
           }
         }
       } catch (error) {
+        if (isZoom) {
+          console.error(error)
+          setGettingInstallInfo(false)
+          setZoomFilesLoaded(true)
+          setZoomFilesError(
+            tr('zoom.collections.loadError', 'Could not load the files.')
+          )
+          return
+        }
         showDialogModal({
           type: 'ERROR',
           title: tr('box.error.generic.title', 'Error!'),
@@ -478,17 +650,19 @@ export default function DownloadDialog({
   }, [
     appName,
     i18n.languages,
+    isZoom,
     platformToInstall,
     selectedBuild,
     branch,
-    savedBranchPassword
+    savedBranchPassword,
+    zoomRetryKey
   ])
 
-  useEffect(() => {
-    if (!isSteam) return
-    let cancelled = false
-    void window.api.getSteamInstallLibraries().then((libraries) => {
-      if (cancelled) return
+  const loadSteamLibraries = useCallback(async () => {
+    setSteamLibraries(null)
+    try {
+      const libraries =
+        await window.api.getSteamInstallLibraries(platformToInstall)
       setSteamLibraries(libraries)
       if (!libraries.length) return
       const configuredPath =
@@ -499,13 +673,209 @@ export default function DownloadDialog({
           : ''
       const preselected =
         libraries.find((lib) => configuredPath.startsWith(lib.path))?.path ??
+        libraries.find((lib) => lib.source === 'windows')?.path ??
         libraries[0].path
       setInstallPath(preselected)
-    })
+    } catch (error) {
+      window.api.logError(`Could not load Steam libraries: ${error}`)
+      setSteamLibraries([])
+    }
+  }, [gameInstallInfo, platformToInstall])
+
+  useEffect(() => {
+    if (!isSteam) return
+    void loadSteamLibraries()
+  }, [isSteam, loadSteamLibraries])
+
+  useEffect(() => {
+    if (!needsWindowsSteam) {
+      setSteamRuntime(null)
+      return
+    }
+    let cancelled = false
+    void window.api
+      .getSteamRuntimeStatus()
+      .then((status) => {
+        if (!cancelled) setSteamRuntime(status)
+      })
+      .catch(() => {
+        if (!cancelled) setSteamRuntime(null)
+      })
     return () => {
       cancelled = true
     }
-  }, [isSteam, gameInstallInfo])
+  }, [needsWindowsSteam, steamLibraries])
+
+  useEffect(() => {
+    if (!needsWindowsSteam || !steamSigningIn) return
+    const timer = setInterval(() => {
+      void window.api
+        .getSteamRuntimeStatus()
+        .then((status) => {
+          setSteamRuntime(status)
+          if (status.loggedIn || status.savedLogin) {
+            setSteamSigningIn(false)
+            setSteamRuntimeMessage(
+              t(
+                'install.steam.windows-signed-in',
+                'Windows Steam is signed in.'
+              )
+            )
+            void loadSteamLibraries()
+          }
+        })
+        .catch(() => undefined)
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [needsWindowsSteam, steamSigningIn, loadSteamLibraries, t])
+
+  const runSteamRuntimeAction = async (
+    action: () => Promise<{ status: 'done' | 'error'; error?: string }>,
+    doneMessage: string
+  ): Promise<boolean> => {
+    setSteamRuntimeBusy(true)
+    setSteamRuntimeMessage('')
+    setSteamRuntimeError('')
+    try {
+      const result = await action()
+      if (result.status === 'error') {
+        setSteamRuntimeError(result.error ?? '')
+        return false
+      }
+      setSteamRuntimeMessage(doneMessage)
+      setSteamRuntime(await window.api.getSteamRuntimeStatus())
+      await loadSteamLibraries()
+      return true
+    } catch (error) {
+      setSteamRuntimeError(String(error))
+      return false
+    } finally {
+      setSteamRuntimeBusy(false)
+    }
+  }
+
+  const installWindowsSteam = () =>
+    runSteamRuntimeAction(
+      () => window.api.installSteamWineRuntime(),
+      t(
+        'install.steam.windows-installed',
+        'Windows Steam installed. Sign in to it before installing.'
+      )
+    )
+
+  const signInWindowsSteam = async () => {
+    setSteamSigningIn(true)
+    const started = await runSteamRuntimeAction(
+      () => window.api.loginSteamWineRuntime(),
+      t(
+        'install.steam.windows-sign-in-opened',
+        'Sign in in the Windows Steam window.'
+      )
+    )
+    if (!started) setSteamSigningIn(false)
+  }
+
+  const openSteamSettings = () => {
+    backdropClick()
+    navigate('/settings/runners')
+  }
+
+  const steamEmptyMessage =
+    steamRuntimeError ||
+    steamRuntimeMessage ||
+    (needsWindowsSteam
+      ? !steamRuntime
+        ? t('install.steam.checking-windows-steam', 'Checking Windows Steam…')
+        : !steamRuntime.supported
+          ? t(
+              'install.steam.windows-unsupported',
+              'This Aurelia version cannot run Windows Steam.'
+            )
+          : !steamRuntime.installed
+            ? t(
+                'install.steam.windows-not-installed',
+                'Windows Steam is not installed. Install it to play Steam games on macOS.'
+              )
+            : !steamRuntime.loggedIn && !steamRuntime.savedLogin
+              ? t(
+                  'install.steam.windows-not-signed-in',
+                  'Sign in to Windows Steam to find its library folders.'
+                )
+              : t(
+                  'install.steam-no-libraries',
+                  'No Steam library folders found — add a drive in Steam first.'
+                )
+      : t(
+          'install.steam-no-libraries',
+          'No Steam library folders found — add a drive in Steam first.'
+        ))
+
+  const steamEmptyActions = (
+    <>
+      {needsWindowsSteam &&
+        steamRuntime?.supported &&
+        !steamRuntime.installed && (
+          <Button
+            variant="secondary"
+            disabled={steamRuntimeBusy}
+            onClick={installWindowsSteam}
+          >
+            {t('install.steam.install-windows-steam', 'Install Windows Steam')}
+          </Button>
+        )}
+      {needsWindowsSteam &&
+        steamRuntime?.installed &&
+        !steamRuntime.loggedIn &&
+        !steamRuntime.savedLogin &&
+        !steamRuntime.running && (
+          <Button
+            variant="secondary"
+            disabled={steamRuntimeBusy}
+            onClick={signInWindowsSteam}
+          >
+            {t(
+              'install.steam.sign-in-windows-steam',
+              'Sign in to Windows Steam'
+            )}
+          </Button>
+        )}
+      {needsWindowsSteam &&
+        steamRuntime?.running &&
+        !steamRuntime.loggedIn &&
+        !steamRuntime.savedLogin && (
+          <span>
+            {t(
+              'install.steam.windows-steam-open',
+              'Windows Steam is open. Sign in in that window.'
+            )}
+          </span>
+        )}
+      {needsWindowsSteam &&
+        steamRuntime?.installed &&
+        (steamRuntime.loggedIn || steamRuntime.savedLogin) && (
+          <Button
+            variant="secondary"
+            disabled={steamRuntimeBusy}
+            onClick={signInWindowsSteam}
+          >
+            {t('install.steam.open-windows-steam', 'Open Windows Steam')}
+          </Button>
+        )}
+      <Button variant="secondary" onClick={openSteamSettings}>
+        {t('install.steam.open-settings', 'Open Steam settings')}
+      </Button>
+      {!needsWindowsSteam && (
+        <Button
+          variant="secondary"
+          onClick={() =>
+            window.api.openExternalUrl('https://store.steampowered.com/about/')
+          }
+        >
+          {t('install.steam.install-steam', 'Install Steam')}
+        </Button>
+      )}
+    </>
+  )
 
   useEffect(() => {
     const getGameSdl = async () => {
@@ -548,17 +918,53 @@ export default function DownloadDialog({
     getSpace()
   }, [installPath, diskSize])
 
-  const haveDLCs =
-    gameInstallInfo &&
-    'game' in gameInstallInfo &&
-    gameInstallInfo?.game?.owned_dlc?.length > 0
-  const DLCList: Array<GOGDLCInfo | LegendaryDLCInfo> =
+  const DLCList: Array<GOGDLCInfo | LegendaryDLCInfo | SteamInstallDlcInfo> =
     (gameInstallInfo &&
       'game' in gameInstallInfo &&
       gameInstallInfo?.game?.owned_dlc) ||
     []
 
+  // Steam: base plus picked DLCs
+  const steamBase =
+    isSteam && gameInstallInfo?.manifest && 'base' in gameInstallInfo.manifest
+      ? gameInstallInfo.manifest.base
+      : undefined
+  const steamSize = useMemo(
+    () =>
+      steamBase
+        ? selectedInstallSize(
+            steamBase,
+            DLCList as SteamInstallDlcInfo[],
+            dlcsToInstall
+          )
+        : undefined,
+    [gameInstallInfo, dlcsToInstall]
+  )
+
+  useEffect(() => {
+    if (steamSize) setDiskSize(steamSize.disk_size)
+  }, [steamSize])
+
+  const dlcSizes = useMemo(() => {
+    if (!isSteam) return undefined
+    const sizes: Record<string, string> = {}
+    for (const dlc of DLCList as SteamInstallDlcInfo[]) {
+      if (dlc.download_size) sizes[dlc.app_name] = size(dlc.download_size)
+    }
+    return sizes
+  }, [gameInstallInfo])
+
   const downloadSize = useMemo(() => {
+    if (isZoom) {
+      if (zoomFilesError) return '—'
+      if (!zoomFilesLoaded) return ''
+      if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
+      const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
+      return size(zoomFilesBytes([...selected.game, ...selected.extras]))
+    }
+    if (steamSize && previousProgress.folder !== installPath) {
+      return size(steamSize.download_size)
+    }
     if (
       gameInstallInfo &&
       gameInstallInfo.manifest &&
@@ -579,10 +985,29 @@ export default function DownloadDialog({
           acc += languageSize + universalSize
         }
         return acc
-      }, 0 as number)
+      }, 0)
 
       return size(languageSize + universalSize + dlcSize)
     }
+
+    if (
+      gameInstallInfo?.manifest &&
+      'tag_download_size' in gameInstallInfo.manifest &&
+      gameInstallInfo.manifest.tag_download_size?.length &&
+      sdlList.length
+    ) {
+      let total = 0
+      for (const tag of sdlList) {
+        total +=
+          gameInstallInfo.manifest.tag_download_size.find(
+            (tds) => tds.tag === tag
+          )?.size ?? 0
+      }
+      if (total) {
+        return size(total)
+      }
+    }
+
     if (gameInstallInfo?.manifest?.download_size) {
       if (previousProgress.folder === installPath) {
         const progress = 100 - getProgress(previousProgress)
@@ -594,9 +1019,31 @@ export default function DownloadDialog({
       return size(Number(gameInstallInfo?.manifest?.download_size))
     }
     return ''
-  }, [installPath, gameInstallInfo, installLanguage, dlcsToInstall])
+  }, [
+    installPath,
+    gameInstallInfo,
+    installLanguage,
+    dlcsToInstall,
+    isZoom,
+    zoomFiles,
+    selectedZoomFiles,
+    zoomFilesLoaded,
+    zoomFilesError,
+    sdlList,
+    steamSize
+  ])
 
   const installSize = useMemo(() => {
+    if (isZoom) {
+      if (zoomFilesError) return '—'
+      if (!zoomFilesLoaded) return ''
+      if (!zoomFiles.game.length && !zoomFiles.extras.length) return size(0)
+      const selected = selectedZoomFileGroups(zoomFiles, selectedZoomFiles)
+      return size(zoomFilesBytes([...selected.game, ...selected.extras]))
+    }
+    if (steamSize) {
+      return size(steamSize.disk_size)
+    }
     if (
       gameInstallInfo &&
       gameInstallInfo.manifest &&
@@ -619,12 +1066,41 @@ export default function DownloadDialog({
       return size(languageSize + universalSize + dlcSize)
     }
 
-    if (gameInstallInfo?.manifest?.disk_size) {
-      return size(Number(gameInstallInfo?.manifest?.disk_size))
+    if (gameInstallInfo?.manifest) {
+      if (
+        'tag_disk_size' in gameInstallInfo.manifest &&
+        gameInstallInfo.manifest.tag_disk_size?.length &&
+        sdlList.length
+      ) {
+        let total = 0
+        for (const tag of sdlList) {
+          total +=
+            gameInstallInfo.manifest.tag_disk_size.find(
+              (tds) => tds.tag === tag
+            )?.size ?? 0
+        }
+        if (total) {
+          return size(total)
+        }
+      }
+
+      return size(gameInstallInfo.manifest.disk_size)
     }
 
     return ''
-  }, [gameInstallInfo, installLanguage, platformToInstall, dlcsToInstall])
+  }, [
+    gameInstallInfo,
+    installLanguage,
+    platformToInstall,
+    dlcsToInstall,
+    isZoom,
+    zoomFiles,
+    selectedZoomFiles,
+    zoomFilesLoaded,
+    zoomFilesError,
+    sdlList,
+    steamSize
+  ])
 
   const {
     validPath,
@@ -648,19 +1124,320 @@ export default function DownloadDialog({
     return t('button.no-path-selected', 'No path selected')
   }
 
-  const readyToInstall =
-    installPath &&
-    !!diskSize &&
-    !gettingInstallInfo &&
-    validFlatpakPath &&
-    wineSelectionValid
+  const zoomSelectionReady = canInstallZoomSelection(
+    zoomFiles,
+    selectedZoomFiles,
+    zoomFilesError,
+    zoomFilesLoaded
+  )
+  const zoomCollectionsLoading = isZoom && !zoomFilesLoaded
+  const zoomCollectionsEmpty =
+    isZoom &&
+    zoomFilesLoaded &&
+    !zoomFilesError &&
+    !zoomFiles.game.length &&
+    !zoomFiles.extras.length
+  const zoomCollectionsStatus: ZoomCollectionsStatus = zoomFilesError
+    ? 'error'
+    : zoomCollectionsLoading
+      ? 'loading'
+      : zoomCollectionsEmpty
+        ? 'empty'
+        : 'ready'
+  const zoomSelectionHint =
+    isZoom &&
+    zoomCollectionsStatus === 'ready' &&
+    !hasSelectedGameFile(zoomFiles, selectedZoomFiles)
+      ? tr(
+          'zoom.collections.selectOne',
+          'Select at least one game file to continue.'
+        )
+      : ''
+  const steamLibrariesReady = !isSteam || !!steamLibraries?.length
+  const showInstallSpinner =
+    gettingInstallInfo ||
+    (!isZoom && !diskSize) ||
+    (isZoom && !zoomFilesLoaded) ||
+    (isSteam && steamLibraries === null)
+  const readyToInstall = isZoom
+    ? !!installPath &&
+      !gettingInstallInfo &&
+      validFlatpakPath &&
+      zoomSelectionReady &&
+      wineSelectionValid &&
+      steamLibrariesReady
+    : installPath &&
+      !!diskSize &&
+      !gettingInstallInfo &&
+      validFlatpakPath &&
+      wineSelectionValid &&
+      steamLibrariesReady
 
-  const showDlcSelector =
-    ['legendary', 'gog'].includes(runner) && DLCList && DLCList?.length > 0
+  const hasDlcs = DLCList.length > 0
+  const hasWine = Boolean(wineSelector)
+
+  const installTabs = getVisibleInstallTabs({
+    hasComponents: haveSDL,
+    hasDlcs,
+    hasWine
+  })
+
+  useEffect(() => {
+    if (!installTabs.includes(activeTab)) {
+      setActiveTab('installation')
+    }
+  }, [activeTab, installTabs])
+
+  // Hand the install tabs to the controller when the dialog opens with one in
+  // use. Focus may sit on the close button, so seed the tablist instead of
+  // moving focus: the first L2/R2 works and the hint shows right away.
+  useEffect(() => {
+    if (installTabs.length <= 1 || !isUsingGamepad()) return
+
+    const frame = requestAnimationFrame(() => {
+      const tablist = document.querySelector<HTMLElement>(
+        '.InstallModal__tabs[role="tablist"]'
+      )
+      if (!tablist) return
+
+      rememberGamepadTabListForFocus(tablist)
+      window.dispatchEvent(new Event(GAMEPAD_TABLIST_EVENT))
+    })
+
+    return () => cancelAnimationFrame(frame)
+  }, [installTabs.length])
+
+  const changeTab = (value: InstallTab) => {
+    setActiveTab(value)
+    panelAreaRef.current?.scrollTo({ top: 0 })
+  }
+
+  const tabLabels: Record<InstallTab, string> = {
+    installation: t('install.tabs.installation', 'Installation'),
+    components: t('install.tabs.components', 'Components'),
+    dlcs: t('install.tabs.dlcs', 'DLCs'),
+    wine: t('install.tabs.wine', 'Wine')
+  }
+
+  const tabItems: Array<TabItem<InstallTab>> = installTabs.map((value) => ({
+    value,
+    label: tabLabels[value]
+  }))
+
+  const sizeChips = (
+    <>
+      <div className="InstallModal__size">
+        <FontAwesomeIcon
+          className={classNames('InstallModal__sizeIcon', {
+            'fa-spin-pulse': !downloadSize
+          })}
+          icon={downloadSize ? faDownload : faSpinner}
+        />
+        {downloadSize ? (
+          <>
+            <div className="InstallModal__sizeLabel">
+              {t('game.downloadSize', 'Download Size')}:
+            </div>
+            <div className="InstallModal__sizeValue">{downloadSize}</div>
+          </>
+        ) : (
+          `${t('game.getting-download-size', 'Geting download size')}...`
+        )}
+      </div>
+      {!isZoom && (
+        <div className="InstallModal__size">
+          <FontAwesomeIcon
+            className={classNames('InstallModal__sizeIcon', {
+              'fa-spin-pulse': !downloadSize
+            })}
+            icon={downloadSize ? faHardDrive : faSpinner}
+          />
+          {downloadSize ? (
+            <>
+              <div className="InstallModal__sizeLabel">
+                {t('game.installSize', 'Install Size')}:
+              </div>
+              <div className="InstallModal__sizeValue">{installSize}</div>
+            </>
+          ) : (
+            `${t('game.getting-install-size', 'Geting install size')}...`
+          )}
+        </div>
+      )}
+      {previousProgress.folder === installPath && (
+        <div className="InstallModal__size">
+          <FontAwesomeIcon
+            className="InstallModal__sizeIcon"
+            icon={faSpinner}
+          />
+          <div className="InstallModal__sizeLabel">
+            {t('status.totalDownloaded', 'Total Downloaded')}:
+          </div>
+          <div className="InstallModal__sizeValue">
+            {getProgress(previousProgress)}%
+          </div>
+        </div>
+      )}
+    </>
+  )
+
+  const installationContent = (
+    <>
+      {platformSelection}
+      {installLanguages && installLanguages?.length > 1 && (
+        <GameLanguageSelector
+          installPlatform={platformToInstall}
+          installLanguage={installLanguage}
+          setInstallLanguage={setInstallLanguage}
+          installLanguages={installLanguages}
+          languageLocales={languageLocales}
+        />
+      )}
+
+      {isSteam ? (
+        steamLibraries && (
+          <SteamLibrarySelector
+            libraries={steamLibraries}
+            selectedPath={installPath}
+            onChange={setInstallPath}
+            emptyMessage={steamEmptyMessage}
+            emptyActions={steamEmptyActions}
+          />
+        )
+      ) : (
+        <PathSelectionBox
+          type="directory"
+          onPathChange={setInstallPath}
+          path={installPath}
+          placeholder={getDefaultInstallPath()}
+          pathDialogTitle={t('install.path')}
+          pathDialogDefaultPath={getDefaultInstallPath()}
+          htmlId="setinstallpath"
+          label={t('install.path', 'Select Install Path')}
+          noDeleteButton
+          afterInput={
+            downloadSize ? (
+              <span className="smallInputInfo">
+                {validPath && validFlatpakPath && (
+                  <>
+                    <span>
+                      {`${t('install.disk-space-left', 'Space Available')}: `}
+                    </span>
+                    <span>
+                      <strong>{`${message}`}</strong>
+                    </span>
+                    {!notEnoughDiskSpace && (
+                      <>
+                        <span>
+                          {` - ${t(
+                            'install.space-after-install',
+                            'After Install'
+                          )}: `}
+                        </span>
+                        <span>
+                          <strong>{`${spaceLeftAfter}`}</strong>
+                        </span>
+                      </>
+                    )}
+                  </>
+                )}
+                {!validPath && (
+                  <span className="warning">
+                    {`${t(
+                      'install.path-not-writtable',
+                      'Warning: path might not be writable.'
+                    )}`}
+                  </span>
+                )}
+                {validPath && !validFlatpakPath && (
+                  <span className="error">
+                    {`${t(
+                      'install.flatpak-path-not-writtable',
+                      'Error: Sandbox access not granted to this path, data loss will occur.'
+                    )}`}
+                  </span>
+                )}
+                {validPath && notEnoughDiskSpace && (
+                  <span className="warning">
+                    {` (${t(
+                      'install.not-enough-disk-space',
+                      'Not enough disk space'
+                    )})`}
+                  </span>
+                )}
+              </span>
+            ) : null
+          }
+        />
+      )}
+
+      {platformToInstall !== 'linux' && branches.length > 1 && (
+        <div>
+          <BranchSelector
+            appName={gameInfo.app_name}
+            branches={branches}
+            branch={branch}
+            setBranch={setBranch}
+            savedBranchPassword={savedBranchPassword}
+            onPasswordChange={(newPasswd) => setSavedBranchPassword(newPasswd)}
+          />
+        </div>
+      )}
+
+      {platformToInstall !== 'linux' && !!gameBuilds.length && (
+        <div>
+          <BuildSelector
+            gameBuilds={gameBuilds}
+            selectedBuild={selectedBuild}
+            setSelectedBuild={setSelectedBuild}
+          />
+        </div>
+      )}
+
+      {isZoom &&
+        (zoomCollectionsLoading ||
+          !!zoomFilesError ||
+          shouldShowZoomCollections(zoomFiles)) && (
+          <ZoomCollections
+            files={zoomFiles}
+            selectedIds={selectedZoomFiles}
+            status={zoomCollectionsStatus}
+            error={zoomFilesError}
+            onToggle={handleZoomFileToggle}
+            onRetry={() => setZoomRetryKey((key) => key + 1)}
+            canChangePlatform={availablePlatforms.length > 1}
+            onChangePlatform={focusPlatformPicker}
+            onClose={backdropClick}
+          />
+        )}
+    </>
+  )
+
+  const componentsContent = (
+    <SettingsCard title={t('sdl.title', 'Select components to Install')}>
+      {sdls.map((sdl: SelectiveDownload, idx: number) => (
+        <ToggleSwitch
+          key={sdl.name}
+          htmlId={`sdls-${idx}`}
+          title={
+            sdl.required
+              ? `${sdl.name} (${t('install.components.required', 'Required')})`
+              : sdl.name
+          }
+          description={sdl.description}
+          value={!!sdl.required || !!selectedSdls[getUniqueKey(sdl)]}
+          disabled={sdl.required}
+          handleChange={(e) => handleSdl(sdl, e.target.checked)}
+        />
+      ))}
+    </SettingsCard>
+  )
 
   return (
     <>
-      <ModalHeader>
+      <ModalHeader
+        meta={<div className="InstallModal__sizes">{sizeChips}</div>}
+      >
         {title ? title : '...'}
         {availablePlatforms.map((p) => (
           <FontAwesomeIcon
@@ -670,206 +1447,83 @@ export default function DownloadDialog({
           />
         ))}
       </ModalHeader>
-      <Anticheat anticheatInfo={anticheatInfo} />
-      <ModalContent>
-        <div className="InstallModal__sizes">
-          <div className="InstallModal__size">
-            <FontAwesomeIcon
-              className={classNames('InstallModal__sizeIcon', {
-                'fa-spin-pulse': !downloadSize
-              })}
-              icon={downloadSize ? faDownload : faSpinner}
-            />
-            {downloadSize ? (
-              <>
-                <div className="InstallModal__sizeLabel">
-                  {t('game.downloadSize', 'Download Size')}:
-                </div>
-                <div className="InstallModal__sizeValue">{downloadSize}</div>
-              </>
-            ) : (
-              `${t('game.getting-download-size', 'Geting download size')}...`
-            )}
-          </div>
-          <div className="InstallModal__size">
-            <FontAwesomeIcon
-              className={classNames('InstallModal__sizeIcon', {
-                'fa-spin-pulse': !downloadSize
-              })}
-              icon={downloadSize ? faHardDrive : faSpinner}
-            />
-            {downloadSize ? (
-              <>
-                <div className="InstallModal__sizeLabel">
-                  {t('game.installSize', 'Install Size')}:
-                </div>
-                <div className="InstallModal__sizeValue">{installSize}</div>
-              </>
-            ) : (
-              `${t('game.getting-install-size', 'Geting install size')}...`
-            )}
-          </div>
-          {previousProgress.folder === installPath && (
-            <div className="InstallModal__size">
-              <FontAwesomeIcon
-                className="InstallModal__sizeIcon"
-                icon={faSpinner}
+      <Anticheat
+        anticheatInfo={anticheatInfo}
+        compact
+        appName={gameInfo.app_name}
+        runner={gameInfo.runner}
+      />
+      <ModalContent className="InstallModal__content">
+        {installTabs.length > 1 && (
+          <Tabs
+            items={tabItems}
+            value={activeTab}
+            onChange={changeTab}
+            aria-label={t('install.tabs.ariaLabel', 'Install sections')}
+            idPrefix="install-tab"
+            className="InstallModal__tabs"
+            gamepadNavigation
+          />
+        )}
+        <div className="InstallModal__panelArea" ref={panelAreaRef}>
+          {installTabs.length > 1 ? (
+            <TabPanel
+              value={activeTab}
+              idPrefix="install-tab"
+              index="installation"
+            >
+              {installationContent}
+            </TabPanel>
+          ) : (
+            installationContent
+          )}
+          {haveSDL && (
+            <TabPanel
+              value={activeTab}
+              idPrefix="install-tab"
+              index="components"
+            >
+              {componentsContent}
+            </TabPanel>
+          )}
+          {hasDlcs && (
+            <TabPanel value={activeTab} idPrefix="install-tab" index="dlcs">
+              <DLCDownloadListing
+                DLCList={DLCList}
+                dlcsToInstall={dlcsToInstall}
+                setDlcsToInstall={setDlcsToInstall}
+                dlcSizes={dlcSizes}
               />
-              <div className="InstallModal__sizeLabel">
-                {t('status.totalDownloaded', 'Total Downloaded')}:
-              </div>
-              <div className="InstallModal__sizeValue">
-                {getProgress(previousProgress)}%
-              </div>
-            </div>
+            </TabPanel>
+          )}
+          {hasWine && (
+            <TabPanel
+              value={activeTab}
+              idPrefix="install-tab"
+              index="wine"
+              keepMounted
+            >
+              {wineSelector}
+            </TabPanel>
           )}
         </div>
-        {installLanguages && installLanguages?.length > 1 && (
-          <GameLanguageSelector
-            installPlatform={platformToInstall}
-            installLanguage={installLanguage}
-            setInstallLanguage={setInstallLanguage}
-            installLanguages={installLanguages}
-            languageLocales={languageLocales}
-          />
-        )}
-
-        {isSteam ? (
-          <SteamLibrarySelector
-            libraries={steamLibraries}
-            selectedPath={installPath}
-            onChange={setInstallPath}
-          />
-        ) : (
-          <PathSelectionBox
-            type="directory"
-            onPathChange={setInstallPath}
-            path={installPath}
-            placeholder={getDefaultInstallPath()}
-            pathDialogTitle={t('install.path')}
-            pathDialogDefaultPath={getDefaultInstallPath()}
-            htmlId="setinstallpath"
-            label={t('install.path', 'Select Install Path')}
-            noDeleteButton
-            afterInput={
-              downloadSize ? (
-                <span className="smallInputInfo">
-                  {validPath && validFlatpakPath && (
-                    <>
-                      <span>
-                        {`${t('install.disk-space-left', 'Space Available')}: `}
-                      </span>
-                      <span>
-                        <strong>{`${message}`}</strong>
-                      </span>
-                      {!notEnoughDiskSpace && (
-                        <>
-                          <span>
-                            {` - ${t(
-                              'install.space-after-install',
-                              'After Install'
-                            )}: `}
-                          </span>
-                          <span>
-                            <strong>{`${spaceLeftAfter}`}</strong>
-                          </span>
-                        </>
-                      )}
-                    </>
-                  )}
-                  {!validPath && (
-                    <span className="warning">
-                      {`${t(
-                        'install.path-not-writtable',
-                        'Warning: path might not be writable.'
-                      )}`}
-                    </span>
-                  )}
-                  {validPath && !validFlatpakPath && (
-                    <span className="error">
-                      {`${t(
-                        'install.flatpak-path-not-writtable',
-                        'Error: Sandbox access not granted to this path, data loss will occur.'
-                      )}`}
-                    </span>
-                  )}
-                  {validPath && notEnoughDiskSpace && (
-                    <span className="warning">
-                      {` (${t(
-                        'install.not-enough-disk-space',
-                        'Not enough disk space'
-                      )})`}
-                    </span>
-                  )}
-                </span>
-              ) : null
-            }
-          />
-        )}
-
-        {platformToInstall !== 'linux' && branches.length > 1 && (
-          <div>
-            <BranchSelector
-              appName={gameInfo.app_name}
-              branches={branches}
-              branch={branch}
-              setBranch={setBranch}
-              savedBranchPassword={savedBranchPassword}
-              onPasswordChange={(newPasswd) =>
-                setSavedBranchPassword(newPasswd)
-              }
-            />
-          </div>
-        )}
-
-        {platformToInstall !== 'linux' && !!gameBuilds.length && (
-          <div>
-            <BuildSelector
-              gameBuilds={gameBuilds}
-              selectedBuild={selectedBuild}
-              setSelectedBuild={setSelectedBuild}
-            />
-          </div>
-        )}
-        {(haveDLCs || haveSDL) && (
-          <div className="InstallModal__sectionHeader">
-            {t('sdl.title', 'Select components to Install')}:
-          </div>
-        )}
-        {haveSDL && (
-          <div className="InstallModal__sdls">
-            {sdls.map((sdl: SelectiveDownload, idx: number) => (
-              <label
-                key={sdl.name}
-                className="InstallModal__toggle toggleWrapper"
-              >
-                <ToggleSwitch
-                  htmlId={`sdls-${idx}`}
-                  title={sdl.name}
-                  extraClass="InstallModal__toggle--sdl"
-                  value={!!sdl.required || !!selectedSdls[getUniqueKey(sdl)]}
-                  disabled={sdl.required}
-                  handleChange={(e) => handleSdl(sdl, e.target.checked)}
-                />
-              </label>
-            ))}
-          </div>
-        )}
-        {showDlcSelector && (
-          <DLCDownloadListing
-            DLCList={DLCList}
-            dlcsToInstall={dlcsToInstall}
-            setDlcsToInstall={setDlcsToInstall}
-          />
-        )}
-        {children}
       </ModalContent>
+      {zoomSelectionHint && (
+        <p
+          className="InstallModal__zoomHint"
+          id="zoom-select-hint"
+          aria-live="polite"
+        >
+          {zoomSelectionHint}
+        </p>
+      )}
       <ModalFooter>
         <Button
           onClick={async () => handleInstall()}
           disabled={!readyToInstall}
+          aria-describedby={zoomSelectionHint ? 'zoom-select-hint' : undefined}
           icon={
-            !readyToInstall ? (
+            showInstallSpinner ? (
               <FontAwesomeIcon className="fa-spin-pulse" icon={faSpinner} />
             ) : null
           }

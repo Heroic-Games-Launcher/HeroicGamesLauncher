@@ -37,6 +37,7 @@ describe('productToGameInfo', () => {
       installable: true,
       is_mac_native: false,
       is_linux_native: true,
+      availablePlatforms: ['linux', 'Windows'],
       extra: {
         about: {
           description: 'Full description',
@@ -73,7 +74,8 @@ describe('productToGameInfo', () => {
       install: { is_dlc: true },
       installable: false,
       is_mac_native: true,
-      is_linux_native: false
+      is_linux_native: false,
+      availablePlatforms: ['Mac', 'Windows']
     })
   })
 })

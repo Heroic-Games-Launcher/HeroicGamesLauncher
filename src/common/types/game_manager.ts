@@ -7,6 +7,7 @@ import {
   InstallArgs,
   InstallInfo,
   LaunchOption,
+  MoveUnify,
   GOGAchievement,
   CloudSyncResult
 } from 'common/types'
@@ -16,6 +17,10 @@ import type LogWriter from 'backend/logger/log_writer'
 export interface InstallResult {
   status: 'done' | 'error' | 'abort'
   error?: string
+  /** Aurelia's error type, e.g. `disk_full`. */
+  kind?: string
+  /** Steam move notes for the user. */
+  warnings?: string[]
 }
 
 export type RemoveArgs = {
@@ -43,7 +48,10 @@ export interface Game {
     args?: string[],
     skipVersionCheck?: boolean
   ) => Promise<boolean>
-  moveInstall: (newInstallPath: string) => Promise<InstallResult>
+  moveInstall: (
+    newInstallPath: string,
+    options?: { restartSteam?: boolean; unify?: MoveUnify }
+  ) => Promise<InstallResult>
   repair: () => Promise<ExecResult>
   syncSaves: (
     arg: string,

@@ -80,3 +80,131 @@ electronTest('Settings', async (app, page) => {
     await expect(page.getByLabel('Help component')).not.toBeChecked()
   })
 })
+
+electronTest(
+  'Settings game defaults search and sticky header',
+  async (app, page) => {
+    // The Game defaults page is not part of the Windows build.
+    if (process.platform === 'win32') return
+
+    const setContentSize = (width: number, height: number) =>
+      app.evaluate(
+        ({ BrowserWindow }, [w, h]) => {
+          BrowserWindow.getAllWindows()[0].setContentSize(w, h)
+        },
+        [width, height]
+      )
+
+    const scrollTo = (top: number) =>
+      page.evaluate((value) => {
+        document.body.scrollTop = value
+      }, top)
+
+    const rect = (selector: string) =>
+      page.evaluate((sel) => {
+        const element = document.querySelector(sel)
+        if (!element) return null
+        const { top, bottom } = element.getBoundingClientRect()
+        return { top, bottom }
+      }, selector)
+
+    const activeInnerTab = page.locator(
+      '.settingsTabs [role="tab"][aria-selected="true"]'
+    )
+    const focusedCardTitle = () =>
+      page.evaluate(
+        () =>
+          document.activeElement
+            ?.closest('.SettingsCard')
+            ?.querySelector('.SettingsCard__title')?.textContent ?? ''
+      )
+
+    await setContentSize(1280, 820)
+    await page
+      .locator('.Sidebar')
+      .locator('.Sidebar__item', { hasText: 'Settings' })
+      .click()
+    await expect(page.getByRole('heading', { name: 'General' })).toBeVisible()
+    await page.evaluate(() => localStorage.removeItem('default'))
+    await page.getByRole('link', { name: 'Game defaults' }).click()
+    await page.locator('#setWineVersion').waitFor()
+
+    await test.step('keeps the sticky stack continuous at 1280px', async () => {
+      await scrollTo(800)
+      await expect
+        .poll(() => page.evaluate(() => document.body.scrollTop))
+        .toBeGreaterThan(0)
+
+      const header = await rect('.Settings .headerTitle')
+      const search = await rect('.settingsSearchRow')
+      const tabs = await rect('.Settings .settingsTabs')
+
+      expect(header).not.toBeNull()
+      expect(search).not.toBeNull()
+      expect(tabs).not.toBeNull()
+      expect(search!.top).toBeCloseTo(header!.bottom, 0)
+      expect(tabs!.top).toBeCloseTo(search!.bottom, 0)
+    })
+
+    await test.step('keeps the sticky stack continuous at 600px', async () => {
+      await setContentSize(600, 820)
+      await scrollTo(1000)
+      await expect
+        .poll(() => page.evaluate(() => document.body.scrollTop))
+        .toBeGreaterThan(0)
+
+      const header = await rect('.Settings .headerTitle')
+      const sidebar = await rect('.settingsSidebar')
+      const tabs = await rect('.Settings .settingsTabs')
+      const tabsDirection = await page
+        .locator('.Settings .settingsTabs')
+        .evaluate((element) => getComputedStyle(element).flexDirection)
+
+      expect(header).not.toBeNull()
+      expect(sidebar).not.toBeNull()
+      expect(tabs).not.toBeNull()
+      expect(tabsDirection).toBe('row')
+      expect(sidebar!.top).toBeCloseTo(header!.bottom, 0)
+      expect(tabs!.top).toBeCloseTo(sidebar!.bottom, 0)
+    })
+
+    await test.step('search opens the matching Game defaults tab', async () => {
+      await setContentSize(1280, 820)
+      await scrollTo(0)
+      const search = page.getByRole('combobox', { name: 'Search settings' })
+
+      await search.fill('wine version')
+      await page
+        .getByRole('option', { name: /Wine version/ })
+        .first()
+        .click()
+      await expect(activeInnerTab).toHaveText('Wine')
+      await expect(page.locator('#setWineVersion')).toBeFocused()
+
+      await search.fill('wrapper command')
+      await page.getByRole('option', { name: /Wrapper command/ }).click()
+      await expect(activeInnerTab).toHaveText('Advanced')
+      await expect.poll(focusedCardTitle).toBe('Wrapper & environment')
+
+      if (process.platform === 'linux') {
+        await search.fill('esync')
+        await page.getByRole('option', { name: /Esync/ }).first().click()
+        await expect(activeInnerTab).toHaveText('Legacy')
+        await expect(page.locator('#esyncToggle')).toBeFocused()
+      }
+    })
+
+    await test.step('remembers the last tab outside the search flow', async () => {
+      await page.getByRole('link', { name: 'General' }).click()
+      await page.getByRole('link', { name: 'Game defaults' }).click()
+      await expect(activeInnerTab).toHaveText('Wine')
+
+      await page
+        .locator('.settingsTabs [role="tab"]', { hasText: 'Advanced' })
+        .click()
+      await page.getByRole('link', { name: 'General' }).click()
+      await page.getByRole('link', { name: 'Game defaults' }).click()
+      await expect(activeInnerTab).toHaveText('Advanced')
+    })
+  }
+)

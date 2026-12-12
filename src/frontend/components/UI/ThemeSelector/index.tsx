@@ -15,6 +15,14 @@ export const ThemeSelector = () => {
   const [themesPath, setThemesPath] = useState('')
   const [themes, setThemes] = useState<string[]>(Object.keys(defaultThemes))
   const selectedTheme = themes.includes(theme) ? theme : DEFAULT_THEME
+  const themeLabel = (key: string) => defaultThemes[key] || key
+  const isHexa = (key: string) => key.startsWith('heroicHexa')
+  // Hexa themes first, rest alphabetical
+  const sortedThemes = [...themes].sort(
+    (a, b) =>
+      Number(isHexa(b)) - Number(isHexa(a)) ||
+      themeLabel(a).localeCompare(themeLabel(b))
+  )
 
   hasHelp(
     'customThemesPath',
@@ -60,9 +68,9 @@ export const ThemeSelector = () => {
         onChange={(event) => setTheme(event.target.value)}
         value={selectedTheme}
       >
-        {themes.map((key) => (
+        {sortedThemes.map((key) => (
           <MenuItem key={key} value={key}>
-            {defaultThemes[key] || key}
+            {themeLabel(key)}
           </MenuItem>
         ))}
       </SelectField>

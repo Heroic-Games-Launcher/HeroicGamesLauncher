@@ -1,8 +1,12 @@
-import { sep } from 'path'
+import { join, sep } from 'path'
+import { existsSync } from 'graceful-fs'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
+import { GlobalConfig } from 'backend/config'
 import { isFlatpak, isMac, isWindows } from 'backend/constants/environment'
+import { getAureliaBin } from 'backend/utils'
 import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
+import type { AureliaLibraryGame } from './aurelia_types'
 import { sendFrontendMessage } from 'backend/ipc'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
@@ -11,9 +15,18 @@ import { AureliaError } from './aurelia'
 /** Returned by every unsupported command. */
 export const STEAM_UNSUPPORTED = 'Steam support is not available'
 
-// No macOS binaries, Flatpak unsupported
+function hasAureliaBinary(): boolean {
+  const { dir, bin } = getAureliaBin()
+  return existsSync(dir ? join(dir, bin) : bin)
+}
+
+// macOS and Flatpak stay experimental until enabled in Advanced settings
 export function isSteamSupported(): boolean {
-  return !isMac && !isFlatpak
+  if (!isFlatpak && !isMac) return true
+  const experimental =
+    GlobalConfig.get().getSettings().experimentalFeatures
+      ?.steamExperimentalSupport === true
+  return experimental && (!isMac || hasAureliaBinary())
 }
 
 export function describeError(error: unknown): string {
@@ -26,6 +39,18 @@ export function describeError(error: unknown): string {
 export function isSteamRunningError(error: unknown): boolean {
   const text = error instanceof Error ? error.message : String(error)
   return text.includes('Steam is running')
+}
+
+/** Aurelia found a second install in the destination library. */
+export function isDuplicateInstallError(
+  error: unknown,
+  kind?: string
+): boolean {
+  // Typed since Aurelia v0.5.3.
+  if (kind === 'already_installed') return true
+  // Text fallback for older binaries.
+  const text = error instanceof Error ? error.message : String(error)
+  return text.includes('already installed in')
 }
 
 export function steamRunningMessage(): string {
@@ -89,6 +114,14 @@ export function platformArgs(platform: string): string[] {
   return mapped ? ['-p', mapped] : []
 }
 
+/** Apps shown in the library and search. */
+export function isLibraryApp(game: Pick<AureliaLibraryGame, 'type'>): boolean {
+  // Soundtracks aren't games
+  if (game.type === 'Soundtrack') return false
+  // Betas may be unowned
+  return game.type !== 'Beta'
+}
+
 /**
  * Normalises a chosen install path to the Steam **library root**
  */
@@ -136,4 +169,33 @@ export async function steamCall<T>(
     }
     return fallback
   }
+}
+
+/** A launch target's `play` flags without `--platform <value>`. */
+export function withoutPlatformFlag(flags: string[]): string[] {
+  const at = flags.indexOf('--platform')
+  if (at < 0) return flags
+  return [...flags.slice(0, at), ...flags.slice(at + 2)]
+}
+
+interface SelectableTarget {
+  id: string
+  available: boolean
+  missing: string | null
+}
+
+/**
+ * The user's pick, if Play can use it. With an enforced platform, Aurelia
+ * downloads a missing build itself, so that pick stays valid.
+ */
+export function pickLaunchTarget<T extends SelectableTarget>(
+  targets: T[],
+  selected: string | undefined,
+  pinsPlatform: boolean
+): T | undefined {
+  return targets.find(
+    (target) =>
+      target.id === selected &&
+      (target.available || (pinsPlatform && target.missing === 'build'))
+  )
 }

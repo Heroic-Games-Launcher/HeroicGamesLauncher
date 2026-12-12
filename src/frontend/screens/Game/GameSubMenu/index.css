@@ -54,3 +54,8 @@
   width: var(--line-height) !important;
   height: var(--line-height) !important;
 }
+
+/* Keeps line breaks in move dialogs */
+.steamMoveMessage {
+  white-space: pre-line;
+}

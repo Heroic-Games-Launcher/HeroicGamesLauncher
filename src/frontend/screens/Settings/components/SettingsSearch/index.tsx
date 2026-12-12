@@ -22,7 +22,8 @@ const TAB_LABELS: Record<SettingsSearchTab, string> = {
   general: 'settings.navbar.general',
   gamepad: 'settings.navbar.gamepad',
   runners: 'settings.navbar.runners',
-  advanced: 'settings.navbar.advanced'
+  advanced: 'settings.navbar.advanced',
+  games_settings: 'settings.navbar.games_settings_defaults'
 }
 
 interface Props {

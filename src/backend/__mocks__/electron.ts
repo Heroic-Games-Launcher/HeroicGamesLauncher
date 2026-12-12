@@ -38,6 +38,7 @@ class Notification {
 class BrowserWindow {
   static windows: BrowserWindow[] = []
   options: BrowserWindowConstructorOptions = {}
+  webContents = new EventEmitter()
 
   constructor(options: BrowserWindowConstructorOptions) {
     this.options = options

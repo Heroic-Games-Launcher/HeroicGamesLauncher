@@ -10,10 +10,17 @@ import { Runner } from 'common/types'
 interface Props {
   onClose: () => void
   runner: Runner
+  /** Defaults to the app open in the Settings screen. */
+  appName?: string
 }
 
-export default function Winetricks({ onClose, runner }: Props) {
-  const { appName } = useContext(SettingsContext)
+export default function Winetricks({
+  onClose,
+  runner,
+  appName: appNameOverride
+}: Props) {
+  const { appName: settingsAppName } = useContext(SettingsContext)
+  const appName = appNameOverride ?? settingsAppName
   const { t } = useTranslation()
 
   const [loadingInstalled, setLoadingInstalled] = useState(true)
