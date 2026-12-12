@@ -7,6 +7,7 @@ import {
   GOGImportData,
   ExecResult,
   CallRunnerOptions,
+  DlcCatalogEntry,
   InstallPlatform,
   LaunchOption
 } from 'common/types'
@@ -1457,6 +1458,27 @@ export default class GOGLibraryManager implements LibraryManager {
       .catch(() => null)
 
     return response
+  }
+
+  private dlcCatalogCache = new Map<string, DlcCatalogEntry[]>()
+
+  /**
+   * Every DLC sold for a game
+   * @param appName Base game product id
+   */
+  async getDlcCatalog(appName: string): Promise<DlcCatalogEntry[]> {
+    const cached = this.dlcCatalogCache.get(appName)
+    if (cached) return cached
+    const response = await this.getProductApi(appName, ['expanded_dlcs'])
+    if (!response?.data) return []
+    const catalog = (response.data.expanded_dlcs ?? []).map((dlc) => ({
+      app_name: String(dlc.id),
+      title: dlc.title,
+      imageUrl: productToGameInfo(dlc).art_cover || undefined,
+      storeUrl: dlc.links?.product_card || undefined
+    }))
+    this.dlcCatalogCache.set(appName, catalog)
+    return catalog
   }
 
   /**

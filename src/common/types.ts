@@ -248,6 +248,15 @@ export type GOGAchievement = {
 
 export type GameAchievement = GOGAchievement
 
+// A DLC sold in the store
+export interface DlcCatalogEntry {
+  app_name: string
+  title: string
+  imageUrl?: string
+  imageFallbackUrl?: string
+  storeUrl?: string
+}
+
 export interface GameInfo {
   runner: Runner
   store_url?: string

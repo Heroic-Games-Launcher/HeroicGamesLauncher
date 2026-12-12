@@ -19,9 +19,10 @@ import GOGLogo from 'frontend/assets/gog-logo.svg?react'
 import GMGLogo from 'frontend/assets/gmg-logo.svg?react'
 import HumbleLogo from 'frontend/assets/humble-logo.svg?react'
 import './index.css'
+import { GOG_AFFILIATE_ID } from 'frontend/helpers/gogAffiliate'
 
 const PAYPAL_URL = 'https://www.paypal.me/heroiclauncher'
-const GOG_URL = 'https://af.gog.com?as=1838482841'
+const GOG_URL = `https://af.gog.com?as=${GOG_AFFILIATE_ID}`
 const GMG_URL = 'https://greenmangaming.sjv.io/c/7460208/1219987/15105'
 const HUMBLE_URL = 'https://humblebundleinc.sjv.io/heroic'
 const SUPPORT_EMAIL = 'contact@heroicgameslauncher.com'

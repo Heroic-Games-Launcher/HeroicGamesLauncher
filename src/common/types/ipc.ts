@@ -9,6 +9,7 @@ import type {
   CloudSyncResult,
   ConnectivityStatus,
   ControllerBattery,
+  DlcCatalogEntry,
   DetectSavePathsResult,
   SaveBackupEntry,
   DialogType,
@@ -256,6 +257,7 @@ interface AsyncIPCFunctions {
     runner: Runner
   ) => Promise<GameSettings | null>
   getGOGLinuxInstallersLangs: (appName: string) => Promise<string[]>
+  getDlcCatalog: (runner: Runner, appName: string) => Promise<DlcCatalogEntry[]>
   getInstallInfo: (
     appName: string,
     runner: Runner,
