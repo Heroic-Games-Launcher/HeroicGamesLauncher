@@ -34,6 +34,8 @@ const LAYOUT_LABELS: Record<GamepadLayout, string> = {
   standard: 'Standard (Xbox / PlayStation)',
   nintendo: 'Nintendo',
   gamecube: 'GameCube',
+  N64Switch: 'N64 Switch',
+  WiiU: 'Wii U',
   'ps3-clone': 'PS3 clone',
   'n64-clone': 'N64 clone',
   genius: 'Genius'
