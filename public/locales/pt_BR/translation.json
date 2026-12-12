@@ -1085,6 +1085,7 @@
         "enable-quick-sync-menu": "Ativar o Menu de Sincronização Rápida de Saves na página do jogo",
         "disable_gog_presence": "Desativar atualizações do GOG Presence",
         "start-in-console-mode": "Iniciar em modo console",
+        "console-mode-sounds": "Sons no modo console",
         "hide-window-on-protocol-launch": "Ocultar a janela do Heroic ao iniciar jogos por links heroic://",
         "nvidiaprime": {
             "description": "Força o uso da GPU dedicada do NVIDIA Optimus ou do AMD Dynamic Switchable Graphics. SOMENTE use isto para jogos OpenGL e Vulkan."

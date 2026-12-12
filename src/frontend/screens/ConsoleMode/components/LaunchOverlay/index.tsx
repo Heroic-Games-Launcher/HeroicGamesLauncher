@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
+import { useSound } from 'use-sound'
 
 import './index.scss'
 
@@ -25,6 +26,7 @@ import {
 import { sendKill } from 'frontend/helpers'
 import { launch } from 'frontend/helpers/library'
 import ContextProvider from 'frontend/state/ContextProvider'
+import startSound from 'frontend/assets/console-mode-game-start.mp3'
 
 const CANCEL_HOLD_MS = 3000
 
@@ -39,7 +41,7 @@ export default function LaunchOverlay({ game, onDismiss }: Props) {
   const isPlaying = status === 'playing'
   let label: string | null = null
 
-  const { showDialogModal } = useContext(ContextProvider)
+  const { showDialogModal, consoleModeSounds } = useContext(ContextProvider)
   const [launchError, setLaunchError] = useState<string | null>(null)
 
   const handleDismiss = useCallback(() => {
@@ -81,6 +83,14 @@ export default function LaunchOverlay({ game, onDismiss }: Props) {
       handleDismiss()
     }
   })
+
+  const [playStartSound, { sound: startSoundReady }] = useSound(startSound, {
+    soundEnabled: consoleModeSounds
+  })
+
+  useEffect(() => {
+    if (startSoundReady) playStartSound()
+  }, [startSoundReady, playStartSound])
 
   // Escape quits when idle; hold it while launching to cancel.
   useEffect(() => {
