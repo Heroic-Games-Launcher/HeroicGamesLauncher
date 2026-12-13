@@ -94,6 +94,13 @@ const chasmOptions = {
   ]
 }
 
+// Logged out refresh empties in-memory library
+async function clearLibrary() {
+  mockLoggedIn.mockReturnValue(false)
+  mockLibraryGames.mockReturnValue([])
+  await new SteamLibraryManager().refresh()
+}
+
 function storeGame(is_installed: boolean) {
   mockLibraryGames.mockReturnValue([
     { app_name: '312200', is_installed, install: {} } as GameInfo
@@ -101,8 +108,9 @@ function storeGame(is_installed: boolean) {
 }
 
 describe('SteamLibraryManager.getLaunchOptions', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks()
+    await clearLibrary()
     jest.mocked(runAurelia).mockResolvedValue(chasmOptions)
   })
 
@@ -140,6 +148,25 @@ describe('SteamLibraryManager.getLaunchOptions', () => {
     expect(options).toEqual([
       { type: 'basic', name: 'Launch', parameters: '', steamLaunchId: '2' }
     ])
+  })
+})
+
+describe('SteamLibraryManager.getGameInfo', () => {
+  it('reads the cached library once', async () => {
+    await clearLibrary()
+    mockLibraryGames.mockClear()
+    mockLibraryGames.mockReturnValue([
+      { app_name: '312200', title: 'Chasm', install: {} } as GameInfo,
+      {
+        app_name: '1501750',
+        title: 'Lords of the Fallen',
+        install: {}
+      } as GameInfo
+    ])
+    const manager = new SteamLibraryManager()
+    expect(manager.getGameInfo('312200')?.title).toBe('Chasm')
+    expect(manager.getGameInfo('1501750')?.title).toBe('Lords of the Fallen')
+    expect(mockLibraryGames).toHaveBeenCalledTimes(1)
   })
 })
 
