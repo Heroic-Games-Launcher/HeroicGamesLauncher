@@ -129,8 +129,6 @@ export default class SteamLibraryManager implements LibraryManager {
     }
 
     logInfo('Refreshing Steam library', LogPrefix.Steam)
-    library.clear()
-    installedGames.clear()
 
     let games: unknown
     try {
@@ -149,6 +147,10 @@ export default class SteamLibraryManager implements LibraryManager {
       )
       return { stdout: '', stderr: 'Unable to list Steam games' }
     }
+
+    // getGameInfo reloads cache while library is empty
+    library.clear()
+    installedGames.clear()
 
     let skipped = 0
     for (const game of games as Partial<AureliaLibraryGame>[]) {
@@ -293,26 +295,20 @@ export default class SteamLibraryManager implements LibraryManager {
   }
 
   getGameInfo(appName: string): GameInfo | undefined {
-    const cached = library.get(appName)
-    if (cached) {
-      return cached
+    if (!library.size) {
+      const installed = installedGamesStore.get('installed', [])
+      for (const game of libraryStore.get('games', [])) {
+        const installedInfo = installed.find(
+          (value) => value.appName === game.app_name
+        )
+        if (installedInfo) {
+          game.is_installed = true
+          game.install = installedInfo
+        }
+        library.set(game.app_name, game)
+      }
     }
-
-    const games = libraryStore.get('games', [])
-    const game = games.find((value) => value.app_name === appName)
-    if (!game) {
-      return
-    }
-    const installedInfo =
-      installedGames.get(appName) ??
-      installedGamesStore
-        .get('installed', [])
-        .find((value) => value.appName === appName)
-    if (installedInfo) {
-      game.is_installed = true
-      game.install = installedInfo
-    }
-    return game
+    return library.get(appName)
   }
 
   /**
