@@ -8,6 +8,24 @@ export const advancedSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'settings.steamgriddb.apikey.title'
   },
   {
+    id: 'steamGridDbContentFilter-nsfw',
+    tab: 'advanced',
+    sectionKey: 'settings.section.integrations',
+    titleKey: 'settings.steamgriddb.filters.nsfw'
+  },
+  {
+    id: 'steamGridDbContentFilter-humor',
+    tab: 'advanced',
+    sectionKey: 'settings.section.integrations',
+    titleKey: 'settings.steamgriddb.filters.humor'
+  },
+  {
+    id: 'steamGridDbContentFilter-epilepsy',
+    tab: 'advanced',
+    sectionKey: 'settings.section.integrations',
+    titleKey: 'settings.steamgriddb.filters.epilepsy'
+  },
+  {
     id: 'downloadNoHttps',
     tab: 'advanced',
     sectionKey: 'settings.section.behaviour',
