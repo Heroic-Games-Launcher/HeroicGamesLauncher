@@ -70,6 +70,8 @@ export function checkNintendo(
     A = buttons[1], // right button
     Y = buttons[2], // left button
     X = buttons[3], // top button
+    leftBumper = buttons[4],
+    rightBumper = buttons[5],
     up = buttons[12],
     down = buttons[13],
     left = buttons[14],
@@ -106,6 +108,16 @@ export function checkNintendo(
   checkAction(
     'altAction',
     button('altAction', Y)?.pressed ?? false,
+    controllerIndex
+  )
+  checkAction(
+    'prevPage',
+    button('prevPage', leftBumper)?.pressed ?? false,
+    controllerIndex
+  )
+  checkAction(
+    'nextPage',
+    button('nextPage', rightBumper)?.pressed ?? false,
     controllerIndex
   )
   checkAction(
