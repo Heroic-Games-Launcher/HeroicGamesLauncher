@@ -24,6 +24,13 @@ class TypeCheckedStoreFrontend<
     return window.api.storeHas(this.storeName, key)
   }
 
+  public getAll() {
+    return window.api.storeGetAll(this.storeName) as Record<
+      string,
+      NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
+    >
+  }
+
   public get<KeyType extends string>(
     key: KeyType,
     defaultValue: NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
@@ -80,6 +87,12 @@ class CacheStore<ValueType, KeyType extends string = string> {
   public get(key: KeyType): ValueType | undefined
   public get(key: KeyType, fallback: ValueType): ValueType
   public get(key: KeyType, fallback?: ValueType) {
+    if (!this.lifespan) {
+      return window.api.storeGet(this.storeName, key, fallback) as
+        | ValueType
+        | undefined
+    }
+
     if (!window.api.storeHas(this.storeName, key)) {
       return fallback
     }
