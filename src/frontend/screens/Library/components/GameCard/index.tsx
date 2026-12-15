@@ -56,7 +56,7 @@ import classNames from 'classnames'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { getCardStatus, getImageFormatting } from './constants'
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useStatus } from 'frontend/hooks/useStatus'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
 import { formatSize } from 'common/format'
@@ -193,7 +193,7 @@ const GameCard = ({
       ? formatSize(installSizeBytes, units)
       : (gameInstallInfo?.install_size ?? '0')
 
-  const { status, folder, label } = hasStatus(gameInfo, size)
+  const { status, folder, label } = useStatus(gameInfo, size)
 
   const isBrowserGame = gameInfo.install.platform === 'Browser'
 
@@ -366,7 +366,7 @@ const GameCard = ({
     if (isInstalled) {
       const disabled =
         isLaunching ||
-        ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status!)
+        ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status)
       return (
         <GameActionButton
           iconOnly={grid}
@@ -602,7 +602,7 @@ const GameCard = ({
               variant="success"
               onOverlay
               className={classNames('gameCardStatus', {
-                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status)
               })}
             >
               {label}

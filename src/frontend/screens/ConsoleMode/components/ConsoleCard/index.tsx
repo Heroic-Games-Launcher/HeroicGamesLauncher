@@ -3,7 +3,7 @@ import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 
 import { CachedImage } from 'frontend/components/UI'
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useStatus } from 'frontend/hooks/useStatus'
 import { hasProgress } from 'frontend/hooks/hasProgress'
 import { getProgress } from 'frontend/helpers'
 import { getImageFormatting } from 'frontend/screens/Library/components/GameCard/constants'
@@ -42,7 +42,7 @@ const ConsoleCard = forwardRef<HTMLButtonElement, Props>(function ConsoleCard(
   ref
 ) {
   const { t } = useTranslation()
-  const { status, label } = hasStatus(game)
+  const { status, label } = useStatus(game)
   const [progress] = hasProgress(game.app_name, game.runner)
   const [isAboveButton, setIsAboveButton] = useState(false)
 

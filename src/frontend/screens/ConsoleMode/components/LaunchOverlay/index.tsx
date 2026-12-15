@@ -3,7 +3,7 @@ import classNames from 'classnames'
 
 import './index.scss'
 
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useStatus } from 'frontend/hooks/useStatus'
 
 import BackHint from '../BackHint'
 
@@ -35,7 +35,7 @@ interface Props {
 
 export default function LaunchOverlay({ game, onDismiss }: Props) {
   const { t } = useTranslation()
-  const { status, statusContext } = hasStatus(game)
+  const { status, statusContext } = useStatus(game)
   const isPlaying = status === 'playing'
   let label: string | null = null
 
