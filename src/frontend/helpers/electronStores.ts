@@ -4,6 +4,7 @@ import {
   ValidStoreName,
   StoreOptions,
   StoreStructure,
+  StoreData,
   TypeCheckedStore,
   UnknownGuard
 } from 'common/types/electron_store'
@@ -25,9 +26,8 @@ class TypeCheckedStoreFrontend<
   }
 
   public getAll() {
-    return window.api.storeGetAll(this.storeName) as Record<
-      string,
-      NonNullable<UnknownGuard<Get<StoreStructure[Name], KeyType>>>
+    return window.api.storeGetAll(this.storeName) as StoreData<
+      StoreStructure[Name]
     >
   }
 
