@@ -7,50 +7,40 @@ import {
   type RefObject
 } from 'react'
 
-import { isControllerNavDisabled } from 'frontend/helpers/gamepad'
+import {
+  ConsoleGamepadHandler,
+  isControllerNavDisabled,
+  isValidGamepad,
+  pushConsoleGamepadHandler
+} from 'frontend/helpers/gamepad'
 import { detectControllerLayout, type ControllerLayout } from './controller'
 
 function isPressed(btn: GamepadButton | undefined) {
   return !!btn && (btn.pressed || btn.value > 0.5)
 }
 
-// Same gate the global gamepad helper applies: ignore input while the window
-// is in the background (e.g. a game is running) or the user disabled it.
 function gamepadInputEnabled() {
   return !isControllerNavDisabled() && document.hasFocus()
 }
 
-export function useGamepadButtonPress(
-  buttonIndex: number,
-  onPress: () => void,
+function getValidGamepads(): Gamepad[] {
+  const gamepads = navigator.getGamepads()
+  return Array.from(gamepads).filter(
+    (gp): gp is Gamepad => !!gp && isValidGamepad(gamepads, gp)
+  )
+}
+
+export function useConsoleGamepadHandler(
+  handler: ConsoleGamepadHandler,
   enabled = true
 ) {
-  const handlerRef = useRef(onPress)
-  handlerRef.current = onPress
+  const handlerRef = useRef(handler)
+  handlerRef.current = handler
 
   useEffect(() => {
     if (!enabled) return
-    const prev = new Map<number, boolean>()
-    // Seed with current state so a button still held from the press that
-    // mounted this hook (e.g. the A press that opened an overlay) does not
-    // immediately fire the new handler — only real press-down edges should.
-    for (const gp of navigator.getGamepads()) {
-      if (gp) prev.set(gp.index, isPressed(gp.buttons[buttonIndex]))
-    }
-    let raf = 0
-    const tick = () => {
-      const inputEnabled = gamepadInputEnabled()
-      for (const gp of navigator.getGamepads()) {
-        if (!gp) continue
-        const pressed = isPressed(gp.buttons[buttonIndex])
-        if (pressed && !prev.get(gp.index) && inputEnabled) handlerRef.current()
-        prev.set(gp.index, pressed)
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [buttonIndex, enabled])
+    return pushConsoleGamepadHandler((action) => handlerRef.current(action))
+  }, [enabled])
 }
 
 export function useGamepadButtonHold(
@@ -63,16 +53,15 @@ export function useGamepadButtonHold(
 
   useEffect(() => {
     if (!enabled) return
-    let held = Array.from(navigator.getGamepads()).some(
-      (gp) => gp && isPressed(gp.buttons[buttonIndex])
+    let held = getValidGamepads().some((gp) =>
+      isPressed(gp.buttons[buttonIndex])
     )
     let raf = 0
     const tick = () => {
-      // Disabled controllers report nothing held
       let anyHeld = false
       if (gamepadInputEnabled()) {
-        for (const gp of navigator.getGamepads()) {
-          if (gp && isPressed(gp.buttons[buttonIndex])) {
+        for (const gp of getValidGamepads()) {
+          if (isPressed(gp.buttons[buttonIndex])) {
             anyHeld = true
             break
           }
@@ -93,13 +82,11 @@ export function useGamepadComboHold(
   buttonIndices: number[],
   onChange: (held: boolean) => void,
   enabled = true,
-  // Live guard, checked every tick
   isBlocked: () => boolean = isControllerNavDisabled
 ) {
   const handlerRef = useRef(onChange)
   handlerRef.current = onChange
 
-  // Stable key avoids re-running on rerenders
   const comboKey = buttonIndices.join(',')
 
   useEffect(() => {
@@ -107,10 +94,8 @@ export function useGamepadComboHold(
     const indices = comboKey.split(',').map(Number)
     const comboPressed = (gp: Gamepad) =>
       indices.every((i) => isPressed(gp.buttons[i]))
-    // Blocked controllers report nothing held
     const anyComboHeld = () =>
-      !isBlocked() &&
-      Array.from(navigator.getGamepads()).some((gp) => gp && comboPressed(gp))
+      !isBlocked() && getValidGamepads().some((gp) => comboPressed(gp))
     let held = anyComboHeld()
     let raf = 0
     const tick = () => {
@@ -126,12 +111,9 @@ export function useGamepadComboHold(
   }, [comboKey, enabled, isBlocked])
 }
 
-// One-off check outside hook ticks
 export function isGamepadButtonHeld(buttonIndex: number) {
   if (isControllerNavDisabled()) return false
-  return Array.from(navigator.getGamepads()).some(
-    (gp) => gp && isPressed(gp.buttons[buttonIndex])
-  )
+  return getValidGamepads().some((gp) => isPressed(gp.buttons[buttonIndex]))
 }
 
 export function useGamepadInfo() {
@@ -140,9 +122,7 @@ export function useGamepadInfo() {
 
   useEffect(() => {
     const refresh = () => {
-      const first = Array.from(navigator.getGamepads()).find(
-        (gp): gp is Gamepad => !!gp
-      )
+      const first = getValidGamepads()[0]
       setConnected(!!first)
       if (first) setLayout(detectControllerLayout(first.id))
     }

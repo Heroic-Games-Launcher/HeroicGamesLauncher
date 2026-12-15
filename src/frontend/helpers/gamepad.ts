@@ -45,6 +45,40 @@ const clearGamepadActive = () => {
   clearGamepadRowFocus()
 }
 
+export type ConsoleGamepadHandler = (action: ValidGamepadAction) => boolean
+
+const consoleGamepadHandlers: ConsoleGamepadHandler[] = []
+
+export const pushConsoleGamepadHandler = (
+  handler: ConsoleGamepadHandler
+): (() => void) => {
+  consoleGamepadHandlers.push(handler)
+  return () => {
+    const idx = consoleGamepadHandlers.lastIndexOf(handler)
+    if (idx !== -1) consoleGamepadHandlers.splice(idx, 1)
+  }
+}
+
+function isValveGamepad(gamepad: Gamepad | null) {
+  return !!gamepad && /28de/i.test(gamepad.id)
+}
+
+function filterValveGamepads(gamepads: (Gamepad | null)[]) {
+  return gamepads.filter(isValveGamepad)
+}
+
+function isMaskedGamepad(valveGamepads: (Gamepad | null)[], gamepad: Gamepad) {
+  return valveGamepads.find(
+    (valveGamepad) =>
+      valveGamepad && Math.abs(valveGamepad.timestamp - gamepad.timestamp) <= 10
+  )
+}
+
+export function isValidGamepad(gamepads: (Gamepad | null)[], gamepad: Gamepad) {
+  const valveGamepads = filterValveGamepads(gamepads)
+  return isValveGamepad(gamepad) || !isMaskedGamepad(valveGamepads, gamepad)
+}
+
 export const toggleWebviewFocus = (focused: boolean) => {
   webviewHasFocus = focused
   if (focused) clearGamepadActive()
@@ -419,6 +453,12 @@ export const initGamepad = () => {
         const inConsole = window.location.hash.startsWith('#/console')
         window.location.hash = inConsole ? '#/' : '#/console'
         return
+      }
+
+      if (consoleGamepadHandlers.length > 0) {
+        const topHandler =
+          consoleGamepadHandlers[consoleGamepadHandlers.length - 1]
+        if (topHandler(action)) return
       }
 
       // Back must not leave Console Mode
@@ -871,54 +911,6 @@ export const initGamepad = () => {
     } else {
       return undefined
     }
-  }
-
-  /**
-   * Returns true, if the vendor ID is from valve, else false.
-   *
-   * @param gamepad
-   */
-  function isValveGamepad(gamepad: Gamepad | null) {
-    // Chromium formats ids differently per platform
-    // ("... Vendor: 28de ..." on Windows, "28de-11ff-name" on macOS)
-    return !!gamepad && /28de/i.test(gamepad.id)
-  }
-
-  /**
-   * Returns gamepads that are from valve
-   * - virtual gamepads through Steam Input
-   * - real gamepads like Steam Deck or Steam Controller
-   *
-   * @param gamepads
-   */
-  function filterValveGamepads(gamepads: (Gamepad | null)[]) {
-    return gamepads.filter(isValveGamepad)
-  }
-
-  /**
-   * Returns true, if the gamepad is masked through Steam Input.
-   * Checks if the timestamp of the gamepad is nearly identical of one of the valve gamepads.
-   * There is a threshold of 10, because the timestamps differ from time to time.
-   *
-   * Attention: Without filtering masked gamepads, you have 2 button presses at the same time.
-   *
-   * @param valveGamepads
-   * @param gamepad
-   */
-  function isMaskedGamepad(
-    valveGamepads: (Gamepad | null)[],
-    gamepad: Gamepad
-  ) {
-    return valveGamepads.find(
-      (valveGamepad) =>
-        valveGamepad &&
-        Math.abs(valveGamepad.timestamp - gamepad.timestamp) <= 10
-    )
-  }
-
-  function isValidGamepad(gamepads: (Gamepad | null)[], gamepad: Gamepad) {
-    const valveGamepads = filterValveGamepads(gamepads)
-    return isValveGamepad(gamepad) || !isMaskedGamepad(valveGamepads, gamepad)
   }
 
   // Per axis/controller latch so sticks engage and release with different

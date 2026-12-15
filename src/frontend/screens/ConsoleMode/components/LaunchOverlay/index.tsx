@@ -11,6 +11,7 @@ import type { GameInfo } from 'common/types'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import {
   useCancelOnHold,
+  useConsoleGamepadHandler,
   useGamepadButtonHold,
   useGamepadComboHold,
   useGamepadInfo
@@ -130,6 +131,7 @@ export default function LaunchOverlay({ game, onDismiss }: Props) {
   }, [])
 
   const { layout } = useGamepadInfo()
+  useConsoleGamepadHandler(() => true)
   // Back hold only while launching (#5520)
   useGamepadButtonHold(
     getBackButtonIndex(layout),

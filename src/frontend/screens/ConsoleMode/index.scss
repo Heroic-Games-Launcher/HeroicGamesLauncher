@@ -113,18 +113,21 @@
     color 140ms ease;
 
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  body.gamepad-active &:focus {
     border-color: var(--accent, #0080ff);
     outline: none;
   }
 
-  &:focus-visible {
+  &:focus-visible,
+  body.gamepad-active &:focus {
     outline: 3px solid var(--accent, #0080ff);
     outline-offset: 2px;
   }
 
   &:hover.active,
-  &:focus-visible.active {
+  &:focus-visible.active,
+  body.gamepad-active &:focus.active {
     border: 1px solid
       color-mix(in srgb, var(--text-title, #eae8e5) 90%, transparent);
     background: color-mix(in srgb, var(--accent, #1a1a20) 60%, transparent);
@@ -162,7 +165,8 @@
     color 140ms ease;
 
   &:hover,
-  &:focus-visible {
+  &:focus-visible,
+  body.gamepad-active &:focus {
     background: var(--cancel-button, #b94a3a);
     color: var(--text-title, #fff);
     outline: none;
@@ -173,7 +177,8 @@
     color: var(--danger);
 
     &:hover,
-    &:focus-visible {
+    &:focus-visible,
+    body.gamepad-active &:focus {
       background: var(--danger-hover, var(--danger));
       color: var(--text-title, #fff);
     }

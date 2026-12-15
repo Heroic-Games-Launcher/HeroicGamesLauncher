@@ -32,9 +32,6 @@ import ControllerHints from './components/ControllerHints'
 import LaunchOverlay from './components/LaunchOverlay'
 import InstallOverlay from './InstallOverlay'
 import {
-  BTN_L1,
-  BTN_R1,
-  BTN_L2,
   BTN_R2,
   BTN_SELECT,
   getActionButtonLabel,
@@ -46,7 +43,7 @@ import {
   isGamepadButtonHeld,
   useCancelOnHold,
   useColumnCount,
-  useGamepadButtonPress,
+  useConsoleGamepadHandler,
   useGamepadComboHold,
   useGamepadInfo
 } from './hooks'
@@ -115,6 +112,7 @@ export default function ConsoleMode() {
   const [activeStore, setActiveStore] = useState<StoreKey>('all')
   const [sortMode, setSortMode] = useState<ConsoleSortMode>('last_played')
   const [filteringByInstalled, setFilteringByInstalled] = useState(true)
+  const [focusZone, setFocusZone] = useState<'grid' | 'topBar'>('grid')
   const [focusedIndex, setFocusedIndex] = useState(0)
   const [launchingGame, setLaunchingGame] = useState<GameInfo | null>(null)
   const [installingGame, setInstallingGame] = useState<GameInfo | null>(null)
@@ -285,17 +283,19 @@ export default function ConsoleMode() {
   const columns = useColumnCount(cardRefs, visibleGames.length)
 
   useEffect(() => {
-    // always make sane focused index, but we could be temporarily setting
-    // the focused index to be negative if the user is in the top bar
-    if (focusedIndex >= visibleGames.length) {
-      setFocusedIndex(Math.min(focusedIndex, visibleGames.length - 1))
+    if (visibleGames.length === 0) {
+      if (focusedIndex !== 0) setFocusedIndex(0)
+      return
+    }
+    if (focusedIndex < 0) {
+      setFocusedIndex(0)
+    } else if (focusedIndex >= visibleGames.length) {
+      setFocusedIndex(visibleGames.length - 1)
     }
   }, [visibleGames.length, focusedIndex])
 
   useEffect(() => {
-    // also runs when `idle` flips back to true so focus returns to the grid
-    // after an overlay/dialog closes
-    if (!idle) return
+    if (!idle || focusZone !== 'grid') return
     const btn = cardRefs.current[focusedIndex]
     if (!btn) return
     if (document.activeElement !== btn) {
@@ -305,7 +305,7 @@ export default function ConsoleMode() {
       block: 'nearest',
       behavior: disableAnimations ? 'auto' : 'smooth'
     })
-  }, [focusedIndex, visibleGames.length, idle, disableAnimations])
+  }, [focusZone, focusedIndex, visibleGames.length, idle, disableAnimations])
 
   const cycleStore = useCallback(
     (direction: 1 | -1) => {
@@ -399,68 +399,99 @@ export default function ConsoleMode() {
 
   const dismissQueuedNotice = useCallback(() => setQueuedNoticeGame(null), [])
 
-  const onTopBarKeyDown = (e: React.KeyboardEvent) => {
-    if (!idle) return
+  const enterTopBar = useCallback(() => {
+    const first = topBarRef.current?.querySelector<HTMLButtonElement>(
+      'button:not(:disabled)'
+    )
+    setFocusZone('topBar')
+    first?.focus({ preventScroll: true })
+  }, [])
+
+  const enterGrid = useCallback(() => {
+    if (visibleGames.length === 0) return
+    const target = Math.max(0, Math.min(focusedIndex, visibleGames.length - 1))
+    setFocusZone('grid')
+    setFocusedIndex(target)
+    cardRefs.current[target]?.focus({ preventScroll: true })
+  }, [focusedIndex, visibleGames.length])
+
+  const moveTopBar = useCallback((delta: 1 | -1) => {
     const root = topBarRef.current
     if (!root) return
+    const btns = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
+    )
+    if (btns.length === 0) return
+    const active = document.activeElement as HTMLButtonElement | null
+    const idx = active ? btns.indexOf(active) : -1
+    const next = idx === -1 ? 0 : (idx + delta + btns.length) % btns.length
+    btns[next].focus({ preventScroll: true })
+  }, [])
+
+  const moveGrid = useCallback(
+    (direction: 'up' | 'down' | 'left' | 'right') => {
+      if (visibleGames.length === 0) {
+        if (direction === 'up') enterTopBar()
+        return
+      }
+      const last = visibleGames.length - 1
+      switch (direction) {
+        case 'right':
+          setFocusedIndex((i) => Math.min(i + 1, last))
+          break
+        case 'left':
+          setFocusedIndex((i) => Math.max(i - 1, 0))
+          break
+        case 'down':
+          setFocusedIndex((i) => Math.min(i + columns, last))
+          break
+        case 'up':
+          if (focusedIndex < columns) {
+            enterTopBar()
+          } else {
+            setFocusedIndex((i) => Math.max(i - columns, 0))
+          }
+          break
+      }
+    },
+    [visibleGames.length, columns, focusedIndex, enterTopBar]
+  )
+
+  const onTopBarKeyDown = (e: React.KeyboardEvent) => {
+    if (!idle) return
 
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       e.stopPropagation()
-      // we should be between [-columns and -1] at this point,
-      // make the focused index be somewhere in the middle
-      const returnFocusButton = Math.min(
-        focusedIndex + columns,
-        visibleGames.length - 1
-      )
-      cardRefs.current[returnFocusButton]?.focus()
-      setFocusedIndex(returnFocusButton)
+      enterGrid()
       return
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      const btns = Array.from(
-        root.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
-      )
-      const active = document.activeElement as HTMLButtonElement | null
-      const idx = active ? btns.indexOf(active) : -1
-      if (idx === -1 || btns.length === 0) return
       e.preventDefault()
       e.stopPropagation()
-      const delta = e.key === 'ArrowRight' ? 1 : -1
-      const next = (idx + delta + btns.length) % btns.length
-      btns[next].focus()
+      moveTopBar(e.key === 'ArrowRight' ? 1 : -1)
     }
   }
 
   const onGridKeyDown = (e: React.KeyboardEvent) => {
     if (visibleGames.length === 0 || !idle) return
-    const last = visibleGames.length - 1
 
     if (e.key === 'ArrowRight') {
       e.preventDefault()
       e.stopPropagation()
-      setFocusedIndex((i) => Math.min(i + 1, last))
+      moveGrid('right')
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault()
       e.stopPropagation()
-      setFocusedIndex((i) => Math.max(i - 1, 0))
+      moveGrid('left')
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
       e.stopPropagation()
-      setFocusedIndex((i) => Math.min(i + columns, last))
+      moveGrid('down')
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       e.stopPropagation()
-      if (focusedIndex < columns) {
-        const first = topBarRef.current?.querySelector<HTMLButtonElement>(
-          'button:not(:disabled)'
-        )
-        // make the focused index negative to not focus on any card
-        setFocusedIndex((i) => i - columns)
-        first?.focus()
-      } else {
-        setFocusedIndex((i) => Math.max(i - columns, 0))
-      }
+      moveGrid('up')
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
       const g = visibleGames[focusedIndex]
@@ -526,17 +557,71 @@ export default function ConsoleMode() {
     []
   )
 
-  useGamepadButtonPress(BTN_L1, () => cycleStore(-1), idle)
-  useGamepadButtonPress(BTN_R1, () => cycleStore(1), idle)
-  useGamepadButtonPress(BTN_L2, toggleInstalledGames, idle)
-  // Skip sort during quit combo
-  useGamepadButtonPress(
-    BTN_R2,
-    () => {
-      if (!isGamepadButtonHeld(BTN_SELECT)) cycleSort()
-    },
-    idle
-  )
+  useConsoleGamepadHandler((action) => {
+    if (!idle) return true
+
+    switch (action) {
+      case 'padLeft':
+      case 'leftStickLeft':
+        if (focusZone === 'topBar') moveTopBar(-1)
+        else moveGrid('left')
+        return true
+      case 'padRight':
+      case 'leftStickRight':
+        if (focusZone === 'topBar') moveTopBar(1)
+        else moveGrid('right')
+        return true
+      case 'padUp':
+      case 'leftStickUp':
+        if (focusZone === 'grid') moveGrid('up')
+        return true
+      case 'padDown':
+      case 'leftStickDown':
+        if (focusZone === 'topBar') enterGrid()
+        else moveGrid('down')
+        return true
+      case 'mainAction':
+      case 'enter':
+        if (focusZone === 'topBar') {
+          const active = document.activeElement as HTMLButtonElement | null
+          if (active && topBarRef.current?.contains(active)) {
+            active.click()
+          } else {
+            topBarRef.current
+              ?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+              ?.click()
+          }
+        } else {
+          const g = visibleGames[focusedIndex]
+          if (g) activateGame(g)
+        }
+        return true
+      case 'back':
+      case 'esc':
+        if (focusZone === 'topBar') enterGrid()
+        return true
+      case 'prevPage':
+        cycleStore(-1)
+        return true
+      case 'nextPage':
+        cycleStore(1)
+        return true
+      case 'prevTab':
+        toggleInstalledGames()
+        return true
+      case 'nextTab':
+        if (!isGamepadButtonHeld(BTN_SELECT)) cycleSort()
+        return true
+      case 'rightStickUp':
+        gridRef.current?.scrollBy({ top: -120 })
+        return true
+      case 'rightStickDown':
+        gridRef.current?.scrollBy({ top: 120 })
+        return true
+      default:
+        return true
+    }
+  })
 
   return (
     <div className={classNames('ConsoleMode', { launching: !!launchingGame })}>
@@ -544,6 +629,7 @@ export default function ConsoleMode() {
         className="consoleTopBar"
         ref={topBarRef}
         onKeyDown={onTopBarKeyDown}
+        onFocusCapture={() => setFocusZone('topBar')}
       >
         <HeroicIcon className="consoleLogo" />
         <div className="consoleFilters">
@@ -611,7 +697,7 @@ export default function ConsoleMode() {
       </div>
 
       <div className="consoleTitleBar">
-        {visibleGames[focusedIndex] && (
+        {focusZone === 'grid' && visibleGames[focusedIndex] && (
           <h1 className="consoleFocusTitle">
             {visibleGames[focusedIndex].title}
           </h1>
@@ -638,7 +724,7 @@ export default function ConsoleMode() {
           >
             <div className="consoleGrid">
               {visibleGames.map((game, i) => {
-                const isFocused = i === focusedIndex
+                const isFocused = focusZone === 'grid' && i === focusedIndex
                 return (
                   <ConsoleCard
                     key={`${game.runner}-${game.app_name}`}
@@ -650,10 +736,19 @@ export default function ConsoleMode() {
                     needsUpdate={gameUpdates.includes(game.app_name)}
                     onClick={() => {
                       if (isFocused) activateGame(game)
-                      else setFocusedIndex(i)
+                      else {
+                        setFocusZone('grid')
+                        setFocusedIndex(i)
+                      }
                     }}
-                    onMouseEnter={() => setFocusedIndex(i)}
-                    onFocus={() => setFocusedIndex(i)}
+                    onMouseEnter={() => {
+                      setFocusZone('grid')
+                      setFocusedIndex(i)
+                    }}
+                    onFocus={() => {
+                      setFocusZone('grid')
+                      setFocusedIndex(i)
+                    }}
                   />
                 )
               })}
