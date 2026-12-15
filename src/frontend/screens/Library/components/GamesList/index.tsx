@@ -1,11 +1,13 @@
-import React, { useContext, useEffect, useRef } from 'react'
+import { useCallback, useContext, useEffect, useRef } from 'react'
 import { GameInfo, Runner } from 'common/types'
 import { supportsCapability } from 'common/runnerCapabilities'
 import cx from 'classnames'
 import GameCard from '../GameCard'
 import ContextProvider from 'frontend/state/ContextProvider'
+import { ReactVirtualizer } from '@tanstack/react-virtual'
+import { MODAL_SELECTOR } from 'frontend/helpers/settingsFocus'
 
-interface Props {
+export interface GamesListProps {
   library: GameInfo[]
   layout?: string
   isFirstLane?: boolean
@@ -17,27 +19,11 @@ interface Props {
   onlyInstalled?: boolean
   isRecent?: boolean
   isFavourite?: boolean
-}
-
-// When a card is focused in the library,
-const scrollCardIntoView = (ev: FocusEvent) => {
-  const windowHeight = window.innerHeight
-  const trgt = ev.target as HTMLElement
-  const rect = trgt.getBoundingClientRect()
-
-  if (rect.top < 100) {
-    // if it's too close to the top, scroll a bit down
-    document.body.scrollTo({
-      top: trgt.parentElement!.offsetTop - 200,
-      behavior: 'smooth'
-    })
-  } else if (rect.bottom > windowHeight - 100) {
-    // if it's too close to the bottom, scroll a bit up
-    document.body.scrollTo({
-      top: trgt.parentElement!.offsetTop - windowHeight + rect.height + 150,
-      behavior: 'smooth'
-    })
-  }
+  containerRef?: (node: HTMLDivElement | null) => void
+  virtualizer?: ReactVirtualizer<HTMLElement, Element>
+  rowElements?: number
+  onFocusRow?: (rowIndex: number | null) => void
+  scrollToRow?: (rowIndex: number) => void
 }
 
 const GamesList = ({
@@ -47,74 +33,124 @@ const GamesList = ({
   isFirstLane = false,
   onlyInstalled = false,
   isRecent = false,
-  isFavourite = false
-}: Props): JSX.Element => {
-  const { gameUpdates, allTilesInColor, titlesAlwaysVisible } =
-    useContext(ContextProvider)
+  isFavourite = false,
+  containerRef,
+  virtualizer,
+  onFocusRow,
+  scrollToRow,
+  rowElements
+}: GamesListProps): JSX.Element => {
+  const {
+    gameUpdates,
+    allTilesInColor,
+    titlesAlwaysVisible,
+    activeController
+  } = useContext(ContextProvider)
   const listRef = useRef<HTMLDivElement | null>(null)
-  const { activeController } = useContext(ContextProvider)
+
+  const setListRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      listRef.current = node
+      containerRef?.(node)
+    },
+    [containerRef]
+  )
 
   useEffect(() => {
-    if (library.length) {
-      const options = {
-        rootMargin: '500px',
-        threshold: 0
+    const el = listRef.current
+    if (!el || !onFocusRow) {
+      return
+    }
+
+    const handleFocusIn = (ev: FocusEvent) => {
+      const target = ev.target as HTMLElement | null
+      const row = target?.closest<HTMLElement>('.rowLane')
+      const rowIndex = row?.dataset.index
+      if (rowIndex !== undefined) {
+        onFocusRow(Number(rowIndex))
       }
+    }
 
-      const callback: IntersectionObserverCallback = (entries, observer) => {
-        const entered: string[] = []
-        entries.forEach((entry) => {
-          if (entry.intersectionRatio > 0) {
-            // when a card is intersecting the viewport
-            const appName = (entry.target as HTMLDivElement).dataset
-              .appName as string
+    const handleFocusOut = (ev: FocusEvent) => {
+      const nextTarget = ev.relatedTarget as HTMLElement | null
+      if (!nextTarget) return
+      if (el.contains(nextTarget)) return
+      if (
+        nextTarget.closest(MODAL_SELECTOR) ||
+        nextTarget.closest('.MuiPopover-root')
+      ) {
+        return
+      }
+      onFocusRow(null)
+    }
 
-            // store this appName for later
-            entered.push(appName)
-            // stop observing this element
-            observer.unobserve(entry.target)
+    el.addEventListener('focusin', handleFocusIn)
+    el.addEventListener('focusout', handleFocusOut)
+
+    return () => {
+      el.removeEventListener('focusin', handleFocusIn)
+      el.removeEventListener('focusout', handleFocusOut)
+    }
+  }, [onFocusRow])
+
+  useEffect(() => {
+    const el = listRef.current
+    if (!el || !activeController) {
+      return
+    }
+
+    const handleFocus = (ev: FocusEvent) => {
+      const target = ev.target as HTMLElement | null
+      if (!target) return
+
+      if (virtualizer) {
+        const row = target.closest<HTMLElement>('.rowLane')
+        const rowIndex = row?.dataset.index
+        if (rowIndex !== undefined) {
+          if (scrollToRow) {
+            scrollToRow(Number(rowIndex))
+          } else {
+            virtualizer.scrollToIndex(Number(rowIndex), { align: 'auto' })
           }
-        })
-
-        // dispatch an event with the newly visible cards
-        // check GameCard for the other side of this detection
-        window.dispatchEvent(
-          new CustomEvent('visible-cards', { detail: { appNames: entered } })
-        )
+        }
+        return
       }
 
-      const observer = new IntersectionObserver(callback, options)
-
-      document.querySelectorAll('[data-invisible]').forEach((card) => {
-        observer.observe(card)
-      })
-
-      return () => {
-        observer.disconnect()
-      }
-    }
-    return () => ({})
-  }, [library])
-
-  useEffect(() => {
-    if (listRef.current && activeController) {
-      listRef.current.addEventListener('focus', scrollCardIntoView, {
-        capture: true
-      })
-
-      return () => {
-        listRef.current?.removeEventListener('focus', scrollCardIntoView, {
-          capture: true
-        })
-      }
+      const card = target.closest<HTMLElement>('.gameCard, .gameListItem')
+      card?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
     }
 
-    return () => ({})
-  }, [listRef.current, activeController])
+    el.addEventListener('focus', handleFocus, { capture: true })
+
+    return () => {
+      el.removeEventListener('focus', handleFocus, { capture: true })
+    }
+  }, [activeController, virtualizer, scrollToRow])
+
+  const mapper = virtualizer
+    ? virtualizer.getVirtualItems()
+    : [
+        {
+          index: 0,
+          key: 'library_row',
+          start: 0,
+          size: undefined
+        }
+      ]
+
+  const containerStyle = !library.length
+    ? { backgroundColor: 'transparent' }
+    : virtualizer
+      ? {
+          height: `${virtualizer.getTotalSize()}px`,
+          position: 'relative' as const,
+          paddingBottom: 0
+        }
+      : undefined
 
   return (
     <div
-      style={!library.length ? { backgroundColor: 'transparent' } : {}}
+      style={containerStyle}
       className={cx({
         gameList: layout === 'grid',
         gameListLayout: layout === 'list',
@@ -122,44 +158,83 @@ const GamesList = ({
         allTilesInColor,
         titlesAlwaysVisible
       })}
-      ref={listRef}
+      ref={setListRef}
     >
       {!!library.length &&
-        library.map((gameInfo, index) => {
-          const { app_name, is_installed, runner } = gameInfo
-          const isJustPlayed = (isFavourite || isRecent) && index === 0
-          let is_dlc = false
-          if (gameInfo.runner !== 'sideload') {
-            is_dlc = gameInfo.install.is_dlc ?? false
-          }
+        mapper.map((i) => {
+          const row = rowElements
+            ? library.slice(
+                i.index * rowElements,
+                i.index * rowElements + rowElements
+              )
+            : library
 
-          if (is_dlc) {
-            return null
-          }
-          if (!is_installed && onlyInstalled) {
-            return null
-          }
-
-          const hasUpdate =
-            supportsCapability(runner, 'update') &&
-            is_installed &&
-            gameUpdates?.includes(app_name)
           return (
-            <GameCard
-              key={`${runner}_${app_name}${isFirstLane ? '_firstlane' : ''}`}
-              layout={layout}
-              hasUpdate={hasUpdate}
-              handleGameCardClick={handleGameCardClick}
-              forceCard={layout === 'grid'}
-              isRecent={isRecent}
-              gameInfo={gameInfo}
-              justPlayed={isJustPlayed}
-              dataTour={index === 0 ? 'library-game-card' : undefined}
-            />
+            <div
+              className="rowLane"
+              key={`game-list-row-${i.key}`}
+              data-index={virtualizer ? i.index : undefined}
+              ref={virtualizer ? virtualizer.measureElement : undefined}
+              style={
+                virtualizer && rowElements
+                  ? {
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      width: '100%',
+                      gridTemplateRows: i.size ? `${i.size}px` : undefined,
+                      gridTemplateColumns: `repeat(${rowElements}, minmax(0, 1fr))`,
+                      transform: `translateY(${i.start - virtualizer.options.scrollMargin}px)`
+                    }
+                  : undefined
+              }
+            >
+              {row.map((gameInfo, index) => {
+                const { app_name, is_installed, runner } = gameInfo
+                const isJustPlayed =
+                  (isFavourite || isRecent) && i.index === 0 && index === 0
+                let is_dlc = false
+                if (gameInfo.runner !== 'sideload') {
+                  is_dlc = gameInfo.install.is_dlc ?? false
+                }
+
+                if (is_dlc) {
+                  return null
+                }
+                if (!is_installed && onlyInstalled) {
+                  return null
+                }
+
+                const hasUpdate =
+                  supportsCapability(runner, 'update') &&
+                  is_installed &&
+                  gameUpdates?.includes(app_name)
+                return (
+                  <GameCard
+                    key={`${gameInfo.runner}_${gameInfo.app_name}${isFirstLane ? '_firstlane' : ''}`}
+                    layout={layout}
+                    hasUpdate={hasUpdate}
+                    handleGameCardClick={handleGameCardClick}
+                    forceCard={layout === 'grid'}
+                    isRecent={isRecent}
+                    gameInfo={gameInfo}
+                    justPlayed={isJustPlayed}
+                    dataTour={
+                      i.index === 0 && index === 0
+                        ? 'library-game-card'
+                        : undefined
+                    }
+                    dataGameIndex={
+                      rowElements ? i.index * rowElements + index : undefined
+                    }
+                  />
+                )
+              })}
+            </div>
           )
         })}
     </div>
   )
 }
 
-export default React.memo(GamesList)
+export default GamesList

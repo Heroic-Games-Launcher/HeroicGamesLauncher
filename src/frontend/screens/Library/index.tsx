@@ -45,6 +45,7 @@ import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import { normalizeStoresFilters } from 'frontend/helpers/storesFilters'
+import VirtualizedGamesList from './components/VirtualizedGamesList'
 
 const storage = window.localStorage
 
@@ -293,6 +294,8 @@ export default function Library(): JSX.Element {
   }
 
   const backToTopElement = useRef(null)
+  const listingRef = useRef<HTMLDivElement | null>(null)
+  const stickyTopRef = useRef<HTMLDivElement | null>(null)
 
   const storeScrollPosition = useCallback(() => {
     storage?.setItem(
@@ -870,9 +873,9 @@ export default function Library(): JSX.Element {
     <LibraryContext.Provider value={contextValue}>
       <LibraryTour />
 
-      <div className="listing">
+      <div className="listing" ref={listingRef}>
         <span id="top" />
-        <div className="libraryStickyTop">
+        <div className="libraryStickyTop" ref={stickyTopRef}>
           <LibraryHeader />
 
           {showAlphabetFilter && <AlphabetFilter />}
@@ -929,7 +932,7 @@ export default function Library(): JSX.Element {
 
         {libraryToShow.length > 0 &&
           (!refreshing || refreshingInTheBackground) && (
-            <GamesList
+            <VirtualizedGamesList
               library={libraryToShow}
               layout={layout}
               handleGameCardClick={handleModal}

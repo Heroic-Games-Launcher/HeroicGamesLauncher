@@ -23,6 +23,7 @@ import {
   moveSettingsFocusHorizontal,
   MODAL_SELECTOR
 } from './settingsFocus'
+import { moveLibraryGridFocus } from './libraryFocus'
 import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from './gamepadMapping'
 
 const SCROLL_REPEAT_DELAY = 50
@@ -533,14 +534,17 @@ export const initGamepad = () => {
             switch (action) {
               case 'padLeft':
               case 'leftStickLeft':
+                if (moveLibraryGridFocus('left')) return
                 if (isSettingsRow() && moveSettingsFocusHorizontal(-1)) return
                 break
               case 'padRight':
               case 'leftStickRight':
+                if (moveLibraryGridFocus('right')) return
                 if (isSettingsRow() && moveSettingsFocusHorizontal(1)) return
                 break
               case 'padDown':
               case 'leftStickDown':
+                if (moveLibraryGridFocus('down')) return
                 if (moveVerticalFocus(1)) return
                 // MUI Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
@@ -553,6 +557,7 @@ export const initGamepad = () => {
                 break
               case 'padUp':
               case 'leftStickUp':
+                if (moveLibraryGridFocus('up')) return
                 if (moveVerticalFocus(-1)) return
                 if (isMuiSelect()) {
                   action = 'shiftTab'

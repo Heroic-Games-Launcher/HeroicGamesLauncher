@@ -77,6 +77,8 @@ export interface Card {
   gameInfo: GameInfo
   forceCard?: boolean
   dataTour?: string
+  dataGameIndex?: number
+  visible?: boolean
 }
 
 const storage: Storage = window.localStorage
@@ -91,26 +93,9 @@ const GameCard = ({
   justPlayed = false,
   gameInfo: gameInfoFromProps,
   dataTour,
-  layout
+  layout,
+  dataGameIndex
 }: Card) => {
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    // render an empty div until the card enters the viewport
-    // check GameList for the other side of this detection
-    const callback = (e: CustomEvent<{ appNames: string[] }>) => {
-      if (e.detail.appNames.includes(gameInfoFromProps.app_name)) {
-        setVisible(true)
-      }
-    }
-
-    window.addEventListener('visible-cards', callback)
-
-    return () => {
-      window.removeEventListener('visible-cards', callback)
-    }
-  }, [])
-
   const [gameInfo, setGameInfo] = useState<GameInfo>(gameInfoFromProps)
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [isLaunching, setIsLaunching] = useState(false)
@@ -672,19 +657,8 @@ const GameCard = ({
   const showUpdateButton =
     hasUpdate && !isUpdating && !isQueued && !notAvailable
 
-  if (!visible) {
-    return (
-      <div
-        className={wrapperClasses}
-        data-app-name={appName}
-        data-invisible={true}
-        data-tour={dataTour}
-      ></div>
-    )
-  }
-
   return (
-    <div className="gameCardWrapper">
+    <div className="gameCardWrapper" data-game-index={dataGameIndex}>
       {showUninstallModal && (
         <UninstallModal
           appName={appName}

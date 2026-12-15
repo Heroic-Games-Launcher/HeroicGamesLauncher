@@ -59,6 +59,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@tanstack/react-virtual": "^3.14.34",
     "adm-zip": "^0.5.17",
     "easydl": "^1.2.0",
     "electron-store": "^8.2.0",
