@@ -56,8 +56,9 @@ export default function LibrarySearchBar() {
       .filter(Boolean)
       .filter((el) => {
         return (
-          !el.install.is_dlc &&
-          normalizeTitle(el.title).includes(normalizedFilterText)
+          !filterText ||
+          (!el.install.is_dlc &&
+            normalizeTitle(el.title).includes(normalizedFilterText))
         )
       })
       .sort((g1, g2) => (g1.title < g2.title ? -1 : 1))

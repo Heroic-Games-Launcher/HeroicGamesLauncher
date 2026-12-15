@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import LibraryContext from 'frontend/screens/Library/LibraryContext'
 import { PlatformsFilters } from 'frontend/types'
@@ -56,6 +56,11 @@ export default function LibraryFilters() {
     showSteamOwnedOnly,
     setShowSteamOwnedOnly
   } = useContext(LibraryContext)
+
+  const hasItchioSoftware = useMemo(
+    () => itchio.library.some((game) => isItchioSoftwareGame(game)),
+    [itchio]
+  )
 
   const toggleStore = (store: StoreKey) => {
     setStoresFilters({ ...storesFilters, [store]: !storesFilters[store] })
@@ -210,10 +215,7 @@ export default function LibraryFilters() {
       checked: showItchioSoftwareOnly,
       set: setShowItchioSoftwareOnly,
       defaultChecked: false,
-      show:
-        !!itchio.username &&
-        (showItchioSoftwareOnly ||
-          itchio.library.some((game) => isItchioSoftwareGame(game)))
+      show: !!itchio.username && (showItchioSoftwareOnly || hasItchioSoftware)
     },
     {
       key: 'steamOwned',
