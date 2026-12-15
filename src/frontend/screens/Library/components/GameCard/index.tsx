@@ -27,7 +27,6 @@ import {
   Play,
   Settings,
   Trash2,
-  Users,
   X
 } from 'lucide-react'
 import {
@@ -46,8 +45,7 @@ import {
   GameActionButton,
   Icon,
   StoreBadge,
-  SvgButton,
-  Tooltip
+  SvgButton
 } from 'frontend/components/UI'
 import ContextMenu, { Item } from '../ContextMenu'
 import { hasProgress } from 'frontend/hooks/hasProgress'
@@ -64,6 +62,7 @@ import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
+import FamilyShareIcon from 'frontend/components/UI/FamilyShareIcon'
 
 interface Card {
   buttonClick: () => void
@@ -633,16 +632,7 @@ const GameCard = ({
             }
           >
             <StoreBadge runner={runner} />
-            {gameInfo.isFamilyShare && (
-              <Tooltip
-                content={t('label.steam-family-share', 'Steam Family Sharing')}
-                asChild
-              >
-                <span className="family-share-icon">
-                  <Users />
-                </span>
-              </Tooltip>
-            )}
+            {gameInfo.isFamilyShare && <FamilyShareIcon />}
             {justPlayed ? (
               <CachedImage
                 src={art_cover || fallBackImage}
