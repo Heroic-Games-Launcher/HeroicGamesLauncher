@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react'
+import React, { forwardRef, useState } from 'react'
 import classNames from 'classnames'
 import { useTranslation } from 'react-i18next'
 
@@ -97,4 +97,4 @@ const ConsoleCard = forwardRef<HTMLButtonElement, Props>(function ConsoleCard(
   )
 })
 
-export default ConsoleCard
+export default React.memo(ConsoleCard)

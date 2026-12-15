@@ -237,12 +237,18 @@
 }
 
 .consoleGrid {
+  position: relative;
+  width: 100%;
+}
+
+.consoleGridRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   display: grid;
-  // fixed-width cells so spacing stays uniform even with lots of games
-  grid-template-columns: repeat(auto-fill, var(--console-card-width));
   justify-content: center;
-  gap: var(--console-card-gap);
-  padding-block: 16px;
+  column-gap: var(--console-card-gap);
 }
 
 .consoleCard {

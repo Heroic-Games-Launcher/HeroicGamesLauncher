@@ -3,8 +3,7 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
-  useState,
-  type RefObject
+  useState
 } from 'react'
 
 import {
@@ -138,37 +137,79 @@ export function useGamepadInfo() {
   return { connected, layout }
 }
 
-export function useColumnCount(
-  cardRefs: RefObject<Array<HTMLElement | null>>,
-  cardsLength: number
+const CONSOLE_CARD_MIN_WIDTH = 160
+const CONSOLE_CARD_MAX_WIDTH = 220
+const CONSOLE_CARD_VW_RATIO = 0.13
+const CONSOLE_GAP_MIN = 14
+const CONSOLE_GAP_MAX = 28
+const CONSOLE_GAP_VW_RATIO = 0.014
+const CONSOLE_CARD_ASPECT_RATIO = 4 / 3
+const CONSOLE_SCROLLER_HORIZONTAL_PADDING = 64
+
+export function computeConsoleGridLayout(
+  scrollerWidth: number,
+  viewportWidth: number
 ) {
-  const [columns, setColumns] = useState(1)
+  const cardWidth = Math.min(
+    CONSOLE_CARD_MAX_WIDTH,
+    Math.max(CONSOLE_CARD_MIN_WIDTH, viewportWidth * CONSOLE_CARD_VW_RATIO)
+  )
+  const gap = Math.min(
+    CONSOLE_GAP_MAX,
+    Math.max(CONSOLE_GAP_MIN, viewportWidth * CONSOLE_GAP_VW_RATIO)
+  )
+  const innerWidth = Math.max(
+    0,
+    scrollerWidth - CONSOLE_SCROLLER_HORIZONTAL_PADDING
+  )
+  const columns =
+    innerWidth > 0
+      ? Math.max(1, Math.floor((innerWidth + gap) / (cardWidth + gap)))
+      : 1
+  const rowHeight = Math.round(cardWidth * CONSOLE_CARD_ASPECT_RATIO)
+  return { columns, rowHeight, gap }
+}
+
+export function useConsoleGridLayout(scrollerElement: HTMLElement | null) {
+  const [layout, setLayout] = useState(() =>
+    computeConsoleGridLayout(
+      typeof window !== 'undefined' ? window.innerWidth : 0,
+      typeof window !== 'undefined' ? window.innerWidth : 0
+    )
+  )
 
   useLayoutEffect(() => {
     const compute = () => {
-      const cards = (cardRefs.current ?? []).filter(
-        (el): el is HTMLElement => !!el
+      const scrollerWidth =
+        scrollerElement?.clientWidth ?? window.innerWidth ?? 0
+      const viewportWidth = window.innerWidth ?? scrollerWidth
+      const next = computeConsoleGridLayout(scrollerWidth, viewportWidth)
+      setLayout((prev) =>
+        prev.columns === next.columns &&
+        prev.rowHeight === next.rowHeight &&
+        prev.gap === next.gap
+          ? prev
+          : next
       )
-
-      if (cards.length < 2) {
-        setColumns(1)
-        return
-      }
-      const firstTop = cards[0].offsetTop
-
-      let count = 1
-      for (let i = 1; i < cards.length; i++) {
-        if (cards[i].offsetTop !== firstTop) break
-        count++
-      }
-      setColumns(Math.max(1, count))
     }
+
     compute()
     window.addEventListener('resize', compute)
-    return () => window.removeEventListener('resize', compute)
-  }, [cardRefs, cardsLength])
 
-  return columns
+    if (!scrollerElement || typeof ResizeObserver === 'undefined') {
+      return () => window.removeEventListener('resize', compute)
+    }
+
+    const observer = new ResizeObserver(compute)
+    observer.observe(scrollerElement)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', compute)
+    }
+  }, [scrollerElement])
+
+  return layout
 }
 
 export function useCancelOnHold({
