@@ -79,6 +79,7 @@ import {
   makeAureliaPlatformInstallHandler,
   AureliaError
 } from './aurelia'
+import { fetchAppLaunchOptions } from './app_launch_options'
 import { applySteamLinuxRuntime } from './linux_runtime'
 import { trackShaderReplay } from './shaders'
 import {
@@ -109,7 +110,6 @@ import type {
   AureliaCloudConflict,
   AureliaCloudSyncResponse,
   AureliaLaunchOption,
-  AureliaLaunchOptionsResponse,
   AureliaLaunchTarget,
   AureliaLaunchTargetsResponse,
   AureliaMoveResult
@@ -624,19 +624,16 @@ export default class SteamGame implements Game {
     launchArguments: LaunchOption | undefined,
     logWriter: LogWriter
   ): Promise<AureliaLaunchOption | undefined> {
-    let response: AureliaLaunchOptionsResponse
+    let appOptions: AureliaLaunchOption[]
     try {
-      response = await runAurelia<AureliaLaunchOptionsResponse>([
-        'launch-options',
-        this.id
-      ])
+      appOptions = await fetchAppLaunchOptions(this.id)
     } catch (error) {
       await logWriter.logWarning(
         `Could not list Windows launch options: ${describeError(error)}`
       )
       return undefined
     }
-    const options = (response.launch_options ?? []).filter(
+    const options = appOptions.filter(
       (option) =>
         option.executable &&
         (!option.oslist ||
@@ -821,11 +818,7 @@ export default class SteamGame implements Game {
 
     let executable: string | undefined
     try {
-      const response = await runAurelia<AureliaLaunchOptionsResponse>([
-        'launch-options',
-        this.id
-      ])
-      const options = (response.launch_options ?? []).filter(
+      const options = (await fetchAppLaunchOptions(this.id)).filter(
         (option) => option.executable
       )
       const entry =
