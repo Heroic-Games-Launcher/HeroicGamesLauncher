@@ -65,6 +65,8 @@ export interface SteamDrmInfo {
   steamworks: boolean
   /** The installed executable was read successfully. */
   scanned: boolean
+  /** Executable unknown so far; scan again. */
+  pending?: boolean
   /** The store notice was checked (Aurelia returns the field). */
   storeChecked: boolean
 }

@@ -844,7 +844,7 @@ export default class SteamGame implements Game {
     }
 
     if (!executable) {
-      return unscanned
+      return { ...unscanned, pending: true }
     }
     return detectSteamDrm(installPath, executable)
   }
@@ -854,7 +854,17 @@ export default class SteamGame implements Game {
     const cacheKey = `${this.id}-${steamLang}`
     const cached = extraInfoStore.get(cacheKey)
     if (cached) {
-      return cached
+      if (!cached.steamDrm?.pending) return cached
+      // Steam sent no launch options before
+      const scan = await this.getSteamDrmInfo()
+      if (scan.pending) return cached
+      const { notice, storeChecked } = cached.steamDrm
+      const rescanned = {
+        ...cached,
+        steamDrm: { ...scan, notice, storeChecked }
+      }
+      extraInfoStore.set(cacheKey, rescanned)
+      return rescanned
     }
 
     const localDrm = await this.getSteamDrmInfo()
