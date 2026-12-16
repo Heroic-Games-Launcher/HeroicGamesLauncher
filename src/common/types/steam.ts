@@ -32,8 +32,7 @@ export interface SteamPendingDlcChange {
 export interface SteamLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
-  // Only set for Windows builds
-  steamMode: 'wine' | 'host' | 'none' | null
+  steamMode: 'wine' | 'host' | 'none'
   available: boolean
   // What must be installed or signed in first
   missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
@@ -190,6 +189,16 @@ export interface SteamLinuxRuntimeGame {
   choice?: SteamLinuxRuntimeChoice
   // Runtime a native launch uses
   effective?: string
+}
+
+/** Where Aurelia downloads game updates. */
+export type SteamUpdateStaging = 'auto' | 'stage' | 'in-place'
+
+/** Vulkan shader replay before a launch. */
+export interface SteamShaderReplay {
+  appId: string
+  active: boolean
+  percent?: number
 }
 
 /** Aurelia's global Steam Linux Runtime switches. */

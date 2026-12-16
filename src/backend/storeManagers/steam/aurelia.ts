@@ -29,11 +29,13 @@ import type {
   AureliaInfoResponse,
   AureliaLibrariesResponse,
   AureliaProgressEvent,
-  AureliaSteamRuntimeStatus
+  AureliaSteamRuntimeStatus,
+  AureliaUpdateStagingResponse
 } from './aurelia_types'
 import { windowsDaemonInfoPath } from './daemon_paths'
 import type {
   SteamInstallLibrary,
+  SteamUpdateStaging,
   SteamWindowsRuntimeStatus
 } from 'common/types/steam'
 
@@ -859,6 +861,33 @@ export async function setSteamPlatformSwitchInstall(
   }>(['config', 'platform-switch-install', mode])
   logInfo(['Steam platform switch install set to', mode], LogPrefix.Steam)
   return result.platform_switch_install
+}
+
+/** Where game updates download. */
+export async function getSteamUpdateStaging(): Promise<SteamUpdateStaging> {
+  const result = await runAureliaIfSession<AureliaUpdateStagingResponse>([
+    'config',
+    'update-staging'
+  ])
+  return toUpdateStaging(result)
+}
+
+export async function setSteamUpdateStaging(
+  mode: SteamUpdateStaging
+): Promise<SteamUpdateStaging> {
+  const result = await runAureliaIfSession<AureliaUpdateStagingResponse>([
+    'config',
+    'update-staging',
+    mode
+  ])
+  logInfo(['Steam update staging set to', mode], LogPrefix.Steam)
+  return toUpdateStaging(result)
+}
+
+function toUpdateStaging({
+  update_staging
+}: AureliaUpdateStagingResponse): SteamUpdateStaging {
+  return update_staging === 'in_place' ? 'in-place' : update_staging
 }
 
 /** The in-Wine Windows Steam runtime status. */

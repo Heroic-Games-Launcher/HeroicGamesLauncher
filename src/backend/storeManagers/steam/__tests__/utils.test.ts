@@ -2,11 +2,12 @@ import { AureliaError } from '../aurelia'
 import {
   isDuplicateInstallError,
   isSteamRunningError,
+  notifySteamBlocked,
   pickLaunchTarget,
   reportSteamRunning,
   withoutPlatformFlag
 } from '../utils'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { notify, showDialogBoxModalAuto } from 'backend/dialog/dialog'
 
 jest.mock('backend/config')
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
@@ -22,6 +23,7 @@ jest.mock('backend/logger', () => ({
 jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/heroic' }))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('backend/dialog/dialog', () => ({
+  notify: jest.fn(),
   showDialogBoxModalAuto: jest.fn()
 }))
 
@@ -73,6 +75,22 @@ describe('reportSteamRunning', () => {
   it('stays quiet for other failures', () => {
     reportSteamRunning(new Error('network down'))
     expect(showDialogBoxModalAuto).not.toHaveBeenCalled()
+  })
+})
+
+describe('notifySteamBlocked', () => {
+  beforeEach(() => jest.mocked(notify).mockClear())
+
+  it.each(['steam_downloading', 'steam_running'])('notifies for %s', (kind) => {
+    notifySteamBlocked('Portal', { error: 'refused', kind })
+    expect(notify).toHaveBeenCalledWith(
+      expect.objectContaining({ title: 'Portal' })
+    )
+  })
+
+  it('stays quiet for other failures', () => {
+    notifySteamBlocked('Portal', { error: 'disk full', kind: 'disk_full' })
+    expect(notify).not.toHaveBeenCalled()
   })
 })
 

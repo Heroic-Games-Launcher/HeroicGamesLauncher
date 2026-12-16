@@ -228,6 +228,19 @@ export interface AureliaLinuxRuntimeEvent {
   error?: string
 }
 
+/** `shaders` line from `aurelia play --json`. */
+export interface AureliaShaderEvent {
+  event: 'shaders'
+  state: 'started' | 'processing' | 'finished' | 'skipped'
+  percent?: number
+}
+
+/** Result of `aurelia config update-staging --json`. */
+export interface AureliaUpdateStagingResponse {
+  // Output uses `_`, arguments `-`
+  update_staging: 'auto' | 'stage' | 'in_place'
+}
+
 /** Result of `aurelia capabilities <command> --json`. */
 export interface AureliaCapabilitiesResponse {
   flags?: Array<{ long: string }>
@@ -239,7 +252,7 @@ export interface AureliaCapabilitiesResponse {
 export interface AureliaLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
-  steam_mode: 'wine' | 'host' | 'none' | null
+  steam_mode: 'wine' | 'host' | 'none'
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean
