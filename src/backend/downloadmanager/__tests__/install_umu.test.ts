@@ -131,4 +131,17 @@ describe('installQueueElement UMU runtime download', () => {
       status: 'done'
     })
   })
+
+  it('skips the UMU download and resolves the install when offline after install', async () => {
+    // Online when the install starts, offline by the time it finishes.
+    installMock.mockImplementation(() => {
+      isOnlineMock.mockReturnValue(false)
+      return Promise.resolve({ status: 'done' })
+    })
+
+    await expect(installQueueElement(params)).resolves.toEqual({
+      status: 'done'
+    })
+    expect(downloadMock).not.toHaveBeenCalled()
+  })
 })

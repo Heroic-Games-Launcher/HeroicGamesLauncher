@@ -1,7 +1,8 @@
 import { existsSync } from 'graceful-fs'
 import { GameSettings } from 'common/types'
 import { isLinux } from 'backend/constants/environment'
-import { logWarning, LogPrefix } from 'backend/logger'
+import { logInfo, logWarning, LogPrefix } from 'backend/logger'
+import { isOnline } from 'backend/online_monitor'
 import { getUmuPath, isUmuSupported } from 'backend/utils/compatibility_layers'
 import { download } from './runtimes'
 
@@ -29,6 +30,11 @@ export async function ensureUmuRuntime(
 
   const umuPath = await getUmuPath()
   if (existsSync(umuPath)) return true
+
+  if (!isOnline()) {
+    logInfo('Skipping UMU runtime download while offline.', LogPrefix.Runtime)
+    return false
+  }
 
   const downloaded = await download('umu')
   if (!downloaded) {
