@@ -1,17 +1,36 @@
-import { logInfo, LogPrefix, logWarning } from '../logger/logger'
-import { readFileSync, writeFileSync } from 'graceful-fs'
+import { writeFile, readFile } from 'fs/promises'
+import { logDebug, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { AntiCheatInfo } from 'common/types'
 import { runOnceWhenOnline } from '../online_monitor'
 import { axiosClient } from 'backend/utils'
 import { join } from 'node:path'
 import { appFolder } from 'backend/constants/paths'
 import { isMac, isWindows } from 'backend/constants/environment'
+import { createMD5 } from 'backend/utils/releases'
+import { existsSync } from 'graceful-fs'
 
 const anticheatDataPath = join(appFolder, 'areweanticheatyet.json')
 
-async function downloadAntiCheatData() {
+async function downloadAntiCheatData(latestFileHash?: string) {
   if (process.env.CI === 'e2e') return
   if (isWindows) return
+
+  if (existsSync(anticheatDataPath)) {
+    const localFileHash = await createMD5(anticheatDataPath)
+
+    if (latestFileHash && localFileHash === latestFileHash) {
+      logDebug(
+        'AreWeAnticheatYet data did not change. Skipping.',
+        LogPrefix.Backend
+      )
+      return
+    }
+
+    logDebug(
+      'AreWeAnticheatYet data changed. Downloading latest file.',
+      LogPrefix.Backend
+    )
+  }
 
   runOnceWhenOnline(async () => {
     const url = isMac
@@ -19,8 +38,12 @@ async function downloadAntiCheatData() {
       : 'https://raw.githubusercontent.com/Starz0r/AreWeAntiCheatYet/HEAD/games.json'
 
     try {
-      const { data } = await axiosClient.get(url)
-      writeFileSync(anticheatDataPath, JSON.stringify(data, null, 2))
+      const { data } = await axiosClient.get<string>(url, {
+        responseType: 'text',
+        transformResponse: [(d) => d] // disable JSON parsing
+      })
+
+      await writeFile(anticheatDataPath, data)
       logInfo(`AreWeAntiCheatYet data downloaded`, LogPrefix.Backend)
     } catch (error) {
       logWarning(
@@ -31,22 +54,30 @@ async function downloadAntiCheatData() {
   })
 }
 
-function gameAnticheatInfo(
+async function gameAnticheatInfo(
   appNamespace: string | undefined
-): AntiCheatInfo | null {
+): Promise<AntiCheatInfo | null> {
   if (appNamespace === undefined) return null
   if (isWindows) return null
 
-  const data = readFileSync(anticheatDataPath)
-  const jsonData = JSON.parse(data.toString())
-  return jsonData.find((info: AntiCheatInfo) => {
-    const namespace = info.storeIds.epic?.namespace
-    if (namespace) {
-      return namespace.toLowerCase().includes(appNamespace)
-    } else {
-      return false
-    }
-  })
+  try {
+    const data = await readFile(anticheatDataPath, 'utf-8')
+    const jsonData = JSON.parse(data)
+    return jsonData.find((info: AntiCheatInfo) => {
+      const namespace = info.storeIds.epic?.namespace
+      if (namespace) {
+        return namespace.toLowerCase().includes(appNamespace)
+      } else {
+        return false
+      }
+    })
+  } catch (err) {
+    logWarning(
+      ['Failed to read AreWeAntiCheatYet file:', err],
+      LogPrefix.Backend
+    )
+    return null
+  }
 }
 
 export { downloadAntiCheatData, gameAnticheatInfo }

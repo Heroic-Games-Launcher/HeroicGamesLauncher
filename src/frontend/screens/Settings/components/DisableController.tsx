@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import useSetting from 'frontend/hooks/useSetting'
 import { toggleControllerIsDisabled } from 'frontend/helpers/gamepad'
@@ -17,6 +17,10 @@ const DisableController = () => {
 
   return (
     <ToggleSwitch
+      description={t(
+        'setting.disableController.description',
+        'Stop Heroic from responding to gamepad input'
+      )}
       htmlId="disableController"
       value={disableController}
       handleChange={() => setDisableController(!disableController)}

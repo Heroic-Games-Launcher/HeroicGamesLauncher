@@ -1,6 +1,6 @@
 import { InstallPlatform } from 'common/types'
 import { SelectField } from 'frontend/components/UI'
-import React, { useMemo } from 'react'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
 
@@ -9,19 +9,25 @@ interface GameLanguageSelectorProps {
   installLanguage: string
   installPlatform: InstallPlatform
   setInstallLanguage: (value: string) => void
+  // Display locale per value
+  languageLocales?: Record<string, string>
 }
 
 export default function GameLanguageSelector({
   installLanguages,
   installLanguage,
   setInstallLanguage,
-  installPlatform
+  installPlatform,
+  languageLocales
 }: GameLanguageSelectorProps) {
   const { t, i18n } = useTranslation('gamepage')
   const getLanguageName = useMemo(() => {
     return (language: string) => {
       try {
-        const locale = language.replace('_', '-')
+        const locale = (languageLocales?.[language] ?? language).replace(
+          '_',
+          '-'
+        )
         const displayNames = new Intl.DisplayNames(
           [locale, ...i18n.languages, 'en'],
           {
@@ -30,11 +36,11 @@ export default function GameLanguageSelector({
           }
         )
         return displayNames.of(locale)
-      } catch (e) {
+      } catch {
         return language
       }
     }
-  }, [i18n.languages, installPlatform])
+  }, [i18n.languages, installPlatform, languageLocales])
 
   return (
     <SelectField

@@ -6,13 +6,18 @@ import type {
   AntiCheatInfo,
   AppSettings,
   ButtonOptions,
+  CloudSyncResult,
   ConnectivityStatus,
+  ControllerBattery,
+  DetectSavePathsResult,
+  SaveBackupEntry,
   DialogType,
   DiskSpaceData,
   DMQueueElement,
   DownloadManagerState,
   ExecResult,
   ExtraInfo,
+  GameAchievement,
   GameInfo,
   GamepadActionArgs,
   GameSettings,
@@ -21,10 +26,11 @@ import type {
   InstallInfo,
   InstallParams,
   InstallPlatform,
-  KnowFixesInfo,
+  KnownFixesInfo,
   LaunchOption,
   LaunchParams,
   MoveGameArgs,
+  MoveGameOutcome,
   RecentGame,
   Release,
   Runner,
@@ -44,13 +50,58 @@ import type {
   WineManagerStatus,
   WineVersionInfo
 } from '../types'
+import type {
+  MissingSideloadGame,
+  ScannedSideloadGame
+} from '../sideload_presets'
+import type {
+  CatalogLocaleSettings,
+  CatalogProduct,
+  GogDealsRegion
+} from './discounts'
 import type { GOGCloudSavesLocation, UserData } from './gog'
 import type { NileLoginData, NileRegisterData, NileUserData } from './nile'
+import type {
+  ItchioLoginData,
+  ItchioOAuthCodeData,
+  ItchioOAuthLoginData,
+  ItchioRegisterData,
+  ItchioUserData
+} from './itchio'
 import type { GameOverride, SelectiveDownload } from './legendary'
 import type { LibraryInfo } from 'backend/libraries/types'
+import type { GetLogFileArgs } from 'backend/logger/paths'
+import type {
+  HeroicApplyOptions,
+  HeroicApplyResult,
+  HeroicBackupDiscoveryResult,
+  HeroicBackupValidationReport,
+  HeroicExportOptions,
+  HeroicExportResult,
+  HeroicRollbackSnapshot
+} from './importExport'
+import type {
+  SteamAccount,
+  SteamCloudFile,
+  SteamCloudSyncDirection,
+  SteamCloudSyncStatus,
+  SteamDataFetchFailure,
+  SteamDLCInfo,
+  SteamInstallLibrary,
+  SteamLaunchTargets,
+  SteamLinuxRuntimeChoice,
+  SteamLinuxRuntimeGame,
+  SteamLinuxRuntimeSettings,
+  SteamLoginData,
+  SteamWindowsRuntimeStatus
+} from './steam'
+import { ParsedProtonShorctut } from './proton_shorctuts'
+import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
+import { HumbleBundleUserInfo } from './humble_bundle'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
+  cancelSavePathsDetection: (appName: string, runner: Runner) => void
   setZoomFactor: (zoomFactor: string) => void
   changeLanguage: (language: string) => void
   notify: (args: { title: string; body: string }) => void
@@ -64,10 +115,12 @@ interface SyncIPCFunctions {
   openReleases: () => void
   openWeblate: () => void
   showAboutWindow: () => void
+  focusMainWindow: () => void
   openLoginPage: () => void
   openDiscordLink: () => void
   openPatreonPage: () => void
   openKofiPage: () => void
+  openGithubSponsorsPage: () => void
   openWinePrefixFAQ: () => void
   openWebviewPage: (url: string) => void
   openWikiLink: () => void
@@ -76,6 +129,7 @@ interface SyncIPCFunctions {
   showConfigFileInFolder: (appName: string) => void
   removeFolder: ([path, folderName]: [string, string]) => void
   clearCache: (showDialog?: boolean, fromVersionChange?: boolean) => void
+  clearAchievementCache: (appName: string) => void
   resetHeroic: () => void
   createNewWindow: (url: string) => void
   logoutGOG: () => void
@@ -85,10 +139,15 @@ interface SyncIPCFunctions {
   clipboardWriteText: (text: string) => void
   processShortcut: (combination: string) => void
   addNewApp: (args: GameInfo) => void
-  showLogFileInFolder: (appNameOrRunner: string) => void
+  showLogFileInFolder: (args: GetLogFileArgs) => void
   addShortcut: (appName: string, runner: Runner, fromMenu: boolean) => void
   removeShortcut: (appName: string, runner: Runner) => void
   removeFromDMQueue: (appName: string) => void
+  reorderDMQueueItem: (
+    appName: string,
+    targetAppName: string,
+    place: 'before' | 'after'
+  ) => void
   clearDMFinished: () => void
   abort: (id: string) => void
   'connectivity-changed': (newStatus: ConnectivityStatus) => void
@@ -102,11 +161,14 @@ interface SyncIPCFunctions {
   resumeCurrentDownload: () => void
   pauseCurrentDownload: () => void
   cancelDownload: (removeDownloaded: boolean) => void
+  cancelQueuedDownload: (appName: string, removeDownloaded: boolean) => void
   copySystemInfoToClipboard: () => void
   minimizeWindow: () => void
+  showWindow: () => void
   maximizeWindow: () => void
   unmaximizeWindow: () => void
   closeWindow: () => void
+  setFullscreen: (enabled: boolean) => void
   setTitleBarOverlay: (options: TitleBarOverlay) => void
   winetricksInstall: (
     runner: Runner,
@@ -118,6 +180,18 @@ interface SyncIPCFunctions {
     runner: Runner,
     status: boolean
   ) => void
+  logoutZoom: () => void
+  logoutSteam: () => void
+  cancelSteamQrLogin: () => void
+  cancelSteamLogin: () => void
+  submitSteamGuardCode: (code: string) => void
+  logoutSteamAccount: (steamId: string) => void
+  setGameMetadataOverride: (args: {
+    appName: string
+    title?: string
+    art_cover?: string
+    art_square?: string
+  }) => void
 }
 
 /*
@@ -133,11 +207,15 @@ interface TestSyncIPCFunctions {
   resetGogdlCommandStub: () => void
   setNileCommandStub: (stubs: RunnerCommandStub[]) => void
   resetNileCommandStub: () => void
+  setDMQueueStub: (elements: DMQueueElement[]) => void
+  resetDMQueueStub: () => void
 }
 
 // ts-prune-ignore-next
 interface AsyncIPCFunctions {
   kill: (appName: string, runner: Runner) => Promise<void>
+  clearImagesCache: () => Promise<void>
+  removeImageFromCache: (url: string) => Promise<void>
   checkDiskSpace: (folder: string) => Promise<DiskSpaceData>
   callTool: (args: Tools) => Promise<void>
   runWineCommand: (
@@ -150,10 +228,12 @@ interface AsyncIPCFunctions {
   updateAll: () => Promise<({ status: 'done' | 'error' | 'abort' } | null)[]>
   getMaxCpus: () => number
   getHeroicVersion: () => string
+  getControllerBatteries: () => Promise<ControllerBattery[]>
   getLegendaryVersion: () => Promise<string>
   getGogdlVersion: () => Promise<string>
   getCometVersion: () => Promise<string>
   getNileVersion: () => Promise<string>
+  getAureliaVersion: () => Promise<string>
   isFullscreen: () => boolean
   isFrameless: () => boolean
   isMaximized: () => boolean
@@ -162,7 +242,16 @@ interface AsyncIPCFunctions {
   getLatestReleases: () => Promise<Release[]>
   getCurrentChangelog: () => Promise<Release | null>
   getGameInfo: (appName: string, runner: Runner) => Promise<GameInfo | null>
-  getExtraInfo: (appName: string, runner: Runner) => Promise<ExtraInfo | null>
+  getAchievements: (
+    appName: string,
+    runner: Runner,
+    lang?: string
+  ) => Promise<GameAchievement[]>
+  getExtraInfo: (
+    appName: string,
+    runner: Runner,
+    lang?: string
+  ) => Promise<ExtraInfo | null>
   getGameSettings: (
     appName: string,
     runner: Runner
@@ -175,8 +264,79 @@ interface AsyncIPCFunctions {
     branch?: string,
     build?: string
   ) => Promise<InstallInfo | null>
+  getInstallInfoResult: (
+    appName: string,
+    runner: Runner,
+    installPlatform: InstallPlatform,
+    build?: string,
+    branch?: string
+  ) => Promise<{ info: InstallInfo | null; error?: string }>
   getUserInfo: () => Promise<UserInfo | undefined>
   getAmazonUserInfo: () => Promise<NileUserData | undefined>
+  getItchioUserInfo: () => Promise<ItchioUserData | undefined>
+  getZoomUserInfo: () => Promise<{ username: string } | undefined>
+  getSteamUserInfo: () => Promise<{ username: string } | undefined>
+  isSteamSupported: () => Promise<boolean>
+  getSteamDlcInfo: (
+    appName: string,
+    noCache?: boolean
+  ) => Promise<SteamDLCInfo[]>
+  getSteamCloudSyncStatus: (appName: string) => Promise<SteamCloudSyncStatus>
+  runSteamCloudSync: (
+    appName: string,
+    direction: SteamCloudSyncDirection
+  ) => Promise<SteamCloudSyncStatus>
+  resolveSteamCloudSync: (
+    appName: string,
+    resolve: 'cloud' | 'local'
+  ) => Promise<SteamCloudSyncStatus>
+  listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
+  getSteamInstallLibraries: (
+    platform?: InstallPlatform
+  ) => Promise<SteamInstallLibrary[]>
+  getSteamDownloadLimit: () => Promise<number>
+  getAureliaIdleTimeout: () => Promise<number | undefined>
+  setAureliaIdleTimeout: (minutes: number) => Promise<number>
+  getAureliaExitWithHeroic: () => Promise<boolean | undefined>
+  setAureliaExitWithHeroic: (enabled: boolean) => Promise<boolean>
+  setSteamDownloadLimit: (kbit: number) => Promise<number>
+  getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
+  setSteamPlatformSwitchInstall: (
+    mode: 'play' | 'switch'
+  ) => Promise<'play' | 'switch'>
+  focusGameWindow: () => Promise<void>
+  setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
+  getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
+  setSteamLinuxRuntimeSetting: (
+    key: 'enabled' | 'autoInstall',
+    value: boolean
+  ) => Promise<SteamLinuxRuntimeSettings>
+  getSteamLinuxRuntime: (appName: string) => Promise<SteamLinuxRuntimeGame>
+  setSteamLinuxRuntime: (
+    appName: string,
+    choice: SteamLinuxRuntimeChoice
+  ) => Promise<SteamLinuxRuntimeGame>
+  getSteamLaunchTargets: (appName: string) => Promise<SteamLaunchTargets>
+  setSteamLaunchTarget: (appName: string, targetId: string) => void
+  applySteamLaunchTarget: (appName: string) => void
+  getSteamRuntimeStatus: () => Promise<SteamWindowsRuntimeStatus>
+  installSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  loginSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  setSteamWineRunner: (bin: string) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  stopSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
   isLoggedIn: () => boolean
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
@@ -186,12 +346,38 @@ interface AsyncIPCFunctions {
     status: 'done' | 'error'
     data?: UserData
   }>
+  authHumbleBundle: () => Promise<{
+    status: 'done' | 'error'
+    data?: HumbleBundleUserInfo
+  }>
   authAmazon: (data: NileRegisterData) => Promise<{
     status: 'done' | 'failed'
     user: NileUserData | undefined
   }>
+  authItchio: (data: ItchioRegisterData) => Promise<{
+    status: 'done' | 'failed'
+    user: ItchioUserData | undefined
+  }>
+  itchioAddGameToCatalog: (appName: string) => Promise<{
+    status: 'done' | 'failed'
+    error?: string
+  }>
+  getItchioOAuthUrl: () => Promise<ItchioOAuthLoginData>
+  authItchioOAuth: (data: ItchioOAuthCodeData) => Promise<{
+    status: 'done' | 'failed'
+    user: ItchioUserData | undefined
+  }>
+  authZoom: (url: string) => Promise<{ status: 'done' | 'error' }>
+  loginSteam: (credentials: SteamLoginData) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  loginSteamQr: () => Promise<{ status: 'done' | 'error'; error?: string }>
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
+  logoutItchio: () => Promise<void>
+  logoutHumble: () => Promise<void>
+
   getAlternativeWine: () => Promise<WineInstallation[]>
   readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>
   requestAppSettings: () => AppSettings
@@ -208,7 +394,7 @@ interface AsyncIPCFunctions {
     shoudlRemoveSetting: boolean
   ) => Promise<void>
   repair: (appName: string, runner: Runner) => Promise<void>
-  moveInstall: (args: MoveGameArgs) => Promise<void>
+  moveInstall: (args: MoveGameArgs) => Promise<MoveGameOutcome>
   importGame: (args: ImportGameArgs) => StatusPromise
   updateGame: (args: UpdateParams) => Promise<void>
   changeInstallPath: (args: MoveGameArgs) => Promise<void>
@@ -217,26 +403,60 @@ interface AsyncIPCFunctions {
     gogSaves: GOGCloudSavesLocation[],
     appname: string,
     arg: string
-  ) => Promise<string>
-  syncSaves: (args: SaveSyncArgs) => Promise<string>
+  ) => Promise<CloudSyncResult>
+  syncSaves: (args: SaveSyncArgs) => Promise<CloudSyncResult>
+  getSaveBackups: (
+    appName: string,
+    runner: Runner
+  ) => Promise<SaveBackupEntry[]>
+  getSaveBackupPath: (appName: string) => Promise<string>
+  detectSavePaths: (
+    appName: string,
+    runner: Runner
+  ) => Promise<DetectSavePathsResult>
+  restoreSaveBackup: (
+    appName: string,
+    runner: Runner,
+    backupId: string
+  ) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+    alreadyCurrent?: boolean
+  }>
   gamepadAction: (args: GamepadActionArgs) => Promise<void>
-  getFonts: (reload: boolean) => Promise<string[]>
   runWineCommandForGame: (args: RunWineCommandArgs) => Promise<ExecResult>
   getShellPath: (path: string) => Promise<string>
-  clipboardReadText: () => string
+  getWebviewPreloadPath: () => string
+  clipboardReadText: () => Promise<string>
   getCustomThemes: () => Promise<string[]>
   getThemeCSS: (theme: string) => Promise<string>
   isNative: (args: { appName: string; runner: Runner }) => boolean
-  getLogContent: (appNameOrRunner: string) => string
+  getLogContent: (args: GetLogFileArgs) => Promise<string>
   installWineVersion: (release: WineVersionInfo) => Promise<void>
   refreshWineVersionInfo: (fetch?: boolean) => Promise<void>
   removeWineVersion: (release: WineVersionInfo) => Promise<void>
+  'wine.isValidVersion': (release: WineInstallation) => Promise<boolean>
   shortcutsExists: (appName: string, runner: Runner) => boolean
   addToSteam: (appName: string, runner: Runner) => Promise<boolean>
-  removeFromSteam: (appName: string, runner: Runner) => Promise<void>
+  removeFromSteam: (appName: string, runner: Runner) => Promise<boolean>
   isAddedToSteam: (appName: string, runner: Runner) => Promise<boolean>
-  getAnticheatInfo: (appNamespace: string) => AntiCheatInfo | null
-  getKnownFixes: (appName: string, runner: Runner) => KnowFixesInfo | null
+  getAnticheatInfo: (appNamespace: string) => Promise<AntiCheatInfo | null>
+  getKnownFixes: (appName: string, runner: Runner) => KnownFixesInfo | null
+  getGameMetadataOverride: (appName: string) => Promise<{
+    title?: string
+    art_cover?: string
+    art_square?: string
+  } | null>
+  getAllGameOverrides: () => Promise<
+    Record<
+      string,
+      {
+        title?: string
+        art_cover?: string
+        art_square?: string
+      }
+    >
+  >
   getEosOverlayStatus: () => {
     isInstalled: boolean
     version?: string
@@ -290,7 +510,13 @@ interface AsyncIPCFunctions {
     appName: string
   ) => Promise<number | undefined>
   getAmazonLoginData: () => Promise<NileLoginData>
+  getItchioLoginData: () => Promise<ItchioLoginData>
   hasExecutable: (executable: string) => Promise<boolean>
+  getPrimaryDisplay: () => Promise<{
+    width: number
+    height: number
+    scaleFactor: number
+  }>
 
   setPrivateBranchPassword: (appName: string, password: string) => void
   getPrivateBranchPassword: (appName: string) => string
@@ -303,18 +529,89 @@ interface AsyncIPCFunctions {
 
   uploadLogFile: (
     name: string,
-    appNameOrRunner: string
+    args: GetLogFileArgs
   ) => Promise<false | [string, UploadedLogData]>
   deleteUploadedLogFile: (url: string) => Promise<boolean>
   getUploadedLogFiles: () => Promise<Record<string, UploadedLogData>>
   getCustomCSS: () => Promise<string>
-  installSteamWindows: (path: string) => Promise<void>
   isIntelMac: () => boolean
   libraries__getAll: () => Promise<Record<string, LibraryInfo | false>>
   libraries__add: (path: string) => Promise<boolean>
   libraries__rename: (path: string, newName: string) => Promise<boolean>
   libraries__delete: (path: string) => Promise<boolean>
   libraries__readInfoForPath: (path: string) => Promise<LibraryInfo | false>
+  isLinuxArm: () => boolean
+  getSteamUsers: () => Promise<SteamAccount[]>
+  getGogDealsRegion: () => Promise<GogDealsRegion | null>
+  getGogDiscounts: (
+    locale: CatalogLocaleSettings,
+    hideOwned?: boolean
+  ) => Promise<CatalogProduct[]>
+  getGogWishlist: () => Promise<string[]>
+  getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
+  getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
+  sanitizeHtml: (input: string, options?: SanitizeHtmlOptions) => string
+  'steamgriddb.hasApiKey': () => Promise<boolean>
+  'steamgriddb.setApiKey': (key: string) => Promise<void>
+  'steamgriddb.searchGame': (
+    query: string
+  ) => Promise<Array<{ id: number; name: string }>>
+  'steamgriddb.getGrids': (args: {
+    gameId: number
+    styles?: string[]
+    dimensions?: string[]
+  }) => Promise<Array<{ id: number; url: string; thumb: string }>>
+  'steamgriddb.getHeroes': (args: {
+    gameId: number
+    styles?: string[]
+    dimensions?: string[]
+  }) => Promise<Array<{ id: number; url: string; thumb: string }>>
+  getProtonShortcuts: (prefix: string) => Promise<Array<ParsedProtonShorctut>>
+  getHomeDir: () => Promise<string>
+  listHeroicBackups: () => Promise<HeroicBackupDiscoveryResult>
+  getWineImportProgress: () => Promise<{
+    completed: number
+    total: number
+    pending: string[]
+  }>
+  exportHeroicBackup: (
+    options: HeroicExportOptions
+  ) => Promise<HeroicExportResult>
+  validateHeroicBackup: (
+    sourcePath: string
+  ) => Promise<HeroicBackupValidationReport>
+  applyHeroicBackup: (options: HeroicApplyOptions) => Promise<HeroicApplyResult>
+  getRollbackSnapshot: () => Promise<HeroicRollbackSnapshot | null>
+  rollbackHeroicBackup: () => Promise<HeroicApplyResult>
+  restartHeroic: () => Promise<void>
+  getSideloadPresetArtwork: (presetId: string) => Promise<{
+    square: string
+    hero: string
+  }>
+  downloadSideloadPresetInstaller: (
+    presetId: string
+  ) => Promise<{ installerPath: string }>
+  runSideloadPresetInstaller: (
+    presetId: string,
+    silent?: boolean
+  ) => Promise<{ status: 'done' | 'error'; error?: string }>
+  detectSideloadPresetExecutable: (presetId: string) => Promise<string | null>
+  getSideloadPresetStatuses: () => Promise<
+    Record<
+      string,
+      { installed: boolean; prefixExists: boolean; prefix?: string }
+    >
+  >
+  scanSideloadPresetGames: (presetId: string) => Promise<{
+    games: ScannedSideloadGame[]
+    missing: MissingSideloadGame[]
+    prefix?: string
+    error?: string
+  }>
+  addScannedSideloadGames: (
+    presetId: string,
+    gameIds: string[]
+  ) => Promise<{ added: string[]; error?: string }>
 }
 
 interface FrontendMessages {
@@ -348,12 +645,34 @@ interface FrontendMessages {
     installingComponent: string
   }) => void
   progressOfWineManager: (version: string, progress: WineManagerStatus) => void
+  wineImportProgress: (state: {
+    completed: number
+    total: number
+    pending: string[]
+  }) => void
   'installing-winetricks-component': (component: string) => void
   logFileUploaded: (url: string, data: UploadedLogData) => void
   logFileUploadDeleted: (url: string) => void
   progressUpdate: (progress: GameStatus) => void
   pushLibrary: (library: [path: string, info: LibraryInfo | false]) => void
   removeLibrary: (path: string) => void
+  steamQrChallenge: (url: string) => void
+  steamQrScanned: () => void
+  steamGuardRequired: (type: string) => void
+  steamLoginStatus: (status: { state: string; message?: string }) => void
+  steamCloudSyncStatusChanged: (status: SteamCloudSyncStatus) => void
+  steamDataFetchFailed: (failure: SteamDataFetchFailure) => void
+  metadataChanged: (
+    overrides: Record<
+      string,
+      { title?: string; art_cover?: string; art_square?: string }
+    >
+  ) => void
+  itchioOAuthCallback: (url: string) => void
+  presetDownloadProgress: (progress: {
+    presetId: string
+    progress: number
+  }) => void
 
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void

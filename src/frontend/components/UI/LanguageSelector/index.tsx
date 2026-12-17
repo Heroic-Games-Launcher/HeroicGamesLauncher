@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { configStore } from 'frontend/helpers/electronStores'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -7,6 +7,7 @@ import { MenuItem } from '@mui/material'
 
 const storage: Storage = window.localStorage
 
+// ts-prune-ignore-next
 export enum FlagPosition {
   NONE = 'none',
   PREPEND = 'prepend',
@@ -35,6 +36,7 @@ const languageLabels: { [key: string]: string } = {
   fa: 'فارسی',
   fi: 'Suomen kieli',
   fr: 'Français',
+  ga: 'Gaeilge',
   gl: 'Galego',
   he: 'עברית',
   hu: 'Magyar',
@@ -80,6 +82,7 @@ const languageFlags: { [key: string]: string } = {
   fa: '🇮🇷',
   fi: '🇫🇮',
   fr: '🇫🇷',
+  ga: '🇮🇪',
   gl: '🇪🇸',
   he: '🇮🇱',
   hu: '🇭🇺',
@@ -160,7 +163,7 @@ export default function LanguageSelector({
         htmlId="languageSelector"
         onChange={(event) => handleChangeLanguage(event.target.value)}
         value={currentLanguage}
-        label={t('setting.language', 'Choose App Language')}
+        label={t('setting.language', 'Choose app language')}
         extraClass="languageSelector"
         afterSelect={afterSelect}
       >

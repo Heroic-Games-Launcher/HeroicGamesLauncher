@@ -4,16 +4,15 @@ import { GameInfo, InstallProgress } from 'common/types'
 import { getProgress } from 'frontend/helpers'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { LinearProgress } from '@mui/material'
+import classNames from 'classnames'
+import { ProgressBar } from 'frontend/components/UI'
 
 interface Props {
   gameInfo: GameInfo
-  handleUpdate: () => void
-  hasUpdate: boolean
   progress: InstallProgress
 }
 
-const GameStatus = ({ gameInfo, progress, handleUpdate, hasUpdate }: Props) => {
+const GameStatus = ({ gameInfo, progress }: Props) => {
   const { t } = useTranslation('gamepage')
   const { runner, is, statusContext } = useContext(GameContext)
 
@@ -22,7 +21,7 @@ const GameStatus = ({ gameInfo, progress, handleUpdate, hasUpdate }: Props) => {
     notAvailable?: boolean,
     statusContext?: string
   ): React.ReactNode {
-    const { eta, bytes, percent, file } = progress
+    const { eta, bytes, percent } = progress
 
     if (runner === 'gog' && is.notInstallable) {
       return t(
@@ -57,15 +56,18 @@ const GameStatus = ({ gameInfo, progress, handleUpdate, hasUpdate }: Props) => {
     }
 
     if (is.moving) {
-      if (file && percent !== undefined) {
-        return t(
-          'status.moving-files',
-          `Moving file '{{file}}': {{percent}}%`,
-          { file, percent: percent.toFixed(0) }
-        )
+      // Same shape as an install: amount done and time left, next to the bar.
+      if (percent !== undefined && bytes) {
+        return `${t('status.moving-short', 'Moving')} ${bytes}${
+          eta ? ` \u00b7 ETA ${eta}` : ''
+        }`
       }
 
-      return `${t('status.moving', 'Moving Installation, please wait')} ...`
+      // Steam: sizing the install and closing Steam come before the copy.
+      // Other stores report no progress, so they keep the long-running text.
+      return runner === 'steam'
+        ? `${t('status.moving-preparing', 'Preparing')} ...`
+        : `${t('status.moving', 'Moving Installation, please wait')} ...`
     }
 
     const currentProgress =
@@ -73,9 +75,13 @@ const GameStatus = ({ gameInfo, progress, handleUpdate, hasUpdate }: Props) => {
         ? ''
         : `${
             percent && bytes
-              ? `${percent}% [${bytes}] ${eta ? `ETA: ${eta}` : ''}`
+              ? `${bytes}${eta ? ` \u00b7 ETA ${eta}` : ''}`
               : '...'
           }`
+
+    if (statusContext === 'paused') {
+      return t('status.paused', 'Paused')
+    }
 
     if (is.updating && is_installed) {
       if (!currentProgress) {
@@ -87,63 +93,68 @@ const GameStatus = ({ gameInfo, progress, handleUpdate, hasUpdate }: Props) => {
       return `${t('status.updating')} ${currentProgress}`
     }
 
-    if (!is.updating && is.installing) {
+    if (!is.updating && (is.installing || is.importing)) {
       if (!currentProgress) {
         return `${t('status.processing', 'Processing files, please wait')}...`
       }
-      return `${t('status.installing')} ${currentProgress}`
+      const statusString = is.importing
+        ? t('status.importing', 'Importing')
+        : t('status.installing', 'Installing')
+      return `${statusString} ${currentProgress}`
     }
 
     if (is.queued) {
       return `${t('status.queued', 'Queued')}`
     }
 
-    if (hasUpdate) {
-      return (
-        <span onClick={async () => handleUpdate()} className="updateText">
-          {`${t('status.installed')} - ${t(
-            'status.hasUpdates',
-            'New Version Available!'
-          )} (${t('status.clickToUpdate', 'Click to Update')})`}
-        </span>
-      )
-    }
-
     if (is_installed) {
-      return t('status.installed')
+      return null
     }
 
     return t('status.notinstalled')
   }
 
+  const label = getInstallLabel(
+    gameInfo.is_installed,
+    is.notAvailable,
+    statusContext
+  )
+  const moveHasProgress = progress.percent !== undefined && !!progress.bytes
+  // A Steam move shows the animated "preparing" bar until the copy reports.
+  const preparingMove = is.moving && runner === 'steam' && !moveHasProgress
+  const showProgress =
+    is.installing ||
+    is.updating ||
+    (is.moving && (moveHasProgress || preparingMove))
+
+  if (!label && !showProgress) {
+    return null
+  }
+
   return (
     <div className="gameStatus">
-      {(is.installing || is.updating) && (
-        <LinearProgress
-          variant="determinate"
+      {showProgress && (
+        <ProgressBar
+          tone={preparingMove ? 'warning' : 'success'}
+          size="md"
+          showValue
           className="installProgress"
-          value={getProgress(progress)}
+          value={preparingMove ? undefined : getProgress(progress)}
+          label={
+            statusContext === 'paused'
+              ? t('status.paused', 'Paused')
+              : is.moving
+                ? t('status.moving-short', 'Moving')
+                : t('status.installing', 'Installing')
+          }
         />
       )}
       <p
-        style={{
-          color: is.installing
-            ? 'var(--success)'
-            : 'var(--status-warning,  var(--warning))',
-          fontStyle: 'italic'
-        }}
+        className={classNames('gameStatus__label', {
+          'gameStatus__label--busy': is.installing
+        })}
       >
-        {is.installing && (
-          <Link to={'/download-manager'}>
-            {getInstallLabel(gameInfo.is_installed, is.notAvailable)}
-          </Link>
-        )}
-        {!is.installing &&
-          getInstallLabel(
-            gameInfo.is_installed,
-            is.notAvailable,
-            statusContext
-          )}
+        {is.installing ? <Link to={'/download-manager'}>{label}</Link> : label}
       </p>
     </div>
   )

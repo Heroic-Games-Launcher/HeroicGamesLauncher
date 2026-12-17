@@ -10,7 +10,20 @@
         "move": {
             "message": "این کار میتواند زمان زیادی ببرد، آیا مطمئن هستید؟",
             "path": "انتخاب کنید که به کجا میخواهید منتقل کنید",
-            "title": "انتقال نصب بازی"
+            "title": "انتقال نصب بازی",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "خیر",
         "repair": {
@@ -21,15 +34,22 @@
             "title": "انتخاب EXE برای اجرا"
         },
         "select": {
-            "button": "انتخاب"
+            "button": "انتخاب",
+            "image": ""
         },
         "sideload": {
-            "exe": "انتخاب فایل احرایی"
+            "exe": "انتخاب فایل احرایی",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "ادامه به نصب",
             "message": "آیا مایل هستید فایلهای دانلود شده را نگه دارید؟",
-            "title": "توقف نصب"
+            "title": "توقف نصب",
+            "removeFromQueue": "حذف از صف",
+            "titleQueued": "حذف از صف",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "حذف prefix: {{prefix}}{{newLine}}نکته:این کار قابل بازگشت نیست و همچنین فایل های ذخیره پشتیبانی گرفته نشده را پاک می کند.",
@@ -38,7 +58,9 @@
             "title": "حذف",
             "prefix_warning": "مسیر Wine برای این بازی مسیر پیش فرض است. اگر واقعاً می خواهید آن را حذف کنید، باید آن را به صورت دستی انجام دهید.",
             "dlc": "آیا می خواهید این DLC را حذف کنید؟",
-            "cannotUninstallEpic": "اپیک گیمز را نمی توان هنگامی که بازی اپیک دیگری در حال نصب است،‌ نصب نمود."
+            "cannotUninstallEpic": "اپیک گیمز را نمی توان هنگامی که بازی اپیک دیگری در حال نصب است،‌ نصب نمود.",
+            "gameIsRunning": "",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "این بازی به روزرسانی دارد، آیا مایل به روزرسانی هستید؟",
@@ -46,12 +68,30 @@
         },
         "wineprefix": "انتخاب پوشه Wine Prefix",
         "yes": "بله",
-        "close": "بستن"
+        "close": "بستن",
+        "warning": {
+            "title": "هشدار"
+        },
+        "ok": "اوکی",
+        "offline_warning": {
+            "message": "",
+            "playAnyway": "",
+            "title": ""
+        },
+        "selectLaunchOption": {
+            "title": "",
+            "body": ""
+        },
+        "sync": {
+            "force_download_warning": "",
+            "force_upload_warning": ""
+        },
+        "cancel": "انصراف"
     },
     "button": {
         "add_to_favourites": "افزودن به مورد علاقه ها",
         "cancel": "توقف/انصراف",
-        "continue": "ادامه بارگیری",
+        "continue": "ادامه دانلود",
         "finish": "اتمام",
         "force_update": "اعمال اجباری به روز رسانی در صورت موجود بودن",
         "force-innstall": "نصب اجباری",
@@ -72,7 +112,27 @@
         "unhide_game": "نشان دادن بازی",
         "uninstall": "حذف",
         "update": "بهروزرسانی",
-        "details": "جزئیات"
+        "details": "جزئیات",
+        "changelog": "",
+        "browse_wine_prefix": "",
+        "play": "",
+        "browse_files": "",
+        "edit-game": "ویرایش نرم افزار/بازی",
+        "favourite": "افزودن به مورد علاقه ها",
+        "unfavourite": "حذف کردن از مورد علاقه ها",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "بازگشت",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "پشتیبانی نشده",
     "disabled": "غیر فعال",
@@ -94,11 +154,38 @@
         "totalPlayed": "زمان بازی",
         "dlcs": "DLCها",
         "branch": {
-            "disabled": "غیر فعال"
+            "disabled": "غیر فعال",
+            "select": "",
+            "password": "",
+            "setPrivateBranchPassword": ""
         },
         "builds": {
-            "version": "نسخه"
-        }
+            "version": "نسخه",
+            "buildsSelector": "",
+            "toggle": ""
+        },
+        "changelogFor": "",
+        "modify": "",
+        "install_info": "Installing",
+        "extra_info": "",
+        "achievements": "",
+        "details": "مشخصات بازی",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "درباره",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "توقف نصب",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "detailsSection": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "در حال انتقال",
@@ -127,7 +214,23 @@
         "game-scores": "امتیازات بازی",
         "installedInfo": "اطلاعات نصب شده",
         "protondb-compatibility-info": "ردیف سازگاری پروتون",
-        "steamdeck-compatibility-info": "سازگاری SteamDeck"
+        "steamdeck-compatibility-info": "سازگاری SteamDeck",
+        "third-party-app": "",
+        "steamdeck": {
+            "unsupported": "پشتیبانی نشده",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLCها",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "فضای موجود",
@@ -143,9 +246,26 @@
             "title": "آنتی چیت ناقص / رد شده",
             "cancel": "نه",
             "ok": "Ok",
-            "multiplayer_message": "پشتیبانی از آنتی چیت ناقص و یا رد شده است. بازی ممکن است کار نکند. آیا می خواهید با این وجود نصب کنید؟"
+            "multiplayer_message": "پشتیبانی از آنتی چیت ناقص و یا رد شده است. بازی ممکن است کار نکند. آیا می خواهید با این وجود نصب کنید؟",
+            "disabled_installation": "",
+            "install_anyway": ""
         },
-        "flatpak-path-not-writtable": "خطا: دسترسی سندباکس برای این مسیر داده نشده است، از دست دادن داده رخ خواهد داد."
+        "flatpak-path-not-writtable": "خطا: دسترسی سندباکس برای این مسیر داده نشده است، از دست دادن داده رخ خواهد داد.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCها",
+            "installation": "توقف نصب",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -154,7 +274,9 @@
         },
         "playing": {
             "start": "اجرا",
-            "stop": "در حال اجرا (توقف)"
+            "stop": "در حال اجرا (توقف)",
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "در حال همگام سازی ذخیره ها"
@@ -163,26 +285,35 @@
         "ubisoft": "در حال نصب Ubisoft Connect",
         "steam": {
             "installing": "Installing",
-            "pleaseWait": "لطفا صیر کنید..."
-        }
+            "pleaseWait": "لطفا صیر کنید...",
+            "installation": "توقف نصب"
+        },
+        "winetricks": "",
+        "redist": "",
+        "releaseDate": "Release Date",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "گزینه های اجرا..."
+        "options": "گزینه های اجرا...",
+        "default": ""
     },
     "not_logged_in": {
         "epic": "شما با حساب Epic در Heroic وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
         "gog": "شما با حساب GOG در Heroic وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
         "login": "ورود",
         "title": "شما وارد نشده اید",
-        "amazon": "شما با حساب Epic در Heroic وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:"
+        "amazon": "شما با حساب Epic در Heroic وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:",
+        "zoom": "شما با حساب GOG در Heroic وارد نشده اید. از صفحه استور برای ورود استفاده نکنید، به جای آن بر دکمه زیر کلیک کنید:"
     },
     "report_problem": "گزارش مشکل اجرای این بازی",
     "sdl": {
         "title": "انتخاب محتواها برای نصب"
     },
     "setting": {
-        "use-default-wine-settings": "استفاده از تنظیمات Wine پیش فرض",
-        "winecrossoverbottle": "CrossOver Bottle"
+        "winecrossoverbottle": "CrossOver Bottle",
+        "warn-use-shared-wine-config": "",
+        "show-wine-settings": "",
+        "use-shared-wine-config": ""
     },
     "sideload": {
         "field": {
@@ -192,17 +323,163 @@
             "exe": "انتخاب فایل اجرایی",
             "image": "App Image",
             "title": "عنوان بازی/نرم افزار",
-            "broser": "BrowserURL"
+            "broser": "BrowserURL",
+            "useragent": "",
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "آدرس ایمیج را اینجا درج کنید",
             "title": "افزودن عنوان به بازی/نرم افزار شما",
-            "url": "آدرس بازی را اینجا قرار دهید"
+            "url": "آدرس بازی را اینجا قرار دهید",
+            "useragent": ""
+        },
+        "import-hint": {
+            "content": "",
+            "title": ""
+        },
+        "images": {
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "بررسی سازگاری",
+            "finish": "اتمام",
+            "install": "توقف نصب",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "توقف نصب",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "ادامه به نصب"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "انصراف"
+            },
+            "downloading": "",
+            "cancel": "انصراف",
+            "installed": "نصب شده"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "پیشرفته"
         }
     },
     "specs": {
         "minimum": "حداقل",
-        "recommended": "پیشنهادی"
+        "recommended": "پیشنهادی",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "برای به روزرسانی کلیک کنید",
@@ -222,14 +499,22 @@
         "uninstalling": "در حال حذف",
         "updating": "در حال به روزرسانی بازی",
         "playing": "در حال بازی کردن",
-        "moving-files": "در حال انتقال فایل '{{file}}': {{percent}} ",
+        "moving-files": "در حال انتقال فایل '{{file}}': {{percent}}",
         "syncingSaves": "در حال همگام سازی ذخیره ها",
         "launching": "در حال راه اندازی",
         "ubisoft": "نصب Ubisoft",
         "downloading": "در حال دانلود",
         "extracting": "در حال استخراج",
         "gog-goodie": "به نظر نمی رسد این بازی قابل نصب باشد. محتوای قابل دانلود را در https://gog.com/account بررسی کنید",
-        "goodie": "قابل نصب نیست"
+        "goodie": "قابل نصب نیست",
+        "redist": "",
+        "winetricks": "",
+        "importing": "وارد کردن",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": "",
+        "moving-short": "در حال انتقال"
     },
     "submenu": {
         "addShortcut": "افزودن میانبر",
@@ -245,20 +530,151 @@
         "store": "صفحه فروشگاه",
         "verify": "بررسی و تعمیر",
         "extraInfo": "اطلاعات اضافی",
-        "logs": "لاگ ها"
+        "logs": "لاگ ها",
+        "categories": "",
+        "more": "",
+        "options": "Options"
     },
     "help": {
-        "cloud_save_unsupported": "این بازی از ذخیره ابری پشتیبانی نمی کند. این اطلاعات توسط سازندگان بازی ارائه شده است. برخی از بازی ها سیستم ذخیره ابری خود را پیاده سازی می کنند"
+        "cloud_save_unsupported": "این بازی از ذخیره ابری پشتیبانی نمی کند. این اطلاعات توسط سازندگان بازی ارائه شده است. برخی از بازی ها سیستم ذخیره ابری خود را پیاده سازی می کنند",
+        "content": {
+            "gamePage": ""
+        },
+        "title": {
+            "gamePage": ""
+        }
     },
     "queue": {
         "label": {
             "canceled": "لغو شده",
             "remove": "پاک کردن از دانلودها",
-            "resume": "ادامه دانلود"
+            "resume": "ادامه دانلود",
+            "pause": ""
         }
     },
     "Open": "باز کردن",
     "modifyInstall": {
-        "dlcsCollapsible": "DLCها"
+        "dlcsCollapsible": "DLCها",
+        "redMod": {
+            "collapsible": "",
+            "enable": ""
+        },
+        "nodlcs": "",
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
+    },
+    "third-party-managed": {
+        "header": "",
+        "notice2": "",
+        "notice1": ""
+    },
+    "open-saves-folder": "",
+    "wikiLink": "",
+    "edit-game": {
+        "advanced": "Advanced",
+        "placeholder": {
+            "image": "آدرس ایمیج را اینجا درج کنید"
+        },
+        "title": "ویرایش نرم افزار/بازی",
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "square": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "dlc": "DLCها",
+            "installInfo": "سایز دانلود",
+            "achievements": "",
+            "launchOptions": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "انصراف",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "بازی‌های نصب شده",
+        "cancel": "انصراف",
+        "title": "بازی‌های نصب شده"
     }
 }

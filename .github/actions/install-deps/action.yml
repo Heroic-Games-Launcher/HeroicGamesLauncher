@@ -3,12 +3,10 @@ description: 'Installs dependencies (Node itself, node_modules, node-gyp, helper
 runs:
   using: 'composite'
   steps:
-    - uses: actions/setup-node@v3
+    - uses: pnpm/setup@v3
       with:
-        node-version: '20'
-    - uses: pnpm/action-setup@v3
-      with:
-        standalone: ${{ runner.os == 'Windows' }}
+        runtime: node
+        cache: true
     - name: Install node-gyp
       run: pnpm add --global node-gyp
       shell: bash
@@ -17,6 +15,9 @@ runs:
       shell: bash
       env:
         PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    - name: Run Electron installer
+      run: pnpm exec install-electron
+      shell: bash
     - name: Download helper binaries
       run: pnpm download-helper-binaries
       shell: bash

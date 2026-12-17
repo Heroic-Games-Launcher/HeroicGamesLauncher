@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useSetting from 'frontend/hooks/useSetting'
 import { PathSelectionBox } from 'frontend/components/UI'
@@ -45,10 +45,14 @@ const AltLegendaryBin = () => {
         'Select Legendary Binary (needs restart)'
       )}
       afterInput={
-        <span className="smallMessage">
-          {t('other.legendary-version', 'Legendary Version: ')}
-          {legendaryVersion}
-        </span>
+        legendaryVersion ? (
+          <span className="fieldCaption">
+            <span className="fieldCaption__label">
+              {t('other.legendary-version', 'Legendary version: ')}
+            </span>
+            <span className="fieldCaption__value">{legendaryVersion}</span>
+          </span>
+        ) : undefined
       }
     />
   )

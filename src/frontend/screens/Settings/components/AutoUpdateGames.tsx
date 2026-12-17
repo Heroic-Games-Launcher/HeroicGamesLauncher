@@ -1,4 +1,3 @@
-import React from 'react'
 import { ToggleSwitch } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +11,10 @@ const AutoUpdateGames = () => {
 
   return (
     <ToggleSwitch
+      description={t(
+        'setting.autoUpdateGames-description',
+        'Download game updates as soon as they are released'
+      )}
       htmlId="autoUpdateGames"
       value={autoUpdateGames}
       handleChange={() => setAutoUpdateGames(!autoUpdateGames)}

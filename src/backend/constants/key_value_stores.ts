@@ -9,7 +9,10 @@ export const tsStore = new TypeCheckedStoreBackend('timestampStore', {
   name: 'timestamp'
 })
 
-export const fontsStore = new TypeCheckedStoreBackend('fontsStore', {
-  cwd: 'store',
-  name: 'fonts'
-})
+export const importExportRollbackStore = new TypeCheckedStoreBackend(
+  'importExportRollbackStore',
+  {
+    cwd: 'store',
+    name: 'import-export-rollback'
+  }
+)

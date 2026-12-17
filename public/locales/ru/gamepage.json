@@ -1,7 +1,7 @@
 {
     "box": {
         "change": {
-            "message": "Это изменит путь установки игры. Вы уверены?",
+            "message": "Это изменит путь установки игры, вы уверены?",
             "path": "Выберите новый путь установки",
             "title": "Изменить путь установки игры"
         },
@@ -10,7 +10,20 @@
         "move": {
             "message": "Это может занять много времени. Вы уверены?",
             "path": "Выбрать куда переместить",
-            "title": "Переместить установленную игру"
+            "title": "Переместить установленную игру",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": "Игра уже установлена"
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "Закрыть Steam, если он запущен. Он запустится снова, только если был запущен.",
+            "steam-no-destination": ""
         },
         "no": "НЕТ",
         "repair": {
@@ -25,12 +38,18 @@
             "image": "Выбрать изображение"
         },
         "sideload": {
-            "exe": "Выбрать исполняемый файл"
+            "exe": "Выбрать исполняемый файл",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Продолжить установку",
             "message": "Оставить установленные файлы?",
-            "title": "Прекращение установки"
+            "title": "Прекращение установки",
+            "removeFromQueue": "Удалить из очереди",
+            "titleQueued": "Удалить из очереди",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Удалить префикс: {{prefix}}{{newLine}} Примечание: Это действие нельзя отменить, и оно также приведет к удалению файлов сохранений.",
@@ -40,16 +59,35 @@
             "prefix_warning": "Префикс Wine для этой игры является префиксом по умолчанию. Если вы действительно хотите удалить его, вам придется сделать это вручную.",
             "dlc": "Удалить DLC «{{title}}»?",
             "cannotUninstallEpic": "Epic games нельзя удалить, пока устанавливается другая игра из Epic.",
-            "gameIsRunning": "{{title}} ещё работает. Закройте игру перед удалением."
+            "gameIsRunning": "{{title}} ещё работает. Закройте игру перед удалением.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Для игры вышло обновление. Обновить сейчас?",
             "title": "Игра нуждается в обновлении"
         },
-        "wineprefix": "Выбрать папку префикса Wine",
+        "wineprefix": "Выбрать папку WinePrefix",
         "yes": "ДА",
         "close": "Закрыть",
-        "select-install-path": "Выбрать путь установки Steam"
+        "select-install-path": "Выбрать путь установки Steam",
+        "selectLaunchOption": {
+            "title": "Выберите параметры запуска ({{seconds}}s)",
+            "body": "Пожалуйста, выберите параметры запуска для этой игры (можно изменить позже в настройках игры):"
+        },
+        "sync": {
+            "force_download_warning": "Локальные сохранения будут удалены. Хотите продолжить?",
+            "force_upload_warning": "Облачные сохранения будут перезаписаны. Хотите продолжить?"
+        },
+        "warning": {
+            "title": "Предупреждение"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "Эта игра может работать некорректно в автономном режиме. Вы точно хотите играть?",
+            "playAnyway": "Все равно играть",
+            "title": "Предупреждение об отсутствии подключения"
+        },
+        "cancel": "Отмена"
     },
     "button": {
         "add_to_favourites": "Добавить в избранное",
@@ -68,7 +106,7 @@
         "remove_from_favourites": "Удалить из избранного",
         "remove_from_recent": "Удалить из недавних",
         "run-exe-first": "Сначала запустить установщик",
-        "running-setup": "Запуск установки",
+        "running-setup": "Запуск установки...",
         "sideload": {
             "edit": "Редактировать приложение/игру"
         },
@@ -78,7 +116,24 @@
         "details": "Подробности",
         "changelog": "Показать список изменений",
         "browse_files": "Просмотр файлов",
-        "browse_wine_prefix": "Просмотр префикса Wine"
+        "browse_wine_prefix": "Просмотр префикса Wine",
+        "play": "Играть",
+        "edit-game": "Редактировать игру",
+        "favourite": "Добавить в избранное",
+        "unfavourite": "Удалить из избранного",
+        "backToLibrary": "Вернуться в библиотеку",
+        "steamStore": "Открыть страницу Steam",
+        "back": "Назад",
+        "next": "Следующий",
+        "skip-installer": {
+            "title": "Пропустить",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": "Запустить установщик"
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Не поддерживается",
     "disabled": "Выключено",
@@ -113,7 +168,25 @@
         "changelogFor": "Список изменений для {{gameTitle}}",
         "modify": "Модифицировать установку",
         "extra_info": "Дополнительная информация",
-        "install_info": "Информация об установке"
+        "install_info": "Информация об установке",
+        "achievements": "Достижения",
+        "details": "Детали игры",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "{{hours}} часов",
+        "about": "О программе",
+        "detailsSection": "Подробности",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Информация",
+        "installation": "Прекращение установки",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "Показать больше",
+        "showLess": "",
+        "openStorePage": "Открыть страницу игры",
+        "screenshotAlt": "",
+        "screenshots": "Снимки экрана",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Перемещение",
@@ -139,11 +212,26 @@
         "version": "Версия",
         "apple-gaming-wiki": "Рейтинг AppleGamingWiki",
         "clickToOpen": "Нажмите, чтобы открыть",
-        "game-scores": "Game Scores",
+        "game-scores": "Результаты игры",
         "installedInfo": "Сведения об установке",
         "protondb-compatibility-info": "Уровень совместимости Proton",
         "steamdeck-compatibility-info": "Совместимость со SteamDeck",
-        "third-party-app": "Сторонний менеджер"
+        "third-party-app": "Сторонний менеджер",
+        "genres": "Жанры",
+        "steamdeck": {
+            "unsupported": "Не поддерживается",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "Разработчик",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": "Нет доступных DLC"
     },
     "install": {
         "disk-space-left": "Свободное место",
@@ -158,12 +246,27 @@
             "message": "Поддержка античита сломана или невозможна. Игра не будет работать. Вы всё равно хотите его установить?",
             "install": "Да (я понимаю, что это не сработает)",
             "title": "Античит сломан/недоступен",
-            "ok": "ОК",
+            "ok": "Оk",
             "install_anyway": "Да (Я понимаю, что многопользовательские функции работать не будут)",
             "disabled_installation": "Эта игра использует античит, который не совместим с вашей операционной системой или поддержка не была включена разработчиками игры. Это означает, что функции мультиплеера не будут работать, и вы (или команда Heroic) ничего не можете с этим сделать.<br /><br /> Чтобы установить эту игру и попробовать ее в любом случае, перейдите в Настройки, Расширенные и проверьте возможность установки игр со сломанным или отклоненным античитом. <br /><br /> Заметьте, что это не решение для этой проблемы и вы рискуете получить бан в игре.",
             "multiplayer_message": "Поддержка античита отсутствует. Игра может открыться, но многопользовательские функции работать не будут. Вы все равно хотите её установить?"
         },
-        "flatpak-path-not-writtable": "Ошибка: доступ к песочнице по этому пути не предоставлен, произойдёт потеря данных."
+        "flatpak-path-not-writtable": "Ошибка: доступ к песочнице по этому пути не предоставлен, произойдёт потеря данных.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Прекращение установки",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -171,8 +274,10 @@
             "not-installable-game": "Игра НЕ УСТАНАВЛИВАЕТСЯ"
         },
         "playing": {
-            "start": "Начать игру",
-            "stop": "Игра запущена (Остановить)"
+            "start": "Играть",
+            "stop": "Игра запущена (Остановить)",
+            "start_with_logs": "Играть сейчас (с логами)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Синхронизация сохранений"
@@ -184,31 +289,54 @@
         "redist": "Установка распространяемых файлов",
         "steam": {
             "installing": "Установка",
-            "pleaseWait": "Пожалуйста, подождите...",
+            "pleaseWait": "Пожалуйста, подождите",
             "cancel": "Отменить установку",
             "compatibility": "Имейте ввиду, что не все игры будут работать, как ожидается, даже если это так.",
-            "abort": "Прервать установку"
-        }
+            "abort": "Прервать установку",
+            "installation": "Прекращение установки",
+            "install-path": "Выбрать путь установки Steam",
+            "compatibility-layer-not-available": "Слой совместимости недоступен. Пожалуйста, сначала установите один через \"Настройки > Wine Manager\".",
+            "crossover": "Если у вас установлен Crossover, вам не будет это нужно ведь он просто прекрасно запускает обычный Steam.",
+            "downloading": "Скачивание {{percent}}%",
+            "hardware": "Apple Silicon M1+ (Для mac на Intel Steam будет работать с Crossover)",
+            "install": "Установить Steam",
+            "install-tooltip": "Это установит версию Steam для Windows, и она будет запущена с помощью слоя совместимости Heroic. \n\n    Некоторые игры, в частности старые, более новые 3D игры или те что используют программное ПО в качестве анти-чита могут работать некорректно. \n\n    ",
+            "launch": "Запустить Steam используя слой совместимости Heroic",
+            "launching": "Запуск Steam...",
+            "macOS": "macOS 14.0 или выше",
+            "notification": "Heroic уведомит вас когда установка будет выполнена.",
+            "patience": "Если вы желаете продолжить, пожалуйста будьте терпеливым ведь это может занять несколько минут что бы завершить в зависимости от качества вашего интернет-соединения и системной конфигурации.",
+            "ram": "8ГБ оперативной памяти",
+            "recommended": "Рекомендованные характеристики для лучшего опыта",
+            "select-path": "Выберите папку установки для Steam",
+            "specificVersion-pt1": "Это скачает определенную версию Steam из",
+            "specificVersion-pt2": "archive.org",
+            "specificVersion-pt3": "созданную для работы через Heroic ведь новые версии Steam не работают на macOS."
+        },
+        "releaseDate": "Дата выхода",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Параметры запуска..."
+        "options": "Параметры запуска...",
+        "default": "По умолчанию"
     },
     "not_logged_in": {
         "epic": "Вы не вошли в Heroic с учетной записью Epic. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:",
         "gog": "Вы не вошли в Heroic с учетной записью GOG. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:",
         "login": "Войти",
         "title": "Вы НЕ авторизованы",
-        "amazon": "Вы не вошли в Heroic с учетной записью Amazon. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:"
+        "amazon": "Вы не вошли в Heroic с учетной записью Amazon. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:",
+        "zoom": "Вы не вошли в Heroic под учетной записью Zoom. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:"
     },
     "report_problem": "Сообщить о проблеме с запуском этой игры",
     "sdl": {
         "title": "Выбрать компоненты для установки"
     },
     "setting": {
-        "use-default-wine-settings": "Использовать настройки Wine по умолчанию",
         "winecrossoverbottle": "Бутылка CrossOver",
         "show-wine-settings": "Показать настройки Wine",
-        "warn-use-default-wine-settings": "Используйте эту опцию только в том случае, если вы знаете, что делаете.<br/>Использование одного и того же префикса для нескольких игр может вызвать проблемы, если их зависимости несовместимы."
+        "warn-use-shared-wine-config": "Используйте эту опцию только в том случае, если вы знаете, что делаете.<br/>Использование одного и того же префикса для нескольких игр может вызвать проблемы, если их зависимости несовместимы.",
+        "use-shared-wine-config": "Использовать общий префикс Wine"
     },
     "sideload": {
         "field": {
@@ -220,10 +348,23 @@
             "title": "Название игры/приложения",
             "broser": "URL-адрес браузера",
             "useragent": "Пользовательский User Agent",
-            "fullscreen": "Запустить полноэкранный режим (F11 для выхода)"
+            "fullscreen": "Запустить полноэкранный режим (F11 для выхода)",
+            "cover-hint": "Обложка/Фоновое изображение (нажмите на изображение для поиска в SteamGridDB)",
+            "image-hint": "Квадратное изображение (нажмите на изображение для поиска в SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
-            "image": "Вставьте сюда URL-адрес изображения",
+            "image": "Вставьте сюда URL-адрес изображения или выберите его с вашего компьютера",
             "title": "Добавьте название к вашей игре/приложению",
             "url": "Вставьте сюда ссылку на игру",
             "useragent": "Напишите здесь собственный User Agent, который будет использоваться в этом браузерном приложении/игре"
@@ -231,11 +372,137 @@
         "import-hint": {
             "content": "Не используйте эту функцию для этого.<br /> Вместо этого <3> войдите в</3> магазин, найдите игру в своей библиотеке, откройте диалог установки и нажмите кнопку &quot;Импортировать игру&quot;",
             "title": "Это важно! Вы добавляете игру от Epic/GOG/Amazon? Нажмите здесь!"
+        },
+        "images": {
+            "summary": "Изображения",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "Проверить совместимость",
+            "finish": "Завершить",
+            "images": "Изображения",
+            "install": "Прекращение установки",
+            "install-desc": "Запустить установщик",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "Установка {{title}}…",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "Установка",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Прекращение установки",
+                "options": "Настройки"
+            },
+            "error": {
+                "description": "",
+                "title": "Что то пошло не так"
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "{{title}} уже установлено",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "Electronic Arts лаунчер для игр EA.",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "Проверить снова",
+            "macos-requires-crossover": "",
+            "title": "Добавить игру или приложение",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "Веб-приложение",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "Ubisoft лаунчер для Assassin's Creed, Far Cry и другого.",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Продолжить установку"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "Попробовать снова",
+            "add-again": "Добавить снова",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Отмена"
+            },
+            "downloading": "",
+            "cancel": "Отмена",
+            "installed": "Установлено",
+            "add": "Добавить",
+            "badge-launcher": "Запустить"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Расширенные"
         }
     },
     "specs": {
         "minimum": "Минимальные",
-        "recommended": "Рекомендованные"
+        "recommended": "Рекомендованные",
+        "notes": "Заметки",
+        "other": "Другое"
     },
     "status": {
         "clickToUpdate": "Нажмите, чтобы обновить",
@@ -265,7 +532,13 @@
         "goodie": "Установка невозможна",
         "prerequisites": "Установка требуемых компонентов",
         "winetricks": "Применение исправлений Winetricks",
-        "redist": "Установка распространяемых файлов ({{redist}})"
+        "redist": "Установка распространяемых файлов ({{redist}})",
+        "importing": "Импорт",
+        "removed": "Удалить",
+        "unavailable": "Нет доступных DLC",
+        "moving-short": "Перемещение",
+        "moving-preparing": "",
+        "delisted": ""
     },
     "submenu": {
         "addShortcut": "Создать ярлык",
@@ -282,7 +555,9 @@
         "verify": "Проверить и восстановить",
         "extraInfo": "Дополнительная информация",
         "logs": "Журналы",
-        "categories": "Категории"
+        "categories": "Категории",
+        "more": "",
+        "options": "Настройки"
     },
     "help": {
         "cloud_save_unsupported": "Эта игра не поддерживает облачные сохранения. Эта информация предоставлена разработчиками игры. В некоторых играх реализована собственная система облачных сохранений",
@@ -300,7 +575,12 @@
             "collapsible": "Интеграция REDmod",
             "enable": "Включить моды"
         },
-        "versionCollapsable": "Версия игры"
+        "versionCollapsable": "Версия игры",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice1": "Эта игра управляется сторонним приложением: \"{{application_name}}\"",
@@ -316,5 +596,109 @@
         }
     },
     "Open": "Открыть",
-    "wikiLink": "Важная информация об этой игре, прочтите это:&nbsp;<1>Открыть страницу</1>"
+    "wikiLink": "Важная информация об этой игре, прочтите это:&nbsp;<1>Открыть страницу</1>",
+    "open-saves-folder": "Открыть папку с сохранениями",
+    "edit-game": {
+        "advanced": "Расширенные",
+        "cover": "Обложка",
+        "info": {
+            "cover": "Изображение обложки",
+            "square": "Квадратное изображение"
+        },
+        "placeholder": {
+            "image": "Вставьте URL изображения"
+        },
+        "reset": "Сбросить к умолчанию",
+        "sgdb": {
+            "no-key-link": "Настройки → Дополнительно",
+            "no-key-prefix": "Чтобы искать обложки в SteamGridDB, добавьте API-ключ в"
+        },
+        "square": "Квадратная обложка",
+        "title": "Редактировать игру"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "Открыть на itch.io",
+            "title": "Не доступно в Heroic",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Достижения",
+            "dlc": "DLC",
+            "installInfo": "Размер загрузки",
+            "launchOptions": "Параметры запуска",
+            "storeInfo": "Информация о системе"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "Отмена",
+        "removed": "",
+        "agree": "Я согласен",
+        "title": "Внимание",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "Добавление…",
+        "add-selected": "Добавить выбранное",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Установленные игры",
+        "cancel": "Отмена",
+        "title": "Установленные игры"
+    }
 }

@@ -1,11 +1,10 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToggleSwitch, TextInputField } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../SettingsContext'
-import { defaultWineVersion } from '..'
-import InfoIcon from 'frontend/components/UI/InfoIcon'
+import { defaultWineVersion } from '../util'
 
 const EnableDXVKFpsLimit = () => {
   const { t } = useTranslation()
@@ -23,28 +22,28 @@ const EnableDXVKFpsLimit = () => {
     isWin ||
     isLinuxNative ||
     isMacNative ||
-    wineVersion.bin.includes('toolkit')
+    wineVersion.bin.includes('toolkit') ||
+    wineVersion.name.endsWith('-DXMT')
   ) {
     return <></>
   }
 
   return (
     <>
-      <div className="toggleRow">
-        <ToggleSwitch
-          htmlId="enableDXVKFpsLimit"
-          value={enableDXVKFpsLimit || false}
-          handleChange={() => setDXVKFpsLimit(!enableDXVKFpsLimit)}
-          title={t('setting.dxfpslimit', 'Limit DirectX Games FPS')}
-        />
-
-        <InfoIcon
-          text={t(
-            'help.dxfpslimit',
-            'Sets a frame rate cap for DirectX Games (9-12)'
-          )}
-        />
-      </div>
+      <ToggleSwitch
+        info={t(
+          'help.dxfpslimit',
+          'Sets a frame rate cap for DirectX games (9-12)'
+        )}
+        description={t(
+          'setting.dxfpslimit-description',
+          'Cap the frame rate of DirectX games to reduce heat and power draw'
+        )}
+        htmlId="enableDXVKFpsLimit"
+        value={enableDXVKFpsLimit || false}
+        handleChange={() => setDXVKFpsLimit(!enableDXVKFpsLimit)}
+        title={t('setting.dxfpslimit', 'Limit DirectX games FPS')}
+      />
 
       {enableDXVKFpsLimit && (
         <TextInputField
@@ -54,7 +53,7 @@ const EnableDXVKFpsLimit = () => {
             'Positive integer value (e.g. 30, 60, ...)'
           )}
           value={DXVKFpsCap}
-          onChange={(event) => setDXVKFpsCap(event.target.value)}
+          onChange={(newValue) => setDXVKFpsCap(newValue)}
         />
       )}
     </>

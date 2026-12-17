@@ -1,10 +1,9 @@
-import { logError } from 'backend/logger/logger'
+import { logError } from 'backend/logger'
 import { getSteamDeckComp } from '../utils'
 import { AxiosError } from 'axios'
 import { axiosClient } from 'backend/utils'
 
-jest.mock('backend/logger/logfile')
-jest.mock('backend/logger/logger')
+jest.mock('backend/logger')
 
 describe('getSteamDeckComp', () => {
   test('fetches successfully via steamid', async () => {
@@ -34,7 +33,7 @@ describe('getSteamDeckComp', () => {
     expect(result).toBeNull()
     expect(mockAxios).toBeCalled()
     expect(logError).toBeCalledWith(
-      ['Was not able to get Stem Deck data for 1234', undefined],
+      ['Was not able to get Steam Deck data for 1234', undefined],
       'ExtraGameInfo'
     )
   })

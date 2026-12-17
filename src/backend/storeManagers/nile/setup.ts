@@ -3,9 +3,10 @@ import {
   logDebug,
   logError,
   logInfo,
-  logWarning
-} from 'backend/logger/logger'
-import { fetchFuelJSON, getGameInfo } from './library'
+  logWarning,
+  getRunnerLogWriter
+} from 'backend/logger'
+import { libraryManagerMap } from '..'
 import { GameConfig } from 'backend/game_config'
 import {
   checkWineBeforeLaunch,
@@ -22,7 +23,7 @@ export default async function setup(
   appName: string,
   installedPath?: string
 ): Promise<void> {
-  const gameInfo = getGameInfo(appName)
+  const gameInfo = libraryManagerMap['nile'].getGameInfo(appName)
   if (!gameInfo) {
     logError([`Could not find game info for ${appName}. Skipping setup`])
     return
@@ -38,7 +39,7 @@ export default async function setup(
     return
   }
 
-  const fuel = fetchFuelJSON(appName, basePath)
+  const fuel = libraryManagerMap['nile'].fetchFuelJSON(appName, basePath)
   if (!fuel) {
     logError(
       [
@@ -66,7 +67,12 @@ export default async function setup(
 
   const gameSettings = GameConfig.get(appName).config
   if (!isWindows) {
-    const isWineOkToLaunch = await checkWineBeforeLaunch(gameInfo, gameSettings)
+    const logWriter = getRunnerLogWriter('nile')
+    const isWineOkToLaunch = await checkWineBeforeLaunch(
+      gameInfo,
+      gameSettings,
+      logWriter
+    )
 
     if (!isWineOkToLaunch) {
       logError(

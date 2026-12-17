@@ -1,0 +1,666 @@
+{
+    "box": {
+        "change": {
+            "message": "คุณกำลังจะเปลี่ยนที่ติดตั้งของเกมนี้, คุณแน่ใจไหม?",
+            "path": "เลือกที่อยู่ใหม่",
+            "title": "เปลี่ยนที่อยู่เกม"
+        },
+        "choose": "เลือก",
+        "close": "ปิด",
+        "importpath": "เลือกโฟลเดอร์เกมที่จะนำเข้า",
+        "move": {
+            "message": "อาจจะใช้เวลานาน, คุณแน่ใจไหม?",
+            "path": "เลือกที่ที่คุณจะย้ายไป",
+            "title": "ย้ายข้อมูลไฟล์เกม",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
+        },
+        "repair": {
+            "message": "คุณต้องการที่จะลองซ่อมแซมเกมนี้หรือไม่? นี่อาจจะใช้เวลานาน.",
+            "title": "ตรวจสอบและซ่อมแซม"
+        },
+        "runexe": {
+            "title": "เลือกไฟล์ EXE ที่จะรัน"
+        },
+        "select": {
+            "button": "เลิอก",
+            "image": ""
+        },
+        "sideload": {
+            "exe": "เลือกไฟล์ปฎิบัติการ (EXE)",
+            "launcher-exe": ""
+        },
+        "stopInstall": {
+            "keepInstalling": "ติดตั้งต่อไป",
+            "message": "คุณต้องการที่จะเก็บไฟล์ที่ดาวน์โหลดไว้หรือไม่?",
+            "title": "หยุดการติดตั้ง",
+            "removeFromQueue": "ลบออกจากคิว",
+            "titleQueued": "ลบออกจากคิว",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
+        },
+        "uninstall": {
+            "cannotUninstallEpic": "เกม Epic ไม่สามารถถอนการติดตั้งได้ ในขณะที่กำลังติดตั้งเกม Epic อื่นอยู่.",
+            "checkbox": "ลบ prefix: {{prefix}}{{newLine}}หมายเหตุ: เมื่อลบแล้ว จะไม่สามารถย้อนกลับได้ และจะลบไฟล์บันทึกที่ไม่ได้รับการสำรองข้อมูลไว้ด้วย.",
+            "dlc": "คุณต้องการถอนการติดตั้ง \"{{title}}\" (DLC) หรือไม่?",
+            "gameIsRunning": "{{title}} กำลังทำงานอยู่. ให้ปิดเกมเพื่อถอนการติดตั้ง.",
+            "message": "คุณต้องการถอนการติดตั้ง \"{{title}}\" หรือไม่?",
+            "title": "ถอนการติดตั้ง",
+            "settingcheckbox": "",
+            "prefix_warning": "",
+            "shared_prefix_warning": ""
+        },
+        "yes": "ใช่",
+        "offline_warning": {
+            "message": "",
+            "playAnyway": "",
+            "title": ""
+        },
+        "no": "ไม่",
+        "warning": {
+            "title": ""
+        },
+        "wineprefix": "",
+        "update": {
+            "message": "",
+            "title": ""
+        },
+        "selectLaunchOption": {
+            "title": "",
+            "body": ""
+        },
+        "sync": {
+            "force_download_warning": "",
+            "force_upload_warning": ""
+        },
+        "ok": "",
+        "cancel": ""
+    },
+    "button": {
+        "add_to_favourites": "เพิ่มไปยังรายการโปรด",
+        "cancel": "หยุดชั่วคราว/ยกเลิก",
+        "continue": "ดำเนินการดาวน์โหลดต่อ",
+        "details": "รายละเอียด",
+        "finish": "เสร็จสิ้น",
+        "hide_game": "ซ่อนเกม",
+        "import": "นำเข้าเกม",
+        "install": "ติดตั้ง",
+        "queue": {
+            "remove": "ลบออกจากคิว"
+        },
+        "remove_from_favourites": "ลบออกจากรายการโปรด",
+        "remove_from_recent": "ลบออกจากล่าสุด",
+        "run-exe-first": "เรียกใช้ตัวติดตั้งก่อน",
+        "uninstall": "ถอนการติดตั้ง",
+        "update": "อัปเดต",
+        "unhide_game": "ซ่อนเกม",
+        "sideload": {
+            "edit": ""
+        },
+        "changelog": "",
+        "force_update": "",
+        "browse_wine_prefix": "",
+        "force-innstall": "",
+        "running-setup": "",
+        "play": "",
+        "no-path-selected": "",
+        "browse_files": "",
+        "favourite": "เพิ่มไปยังรายการโปรด",
+        "unfavourite": "ลบออกจากรายการโปรด",
+        "edit-game": "",
+        "backToLibrary": "",
+        "steamStore": "",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "back": "",
+        "skip-waiting": ""
+    },
+    "cloud_save_unsupported": "ไม่ได้สนับสนุน",
+    "disabled": "ปิดใช้งานแล้ว",
+    "enabled": "เปิดใช้งาน",
+    "game": {
+        "branch": {
+            "disabled": "ปิดใช้งานแล้ว",
+            "select": "",
+            "password": "",
+            "setPrivateBranchPassword": ""
+        },
+        "builds": {
+            "buildsSelector": "เลือกเวอร์ชั่นเกม",
+            "version": "เวอร์ชั่น",
+            "toggle": ""
+        },
+        "downloadSize": "ขนาดดาวน์โหลด",
+        "install_info": "รายละเอียดการติดตั้ง",
+        "installSize": "ขนาดการติดตั้ง",
+        "language": "ภาษา",
+        "lastPlayed": "เล่นไปล่าสุดเมื่อ",
+        "modify": "ปรับแต่งการติดตั้ง",
+        "neverPlayed": "ไม่เคยเลย",
+        "requirements": "## ข้อกำหนดของระบบ",
+        "getting-download-size": "",
+        "changelogFor": "",
+        "getting-install-size": "",
+        "extra_info": "",
+        "totalPlayed": "",
+        "firstPlayed": "",
+        "platform": "",
+        "achievements": "",
+        "tabs": "",
+        "overview": "",
+        "details": "",
+        "hoursPlayedShort": "",
+        "about": "",
+        "detailsSection": "รายละเอียด",
+        "installation": "หยุดการติดตั้ง",
+        "logoAlt": "",
+        "info": "",
+        "dlcs": "",
+        "backgroundAlt": "",
+        "heroicLogoAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
+    },
+    "gamecard": {
+        "moving": "กำลังย้าย",
+        "repairing": "กำลังซ่อมแซม"
+    },
+    "help": {
+        "title": {
+            "gamePage": "หน้าเว็บเพจเกม"
+        },
+        "content": {
+            "gamePage": ""
+        },
+        "cloud_save_unsupported": ""
+    },
+    "hours": "ชั่วโมง",
+    "how-long-to-beat": {
+        "main-plus-extras": "หลัก + เสริม",
+        "main-story": "เนื้อเรื่องหลัก",
+        "completionist": ""
+    },
+    "info": {
+        "canRunOffline": "จำเป็นต้องออนไลน์",
+        "clickToOpen": "คลิกเพื่อเปิด",
+        "game-scores": "คะแนนเกม",
+        "size": "ขนาด",
+        "steamdeck-compatibility-info": "ความเข้ากันได้กับ SteamDeck",
+        "version": "เวอร์ชั่น",
+        "syncsaves": "",
+        "installedInfo": "",
+        "path": "",
+        "protondb-compatibility-info": "",
+        "apple-gaming-wiki": "",
+        "third-party-app": "",
+        "installedPlatform": "",
+        "steamdeck": {
+            "unsupported": "ไม่ได้สนับสนุน",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "dlcs": "",
+        "scoreNotAvailable": ""
+    },
+    "label": {
+        "launching": "กำลังเปิด",
+        "playing": {
+            "start": "เล่นตอนนี้",
+            "stop": "กำลังเล่น (หยุด)",
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
+        },
+        "winetricks": "",
+        "redist": "",
+        "game": {
+            "third-party-game": "",
+            "not-installable-game": ""
+        },
+        "saves": {
+            "syncing": ""
+        },
+        "releaseDate": "",
+        "steam-family-share": ""
+    },
+    "modifyInstall": {
+        "versionCollapsable": "เวอร์ชั่นเกม",
+        "redMod": {
+            "collapsible": "",
+            "enable": ""
+        },
+        "nodlcs": "",
+        "dlcsCollapsible": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
+    },
+    "not_logged_in": {
+        "login": "เข้าสู่ระบบ",
+        "gog": "",
+        "amazon": "",
+        "title": "",
+        "zoom": "",
+        "epic": ""
+    },
+    "sideload": {
+        "info": {
+            "exe": "เลือกไฟล์ปฎิบัติการ (EXE)",
+            "image": "ภาพของแอป",
+            "broser": "",
+            "title": "",
+            "useragent": "",
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
+        },
+        "placeholder": {
+            "url": "",
+            "useragent": "",
+            "image": "",
+            "title": ""
+        },
+        "import-hint": {
+            "content": "",
+            "title": ""
+        },
+        "field": {
+            "title": ""
+        },
+        "images": {
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "ตรวจสอบความเข้ากันได้",
+            "finish": "เสร็จสิ้น",
+            "install": "หยุดการติดตั้ง",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "options": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "หยุดการติดตั้ง"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "cancel": "",
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "ติดตั้งต่อไป"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "warning": {
+                "cancel": "",
+                "continue": ""
+            },
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": "",
+            "installed": "ติดตั้งแล้ว"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "title": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
+        }
+    },
+    "specs": {
+        "minimum": "ขั้นต่ำ",
+        "recommended": "แนะนำ",
+        "notes": "",
+        "other": ""
+    },
+    "status": {
+        "clickToUpdate": "คลิกเพื่ออัปเดต",
+        "downloading": "กำลังดาวน์โหลด",
+        "extracting": "กำลังแยกไฟล์",
+        "gameNotAvailable": "เกมไม่พร้อมใช้งาน",
+        "hasUpdates": "เวอร์ชั่นใหม่พร้อมให้ใช้งานแล้ว!",
+        "installed": "ติดตั้งแล้ว",
+        "installing": "กำลังติดตั้ง",
+        "launching": "กำลังเปิด",
+        "moving": "กำลังย้ายข้อมูลการติดตั้ง, รอสักครู่",
+        "uninstalling": "ยกเลิกการติดตั้ง",
+        "updating": "กำลังอัปเดตเกม",
+        "redist": "",
+        "notSupported": "",
+        "winetricks": "",
+        "syncingSaves": "",
+        "processing": "",
+        "importing": "",
+        "notinstalled": "",
+        "totalDownloaded": "",
+        "this-game-uses-third-party": "",
+        "moving-files": "",
+        "reparing": "",
+        "playing": "",
+        "queued": "",
+        "gog-goodie": "",
+        "goodie": "",
+        "notSupportedGame": "",
+        "moving-short": "กำลังย้าย",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": ""
+    },
+    "submenu": {
+        "addShortcut": "เพิ่มชอร์ตคัท",
+        "addToSteam": "เพิ่มไปยัง Steam",
+        "categories": "หมวดหมู่",
+        "move": "ย้ายเกม",
+        "protondb": "ตรวจสอบความเข้ากันได้",
+        "removeFromSteam": "ลบออกจาก Steam",
+        "removeShortcut": "ลบชอร์ตคัท",
+        "settings": "การตั้งค่า",
+        "store": "หน้าร้านค้า",
+        "verify": "ตรวจสอบและซ่อมแซม",
+        "change": "เลือกตำแหน่งการติดตั้งใหม่",
+        "logs": "",
+        "enableEosOverlay": "",
+        "disableEosOverlay": "",
+        "more": "",
+        "options": ""
+    },
+    "third-party-managed": {
+        "header": "",
+        "notice2": "",
+        "notice1": ""
+    },
+    "queue": {
+        "label": {
+            "resume": "",
+            "pause": "",
+            "remove": "",
+            "canceled": ""
+        }
+    },
+    "setting": {
+        "warn-use-shared-wine-config": "",
+        "show-wine-settings": "",
+        "use-shared-wine-config": "",
+        "winecrossoverbottle": ""
+    },
+    "open-saves-folder": "",
+    "install": {
+        "disk-space-left": "",
+        "space-after-install": "",
+        "anticheat-warning": {
+            "cancel": "ไม่",
+            "disabled_installation": "",
+            "install_anyway": "",
+            "ok": "",
+            "multiplayer_message": "",
+            "title": ""
+        },
+        "wineprefix": "",
+        "not-enough-disk-space": "",
+        "path": "",
+        "flatpak-path-not-writtable": "",
+        "path-not-writtable": "",
+        "wineversion": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "installation": "หยุดการติดตั้ง",
+            "wine": "",
+            "components": "",
+            "dlcs": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
+    },
+    "sdl": {
+        "title": ""
+    },
+    "launch": {
+        "default": ""
+    },
+    "howLongToBeat": "",
+    "Open": "",
+    "generic": {
+        "error": "",
+        "noDescription": ""
+    },
+    "report_problem": "",
+    "wikiLink": "",
+    "edit-game": {
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "placeholder": {
+            "image": ""
+        },
+        "square": "",
+        "title": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "advanced": "",
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "installInfo": "ขนาดดาวน์โหลด",
+            "achievements": "",
+            "dlc": "",
+            "launchOptions": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "cancel": "",
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": ""
+    },
+    "store_status_warning": {
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "cancel": "",
+        "delisted": ""
+    }
+}

@@ -15,7 +15,8 @@ import {
   getCometVersion,
   getGogdlVersion,
   getLegendaryVersion,
-  getNileVersion
+  getNileVersion,
+  getAureliaVersion
 } from '../helperBinaries'
 
 type GPUInfo = {
@@ -55,12 +56,14 @@ interface SystemInformation {
   }
   steamDeckInfo: SteamDeckInfo
   isFlatpak: boolean
+  isAppImage: boolean
   softwareInUse: {
     heroicVersion: string
     legendaryVersion: string
     gogdlVersion: string
     cometVersion: string
     nileVersion: string
+    aureliaVersion: string
   }
 }
 
@@ -78,13 +81,19 @@ async function getSystemInfo(cache = true): Promise<SystemInformation> {
   const gpus = await getGpuInfo()
   const detailedOsInfo = await getOsInfo()
   const deckInfo = getSteamDeckInfo(cpus, gpus)
-  const [legendaryVersion, gogdlVersion, cometVersion, nileVersion] =
-    await Promise.all([
-      getLegendaryVersion(),
-      getGogdlVersion(),
-      getCometVersion(),
-      getNileVersion()
-    ])
+  const [
+    legendaryVersion,
+    gogdlVersion,
+    cometVersion,
+    nileVersion,
+    aureliaVersion
+  ] = await Promise.all([
+    getLegendaryVersion(),
+    getGogdlVersion(),
+    getCometVersion(),
+    getNileVersion(),
+    getAureliaVersion()
+  ])
 
   const sysinfo: SystemInformation = {
     CPU: {
@@ -107,12 +116,14 @@ async function getSystemInfo(cache = true): Promise<SystemInformation> {
     },
     steamDeckInfo: deckInfo,
     isFlatpak: !!process.env.FLATPAK_ID,
+    isAppImage: !!process.env.APPIMAGE,
     softwareInUse: {
       heroicVersion: getHeroicVersion(),
       legendaryVersion: legendaryVersion,
       gogdlVersion: gogdlVersion,
       cometVersion: cometVersion,
-      nileVersion: nileVersion
+      nileVersion: nileVersion,
+      aureliaVersion: aureliaVersion
     }
   }
   cachedSystemInfo = sysinfo
@@ -120,6 +131,7 @@ async function getSystemInfo(cache = true): Promise<SystemInformation> {
 }
 
 async function formatSystemInfo(info: SystemInformation): Promise<string> {
+  const isLinux: boolean = process.platform === 'linux'
   return `CPU: ${info.CPU.cores}x ${info.CPU.model}
 Memory: ${filesize(info.memory.total)} (used: ${filesize(info.memory.used)})
 GPUs:
@@ -136,14 +148,20 @@ The current system is${info.steamDeckInfo.isDeck ? '' : ' not'} a Steam Deck${
       ? ` (model: ${info.steamDeckInfo.model}) in ${info.steamDeckInfo.mode} mode`
       : ''
   }
-We are${info.isFlatpak ? '' : ' not'} running inside a Flatpak container
-
+${
+  isLinux
+    ? `We are${info.isFlatpak ? '' : ' not'} running inside a Flatpak container
+We are${info.isAppImage ? '' : ' not'} running from an AppImage
+`
+    : ''
+}
 Software Versions:
   Heroic: ${info.softwareInUse.heroicVersion}
   Legendary: ${info.softwareInUse.legendaryVersion}
   gogdl: ${info.softwareInUse.gogdlVersion}
   comet: ${info.softwareInUse.cometVersion}
-  Nile: ${info.softwareInUse.nileVersion}`
+  Nile: ${info.softwareInUse.nileVersion}
+  Aurelia: ${info.softwareInUse.aureliaVersion}`
 }
 
 export { getSystemInfo, formatSystemInfo }

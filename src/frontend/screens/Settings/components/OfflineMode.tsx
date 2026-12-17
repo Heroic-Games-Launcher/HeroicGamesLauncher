@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToggleSwitch } from 'frontend/components/UI'
 import { getGameInfo } from 'frontend/helpers'
@@ -36,6 +36,10 @@ const OfflineMode = () => {
   return (
     <>
       <ToggleSwitch
+        description={t(
+          'setting.offlinemode-description',
+          'Launch this game without connecting to the store'
+        )}
         htmlId="offlinemode"
         value={offlineMode}
         handleChange={() => setOfflineMode(!offlineMode)}

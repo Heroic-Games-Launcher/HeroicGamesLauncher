@@ -1,11 +1,6 @@
-import React, { useContext, useMemo } from 'react'
+import { useMemo } from 'react'
 import { GameInfo } from 'common/types'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader
-} from 'frontend/components/UI/Dialog'
-import ContextProvider from 'frontend/state/ContextProvider'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { GamesSettings } from '../../sections'
 import SettingsContext from '../../SettingsContext'
 import useSettingsContext from 'frontend/hooks/useSettingsContext'
@@ -14,15 +9,19 @@ import './index.scss'
 import { useTranslation } from 'react-i18next'
 import { SettingsContextType } from 'frontend/types'
 import CategorySettings from '../../sections/CategorySettings'
+import useGlobalState from 'frontend/state/GlobalStateV2'
+
+export type GameSettingsModalType = 'settings' | 'log' | 'category'
 
 type Props = {
   gameInfo: GameInfo
-  type: 'settings' | 'log' | 'category'
+  type: GameSettingsModalType
+  tab?: string
 }
 
-function SettingsModal({ gameInfo, type }: Props) {
-  const { setIsSettingsModalOpen } = useContext(ContextProvider)
+function SettingsModal({ gameInfo, type, tab }: Props) {
   const { t } = useTranslation()
+  const { closeSettingsModal } = useGlobalState.keys('closeSettingsModal')
 
   const { app_name: appName, runner, title } = gameInfo
 
@@ -35,9 +34,9 @@ function SettingsModal({ gameInfo, type }: Props) {
 
   const titleType = useMemo(() => {
     const titleTypeLiterals = {
-      settings: t('Settings', 'Settings'),
+      settings: t('game.settings', 'Game settings'),
       log: t('settings.navbar.log', 'Log'),
-      category: 'Categories'
+      category: t('settings.navbar.categories', 'Categories')
     }
 
     return titleTypeLiterals[type]
@@ -48,23 +47,33 @@ function SettingsModal({ gameInfo, type }: Props) {
   }
 
   return (
-    <Dialog
-      onClose={() => setIsSettingsModalOpen(false)}
+    <Modal
+      onClose={() => closeSettingsModal()}
       showCloseButton
-      className={'InstallModal__dialog'}
+      size="lg"
+      fullHeight={type === 'settings'}
     >
-      <DialogHeader onClose={() => setIsSettingsModalOpen(false)}>
-        {`${title} (${titleType})`}
-      </DialogHeader>
-      <DialogContent className="settingsDialogContent">
+      <ModalHeader>
+        <span className="settingsModal__title">{titleType}</span>
+        <span className="settingsModal__subtitle">{title}</span>
+      </ModalHeader>
+      <ModalContent className="settingsDialogContent">
         <SettingsContext.Provider value={contextValues}>
-          {type === 'settings' && <GamesSettings />}
+          {type === 'settings' && <GamesSettings initialTab={tab} />}
           {type === 'log' && <LogSettings />}
           {type === 'category' && <CategorySettings />}
         </SettingsContext.Provider>
-      </DialogContent>
-    </Dialog>
+      </ModalContent>
+    </Modal>
   )
 }
 
-export default SettingsModal
+export function SettingsModalWrapper() {
+  const { settingsModalProps } = useGlobalState.keys('settingsModalProps')
+
+  if (!settingsModalProps.isOpen) {
+    return <></>
+  }
+
+  return <SettingsModal {...settingsModalProps} />
+}

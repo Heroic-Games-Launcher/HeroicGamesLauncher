@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Box, DialogActions } from '@mui/material'
+import { Box } from '@mui/material'
 import {
   Delete as DeleteIcon,
   Edit as EditIcon,
@@ -7,7 +7,7 @@ import {
 } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
 
-import { Dialog, DialogHeader } from 'frontend/components/UI/Dialog'
+import { Modal, ModalFooter, ModalHeader } from 'frontend/components/UI/Modal'
 import TextInputField from 'frontend/components/UI/TextInputField'
 
 import type { LibraryInfo } from 'backend/libraries/types'
@@ -40,10 +40,10 @@ const RenameDialog = React.memo(function RenameDialog({
   if (closed) return <></>
 
   return (
-    <Dialog showCloseButton={true} onClose={close}>
-      <DialogHeader>
+    <Modal showCloseButton={true} onClose={close}>
+      <ModalHeader>
         {t('settings.libraries.renameDialog.title', 'Rename library')}
-      </DialogHeader>
+      </ModalHeader>
       <Box>
         <TextInputField
           htmlId={'library-name'}
@@ -52,18 +52,18 @@ const RenameDialog = React.memo(function RenameDialog({
             'New library name'
           )}
           value={tempName}
-          onChange={(e) => setTempName(e.target.value)}
+          onChange={setTempName}
         ></TextInputField>
       </Box>
-      <DialogActions>
+      <ModalFooter>
         <button className={'button is-primary'} onClick={changeLibraryName}>
           {t('settings.libraries.renameDialog.saveButton', 'Save')}
         </button>
         <button className={'button is-tertiary'} onClick={close}>
           {t('settings.libraries.renameDialog.cancelButton', 'Cancel')}
         </button>
-      </DialogActions>
-    </Dialog>
+      </ModalFooter>
+    </Modal>
   )
 })
 
@@ -141,17 +141,17 @@ const DeleteDialog = React.memo(function DeleteDialog({
 
   if (cantDeleteTitle && cantDeleteMessage)
     return (
-      <Dialog showCloseButton={true} onClose={close}>
-        <DialogHeader>{cantDeleteTitle}</DialogHeader>
+      <Modal showCloseButton={true} onClose={close}>
+        <ModalHeader>{cantDeleteTitle}</ModalHeader>
         {cantDeleteMessage}
-      </Dialog>
+      </Modal>
     )
 
   return (
-    <Dialog showCloseButton={true} onClose={close}>
-      <DialogHeader>
+    <Modal showCloseButton={true} onClose={close}>
+      <ModalHeader>
         {t('settings.libraries.deleteDialog.title', 'Delete library')}
-      </DialogHeader>
+      </ModalHeader>
       <Box display="flex" flexDirection="column" gap={1}>
         {noInfoWarning}
         {t(
@@ -162,15 +162,15 @@ const DeleteDialog = React.memo(function DeleteDialog({
           }
         )}
       </Box>
-      <DialogActions>
+      <ModalFooter>
         <button className={'button is-danger'} onClick={deleteLibrary}>
           {t('settings.libraries.deleteDialog.confirmButton', 'Yes')}
         </button>
         <button className={'button is-primary'} onClick={close}>
           {t('settings.libraries.deleteDialog.cancelButton', 'No')}
         </button>
-      </DialogActions>
-    </Dialog>
+      </ModalFooter>
+    </Modal>
   )
 })
 

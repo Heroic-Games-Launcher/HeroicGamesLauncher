@@ -1,13 +1,11 @@
-import { CallRunnerOptions, GameInfo, GameSettings, Runner } from 'common/types'
-import { GameConfig } from '../../game_config'
+import { GameSettings } from 'common/types'
 import {
-  appendGamePlayLog,
-  appendWinetricksGamePlayLog,
-  lastPlayLogFileLocation,
-  logInfo,
-  LogPrefix,
-  logWarning
-} from '../../logger/logger'
+  getSideloadPreset,
+  getSideloadPresetLaunchArgs,
+  getSideloadPresetLaunchEnv
+} from 'common/sideload_presets'
+import { GameConfig } from '../../game_config'
+import { logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { basename, dirname } from 'path'
 import { constants as FS_CONSTANTS } from 'graceful-fs'
 import i18next from 'i18next'
@@ -29,13 +27,15 @@ import {
   createAbortController,
   deleteAbortController
 } from '../../utils/aborthandler/aborthandler'
-import { BrowserWindow, dialog, Menu } from 'electron'
-import { gameManagerMap } from '../index'
+import { BrowserWindow, dialog, Menu, shell } from 'electron'
 import { sendGameStatusUpdate } from 'backend/utils'
-import { isLinux, isMac } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { windowIcon } from 'backend/constants/paths'
 
-async function getAppSettings(appName: string): Promise<GameSettings> {
+import type LogWriter from 'backend/logger/log_writer'
+import { Game } from '../../../common/types/game_manager'
+
+export async function getAppSettings(appName: string): Promise<GameSettings> {
   return (
     GameConfig.get(appName).config ||
     (await GameConfig.get(appName).getSettings())
@@ -63,9 +63,48 @@ const openNewBrowserGameWindow = async ({
       fullscreen: launchFullScreen ?? false,
       autoHideMenuBar: true,
       webPreferences: {
-        partition: `persist:${hostname}`
+        partition: `persist:${hostname}`,
+        contextIsolation: true,
+        nodeIntegration: false,
+        sandbox: true,
+        spellcheck: false
       }
     })
+
+    // Remote web apps should never be able to open arbitrary native windows or
+    // request sensitive permissions. Login popups are kept inside Electron so
+    // that the session (and therefore the login) is shared with the app.
+    browserGame.webContents.setWindowOpenHandler(({ url }) => {
+      if (!/^https?:\/\//i.test(url)) {
+        return { action: 'deny' }
+      }
+      return {
+        action: 'allow',
+        overrideBrowserWindowOptions: {
+          autoHideMenuBar: true,
+          webPreferences: {
+            partition: `persist:${hostname}`,
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true
+          }
+        }
+      }
+    })
+
+    const allowedPermissions = new Set([
+      'fullscreen',
+      'pointerLock',
+      'clipboard-sanitized-write'
+    ])
+    browserGame.webContents.session.setPermissionRequestHandler(
+      (_contents, permission, callback) => {
+        callback(allowedPermissions.has(permission))
+      }
+    )
+    browserGame.webContents.session.setPermissionCheckHandler(
+      (_contents, permission) => allowedPermissions.has(permission)
+    )
 
     browserGame.setMenu(
       Menu.buildFromTemplate([
@@ -119,20 +158,19 @@ const openNewBrowserGameWindow = async ({
 }
 
 export async function launchGame(
-  appName: string,
-  gameInfo: GameInfo,
-  runner: Runner,
+  game: Game,
+  logWriter: LogWriter,
   args: string[] = []
 ): Promise<boolean> {
-  if (!gameInfo) {
-    return false
-  }
+  const gameInfo = game.getGameInfo()
+  const appName = gameInfo.app_name
+  const runner = gameInfo.runner
 
   let {
     install: { executable }
   } = gameInfo
 
-  const { browserUrl, customUserAgent, launchFullScreen } = gameInfo
+  const { browserUrl, customUserAgent, launchFullScreen, launchUrl } = gameInfo
 
   const gameSettingsOverrides = await GameConfig.get(appName).getSettings()
   if (
@@ -143,21 +181,71 @@ export async function launchGame(
   }
 
   if (browserUrl) {
-    return openNewBrowserGameWindow({
-      browserUrl,
-      abortId: appName,
-      customUserAgent,
-      launchFullScreen
+    sendGameStatusUpdate({
+      appName,
+      runner: gameInfo.runner,
+      status: 'playing'
     })
+
+    try {
+      return await openNewBrowserGameWindow({
+        browserUrl,
+        abortId: appName,
+        customUserAgent,
+        launchFullScreen
+      })
+    } finally {
+      sendGameStatusUpdate({
+        appName,
+        runner: gameInfo.runner,
+        status: 'done'
+      })
+    }
   }
+
+  // Scanned store games can be launched through the store client via its URL
+  // protocol, but an executable (including one chosen while editing the game)
+  // takes precedence so edits are respected.
+  if (launchUrl && !executable) {
+    logInfo(
+      `launching ${appName} through protocol: ${launchUrl}`,
+      LogPrefix.Backend
+    )
+    if (isWindows) {
+      await shell.openExternal(launchUrl)
+      return true
+    }
+
+    const gameSettings = await getAppSettings(appName)
+    await runWineCommand({
+      gameSettings,
+      commandParts: ['start', launchUrl],
+      wait: false,
+      protonVerb: 'run'
+    })
+    return true
+  }
+
+  const preset =
+    runner === 'sideload' && gameInfo.presetId
+      ? getSideloadPreset(gameInfo.presetId)
+      : undefined
+  const presetLaunchArgs = preset
+    ? getSideloadPresetLaunchArgs(preset, process.platform)
+    : []
+  const presetLaunchEnv = preset ? getSideloadPresetLaunchEnv(preset) : {}
 
   const gameSettings = await getAppSettings(appName)
   const { launcherArgs } = gameSettings
-  const extraArgs = [...shlex.split(launcherArgs ?? ''), ...args]
+  const extraArgs = [
+    ...shlex.split(launcherArgs ?? ''),
+    ...presetLaunchArgs,
+    ...args
+  ]
   const extraArgsJoined = extraArgs.join(' ')
 
   if (executable) {
-    const isNative = gameManagerMap[runner].isNative(appName)
+    const isNative = game.isNative()
     const {
       success: launchPrepSuccess,
       failureReason: launchPrepFailReason,
@@ -166,11 +254,10 @@ export async function launchGame(
       gameScopeCommand,
       gameModeBin,
       steamRuntime
-    } = await prepareLaunch(gameSettings, gameInfo, isNative)
+    } = await prepareLaunch(gameSettings, logWriter, gameInfo, isNative)
 
     if (!isNative) {
-      await prepareWineLaunch(runner, appName)
-      appendWinetricksGamePlayLog(gameInfo)
+      await prepareWineLaunch(game, logWriter)
     }
 
     const wrappers = setupWrappers(
@@ -178,11 +265,23 @@ export async function launchGame(
       mangoHudCommand,
       gameModeBin,
       gameScopeCommand,
-      steamRuntime?.length ? [...steamRuntime] : undefined
+      // `steamRuntime` is the path to umu if the Steam runtime option is
+      // enabled. If we are running a game with Wine, we end up calling
+      // `runWineCommand` below. That function automatically adds an umu wrapper
+      // for us. If we thus add umu here again, we'd end up running umu inside
+      // umu, which won't go well. So, only add the wrapper here if we're
+      // running a native game
+      isNative && steamRuntime?.length ? [...steamRuntime] : undefined
     )
 
+    const env = {
+      ...setupWrapperEnvVars({ appName, appRunner: runner }),
+      ...setupEnvVars(gameSettings, gameInfo.install.install_path),
+      ...getKnownFixesEnvVariables(appName, runner)
+    }
+
     if (!launchPrepSuccess) {
-      appendGamePlayLog(gameInfo, `Launch aborted: ${launchPrepFailReason}`)
+      logWriter.logError(['Launch aborted:', launchPrepFailReason])
       launchCleanup()
       showDialogBoxModalAuto({
         title: i18next.t('box.error.launchAborted', 'Launch aborted'),
@@ -194,7 +293,7 @@ export async function launchGame(
 
     sendGameStatusUpdate({
       appName,
-      runner,
+      runner: gameInfo.runner,
       status: 'playing'
     })
 
@@ -207,7 +306,7 @@ export async function launchGame(
 
       try {
         await access(executable, FS_CONSTANTS.X_OK)
-      } catch (error) {
+      } catch {
         logWarning(
           'File not executable, changing permissions temporarily',
           LogPrefix.Backend
@@ -218,32 +317,11 @@ export async function launchGame(
         }
       }
 
-      const env = {
-        ...process.env,
-        ...setupWrapperEnvVars({ appName, appRunner: runner }),
-        ...setupEnvVars(gameSettings, gameInfo.install.install_path),
-        ...getKnownFixesEnvVariables(appName, runner)
+      if (wrappers.length > 0) {
+        extraArgs.unshift(...wrappers, executable)
+        executable = extraArgs.shift()!
       }
 
-      appendGamePlayLog(gameInfo, `Game Log:\n`)
-
-      if (!gameSettings.verboseLogs) {
-        appendGamePlayLog(
-          gameInfo,
-          "IMPORTANT: Logs are disabled.\nEnable verbose logs in Game's settings > Advanced tab > 'Enable verbose logs' before reporting an issue.\n"
-        )
-      }
-
-      const runnerOptions: CallRunnerOptions = {
-        env,
-        wrappers,
-        logMessagePrefix: LogPrefix.Backend
-      }
-      if (gameSettings.verboseLogs) {
-        runnerOptions.onOutput = (output) => {
-          if (gameSettings.verboseLogs) appendGamePlayLog(gameInfo, output)
-        }
-      }
       await callRunner(
         extraArgs,
         {
@@ -252,14 +330,15 @@ export async function launchGame(
           bin: basename(executable),
           dir: dirname(executable)
         },
-        runnerOptions
+        {
+          env,
+          wrappers,
+          logWriters: [logWriter],
+          logMessagePrefix: LogPrefix.Backend
+        }
       )
 
       launchCleanup(rpcClient)
-      // TODO: check and revert to previous permissions
-      if (isLinux || (isMac && !executable.endsWith('.app'))) {
-        await chmod(executable, 0o775)
-      }
       return true
     }
 
@@ -267,15 +346,6 @@ export async function launchGame(
       `launching non-native sideloaded: ${executable} ${extraArgsJoined}`,
       LogPrefix.Backend
     )
-
-    appendGamePlayLog(gameInfo, `Game Log:\n`)
-
-    if (!gameSettings.verboseLogs) {
-      appendGamePlayLog(
-        gameInfo,
-        "IMPORTANT: Logs are disabled.\nEnable verbose logs in Game's settings > Advanced tab > 'Enable verbose logs' before reporting an issue.\n"
-      )
-    }
 
     await runWineCommand({
       commandParts: [executable, ...extraArgs],
@@ -285,11 +355,9 @@ export async function launchGame(
       startFolder: dirname(executable),
       options: {
         wrappers,
-        logFile: lastPlayLogFileLocation(appName),
-        logMessagePrefix: LogPrefix.Backend,
-        onOutput: (output) => {
-          if (gameSettings.verboseLogs) appendGamePlayLog(gameInfo, output)
-        }
+        logWriters: [logWriter],
+        env: { ...env, ...presetLaunchEnv },
+        logMessagePrefix: LogPrefix.Backend
       }
     })
 

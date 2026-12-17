@@ -1,28 +1,48 @@
 {
     "accessibility": {
         "actions_font_family_no_default": "Actions Font Family (Default: ",
-        "all_tiles_in_color": "Afișați toate piesele de joc colorate",
+        "all_tiles_in_color": "Afișați toate titlurile de joc în culori",
         "content_font_family_no_default": "Content Font Family (Default: ",
         "fonts": "Fonturi",
         "title": "Accesibilitate",
         "zoom": "Zoom",
-        "actions_font_family_default": "Actions Font Family (Default:",
-        "content_font_family_default": "Content Font Family (Default:"
+        "actions_font_family_default": "Actions Font Family (Default:{{fontFamily}})",
+        "content_font_family_default": "Familia fontului de conținut (Implicit:{{fontFamily}})",
+        "disable_animations": "Dezactivează animațiile UI",
+        "disable_dialog_backdrop_close": "Dezactivează închiderea dialogurilor făcând clic în exterior",
+        "disable_smooth_scrolling": "Dezactivează derulare lină",
+        "titles_always_visible": "Afișează întotdeauna titlurile în bibliotecă",
+        "section": {
+            "library": "Bibliotecă",
+            "motion": "",
+            "appearance": ""
+        },
+        "subtitle": ""
     },
-    "add_game": "Add Game",
+    "add_game": "Adaugă joc",
     "All": "Toate",
     "anticheat": {
-        "anticheats": "Antitrucuri",
+        "anticheats": "Anti-trișare",
         "may_not_work": "Este posibil să nu funcționeze din cauza suportului anticheat refuzat sau rupt.",
         "reference": "Referinţă",
         "source": "Sursă",
-        "status": "stare",
-        "title": "Acest joc include software anticheat"
+        "status": "Stare",
+        "title": "Acest joc include software anti-trișare",
+        "multiplayer_may_not_work": "Funcțiile multiplayer s-ar putea să nu funcționeze din cauza suportului anti-trișare refuzat sau defect.",
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
-            "message": "Cache-ul eroic a fost golit.",
-            "title": "Cache-ul a fost golit"
+            "message": "Cache Heroic golit.",
+            "title": "Cache golit"
         },
         "choose": "Alege",
         "choose-egs-prefix": "Alegeți Prefix unde este instalat EGS",
@@ -58,8 +78,8 @@
                 "title": "Dosarul jocului pare să fie șters, doriți să eliminați jocul din lista instalată?"
             },
             "generic": {
-                "message": "O Eroare Necunoscută a apărut",
-                "title": "Eroare Necunoscută"
+                "message": "Mesaj de eroare generic",
+                "title": "Selectează EXE-ul pentru rulare"
             },
             "launchAborted": "Launch aborted",
             "title": "Eroare",
@@ -87,7 +107,33 @@
             },
             "legendary": {
                 "generic": "A avut loc o eroare! Încercați să vă deconectați și să vă autentificați pe contul dvs. Epic. {{newline}} {{error}}"
-            }
+            },
+            "executableNotFound": "Executabilul nu a fost găsit",
+            "executableNotFoundMessage": "Heroic nu a putut găsi un executabil pentru acest joc. Te rugăm să îl setezi manual în setările jocului.",
+            "dxmt": {
+                "message": "Eroare la descărcarea DXMT! Verificați conexiunea!",
+                "title": "Eroare de descărcare DXMT"
+            },
+            "steam": {
+                "running": "",
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
+            },
+            "remove": {
+                "steam": {
+                    "body": "",
+                    "title": ""
+                }
+            },
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -96,7 +142,8 @@
                 "message": "Există o nouă versiune disponibilă!",
                 "message-finished": "Doriți să reporniți Heroic acum?",
                 "title": "Lansatorul de jocuri eroice",
-                "title-finished": "Actualizare Finalizată"
+                "title-finished": "Actualizare Finalizată",
+                "detailNoAutoupdate": "Update-urile automate nu sunt suportate pentru acest format de pachet. Te rugăm să folosesti managerul tău de pachete pentru acest update."
             }
         },
         "no": "NU",
@@ -112,7 +159,7 @@
         },
         "reset-heroic": {
             "question": {
-                "message": "Sigur doriți să resetați Heroic? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic",
+                "message": "Sigur doriți să resetați Heroic? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Heroic trebuiesc restartate manual după aceea.",
                 "title": "Resetează eroic"
             }
         },
@@ -121,7 +168,8 @@
         },
         "select": {
             "button": "Selectare",
-            "exe": "Selectați EXE"
+            "exe": "Selectați EXE",
+            "script": "Alege script ..."
         },
         "shortcuts": {
             "message": "Scurtăturile au fost create pe Desktop și pe meniul Start",
@@ -157,15 +205,54 @@
             },
             "sideload": {
                 "confirmExit": {
-                    "title": "Sigur doriți să vă deconectați?"
+                    "title": "Sigur doriți să vă deconectați?",
+                    "message": "Orice progres nesalvat ar putea fi pierdut"
                 }
+            },
+            "rosetta": {
+                "message": "Heroic are nevoie de Rosetta pentru a rula corect pe macOS cu chip-urile Apple Silicon. Te rugăm să-l reinstalezi din terminalul macOS folosing următoarea comandă : \"softwareupdate --install-rosetta\"  și repornește Heroic. ",
+                "title": "Rosetta nu a fost găsit"
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
-        "wineprefix": "Alegeți dosarul Wine Prefix",
+        "wineprefix": "Selectați folderul WinePrefix",
         "yes": "DA",
         "dontShowAgain": "Nu mai arăta",
         "choose-nile-binary": "Selectați binarul Nil",
-        "update": "Update"
+        "update": "Update",
+        "changelog": "Jurnalul modificărilor",
+        "postpone": "Amânare",
+        "cancel": "Cancel",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "",
+        "saveConflict": {
+            "cancel": "Cancel",
+            "title": "",
+            "keepCloud": "",
+            "keepLocal": "",
+            "message": "",
+            "detail": ""
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Cancel",
@@ -174,7 +261,9 @@
         "sync": "Sincronizează",
         "syncing": "Sincronizare",
         "unsync": "Desincronizare",
-        "continue": "Continua"
+        "continue": "Continua",
+        "close": "Închide",
+        "backToLibrary": ""
     },
     "controller": {
         "hints": {
@@ -193,7 +282,15 @@
             "scroll": "Sul",
             "select": "Select",
             "space": "Spaţiu",
-            "update_game": "Actualizați jocul"
+            "update_game": "Actualizați jocul",
+            "exit": "Ieșire",
+            "move_focus": "Mută focalizarea",
+            "next_page": "Pagina următoare",
+            "previous_page": "Pagina anterioară",
+            "search": "Caută",
+            "url_bar": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Documentație",
@@ -204,29 +301,118 @@
         },
         "label": {
             "disk": "Disk",
-            "speed": "Download"
+            "speed": "Download",
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Downloads",
         "queue": {
             "end-time": "Finished at",
             "queue-time": "Added at",
             "start-time": "Started at",
-            "type": "Type"
+            "type": "Type",
+            "status": "Stare"
         },
         "title": "Downloads",
-        "ETA": "Timpul estimat"
+        "ETA": "Timpul estimat",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "epic": {
         "offline-notification-body": "Este posibil ca serviciile online să nu funcționeze complet, deoarece serverele Epic Games sunt offline!",
         "offline-notification-title": "deconectat"
     },
     "Epic Games": "Epic Games",
-    "error": "Error",
+    "error": {
+        "recovery": "",
+        "context": {
+            "error": "Error",
+            "store": "Store",
+            "game": "",
+            "runner": ""
+        },
+        "unknown-error": "Eroare Necunoscută",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "version-caption": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
+    },
     "favourites": "Favorite",
     "game": {
         "status": "stare",
         "store": "Magazin",
-        "title": "Titlul jocului"
+        "title": "Titlul jocului",
+        "modify": "Modifică Instalarea",
+        "settings": "Game Settings",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -234,7 +420,10 @@
         },
         "library": {
             "refresh": "Actualizează biblioteca"
-        }
+        },
+        "abort": "Despre",
+        "install": "Install",
+        "uninstall": "Dezinstalează"
     },
     "globalSettings": "Setări Globale",
     "GOG": "GOG",
@@ -248,7 +437,29 @@
         "show_favourites_only": "Afișați numai Favoritele",
         "show_hidden": "Arata ascuns",
         "store": "Magazin de filtre",
-        "filters": "Filtru"
+        "filters": "Filtru",
+        "show_support_offline_only": "",
+        "select_all": "",
+        "categories": "Categorii",
+        "show_third_party_managed_only": "",
+        "only": "",
+        "show_updates_only": "",
+        "reset": "",
+        "show_installed_only": "",
+        "no_categories": "",
+        "uncategorized": "",
+        "platforms": "Platform",
+        "stores": "Store",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": "",
+        "categories_selected_other": "",
+        "filters_applied_other": "",
+        "categories_selected_one": "",
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "FSR de la AMD ajută la creșterea ratei de cadre prin creșterea rezoluțiilor mai mici în modul Ecran complet. Calitatea imaginii crește de la 5 la 1 cu prețul unei ușoare atingeri de performanță. Activarea poate îmbunătăți performanța.",
@@ -294,9 +505,64 @@
             "login": "Autentificare",
             "settings": "Setări",
             "downloadManager": "Download Manager",
-            "library": "Bibliotecă"
+            "library": "Bibliotecă",
+            "accessibility": "",
+            "wineManager": ""
         },
-        "dxfpslimit": "Sets a frame rate cap for DXVK games"
+        "dxfpslimit": "Sets a frame rate cap for DXVK games",
+        "advertiseAvxForRosetta": "Activează suportul de instrucțiuni AVX când rulezi jocuri Windows prin Rosetta pe chip-uri Apple Silicon. Acestea ar putea fi necesare pentru unele jocuri precum Death Stranding care necesită suport AVX.",
+        "analytics": "Acceptă ca Heroic sa colecteze date 100% anonime pentru a putea îmbunătăți calitatea aplicației. Este nevoie de o repornire pentru a intra în efect.",
+        "button": {
+            "close": "Închide Help",
+            "open": "Deschide Help"
+        },
+        "content": {
+            "accessibility": "Arată setările de accesibilitate.",
+            "customThemesPath": "Verifică wiki-ul nostru.",
+            "defaultInstallPath": "Aceasta este calea implicita selectată pentru instalat jocuri.",
+            "downloadManager": "Arată descărcările actuale și din trecut",
+            "library": "Arată toate jocurile deținute.",
+            "login": "Conectați-vă la diferitele magazine.",
+            "settingsDefault": "Arată toate setările Heroic și cele implicite pentru jocuri.",
+            "settingsGame": "Arată toate setările pentru un joc.",
+            "wineManager": "Instalează diferite versiuni pentru Wine, Proton, Crossover, etc."
+        },
+        "disablePlaytimeSync": "Dezactivează sincronizarea timpului de joc cu serverele magazinului implicit (deocamdată doar GOG este suportat)",
+        "download_proton_steam": "Atunci când este activat, GE-Proton va fi descărcat direct in directorul uneltelor de compatibilitate Steam in locul căii implicite a Heroic. Va utiliza calea Steam setată în 'Cale Steam implicită' mai sus.",
+        "dxvknvapi": "DXVK-NVAPI este o implementare a NVAPI construită peste DXVK și nativul linux NVAPI, el permite utilizarea DLSS pe plăcile video Nvidia.",
+        "gamescope": {
+            "additionalOptions": "Flag-uri din linia de comandă adiționale de pasat în gamescope.",
+            "forceGrabCursor": "Folosiți întotdeauna modul de mouse relativ în locul întoarcerii dependente de vizibilitatea cursorului. (Util atunci când aplicațiile își pierd focalizarea)",
+            "fpsLimiter": "Totalul de frame-uri la care gamescope ar trebui limitat. E.g 60",
+            "fpsLimiterNoFocus": "Limita de cadre pe secundă la care gamescope ar trebui să se limiteze dacă jocul nu este focalizat.",
+            "upscaleMethod": "",
+            "gameWidth": "",
+            "upscaleWidth": "",
+            "gameHeight": "",
+            "upscaleHeight": "",
+            "hdr": "",
+            "windowType": "",
+            "adaptiveSync": ""
+        },
+        "msync": "",
+        "wine-hdr": "",
+        "WoW64": "",
+        "wine-wayland": "",
+        "nvidiaprime": {
+            "details": "Utilizați placa grafică dedicată pentru a reda jocul pe sisteme multi-GPU. Este necesar doar pe laptop-uri sau desktop-uri de jocuri care utilizează un GPU fără cap pentru randare (NVIDIA Optimus, AMD CrossFire)",
+            "link": ""
+        },
+        "hide-window-on-protocol-launch": "",
+        "dlssUpgrade": "",
+        "disableProtonFixes": "",
+        "fsr4Upgrade": "",
+        "nvapiMode": "",
+        "backupSaves": "",
+        "useOptiScaler": "",
+        "umuGameId": "",
+        "disableNTSync": "",
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -324,13 +590,23 @@
             "message": "Wine folosește ceea ce se numește WINEPREFIX pentru a încapsula aplicațiile Windows. Acest prefix conține fișierele de configurare Wine și o reproducere a ierarhiei fișierelor C: (discul principal pe un sistem de operare Windows). În această reproducere a unității C:, sunt stocate fișierele de salvare a jocului și dependențele instalate prin winetricks."
         },
         "wine-path-invalid": "Calea vinului este nevalidă, vă rugăm să selectați alta.",
-        "wine-path-none-found": "Nu a fost găsită nicio versiune Wine, descărcați una din Wine Manager"
+        "wine-path-none-found": "Nu a fost găsită nicio versiune Wine, descărcați una din Wine Manager",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "Selectați Calea de instalare"
+        "path": "Selectați Calea de instalare",
+        "anticheat": {
+            "details": "Detalii",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        }
     },
     "label": {
-        "loading": "Loading"
+        "loading": "Loading",
+        "releaseDate": ""
     },
     "library": {
         "refresh": "Reîmprospăta",
@@ -340,7 +616,13 @@
         "toggleLayout": {
             "grid": "Comutați la un aspect al grilei",
             "list": "Comutați la un aspect de listă"
-        }
+        },
+        "hideAlphabetFilter": "",
+        "showAlphabetFilter": "",
+        "gamesCount_one": "",
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Bibliotecă",
     "loading": {
@@ -352,7 +634,43 @@
         "epic": "Epic Games Login",
         "gog": "GOG Login",
         "message": "Login with your platform. You can login to more than one platform at the same time.",
-        "amazon": "Conectare Amazon"
+        "amazon": "Conectare Amazon",
+        "old-mac": "",
+        "zoom": "",
+        "itchio": "",
+        "button": "Autentificare",
+        "logout_confirm": {
+            "message": "Sigur doriți să vă deconectați?",
+            "title": "Deconectare"
+        },
+        "title_amazon": "Amazon Games",
+        "title_epic": "Epic Games",
+        "title_steam": "",
+        "gog_affiliate": {
+            "confirm": {
+                "title": "",
+                "message": ""
+            },
+            "activate": ""
+        },
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_gog": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": "",
+        "logged_in": "Autentificare",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Sincronizare Completă",
@@ -368,14 +686,17 @@
                 "steam": {
                     "corrupt": "{{game}} nu a putut fi adăugat la toți utilizatorii Steam găsiți. Consultați jurnalele pentru mai multe informații. Este necesară repornirea Steam, modificările vor intra în vigoare.",
                     "success": "{{game}} a fost adăugat cu succes la Steam. Este necesară repornirea Steam, modificările vor intra în vigoare.",
-                    "title": "Adăugat la Steam"
+                    "title": "Adăugat la Steam",
+                    "success-no-restart": "",
+                    "already": ""
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "{{game}} nu a putut fi eliminat de la toți utilizatorii Steam găsiți. Consultați jurnalele pentru mai multe informații. Este necesară repornirea Steam, modificările vor intra în vigoare.",
                     "success": "{{game}} a fost eliminat cu succes pe Steam. Este necesară repornirea Steam, modificările vor intra în vigoare.",
-                    "title": "Eliminat din Steam"
+                    "title": "Eliminat din Steam",
+                    "success-no-restart": ""
                 }
             },
             "reparing": "Reparație Terminată"
@@ -402,6 +723,9 @@
             "started": "Actualizarea a început",
             "failed": "Actualizare esuata",
             "paused": "Actualizare întreruptă"
+        },
+        "import": {
+            "failed": ""
         }
     },
     "offline-message": {
@@ -409,7 +733,8 @@
         "ignore": "Ignore",
         "offline": "Offline",
         "offline-retry-in": "Offline. Retrying in {{seconds}} seconds.",
-        "retrying": "Retrying"
+        "retrying": "Retrying",
+        "hint-label": ""
     },
     "Open": "Deschis",
     "options": {
@@ -418,20 +743,30 @@
             "placeHolderKey": "NUME",
             "placeHolderValue": "De exemplu: Path/To/ExtraFiles",
             "title": "Opțiuni avansate (variabile de mediu):",
-            "value": "Valoare"
+            "value": "Valoare",
+            "placeHolderV": ""
         },
         "env_variables": {
             "error": {
                 "empty_key": "Numele variabilelor nu pot fi goale",
                 "equal_sign_in_key": "Numele variabilelor nu pot conține semnul „=\"",
-                "space_in_key": "Numele variabilelor nu pot conține spații"
+                "space_in_key": "Numele variabilelor nu pot conține spații",
+                "duplicate_key": ""
             },
             "example": "NU includeți semnul „=\", de exemplu: pentru o setare precum „MY_FLAG=123”, setați MY_FLAG în NAME și 123 în VALUE.",
-            "info": "Setați variabilele de mediu pentru a le adăuga la comandă."
+            "info": "Setați variabilele de mediu pentru a le adăuga la comandă.",
+            "clear_all_confirm": "",
+            "add_new": "",
+            "bulk_edit": "",
+            "bulk_edit_error": ""
         },
         "gameargs": {
             "placeholder": "Pune aici Argumentele Lansatorului",
-            "title": "Argumente de joc (Pentru a rula după comandă):"
+            "title": "Argumente de joc (Pentru a rula după comandă):",
+            "error": {
+                "command": "",
+                "env": ""
+            }
         },
         "quote-args-with-spaces": "Avertisment: asigurați-vă că citați argumentele cu spații! De exemplu: „cale/cu spații/”",
         "wrapper": {
@@ -441,13 +776,32 @@
             "placeHolderKey": "Noul Wrapper",
             "placeHolderValue": "Argumentele Wrapper",
             "title": "Comanda Wrapper:"
+        },
+        "gamescope": {
+            "nis": "",
+            "additionalOptions": "",
+            "borderless": "",
+            "windowed": "",
+            "fpsLimiter": "",
+            "gameHeight": "",
+            "upscaleWidth": "",
+            "fullscreen": "",
+            "gameWidth": "",
+            "upscaleHeight": "",
+            "fpsLimiterNoFocus": "",
+            "stretch": "",
+            "interger": "",
+            "monitorResolution": "",
+            "upscaleMethod": "",
+            "windowType": ""
         }
     },
     "other": {
         "gogdl-version": "Versiunea GOGDL: ",
         "legendary-version": "Versiune Legendary: ",
         "weblate": "Ajută la traducerea Heroic.",
-        "nile-version": "Versiunea Nile: "
+        "nile-version": "Versiunea Nile: ",
+        "aurelia-version": ""
     },
     "Other": "Other",
     "placeholder": {
@@ -457,7 +811,9 @@
         "dxvkfpsvalue": "Positive integer value (e.g. 30, 60, ...)",
         "egs-prefix": "Prefixul unde este instalat EGS",
         "prefered_language": "Cod de 2 caractere (adică: „en” sau „fr”)",
-        "alt-nile-bin": "Folosind binarul Nile încorporat..."
+        "alt-nile-bin": "Folosind binarul Nile încorporat...",
+        "alt-aurelia-bin": "Folosind binarul Legendary încorporat...",
+        "umuGameId": ""
     },
     "platforms": {
         "linux": "Linux",
@@ -477,7 +833,8 @@
             "queued": "Queued",
             "remove": "Remove from Downloads",
             "pause": "Întrerupeți descărcarea",
-            "resume": "Reia descărcarea"
+            "resume": "Reia descărcarea",
+            "paused": ""
         }
     },
     "Recent": "Jocuri Recente",
@@ -486,11 +843,11 @@
         "adddesktopshortcuts": "Adăugați automat comenzi rapide pe desktop",
         "addgamestostartmenu": "Adăugați jocuri în meniul Start automat",
         "addgamestosteam": "Add games to Steam automatically",
-        "alt-gogdl-bin": "Alegeți un binar GOGDL alternativ pe care să îl utilizați",
+        "alt-gogdl-bin": "Alegeți un Legendary Binary alternativ pe care să îl utilizați",
         "alt-legendary-bin": "Alegeți un Legendary Binary alternativ pe care să îl utilizați",
         "autodxvk": "Instalare/Actualizare automată DXVK în Prefix",
         "autosync": "Salvări de sincronizare automată",
-        "autovkd3d": "Instalare/Actualizare automată VKD3D pe Prefix",
+        "autovkd3d": "Instalare/Actualizare automată DXVK/VKD3D în Prefix",
         "change-target-exe": "Selectați un EXE alternativ pentru a rula",
         "checkForUpdatesOnStartup": "Verificare pentru actualizări la pornire",
         "crossover-version": "Versiune crossover",
@@ -524,7 +881,8 @@
             "removeConfirm": "Sigur doriți să dezinstalați EOS Overlay?",
             "removeConfirmTitle": "Confirmați eliminarea suprapunerii",
             "updateNow": "Actualizează",
-            "updating": "Se actualizează..."
+            "updating": "Se actualizează...",
+            "description": ""
         },
         "esync": "Activați Esync",
         "exit-to-tray": "Ieșiți în System Tray",
@@ -549,8 +907,49 @@
             "no-file": "Nu a fost găsit niciun fișier jurnal",
             "show-in-folder": "Afișați fișierul jurnal în dosar",
             "upload": {
-                "actions": "Action"
-            }
+                "actions": "Action",
+                "delete": "",
+                "hours-ago": "",
+                "title": "",
+                "upload-date": "",
+                "error": {
+                    "title": "",
+                    "manual_upload": "",
+                    "content": ""
+                },
+                "uploading": {
+                    "title": "Încărcați",
+                    "content": ""
+                },
+                "open": "",
+                "header": "",
+                "no-files": "",
+                "confirm": {
+                    "content": "",
+                    "title": ""
+                },
+                "minutes-ago": "",
+                "done": {
+                    "content": "",
+                    "title": ""
+                },
+                "button": ""
+            },
+            "join-heroic-discord": "",
+            "descriptiveNames": {
+                "legendary": "",
+                "nile": "",
+                "gog": "",
+                "zoom": "",
+                "game-log": "",
+                "heroic": "",
+                "itchio": "",
+                "steam": ""
+            },
+            "show-uploads": "",
+            "error": "",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "mangohud": "Activați Mangohud (Mangohud trebuie instalat)",
         "manualsync": {
@@ -568,21 +967,18 @@
         "offlinemode": "Rulați jocul offline",
         "prefered_language": "Limba preferată (Codul de limbă)",
         "preferSystemLibs": "Preferați bibliotecile de sistem",
-        "primerun": {
-            "confirmation": {
-                "message": "Only one graphics card was detected in this system. Please note that this option is intended for multi-GPU systems with headless GPUs (like laptops). On single-GPU systems, the GPU is automatically used & enabling this option can cause issues. Do you really want to enable this option?",
-                "title": "Only 1 GPU detected"
-            },
-            "description": "Use Dedicated Graphics Card"
-        },
         "runexe": {
             "message": "Trageți și plasați fișiere aici",
-            "title": "Rulați EXE pe Prefix"
+            "title": "Rulați EXE pe Prefix",
+            "description": ""
         },
         "savefolder": {
             "not-found": "Save folder not found, please select it manually (click to retry)",
             "placeholder": "Selectați folderul exact de salvare a jocurilor",
-            "warning": "Please check twice if the path is correct (click to retry)"
+            "warning": "Please check twice if the path is correct (click to retry)",
+            "retry": "",
+            "title": "",
+            "detect-failed": ""
         },
         "select_theme": "Selectează tema",
         "showfps": "Afișați FPS (DX9, 10 și 11)",
@@ -598,12 +994,286 @@
         "showMetalOverlay": "Afișați statistici suprapuse",
         "alt-nile-bin": "Alegeți un binar alternativ pentru Nil",
         "autodxvknvapi": "Instalare/Actualizare automată DXVK-NVAPI în Prefix",
-        "msync": "Activați Esync"
+        "msync": "Activați Esync",
+        "WoW64": "",
+        "frameless-window": {
+            "confirmation": {
+                "message": "",
+                "title": ""
+            },
+            "description": ""
+        },
+        "download-proton-steam": "",
+        "scripts": "",
+        "wineWayland": "",
+        "after-launch-script-path": "",
+        "experimental_features": {
+            "cometSupport": "",
+            "enableNewDesign": "",
+            "enableHelp": "",
+            "zoomPlatform": ""
+        },
+        "hdr": "",
+        "show_valve_proton": {
+            "wine_selector_warning": "",
+            "confirmation": {
+                "show": "",
+                "title": "",
+                "dont_show": "",
+                "message": ""
+            },
+            "label": "",
+            "info_label": ""
+        },
+        "dxfpslimit": "",
+        "allow_installation_broken_anticheat": {
+            "confirmation": {
+                "understand": "",
+                "title": "",
+                "message": ""
+            },
+            "label": ""
+        },
+        "gamescope": {
+            "enableLimiter": "",
+            "enableUpscaling": "",
+            "enableForceGrabCursor": "",
+            "warningFlatpak": "",
+            "missingMsg": "",
+            "additionalOptionsWarning": "",
+            "additionalOptionsDocs": "",
+            "enableLimiter-description": "",
+            "enableAdaptiveSync": "",
+            "enableHDR": "",
+            "enableUpscaling-description": ""
+        },
+        "enable-quick-sync-menu": "",
+        "no-tray-icon": "",
+        "analyticsOptIn": "",
+        "disablePlaytimeSync": "",
+        "verboseLogs": {
+            "description": "",
+            "hint": ""
+        },
+        "before-launch-script-path": "",
+        "disableUMU": "",
+        "advertiseAvxForRosetta": "",
+        "custom_css": {
+            "warning": ""
+        },
+        "start-in-console-mode": "",
+        "disable_gog_presence": "",
+        "tools": {
+            "selectExe": "Selectați EXE",
+            "open": "",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "gamepad-repeat-frequency": "",
+        "fsync-description": "",
+        "hide-window-on-protocol-launch": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "steamRuntime": {
+            "label": "",
+            "noRuntimeOption": "",
+            "defaultLabel": ""
+        },
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "nvidiaprime": {
+            "description": ""
+        },
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "gamepad-initial-repeat-delay": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "steamLaunchTarget": {
+            "downloadBuild": "Download",
+            "missingBuild": "Descărcat total",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": "",
+            "missingRuntime": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
+        },
+        "alt-aurelia-bin": "",
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": "",
+        "backups-restore-confirm": "",
+        "backups": "",
+        "wineWayland-description": "",
+        "useOptiScaler": "",
+        "backups-error-removed": "",
+        "disableNTSync": "",
+        "useOptiScaler-description": "",
+        "nvapiMode": {
+            "off": "",
+            "auto": "",
+            "label": "",
+            "force": ""
+        },
+        "disableProtonFixes-description": "",
+        "backups-restore-failed": "",
+        "hdrMode": {
+            "off": "",
+            "auto": "",
+            "force": "",
+            "label": ""
+        },
+        "umuGameId": "",
+        "maxSaveBackupSize": "",
+        "disableGuideButton": {
+            "description": ""
+        },
+        "backups-empty": "",
+        "wineprefix-save-warning": "",
+        "backups-current": "",
+        "disableNTSync-description": "",
+        "disableProtonFixes": "",
+        "backups-summary": "",
+        "backups-open-folder": "",
+        "backups-error-failed": "",
+        "backupSaves": "",
+        "backups-already-current-title": "",
+        "enable-controller-in-console-mode": "",
+        "backups-already-current-body": "",
+        "backups-restored-body": "",
+        "gamepad-deadzone": "",
+        "fsr4Upgrade-description": "",
+        "backupSize": "",
+        "dlssUpgrade-description": "",
+        "backups-error-incomplete": "",
+        "backups-restored-title": "",
+        "fsr4Upgrade": "",
+        "backupSaves-description": "",
+        "backups-error-location": "",
+        "disable_guide_button": "",
+        "dlssUpgrade": "",
+        "backups-restore-button": "",
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Se instalează BattlEye Runtime...",
-            "name": "BattlEye AntiCheat Runtime"
+            "name": "BattlEye AntiCheat Runtime",
+            "hint": ""
         },
         "clear-cache": "Goliți memoria cache eroică",
         "copiedToClipboard": "Copiat în Clipboard!",
@@ -615,7 +1285,8 @@
                 "title": "GameMode necesar"
             },
             "installing": "Se instalează EAC Runtime...",
-            "name": "EasyAntiCheat Runtime"
+            "name": "EasyAntiCheat Runtime",
+            "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -633,32 +1304,213 @@
             "log": "Buturuga",
             "other": "Altele",
             "sync": "Salvare-Sincronizare",
-            "wineExt": "Extensii de vin"
+            "wineExt": "Extensii de vin",
+            "gamescope": "",
+            "systemInformation": "",
+            "legacy": "",
+            "categories": "Categorii",
+            "tabs": "",
+            "runners": "",
+            "gamepad": "",
+            "importExport": ""
         },
         "open-config-file": "Deschideți fișierul de configurare",
         "reset-heroic": "Resetează eroic",
         "saves": {
             "label": "Salveaza locatia:",
-            "warning": "Funcția Cloud Saves este în versiune beta, vă rugăm să faceți backup înainte de sincronizare (în cazul în care ceva nu merge bine)"
+            "warning": "Funcția Cloud Saves este în versiune beta, vă rugăm să faceți backup înainte de sincronizare (în cazul în care ceva nu merge bine)",
+            "not_supported": "",
+            "gog_linux_native_warning": ""
         },
         "advanced": {
             "clearCache": {
                 "help8": "Jocuri instalate",
-                "help9": "Game Settings"
+                "help9": "Game Settings",
+                "help1": "",
+                "help3": "",
+                "help10": "",
+                "help7": "",
+                "help5": "",
+                "help6": "",
+                "help2": "",
+                "help4": "",
+                "description": ""
             },
-            "details": "Detalii"
+            "details": "Detalii",
+            "resetHeroic": {
+                "help": "Sigur doriți să resetați Heroic? Acest lucru va elimina toate setările și stocarea în cache, dar nu va elimina jocurile dvs. instalate sau acreditările Epic. Versiunile portabile (AppImage, WinPortable, ...) ale Heroic trebuiesc restartate manual după aceea.",
+                "description": ""
+            },
+            "title": {
+                "resetHeroic": "",
+                "clearCache": "",
+                "clearImagesCache": ""
+            },
+            "clearImagesCache": {
+                "description": ""
+            }
+        },
+        "launchOptions": "Opțiuni de Lansare...",
+        "legacy_warning": "",
+        "systemInformation": {
+            "cpu": "",
+            "gpuWithNumber": "",
+            "cpuDescription": "",
+            "legendaryVersion": "",
+            "systemSpecifications": "",
+            "steamDeck": "",
+            "gpuDriver": "",
+            "os": "",
+            "gpu": "",
+            "gogdlVersion": "",
+            "osVersion": "",
+            "osNameFlatpak": "",
+            "software": "",
+            "cometVersion": "",
+            "memoryStats": "",
+            "systemModel": "",
+            "showDetailed": "",
+            "memory": "",
+            "copyToClipboard": "",
+            "heroicVersion": "",
+            "nileVersion": "",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
+        },
+        "experimental_features": {
+            "title": ""
+        },
+        "offline": {
+            "warning": ""
+        },
+        "gamescope": {
+            "searchMsg": ""
+        },
+        "custom_css": {
+            "title": ""
+        },
+        "steamgriddb": {
+            "apikey": {
+                "title": "",
+                "placeholder": "",
+                "placeholder_saved": ""
+            },
+            "help": {
+                "description": ""
+            }
+        },
+        "section": {
+            "downloads": "Downloads",
+            "launch": "Opțiuni de Lansare...",
+            "wineVersion": "Wine",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "experimental": "",
+            "binaries": "",
+            "graphics": "",
+            "wineTools": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "amazon": "Amazon Games",
+            "epic": "Epic Games",
+            "gamescopeDisplay": "",
+            "legacyGraphics": "",
+            "umu": "",
+            "gog": "",
+            "anticheat": "",
+            "eosOverlay": "",
+            "gamescopeAdditionalOptions": "",
+            "gamescopeUpscaling": "",
+            "gamescopeLimiter": "",
+            "legacySync": ""
+        },
+        "open-game-settings-file-hint": "",
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": "",
+            "gamepad": "",
+            "importExport": "",
+            "runners": ""
+        },
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "back": "Negru",
+                "reset": "Resetează la setările implicite",
+                "prevPage": "",
+                "unbound": "",
+                "alt": "",
+                "main": "",
+                "enter": "",
+                "context": "",
+                "guide": "",
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
+            },
+            "detected": {
+                "empty": "",
+                "custom": "",
+                "charging": "",
+                "full": "",
+                "device": "",
+                "mapping": "",
+                "index": "",
+                "discharging": "",
+                "copy": "",
+                "vendor": "",
+                "description": "",
+                "title": "",
+                "layout": "",
+                "battery": "",
+                "id": "",
+                "notReported": ""
+            },
+            "description": "",
+            "buttonMapping": {
+                "title": "",
+                "description": ""
+            }
+        },
+        "search": {
+            "placeholder": "",
+            "noResults": "",
+            "results": ""
+        },
+        "copySettings": {
+            "description": "",
+            "button": ""
         }
     },
     "Settings": "Setări",
     "sidebar": {
         "collapse": "Restrângeți bara laterală",
-        "uncollapse": "Desfaceți bara laterală"
+        "uncollapse": "Desfaceți bara laterală",
+        "console": "",
+        "storesLogin": ""
     },
     "status": {
         "installing": "Se Instalează",
         "logging": "Autentificare...",
         "processing": "Se procesează fișierele, așteptați",
-        "preparing_login": "Se pregătește autentificare... "
+        "preparing_login": "Se pregătește autentificare... ",
+        "installed": "Instalat",
+        "preparing": ""
     },
     "store": "Magazin",
     "stores": "Magazine",
@@ -682,7 +1534,10 @@
         "show": "Arată"
     },
     "two_col_table": {
-        "save_hint": "Modificările din acest tabel nu sunt salvate automat. Faceți clic pe butonul +"
+        "save_hint": "Modificările din acest tabel nu sunt salvate automat. Faceți clic pe butonul +",
+        "add": "Adaugă",
+        "edit": "",
+        "remove": ""
     },
     "Update Available!": "Actualizare disponibila",
     "userselector": {
@@ -693,14 +1548,18 @@
         "manageaccounts": "Gestionați Conturile",
         "quit": "Părăsește",
         "cancel": "Cancel",
-        "quitMessage": "Esti sigur ca vrei sa renunti?"
+        "quitMessage": "Esti sigur ca vrei sa renunti?",
+        "manage": ""
     },
     "webview": {
         "controls": {
             "back": "Întoarce-te",
             "forward": "Mergi inainte",
             "openInBrowser": "Deschis în browser",
-            "reload": "Reîncarcă pagina"
+            "reload": "Reîncarcă pagina",
+            "enableGameInput": "",
+            "home": "",
+            "disableGameInput": ""
         }
     },
     "wine": {
@@ -709,10 +1568,18 @@
             "link": "Manager de vinuri",
             "not-found": "No Wine versions found. Please click the refresh icon to try again.",
             "title": "Manager de vinuri",
-            "unzipping": "Dezarhivare"
+            "unzipping": "Dezarhivare",
+            "search": "",
+            "loading": "",
+            "open_folder": "",
+            "update": "Update",
+            "settings": "Setări",
+            "no-results": "",
+            "subtitle": ""
         },
         "release": "Data de lansare",
-        "size": "Mărime"
+        "size": "Mărime",
+        "notes": ""
     },
     "externalLink": {
         "dontAskAgain": "Nu mai întreba",
@@ -730,19 +1597,669 @@
     },
     "amazon": "Amazon",
     "prime-gaming": "Prime Gaming",
-    "Amazon Games": "Jocuri Amazon",
+    "Amazon Games": "Amazon Games",
     "winetricks": {
         "install": "Install",
-        "loading": "Loading"
+        "loading": "Loading",
+        "no-components": "",
+        "installing": "",
+        "openGUI": "",
+        "search": "",
+        "loading-available": "",
+        "nothingYet": "",
+        "installed": ""
     },
     "category-settings": {
         "cancel": "Cancel",
-        "warning": "Warning"
+        "warning": "Warning",
+        "add-new-category": "Adaugă o categorie nouă",
+        "remove-category": "Șterge categoria",
+        "delete-question": "Continuarea va șterge permanent această categorie și o va elimina de la toate jocurile. Doriți să continuați?",
+        "new-category": "Categorie nouă"
     },
     "window": {
-        "close": "Închide"
+        "close": "Închide",
+        "minimize": "",
+        "maximize": "",
+        "restore": ""
     },
     "tour": {
-        "back": "Negru"
-    }
+        "back": "Negru",
+        "sidebar": {
+            "welcome": {
+                "title": "",
+                "intro": ""
+            },
+            "quit": "",
+            "docs": "",
+            "library": "",
+            "community": "",
+            "accessibility": "",
+            "wine": "",
+            "login": "",
+            "settings": "",
+            "downloads": "",
+            "accounts": "",
+            "stores": "",
+            "version": "",
+            "communityIntro": "",
+            "welcomeTitle": "",
+            "general": "",
+            "versionTitle": "",
+            "communitySectionTitle": "",
+            "generalTitle": ""
+        },
+        "library": {
+            "gameCard": "",
+            "welcome": {
+                "title": "",
+                "intro2": "",
+                "intro": "",
+                "title2": ""
+            },
+            "filters": "",
+            "search": "",
+            "refresh": "",
+            "end": {
+                "intro": "",
+                "title": ""
+            },
+            "viewToggle": "",
+            "categories": "",
+            "sortInstalled": "",
+            "sortOptions": "",
+            "addGame": "",
+            "sectionActionsTitle": "",
+            "filterControls": "",
+            "welcomeTitle": "",
+            "gameCardTitle": "",
+            "endTitle": "",
+            "sectionActions": "",
+            "filterControlsTitle": "",
+            "actions": "",
+            "empty": "",
+            "actionsTitle": "",
+            "emptyTitle": "",
+            "searchTitle": "Caută"
+        },
+        "next": "",
+        "startTour": "",
+        "skip": "",
+        "done": ""
+    },
+    "analyticsModal": {
+        "disable": "Dezactivare",
+        "enable": "Activare",
+        "info": {
+            "pt1": "Pentru a îmbunătăți aplicația, Heroic colectează date 100% anonime.",
+            "pt2": "Heroic folosește platforma open-source Plausible Analytics pentru a colecta date de bază: Versiunea aplicației, sistemul de operare, Magazinele conectate și Țara.",
+            "pt3": "Nu va colecta niciodată informații personale, inclusiv numele tău de utilizator, adresa IP sau emailul.",
+            "pt4": "Aceste date sunt folosite pentru a ne oferi perspective despre ce să ne concentrăm în continuare, datorită resurselor noastre limitate și feedback-ului utilizatorilor.",
+            "pt5": "Plausible Analytics este complet conform cu GDPR, CCPA și PECR.",
+            "pt6": "Pentru transparență, puteți vizualiza datele pe care le colectăm în jurnalele Heroic.",
+            "pt7": "Poți schimba această setare oricând în Setările aplicației."
+        },
+        "title": "Trimite analize anonime"
+    },
+    "adtraction-locked": {
+        "description": "Se pare că domeniul track.adtraction.com nu a putut încărca sau este blocat. În plus, orice achiziție faci în magazinul GOG susține financiar Heroic. Ia în considerare eliminarea blocajului dacă dorești să contribui.",
+        "dont-show-again": "Nu mai afișa acest avertisment",
+        "title": "Adtraction e blocat"
+    },
+    "amazon-luna": "Amazon Luna",
+    "categories-manager": {
+        "add": "Adaugă",
+        "add-placeholder": "Adaugă o categorie nouă",
+        "cancel-remove": "Anulează ștergerea lui \"{{name}}\"",
+        "cancel-rename": "Anulează redenumirea lui \"{{name}}\"",
+        "confirm-remove": "Confirmă ștergerea lui \"{{name}}\"",
+        "confirm-rename": "Confirmă redenumirea lui {{oldName}} ca {{newName}}",
+        "no-categories": "Nicio categorie.",
+        "remove": "Elimină \"{{name}}\"",
+        "title": "Gestionează categoriile",
+        "rename": "Redenumește \"{{name}}\""
+    },
+    "launch": {
+        "options": "Opțiuni de Lansare..."
+    },
+    "emptyLibrary": {
+        "noGames": "",
+        "noResults": "",
+        "noResultsTitle": "Nu s-au găsit jocuri",
+        "description": "",
+        "title": "",
+        "backupHint": ""
+    },
+    "zoom-store": "",
+    "wineExplanation": {
+        "proton-ge": "",
+        "gpt": "",
+        "wine-crossover": "",
+        "wine-staging-macos": "",
+        "proton-cachyos": ""
+    },
+    "discounts": {
+        "region": {
+            "countries": {
+                "IT": "",
+                "ES": "",
+                "FI": "",
+                "GR": "",
+                "RO": "",
+                "NO": "",
+                "KR": "",
+                "US": "",
+                "HU": "",
+                "PT": "",
+                "NL": "",
+                "AU": "",
+                "TW": "",
+                "IL": "",
+                "JP": "",
+                "DK": "",
+                "DE": "",
+                "CZ": "",
+                "FR": "",
+                "UA": "",
+                "GB": "",
+                "SE": "",
+                "CN": "",
+                "RU": "",
+                "CA": "",
+                "PL": "",
+                "BR": "",
+                "CH": "",
+                "TR": "",
+                "ZA": ""
+            },
+            "auto": "",
+            "label": ""
+        },
+        "filters": {
+            "moreFilters": "",
+            "ageRating": "",
+            "os": "",
+            "price": "",
+            "activeCount_other": "",
+            "hideDlcs": "",
+            "ageRatingOption": "",
+            "genres": "",
+            "activeCount_one": "",
+            "lessFilters": "",
+            "rating": "",
+            "sort": "",
+            "genresPlaceholder": "",
+            "features": "",
+            "featuresPlaceholder": "",
+            "ageRatingAll": "Toate",
+            "pageSize": "",
+            "releaseYear": "",
+            "platform": "Platform",
+            "hideOwned": "",
+            "wishlistOnly": "",
+            "platformAny": "",
+            "showMature": ""
+        },
+        "sidebar": "Detalii",
+        "sort": {
+            "priceDesc": "",
+            "trending": "",
+            "priceAsc": "",
+            "releaseDesc": "",
+            "ratingAsc": "",
+            "releaseAsc": "",
+            "ratingDesc": "",
+            "discount": ""
+        },
+        "noMatches": "",
+        "aria": {
+            "pagination": "",
+            "rating": ""
+        },
+        "error": "",
+        "empty": "",
+        "loading": "",
+        "title": "",
+        "pagination": {
+            "prev": ""
+        },
+        "tabs": {
+            "label": "Store",
+            "all": ""
+        },
+        "titleMulti": "Detalii",
+        "currency": {
+            "label": ""
+        },
+        "view": {
+            "label": "",
+            "list": "",
+            "grid": ""
+        },
+        "storeBadge": {
+            "gmgDrmHint": "",
+            "gmgHint": "",
+            "humbleHint": ""
+        },
+        "affiliateBanner": ""
+    },
+    "steamgriddb": {
+        "error": {
+            "no-games": "Nu s-au găsit jocuri",
+            "no-grids": "Nu a fost găsit niciun jurnal pentru acest joc",
+            "search": "",
+            "grids": ""
+        },
+        "picker": {
+            "search": "",
+            "title": "",
+            "select-game": ""
+        }
+    },
+    "console": {
+        "update": {
+            "hintPrefix": "",
+            "body": "",
+            "title": "",
+            "hintSuffix": ""
+        },
+        "sort": {
+            "label": "Sortează",
+            "last_played": "Ultima Dată Jucat",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
+        "cancel": {
+            "hintSuffix": "",
+            "hintPrefix": ""
+        },
+        "quit": "Ieși din consolă",
+        "hints": {
+            "launch": "Lansează",
+            "sort": "Sortează",
+            "navigate": "Navigați",
+            "quit": "Părăsește",
+            "change_store": "Schimbați magazinul",
+            "hold_quit": "",
+            "toggle_installed": ""
+        },
+        "launching": "Se lansează",
+        "card": {
+            "needsUpdate": "Necesită actualizare"
+        },
+        "filter": {
+            "sideload": "Other",
+            "all": "Toate"
+        },
+        "empty": "Nu există jocuri instalate de afișat. Instalează mai întâi un joc.",
+        "games": "Jocuri instalate",
+        "quitApp": "Ieși din aplicație",
+        "loading": "Se încarcă biblioteca ta…",
+        "install": {
+            "platform": "Platform",
+            "wineLoading": "Loading",
+            "path": "Instalează în",
+            "title": "Instalează jocul",
+            "wineMissing": "Nici o cale selectată",
+            "wine": "Wine"
+        },
+        "cancelInstall": {
+            "title": "Anulezi instalarea?",
+            "message": ""
+        },
+        "cancelUpdate": {
+            "message": "Acest joc se descarcă în prezent. Anulezi actualizarea în curs?",
+            "title": "Anulezi actualizarea?"
+        },
+        "removeFromQueue": {
+            "message": "Acest joc se află în coada de descărcare. Îl elimini din coadă?"
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": "",
+        "quitting": "",
+        "close": {
+            "hintSuffix": ""
+        },
+        "quitHold": {
+            "hintSuffix": ""
+        }
+    },
+    "next": "",
+    "common": {
+        "add": "Adaugă",
+        "cancel": "Cancel",
+        "warning": "Warning",
+        "edit": "",
+        "save": "",
+        "clear_all": "",
+        "duplicate": "",
+        "confirm": "",
+        "remove": ""
+    },
+    "Community": "",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "",
+            "toggle": "",
+            "description": ""
+        }
+    },
+    "Accounts": "",
+    "General": "",
+    "itchio-store": "",
+    "Update available!": "Actualizare disponibila",
+    "support": {
+        "title": "Ajuta-ne",
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": ""
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": ""
+        },
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "",
+            "membership": "",
+            "drmFree": "",
+            "donation": ""
+        },
+        "actions": {
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": "",
+            "open": ""
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "cloudSync": {
+        "back": "Negru",
+        "button": {
+            "download": "Download",
+            "sync": "Sincronizare",
+            "upload": "Încărcați",
+            "view": "",
+            "keep": ""
+        },
+        "column": {
+            "file": "Filtru",
+            "size": "Mărime",
+            "modified": ""
+        },
+        "never": "Niciodată",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "",
+            "cloudEmpty": "",
+            "fileCount_other": ""
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "download": "Downloading",
+            "browse": "",
+            "ignore": "",
+            "defaultPrefix": "",
+            "skip": ""
+        },
+        "back": "Negru",
+        "close": "Închide",
+        "installed-games": "Jocuri instalate",
+        "platform": "Platform",
+        "stage": {
+            "globalSettings": "Setări Globale",
+            "perGameSettings": "",
+            "categories": "",
+            "playtime": "",
+            "libraryCache": "",
+            "sideloadLibrary": "",
+            "credentials": "",
+            "wineMetadata": ""
+        },
+        "step3": {
+            "title": "Setări Globale",
+            "overwrite": "",
+            "playtime_one": "",
+            "none": "",
+            "playtimeHint": "",
+            "categories_other": "",
+            "playtime_other": "",
+            "overwriteBody": "",
+            "categoriesHint": "",
+            "toggle": "",
+            "categories_one": ""
+        },
+        "step6": {
+            "prefixPath": "Prefix de vin",
+            "wine-downloadable": "Download",
+            "prefixPathsHint": "",
+            "installedOKHint": "",
+            "prefixPathsSummary_other": "",
+            "prefixPathsSummary_one": "",
+            "installPathsHint": "",
+            "installPathsSummary_other": "",
+            "wineSummary_one": "",
+            "downloadMissing": "",
+            "wineSummary_other": "",
+            "allGood": "",
+            "installedOKSummary_other": "",
+            "wine-unavailable": "",
+            "wineHint": "",
+            "installPathsSummary_one": "",
+            "installedOKSummary_one": "",
+            "title": ""
+        },
+        "steps": {
+            "global-settings": "Setări Globale",
+            "library-system": "",
+            "credentials": "",
+            "done": "",
+            "summary": "",
+            "pick-file": "",
+            "per-game": ""
+        },
+        "wine-versions": "Versiune Wine",
+        "step7": {
+            "applying": "",
+            "wine-busy-hint": "",
+            "queued_one": "",
+            "rollback-hint": "",
+            "restart-body": "",
+            "restart-title": "",
+            "wine-progress-title": "",
+            "queued_other": "",
+            "success": "",
+            "failure": "",
+            "restart-btn": "",
+            "wine-progress-body": ""
+        },
+        "invalid-backup": "",
+        "step1": {
+            "hint": "",
+            "found": "",
+            "none": "",
+            "title": "",
+            "placeholder": ""
+        },
+        "export": {
+            "summary_other": "",
+            "run": "",
+            "summary_one": "",
+            "output": "",
+            "title": "",
+            "filename": "",
+            "output-placeholder": "",
+            "running": "",
+            "hint": "",
+            "done": "",
+            "failed": "",
+            "pickDir": ""
+        },
+        "categories": "",
+        "import": {
+            "hint": "",
+            "row": "",
+            "open": "",
+            "title": ""
+        },
+        "step4": {
+            "filter": "",
+            "none": "",
+            "title": "",
+            "selectAll": "",
+            "selectAllGames": "",
+            "selected": "",
+            "deselectAll": ""
+        },
+        "platform-limitations": {
+            "paths": "",
+            "works": "",
+            "settings": "",
+            "title": "",
+            "wine": ""
+        },
+        "applying": "",
+        "summaryProperty": "",
+        "rollback": {
+            "run": "",
+            "saved": "",
+            "confirm-title": "",
+            "done": "",
+            "hint": "",
+            "confirm-message": "",
+            "failed": "",
+            "running": ""
+        },
+        "apply": "",
+        "per-game": "",
+        "step5": {
+            "include": "",
+            "title": "",
+            "found": "",
+            "missing": "",
+            "hint": ""
+        },
+        "validating": "",
+        "wizard-title": "",
+        "created": "",
+        "step2": {
+            "title": ""
+        },
+        "sideloaded": "",
+        "next": "",
+        "pick-backup": "",
+        "summaryValue": "",
+        "version": "",
+        "unsupported-format": "",
+        "different-platform": ""
+    },
+    "zoom": {
+        "collections": {
+            "back": "Negru",
+            "close": "Închide",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "gameGroup": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
+        }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": "",
+        "next": "Pagina următoare",
+        "previous": "Pagina anterioară"
+    },
+    "uncategorized": ""
 }

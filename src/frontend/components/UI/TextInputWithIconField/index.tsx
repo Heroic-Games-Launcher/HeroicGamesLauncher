@@ -1,19 +1,21 @@
-import React, { ChangeEvent, FocusEvent, ReactNode } from 'react'
+import { FocusEvent, ReactNode } from 'react'
 import TextInputField from '../TextInputField'
 import SvgButton from '../SvgButton'
 
 interface TextInputWithIconFieldProps {
   htmlId: string
   value: string
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void
+  onChange: (newValue: string) => void
   icon: JSX.Element
   onIconClick: () => void
   afterInput?: ReactNode
   label?: string
+  info?: ReactNode
   placeholder?: string
   disabled?: boolean
   extraClass?: string
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void
+  onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void
 }
 
 const TextInputWithIconField = ({

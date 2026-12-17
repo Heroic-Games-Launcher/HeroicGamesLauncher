@@ -11,25 +11,26 @@ electronTest('webview', async (app) => {
 
     // we have to wait a bit for the webview to properly load these urls
     // it's not great to force a sleep, but without these it's too flaky
-    await page.waitForTimeout(300)
+    await page.waitForTimeout(600)
 
     await expect(page.locator('.WebviewControls__urlInput')).toHaveAttribute(
       'value',
-      'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki'
+      'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki',
+      { timeout: 15000 }
     )
-    await page.waitForTimeout(300)
+    await page.waitForTimeout(600)
 
     // we have to force a src change since we can't really click something reliably
     // inside the webview programatically
     await page.$eval(
       'webview',
-      (el: WebviewTag) => (el.src = 'https://www.google.com/')
+      (el: WebviewTag) => (el.src = 'https://example.com/')
     )
-    await page.waitForTimeout(300)
+    await page.waitForTimeout(600)
 
     await expect(page.locator('.WebviewControls__urlInput')).toHaveAttribute(
       'value',
-      'https://www.google.com/'
+      /^https:\/\/example\.com\//
     )
 
     // go back to previous page in webview's history
@@ -39,16 +40,44 @@ electronTest('webview', async (app) => {
       'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki'
     )
 
-    // go forward again to google.com
+    // go forward again to example.com
     await page.getByTitle('Go forward').click()
     await expect(page.locator('.WebviewControls__urlInput')).toHaveAttribute(
       'value',
-      'https://www.google.com/'
+      /^https:\/\/example\.com\//
     )
-    await page.waitForTimeout(200)
+    await page.waitForTimeout(600)
+
+    // simulate mouse back
+    await page.dispatchEvent('body', 'mouseup', {
+      button: 3,
+      bubbles: true,
+      cancelable: true
+    })
+    await expect(page.locator('.WebviewControls__urlInput')).toHaveAttribute(
+      'value',
+      'https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki'
+    )
+    await page.waitForTimeout(600)
+
+    // simulate mouse forward
+    await page.dispatchEvent('webview', 'mouseup', {
+      button: 4,
+      bubbles: true,
+      cancelable: true
+    })
+    await expect(page.locator('.WebviewControls__urlInput')).toHaveAttribute(
+      'value',
+      /^https:\/\/example\.com\//
+    )
+    await page.waitForTimeout(600)
+
+    // it looks like we can't simulate mouse buttons INSIDE the webview to also test those
 
     // go back twice to end up in the library
+    await page.waitForTimeout(1200)
     await page.getByTitle('Go back').click()
+    await page.waitForTimeout(1500)
     await page.getByTitle('Go back').click()
     await expect(page.getByText('All Games')).toBeVisible()
   })

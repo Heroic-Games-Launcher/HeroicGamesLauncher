@@ -1,9 +1,8 @@
-import React, { useContext } from 'react'
-import { GameInfo } from 'common/types'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faTriangleExclamation } from '@fortawesome/free-solid-svg-icons'
-import ContextProvider from 'frontend/state/ContextProvider'
+import { TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { GameInfo } from 'common/types'
+import { Button, Icon } from 'frontend/components/UI'
+import useGlobalState from 'frontend/state/GlobalStateV2'
 
 interface Props {
   gameInfo: GameInfo
@@ -11,26 +10,21 @@ interface Props {
 
 const ReportIssue = ({ gameInfo }: Props) => {
   const { t } = useTranslation('gamepage')
-  const { setIsSettingsModalOpen } = useContext(ContextProvider)
+  const { openGameLogsModal } = useGlobalState.keys('openGameLogsModal')
 
-  const showReportIssue =
-    gameInfo.is_installed && gameInfo.install.platform !== 'Browser'
-
-  if (!showReportIssue) {
+  if (!gameInfo.is_installed || gameInfo.install.platform === 'Browser') {
     return null
   }
 
   return (
-    <span
-      onClick={() => setIsSettingsModalOpen(true, 'log', gameInfo)}
-      className="clickable reportProblem"
-      role={'button'}
+    <Button
+      variant="ghost"
+      className="reportProblem"
+      onClick={() => openGameLogsModal(gameInfo)}
+      icon={<Icon glyph={TriangleAlert} size="md" />}
     >
-      <>
-        {<FontAwesomeIcon icon={faTriangleExclamation} />}
-        {t('report_problem', 'Report a problem running this game')}
-      </>
-    </span>
+      {t('report_problem', 'Report a problem running this game')}
+    </Button>
   )
 }
 

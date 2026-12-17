@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Box, Typography } from '@mui/material'
 import { Warning as WarningIcon, Info as InfoIcon } from '@mui/icons-material'
 
-import { Dialog, DialogContent, DialogFooter, DialogHeader } from '../Dialog'
+import { Modal, ModalContent, ModalFooter, ModalHeader } from '../Modal'
 import PathSelectionBox from '../PathSelectionBox'
 import TextInputField from '../TextInputField'
 
@@ -59,11 +59,11 @@ export default React.memo(function LibraryCreationDialog({
   if (closed) return <></>
 
   return (
-    <Dialog onClose={onClose} showCloseButton={true}>
-      <DialogHeader>
+    <Modal onClose={onClose} showCloseButton={true}>
+      <ModalHeader>
         {t('settings.libraries.addDialog.header', 'Add Library')}
-      </DialogHeader>
-      <DialogContent>
+      </ModalHeader>
+      <ModalContent>
         <Box display="flex" flexDirection="column" gap={2}>
           <PathSelectionBox
             htmlId={'library-path'}
@@ -80,7 +80,7 @@ export default React.memo(function LibraryCreationDialog({
             htmlId={'library-name'}
             label={t('settings.libraries.addDialog.name', 'Library name')}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={setName}
           ></TextInputField>
         </Box>
 
@@ -110,9 +110,9 @@ export default React.memo(function LibraryCreationDialog({
             </Typography>
           </Box>
         )}
-      </DialogContent>
+      </ModalContent>
 
-      <DialogFooter>
+      <ModalFooter>
         <button
           onClick={addLibrary}
           disabled={!name || !path}
@@ -120,7 +120,7 @@ export default React.memo(function LibraryCreationDialog({
         >
           {t('settings.libraries.addDialog.addButtonLabel', 'Add')}
         </button>
-      </DialogFooter>
-    </Dialog>
+      </ModalFooter>
+    </Modal>
   )
 })

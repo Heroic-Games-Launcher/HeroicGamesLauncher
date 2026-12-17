@@ -1,10 +1,9 @@
-import { logError } from 'backend/logger/logger'
+import { logError, logWarning } from 'backend/logger'
 import { getInfoFromAppleGamingWiki } from '../utils'
 import { axiosClient } from 'backend/utils'
 import { AppleGamingWikiInfo } from 'common/types'
 
-jest.mock('backend/logger/logfile')
-jest.mock('backend/logger/logger')
+jest.mock('backend/logger')
 jest.mock('electron-store')
 
 describe('getInfoFromAppleGamingWiki', () => {
@@ -86,11 +85,26 @@ describe('getInfoFromAppleGamingWiki', () => {
     expect(result).toBeNull()
     expect(logError).toBeCalledWith(
       [
-        'Was not able to get AppleGamingWiki data for The Witcher 3',
+        'Was not able to get AppleGamingWiki data for The Witcher 3: Failed',
         Error('Failed')
       ],
       'ExtraGameInfo'
     )
+  })
+
+  test('warns instead of dumping a stack when the wiki blocks us', async () => {
+    jest.spyOn(axiosClient, 'get').mockRejectedValue({
+      isAxiosError: true,
+      response: { status: 403 },
+      config: { url: 'https://www.applegamingwiki.com/w/api.php' }
+    })
+
+    expect(await getInfoFromAppleGamingWiki('Hades')).toBeNull()
+    expect(logWarning).toHaveBeenCalledWith(
+      'AppleGamingWiki is refusing requests (HTTP 403); its compatibility data will be skipped',
+      'ExtraGameInfo'
+    )
+    expect(logError).not.toHaveBeenCalled()
   })
 })
 

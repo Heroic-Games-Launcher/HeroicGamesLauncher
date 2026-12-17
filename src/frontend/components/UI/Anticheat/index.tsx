@@ -1,29 +1,58 @@
-import React, { MouseEvent, useContext } from 'react'
-import { AntiCheatInfo } from 'common/types'
+import { MouseEvent, useContext, useId, useState } from 'react'
+import { AntiCheatInfo, Runner } from 'common/types'
 import { createNewWindow } from 'frontend/helpers'
-
-import InfoIcon from 'frontend/assets/info_icon.svg?react'
-import DeniedIcon from 'frontend/assets/denied_icon.svg?react'
-import AllowedIcon from 'frontend/assets/rounded_checkmark_icon.svg?react'
-
-import './index.scss'
+import { isFortniteOnLinux } from 'frontend/helpers/anticheat'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
+import './index.scss'
+import Alert from '../Alert'
+import Button from '../Button'
+import DetailList from '../DetailList'
+import FortniteLinuxNotice from './FortniteLinux'
 
 type Props = {
   anticheatInfo: AntiCheatInfo | null
+  appName?: string
+  runner?: Runner
+  // Lets stories and tests pick the platform without the app context.
+  platform?: NodeJS.Platform | 'unknown'
+  compact?: boolean
 }
 
 const awacyUrl = 'https://areweanticheatyet.com/'
 
-export default function Anticheat({ anticheatInfo }: Props) {
+const VARIANTS = {
+  Supported: 'success',
+  Running: 'success',
+  Working: 'success',
+  Broken: 'error',
+  Denied: 'error'
+} as const
+
+export default function Anticheat({
+  anticheatInfo,
+  appName,
+  runner,
+  platform: platformOverride,
+  compact = false
+}: Props) {
   const { t } = useTranslation()
-  const { platform } = useContext(ContextProvider)
+  const { platform: contextPlatform } = useContext(ContextProvider)
+  const platform = platformOverride ?? contextPlatform
+  const [expanded, setExpanded] = useState(!compact)
+  const detailsId = useId()
+
+  // Fortnite on Linux has its own notice, shown even when AreWeAntiCheatYet
+  // has no data for it.
+  if (isFortniteOnLinux(platform, { appName, runner })) {
+    return <FortniteLinuxNotice />
+  }
 
   if (!anticheatInfo) {
     return null
   }
 
+  const variant = VARIANTS[anticheatInfo.status] ?? 'warning'
   const mayNotWork = ['Denied', 'Broken', 'Unknown'].includes(
     anticheatInfo.status
   )
@@ -42,58 +71,100 @@ export default function Anticheat({ anticheatInfo }: Props) {
     createNewWindow(awacyUrl)
   }
 
-  const getIcon = () => {
-    switch (anticheatInfo.status) {
-      case 'Denied':
-        return <DeniedIcon />
-      case 'Broken':
-        return <DeniedIcon />
-      case 'Running':
-        return <AllowedIcon />
-      case 'Supported':
-        return <AllowedIcon />
-      default:
-        return <InfoIcon />
+  const items = [
+    {
+      label: t('anticheat.anticheats', 'Anticheats'),
+      value: anticheatInfo.anticheats.length
+        ? anticheatInfo.anticheats.join(', ')
+        : t('anticheat.removed', 'Anticheat removed')
+    },
+    {
+      label: t('anticheat.status', 'Status'),
+      value: (
+        <>
+          {anticheatInfo.status}
+          {latestUpdate && (
+            <>
+              {' '}
+              <a className="link" href="#" onClick={onLastReferenceClick}>
+                ({t('anticheat.reference', 'Reference')})
+              </a>
+            </>
+          )}
+        </>
+      )
     }
+  ]
+
+  if (platform === 'linux') {
+    items.push({
+      label: t('anticheat.source', 'Source'),
+      value: (
+        <a className="link" href="#" onClick={onAWACYClick}>
+          AreWeAntiCheatYet
+        </a>
+      )
+    })
   }
 
-  return (
-    <div className={`anticheatInfo ${anticheatInfo.status}`}>
-      <div className="statusIcon">{getIcon()}</div>
-      <div className="statusInfo">
-        <h4>{t('anticheat.title', 'This game includes anticheat software')}</h4>
-        {mayNotWork && (
-          <p>
+  const body = (
+    <>
+      {mayNotWork && (
+        <p className="anticheatInfo__note">
+          {t(
+            'anticheat.multiplayer_may_not_work',
+            'Multiplayer features may not work due to denied or broken anticheat support.'
+          )}
+        </p>
+      )}
+      <DetailList layout="inline" items={items} />
+    </>
+  )
+
+  if (compact) {
+    return (
+      <Alert
+        className="anticheatInfo anticheatInfo--compact"
+        title={t('anticheat.title', 'This game includes anticheat software')}
+        variant={variant}
+      >
+        {mayNotWork && !expanded && (
+          <span className="anticheatInfo__summary">
             {t(
               'anticheat.multiplayer_may_not_work',
               'Multiplayer features may not work due to denied or broken anticheat support.'
             )}
-          </p>
-        )}
-        <span>
-          <b>{t('anticheat.anticheats', 'Anticheats')}:</b>&nbsp;
-          {anticheatInfo.anticheats.length
-            ? anticheatInfo.anticheats.join(', ')
-            : 'Anticheat removed'}
-        </span>
-        <span>
-          <b>{t('anticheat.status', 'Status')}:</b> {anticheatInfo.status}&nbsp;
-          {latestUpdate && (
-            <a href="#" onClick={onLastReferenceClick}>
-              ({t('anticheat.reference', 'Reference')})
-            </a>
-          )}
-        </span>
-
-        {platform === 'linux' && (
-          <span>
-            <b>{t('anticheat.source', 'Source')}:</b>&nbsp;
-            <a href="#" onClick={onAWACYClick}>
-              AreWeAntiCheatYet
-            </a>
           </span>
         )}
-      </div>
-    </div>
+        <Button
+          variant="link"
+          className="anticheatInfo__detailsToggle"
+          aria-expanded={expanded}
+          aria-controls={detailsId}
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {expanded
+            ? t('install.anticheat.hideDetails', 'Hide details')
+            : t('install.anticheat.details', 'Details')}
+        </Button>
+        <div
+          id={detailsId}
+          className="anticheatInfo__details"
+          hidden={!expanded}
+        >
+          {body}
+        </div>
+      </Alert>
+    )
+  }
+
+  return (
+    <Alert
+      className="anticheatInfo"
+      title={t('anticheat.title', 'This game includes anticheat software')}
+      variant={variant}
+    >
+      {body}
+    </Alert>
   )
 }

@@ -1,5 +1,3 @@
-import { PositiveInteger } from './base'
-
 import InstallCommand from './install'
 import LaunchCommand from './launch'
 import ListCommand from './list'
@@ -13,6 +11,7 @@ import ImportCommand from './import'
 import CleanupCommand from './cleanup'
 import AuthCommand from './auth'
 import EglSyncCommand from './egl_sync'
+import GetTokenCommand from './get_token'
 
 interface BaseLegendaryCommand {
   '-v'?: true
@@ -23,8 +22,6 @@ interface BaseLegendaryCommand {
   '--version'?: true
   '-J'?: true
   '--pretty-json'?: true
-  '-A'?: PositiveInteger
-  '--api-timeout'?: PositiveInteger
 }
 
 export type LegendaryCommand = BaseLegendaryCommand &
@@ -43,4 +40,5 @@ export type LegendaryCommand = BaseLegendaryCommand &
     | CleanupCommand
     | AuthCommand
     | EglSyncCommand
+    | GetTokenCommand
   )

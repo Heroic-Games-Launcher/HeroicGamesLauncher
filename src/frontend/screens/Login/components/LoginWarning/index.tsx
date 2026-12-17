@@ -1,16 +1,18 @@
 import './index.scss'
-import React from 'react'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader
-} from 'frontend/components/UI/Dialog'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { useTranslation } from 'react-i18next'
-import { amazonLoginPath, epicLoginPath, gogLoginPath } from '../..'
-import { NavLink } from 'react-router-dom'
+import {
+  amazonLoginPath,
+  epicLoginPath,
+  gogLoginPath,
+  zoomLoginPath,
+  humbleBundleLoginPath
+} from '../..'
+import { useNavigate } from 'react-router-dom'
+import Button from 'frontend/components/UI/Button'
 
 interface LoginWarningProps {
-  warnLoginForStore: null | 'epic' | 'gog' | 'amazon'
+  warnLoginForStore: null | 'epic' | 'gog' | 'amazon' | 'zoom' | 'humble-bundle'
   onClose: () => void
 }
 
@@ -19,6 +21,7 @@ const LoginWarning = function ({
   onClose
 }: LoginWarningProps) {
   const { t } = useTranslation('gamepage')
+  const navigate = useNavigate()
 
   if (!warnLoginForStore) {
     return null
@@ -44,20 +47,43 @@ const LoginWarning = function ({
       "You are not logged in with an Amazon account in Heroic. Don't use the store page to login, click the following button instead:"
     )
     loginPath = amazonLoginPath
+  } else if (warnLoginForStore === 'zoom') {
+    textContent = t(
+      'not_logged_in.zoom',
+      "You are not logged in with a Zoom account in Heroic. Don't use the store page to login, click the following button instead:"
+    )
+    loginPath = zoomLoginPath
+  } else if (warnLoginForStore === 'humble-bundle') {
+    textContent = t(
+      'not_logged_in.humble-bundle',
+      "You are not logged in with an Humble bundle account in Heroic. Don't use the store page to login, click the following button instead:"
+    )
+    loginPath = humbleBundleLoginPath
   }
 
   return (
-    <Dialog onClose={onClose} className="notLoggedIn" showCloseButton={true}>
-      <DialogHeader onClose={onClose}>
+    <Modal
+      onClose={onClose}
+      size="sm"
+      className="notLoggedIn"
+      showCloseButton={true}
+    >
+      <ModalHeader>
         {t('not_logged_in.title', 'You are NOT logged in')}
-      </DialogHeader>
-      <DialogContent>
+      </ModalHeader>
+      <ModalContent>
         <p>{textContent}</p>
-        <NavLink className="button" to={loginPath} onClick={onClose}>
-          <span>{t('not_logged_in.login', 'Log in')}</span>
-        </NavLink>
-      </DialogContent>
-    </Dialog>
+        <Button
+          className="notLoggedIn__loginButton"
+          onClick={() => {
+            onClose()
+            navigate(loginPath)
+          }}
+        >
+          {t('not_logged_in.login', 'Log in')}
+        </Button>
+      </ModalContent>
+    </Modal>
   )
 }
 

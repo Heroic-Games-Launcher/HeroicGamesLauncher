@@ -1,8 +1,12 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { useTranslation } from 'react-i18next'
-import ToggleSwitch from '../ToggleSwitch'
 import LibraryContext from 'frontend/screens/Library/LibraryContext'
+import Dropdown from '../Dropdown'
+import FilterOption, { FilterOptionList } from '../FilterOption'
+import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
+import { LayoutGrid, ChevronDown } from 'lucide-react'
+import './index.css'
 
 export default function CategoryFilter() {
   const {
@@ -15,96 +19,88 @@ export default function CategoryFilter() {
 
   const toggleCategory = (category: string) => {
     if (currentCustomCategories.includes(category)) {
-      const newCategories = currentCustomCategories.filter(
-        (cat) => cat !== category
+      setCurrentCustomCategories(
+        currentCustomCategories.filter((cat) => cat !== category)
       )
-      setCurrentCustomCategories(newCategories)
     } else {
       setCurrentCustomCategories([...currentCustomCategories, category])
     }
   }
 
-  const setCategoryOnly = (category: string) => {
-    setCurrentCustomCategories([category])
-  }
-
-  const selectAll = () => {
-    setCurrentCustomCategories(
-      ['preset_uncategorized'].concat(customCategories.listCategories())
-    )
-  }
-
-  const toggleWithOnly = (
-    toggle: JSX.Element,
-    onOnlyClicked: () => void,
-    category: string
-  ) => {
-    return (
-      <div className="toggleWithOnly" key={category}>
-        {toggle}
-        <button className="only" onClick={() => onOnlyClicked()}>
-          {t('header.only', 'only')}
-        </button>
-      </div>
-    )
-  }
-
-  const categoryToggle = (categoryName: string, categoryValue?: string) => {
-    const toggle = (
-      <ToggleSwitch
-        htmlId={categoryValue || categoryName}
-        handleChange={() => toggleCategory(categoryValue || categoryName)}
-        value={currentCustomCategories.includes(categoryValue || categoryName)}
-        title={categoryName}
-      />
-    )
-
-    const onOnlyClick = () => {
-      setCategoryOnly(categoryValue || categoryName)
-    }
-
-    return toggleWithOnly(toggle, onOnlyClick, categoryValue || categoryName)
-  }
-
   const categoriesList = customCategories.listCategories()
 
+  const selectAll = () => {
+    setCurrentCustomCategories(['preset_uncategorized'].concat(categoriesList))
+  }
+
+  const categoryRow = (label: string, value?: string) => {
+    const category = value || label
+
+    return (
+      <FilterOption
+        key={category}
+        label={label}
+        checked={currentCustomCategories.includes(category)}
+        onChange={() => toggleCategory(category)}
+        onOnly={() => setCurrentCustomCategories([category])}
+        onlyLabel={t('header.only', 'only')}
+      />
+    )
+  }
+
   return (
-    <div className="categoriesFilter" data-tour="library-categories">
-      <button className="selectStyle">
-        {t('header.categories', 'Categories')}
-      </button>
-      <div className="dropdown">
+    <Dropdown
+      buttonClass="pill"
+      className="categoriesFilter"
+      dataTour="library-categories"
+      title={
+        <>
+          <Icon glyph={LayoutGrid} size="md" />
+          <span className="dropdownButton__label">
+            {t('header.categories', 'Categories')}
+          </span>
+          <CountBadge
+            count={currentCustomCategories.length}
+            label={t('header.categories_selected', {
+              count: currentCustomCategories.length,
+              defaultValue_one: '{{count}} category selected',
+              defaultValue_other: '{{count}} categories selected'
+            })}
+          />
+          <Icon glyph={ChevronDown} size="sm" />
+        </>
+      }
+    >
+      <FilterSection>
         {categoriesList.length === 0 && (
-          <>
-            <span>
-              {t(
-                'header.no_categories',
-                'No custom categories. Add categories using each game menu.'
-              )}
-            </span>
-            <hr />
-          </>
+          <p className="FilterSection__empty">
+            {t(
+              'header.no_categories',
+              'No custom categories. Add categories using each game menu.'
+            )}
+          </p>
         )}
-        {categoriesList.map((category) => categoryToggle(category))}
-        {categoryToggle(
-          t('header.uncategorized', 'Uncategorized'),
-          'preset_uncategorized'
-        )}
-        <hr />
-        <button
-          type="reset"
-          className="button is-primary"
-          onClick={() => selectAll()}
-        >
-          {t('header.select_all', 'Select All')}
-        </button>
-        <button
-          className="button is-secondary is-small"
+        <FilterOptionList>
+          {categoriesList.map((category) => categoryRow(category))}
+          {categoryRow(
+            t('uncategorized', 'Uncategorized'),
+            'preset_uncategorized'
+          )}
+        </FilterOptionList>
+      </FilterSection>
+
+      <div className="FilterActions">
+        <Button variant="ghost" size="sm" onClick={() => selectAll()}>
+          {t('header.select_all', 'Select all')}
+        </Button>
+        <Button
+          variant="secondary"
+          size="sm"
           onClick={() => setShowCategories(true)}
         >
-          {t('categories-manager.title', 'Manage Categories')}
-        </button>
+          {t('categories-manager.title', 'Manage categories')}
+        </Button>
       </div>
-    </div>
+    </Dropdown>
   )
 }

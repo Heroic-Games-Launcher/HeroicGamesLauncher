@@ -1,4 +1,3 @@
-import React from 'react'
 import LibrarySearchBar from '../LibrarySearchBar'
 import CategoryFilter from '../CategoryFilter'
 import LibraryFilters from '../LibraryFilters'
@@ -11,7 +10,7 @@ export default function Header() {
         <div className="Header__search">
           <LibrarySearchBar />
         </div>
-        <span className="Header__filters">
+        <span className="Header__filters" data-tour="library-filter-controls">
           <CategoryFilter />
           <LibraryFilters />
         </span>

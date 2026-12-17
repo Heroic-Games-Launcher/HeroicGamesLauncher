@@ -5,7 +5,9 @@
         "copy": "Копировать",
         "copied": "Скопировано!",
         "error": "Ошибка. Попробуйте другой код",
-        "loading": "Загрузка"
+        "loading": "Загрузка",
+        "close": "Закрыть",
+        "itchio_error": "Ошибка. Попробуйте другой код"
     },
     "message": {
         "part1": "Чтобы войти и начать устанавливать игры, сперва необходимо выполнить следующие действия:",
@@ -21,5 +23,44 @@
         "error": "Ошибка",
         "loading": "Загружается список игр. Пожалуйста, подождите"
     },
-    "welcome": "Добро пожаловать!"
+    "welcome": "Добро пожаловать!",
+    "itchio": {
+        "paste_and_login": "Вставить из буфера обмена и войти",
+        "api_key_placeholder": "Вставьте ваш API ключ",
+        "instructions": ""
+    },
+    "sid": {
+        "paste_and_login": "Вставить из буфера обмена и войти",
+        "placeholder": ""
+    },
+    "steam": {
+        "notice": {
+            "text": "",
+            "title": "Внимание",
+            "agree": "Я согласен"
+        },
+        "qr": {
+            "denied": "",
+            "scanned": "",
+            "offline": "",
+            "expired": "",
+            "caption": "",
+            "title": "",
+            "error": ""
+        },
+        "error": "",
+        "username": "Имя пользователя",
+        "guard": {
+            "email": "",
+            "device": "Вставьте ваш Steam Guard код",
+            "placeholder": "Код Steam Guard",
+            "deviceConfirmation": ""
+        },
+        "submitCode": "",
+        "accountName": "",
+        "signingIn": "",
+        "password": "Пароль",
+        "welcome": "",
+        "loadingLibrary": ""
+    }
 }

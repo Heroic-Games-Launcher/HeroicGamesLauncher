@@ -3,7 +3,7 @@ import { Box, MenuItem } from '@mui/material'
 import { Add as AddIcon } from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
 
-import { useShallowGlobalState } from 'frontend/state/GlobalStateV2'
+import useGlobalState from 'frontend/state/GlobalStateV2'
 import { SelectField } from 'frontend/components/UI/index'
 
 import LibrarySelectorItem from './LibrarySelectorItem'
@@ -21,7 +21,7 @@ export default React.memo(function LibrarySelector({
   showAddOption
 }: Props) {
   const { t } = useTranslation()
-  const { libraries } = useShallowGlobalState('libraries')
+  const { libraries } = useGlobalState.keys('libraries')
   const [showLibraryCreationDialog, setShowLibraryCreationDialog] =
     useState(false)
 

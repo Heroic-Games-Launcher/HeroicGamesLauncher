@@ -11,6 +11,7 @@ const initialContext: GameContextType = {
   gameInstallInfo: null,
   is: {
     installing: false,
+    importing: false,
     installingWinetricksPackages: false,
     installingRedist: false,
     launching: false,
@@ -30,7 +31,8 @@ const initialContext: GameContextType = {
     syncing: false,
     uninstalling: false,
     updating: false,
-    win: false
+    win: false,
+    notPlayableOffline: false
   },
   status: undefined,
   wikiInfo: null

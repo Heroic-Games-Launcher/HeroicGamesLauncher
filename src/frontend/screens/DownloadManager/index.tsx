@@ -1,15 +1,33 @@
 import './index.css'
 
-import React, { useEffect, useState } from 'react'
+import React, { DragEvent, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import classNames from 'classnames'
+import { CircleCheck, Download, Inbox, ListOrdered, Trash2 } from 'lucide-react'
 import { DMQueueElement, DownloadManagerState } from 'common/types'
-import { UpdateComponent } from 'frontend/components/UI'
+import {
+  Badge,
+  Button,
+  EmptyState,
+  Icon,
+  PageHeader,
+  Panel,
+  SettingsCard,
+  UpdateComponent
+} from 'frontend/components/UI'
 import ProgressHeader from './components/ProgressHeader'
 import DownloadManagerHeader from './DownloadManagerHeader'
 import { downloadManagerStore } from 'frontend/helpers/electronStores'
 import { DMQueue } from 'frontend/types'
 import DownloadManagerItem from './components/DownloadManagerItem'
+import DownloadLimit from './components/DownloadLimit'
+
 import { hasHelp } from 'frontend/hooks/hasHelp'
+
+function getDropSide(event: DragEvent<HTMLDivElement>): 'above' | 'below' {
+  const rect = event.currentTarget.getBoundingClientRect()
+  return event.clientY < rect.top + rect.height / 2 ? 'above' : 'below'
+}
 
 export default React.memo(function DownloadManager(): JSX.Element | null {
   const { t } = useTranslation()
@@ -18,10 +36,16 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
   const [plannendElements, setPlannendElements] = useState<DMQueueElement[]>([])
   const [currentElement, setCurrentElement] = useState<DMQueueElement>()
   const [finishedElem, setFinishedElem] = useState<DMQueueElement[]>()
+  const [draggedAppName, setDraggedAppName] = useState<string>()
+  const [dropTarget, setDropTarget] = useState<{
+    appName: string
+    side: 'above' | 'below'
+  }>()
+  const draggedAppNameRef = useRef<string>()
 
   hasHelp(
     'downloadManager',
-    t('help.title.downloadManager', 'Download Manager'),
+    t('help.title.downloadManager', 'Download manager'),
     <p>
       {t('help.content.downloadManager', 'Shows current and past downloads.')}
     </p>
@@ -89,98 +113,201 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
       })) ||
     []
 
-  /*
-    Other Keys:
-    t('queue.label.empty', 'Nothing to download')
-    t('download-manager.install-type.install', 'Install')
-    t('download-manager.install-type.update', 'Update')
-    */
+  const finishDrag = () => {
+    draggedAppNameRef.current = undefined
+    setDraggedAppName(undefined)
+    setDropTarget(undefined)
+  }
+
+  const reorderProps = (el: DMQueueElement, index: number) => {
+    const appName = el.params.appName
+    const previous = plannendElements[index - 1]
+    const next = plannendElements[index + 1]
+
+    return {
+      dragging: draggedAppName === appName,
+      dropSide: dropTarget?.appName === appName ? dropTarget.side : null,
+      canMoveUp: Boolean(previous),
+      canMoveDown: Boolean(next),
+      onMove: (direction: 'up' | 'down') => {
+        const target = direction === 'up' ? previous : next
+        if (!target) return
+        window.api.reorderDMQueueItem(
+          appName,
+          target.params.appName,
+          direction === 'up' ? 'before' : 'after'
+        )
+      },
+      onDragStart: (event: DragEvent<HTMLDivElement>) => {
+        // #app cancels every drag to stop images/links from being dragged.
+        event.stopPropagation()
+        draggedAppNameRef.current = appName
+        setDraggedAppName(appName)
+        event.dataTransfer.effectAllowed = 'move'
+        event.dataTransfer.setData('text/plain', appName)
+      },
+      onDragEnter: (event: DragEvent<HTMLDivElement>) => {
+        const dragged = draggedAppNameRef.current
+        if (!dragged || dragged === appName) return
+        event.preventDefault()
+      },
+      onDragOver: (event: DragEvent<HTMLDivElement>) => {
+        const dragged = draggedAppNameRef.current
+        if (!dragged || dragged === appName) return
+        event.preventDefault()
+        event.dataTransfer.dropEffect = 'move'
+        const side = getDropSide(event)
+        setDropTarget((current) =>
+          current?.appName === appName && current.side === side
+            ? current
+            : { appName, side }
+        )
+      },
+      onDrop: (event: DragEvent<HTMLDivElement>) => {
+        event.preventDefault()
+        const dragged = draggedAppNameRef.current
+        if (dragged && dragged !== appName) {
+          window.api.reorderDMQueueItem(
+            dragged,
+            appName,
+            getDropSide(event) === 'above' ? 'before' : 'after'
+          )
+        }
+        finishDrag()
+      },
+      onDragEnd: finishDrag
+    }
+  }
 
   return (
-    <>
-      <h4
-        style={{
-          padding: 'var(--space-xl) var(--space-md) 0',
-          textAlign: 'start'
-        }}
-      >
-        {t('download-manager.title', 'Downloads')}
-      </h4>
-      {
-        <>
-          <ProgressHeader
-            state={state}
-            appName={currentElement?.params?.appName ?? ''}
-          />
-          {currentElement && (
-            <div className="downloadManager">
-              <div
-                style={
-                  !currentElement ? { backgroundColor: 'transparent' } : {}
-                }
-                className="downloadList"
-              >
-                <h5 className="downloadManagerCurrentSectionTitle">
-                  {t('queue.label.downloading', 'Downloading')}
-                </h5>
-                <div className="dmItemList">
-                  <DownloadManagerHeader time="started" />
-                  <DownloadManagerItem
-                    element={currentElement}
-                    current={true}
-                    state={state}
-                  />
-                </div>
-              </div>
-            </div>
+    <div className="DownloadManager">
+      <div className="DownloadManager__wrapper">
+        <PageHeader
+          title={t('download-manager.title', 'Downloads')}
+          description={t(
+            'download-manager.pageSubtitle',
+            'What is installing now, what comes next and what is already done'
           )}
-          <h5 className="downloadManagerQueuedSectionTitle">
-            {t('queue.label.queued', 'Queued')}
-          </h5>
-          <div className="dmItemList">
-            <DownloadManagerHeader time="queued" />
+        />
+        <Panel
+          tone="glass"
+          padding="lg"
+          className={classNames('DownloadManager__current', {
+            'DownloadManager__current--idle': !currentElement
+          })}
+        >
+          {currentElement ? (
+            <>
+              <DownloadManagerItem
+                element={currentElement}
+                current={true}
+                state={state}
+                variant="hero"
+                extraAction={
+                  currentElement.params.runner === 'steam' ? (
+                    <DownloadLimit />
+                  ) : undefined
+                }
+              />
+              <ProgressHeader
+                state={state}
+                appName={currentElement.params.appName}
+                runner={currentElement.params.runner}
+              />
+            </>
+          ) : (
+            <EmptyState
+              glyph={Download}
+              title={t('queue.label.empty', 'Nothing to download')}
+              description={t(
+                'download-manager.empty.current',
+                'Games you install or update show their progress here.'
+              )}
+            />
+          )}
+        </Panel>
+
+        {/* with nothing downloading and nothing queued the hero already says
+            the queue is empty, so the section would only repeat it */}
+        {(currentElement || plannendElements.length > 0) && (
+          <SettingsCard
+            title={t('queue.label.queued', 'Queued')}
+            glyph={ListOrdered}
+            meta={<Badge>{plannendElements.length}</Badge>}
+            className="DownloadManager__section"
+          >
             {plannendElements.length > 0 ? (
-              plannendElements.map((el) => (
-                <DownloadManagerItem
-                  key={el.params.appName}
-                  element={el}
-                  current={false}
-                />
-              ))
+              <div
+                className="DownloadList"
+                onDragLeave={(event) => {
+                  if (
+                    !event.currentTarget.contains(
+                      event.relatedTarget as Node | null
+                    )
+                  ) {
+                    setDropTarget(undefined)
+                  }
+                }}
+              >
+                <DownloadManagerHeader time="queued" />
+                {plannendElements.map((el, index) => (
+                  <DownloadManagerItem
+                    key={`${el.params.runner}-${el.params.appName}`}
+                    element={el}
+                    current={false}
+                    position={index + 1}
+                    reorder={reorderProps(el, index)}
+                  />
+                ))}
+              </div>
             ) : (
-              <DownloadManagerItem current={false} />
+              <EmptyState
+                glyph={Inbox}
+                title={t(
+                  'download-manager.empty.queue.title',
+                  'Queue is empty'
+                )}
+                description={t(
+                  'download-manager.empty.queue.description',
+                  'Downloads you start while another one is running wait here.'
+                )}
+              />
             )}
-          </div>
-        </>
-      }
-      {!!doneElements?.length && (
-        <div className="downloadManager">
-          <div className="downloadList">
-            <span>
-              <h5 className="downloadManagerQueuedSectionTitle">
-                {t('queue.label.finished', 'Completed')}
-                <button
-                  className="button is-text"
-                  onClick={() => handleClearList()}
-                >
-                  {t('queue.label.clear', 'Clear List')}
-                </button>
-              </h5>
-            </span>
-            <div className="dmItemList">
+          </SettingsCard>
+        )}
+
+        {!!doneElements.length && (
+          <SettingsCard
+            title={t('queue.label.finished', 'Completed')}
+            glyph={CircleCheck}
+            meta={<Badge>{doneElements.length}</Badge>}
+            actions={
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={<Icon glyph={Trash2} size="md" />}
+                onClick={() => handleClearList()}
+              >
+                {t('queue.label.clear', 'Clear list')}
+              </Button>
+            }
+            className="DownloadManager__section"
+          >
+            <div className="DownloadList DownloadList--finished">
               <DownloadManagerHeader time="finished" />
-              {doneElements.map((el, key) => (
+              {doneElements.map((el) => (
                 <DownloadManagerItem
-                  key={key}
+                  key={`${el.params.appName}-${el.endTime}`}
                   element={el}
                   current={false}
                   handleClearItem={handleClearItem}
+                  showStatusColumn
                 />
               ))}
             </div>
-          </div>
-        </div>
-      )}
-    </>
+          </SettingsCard>
+        )}
+      </div>
+    </div>
   )
 })

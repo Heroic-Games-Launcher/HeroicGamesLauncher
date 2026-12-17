@@ -1,7 +1,7 @@
 import { ProtonDBCompatibilityInfo } from 'common/types'
 import { AxiosError } from 'axios'
 import { axiosClient } from 'backend/utils'
-import { logDebug, logError, LogPrefix } from 'backend/logger/logger'
+import { logDebug, logError, LogPrefix } from 'backend/logger'
 
 export async function getInfoFromProtonDB(
   steamID: string | undefined
@@ -30,8 +30,10 @@ export async function getInfoFromProtonDB(
     logDebug('No response when getting ProtonDB info')
     return null
   }
-  const resp_str = JSON.stringify(response.data)
-  logDebug(`ProtonDB data for ${steamID} ${resp_str}`)
+  logDebug(
+    `ProtonDB tier for ${steamID}: ${response.data?.tier ?? 'unknown'}`,
+    LogPrefix.ExtraGameInfo
+  )
 
   if (!response.data?.tier) {
     logError('No tier in response, API changed?')

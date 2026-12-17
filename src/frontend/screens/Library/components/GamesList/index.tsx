@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useRef } from 'react'
 import { GameInfo, Runner } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 import cx from 'classnames'
 import GameCard from '../GameCard'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { useTranslation } from 'react-i18next'
 
 interface Props {
   library: GameInfo[]
@@ -27,13 +27,13 @@ const scrollCardIntoView = (ev: FocusEvent) => {
 
   if (rect.top < 100) {
     // if it's too close to the top, scroll a bit down
-    window.scrollTo({
+    document.body.scrollTo({
       top: trgt.parentElement!.offsetTop - 200,
       behavior: 'smooth'
     })
   } else if (rect.bottom > windowHeight - 100) {
     // if it's too close to the bottom, scroll a bit up
-    window.scrollTo({
+    document.body.scrollTo({
       top: trgt.parentElement!.offsetTop - windowHeight + rect.height + 150,
       behavior: 'smooth'
     })
@@ -51,7 +51,6 @@ const GamesList = ({
 }: Props): JSX.Element => {
   const { gameUpdates, allTilesInColor, titlesAlwaysVisible } =
     useContext(ContextProvider)
-  const { t } = useTranslation()
   const listRef = useRef<HTMLDivElement | null>(null)
   const { activeController } = useContext(ContextProvider)
 
@@ -125,14 +124,6 @@ const GamesList = ({
       })}
       ref={listRef}
     >
-      {layout === 'list' && (
-        <div className="gameListHeader">
-          <span>{t('game.title', 'Game Title')}</span>
-          <span>{t('game.status', 'Status')}</span>
-          <span>{t('game.store', 'Store')}</span>
-          <span>{t('wine.actions', 'Action')}</span>
-        </div>
-      )}
       {!!library.length &&
         library.map((gameInfo, index) => {
           const { app_name, is_installed, runner } = gameInfo
@@ -149,7 +140,10 @@ const GamesList = ({
             return null
           }
 
-          const hasUpdate = is_installed && gameUpdates?.includes(app_name)
+          const hasUpdate =
+            supportsCapability(runner, 'update') &&
+            is_installed &&
+            gameUpdates?.includes(app_name)
           return (
             <GameCard
               key={`${runner}_${app_name}${isFirstLane ? '_firstlane' : ''}`}

@@ -1,8 +1,8 @@
-import { crc32 } from 'crc'
+import { crc32 } from 'zlib'
 import { existsSync, mkdirSync } from 'graceful-fs'
 import { join } from 'path'
 import { GameInfo } from 'common/types'
-import { logError, logInfo, LogPrefix } from '../../logger/logger'
+import { logError, logInfo, LogPrefix } from 'backend/logger'
 import {
   checkImageExistsAlready,
   createImage,
@@ -63,6 +63,8 @@ async function prepareImagesForSteam(props: {
     LogPrefix.Shortcuts
   )
 
+  const errors: string[] = []
+
   let bkgDataUrl = ''
   if (!props.steamID) {
     await generateImage(props.gameInfo.art_cover, 1920, 620)
@@ -71,8 +73,6 @@ async function prepareImagesForSteam(props: {
         errors.push(`Failed to generate background image with ${error}`)
       )
   }
-
-  const errors: string[] = []
   const images = new Map<string, string>([
     [
       coverArt,
@@ -138,6 +138,8 @@ async function prepareImagesForSteam(props: {
       LogPrefix.Shortcuts
     )
   }
+
+  return { coverArt, headerArt, backGroundArt, logoArt }
 }
 
 function removeImagesFromSteam(props: {

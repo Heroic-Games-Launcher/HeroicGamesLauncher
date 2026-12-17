@@ -1,18 +1,44 @@
 import './index.css'
 
-import React, { useCallback, useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useState } from 'react'
 
-import { GameInfo, GameStatus, Runner } from 'common/types'
+import { GameInfo, GameStatus, MoveUnify, Runner } from 'common/types'
+import { supportsCapability } from 'common/runnerCapabilities'
 
-import { createNewWindow, repair } from 'frontend/helpers'
+import { createNewWindow } from 'frontend/helpers'
+import { repair } from 'frontend/helpers/library'
 import { useTranslation } from 'react-i18next'
 import ContextProvider from 'frontend/state/ContextProvider'
 import { NavLink } from 'react-router-dom'
 
-import { InstallModal } from 'frontend/screens/Library/components'
-import { CircularProgress } from '@mui/material'
+import { CircularProgress, SvgIcon } from '@mui/material'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
+import SteamMoveModal from './SteamMoveModal'
+import { steamCompatdataPrefix } from 'common/steamPrefix'
 import GameContext from '../GameContext'
+import { openInstallGameModal } from 'frontend/state/InstallGameModal'
+import useGlobalState from 'frontend/state/GlobalStateV2'
+import EditGameDialog from 'frontend/components/UI/EditGameDialog'
+
+import {
+  ArrowUpCircle,
+  CircleCheck,
+  ExternalLink,
+  FileSearch,
+  FolderOpen,
+  HardDriveDownload,
+  Info,
+  List,
+  MonitorX,
+  Pencil,
+  PictureInPicture,
+  ShoppingCart,
+  Trash2,
+  Wine
+} from 'lucide-react'
+import { Icon, MenuItem } from 'frontend/components/UI'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faLinux, faSteam } from '@fortawesome/free-brands-svg-icons'
 
 interface Props {
   appName: string
@@ -43,13 +69,11 @@ export default function GamesSubmenu({
   onShowModifyInstall,
   gameInfo
 }: Props) {
-  const {
-    refresh,
-    platform,
-    libraryStatus,
-    showDialogModal,
-    setIsSettingsModalOpen
-  } = useContext(ContextProvider)
+  const { refresh, platform, libraryStatus, showDialogModal } =
+    useContext(ContextProvider)
+  const { openGameCategoriesModal } = useGlobalState.keys(
+    'openGameCategoriesModal'
+  )
   const { is, gameSettings } = useContext(GameContext)
   const isWin = platform === 'win32'
   const isLinux = platform === 'linux'
@@ -59,15 +83,17 @@ export default function GamesSubmenu({
   const [hasShortcuts, setHasShortcuts] = useState(false)
   const [eosOverlayEnabled, setEosOverlayEnabled] = useState<boolean>(false)
   const [eosOverlayRefresh, setEosOverlayRefresh] = useState<boolean>(false)
-  const [showModal, setShowModal] = useState(false)
   const eosOverlayAppName = '98bc04bc842e4906993fd6d6644ffb8d'
   const [showUninstallModal, setShowUninstallModal] = useState(false)
+  const [showSteamMoveModal, setShowSteamMoveModal] = useState(false)
   const [protonDBurl, setProtonDBurl] = useState(
     `https://www.protondb.com/search?q=${title}`
   )
   const { t } = useTranslation('gamepage')
   const isSideloaded = runner === 'sideload'
   const isThirdPartyManaged = !!gameInfo.thirdPartyManagedApp
+  const canUpdate = supportsCapability(runner, 'update')
+  const canRepair = supportsCapability(runner, 'repair')
 
   async function onMoveInstallYesClick() {
     const { defaultInstallPath } = await window.api.requestAppSettings()
@@ -82,7 +108,66 @@ export default function GamesSubmenu({
     }
   }
 
+  // Progress and errors arrive through the game status, like other moves.
+  async function moveSteamGame(path: string, unify?: MoveUnify) {
+    const outcome = await window.api.moveInstall({
+      appName,
+      path,
+      runner,
+      // Required by the modal; only restarts a running Steam.
+      restartSteam: true,
+      unify
+    })
+    if (outcome?.warnings?.length) {
+      showDialogModal({
+        showDialog: true,
+        title: t('box.warning.title', 'Warning'),
+        message: (
+          <div className="steamMoveMessage">
+            {outcome.warnings.join('\n\n')}
+          </div>
+        ),
+        buttons: [{ text: t('box.ok', 'OK') }]
+      })
+      return
+    }
+    if (!outcome?.duplicate) return
+    // Installed in both libraries: offer to keep the destination's copy.
+    showDialogModal({
+      showDialog: true,
+      title: t('box.move.steam-duplicate.title', 'Game already installed'),
+      message: (
+        <div className="steamMoveMessage">
+          {t(
+            'box.move.steam-duplicate.message',
+            '{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.',
+            { game: title, destination: path }
+          )}
+        </div>
+      ),
+      buttons: [
+        {
+          text: t(
+            'box.move.steam-duplicate.keep-destination',
+            'Keep destination copy'
+          ),
+          onClick: () => void moveSteamGame(path, 'destination')
+        },
+        {
+          text: t('box.move.steam-duplicate.keep-source', 'Keep current copy'),
+          onClick: () => void moveSteamGame(path, 'source')
+        },
+        { text: t('box.cancel', { ns: 'translation', defaultValue: 'Cancel' }) }
+      ]
+    })
+  }
+
   function handleMoveInstall() {
+    // Steam games only move between Steam libraries, picked in their own modal.
+    if (runner === 'steam') {
+      setShowSteamMoveModal(true)
+      return
+    }
     showDialogModal({
       showDialog: true,
       message: t('box.move.message'),
@@ -147,7 +232,21 @@ export default function GamesSubmenu({
   }
 
   function handleEdit() {
-    setShowModal(true)
+    if (isSideloaded) {
+      openInstallGameModal({ appName, runner, gameInfo })
+      return
+    }
+
+    showDialogModal({
+      showDialog: true,
+      title: t('edit-game.title', 'Edit Game'),
+      message: (
+        <EditGameDialog
+          gameInfo={gameInfo}
+          backdropClick={() => showDialogModal({ showDialog: false })}
+        />
+      )
+    })
   }
 
   async function handleEosOverlay() {
@@ -174,7 +273,7 @@ export default function GamesSubmenu({
     if (addedToSteam) {
       await window.api
         .removeFromSteam(appName, runner)
-        .then(() => setAddedToSteam(false))
+        .then((removed) => setAddedToSteam(!removed))
     } else {
       await window.api
         .addToSteam(appName, runner)
@@ -224,17 +323,20 @@ export default function GamesSubmenu({
   }, [title, appName])
 
   const refreshCircle = () => {
-    return <CircularProgress className="link button is-text is-link" />
+    return <CircularProgress className="MenuItem__spinner" />
   }
 
   const showModifyItem =
     onShowModifyInstall &&
-    ['legendary', 'gog'].includes(runner) &&
+    ['legendary', 'gog', 'steam'].includes(runner) &&
     isInstalled &&
     !isThirdPartyManaged
 
   const hasWine =
-    !is.win && !is.native && gameSettings?.wineVersion.type !== 'crossover'
+    isInstalled &&
+    !is.win &&
+    !is.native &&
+    gameSettings?.wineVersion.type !== 'crossover'
 
   const onBrowseFiles = useCallback(() => {
     const path = gameInfo.install.install_path || gameInfo.folder_name
@@ -245,12 +347,18 @@ export default function GamesSubmenu({
   }, [gameInfo])
 
   const onBrowsePrefix = useCallback(() => {
-    const path = gameSettings?.winePrefix
+    // Steam games ignore Heroic's Wine prefix: they use the custom folder from
+    // their settings, else Steam's compatdata folder in the game's library.
+    const path =
+      runner === 'steam'
+        ? gameSettings?.steamPrefix ||
+          steamCompatdataPrefix(gameInfo.install.install_path, appName)
+        : gameSettings?.winePrefix
 
     if (path) {
       window.api.openFolder(path)
     }
-  }, [gameSettings])
+  }, [gameSettings, runner, gameInfo, appName])
 
   return (
     <>
@@ -263,164 +371,159 @@ export default function GamesSubmenu({
             isDlc={false}
           />
         )}
+        {showSteamMoveModal && (
+          <SteamMoveModal
+            installPath={gameInfo.install.install_path}
+            onMove={(destination) => void moveSteamGame(destination)}
+            onClose={() => setShowSteamMoveModal(false)}
+          />
+        )}
         <div className={`submenu`}>
           {isInstalled && (
             <>
-              {isSideloaded && (
-                <button
-                  onClick={async () => handleEdit()}
-                  className="link button is-text is-link"
-                >
-                  {t('button.sideload.edit', 'Edit App/Game')}
-                </button>
-              )}{' '}
-              <button
-                onClick={() => handleShortcuts()}
-                className="link button is-text is-link"
-              >
+              <MenuItem glyph={Pencil} onClick={async () => handleEdit()}>
+                {isSideloaded
+                  ? t('button.sideload.edit', 'Edit app/game')
+                  : t('button.edit-game', 'Edit game')}
+              </MenuItem>{' '}
+              <MenuItem glyph={ExternalLink} onClick={() => handleShortcuts()}>
                 {hasShortcuts
                   ? t('submenu.removeShortcut', 'Remove shortcuts')
                   : t('submenu.addShortcut', 'Add shortcut')}
-              </button>
-              <button
+              </MenuItem>
+              <MenuItem
+                glyph={Trash2}
                 onClick={async () => setShowUninstallModal(true)}
-                className="link button is-text is-link"
                 disabled={is.playing}
               >
                 {t('button.uninstall', 'Uninstall')}
-              </button>{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
-                <button
+              </MenuItem>{' '}
+              {canUpdate && !isSideloaded && !isThirdPartyManaged && (
+                <MenuItem
+                  glyph={ArrowUpCircle}
                   onClick={async () => handleUpdate()}
-                  className="link button is-text is-link"
                   disabled={disableUpdate}
                 >
-                  {t('button.force_update', 'Force Update if Available')}
-                </button>
+                  {t('button.force_update', 'Force update if available')}
+                </MenuItem>
               )}{' '}
               {!isSideloaded && !isThirdPartyManaged && (
-                <button
+                <MenuItem
+                  glyph={HardDriveDownload}
                   onClick={async () => handleMoveInstall()}
-                  className="link button is-text is-link"
                 >
-                  {t('submenu.move', 'Move Game')}
-                </button>
+                  {t('submenu.move', 'Move game')}
+                </MenuItem>
               )}{' '}
               {!isSideloaded && !isThirdPartyManaged && (
-                <button
+                <MenuItem
+                  glyph={FileSearch}
                   onClick={async () => handleChangeInstall()}
-                  className="link button is-text is-link"
                 >
-                  {t('submenu.change', 'Change Install Location')}
-                </button>
+                  {t('submenu.change', 'Change install path')}
+                </MenuItem>
               )}{' '}
-              {!isSideloaded && !isThirdPartyManaged && (
-                <button
+              {canRepair && !isSideloaded && !isThirdPartyManaged && (
+                <MenuItem
+                  glyph={CircleCheck}
                   onClick={async () => handleRepair(appName)}
-                  className="link button is-text is-link"
                 >
-                  {t('submenu.verify', 'Verify and Repair')}
-                </button>
+                  {t('submenu.verify', 'Verify and repair')}
+                </MenuItem>
               )}{' '}
               {isLinux &&
                 runner === 'legendary' &&
                 (eosOverlayRefresh ? (
                   refreshCircle()
                 ) : (
-                  <button
-                    className="link button is-text is-link"
-                    onClick={handleEosOverlay}
-                  >
+                  <MenuItem glyph={PictureInPicture} onClick={handleEosOverlay}>
                     {eosOverlayEnabled
-                      ? t('submenu.disableEosOverlay', 'Disable EOS Overlay')
-                      : t('submenu.enableEosOverlay', 'Enable EOS Overlay')}
-                  </button>
+                      ? t('submenu.disableEosOverlay', 'Disable EOS overlay')
+                      : t('submenu.enableEosOverlay', 'Enable EOS overlay')}
+                  </MenuItem>
                 ))}
             </>
           )}
-          {steamRefresh ? (
-            refreshCircle()
-          ) : (
-            <button
-              onClick={async () => handleAddToSteam()}
-              className="link button is-text is-link"
-            >
-              {addedToSteam
-                ? t('submenu.removeFromSteam', 'Remove from Steam')
-                : t('submenu.addToSteam', 'Add to Steam')}
-            </button>
-          )}
-          <button
-            onClick={() => setIsSettingsModalOpen(true, 'category', gameInfo)}
-            className="link button is-text is-link"
+          {/* Steam games already live in Steam */}
+          {runner !== 'steam' &&
+            (steamRefresh ? (
+              refreshCircle()
+            ) : (
+              <MenuItem
+                icon={
+                  <SvgIcon>
+                    <FontAwesomeIcon icon={faSteam} />
+                  </SvgIcon>
+                }
+                onClick={async () => handleAddToSteam()}
+              >
+                {addedToSteam
+                  ? t('submenu.removeFromSteam', 'Remove from Steam')
+                  : t('submenu.addToSteam', 'Add to Steam')}
+              </MenuItem>
+            ))}
+          <MenuItem
+            glyph={List}
+            onClick={() => openGameCategoriesModal(gameInfo)}
           >
             {t('submenu.categories', 'Categories')}
-          </button>
+          </MenuItem>
           {!isSideloaded && storeUrl && (
             <NavLink
-              className="link button is-text is-link"
+              className="MenuItem MenuItem--default"
               to={`/store-page?store-url=${storeUrl}`}
             >
-              {t('submenu.store')}
+              <span className="MenuItem__icon">
+                <Icon glyph={ShoppingCart} size="md" />
+              </span>
+              <span className="MenuItem__label">{t('submenu.store')}</span>
             </NavLink>
           )}
           {!isSideloaded && !!changelog?.length && (
-            <button
-              onClick={() => handleChangeLog()}
-              className="link button is-text is-link"
-            >
-              {t('button.changelog', 'Show Changelog')}
-            </button>
+            <MenuItem glyph={Info} onClick={() => handleChangeLog()}>
+              {t('button.changelog', 'Show changelog')}
+            </MenuItem>
           )}{' '}
           {!isSideloaded && isLinux && (
-            <button
+            <MenuItem
+              icon={
+                <SvgIcon>
+                  <FontAwesomeIcon icon={faLinux} />
+                </SvgIcon>
+              }
               onClick={() => createNewWindow(protonDBurl)}
-              className="link button is-text is-link"
             >
-              {t('submenu.protondb', 'Check Compatibility')}
-            </button>
+              {t('submenu.protondb', 'Check compatibility')}
+            </MenuItem>
           )}
           {onShowRequirements && (
-            <button
+            <MenuItem
+              glyph={MonitorX}
               onClick={async () => onShowRequirements()}
-              className="link button is-text is-link"
             >
-              {t('game.requirements', 'Requirements')}
-            </button>
+              {t('game.requirements', 'System requirements')}
+            </MenuItem>
           )}
           {showModifyItem && (
-            <button
+            <MenuItem
+              glyph={HardDriveDownload}
               onClick={async () => onShowModifyInstall()}
-              className="link button is-text is-link"
             >
-              {t('game.modify', 'Modify Installation')}
-            </button>
+              {t('game.modify', 'Modify installation')}
+            </MenuItem>
           )}
           {isInstalled && (
-            <button
-              onClick={async () => onBrowseFiles()}
-              className="link button is-text is-link"
-            >
-              {t('button.browse_files', 'Browse Files')}
-            </button>
+            <MenuItem glyph={FolderOpen} onClick={async () => onBrowseFiles()}>
+              {t('button.browse_files', 'Browse files')}
+            </MenuItem>
           )}
           {hasWine && (
-            <button
-              onClick={async () => onBrowsePrefix()}
-              className="link button is-text is-link"
-            >
-              {t('button.browse_wine_prefix', 'Browse Wine Prefix')}
-            </button>
+            <MenuItem glyph={Wine} onClick={async () => onBrowsePrefix()}>
+              {t('button.browse_wine_prefix', 'Browse Wine prefix')}
+            </MenuItem>
           )}
         </div>
       </div>
-      {showModal && (
-        <InstallModal
-          appName={appName}
-          runner={runner}
-          backdropClick={() => setShowModal(false)}
-        />
-      )}
     </>
   )
 }

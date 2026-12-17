@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Box } from '@mui/material'
 import { StyledEngineProvider } from '@mui/material/styles'
 
-import { useShallowGlobalState } from 'frontend/state/GlobalStateV2'
+import useGlobalState from 'frontend/state/GlobalStateV2'
 import LibrarySelector from 'frontend/components/UI/LibrarySelector'
 
 import LibraryActions from './LibraryActions'
@@ -11,7 +11,7 @@ import LibraryInfo from './LibraryInfo'
 
 export default React.memo(function Libraries() {
   const { t } = useTranslation()
-  const { libraries } = useShallowGlobalState('libraries')
+  const { libraries } = useGlobalState.keys('libraries')
   const [selectedLibraryIndex, setSelectedLibraryIndex] = useState(0)
 
   const selectedLibrary = useMemo(

@@ -6,94 +6,108 @@ import {
   ExecResult,
   InstallArgs,
   InstallInfo,
-  LaunchOption
+  LaunchOption,
+  MoveUnify,
+  GOGAchievement,
+  CloudSyncResult
 } from 'common/types'
 import { GOGCloudSavesLocation } from './gog'
+import type LogWriter from 'backend/logger/log_writer'
 import type { MinimalGameInfo } from 'backend/libraries/schemas'
 import type Library from 'backend/libraries/library'
 
 export interface InstallResult {
   status: 'done' | 'error' | 'abort'
   error?: string
+  /** Aurelia's error type, e.g. `disk_full`. */
+  kind?: string
+  /** Steam move notes for the user. */
+  warnings?: string[]
 }
 
 export type RemoveArgs = {
-  appName: string
   shouldRemovePrefix?: boolean
   deleteFiles?: boolean
 }
 
-interface BaseGameManager {
-  getSettings: (appName: string) => Promise<GameSettings>
-  getGameInfo: (appName: string) => GameInfo
-  getExtraInfo: (appName: string) => Promise<ExtraInfo>
-  importGame: (
-    appName: string,
-    path: string,
-    platform: InstallPlatform
-  ) => Promise<ExecResult>
+export interface Game {
+  getSettings: () => Promise<GameSettings>
+  getGameInfo: () => GameInfo
+  getExtraInfo: (lang?: string) => Promise<ExtraInfo>
+  importGame: (path: string, platform: InstallPlatform) => Promise<ExecResult>
   onInstallOrUpdateOutput: (
-    appName: string,
     action: 'installing' | 'updating',
     data: string,
     totalDownloadSize: number
   ) => void
-  install: (appName: string, args: InstallArgs) => Promise<InstallResult>
-  isNative: (appName: string) => boolean
-  addShortcuts: (appName: string, fromMenu?: boolean) => Promise<void>
-  removeShortcuts: (appName: string) => Promise<void>
+  install: (args: InstallArgs) => Promise<InstallResult>
+  isNative: () => boolean
+  addShortcuts: (fromMenu?: boolean) => Promise<void>
+  removeShortcuts: () => Promise<void>
   launch: (
-    appName: string,
+    logWriter: LogWriter,
     launchArguments?: LaunchOption,
     args?: string[],
     skipVersionCheck?: boolean
   ) => Promise<boolean>
   moveInstall: (
-    appName: string,
-    newInstallPath: string
+    newInstallPath: string,
+    options?: { restartSteam?: boolean; unify?: MoveUnify }
   ) => Promise<InstallResult>
-  repair: (appName: string) => Promise<ExecResult>
+  repair: () => Promise<ExecResult>
   syncSaves: (
-    appName: string,
     arg: string,
     path: string,
     gogSaves?: GOGCloudSavesLocation[]
-  ) => Promise<string>
+  ) => Promise<CloudSyncResult>
   uninstall: (args: RemoveArgs) => Promise<ExecResult>
-  update: (
-    appName: string,
-    updateOverwrites?: {
-      build?: string
-      branch?: string
-      language?: string
-      dlcs?: string[]
-      dependencies?: string[]
-    }
-  ) => Promise<InstallResult>
-  forceUninstall: (appName: string) => Promise<void>
-  stop: (appName: string, stopWine?: boolean) => Promise<void>
-  isGameAvailable: (appName: string) => Promise<boolean>
+  update: (updateOverwrites?: {
+    build?: string
+    branch?: string
+    language?: string
+    dlcs?: string[]
+    dependencies?: string[]
+  }) => Promise<InstallResult>
+  forceUninstall: () => Promise<void>
+  stop: (stopWine?: boolean) => Promise<void>
+  isGameAvailable: () => Promise<boolean>
+  getAchievements?: (lang: string) => Promise<GOGAchievement[]>
+  // Only set if storage libraries are supported
+  importFromStorageLibrary?: (
+    library: Library,
+    gameInfo: MinimalGameInfo
+  ) => Promise<true | string>
+  removeFromStorageLibrary?: () => Promise<true | string>
 }
 
-type StorageLibrarySupport =
-  | {
-      supportsStorageLibraries: false
-    }
-  | {
-      supportsStorageLibraries: true
-      // FIXME: Proper types here, requires making LibraryManager generic
-      importFromStorageLibrary: (
-        library: Library,
-        gameInfo: MinimalGameInfo
-      ) => Promise<true | string>
-      removeFromStorageLibrary: (
-        gameInfo: MinimalGameInfo
-      ) => Promise<true | string>
-    }
+interface BackupFile {
+  source: () => string
+  destInZip: string
+}
 
-export type GameManager = BaseGameManager & StorageLibrarySupport
+interface CredentialBackupFile extends BackupFile {
+  indicatesLogin?: boolean
+}
+
+interface LibraryCacheBackupFile extends BackupFile {
+  kind?: 'file' | 'dir'
+}
+
+interface InstalledGamesBackupFile extends BackupFile {
+  countGames: () => number
+}
+
+export interface RunnerBackupPaths {
+  credentials: CredentialBackupFile[]
+  libraryCache: LibraryCacheBackupFile[]
+  installedGames?: InstalledGamesBackupFile
+  sideloadLibrary?: InstalledGamesBackupFile
+}
 
 export interface LibraryManager {
+  init: () => Promise<void>
+  getBackupPaths: () => RunnerBackupPaths
+  getGame: (id: string) => Game
   refresh: () => Promise<ExecResult | null>
   getGameInfo: (appName: string, forceReload?: boolean) => GameInfo | undefined
   getInstallInfo: (

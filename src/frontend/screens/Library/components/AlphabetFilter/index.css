@@ -1,0 +1,88 @@
+:root {
+  --alphabet-filter-accent-color: var(--primary, var(--brand-primary));
+  --alphabet-filter-accent-hover: var(
+    --primary-hover,
+    var(--brand-primary-hover)
+  );
+  --alphabet-filter-text-available: var(--text-secondary);
+  --alphabet-filter-text-hover: var(--text-hover);
+  --alphabet-filter-text-disabled: var(--input-background);
+  --alphabet-filter-bg-hover: var(
+    --alphabet-filter-bg-hover,
+    rgba(255, 255, 255, 0.12)
+  );
+  --alphabet-filter-shadow-color: rgb(
+    from var(--alphabet-filter-accent-color) r g b / 0.25
+  );
+
+  --alphabet-filter-border-radius: 8px;
+  --alphabet-filter-transition-speed: 0.2s ease-in-out;
+}
+
+.alphabet-filter-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  margin: 0 var(--space-md-fixed) var(--space-md);
+  gap: var(--space-3xs-fixed);
+}
+
+.alphabet-filter-button {
+  background-color: var(--input-background);
+  border: 1px solid transparent;
+  color: var(--text-default, var(--alphabet-filter-accent-color));
+  font-family: var(--primary-font-family);
+  font-size: var(--text-xs);
+  font-weight: var(--semibold);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+
+  flex: 1 1 24px;
+  min-width: 24px;
+  max-width: 36px;
+  height: 32px;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+
+  border-radius: var(--alphabet-filter-border-radius);
+  transition: all var(--alphabet-filter-transition-speed);
+  user-select: none;
+  outline: none;
+}
+
+.alphabet-filter-button:not(.alphabet-filter-button--active):not(
+    .alphabet-filter-button--disabled
+  ):hover {
+  color: var(--alphabet-filter-text-hover);
+  background-color: color-mix(
+    in oklab,
+    var(--on-panel) 12%,
+    var(--input-background)
+  );
+}
+
+.alphabet-filter-button:focus-visible {
+  box-shadow: 0 0 0 3px var(--alphabet-filter-accent-color);
+}
+
+.alphabet-filter-button--active {
+  background-color: var(--alphabet-filter-accent-color);
+  border-color: var(--alphabet-filter-accent-color);
+  color: var(--background-darker, #06121a);
+  font-weight: var(--bold);
+  box-shadow: 0 4px 12px -2px var(--alphabet-filter-shadow-color);
+}
+
+.alphabet-filter-button--active:hover {
+  background-color: var(--alphabet-filter-accent-hover);
+  border-color: var(--alphabet-filter-accent-hover);
+}
+
+.alphabet-filter-button--disabled {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-faint, var(--text-secondary));
+  font-weight: var(--medium);
+  cursor: auto;
+}

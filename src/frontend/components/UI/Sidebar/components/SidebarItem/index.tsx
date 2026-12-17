@@ -1,14 +1,13 @@
-import React, { MouseEventHandler } from 'react'
+import { MouseEventHandler, ReactNode } from 'react'
 import classNames from 'classnames'
 import { NavLink } from 'react-router-dom'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { IconProp } from '@fortawesome/fontawesome-svg-core'
 import './index.css'
 
 interface SidebarItemProps {
   label: string
   url?: string
-  icon?: IconProp
+  icon?: ReactNode
+  badge?: ReactNode
   isActiveFallback?: boolean
   onClick?: MouseEventHandler
   className?: string
@@ -19,6 +18,7 @@ interface SidebarItemProps {
 export default function SidebarItem({
   icon,
   label,
+  badge,
   url = '',
   isActiveFallback = false,
   onClick,
@@ -28,12 +28,11 @@ export default function SidebarItem({
 }: SidebarItemProps) {
   const itemContent = (
     <>
-      {icon && (
-        <div className="Sidebar__itemIcon">
-          <FontAwesomeIcon icon={icon} title={label} />
-        </div>
-      )}
+      {icon && <div className="Sidebar__itemIcon">{icon}</div>}
       <span>{label}</span>
+      {badge !== undefined && badge !== null && (
+        <span className="Sidebar__itemBadge">{badge}</span>
+      )}
     </>
   )
 

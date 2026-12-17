@@ -10,7 +10,7 @@ import {
 } from '@mui/material'
 import { Warning as WarningIcon } from '@mui/icons-material'
 
-import { bytesToSize } from 'frontend/helpers'
+import { size } from 'frontend/helpers'
 import { useAwaited } from 'frontend/hooks/useAwaited'
 import { CachedImage } from 'frontend/components/UI'
 
@@ -149,7 +149,7 @@ const LibraryDiskSpaceInfo = React.memo(function LibraryDiskSpaceInfo({
           '{{percentVal}}% ({{freeSpace}} free)',
           {
             percentVal: ((usedSpace / info.totalSpace) * 100).toFixed(),
-            freeSpace: bytesToSize(info.freeSpace)
+            freeSpace: size(info.freeSpace)
           }
         )}
       </Box>

@@ -1,6 +1,6 @@
 import { ButtonOptions, DialogType } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
-import React, { useEffect, useContext } from 'react'
+import { useEffect, useContext } from 'react'
 import MessageBoxModal from './components/MessageBoxModal'
 export default function DialogHandler() {
   const { dialogModalOptions, showDialogModal } = useContext(ContextProvider)
@@ -33,7 +33,13 @@ export default function DialogHandler() {
           title={dialogModalOptions.title ? dialogModalOptions.title : ''}
           message={dialogModalOptions.message ? dialogModalOptions.message : ''}
           buttons={dialogModalOptions.buttons ? dialogModalOptions.buttons : []}
-          onClose={() => showDialogModal({ showDialog: false })}
+          buttonLayout={dialogModalOptions.buttonLayout}
+          className={dialogModalOptions.className}
+          onClose={() =>
+            dialogModalOptions.onClose
+              ? dialogModalOptions.onClose()
+              : showDialogModal({ showDialog: false })
+          }
         />
       )}
     </>

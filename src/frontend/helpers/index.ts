@@ -1,14 +1,16 @@
-import {
+import { getIntlLocale } from './intlLocale'
+import type {
   GameInfo,
   InstallProgress,
   Runner,
   GameSettings,
   InstallPlatform,
-  InstallInfo
+  InstallInfo,
+  CloudSyncResult
 } from 'common/types'
 
-import { install, launch, repair, updateGame } from './library'
 import * as fileSize from 'filesize'
+
 const readFile = window.api.readConfig
 
 const writeConfig = window.api.writeConfig
@@ -33,14 +35,13 @@ const syncSaves = async (
   appName: string,
   runner: Runner,
   arg?: string
-): Promise<string> => {
-  const response: string = await window.api.syncSaves({
+): Promise<CloudSyncResult> => {
+  return window.api.syncSaves({
     arg,
     path: savesPath,
     appName,
     runner
   })
-  return response
 }
 
 const getLegendaryConfig = async (): Promise<{
@@ -84,6 +85,21 @@ const getInstallInfo = async (
     branch
   )
 }
+const getInstallInfoResult = async (
+  appName: string,
+  runner: Runner,
+  installPlatform: InstallPlatform,
+  build?: string,
+  branch?: string
+): Promise<{ info: InstallInfo | null; error?: string }> => {
+  return window.api.getInstallInfoResult(
+    appName,
+    runner,
+    handleRunnersPlatforms(installPlatform, runner),
+    build,
+    branch
+  )
+}
 
 function handleRunnersPlatforms(
   platform: InstallPlatform,
@@ -117,10 +133,7 @@ function getProgress(progress: InstallProgress): number {
 }
 
 function removeSpecialcharacters(text: string): string {
-  const regexp = new RegExp(
-    /[:|/|*|?|<|>|\\|&|{|}|%|$|@|`|!|™|+|'|"|®]/,
-    'gi'
-  )
+  const regexp = new RegExp(/[:|/|*|?|<|>|\\|&|{|}|%|$|@|`|!|™|+|'|"|®]/, 'gi')
   return text.replaceAll(regexp, '')
 }
 
@@ -132,6 +145,16 @@ const getStoreName = (runner: Runner, other: string) => {
       return 'GOG'
     case 'nile':
       return 'Amazon Games'
+    case 'itchio':
+      return 'itch.io'
+    case 'steam':
+      return 'Steam'
+    case 'zoom':
+      return 'Zoom Platform'
+    case 'sideload':
+      return 'Sideloaded'
+    case 'humble-bundle':
+      return 'Humble Bundle'
     default:
       return other
   }
@@ -155,34 +178,24 @@ function getPreferredInstallLanguage(
   return availableLanguages[0]
 }
 
-function bytesToSize(bytes: number) {
-  const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB']
-  if (bytes === 0) return `0 ${sizes[0]}`
-  const i = Math.floor(Math.log(bytes) / Math.log(1024))
-  return `${parseFloat((bytes / Math.pow(1024, i)).toFixed(2))} ${sizes[i]}`
-}
-
 export {
   createNewWindow,
   getGameInfo,
   getGameSettings,
   getInstallInfo,
+  getInstallInfoResult,
   getLegendaryConfig,
   getProgress,
   handleQuit,
-  install,
-  launch,
   loginPage,
   notify,
   openDiscordLink,
-  repair,
   sendKill,
   sidInfoPage,
   syncSaves,
-  updateGame,
   writeConfig,
   removeSpecialcharacters,
   getStoreName,
   getPreferredInstallLanguage,
-  bytesToSize
+  getIntlLocale
 }

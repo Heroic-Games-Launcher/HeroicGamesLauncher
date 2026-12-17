@@ -25,6 +25,34 @@ const initialContext: ContextType = {
     login: async () => Promise.resolve(''),
     logout: async () => Promise.resolve()
   },
+  zoom: {
+    library: [],
+    login: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve(),
+    enabled: false
+  },
+  itchio: {
+    library: [],
+    getLoginData: async () => Promise.resolve({ apiKeysUrl: '' }),
+    getOAuthUrl: async () => Promise.resolve({ url: '' }),
+    login: async () => Promise.resolve(''),
+    loginWithOAuthCode: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve()
+  },
+  steam: {
+    library: [],
+    login: async () => Promise.resolve({ status: 'error' as const }),
+    loginQr: async () => Promise.resolve({ status: 'error' as const }),
+    logout: async () => Promise.resolve(),
+    enabled: false,
+    users: [],
+    logoutUser: () => null
+  },
+  humbleBundle: {
+    library: [],
+    login: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve()
+  },
   installingEpicGame: false,
   sideloadedLibrary: [],
   error: false,
@@ -34,9 +62,9 @@ const initialContext: ContextType = {
   handleLibraryTopSection: () => null,
   platform: 'unknown',
   isIntelMac: false,
+  isLinuxArm: false,
   refresh: async () => Promise.resolve(),
   refreshLibrary: async () => Promise.resolve(),
-  refreshWineVersionInfo: async () => Promise.resolve(),
   refreshing: false,
   refreshingInTheBackground: true,
   isRTL: false,
@@ -46,6 +74,7 @@ const initialContext: ContextType = {
   setLanguage: () => null,
   hiddenGames: {
     list: [],
+    shown: [],
     add: () => null,
     remove: () => null
   },
@@ -86,10 +115,14 @@ const initialContext: ContextType = {
   handleExternalLinkDialog: () => null,
   hideChangelogsOnStartup: false,
   setHideChangelogsOnStartup: () => null,
+  disableDiscounts: false,
+  setDisableDiscounts: () => null,
+  disableGOGAffiliate: true,
+  setDisableGOGAffiliate: () => null,
+  disableHumbleAffiliate: true,
+  setDisableHumbleAffiliate: () => null,
   lastChangelogShown: null,
   setLastChangelogShown: () => null,
-  isSettingsModalOpen: { value: false, type: 'settings' },
-  setIsSettingsModalOpen: () => null,
   help: {
     items: {},
     addHelpItem: () => null,
@@ -101,7 +134,9 @@ const initialContext: ContextType = {
   },
   handleExperimentalFeatures: () => null,
   disableDialogBackdropClose: false,
-  setDisableDialogBackdropClose: () => null
+  setDisableDialogBackdropClose: () => null,
+  disableAnimations: false,
+  setDisableAnimations: () => null
 }
 
 export default React.createContext(initialContext)

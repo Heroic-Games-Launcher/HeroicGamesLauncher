@@ -1,5 +1,5 @@
 import { GlobalConfig } from 'backend/config'
-import { logError, LogPrefix, logInfo } from 'backend/logger/logger'
+import { logError, LogPrefix, logInfo } from 'backend/logger'
 import { execAsync, getSteamLibraries } from 'backend/utils'
 import { execSync } from 'child_process'
 import { GameSettings, WineInstallation } from 'common/types'
@@ -37,8 +37,7 @@ export function getDefaultWine(): WineInstallation {
     defaultWine.bin = wineBin
 
     stdout = execSync(`wine --version`).toString()
-    const version = stdout.split('\n')[0]
-    defaultWine.name = `Wine Default - ${version}`
+    defaultWine.name = stdout.split('\n')[0]
 
     return {
       ...defaultWine,
@@ -127,7 +126,7 @@ export async function getLinuxWineSet(
     const wineBin = join(toolsPath, 'wine', version, 'bin', 'wine')
     altWine.add({
       bin: wineBin,
-      name: `Wine - ${version}`,
+      name: version,
       type: 'wine',
       ...getWineLibs(wineBin),
       ...getWineExecs(wineBin)
@@ -142,7 +141,7 @@ export async function getLinuxWineSet(
       const wineBin = join(lutrisCompatPath, version, 'bin', 'wine')
       altWine.add({
         bin: wineBin,
-        name: `Wine - ${version}`,
+        name: version,
         type: 'wine',
         ...getWineLibs(wineBin),
         ...getWineExecs(wineBin)
@@ -152,10 +151,14 @@ export async function getLinuxWineSet(
 
   const protonPaths = [`${toolsPath}/proton/`]
 
+  const { showValveProton } = GlobalConfig.get().getSettings()
+
   await getSteamLibraries().then((libs) => {
     libs.forEach((path) => {
-      protonPaths.push(`${path}/steam/steamapps/common`)
-      protonPaths.push(`${path}/steamapps/common`)
+      if (showValveProton) {
+        protonPaths.push(`${path}/steam/steamapps/common`)
+        protonPaths.push(`${path}/steamapps/common`)
+      }
       protonPaths.push(`${path}/root/compatibilitytools.d`)
       protonPaths.push(`${path}/compatibilitytools.d`)
       return
@@ -176,7 +179,7 @@ export async function getLinuxWineSet(
         if (existsSync(protonBin)) {
           proton.add({
             bin: protonBin,
-            name: `Proton - ${version}`,
+            name: version,
             type: 'proton'
             // No need to run this.getWineExecs here since Proton ships neither Wineboot nor Wineserver
           })
@@ -286,7 +289,7 @@ export async function getWineskinWine(): Promise<Set<WineInstallation>> {
             })
           } catch (error) {
             logError(
-              `Error getting wine version for ${wineBin}`,
+              [`Error getting wine version for ${wineBin}:`, error],
               LogPrefix.GlobalConfig
             )
           }
@@ -309,33 +312,47 @@ export async function getCrossover(): Promise<Set<WineInstallation>> {
     return crossover
   }
 
+  const crossoverPaths = new Set<string>()
+
+  // search for crossover installed on default path
+  const crossoverDefaultPath = [
+    '/Applications/CrossOver.app',
+    '/Applications/CrossOver Preview.app'
+  ]
+  crossoverDefaultPath.forEach((crossoverAppPath) => {
+    if (existsSync(crossoverAppPath)) {
+      crossoverPaths.add(crossoverAppPath)
+    }
+  })
+
+  // search for crossover installed around the system
   await execAsync(
     'mdfind kMDItemCFBundleIdentifier = "com.codeweavers.CrossOver"'
-  )
-    .then(async ({ stdout }) => {
-      stdout.split('\n').forEach((crossoverMacPath) => {
-        const infoFilePath = join(crossoverMacPath, 'Contents/Info.plist')
-        if (crossoverMacPath && existsSync(infoFilePath)) {
-          const info = plistParse(
-            readFileSync(infoFilePath, 'utf-8')
-          ) as PlistObject
-          const version = info['CFBundleShortVersionString'] || ''
-          const crossoverWineBin = join(
-            crossoverMacPath,
-            'Contents/SharedSupport/CrossOver/bin/wine'
-          )
-          crossover.add({
-            bin: crossoverWineBin,
-            name: `CrossOver - ${version}`,
-            type: 'crossover',
-            ...getWineExecs(crossoverWineBin)
-          })
-        }
+  ).then(async ({ stdout }) => {
+    stdout.split('\n').forEach((crossoverPath) => {
+      crossoverPaths.add(crossoverPath)
+    })
+  })
+
+  crossoverPaths.forEach((crossoverPath) => {
+    const infoFilePath = join(crossoverPath, 'Contents/Info.plist')
+    if (crossoverPath && existsSync(infoFilePath)) {
+      const info = plistParse(
+        readFileSync(infoFilePath, 'utf-8')
+      ) as PlistObject
+      const version = info['CFBundleShortVersionString'] || ''
+      const crossoverWineBin = join(
+        crossoverPath,
+        'Contents/SharedSupport/CrossOver/bin/wine'
+      )
+      crossover.add({
+        bin: crossoverWineBin,
+        name: `CrossOver - ${version}`,
+        type: 'crossover',
+        ...getWineExecs(crossoverWineBin)
       })
-    })
-    .catch(() => {
-      logInfo('CrossOver not found', LogPrefix.GlobalConfig)
-    })
+    }
+  })
   return crossover
 }
 
@@ -379,7 +396,7 @@ export async function getGamePortingToolkitWine(): Promise<
         }
       } catch (error) {
         logError(
-          `Error getting wine version for GPTK ${wineBin}`,
+          [`Error getting wine version for GPTK ${wineBin};`, error],
           LogPrefix.GlobalConfig
         )
       }
@@ -404,7 +421,7 @@ export async function getSystemGamePortingToolkitWine(): Promise<
   logInfo('Searching for Gaming Porting Toolkit Wine', LogPrefix.GlobalConfig)
   const { stdout } = await execAsync('mdfind wine64')
   const wineBin = stdout.split('\n').filter((p) => {
-    return p.match(/game-porting-toolkit.*\/wine64$/)
+    return p.match(/^(?!.*heroic\/tools).*game-porting-toolkit.*\/wine64$/)
   })[0]
 
   if (existsSync(wineBin)) {
@@ -426,7 +443,7 @@ export async function getSystemGamePortingToolkitWine(): Promise<
       })
     } catch (error) {
       logError(
-        `Error getting wine version for ${wineBin}`,
+        [`Error getting wine version for ${wineBin}:`, error],
         LogPrefix.GlobalConfig
       )
     }
@@ -478,7 +495,7 @@ export async function getWhisky(): Promise<Set<WineInstallation>> {
       })
     } catch (error) {
       logError(
-        `Error getting wine version for ${whiskyWineBin}`,
+        [`Error getting wine version for ${whiskyWineBin}:`, error],
         LogPrefix.GlobalConfig
       )
     }
@@ -517,19 +534,18 @@ export async function getWineFlags(
       partialCommand = { '--wine': Path.parse(wineBin) }
       if (wrapper) partialCommand['--wrapper'] = NonEmptyString.parse(wrapper)
       break
-    case 'proton':
+    case 'proton': {
+      // We only need to add the `proton` binary if we're not running with umu
+      // If umu is used, it will automatically do this for us
+      const addProtonBin = !(await isUmuSupported(gameSettings))
       partialCommand = {
         '--no-wine': true,
         '--wrapper': NonEmptyString.parse(
-          `${wrapper} "${wineBin}" waitforexitandrun`
-        )
-      }
-      if (await isUmuSupported(gameSettings)) {
-        partialCommand['--wrapper'] = NonEmptyString.parse(
-          (wrapper ? `${wrapper} ` : '') + `"${await getUmuPath()}"`
+          addProtonBin ? `${wrapper} "${wineBin}" waitforexitandrun` : wrapper
         )
       }
       break
+    }
     case 'crossover':
       partialCommand = {
         '--wine': Path.parse(wineBin)

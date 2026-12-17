@@ -1,11 +1,12 @@
 import './index.scss'
 import React, { useContext, useEffect, useState } from 'react'
 import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogHeader
-} from 'frontend/components/UI/Dialog'
+  Modal,
+  ModalContent,
+  ModalFooter,
+  ModalHeader
+} from 'frontend/components/UI/Modal'
+import Button from 'frontend/components/UI/Button'
 import { useTranslation } from 'react-i18next'
 import { Runner } from 'common/types'
 import ToggleSwitch from '../ToggleSwitch'
@@ -36,6 +37,7 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
   const location = useLocation()
   const { installingEpicGame, libraryStatus } = useContext(ContextProvider)
   const [gameTitle, setGameTitle] = useState('')
+  const [isScannedGame, setIsScannedGame] = useState(false)
 
   const isGameRunning = libraryStatus.find(
     (st) =>
@@ -64,7 +66,8 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
       return
     }
 
-    setGameTitle(gameInfo.title)
+    setGameTitle(gameInfo.overrides?.title || gameInfo.title)
+    setIsScannedGame(Boolean(gameInfo.sourcePresetId))
 
     const { install } = gameInfo
     if (install.platform?.toLowerCase() !== 'windows') {
@@ -79,7 +82,10 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
     const defaultSettings = await window.api.requestGameSettings('default')
 
     setWinePrefix(gameSettings.winePrefix)
-    setDisableDeleteWine(gameSettings.winePrefix === defaultSettings.winePrefix)
+    setDisableDeleteWine(
+      gameSettings.winePrefix === defaultSettings.winePrefix ||
+        Boolean(gameInfo.sourcePresetId)
+    )
   }
 
   useEffect(() => {
@@ -109,22 +115,23 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
     return (
       <>
         {showUninstallModal && (
-          <Dialog onClose={onClose} showCloseButton className="uninstall-modal">
-            <DialogHeader onClose={onClose}>
-              {t('gamepage:box.uninstall.title')}
-            </DialogHeader>
-            <DialogContent>
+          <Modal
+            onClose={onClose}
+            showCloseButton
+            size="sm"
+            className="uninstall-modal"
+          >
+            <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
+            <ModalContent>
               {t(
                 'gamepage:box.uninstall.cannotUninstallEpic',
                 'Epic games cannot be uninstalled while another Epic game is being installed.'
               )}
-            </DialogContent>
-            <DialogFooter>
-              <button onClick={onClose} className={`button outline`}>
-                {t('box.close', 'Close')}
-              </button>
-            </DialogFooter>
-          </Dialog>
+            </ModalContent>
+            <ModalFooter>
+              <Button onClick={onClose}>{t('box.close', 'Close')}</Button>
+            </ModalFooter>
+          </Modal>
         )}
       </>
     )
@@ -134,23 +141,24 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
     return (
       <>
         {showUninstallModal && (
-          <Dialog onClose={onClose} showCloseButton className="uninstall-modal">
-            <DialogHeader onClose={onClose}>
-              {t('gamepage:box.uninstall.title')}
-            </DialogHeader>
-            <DialogContent>
+          <Modal
+            onClose={onClose}
+            showCloseButton
+            size="sm"
+            className="uninstall-modal"
+          >
+            <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
+            <ModalContent>
               {t('gamepage:box.uninstall.gameIsRunning', {
                 defaultValue:
                   '{{title}} is running. Close the game to uninstall it.',
                 title: gameTitle
               })}
-            </DialogContent>
-            <DialogFooter>
-              <button onClick={onClose} className={`button outline`}>
-                {t('box.close', 'Close')}
-              </button>
-            </DialogFooter>
-          </Dialog>
+            </ModalContent>
+            <ModalFooter>
+              <Button onClick={onClose}>{t('box.close', 'Close')}</Button>
+            </ModalFooter>
+          </Modal>
         )}
       </>
     )
@@ -160,11 +168,15 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
   return (
     <>
       {showUninstallModal && (
-        <Dialog onClose={onClose} showCloseButton className="uninstall-modal">
-          <DialogHeader onClose={onClose}>
-            {t('gamepage:box.uninstall.title')}
-          </DialogHeader>
-          <DialogContent>
+        <Modal
+          onClose={onClose}
+          showCloseButton
+          size="sm"
+          tone="destructive"
+          className="uninstall-modal"
+        >
+          <ModalHeader>{t('gamepage:box.uninstall.title')}</ModalHeader>
+          <ModalContent>
             <div className="uninstallModalMessage">
               {isDlc
                 ? t('gamepage:box.uninstall.dlc', {
@@ -176,6 +188,14 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
                     title: gameTitle
                   })}
             </div>
+            {runner === 'steam' && (
+              <p className="default-wine-warning">
+                {t(
+                  'gamepage:box.uninstall.steam_restart',
+                  'Steam closes while the game is removed and starts again if it was running.'
+                )}
+              </p>
+            )}
             {showWineCheckbox && (
               <ToggleSwitch
                 htmlId="uninstallCheckbox"
@@ -194,10 +214,15 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
             )}
             {disableDeleteWine && (
               <p className="default-wine-warning">
-                {t(
-                  'gamepage:box.uninstall.prefix_warning',
-                  'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
-                )}
+                {isScannedGame
+                  ? t(
+                      'gamepage:box.uninstall.shared_prefix_warning',
+                      'This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.'
+                    )
+                  : t(
+                      'gamepage:box.uninstall.prefix_warning',
+                      'The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.'
+                    )}
               </p>
             )}
             {!isDlc && (
@@ -214,19 +239,16 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
                 }}
               />
             )}
-          </DialogContent>
-          <DialogFooter>
-            <button
-              onClick={uninstallGame}
-              className={`button is-secondary outline`}
-            >
+          </ModalContent>
+          <ModalFooter>
+            <Button variant="dangerSubtle" onClick={uninstallGame}>
               {t('box.yes')}
-            </button>
-            <button onClick={onClose} className={`button is-secondary outline`}>
+            </Button>
+            <Button variant="secondary" onClick={onClose}>
               {t('box.no')}
-            </button>
-          </DialogFooter>
-        </Dialog>
+            </Button>
+          </ModalFooter>
+        </Modal>
       )}
     </>
   )

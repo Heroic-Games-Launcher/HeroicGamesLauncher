@@ -8,9 +8,9 @@ import {
 } from 'common/types/electron_store'
 import { Get } from 'type-fest'
 
-export class TypeCheckedStoreBackend<Name extends ValidStoreName>
-  implements TypeCheckedStore<Name>
-{
+export class TypeCheckedStoreBackend<
+  Name extends ValidStoreName
+> implements TypeCheckedStore<Name> {
   private store: Store
 
   constructor(name: Name, options: Store.Options<StoreStructure[Name]>) {
@@ -54,5 +54,9 @@ export class TypeCheckedStoreBackend<Name extends ValidStoreName>
 
   public get raw_store() {
     return this.store.store as StoreStructure[Name]
+  }
+
+  public replace(data: StoreStructure[Name]) {
+    this.store.store = data
   }
 }

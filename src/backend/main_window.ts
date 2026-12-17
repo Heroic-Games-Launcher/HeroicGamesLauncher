@@ -1,6 +1,12 @@
 import { AppSettings, WindowProps } from 'common/types'
-import { BrowserWindow, screen } from 'electron'
-import path from 'path'
+import {
+  BrowserWindow,
+  Menu,
+  screen,
+  type ContextMenuParams,
+  type MenuItemConstructorOptions
+} from 'electron'
+import { mainPreloadPath } from './constants/paths'
 import { configStore } from './constants/key_value_stores'
 
 let mainWindow: BrowserWindow | null = null
@@ -14,6 +20,26 @@ let windowProps: WindowProps | null = null
 
 export const isFrameless = () => {
   return windowProps?.frame === false || windowProps?.titleBarStyle === 'hidden'
+}
+
+export const buildTextContextMenuTemplate = (
+  params: Pick<ContextMenuParams, 'isEditable' | 'selectionText'>
+): MenuItemConstructorOptions[] => {
+  if (params.isEditable) {
+    return [
+      { role: 'cut' },
+      { role: 'copy' },
+      { role: 'paste' },
+      { type: 'separator' },
+      { role: 'selectAll' }
+    ]
+  }
+
+  if (params.selectionText.trim().length > 0) {
+    return [{ role: 'copy' }, { role: 'selectAll' }]
+  }
+
+  return []
 }
 
 // creates the mainWindow based on the configuration
@@ -64,8 +90,14 @@ export const createMainWindow = () => {
       contextIsolation: true,
       nodeIntegration: true,
       // sandbox: false,
-      preload: path.join(__dirname, '../preload/index.js')
+      preload: mainPreloadPath
     }
+  })
+
+  mainWindow.webContents.on('context-menu', (_event, params) => {
+    const template = buildTextContextMenuTemplate(params)
+    if (template.length === 0) return
+    Menu.buildFromTemplate(template).popup({ window: mainWindow ?? undefined })
   })
 
   return mainWindow

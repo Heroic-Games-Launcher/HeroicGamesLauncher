@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToggleSwitch } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -20,13 +20,17 @@ const ShowFPS = () => {
 
   return (
     <ToggleSwitch
+      description={t(
+        'setting.showfps-description',
+        'Draw a frame rate counter on top of the game'
+      )}
       htmlId="showFPS"
       value={showFps}
       handleChange={() => setShowFps(!showFps)}
       title={
         isLinux
-          ? t('setting.showfps')
-          : t('setting.showMetalOverlay', 'Show Stats Overlay')
+          ? t('setting.showfps', 'Show FPS (DX9, 10 and 11)')
+          : t('setting.showMetalOverlay', 'Show stats overlay')
       }
     />
   )

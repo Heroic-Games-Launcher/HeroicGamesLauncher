@@ -4,14 +4,13 @@
 import path from 'path'
 import { existsSync } from 'fs'
 import { readdir, readFile } from 'fs/promises'
-import { logError, logInfo, LogPrefix } from 'backend/logger/logger'
+import { logError, logInfo, LogPrefix } from 'backend/logger'
 import {
   GOGRedistManifest,
   GOGv1Manifest,
   GOGv2Manifest
 } from 'common/types/gog'
-import { getGameInfo, onInstallOrUpdateOutput } from './games'
-import { runRunnerCommand as runGogdlCommand } from './library'
+import { libraryManagerMap } from '..'
 import { GlobalConfig } from 'backend/config'
 import {
   addToQueue,
@@ -23,6 +22,7 @@ import { isOnline } from 'backend/online_monitor'
 import { axiosClient } from 'backend/utils'
 import { gogdlConfigPath, gogRedistPath } from './constants'
 import { gamesConfigPath } from 'backend/constants/paths'
+import LogWriter from '../../logger/log_writer'
 
 export async function checkForRedistUpdates() {
   if (!GOGUser.isLoggedIn() || !isOnline()) {
@@ -112,7 +112,7 @@ async function pushRedistUpdateToQueue() {
 }
 
 export function createRedistDMQueueElement(): DMQueueElement {
-  const gameInfo = getGameInfo('gog-redist')
+  const gameInfo = libraryManagerMap['gog'].getGame('gog-redist').getGameInfo()
   const newElement: DMQueueElement = {
     params: {
       appName: 'gog-redist',
@@ -120,7 +120,7 @@ export function createRedistDMQueueElement(): DMQueueElement {
       path: gogRedistPath,
       platformToInstall: 'windows',
       gameInfo,
-      size: '?? MB'
+      size: '—'
     },
     addToQueueTime: new Date().getTime(),
     startTime: 0,
@@ -200,12 +200,15 @@ export async function updateRedist(redistToSync: string[]): Promise<{
     prefix: LogPrefix.Gog
   })
 
-  const res = await runGogdlCommand(commandParts, {
+  const redistLogWriter = new LogWriter(logPath, false, false)
+  const res = await libraryManagerMap['gog'].runRunnerCommand(commandParts, {
     abortId: 'gog-redist',
     logMessagePrefix: 'GOG REDIST:',
-    logFile: logPath,
+    logWriters: [redistLogWriter],
     onOutput: (output) =>
-      onInstallOrUpdateOutput('gog-redist', 'updating', output)
+      libraryManagerMap['gog']
+        .getGame('gog-redist')
+        .onInstallOrUpdateOutput('updating', output)
   })
 
   if (res.error) {

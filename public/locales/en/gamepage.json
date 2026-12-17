@@ -1,5 +1,6 @@
 {
     "box": {
+        "cancel": "Cancel",
         "change": {
             "message": "This will change the install location of this game, are you sure?",
             "path": "Choose a new install path",
@@ -11,9 +12,27 @@
         "move": {
             "message": "This can take a long time, are you sure?",
             "path": "Choose where you want to move",
+            "steam-close": "Close Steam if it is running. It only starts again if it was running.",
+            "steam-confirm": "Move",
+            "steam-destination": "Destination",
+            "steam-duplicate": {
+                "keep-destination": "Keep destination copy",
+                "keep-source": "Keep current copy",
+                "message": "{{game}} is already installed in the destination library:\n{{destination}}\n\nWhich copy do you want to keep? The other one is deleted.",
+                "title": "Game already installed"
+            },
+            "steam-no-destination": "There is no other Steam library folder to move this game to. Add a drive in Steam first.",
+            "steam-source": "Current location",
+            "steam-warning": "Be aware that this can take a long time. Steam must be closed during the move.",
             "title": "Move Game Installation"
         },
         "no": "NO",
+        "offline_warning": {
+            "message": "This game might not work properly offline. Do you want to play anyway?",
+            "playAnyway": "Play Anyway",
+            "title": "Offline Warning"
+        },
+        "ok": "OK",
         "repair": {
             "message": "Do you want to try to repair this game? This can take a long time.",
             "title": "Verify and Repair"
@@ -25,14 +44,27 @@
             "button": "Select",
             "image": "Select Image"
         },
-        "select-install-path": "Select Steam Installation Path",
+        "selectLaunchOption": {
+            "body": "Please select a launch option for this game (it can be changed later on the game settings):",
+            "title": "Select Launch Option ({{seconds}}s)"
+        },
         "sideload": {
-            "exe": "Select Executable"
+            "exe": "Select Executable",
+            "launcher-exe": "Select the launcher executable"
         },
         "stopInstall": {
-            "keepInstalling": "Keep Installing",
-            "message": "Do you wish to KEEP downloaded files?",
-            "title": "Stop Installation"
+            "keepInstalling": "Keep installing",
+            "message": "Keep the files downloaded so far to resume later, or delete them to free up disk space.",
+            "messageQueued": "Nothing has been downloaded yet, so removing it from the queue won't delete anything.",
+            "removeFromQueue": "Remove from queue",
+            "stopDeleteFiles": "Stop and delete files",
+            "stopKeepFiles": "Stop and keep files",
+            "title": "Stop installing?",
+            "titleQueued": "Remove from queue"
+        },
+        "sync": {
+            "force_download_warning": "Local saves will be erased. Do you want to proceed?",
+            "force_upload_warning": "Cloud saves will be overwritten. Do you want to proceed?"
         },
         "uninstall": {
             "cannotUninstallEpic": "Epic games cannot be uninstalled while another Epic game is being installed.",
@@ -42,48 +74,90 @@
             "message": "Do you want to uninstall \"{{title}}\"?",
             "prefix_warning": "The Wine prefix for this game is the default prefix. If you really want to delete it, you have to do it manually.",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
+            "shared_prefix_warning": "This game uses the launcher prefix, which may be shared by other scanned games. Remove the launcher itself to delete that prefix.",
+            "steam_restart": "Steam closes while the game is removed and starts again if it was running.",
             "title": "Uninstall"
         },
         "update": {
             "message": "This game has an update, apply update now?",
             "title": "Game Needs Update"
         },
+        "warning": {
+            "title": "Warning"
+        },
         "wineprefix": "Select WinePrefix Folder",
         "yes": "YES"
     },
     "button": {
         "add_to_favourites": "Add To Favourites",
-        "browse_files": "Browse Files",
-        "browse_wine_prefix": "Browse Wine Prefix",
+        "back": "Back",
+        "backToLibrary": "Back to Library",
+        "browse_files": "Browse files",
+        "browse_wine_prefix": "Browse Wine prefix",
         "cancel": "Pause/Cancel",
-        "changelog": "Show Changelog",
+        "changelog": "Show changelog",
         "continue": "Continue Downloading",
         "details": "Details",
+        "edit-game": "Edit game",
+        "favourite": "Add to Favourites",
         "finish": "Finish",
-        "force_update": "Force Update if Available",
+        "force_update": "Force update if available",
         "force-innstall": "Force Install",
         "hide_game": "Hide Game",
         "import": "Import Game",
         "install": "Install",
+        "next": "Next",
         "no-path-selected": "No path selected",
+        "play": "Play",
         "queue": {
             "remove": "Remove from Queue"
         },
         "remove_from_favourites": "Remove From Favourites",
         "remove_from_recent": "Remove From Recent",
-        "run-exe-first": "Run Installer First",
-        "running-setup": "Running Setup",
-        "sideload": {
-            "edit": "Edit App/Game"
+        "run-installer": {
+            "subtitle": "The game comes with an installer I need to run before I can play it",
+            "title": "Run installer"
         },
+        "running-setup": "Running installer...",
+        "sideload": {
+            "edit": "Edit app/game"
+        },
+        "skip-installer": {
+            "subtitle": "I already have a game executable I can run to play the game",
+            "title": "Skip"
+        },
+        "skip-waiting": "Skip waiting",
+        "steamStore": "Open Steam Page",
+        "unfavourite": "Remove from Favourites",
         "unhide_game": "Unhide Game",
         "uninstall": "Uninstall",
         "update": "Update"
     },
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Disabled",
+    "edit-game": {
+        "advanced": "Advanced",
+        "cover": "Cover Art",
+        "info": {
+            "cover": "Cover Image",
+            "square": "Square Image"
+        },
+        "placeholder": {
+            "image": "Paste an image URL"
+        },
+        "reset": "Reset to default",
+        "sgdb": {
+            "no-key-link": "Settings → Advanced",
+            "no-key-prefix": "To search SteamGridDB for cover art, add an API key in"
+        },
+        "square": "Square Art",
+        "title": "Edit Game"
+    },
     "enabled": "Enabled",
     "game": {
+        "about": "About",
+        "achievements": "Achievements",
+        "backgroundAlt": "{{title}} artwork",
         "branch": {
             "disabled": "Disabled",
             "password": "Set private channel password",
@@ -96,20 +170,33 @@
             "version": "Version"
         },
         "changelogFor": "Changelog for {{gameTitle}}",
+        "coverAlt": "{{title}} cover art",
+        "detailsSection": "Details",
+        "dlcs": "DLC's",
         "downloadSize": "Download Size",
-        "extra_info": "Extra info",
-        "firstPlayed": "First Played",
+        "extra_info": "Extra",
+        "firstPlayed": "First played",
         "getting-download-size": "Getting download size",
         "getting-install-size": "Getting install size",
-        "install_info": "Install info",
+        "heroicLogoAlt": "Heroic Games Launcher logo",
+        "hoursPlayedShort": "{{hours}} hours",
+        "info": "Info",
+        "installation": "Installation",
         "installSize": "Install Size",
         "language": "Language",
-        "lastPlayed": "Last Played",
-        "modify": "Modify Installation",
+        "lastPlayed": "Last played",
+        "logoAlt": "{{title}} logo",
+        "modify": "Modify installation",
         "neverPlayed": "Never",
+        "openStorePage": "Open game page",
         "platform": "Select Platform Version to Install",
-        "requirements": "System Requirements",
-        "totalPlayed": "Time Played"
+        "requirements": "System requirements",
+        "screenshotAlt": "{{title}} screenshot {{index}}",
+        "screenshots": "Screenshots",
+        "showLess": "Show less",
+        "showMore": "Show more",
+        "tabs": "Game information",
+        "totalPlayed": "Time played"
     },
     "gamecard": {
         "moving": "Moving",
@@ -120,7 +207,7 @@
         "noDescription": "No description available"
     },
     "help": {
-        "cloud_save_unsupported": "This game does not support cloud saves. This information is provided by the game developers. Some games do implement their own cloud save system",
+        "cloud_save_unsupported": "This game does not support cloud saves. This information is provided by the game developers. Some games do implement their own cloud save system.",
         "content": {
             "gamePage": "Show all game details and actions. Use the 3 dots menu for more options."
         },
@@ -136,15 +223,26 @@
     },
     "howLongToBeat": "How Long To Beat",
     "info": {
-        "apple-gaming-wiki": "AppleGamingWiki Rating",
         "canRunOffline": "Online Required",
         "clickToOpen": "Click to open",
+        "developer": "Developer",
+        "dlc": {
+            "disabled": "Disabled — click to enable",
+            "enabled": "Enabled — click to disable",
+            "notBought": "Not owned"
+        },
         "game-scores": "Game Scores",
-        "installedInfo": "Installed Information",
-        "installedPlatform": "Installed Platform",
+        "installedPlatform": "Installed platform",
         "path": "Install Path",
         "protondb-compatibility-info": "Proton Compatibility Tier",
+        "scoreNotAvailable": "Not available",
         "size": "Size",
+        "steamdeck": {
+            "playable": "Playable",
+            "unknown": "Unknown",
+            "unsupported": "Unsupported",
+            "verified": "Verified"
+        },
         "steamdeck-compatibility-info": "SteamDeck Compatibility",
         "syncsaves": "Sync Saves",
         "third-party-app": "Third-Party Manager",
@@ -159,14 +257,77 @@
             "ok": "Ok",
             "title": "Anticheat Broken/Denied"
         },
+        "components": {
+            "required": "Required"
+        },
         "disk-space-left": "Space Available",
         "flatpak-path-not-writtable": "Error: Sandbox access not granted to this path, data loss will occur.",
+        "free": "free",
+        "humble-windows-warning": {
+            "continue": "Continue",
+            "continue-no-again": "Continue and don't show again",
+            "intro": "Humble Bundle installers may show their own setup wizard or ignore the install path chosen in Heroic.",
+            "pick_folder": "If the installer asks for a folder, choose this exact path so Heroic can find the game afterwards:",
+            "title": "About to install a Humble Bundle game"
+        },
+        "linux-arm-native-warning": "Native Linux games are built for x86_64 and need an emulator like FEX to run on ARM. Installing the Windows version is recommended.",
         "not-enough-disk-space": "Not enough disk space",
         "path": "Select Install Path",
         "path-not-writtable": "Warning: path might not be writable.",
         "space-after-install": "After Install",
+        "steam": {
+            "checking-windows-steam": "Checking Windows Steam…",
+            "install-steam": "Install Steam",
+            "install-windows-steam": "Install Windows Steam",
+            "open-settings": "Open Steam settings",
+            "open-windows-steam": "Open Windows Steam",
+            "sign-in-windows-steam": "Sign in to Windows Steam",
+            "windows-installed": "Windows Steam installed. Sign in to it before installing.",
+            "windows-not-installed": "Windows Steam is not installed. Install it to play Steam games on macOS.",
+            "windows-not-signed-in": "Sign in to Windows Steam to find its library folders.",
+            "windows-sign-in-opened": "Sign in in the Windows Steam window.",
+            "windows-signed-in": "Windows Steam is signed in.",
+            "windows-steam-open": "Windows Steam is open. Sign in in that window.",
+            "windows-unsupported": "This Aurelia version cannot run Windows Steam."
+        },
+        "steam-no-libraries": "No Steam library folders found — add a drive in Steam first.",
+        "steam-path": "Install Path (Steam library)",
+        "steam-single-library": "This game will be installed on your Steam library",
+        "steam-windows-library": "Windows Steam",
+        "tabs": {
+            "ariaLabel": "Install sections",
+            "components": "Components",
+            "dlcs": "DLCs",
+            "installation": "Installation",
+            "wine": "Wine"
+        },
         "wineprefix": "WinePrefix",
         "wineversion": "Wine version"
+    },
+    "itchio": {
+        "catalog": {
+            "added": {
+                "message": "The game was added to your \"heroic\" collection on itch.io.",
+                "title": "Added to your catalog"
+            },
+            "failed": {
+                "title": "Could not add to your catalog"
+            }
+        },
+        "import": {
+            "warning": "Folders installed by the itch.io app are fully imported, including updates. For any other folder, Heroic cannot check for updates and uninstalling will not delete the game files."
+        },
+        "locked": {
+            "add": "Add to catalog",
+            "message": "Heroic can't install this game because you don't own it and it isn't free on itch.io. You can add it to your itch.io catalog to keep it in this library.",
+            "open": "Open on itch.io",
+            "title": "Not available in Heroic"
+        },
+        "status": {
+            "bundle": "Bundle",
+            "free": "Free",
+            "unowned": "Not owned"
+        }
     },
     "label": {
         "game": {
@@ -175,43 +336,21 @@
         },
         "launching": "Launching",
         "playing": {
-            "start": "Play Now",
+            "start": "Play",
+            "start_with_logs": "Play with logs",
+            "start_with_logs_hint": "Launches the game while recording a detailed log, useful when you need to report a problem",
             "stop": "Playing (Stop)"
         },
         "redist": "Installing Redistributables",
+        "releaseDate": "Release date",
         "saves": {
             "syncing": "Syncing Saves"
         },
-        "steam": {
-            "abort": "Abort Installation",
-            "cancel": "Cancel Installation",
-            "compatibility": "Be aware that not all games will work, and even if they do, they may not run as expected.",
-            "compatibility-layer-not-available": "Compatibility layer not available. Please install one from \"Settings > Wine Manager\" first.",
-            "crossover": "If you have Crossover installed, you won't need this since it can run the normal Steam just fine.",
-            "downloading": "Downloading {{percent}}%",
-            "hardware": "Apple Silicon M1+ (for Intel Macs Steam will work with Crossover)",
-            "install": "Install Steam",
-            "install-path": "Steam Installation Path",
-            "install-tooltip": "This will install the Windows version of Steam and it will run using a Heroic Compatibility Layer. \n\n    Some games especially older titles, newer 3D games, or those with anti-cheat software may not work properly. \n\n    ",
-            "installation": "Steam Installation",
-            "installing": "Installing",
-            "launch": "Launch Steam using the Heroic Compatibility Layer",
-            "launching": "Launching Steam...",
-            "macOS": "macOS 14.0 or above",
-            "notification": "Heroic will notify you once the installation is done.",
-            "patience": "If you wish to continue, please be patient since it can take a few minutes to finish depending on your internet connection and system configuration.",
-            "pleaseWait": "Please Wait",
-            "ram": "8GB of RAM",
-            "recommended": "Recommended specs for a better experience",
-            "select-path": "Select installation folder for Steam",
-            "specificVersion-pt1": "This will download a specific version of Steam from",
-            "specificVersion-pt2": "archive.org",
-            "specificVersion-pt3": "made to work through Heroic since new versions of Steam won't work on macOS."
-        },
+        "steam-family-share": "Steam Family Sharing",
         "winetricks": "Installing Winetricks Packages"
     },
     "launch": {
-        "options": "Launch Options..."
+        "default": "Default"
     },
     "modifyInstall": {
         "dlcsCollapsible": "DLC",
@@ -220,16 +359,24 @@
             "collapsible": "REDmod Integration",
             "enable": "Enable mods"
         },
+        "steam": {
+            "noInfo": "Aurelia could not list the languages of this game. Check that you are logged in to Steam.",
+            "noLanguages": "Changing the language of a Steam game needs a newer Aurelia.",
+            "oneLanguage": "This game is only available in one language."
+        },
         "versionCollapsable": "Game Version"
     },
     "not_logged_in": {
         "amazon": "You are not logged in with an Amazon account in Heroic. Don't use the store page to login, click the following button instead:",
         "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+        "humble-bundle": "You are not logged in with an Humble bundle account in Heroic. Don't use the store page to login, click the following button instead:",
         "login": "Log in",
-        "title": "You are NOT logged in"
+        "title": "You are NOT logged in",
+        "zoom": "You are not logged in with a Zoom account in Heroic. Don't use the store page to login, click the following button instead:"
     },
     "Open": "Open",
+    "open-saves-folder": "Open Saves Folder",
     "queue": {
         "label": {
             "canceled": "Canceled",
@@ -239,85 +386,288 @@
         }
     },
     "report_problem": "Report a problem running this game",
+    "scan-games": {
+        "add-selected": "Add selected",
+        "added": "Added",
+        "adding": "Adding…",
+        "button": "Scan installed games",
+        "button-short": "Scan games",
+        "cancel": "Cancel",
+        "empty": "No installed games were found. Install a game through {{launcher}}, then use Rescan.",
+        "error": {
+            "add": "Could not add the selected games: {{error}}",
+            "generic": "Could not scan the launcher prefix: {{error}}",
+            "prefix-not-found": "The Wine prefix used by {{launcher}} was not found.",
+            "registry-not-found": "Could not read the Wine registry for this prefix.",
+            "title": "Could not add games",
+            "unsupported-platform": "Scanning installed games is only available for Wine/Proton prefixes."
+        },
+        "launch-direct": "Direct executable",
+        "launch-via": "Launches via {{launcher}}",
+        "loading": "Scanning the prefix…",
+        "missing": {
+            "banner": "Still in your Heroic library, but no longer installed by {{launcher}}:",
+            "confirm-message": "These games were removed from {{launcher}} but are still in your Heroic library:",
+            "confirm-title": "Remove from Heroic?",
+            "failed": "Could not remove the games from Heroic: {{error}}",
+            "remove": "Remove from Heroic",
+            "removing": "Removing…",
+            "title": "Games no longer installed"
+        },
+        "rescan": "Rescan",
+        "select": "Select {{title}}",
+        "subtitle": "Games installed by {{launcher}} in this prefix:",
+        "success": {
+            "message_one": "The game was added to your library.",
+            "message_other": "{{count}} games were added to your library.",
+            "none": "No new games were added; they are already in your library.",
+            "title": "Added to your library"
+        },
+        "title": "Scan installed games"
+    },
     "sdl": {
         "title": "Select components to Install"
     },
     "setting": {
         "show-wine-settings": "Show Wine settings",
-        "use-default-wine-settings": "Use Default Wine Settings",
-        "warn-use-default-wine-settings": "Only use this option if you know what you are doing.<br/>Sharing the same prefix for multiple games can create problems if their dependencies are incompatible.",
+        "use-shared-wine-config": "Use shared Wine prefix",
+        "warn-use-shared-wine-config": "Only use this option if you know what you are doing.<br />Sharing the same prefix for multiple games can create problems if their dependencies are incompatible.",
         "winecrossoverbottle": "CrossOver Bottle"
     },
     "sideload": {
+        "advanced": {
+            "hint": "Optional. Configure Wine dependencies, the UMU GAMEID and environment variables before installing.",
+            "title": "Advanced",
+            "umu-id": "UMU GAMEID",
+            "umu-info": "UMU uses GAMEID to apply Proton fixes and store metadata. Set it when the game or launcher is missing from the UMU database.",
+            "umu-placeholder": "Leave blank to use the default",
+            "winetricks": "Run winetricks",
+            "winetricks-description": "Install Wine dependencies in the selected prefix. They are used by the installer and by the app after it is added."
+        },
         "field": {
             "title": "Title"
         },
+        "images": {
+            "heading": "Choose game cover art",
+            "preview": "Preview",
+            "subheading": "Pick a square cover and a hero banner, or search SteamGridDB"
+        },
         "import-hint": {
             "content": "Do NOT use this feature for that.<br />Instead, <3>log into</3> the store, look for the game in your library, open the installation dialog, and click the &quot;Import Game&quot; button",
-            "title": "Important! Are you adding a game from Epic/GOG/Amazon? Click here!"
+            "title": "Important! Are you adding a game from Epic/GOG/Amazon?"
         },
         "info": {
             "broser": "BrowserURL",
+            "cover-hint": "Cover/Hero Art (click on the image to search on SteamGridDB)",
             "exe": "Select Executable",
             "fullscreen": "Launch Fullscreen (F11 to exit)",
-            "image": "App Image",
+            "game-executable": "Game executable",
+            "image-hint": "Square Art (click on the image to search on SteamGridDB)",
+            "launcher-exe": "Heroic identified the executables in this prefix, but this entry must launch the launcher itself ({{title}}). Do not select a game executable here; installed games can be added later with Scan games on the launcher page.",
+            "launcher-exe-label": "Launcher executable",
+            "launcher-exe-placeholder": "Launcher executable",
+            "launcher-shortcuts-hint": "Heroic found the executables below. Keep the launcher ({{title}}) selected; game executables are added later with Scan games.",
+            "launcher-shortcuts-title": "Detected software — choose the launcher",
+            "no-proton-shortcuts": {
+                "subtitle": "Heroic didn't detect any installed software. Please select the executable manually instead.",
+                "title": "No shortcuts found"
+            },
+            "proton-shortcuts": "Detected software",
             "title": "Game/App Title",
             "useragent": "Custom User Agent"
+        },
+        "install": {
+            "installing": "Installing {{title}}…",
+            "waiting-log": "Waiting for installer output…"
         },
         "placeholder": {
             "image": "Paste an URL of an Image or select one from your computer",
             "title": "Add a title to your Game/App",
             "url": "Paste the Game URL here",
             "useragent": "Write a custom user agent here to be used on this browser app/game"
+        },
+        "presets": {
+            "add": "Add",
+            "add-again": "Add again",
+            "badge-launcher": "Launcher",
+            "badge-web": "Web app",
+            "battlenet": {
+                "description": "Blizzard's launcher for World of Warcraft, Diablo, Overwatch and more."
+            },
+            "cancel": "Cancel",
+            "check-again": "Check again",
+            "closing": {
+                "cancel": "Keep installing",
+                "continue": "Close anyway",
+                "message": "The installer is still running. Close the window anyway? The installer may keep running in the background.",
+                "title": "Installation is still running"
+            },
+            "continue": "Continue anyway",
+            "custom": {
+                "action": "Custom",
+                "description": "Use any executable, script or web URL.",
+                "store-hint": "Epic, GOG and Amazon games should be imported from your library after logging in, not added here.",
+                "title": "Add a custom app, game or script"
+            },
+            "detecting": "Looking for the installed application…",
+            "disclaimer-short": "Presets download the official installer directly from the vendor. No third-party software is bundled.",
+            "done": "Executable found, you can finish the setup.",
+            "downloading": "Downloading the installer…",
+            "downloading-hint": "Heroic downloads {{title}} directly from the official vendor endpoint. Nothing is bundled with the app.",
+            "ea-app": {
+                "description": "Electronic Arts' launcher for EA games.",
+                "note": "The EA app needs a recent Wine version. If the installer fails, try a different Wine or Proton version in the setup step."
+            },
+            "error": {
+                "description": "Heroic could not finish setting up {{title}}. You can try again or select the executable manually.",
+                "title": "Something went wrong"
+            },
+            "installed": "Installed",
+            "installed-warning": {
+                "message": "Continuing will run the preset again and may reinstall or overwrite files in {{prefix}}. You can change the prefix in the next step.",
+                "no-prefix-message": "Continuing will run the preset again. You can adjust the setup in the next step.",
+                "title": "{{title}} is already installed"
+            },
+            "macos-installer-notice": "macOS: the installer starts {{title}} at the end. That window can stay blank because the installer doesn't use Heroic's graphics settings. Close it, finish the setup, and start {{title}} from Heroic.",
+            "macos-requires-crossover": "macOS: this launcher needs the commercial CrossOver version. Free Wine builds can install it, but its window does not open.",
+            "next-steps": "Open {{title}}, sign in, install a game there, then return to this page and use \"Scan games\" to add it to Heroic.",
+            "not-found": {
+                "description": "The installer finished, but Heroic couldn't locate {{title}} in the Wine prefix. You can try again, or select the executable manually.",
+                "title": "We couldn't find the installed app"
+            },
+            "or-use-presets": "Or use one of our presets",
+            "prefix-warning": {
+                "message": "Heroic found an existing prefix at {{prefix}}. Continuing will reuse it. You can change it in the next step.",
+                "title": "A Wine prefix already exists"
+            },
+            "preparing": "Preparing the installer…",
+            "retry": "Try again",
+            "retry-interactive": "Run installer interactively",
+            "running": {
+                "description": "Finish the installer in the window that just opened. If the installer launches {{title}} at the end, close it so Heroic can continue. You can also continue now and pick the executable manually.",
+                "title": "Complete the {{title}} installation",
+                "waiting-log": "Waiting for installer output…"
+            },
+            "scan-platform-note": "Scanning installed games is currently available on Linux and macOS only. On Windows, add games with the custom flow for now.",
+            "select-manually": "Select executable manually",
+            "silent-install": {
+                "description": "Run the installer without showing its window. Turn this off if the silent install fails.",
+                "title": "Silent installation"
+            },
+            "step": {
+                "install": "Installation",
+                "install-desc": "Download and run the installer",
+                "install-options": "Installation options",
+                "install-options-desc": "Silent installation",
+                "options": "Options",
+                "options-desc": "Executable and launch options",
+                "setup": "Setup",
+                "setup-desc": "Wine prefix and version"
+            },
+            "subtitle": "Start from a preset, or add your own executable or web URL.",
+            "title": "Add a game or app",
+            "ubisoft-connect": {
+                "description": "Ubisoft's launcher for Assassin's Creed, Far Cry and more.",
+                "note": "Ubisoft Connect can be picky about Wine versions. If it does not start, check Heroic's wiki page for Ubisoft Connect."
+            },
+            "warning": {
+                "cancel": "Cancel",
+                "continue": "Continue anyway"
+            },
+            "xbox-cloud": {
+                "description": "Stream Xbox games from the cloud in a dedicated fullscreen window.",
+                "note": "Xbox Cloud Gaming is officially supported in Edge and Chrome on Windows and macOS. On Linux, Microsoft may block streaming, and gamepad support depends on your setup."
+            }
+        },
+        "step": {
+            "compat": "Compatibility",
+            "compat-desc": "Wine / Proton setup",
+            "finish": "Finish",
+            "finish-desc": "Executable and options",
+            "images": "Images",
+            "images-desc": "Cover and hero art",
+            "install": "Installation",
+            "install-desc": "Run the installer",
+            "meta": "Metadata",
+            "meta-desc": "Name and platform"
         }
     },
     "specs": {
         "minimum": "Minimum",
+        "notes": "Notes",
+        "other": "Other",
         "recommended": "Recommended"
     },
     "status": {
-        "clickToUpdate": "Click to Update",
+        "delisted": "Delisted",
         "downloading": "Downloading",
         "extracting": "Extracting",
         "gameNotAvailable": "Game not available",
         "gog-goodie": "This game doesn't appear to be installable. Check downloadable content on https://gog.com/account",
         "goodie": "Not installable",
         "hasUpdates": "New Version Available!",
+        "importing": "Importing",
         "installed": "Installed",
         "installing": "Installing",
         "launching": "Launching",
         "moving": "Moving Installation, please wait",
-        "moving-files": "Moving file '{{file}}': {{percent}}%",
+        "moving-preparing": "Preparing",
+        "moving-short": "Moving",
         "notinstalled": "This game is not installed",
         "notSupported": "Not supported",
         "notSupportedGame": "Not Supported",
+        "paused": "Paused",
         "playing": "Playing",
         "processing": "Processing files, please wait",
         "queued": "Queued",
         "redist": "Installing Redistributables ({{redist}})",
+        "removed": "Removed",
         "reparing": "Repairing Game, please wait",
         "syncingSaves": "Syncing Saves",
         "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
         "totalDownloaded": "Total Downloaded",
+        "unavailable": "Not available",
         "uninstalling": "Uninstalling",
         "updating": "Updating Game",
         "winetricks": "Applying Winetricks fixes"
+    },
+    "steam": {
+        "data": {
+            "achievements": "achievements",
+            "dlc": "DLC",
+            "installInfo": "download size",
+            "launchOptions": "launch options",
+            "storeInfo": "store information"
+        },
+        "loggedOut": {
+            "failed": "Retrieving {{data}} failed.",
+            "message": "Online features might not work.",
+            "title": "Steam account not logged in to Heroic"
+        }
+    },
+    "store_status_warning": {
+        "agree": "I Agree",
+        "cancel": "Cancel",
+        "delisted": "{{title}} has been delisted from Steam.\n\nIt should still run, but it may not get updates anymore.",
+        "removed": "{{title}} has been removed from Steam.\n\nOnline features may not work, and the game itself may not run.",
+        "title": "Attention"
     },
     "submenu": {
         "addShortcut": "Add shortcut",
         "addToSteam": "Add to Steam",
         "categories": "Categories",
         "change": "Change install path",
-        "disableEosOverlay": "Disable EOS Overlay",
-        "enableEosOverlay": "Enable EOS Overlay",
+        "disableEosOverlay": "Disable EOS overlay",
+        "enableEosOverlay": "Enable EOS overlay",
         "logs": "Logs",
-        "move": "Move Game",
-        "protondb": "Check Compatibility",
+        "move": "Move game",
+        "options": "Options",
+        "protondb": "Check compatibility",
         "removeFromSteam": "Remove from Steam",
         "removeShortcut": "Remove shortcuts",
         "settings": "Settings",
-        "store": "Store Page",
-        "verify": "Verify and Repair"
+        "store": "Store page",
+        "verify": "Verify and repair"
     },
     "third-party-managed": {
         "header": "This game is managed by a third-party application",

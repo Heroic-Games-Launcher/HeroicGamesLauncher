@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import useSetting from 'frontend/hooks/useSetting'
 import { PathSelectionBox } from 'frontend/components/UI'
@@ -42,10 +42,14 @@ const AltNileBin = () => {
         'Select Nile Binary (needs restart)'
       )}
       afterInput={
-        <span className="smallMessage">
-          {t('other.nile-version', 'Nile Version: ')}
-          {nileVersion}
-        </span>
+        nileVersion ? (
+          <span className="fieldCaption">
+            <span className="fieldCaption__label">
+              {t('other.nile-version', 'Nile version: ')}
+            </span>
+            <span className="fieldCaption__value">{nileVersion}</span>
+          </span>
+        ) : undefined
       }
     />
   )

@@ -2,7 +2,8 @@ import React, { useContext, useEffect, useState } from 'react'
 import { DLCInfo } from 'common/types/legendary'
 import './index.scss'
 import { useTranslation } from 'react-i18next'
-import { getGameInfo, getInstallInfo, install, size } from 'frontend/helpers'
+import { getGameInfo, getInstallInfo, size } from 'frontend/helpers'
+import { install } from 'frontend/helpers/library'
 import { GameInfo, Runner } from 'common/types'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
@@ -29,7 +30,7 @@ const DLC = ({ dlc, runner, mainAppInfo, onClose }: Props) => {
   const [dlcInfo, setDlcInfo] = useState<GameInfo | null>(null)
   const [dlcSize, setDlcSize] = useState<number>(0)
   const [refreshing, setRefreshing] = useState(true)
-  const [progress] = hasProgress(app_name)
+  const [progress] = hasProgress(dlc.app_name, runner)
 
   const isInstalled = dlcInfo?.is_installed
 

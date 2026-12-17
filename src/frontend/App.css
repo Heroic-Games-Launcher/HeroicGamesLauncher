@@ -1,5 +1,9 @@
-@import '@fontsource/rubik/index.css';
-@import '@fontsource/cabin/index.css';
+@import '@fontsource/outfit/300.css';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/500.css';
+@import '@fontsource/outfit/600.css';
+@import '@fontsource/outfit/700.css';
+@import '@fontsource/zen-dots/400.css';
 /*
   Subset of font https://github.com/googlefonts/noto-emoji
   which includes only flags emoji generated using command:
@@ -47,11 +51,6 @@ body {
   }
 }
 
-.App .content .UpdateComponent--topLevel {
-  height: 100vh;
-  position: initial;
-}
-
 .App .controller {
   grid-area: controller;
   position: sticky;
@@ -65,6 +64,22 @@ body {
   grid-area: offline;
 }
 
+body:has(.disableAnimations) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    transition-duration: 0ms !important;
+  }
+  .MuiTouchRipple-root {
+    display: none !important;
+  }
+  .Mui-focusVisible {
+    background: color(from var(--accent-overlay) srgb r g b / 0.3);
+  }
+}
+
 .HelpButton {
   position: fixed;
   bottom: 0;
@@ -72,12 +87,12 @@ body {
 }
 
 /* Disable content behind an opened dialog so it cannot be clicked */
-#root:has(dialog:popover-open) {
+body:has(dialog[open]) {
   pointer-events: none;
 
   /* Make sure content of the dialog and Help can be clicked */
   .HelpButton,
-  :popover-open {
+  dialog[open] {
     pointer-events: all;
   }
 }
@@ -170,7 +185,7 @@ img.loaded {
 
 .react-contextmenu-item {
   color: var(--text-default);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   line-height: var(--space-lg);
   font-family: var(--secondary-font-family);
   cursor: pointer;

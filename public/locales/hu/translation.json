@@ -4,13 +4,20 @@
         "all_tiles_in_color": "Összes játékcsempe színes megjelenítése",
         "content_font_family_no_default": "Tartalom betűkészlete (alapértelmezett): ",
         "fonts": "Betűkészletek",
-        "title": "Akadálymentesítés",
+        "title": "Akadálymentesség",
         "zoom": "Nagyítás",
         "disable_dialog_backdrop_close": "Párbeszédablakok mellékattintással való bezárásának letiltása",
         "content_font_family_default": "Tartalom betűkészlete (Alapértelmezett: {{fontFamily}})",
         "titles_always_visible": "Címek megjelenítése mindig a könyvtárban",
-        "actions_font_family_default": "Műveletek betűkészlete (Alapértelmezett: {{fontFamily}})",
-        "disable_smooth_scrolling": "Sima görgetés letiltása (újraindítást igényel)"
+        "actions_font_family_default": "Műveletek betűkészlete (alapértelmezett: {{fontFamily}})",
+        "disable_smooth_scrolling": "Sima görgetés letiltása (újraindítást igényel)",
+        "disable_animations": "A felhasználói felület animációinak letiltása",
+        "section": {
+            "library": "Könyvtár",
+            "appearance": "Megjelenés",
+            "motion": "Mozgás és interakció"
+        },
+        "subtitle": "A Heroic megjelenésének és működésének testreszabása"
     },
     "add_game": "Játék hozzáadása",
     "All": "Összes",
@@ -21,19 +28,28 @@
         "source": "Forrás",
         "status": "Állapot",
         "title": "Ez a játék csalás elleni szoftvert tartalmaz",
-        "multiplayer_may_not_work": "A csalás elleni szoftver hibás vagy letiltott támogatása miatt a többjátékos funkciók lehet, hogy nem fognak működni."
+        "multiplayer_may_not_work": "A csalás elleni szoftver hibás vagy letiltott támogatása miatt a többjátékos funkciók lehet, hogy nem fognak működni.",
+        "removed": "Csalás elleni szoftver eltávolítva",
+        "fortnite_linux": {
+            "continue_installation": "Telepítés folytatása",
+            "caveat": "A Fortnite még nem támogatja a Steam Decket és a SteamOS-t.",
+            "title": "Fortnite Linuxon (béta)",
+            "tracker_note": "Az AreWeAntiCheatYet még mindig nem támogatottként listázhatja a Fortnite-ot.",
+            "body": "Az Epic engedélyezte a linuxos Easy Anti-Cheat-támogatást a Fortnite-ban. A Fortnite a Heroicon keresztül, Protonnal fut azokon a rendszereken, amelyek megfelelnek az Epic követelményeinek: engedélyezett biztonságos rendszerindítás (a disztribúciód kulcsainak használatával), TPM 2.0 és IOMMU.",
+            "guide": "Olvasd el az Epic Linux-beállítási útmutatóját"
+        }
     },
     "box": {
         "cache-cleared": {
             "message": "Heroic gyorsítótár törölve.",
             "title": "Gyorsítótár törölve"
         },
-        "choose": "Válasszon",
-        "choose-egs-prefix": "Előtag kiválasztása, ahol az EGS telepítve van",
+        "choose": "Kiválasztás",
+        "choose-egs-prefix": "Környezet kiválasztása, ahol az EGS telepítve van",
         "choose-gogdl-binary": "GOGDL bináris kiválasztása (újraindítást igényel)",
         "choose-legendary-binary": "Legendary bináris kiválasztása",
         "customWine": "Wine vagy Proton bináris kiválasztása",
-        "default-install-path": "Válassza ki az alapértelmezett telepítési útvonalat",
+        "default-install-path": "Válaszd ki az alapértelmezett telepítési útvonalat",
         "default-steam-path": "A Steam elérési útja.",
         "downloadNow": "Letöltés most",
         "error": {
@@ -44,7 +60,7 @@
                 }
             },
             "credentials": {
-                "message": "Lejártak a hitelesítő adatai, jelentkezzen ki, majd újra be."
+                "message": "Lejártak a hitelesítő adatok, jelentkezz ki, majd be újra."
             },
             "cx-bottle-not-found": {
                 "message": "A(z) „{{bottle_name}}” CrossOver palack nem létezik, nem lehet elindítani!",
@@ -55,24 +71,24 @@
                 "title": "Nincs hely"
             },
             "dxvk": {
-                "message": "Hiba a DXVK/VKD3D telepítésekor. Ellenőrizze az internetkapcsolatát.",
+                "message": "Hiba a DXVK/VKD3D telepítésekor. Ellenőrizd az internetkapcsolatot!",
                 "title": "DXVK/VKD3D hiba"
             },
             "folder-not-found": {
-                "title": "Úgy tűnik, a játék könyvtára törölve lett, eltávolítja a játékot a telepítettek listájáról?"
+                "title": "Úgy tűnik, a játék könyvtára törölve lett, eltávolítod a játékot a telepítettek listájáról?"
             },
             "generic": {
                 "message": "általános hibaüzenet",
-                "title": "Válassza ki a futtatandó EXE fájlt"
+                "title": "Válassz futtatandó EXE-fájlt"
             },
             "launchAborted": "Indítás megszakítva",
             "title": "Hiba",
             "uncaught-exception": {
-                "message": "Váratlan hiba történt:{{newLine}}{{error}}{{newLine}}{{newLine}} Jelentse a hibát a GitHub-tárolóban (angolul).",
+                "message": "Váratlan hiba történt:{{newLine}}{{error}}{{newLine}}{{newLine}} Jelentsd a hibát a GitHub-tárolóban (angolul).",
                 "title": "Váratlan hiba történt!"
             },
             "update": {
-                "message": "Valamilyen hiba történt a frissítés során, nézze meg a naplókat, vagy próbálja meg újra később.",
+                "message": "Valamilyen hiba történt a frissítés során, tekintsd meg a naplókat, vagy próbáld meg újra később.",
                 "title": "Frissítési hiba"
             },
             "wine-not-found": {
@@ -90,43 +106,68 @@
                 "title": "Ubisoft Connect."
             },
             "legendary": {
-                "generic": "Hiba történt! Próbáljon kijelentkezni és bejelentkezni az Epic fiókjába. {{newline}}  {{error}}"
+                "generic": "Hiba történt! Próbálj meg kijelentkezni, majd újra bejelentkezni az Epic-fiókodba. {{newline}}  {{error}}"
             },
             "steam": {
                 "message": "A Steam telepítése sikertelen! Olvassa el figyelmesen az utasításokat, és próbálja újra! {{paragraph}} {{error}}",
                 "title": "Steam hiba",
-                "error": "A Steam indítófájlja nem található. Lehet, hogy egy felhasználó megszakította a telepítést, vagy hiba történt a Steam oldalán."
-            }
+                "error": "A Steam indítófájlja nem található. Lehet, hogy egy felhasználó megszakította a telepítést, vagy hiba történt a Steam oldalán.",
+                "running": "A Steam fut. Zárd be és próbáld újra, vagy indítsd újra egyszer, hogy a Heroic futás közben is kezelni tudja a parancsikonokat.",
+                "running-gamemode": "A Steam egyszeri újraindítása szükséges, mielőtt a Heroic kezelhetné a Steam-parancsikonokat ezen az eszközön. Indítsd újra a Steamet, majd próbáld újra.",
+                "language-change": "Nem sikerült megváltoztatni a(z) {{game}} nyelvét",
+                "language-change-unknown": "Az Aurelia nem adott meg okot. A Steam-napló tartalmazza a részleteket.",
+                "exe-not-found": "A játék futtatható fájlja nem található a következő helyen: {{path}}",
+                "no-windows-build": "Ehhez a steames játékhoz nem tartozik elindítható Windows-indítási bejegyzés.",
+                "wine-not-ready": "A Wine nincs megfelelően beállítva ehhez a játékhoz."
+            },
+            "executableNotFound": "Az indítófájl nem található",
+            "executableNotFoundMessage": "A Heroic nem találta a játék indítófájlát. Állítsd be kézileg a játék beállításaiban.",
+            "dxmt": {
+                "message": "Hiba a DXMT letöltésekor. Ellenőrizd az internetkapcsolatot!",
+                "title": "DXMT letöltési hiba"
+            },
+            "remove": {
+                "steam": {
+                    "body": "A(z) {{game}} eltávolítása a Steamből sikertelen volt:{{newLine}}{{error}}",
+                    "title": "Hiba a játék Steamről való eltávolításakor"
+                }
+            },
+            "steam-running": "A Steam fut. Zárd be, majd próbáld újra.",
+            "steam-platform-switch": {
+                "title": "Nem sikerült átváltani a játék verzióját"
+            },
+            "steam-move-no-library": "Válassz egy Steam-könyvtármappát, ahová át szeretnéd helyezni a játékot."
         },
         "info": {
             "update": {
                 "changelog": "Changelog megnyitása",
-                "detail": "A háttérben tölti le a frissítést?",
-                "message": "Új verzió érhető el.",
-                "message-finished": "Újraindítja most a Heroicot?",
-                "title": "Heroic játékindító",
-                "title-finished": "Frissítés befejezve"
+                "detail": "A háttérben töltöd le a frissítést?",
+                "message": "Új verzió érhető el!",
+                "message-finished": "Újraindítod most a Heroicot?",
+                "title": "Heroic Games Launcher",
+                "title-finished": "Frissítés befejezve",
+                "detailNoAutoupdate": "Az automatikus frissítések nem támogatottak a csomag formátumához. Használd a csomagkezelőt a frissítéshez."
             }
         },
         "no": "NEM",
         "ok": "OK",
         "protocol": {
             "install": {
-                "not_installed": "Jelenleg nincs telepítve. Telepíti?"
+                "not_installed": "Jelenleg nincs telepítve. Telepíted?"
             }
         },
         "quit": {
-            "message": "Függőben lévő műveletek vannak, biztos benne?",
+            "message": "Függőben lévő műveletek vannak, biztos vagy benne?",
             "title": "Kilépés"
         },
         "reset-heroic": {
             "question": {
-                "message": "Biztos, hogy visszaállítja Heroicot? Ez törölni fogja a gyorsítótárat és az összes beállítást, de a telepített játékait vagy az Epic-fiókját nem. A Heroic hordozható verzióit (AppImage, WinPortable, …) ezután kézileg újra kell indítani.",
+                "message": "Biztos, hogy visszaállítod a Heroicot? Ez törölni fogja a gyorsítótárat és az összes beállítást, de a telepített játékokat vagy az Epic-fiókodat nem. A Heroic hordozható verzióit (AppImage, WinPortable, …) ezután kézileg újra kell indítani.",
                 "title": "Heroic visszaállítása"
             }
         },
         "runexe": {
-            "title": "Válassza ki a futtatandó EXE-fájlt"
+            "title": "Válaszd ki a futtatandó EXE-fájlt"
         },
         "select": {
             "button": "Kiválasztás",
@@ -143,11 +184,11 @@
         "sync": {
             "button": "Kiválasztás",
             "error": "Érvénytelen útvonal",
-            "title": "Válassza ki a mentések könyvtárát"
+            "title": "Válaszd ki a mentések könyvtárát"
         },
         "vcruntime": {
             "install": {
-                "message": "A Visual C++ futtatókörnyezetek letöltési hivatkozásai meg lettek nyitva. Telepítse az x86-os és az x64-es verziót is."
+                "message": "A Visual C++ futtatókörnyezetek letöltési hivatkozásai meg lettek nyitva. Telepítsd az x86-os és az x64-es verziót is."
             },
             "notfound": {
                 "message": "A Microsoft Visual C++ futtatókörnyezetek nincsenek telepítve, ezek szükségesek néhány játék elindításához",
@@ -156,38 +197,68 @@
         },
         "warning": {
             "epic": {
-                "import": "Az Epic kiszolgálóknál jelenleg jelentős kiesés van, a játékot nem lehet importálni.",
-                "install": "Az Epic kiszolgálóknál jelenleg jelentős kiesés van, a játékot nem lehet telepíteni.",
-                "update": "Az Epic kiszolgálóknál jelenleg jelentős kiesés van, a játékot nem lehet frissíteni."
+                "import": "Az Epic kiszolgálóknál jelenleg jelentős kiesés van, a játékot nem lehet importálni!",
+                "install": "Az Epic kiszolgálóknál jelenleg jelentős kiesés van, a játékot nem lehet telepíteni!",
+                "update": "Az Epic kiszolgálóknál jelenleg jelentős kiesés van, a játékot nem lehet frissíteni!"
             },
             "title": "Figyelmeztetés",
             "wine-change": {
-                "message": "A kiválasztott Wine verzió nem található a játék elindításához: ({{selectedWine}}). {{newline}} Található egy másik, folytatja az indítást a(z) {{foundWine}} használatával?",
+                "message": "A kiválasztott Wine-verzió nem található a játék elindításához: ({{selectedWine}}). {{newline}} Találtunk egy másikat, folytatod az indítást a(z) {{foundWine}} használatával?",
                 "title": "A Wine nem található."
             },
             "sideload": {
                 "confirmExit": {
-                    "title": "Biztos, hogy kilép?",
+                    "title": "Biztos, hogy kilépsz?",
                     "message": "Minden el nem mentett haladás elveszhet"
                 }
             },
-            "snap": {
-                "checkbox": "Ne mutassa újra ezt az üzenetet",
-                "title": "A Heroic Snapként fut",
-                "message": "Néhány funkció egyelőre nem elérhető az alkalmazás Snap verziójában, dolgozunk a megoldáson. {{newLine}}Jelenlegi korlátozások: {{newLine}}A Heroic nem találja meg a Protont a Steamből vagy a Wine-t a Lutrisból.{{newLine}}{{newLine}}A Gamescope, a GameMode és a MangoHud szintén nem működik, mivel a Heroicnak nincs jogosultsága az elérésükhöz.{{newLine}}{{newLine}}Hogy hozzáférése legyen ehhez a funkcióhoz, telepítse a Heroicot flatpakként, DEB vagy AppImage-csomagként."
-            },
             "rosetta": {
                 "title": "A Rosetta nem található",
-                "message": "A Heroichoz jelenleg a Rosetta szükséges macOS-en az Apple Silicon chipek esetén. Telepítse a macOS terminálból a következő parancs használatával: „softwareupdate --install-rosetta”, majd indítsa újra a Heroicot. "
+                "message": "A Heroichoz jelenleg a Rosetta szükséges macOS-en az Apple Silicon chipek esetén. Telepítsd a macOS terminálból a következő parancs használatával: „softwareupdate --install-rosetta”, majd indítsd újra a Heroicot. "
+            },
+            "itchio": {
+                "installer": {
+                    "message": "A Heroic észlelte, hogy a(z) „{{title}}” futtatható fájlja egy telepítő. ({{exe}})\n\nA Heroic megpróbálja csendben futtatni a telepítőt, és a játékot a következő helyre telepíteni:\n{{path}}\n\nHa ezután nem indul el a játék, nyisd meg a játék beállításait, majd a Speciális részen az Alternatív futtatható fájl beállításánál válaszd ki a játék tényleges futtatható fájlját.\n\nFolytatod az indítást?",
+                    "title": "Telepítő észlelve"
+                }
+            },
+            "steam": {
+                "dlcChangeFailed": "A Steamnek {{attempts}} próbálkozás után sem sikerült alkalmaznia a DLC-módosítást a következőhöz: {{ids}}. Kapcsold ki, majd vissza a DLC-t az újrapróbálkozáshoz."
             }
         },
-        "wineprefix": "Wine előtagmappa kiválasztása",
+        "wineprefix": "Wine-környezetmappa kiválasztása",
         "yes": "IGEN",
-        "dontShowAgain": "Ne jelenítse meg újra",
+        "dontShowAgain": "Ne jelenjen meg újra",
         "choose-nile-binary": "Nile bináris kiválasztása",
         "update": "Frissítés",
         "changelog": "Változásnapló",
-        "postpone": "Elhalasztás"
+        "postpone": "Elhalasztás",
+        "launchAnyway": "Játék indítása ennek ellenére",
+        "shaderPreCachingDisabledMessage": "A Steam shader előtöltése ki van kapcsolva. Kérjük, engedélyezze a Steam beállításaiban asztali módban, hogy a játék megfelelően működjön az UMU-val.",
+        "shaderPreCachingDisabledTitle": "Shader előtöltés kikapcsolva",
+        "cancel": "Mégse",
+        "choose-aurelia-binary": "Aurelia bináris kiválasztása",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "A(z) {{game}} nem minden felhőmentését sikerült letölteni, ezért a számítógépen lévő mentések hiányosak. Ha most elindítod a játékot, az felülírhatja a felhőben lévő, hiányzó előrehaladást.\n\n{{details}}",
+                "title": "A Steam Felhő mentései hiányosak"
+            },
+            "cloudConflict": {
+                "title": "Steam Felhő-mentési ütközés",
+                "keepCloud": "Felhőmentés használata",
+                "keepLocal": "Helyi mentés használata",
+                "message": "A(z) {{game}} felhő- és helyi mentései eltérnek egymástól. Válaszd ki, melyik másolatot szeretnéd megtartani:\n\n{{files}}"
+            }
+        },
+        "saveConflict": {
+            "title": "Mentési ütközés",
+            "keepCloud": "Felhőmentések használata",
+            "keepLocal": "A számítógépen lévő mentések használata",
+            "message": "A(z) {{game}} felhő- és helyi mentései eltérnek egymástól. Válaszd ki, melyik másolatot szeretnéd megtartani.",
+            "detail": "A számítógépen található mentések használata véglegesen felülírja a felhőbeli másolatot. A felhőmentések nem szerepelnek a helyi biztonsági mentésekben.",
+            "cancel": "Mégse"
+        },
+        "windowsSteamPrefix": "Válaszd ki a windowsos Steam környezetmappáját"
     },
     "button": {
         "cancel": "Mégse",
@@ -196,7 +267,9 @@
         "sync": "Szinkronizálás",
         "syncing": "Szinkronizálás folyamatban",
         "unsync": "Deszinkronizálás",
-        "continue": "Folytatás"
+        "continue": "Folytatás",
+        "close": "Bezárás",
+        "backToLibrary": "Vissza a könyvtárhoz"
     },
     "controller": {
         "hints": {
@@ -208,17 +281,25 @@
             "game_details": "Játék adatai",
             "game_settings": "Játék beállításai",
             "install_game": "Játék telepítése",
-            "move_cursor": "Kurzor mozgatása",
+            "move_cursor": "Mutató mozgatása",
             "open_virtual_keyboard": "Virtuális billentyűzet megnyitása",
             "options": "Beállítások",
             "play_game": "Játék indítása",
             "scroll": "Görgetés",
             "select": "Kiválasztás",
             "space": "Szóköz",
-            "update_game": "Játék frissítése"
+            "update_game": "Játék frissítése",
+            "exit": "Kilépés",
+            "next_page": "Következő oldal",
+            "previous_page": "Előző oldal",
+            "search": "Keresés",
+            "url_bar": "URL-sáv",
+            "move_focus": "Fókusz mozgatása",
+            "switch_tab": "Lapváltás",
+            "toggle": "Átváltás"
         }
     },
-    "docs": "Dokumentációk",
+    "docs": "Dokumentáció",
     "download-manager": {
         "install-type": {
             "install": "Telepítés",
@@ -226,38 +307,129 @@
         },
         "label": {
             "disk": "Lemez",
-            "speed": "Letöltés"
+            "speed": "Letöltés",
+            "unit": "MB/s",
+            "disk-write": "Lemezírás"
         },
         "link": "Letöltések",
         "queue": {
-            "end-time": "Befejezve:",
-            "queue-time": "Hozzáadva:",
-            "start-time": "Elkezdve:",
-            "type": "Típus"
+            "end-time": "Befejezve",
+            "queue-time": "Hozzáadva",
+            "start-time": "Elkezdve",
+            "type": "Típus",
+            "status": "Állapot"
         },
         "title": "Letöltések",
-        "ETA": "Becsült idő"
+        "ETA": "Becsült idő",
+        "empty": {
+            "current": "A telepített vagy frissített játékok előrehaladása itt jelenik meg.",
+            "queue": {
+                "description": "Az elindított letöltések itt várakoznak, amíg egy másik letöltés folyamatban van.",
+                "title": "A várólista üres"
+            }
+        },
+        "pageSubtitle": "Mi települ éppen, mi következik, és mi készült már el",
+        "limit": {
+            "label": "Letöltési korlát",
+            "unlimited": "Korlátlan",
+            "short": "{{value}} korlátozása",
+            "tooltip": "Letöltési korlát: {{limit}} (≈ {{speed}})"
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "epic": {
         "offline-notification-body": "Az online szolgáltatások lehet, hogy nem működnek teljesen, mert az Epic Games kiszolgálói nem működnek.",
         "offline-notification-title": "offline"
     },
     "Epic Games": "Epic Games",
-    "error": "Hiba",
+    "error": {
+        "recovery": "A könyvtár frissítése általában megoldja a problémát. Ha mégsem, a gyorsítótár törlése vagy a Heroic alaphelyzetbe állítása a következő lépés.",
+        "back-to-library": "Vissza a könyvtárhoz",
+        "boundary": {
+            "subtitle": "A Heroic nem tudta befejezni a képernyő betöltését. Az újratöltés többnyire megoldja.",
+            "title": "Valami elromlott"
+        },
+        "copy-failed": "Nem sikerült a másolás. Próbáld újra, vagy nyisd meg a naplómappát.",
+        "copy-report": "Hibajelentés másolása",
+        "download-report": "Letöltési hiba jelentése",
+        "more-actions": "További műveletek",
+        "open-log-folder": "Naplómappa megnyitása",
+        "page": {
+            "subtitle": "A Heroic további része továbbra is működik. Lépj vissza a könyvtárba, vagy próbáld újra ezt a lapot.",
+            "title": "Nem sikerült az oldal betöltése"
+        },
+        "preparing-report": "Előkészítés…",
+        "reload": "Heroic újratöltése",
+        "report-copied": "Hibajelentés másolva. Illeszd be a jegyedbe a GitHubon.",
+        "report-copied-no-log": "Hibajelentés másolva, a Heroic naplója nélkül (nem található).",
+        "report-download-failed": "Nem sikerült a jelentés letöltése. Próbáld újra.",
+        "report-downloaded": "Hibajelentés letöltve. Mellékeld a jegyedhez a GitHubon.",
+        "report-issue": "Jelentés a GitHubon",
+        "retry-page": "Lap újbóli kipróbálása",
+        "show-full-message": "Teljes üzenet megjelenítése",
+        "technical-details": "Műszaki részletek",
+        "version-caption": "Heroic {{version}}",
+        "context": {
+            "error": "Hiba",
+            "game": "Játékok",
+            "runner": "Futtatók",
+            "store": "Áruház"
+        },
+        "unknown-error": "Ismeretlen hiba",
+        "install-info": {
+            "trying-again": "Újrapróbálkozás…",
+            "still-unavailable": "Még mindig nem érhető el. Próbáld meg a Könyvtár frissítése vagy a Gyorsítótár törlése lehetőséget a Továbbiak menüpontban.",
+            "description": "A Heroic nem tudta betölteni a(z) {{game}} telepítési adatait innen: {{store}}.",
+            "title": "A telepítési adatok nem érhetők el",
+            "try-again": "Próbáld újra"
+        },
+        "unknown-runner": "Ismeretlen futtató",
+        "reset-heroic": {
+            "message": "A Heroic alaphelyzetbe állítása eltávolítja a Heroic beállításait és az egyedi játékbeállításokat, majd újraindítja az alkalmazást. A telepített játékok, a játék-környezetmappák, a letöltött fájlok és az áruházbejelentkezések megmaradnak."
+        },
+        "unknown-game": "Ismeretlen játék",
+        "unknown-store": "Ismeretlen áruház"
+    },
     "favourites": "Kedvencek",
     "game": {
         "status": "Állapot",
         "store": "Áruház",
         "title": "Játék címe",
-        "modify": "Telepítés módosítása"
+        "modify": "Telepítés módosítása",
+        "settings": "Játék beállításai",
+        "drm": {
+            "steam": "Steam DRM",
+            "none": "Nem található DRM",
+            "denuvo": "Denuvo",
+            "noSteamHint": "Nem található Steam DRM-csomagoló. A külső féltől származó DRM nem lett ellenőrizve.",
+            "thirdParty": "Külső féltől származó DRM",
+            "steamworksHint": "Steamworks API észlelve. Ehhez a játékhoz szükség lehet a Steam kliensre.",
+            "steamworks": "Steam szükséges",
+            "steamHint": "Steam DRM-csomagoló észlelve. Ehhez a játékhoz szükséges a Steam kliens.",
+            "noSteam": "Nincs Steam DRM",
+            "noneHint": "Nem található Steam DRM-re vagy külső fél DRM-jére utaló figyelmeztetés. Ez nem garantálja, hogy a játék Steam nélkül is elindul."
+        }
     },
     "generic": {
         "error": {
-            "component": "Nem található játék – Próbáljon meg ki- és bejelentkezni, vagy próbálja ki az alábbi lehetőségek egyikét"
+            "component": "Nem található játék – Próbálj meg ki- és bejelentkezni, vagy próbáld az alábbi lehetőségek egyikét"
         },
         "library": {
             "refresh": "Könyvtár frissítése"
-        }
+        },
+        "abort": "Megszakítás",
+        "install": "Telepítés",
+        "uninstall": "Eltávolítás"
     },
     "globalSettings": "Globális beállítások",
     "GOG": "GOG",
@@ -277,71 +449,86 @@
         "only": "csak",
         "reset": "Visszaállítás",
         "show_installed_only": "Csak a telepítettek megjelenítése",
-        "no_categories": "Nincsenek egyéni kategóriák. Adjon hozzá kategóriákat a játékmenük használatával.",
+        "no_categories": "Nincsenek egyéni kategóriák. Adj hozzá kategóriákat a játékmenük használatával.",
         "uncategorized": "Kategorizálatlan",
         "show_support_offline_only": "Csak az offline támogatásúak megjelenítése",
         "show_third_party_managed_only": "Csak a külső kezelésűek megjelenítése",
-        "show_updates_only": "Csak a frissítésekkel rendelkező játékok megjelenítése"
+        "show_updates_only": "Csak a frissítésekkel rendelkező játékok megjelenítése",
+        "platforms": "Platform",
+        "stores": "Áruházak",
+        "display": "Megjelenítés",
+        "hidden": "Rejtett",
+        "non_available": "Nem érhető el",
+        "show_steam_owned_only": "Csak a Steamen birtokolt játékok megjelenítése",
+        "categories_selected_other": "{{count}} kategória kiválasztva",
+        "filters_applied_other": "{{count}} szűrő alkalmazva",
+        "categories_selected_one": "{{count}} kategória kiválasztva",
+        "filters_applied_one": "{{count}} szűrő alkalmazva",
+        "show_bundles_only": "Csomagokból",
+        "show_free_only": "Ingyenes"
     },
     "help": {
-        "amdfsr": "Az AMD FSR segít a képkockasebesség növelésében az alacsonyabb felbontások felskálázásával teljes képernyős módban. A képminőség 5-ről 1-re növekszik, némi teljesítménycsökkenés mellett. Az engedélyezése javíthat a teljesítményen.",
-        "custom_themes_path": "Ne használjon nem megbízható forrásokból származó CSS-fájlokat. Kétség esetén kérjen felülvizsgálatot a Discord csatornánkon.",
-        "custom_themes_wiki": "Nézze meg a Wikit az egyéni témák hozzáadásával kapcsolatos további részletekért. Kattintson ide.",
-        "dxvk": "A DXVK egy Vulkanon alapuló fordítási szoftverréteg a DirectX 9, 10 és 11 játékoknak. A bekapcsolása növelheti a kompatibilitást. Okozhat problémákat, különösen a régebbi DirectX játékok esetén.",
+        "amdfsr": "Az AMD FSR 1.0 teljes képernyős módosítása csak GE-Proton és TKG verziókkal működik X11 alatt. Nem érhető el a Valve Protonban vagy a hivatalos Wine-ban, és nem kompatibilis a Wine-Waylanddel.",
+        "custom_themes_path": "Ne használj nem megbízható forrásokból származó CSS-fájlokat. Kétség esetén kérj felülvizsgálatot a Discord csatornánkon.",
+        "custom_themes_wiki": "Nézd meg a Wikit az egyéni témák hozzáadásával kapcsolatos további részletekért. Kattints ide.",
+        "dxvk": "A DXVK egy Vulkanon alapuló fordítási szoftverréteg a DirectX 9, 10 és 11 játékoknak. Engedélyezése növelheti a kompatibilitást. Okozhat problémákat, különösen a régebbi DirectX játékok esetén.",
         "dxvkfpslimit": "Képkockaszámkorlátot állít be a DXVK-s játékokhoz",
-        "esync": "Az Esync célja, hogy csökkentse a wineserver többletterhelését a CPU-intenzív játékoknál. Az engedélyezése növelheti a teljesítményt.",
-        "fsync": "Az Fsync segít csökkenteni a wineserver többletterhelését a CPU-intenzív játékoknál. Az engedélyezése javíthatja a teljesítményt a támogatott Linux kernelek esetén.",
+        "esync": "Az Esync csak a Proton 10 és a régebbi, módosított Wine-verziók esetében releváns. A Proton 11-ből már eltávolították, a hivatalos Wine pedig figyelmen kívül hagyja.",
+        "fsync": "Az Fsync csak tartalékmegoldásként használatos, amikor az NTSync nem érhető el – például a 6.14-esnél régebbi kerneleken, vagy ha a /dev/ntsync nem áll rendelkezésre.",
         "game_language": {
-            "fallback": "Hagyja üresen a Heroic nyelvének használatához",
+            "fallback": "Hagyd üresen a Heroic nyelvének használatához",
             "in_game_config": "Nem minden játék támogatja ezt a konfigurációt, néhánynak játékbeli nyelvi beállításai vannak.",
             "valid_codes": "A működő nyelvkódok a játékokon múlnak."
         },
-        "gamemode": "A Feral GameMode automatikus és ideiglenes finomhangolásokat végez a rendszeren a játékok futása közben. Az engedélyezése javíthatja a teljesítményt.",
-        "general": "Ha van máshol egy működő Epic Games Launcher telepítése, akkor szinkronizáljon az EGL-lel a játékai importálásához, hogy elkerülje az újbóli letöltésüket.",
-        "mangohud": "A MangoHUD egy átfedés, amely megjeleníti és figyeli az FPS-t, hőmérsékleteket, CPU- és GPU-terhelést és más rendszererőforrásokat.",
+        "gamemode": "A Feral GameMode automatikus és ideiglenes finomhangolásokat végez a rendszeren a játékok futása közben. Engedélyezése javíthatja a teljesítményt.",
+        "general": "Ha van máshol egy működő Epic Games Launcher telepítésed, akkor szinkronizálja az EGL-lel a játékaid importálásához, hogy elkerülje az újbóli letöltésüket.",
+        "mangohud": "A MangoHUD egy átfedés, amely megjeleníti és figyeli az FPS-t, hőmérsékleteket, CPU- és GPU-terhelést és más rendszer-erőforrásokat.",
         "other": {
-            "part4": "Használja a ",
-            "part5": "Játékargumentumokat",
-            "part6": " , melyek az indítási parancs után lesznek írva, például: ",
-            "part7": " néhány játék esetén az indító kihágyásához, stb."
+            "part4": "Játékargumentumok ",
+            "part5": "Játékargumentumok",
+            "part6": " melyek az indítási parancs után lesznek írva, például: ",
+            "part7": " néhány játék esetén az indító kihagyásához, stb."
         },
-        "preferSystemLibs": "Az egyéni Wine verziók (Wine-GE, Wine-Lutris) saját programkönyvtár-függőségekkel vannak szállítva. Ezen beállítás engedélyezésével, figyelmen kívül hagyja ezeket a szállított programkönyvtárakat, és a Wine a rendszer programkönyvtárait használja. Figyelem! Hibák merülhetnek fel, ha a függőségek nem teljesülnek.",
+        "preferSystemLibs": "Az egyéni Wine-verziók (Wine-GE, Wine-Lutris) saját programkönyvtár-függőségekkel vannak szállítva. Ezen beállítás engedélyezésével figyelmen kívül hagyod ezeket a szállított programkönyvtárakat és a Wine a rendszer programkönyvtárait fogja használni. Figyelem! Hibák merülhetnek fel, ha a függőségek nem teljesülnek.",
         "primerun": "Dedikált grafikus kártya használata a játék megjelenítéséhez a több GPU-s rendszereken. Csak olyan játékra szánt laptopokon és asztali számítógépeken van rá szükség, amelyek kimenet nélküli GPU-t használnak a megjelenítéshez (NVIDIA Optimus, AMD CrossFire)",
         "steam_path": {
             "info": "Ez az elérési út teszi lehetővé, hogy a Heroic eldöntse, melyik verziójú Protont használja a Steam, a nem steames játékok Steamhez adásához."
         },
-        "steamruntime": "Steam által biztosított egyéni programkönyvtárak, melyek segítenek a linuxos és windowsos (Proton) játékok futtatásában. Az engedélyezése javíthatja a kompatibilitást.",
+        "steamruntime": "Natív Linux-játékok futtatása Steam Linux Runtime konténerben. A globális alapértelmezett beállítás azokra a játékokra vonatkozik, amelyeknél nincs megadva egyedi, játékra szabott választás; a Proton-játékok automatikusan az umu-n keresztül indulnak el.",
         "sync": {
-            "part1": "A Heroic megpróbálja megtalálni a megfelelő mentési mappát, és ez az esetek többségében működik. Ha a mappa helytelen, akkor használja a felülbíráló mezőt a módosításához.",
-            "part2": "Abban az esetben, ha megváltoztatja a Wine vagy a Proton előtagmappáját, ismét ellenőrizni kell az elérési utat, mivel a Proton más előtagot (/pfx) és felhasználónevet (steamuser) használ. Tehát egyszerűen törölheti az elérési utat, hogy kijusson a szinkronizálási beállítások oldalról, és visszalépjen a Heroichoz, hogy még egyszer megpróbálja megtalálni a megfelelő előtaggal rendelkező mappát.",
-            "part3": "Kézi szinkronizálás: válassza a letöltést, hogy letöltse a felhőben tárolt játékmentéseket. Válaszd a feltöltést, hogy feltöltse a helyieket a felhőbe. A kényszerített letöltés és kényszerített feltöltés figyelmen kívül hagyja a helyi vagy a felhőben lévő fájlverziókat.",
-            "part4": "A mentések automatikus szinkronizálása minden egyes alkalommal szinkronizálja a mentéseket, amikor elindítja és miután befejezi a játékot."
+            "part1": "A Heroic megpróbálja megtalálni a megfelelő mentési mappát, és ez az esetek többségében működik. Ha a mappa helytelen, akkor használd a felülbíráló mezőt a módosításához.",
+            "part2": "Abban az esetben, ha megváltoztatod a Wine- vagy a Proton-környezetmappát, ismét ellenőrizni kell az elérési utat, mivel a Proton más környezetet (/pfx) és felhasználónevet (steamuser) használ. Tehát egyszerűen törölheted az elérési utat, hogy kijuss a szinkronizálási beállítások oldalról és visszalépj a Heroichoz, hogy még egyszer megpróbáld megtalálni a megfelelő környezettel rendelkező mappát.",
+            "part3": "Kézi szinkronizálás: válaszd a letöltést, hogy letöltsd a felhőben tárolt játékmentéseket. Válaszd a feltöltést, hogy feltöltsd a helyieket a felhőbe. A kényszerített letöltés és kényszerített feltöltés figyelmen kívül hagyja a helyi vagy a felhőben lévő fájlverziókat.",
+            "part4": "A mentések automatikus szinkronizálása minden egyes alkalommal szinkronizálja a mentéseket, amikor elindítja és miután befejezed a játékot."
         },
-        "vkd3d": "A VKD3D egy Vulkan-alapú fordítóréteg DirectX 12-es játékokhoz. Az engedélyezése jelentősen javíthatja a kompatibilitást. Nincs hatása régebbi DirectX-es játékokra, használatához DXVK szükséges.",
+        "vkd3d": "A VKD3D egy Vulkan-alapú fordítóréteg DirectX 12-es játékokhoz. Engedélyezése jelentősen javíthatja a kompatibilitást. Nincs hatása régebbi DirectX-es játékokra, használatához DXVK szükséges.",
         "wine": {
             "part1": "A Heroic a Wine, Proton és CrossOver verzióit a következő mappákban keresi:",
-            "part2": "Más hely esetén használjon egy szimbolikus linket az egyik mappához"
+            "part2": "Más hely esetén használj egy szimbolikus linket az egyik mappához"
         },
-        "disable_logs": "Jelölje be ezt a négyzetet, hogy letiltsa a legtöbb írást a naplófájlokba (a kritikus információk mindig naplózásra kerülnek). Mielőtt bármilyen problémát jelentene, feltétlenül kapcsolja KI ezt a beállítást.",
+        "disable_logs": "Jelöld be ezt a négyzetet, hogy letiltsd a legtöbb írást a naplófájlokba (a kritikus információk mindig naplózásra kerülnek). Mielőtt bármilyen problémát jelentenél, feltétlenül kapcsold KI ezt a beállítást.",
         "gamescope": {
             "fpsLimiterNoFocus": "A másodpercenkénti képfrissítési sebesség, amelyre a gamescope korlátozva van, amikor a játék nincs fókuszban.",
-            "upscaleMethod": "A felkálázási mód, melyet a gamescope használ.",
+            "upscaleMethod": "A felskálázási mód, melyet a gamescope használ.",
             "gameWidth": "A játék által használt szélességi felbontás. A gamescope 16:9-es képarányt feltételez.",
             "upscaleWidth": "A gamescope által használt szélességi felbontás. 16:9-es képarányt feltételez.",
             "gameHeight": "A játék által használt magassági felbontás. A gamescope 16:9-es képarányt feltételez.",
             "fpsLimiter": "A gamescope képkockaszámkorlátja. Például 60.",
             "upscaleHeight": "A gamescope által használt magassági felbontás. 16:9-es képarányt feltételez.",
             "additionalOptions": "További átadandó parancssori kapcsolók a gamescope-hoz.",
-            "forceGrabCursor": "Mindig relatív egérmód használata a kurzor láthatóságától függő váltás helyett. (Hasznos, ha az alkalmazások elveszítik a fókuszt)"
+            "forceGrabCursor": "Mindig relatív egérmód használata a mutató láthatóságától függő váltás helyett. (Hasznos, ha az alkalmazások elveszítik a fókuszt)",
+            "hdr": "A Gamescope megkérése a HDR-kimenet engedélyezésére. A kijelzőnek, a kompozitornak és a játéknak is támogatnia kell a HDR-t.",
+            "windowType": "Ahogyan a Gamescope megjeleníti a játékablakot.",
+            "adaptiveSync": "Változó képfrissítési gyakoriság engedélyezése a játékablakhoz, ha a kijelző támogatja."
         },
         "dxvknvapi": "DXVK-NVAPI a NVAPI egy megvalósítása, amely a DXVK-ra és a Linux eredeti NVAPI-jára épül, és lehetővé teszi a DLSS használatát az Nvidia videókártyákon.",
         "disablePlaytimeSync": "Letiltja a játék közbeni szinkronizációt az adott áruház kiszolgálóival (jelenleg csak a GOG támogatott)",
         "title": {
-            "accessibility": "Akadálymentesítés",
+            "accessibility": "Akadálymentesség",
             "login": "Bejelentkezés",
             "settings": "Beállítások",
             "downloadManager": "Letöltéskezelő",
-            "wineManager": "Wine kezelő",
+            "wineManager": "Wine-kezelő",
             "library": "Könyvtár"
         },
         "button": {
@@ -350,50 +537,78 @@
         },
         "content": {
             "defaultInstallPath": "A játékok telepítésénél előre kiválasztott, alapértelmezett elérési út.",
-            "settingsDefault": "Megjeleníti a Heroic összes beállítását, és a játékok alapértelmezéseit.",
+            "settingsDefault": "Megjeleníti a Heroic összes beállítását és a játékok alapértelmezéseit.",
             "settingsGame": "A játék összes beállításának megjelenítése.",
             "wineManager": "A Wine, Proton, Crossover stb. különböző verzióinak telepítése",
-            "accessibility": "Megjeleníti az akadálymentesítési beállításokat.",
-            "customThemesPath": "Nézze meg a wikinket.",
+            "accessibility": "Megjeleníti az akadálymentességi beállításokat.",
+            "customThemesPath": "Nézd meg a wikinket.",
             "downloadManager": "Megjeleníti a jelenlegi és múltbéli letöltéseket.",
             "library": "Megjeleníti az összes birtokolt játékot.",
             "login": "Bejelentkezés a különböző áruházakba."
         },
-        "msync": "Az Msync célja, hogy csökkentse a wineserver többletterhelését a CPU-igényes játékokban. Az engedélyezése javíthatja a teljesítményt a támogatott Linux kerneleken.",
+        "msync": "Az Msync célja, hogy csökkentse a wineserver többletterhelését a CPU-igényes játékokban. Engedélyezése javíthatja a teljesítményt a támogatott Linux-kerneleken.",
         "dxfpslimit": "Képkockaszámkorlátot állít be a DXVK-s játékokhoz",
-        "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, ha windowsos játékokat futtat a Rosettával az Apple Silicon Maceken. Ez az olyan játékok esetén lehet szükséges, mint a Death Stranding, amelyhez AVX támogatás szükséges.",
-        "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve, és nem a Heroic alapértelmezett elérési útjára. A fenti „Alapértelmezett Steam útvonal” beállításban megadott Steam elérési utat fogja használni."
+        "advertiseAvxForRosetta": "Engedélyezi az AVX utasításkészlet támogatását, amikor windowsos játékokat futtatsz Rosettán keresztül Apple Silicon chippel szerelt Maceken. Erre szükség lehet egyes játékoknál – például a Death Stranding esetében –, amelyek igénylik az AVX támogatását.",
+        "download_proton_steam": "Ha engedélyezve van, a GE-Proton közvetlenül a Steam kompatibilitási eszközök könyvtárába lesz letöltve és nem a Heroic alapértelmezett elérési útjára. A fenti „Alapértelmezett Steam útvonal” beállításban megadott Steam elérési utat fogja használni.",
+        "wine-hdr": "A HDR javítja a színeket azáltal, hogy világosabb fényeket és mélyebb kontrasztokat biztosít. A HDR működéséhez mind a kijelzőnek, mind a játéknak támogatnia kell azt.",
+        "wine-wayland": "A Wine-Wayland illesztőprogram lehetővé teszi, hogy a játékok natívan a Wayland megjelenítési protokoll alatt fussanak. Ez még kísérleti funkció, és egyes játékoknál hibákat okozhat. A GE-Proton és a Proton-CachyOS esetében a PROTON_ENABLE_WAYLAND változót használja; a Valve Proton figyelmen kívül hagyhatja.",
+        "analytics": "Lehetővé teszi a Heroic számára, hogy 100%-ban anonim használati adatokat gyűjtsön az alkalmazás fejlesztésének érdekében. Újraindítás után lép életbe.",
+        "WoW64": "Az új WoW64 mód 64 bites Wine-környezetben futtatja a 32 bites windowsos játékokat, a gazdagép 32 bites könyvtárai nélkül. A Wine 11 már teljes mértékben támogatja, a Protonban azonban még külön engedélyezni kell.",
+        "nvidiaprime": {
+            "details": "Dedikált grafikus kártya használata a játék megjelenítéséhez a több GPU-s rendszereken. Csak olyan játékra szánt laptopokon és asztali számítógépeken van rá szükség, amelyek kimenet nélküli GPU-t használnak a megjelenítéshez (NVIDIA Optimus, AMD CrossFire)",
+            "link": "További részletekért nézd meg a wikinket"
+        },
+        "hide-window-on-protocol-launch": "Rejtve tartja a Heroic ablakát, ha a játékot külső parancsikonról indítod, például a „Hozzáadás a Steamhez” funkció használatával.",
+        "dlssUpgrade": "GE-Proton vagy Proton-CachyOS, valamint egy NVIDIA RTX videókártya szükséges hozzá. A Valve Proton figyelmen kívül hagyja ezeket a változókat.",
+        "disableProtonFixes": "Akkor használd ezt, ha egy Proton-javítás elrontja a játékot. Ez csak az umu által alkalmazott javításokat érinti, magát a Protont nem.",
+        "fsr4Upgrade": "GE-Proton, Proton-CachyOS vagy umu-protonfixes szükséges hozzá. A Valve Proton már alapból tartalmazhatja a frissített DLL-t.",
+        "nvapiMode": "A Proton alapértelmezés szerint engedélyezi az NVAPI-t. Kapcsold ki, ha egy játék összeomlik vagy lefagy nem NVIDIA videókártyán, vagy kényszerítsd azoknál a játékoknál, amelyek nem engedélyezik automatikusan a DLSS-t.",
+        "backupSaves": "A biztonsági mentések növekményesek, és az alapértelmezett telepítési útvonalon belüli Saves_Backup mappában találhatók",
+        "useOptiScaler": "GE-Proton, Proton-CachyOS vagy umu-protonfixes szükséges hozzá. AMD videókártyákon hasznos, ha olyan játékokban szeretnél FSR 4-et futtatni, amelyek csak a DLSS-t jelenítik meg.",
+        "umuGameId": "Az UMU a GAMEID azonosítót használja a Proton-javítások alkalmazásához és a metaadatok tárolásához. Csak akkor állítsd be ezt, ha a játék hiányzik az UMU adatbázisából, vagy rossz javítások kerülnek alkalmazásra.",
+        "disableNTSync": "Az NTSync automatikusan engedélyezve van a 6.14-es és újabb kerneleken. A kikapcsolása csak az egyes játékokban jelentkező hibák elhárításához hasznos.",
+        "hdrMode": "Az „Automatikus” beállítás hagyja, hogy a játék és a kompozitor egyeztesse a HDR-t. A „Kényszerítés” beállítás azoknál a kompozitoroknál hasznos, amelyek nem jelzik a HDR-tartalékot (például a KDE Plasma vagy a Hyprland). A „Ki” beállítás letiltja a HDR-t a kifakult vagy hibás képet adó játékoknál.",
+        "aureliaLinuxRuntime": "Az Aurelia a Steam által használt tárolóban futtatja a steames játékokat. Válassz egy másik futtatókörnyezetet, vagy válaszd a „Nincs” lehetőséget, ha a játékot közvetlenül a gazdarendszeren szeretnéd futtatni. A módosítás a következő indításkor lép életbe."
     },
     "info": {
         "heroic": {
             "beta": "Béta",
-            "click-to-see-changelog": "Kattintson a változásnapló megnyitásához",
-            "newReleases": "Frissítés érhető el.",
+            "click-to-see-changelog": "Kattints a változásnapló megnyitásához",
+            "newReleases": "Frissítés érhető el!",
             "stable": "Stabil",
-            "version": "Heroic verzió"
+            "version": "Heroic verziója"
         },
         "save-sync": {
-            "searching": "Megfelelő mentési mappa keresése (kattintson a megszakításhoz)"
+            "searching": "Megfelelő mentési mappa keresése (kattints a megszakításhoz)"
         },
         "settings": "A beállítások automatikusan mentésre kerülnek",
-        "version": "Wine verzió"
+        "version": "Wine-verzió"
     },
     "infobox": {
         "help": "Súgó",
-        "requirements": "Rendszerkövetelmények",
+        "requirements": "Rendszer-követelmények",
         "warning": "Figyelmeztetés",
-        "wine-path": "A Wine elérési útja",
+        "wine-path": "Wine-útvonal",
         "wine-prefix": {
-            "title": "Wine előtag"
+            "title": "Wine-környezet"
         },
         "wine-repfix": {
-            "message": "A Wine ún. WINEPREFIX-et használ a windowsos alkalmazások körbefogásához. Ez az előtag tartalmazza a Wine beállítófájljait és a C: (az elsődleges meghajtó Windowson) fájlhierarchiájának utánzatát. A játékmentések és a winetricks által feltelepített függőségek is ezen a C: meghajtón vannak tárolva."
+            "message": "A Wine egy úgynevezett WINEPREFIX-et használ a Windows-alkalmazások elkülönítésére. Ez a prefix tartalmazza a Wine konfigurációs fájljait, valamint a C: meghajtó (a Windows operációs rendszer fő lemezének) fájlstruktúrájának másolatát. A C: meghajtó ezen másolatában tárolódnak a játékmentéseid és a winetricks segítségével telepített függőségek."
         },
-        "wine-path-invalid": "A Wine elérési útja érvénytelen, válasszon másikat.",
-        "wine-path-none-found": "Nem található Wine verzió, töltsön le egyet a Wine kezelőből"
+        "wine-path-invalid": "A Wine-útvonal érvénytelen, válassz másikat.",
+        "wine-path-none-found": "Nem található Wine-verzió, tölts le egyet a Wine-kezelőből",
+        "steam-wineprefix": "A Proton a környezetet egy pfx nevű mappában tárolja ezen a helyen belül. Hagyd üresen, ha a játék Steam-könyvtárában található, a Steam által használt mappát szeretnéd használni."
     },
     "install": {
-        "path": "Telepítési útvonal kiválasztása"
+        "path": "Telepítési útvonal kiválasztása",
+        "anticheat": {
+            "details": "Részletek",
+            "hideDetails": "Részletek elrejtése"
+        },
+        "dlc": {
+            "selectAllDescription": "Válaszd ki a játékhoz elérhető összes DLC-t.",
+            "title": "Kijelölés telepítésre"
+        }
     },
     "label": {
         "loading": "Betöltés",
@@ -407,7 +622,13 @@
         "toggleLayout": {
             "grid": "Rács elrendezés engedélyezése",
             "list": "Lista elrendezés engedélyezése"
-        }
+        },
+        "hideAlphabetFilter": "Betűrendes szűrő elrejtése",
+        "showAlphabetFilter": "Betűrendes szűrő megjelenítése",
+        "gamesCount_one": "{{count}} játék",
+        "gamesCount_other": "{{count}} játék",
+        "alphabetFilter": "Szűrés kezdőbetű alapján",
+        "backToTop": "Vissza a tetejére"
     },
     "Library": "Könyvtár",
     "loading": {
@@ -415,12 +636,47 @@
         "website": "Weboldal betöltése"
     },
     "login": {
-        "alternative_method": "Alternatív bejelentkezési mód",
+        "alternative_method": "Alternatív bejelentkezés",
         "epic": "Epic Games bejelentkezés",
         "gog": "GOG bejelentkezés",
-        "message": "Jelentkezzen be a platformjával. Egyszerre több helyre is bejelentkezhet.",
+        "message": "Jelentkezz be bármelyik áruházba, ahol aktív fiókod van, hogy az összes játékod megjelenjen a Könyvtáradban. Egyszerre akár az összesbe is be lehetsz jelentkezve.",
         "amazon": "Amazon bejelentkezés",
-        "old-mac": "A macOS verziója: {{version}}. macOS 12 vagy újabb szükséges a belépéshez."
+        "old-mac": "A macOS verziója: {{version}}. macOS 12 vagy újabb szükséges a belépéshez.",
+        "zoom": "Zoom bejelentkezés",
+        "itchio": "Bejelentkezés az itch.io-ba",
+        "button": "Bejelentkezés",
+        "logout_confirm": {
+            "message": "Biztosan ki szeretnél jelentkezni innen: {{store}}?",
+            "title": "Kijelentkezés?"
+        },
+        "title_epic": "Epic Games",
+        "title_gog": "GOG",
+        "gog_affiliate": {
+            "confirm": {
+                "title": "GOG-partnerhivatkozások engedélyezése?",
+                "message": "A Heroic partnerhivatkozásokat használ, amikor játékokat vásárolsz a GOG-ról, ami számodra többletköltség nélkül támogatja a fejlesztést. Ezt bármikor kikapcsolhatod a speciális beállításokban."
+            },
+            "activate": "Aktiválás most"
+        },
+        "logged_in": "Bejelentkezve",
+        "title_steam": "Steam",
+        "description_amazon": "Szerezz be és játssz játékokkal az Amazon Prime Gaminggel.",
+        "description_steam": "Vásárolj és játssz játékokkal a Steamről.",
+        "gog_support": "GOG-partnerhivatkozások engedélyezése a Heroic támogatásához.",
+        "title_itchio": "itch.io",
+        "browse_store": "Áruház böngészése",
+        "description_gog": "Vásárolj és játssz DRM-mentes játékokkal a GOG.com-ról.",
+        "title_amazon": "Amazon Games",
+        "description_zoom": "Vásárolj és játssz DRM-mentes játékokkal a Zoom Platformról.",
+        "description_itchio": "Fedezz fel és játssz indie játékokat az itch.io-ról.",
+        "title_zoom": "Zoom Platform",
+        "description_epic": "Vásárolj és játssz játékokkal az Epic Games Store-ból.",
+        "logged_in_as": "Bejelentkezve mint",
+        "status": {
+            "connected": "Csatlakozva",
+            "connected_as": "Csatlakozva mint {{user}}",
+            "not_connected": "Nincs csatlakozva"
+        }
     },
     "message": {
         "sync": "Szinkronizálás befejezve",
@@ -428,48 +684,54 @@
     },
     "notify": {
         "error": {
-            "move": "Hiba a játék áthelyezésekor",
-            "reparing": "Hiba a javításkor"
+            "move": "Hiba a játék áthelyezése során",
+            "reparing": "Hiba a javítás során"
         },
         "finished": {
             "add": {
                 "steam": {
                     "corrupt": "A(z) {{game}} nem adható hozzá az összes megtalált Steam felhasználóhoz. További információkért lásd a naplókat. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
                     "success": "A(z) {{game}} sikeresen hozzá lett adva Steamhez. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
-                    "title": "Hozzáadva a Steamhez"
+                    "title": "Hozzáadva a Steamhez",
+                    "success-no-restart": "A(z) {{game}} sikeresen hozzáadva a Steamhez.",
+                    "already": "A(z) {{game}} már hozzá van adva a Steamhez."
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "A(z) {{game}} nem távolítható el az összes Steam felhasználótól. További információkért lásd a naplókat. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
                     "success": "A(z) {{game}} sikeresen el lett távolítva a Steamből. A változások érvénybe lépéséhez újra kell indítani a Steamet.",
-                    "title": "Eltávolítva a Steamről"
+                    "title": "Eltávolítva a Steamről",
+                    "success-no-restart": "A(z) {{game}} sikeresen eltávolítva a Steamből."
                 }
             },
-            "reparing": "A javítás befejezve"
+            "reparing": "Javítás befejezve"
         },
         "install": {
-            "canceled": "A telepítés megszakítva",
-            "error": "A telepítés sikertelen",
+            "canceled": "Telepítés megszakítva",
+            "error": "Telepítés sikertelen",
             "finished": "Telepítés befejezve",
             "imported": "Játék importálva",
-            "startInstall": "A telepítés elindult",
-            "failed": "A telepítés sikertelen",
-            "paused": "A telepítés szünetel"
+            "startInstall": "Telepítés elindítva",
+            "failed": "Telepítés sikertelen",
+            "paused": "Telepítés szüneteltetve"
         },
         "moved": "Áthelyezés befejezve",
-        "moving": "Játék áthelyezése…",
-        "new-heroic-version": "Egy új Heroic verzió jelent meg.",
+        "moving": "Játék áthelyezése",
+        "new-heroic-version": "Egy új Heroic-verzió jelent meg.",
         "refresh": {
-            "error": "Nem sikerült lekérni a kiadásokat a forrástól, lehet, hogy a GitHub API-korlátozásai miatt. Próbálja újra később."
+            "error": "Nem sikerült lekérni a kiadásokat a forrástól, lehet, hogy a GitHub API-korlátozásai miatt. Próbáld újra később."
         },
         "uninstalled": "Eltávolítva",
         "update": {
-            "canceled": "A frissítés megszakítva",
-            "finished": "A frissítés befejezve",
-            "started": "A frissítés elindult",
-            "failed": "A frissítés sikertelen",
-            "paused": "A frissítés szünetel"
+            "canceled": "Frissítés megszakítva",
+            "finished": "Frissítés befejezve",
+            "started": "Frissítés elindítva",
+            "failed": "Frissítés sikertelen",
+            "paused": "Frissítés szüneteltetve"
+        },
+        "import": {
+            "failed": "Importálás sikertelen"
         }
     },
     "offline-message": {
@@ -477,7 +739,8 @@
         "ignore": "Figyelmen kívül hagyás",
         "offline": "Offline",
         "offline-retry-in": "Offline. Újrapróbálkozás {{seconds}} másodperc múlva.",
-        "retrying": "Újrapróbálkozás"
+        "retrying": "Újrapróbálkozás",
+        "hint-label": "Kapcsolat-ellenőrzés részletei"
     },
     "Open": "Megnyitás",
     "options": {
@@ -486,26 +749,32 @@
             "placeHolderKey": "NÉV",
             "placeHolderValue": "Például: elérési/út/ExtraFájlok",
             "title": "Környezeti változók",
-            "value": "Érték"
+            "value": "Érték",
+            "placeHolderV": "ÉRTÉK"
         },
         "env_variables": {
             "error": {
                 "empty_key": "A változónevek nem lehetnek üresek",
                 "equal_sign_in_key": "A változónevek nem tartalmazhatnak „=” jelet",
-                "space_in_key": "A változónevek nem tartalmazhatnak szóközt"
+                "space_in_key": "A változónevek nem tartalmazhatnak szóközt",
+                "duplicate_key": "Már létezik ilyen nevű változó"
             },
-            "example": "NE tartalmazza a „=” jelet, például a „MY_FLAG=123” beállításához állítsa a be a NAME értékének hogy „MY_FLAG”, a VALUE értékének pedig hogy „123”.",
-            "info": "A parancshoz fűzendő környezeti változók beállítása."
+            "example": "NE tartalmazza a „=” jelet, például a „MY_FLAG=123” beállításához állítsd be a NAME értékének „MY_FLAG”, a VALUE értékének pedig „123”.",
+            "info": "A parancshoz fűzendő környezeti változók beállítása.",
+            "add_new": "Új változó hozzáadása",
+            "bulk_edit": "Tömeges szerkesztés",
+            "bulk_edit_error": "Néhány változó hibás. Ellenőrizd, hogy minden sor a KULCS=ÉRTÉK formátumot követi-e.",
+            "clear_all_confirm": "Biztosan törölni szeretnéd az összes környezeti változót?"
         },
         "gameargs": {
-            "placeholder": "Ide írja az indító argumentumait",
-            "title": "Játékargumentumok (futtatás a parancs után):",
+            "placeholder": "Ide írd az indító argumentumait",
+            "title": "Játékargumentumok (a játék indítási parancsához hozzáfűzve)",
             "error": {
                 "command": "A %command% parancs a Steamről nem érvényes játékargumentumként.",
                 "env": "A környezeti változókat az alábbi táblázatban kell beállítani."
             }
         },
-        "quote-args-with-spaces": "Figyelmeztetés: figyeljen a szóközt tartalmazó argumentumok idézőjelbe tételére. Például \"elérési út/szóközökkel/\"",
+        "quote-args-with-spaces": "Figyelmeztetés: figyelj a szóközt tartalmazó argumentumok idézőjelbe tételére. Például \"elérési út/szóközökkel/\"",
         "wrapper": {
             "args": "Argumentumok",
             "arguments_example": "Példa az argumentumokra: --arg; --extra-file=\"fájl/ elérési-út/szóközökkel\"",
@@ -521,36 +790,42 @@
             "gameHeight": "Játék magassága",
             "upscaleWidth": "Szélesség felskálázása",
             "fullscreen": "Teljes képernyős",
-            "gameWidth": "Játék szélssége",
+            "gameWidth": "Játék szélessége",
             "upscaleHeight": "Magasság felskálázása",
             "fpsLimiterNoFocus": "FPS korlátozó (fókuszon kívül)",
             "interger": "Egészértékű felskálázás",
             "stretch": "Kép nyújtása",
             "windowed": "Ablakos mód",
-            "additionalOptions": "További kapcsolók"
+            "additionalOptions": "További kapcsolók",
+            "monitorResolution": "Monitor",
+            "upscaleMethod": "Felskálázási mód",
+            "windowType": "Ablaktípus"
         }
     },
     "other": {
-        "gogdl-version": "GOGDL verzió: ",
-        "legendary-version": "Legendary verzió: ",
-        "weblate": "Segítsen a Heroic fordításában.",
-        "nile-version": "Nile verzió: "
+        "gogdl-version": "GOGDL-verzió: ",
+        "legendary-version": "Legendary-verzió: ",
+        "weblate": "Segíts a Heroic fordításában.",
+        "nile-version": "Nile-verzió: ",
+        "aurelia-version": "Aurelia-verzió: "
     },
     "Other": "Egyéb",
     "placeholder": {
-        "alt-gogdl-bin": "Beépített GOGDL bináis használata…",
-        "alt-legendary-bin": "Beépített Legendary bináris használata...",
-        "custom_themes_path": "Válassza ki az egyéni CSS-fájlok keresési útvonalát",
+        "alt-gogdl-bin": "Beépített GOGDL bináris használata…",
+        "alt-legendary-bin": "Beépített Legendary bináris használata…",
+        "custom_themes_path": "Válaszd ki az egyéni CSS-fájlok keresési útvonalát",
         "dxvkfpsvalue": "Pozitív egész érték (például 30, 60, …)",
-        "egs-prefix": "Előtag, ahol telepítve van az EGS",
-        "prefered_language": "2 karakteres kód (tehát „en” vagy „fr”)",
-        "alt-nile-bin": "A beépített Nile bináris használata..."
+        "egs-prefix": "Környezet, ahol telepítve van az EGS",
+        "prefered_language": "2 vagy 4 karakteres kód (tehát „fr” vagy „pt-BR”)",
+        "alt-nile-bin": "A beépített Nile bináris használata…",
+        "alt-aurelia-bin": "Beépített Aurelia bináris használata...",
+        "umuGameId": "Hagyd üresen az UMU adatbázisában szereplő érték használatához"
     },
     "platforms": {
         "linux": "Linux",
         "mac": "Mac",
         "win": "Windows",
-        "browser": "Böngésző"
+        "browser": "böngésző"
     },
     "please-wait": "Kis türelmet…",
     "progress": "Folyamat",
@@ -564,7 +839,8 @@
             "queued": "Sorbaállítva",
             "remove": "Eltávolítás a letöltések közül",
             "pause": "Letöltés szüneteltetése",
-            "resume": "Letöltés folytatása"
+            "resume": "Letöltés folytatása",
+            "paused": "Szüneteltetve"
         }
     },
     "Recent": "Nemrég játszott",
@@ -573,26 +849,26 @@
         "adddesktopshortcuts": "Parancsikonok automatikus hozzáadása az asztalhoz",
         "addgamestostartmenu": "Parancsikonok automatikus hozzáadása a Start menühöz",
         "addgamestosteam": "Játékok automatikus hozzáadása a Steamhez",
-        "alt-gogdl-bin": "Válasszon egy alternatív GOGDL binárist",
-        "alt-legendary-bin": "Válasszon egy alternatív Legendary binárist",
-        "autodxvk": "A DXVK automatikus telepítése/frissítése az előtagon",
+        "alt-gogdl-bin": "Alternatív GOGDL bináris választása",
+        "alt-legendary-bin": "Alternatív Legendary bináris választása",
+        "autodxvk": "A DXVK automatikus telepítése/frissítése a környezeten",
         "autosync": "Mentések automatikus szinkronizálása",
-        "autovkd3d": "A VKD3D automatikus telepítése/frissítése az előtagon",
-        "change-target-exe": "Válasszon egy alternatív EXE-fájlt a futtatáshoz",
+        "autovkd3d": "A VKD3D automatikus telepítése/frissítése a környezeten",
+        "change-target-exe": "Alternatív EXE-fájl választása a futtatáshoz",
         "checkForUpdatesOnStartup": "A Heroic frissítéseinek keresése indításkor",
-        "crossover-version": "Crossover/Wine verzió",
+        "crossover-version": "Crossover-/Wine-verzió",
         "custom_themes_path": "Egyéni témaútvonalak",
-        "customWineProton": "Egyéni Wine/Proton elérési utak",
+        "customWineProton": "Egyéni Wine-/Proton-útvonalak",
         "darktray": "Sötét tálcaikon használata",
         "default-install-path": "Alapértelmezett telepítési útvonal",
         "default-steam-path": "A Steam alapértelmezett elérési útja",
-        "defaultWinePrefix": "Mappa beállítása az új Wine előtagoknak",
+        "defaultWinePrefix": "Mappa beállítása az új Wine-környezeteknek",
         "disable_controller": "Játékvezérlős navigáció letiltása a Heroicban",
         "discordRPC": "Discord Rich Presence engedélyezése",
         "download-no-https": "Játékok letöltése HTTPS nélkül (CDN-ek esetén hasznos, például LanCache esetén)",
         "dxvkfpslimit": "FPS korlátozása (DX9, 10 and 11)",
         "egs-sync": "Szinkronizálás a telepített Epic Gamesszel",
-        "enableFSRHack": "FSR hack engedélyezése (a Wine verziónak támogatnia kell)",
+        "enableFSRHack": "Wine FSR 1 (fshack, csak X11)",
         "eosOverlay": {
             "cancelInstall": "Mégse",
             "checkForUpdates": "Frissítések keresése",
@@ -602,22 +878,23 @@
             "enable": "Engedélyezés",
             "install": "Telepítés",
             "installed": "Az EOS átfedés telepítve van",
-            "installing": "Az EOS átfedés telepítése folyamatban…",
+            "installing": "Az EOS-átfedés telepítése folyamatban…",
             "latestVersion": "Legfrissebb verzió: {{version}}",
-            "notInstalled": "Az EOS átfedés nincs telepítve",
-            "notInstalledMsg": "Az EOS átfedés nincs telepítve. Telepíti?",
+            "notInstalled": "Az EOS-átfedés nincs telepítve",
+            "notInstalledMsg": "Az EOS-átfedés nincs telepítve. Szeretnéd most telepíteni?",
             "notInstalledTitle": "Az átfedés nincs telepítve",
             "remove": "Eltávolítás",
-            "removeConfirm": "Biztos, hogy eltávolítja az EOS átfedést?",
+            "removeConfirm": "Biztosan eltávolítod az EOS-átfedést?",
             "removeConfirmTitle": "Átfedés eltávolításának megerősítése",
             "updateNow": "Frissítés",
-            "updating": "Frissítés…"
+            "updating": "Frissítés…",
+            "description": "Az Epic játékon belüli átfedő felülete, amely egyes Epic-játékokban szükséges az ismerősök és az eredmények eléréséhez"
         },
-        "esync": "Esync engedélyezése",
+        "esync": "Esync engedélyezése (elavult)",
         "exit-to-tray": "Kilépés a rendszertálcára",
         "FsrSharpnessStrenght": "FSR élesség erőssége",
-        "fsync": "Fsync engedélyezése",
-        "gamemode": "GameMode használata (a Feral Game Mode-nak telepítve kell lennie)",
+        "fsync": "Fsync tartalékmegoldás",
+        "gamemode": "GameMode használata (a Feral GameMode-nak telepítve kell lennie)",
         "hideChangelogsOnStartup": "Ne jelenítse meg a változásnaplókat indításkor",
         "language": "Alkalmazás nyelvének kiválasztása",
         "library_top_option": {
@@ -630,17 +907,17 @@
         "log": {
             "copy-to-clipboard": "Napló tartalmának vágólapra másolása",
             "current-log": "Jelenlegi napló",
-            "instructions": "Csatlakozzon a Discordunkhoz, és keresse a „#-support” szakaszt. Olvassa el a „Read Me First | Frequently Asked Questions” szálat, és kövesse az utasításokat a naplók és a releváns információk megosztásával kapcsolatban.",
-            "instructions_title": "Hogyan jelentsen egy problémát?",
+            "instructions": "Csatlakozz a Discordunkhoz és keresd a „#-support” szakaszt. Olvasd el a „Read Me First | Frequently Asked Questions” szálat és kövesd az utasításokat a naplók és a releváns információk megosztásával kapcsolatban.",
+            "instructions_title": "Hogyan jelents egy problémát?",
             "last-log": "Utolsó napló",
             "no-file": "Nem található naplófájl",
             "show-in-folder": "Naplófájl megjelenítése mappában",
-            "join-heroic-discord": "Csatlakozzon a Discordunkhoz",
+            "join-heroic-discord": "Csatlakozz a Discordunkhoz",
             "upload": {
                 "actions": "Műveletek",
                 "confirm": {
-                    "content": "Biztos, hogy feltölti ezt: „{{name}}”?",
-                    "title": "Feltölti a naplófájlt?"
+                    "content": "Biztosan feltöltöd ezt: „{{name}}”?",
+                    "title": "Feltöltöd a naplófájlt?"
                 },
                 "delete": "Naplófájl törlésének kérése",
                 "done": {
@@ -651,13 +928,14 @@
                 "no-files": "Nem lett naplófájl feltöltve",
                 "open": "Naplófájlfeltöltés megnyitása",
                 "uploading": {
-                    "title": "Feltöltés…",
+                    "title": "Feltöltés",
                     "content": "Naplófájl feltöltése…"
                 },
                 "button": "Naplófájl feltöltése",
                 "error": {
-                    "content": "A naplófájl feltöltése sikertelen. Ellenőrizze a Heroic általános naplóit a részletekért.",
-                    "title": "A feltöltés sikertelen"
+                    "content": "A naplófájl feltöltése sikertelen. Ellenőrizd a Heroic általános naplóit a részletekért.",
+                    "title": "A feltöltés sikertelen",
+                    "manual_upload": "Kattints a „NAPLÓFÁJL MEGJELENÍTÉSE MAPPÁBAN” gombra, majd töltsd fel a „launch.log” fájlt Discordra vagy bármely online fájlmegosztó szolgáltatásba."
                 },
                 "header": "Feltöltött naplófájlok",
                 "hours-ago": "Feltöltve: {{hoursAgo, relativetime(hours)}}",
@@ -669,9 +947,15 @@
                 "game-log": "A(z) {{gameTitle}} játéknaplója",
                 "gog": "GOG napló",
                 "heroic": "Általános Heroic napló",
-                "nile": "Amazon / Nile napló"
+                "nile": "Amazon- / Nile-napló",
+                "zoom": "Zoom-napló",
+                "itchio": "itch.io-napló",
+                "steam": "Steam- / Aurelia-napló"
             },
-            "show-uploads": "Feltöltött naplófájlok megjelenítése"
+            "show-uploads": "Feltöltött naplófájlok megjelenítése",
+            "error": "Belső hiba a naplófájl olvasása közben",
+            "jump-to-end": "Ugrás a napló végére",
+            "jump-to-start": "Ugrás a napló elejére"
         },
         "mangohud": "Mangohud engedélyezése (a Mangohudnak telepítve kell lennie)",
         "manualsync": {
@@ -689,49 +973,53 @@
         "offlinemode": "Játék futtatása offline",
         "prefered_language": "Előnyben részesített nyelv (nyelvkód)",
         "preferSystemLibs": "Rendszer programkönyvtárainak előnyben részesítése",
-        "primerun": {
-            "confirmation": {
-                "message": "Csak egy grafikus kártya észlelhető a rendszeren. Vegye figyelembe, hogy ez a beállítás csak több GPU-s rendszerekhez van szánva (mint a laptopok). Egy GPU-s rendszerek esetén automatikusan azt a GPU-t használja, a beállítás bekapcsolása pedig problémát okozhat. Biztos, hogy engedélyezi a beállítást?",
-                "title": "Csak 1 GPU észlelve"
-            },
-            "description": "Dedikált grafikus kártya használata"
-        },
         "runexe": {
             "message": "Húzza és ejtse ide ide a fájlokat",
-            "title": "EXE-fájl futtatása az előtagon"
+            "title": "EXE-fájl futtatása a környezeten",
+            "description": "Bármely futtatható fájl futtatása ebben a prefixben, például egy telepítő"
         },
         "savefolder": {
-            "not-found": "A mentési mappa nem található, válassza ki kézileg (kattintson az újrapróbálkozáshoz)",
+            "not-found": "A mentési mappa nem található, válaszd ki kézileg (kattints az újrapróbálkozáshoz)",
             "placeholder": "Pontos játékmentési mappa kiválasztása",
-            "warning": "Jelölje be kétszer, ha az elérési út helyes (kattintson az újrapróbálkozáshoz)"
+            "warning": "Jelöld be kétszer, ha az elérési út helyes (kattints az újrapróbálkozáshoz)",
+            "retry": "Újbóli keresés",
+            "title": "Mentési mappa",
+            "detect-failed": "Nem sikerült automatikusan felismerni a mentési mappát. Válaszd ki kézileg alább, vagy ellenőrizd a Heroic naplófájlját a részletekért."
         },
         "select_theme": "Téma kiválasztása",
         "showfps": "FPS megjelenítése (DX9, 10 és 11)",
         "start-in-tray": "Indítás minimalizálva",
         "steamruntime": "Steam futtatókörnyezet használata",
-        "winecrossoverbottle": "CrossOver palack",
-        "wineprefix": "Wine előtagmappa",
-        "wineversion": "Wine verzió",
+        "winecrossoverbottle": "CrossOver-palack",
+        "wineprefix": "Wine-környezetmappa",
+        "wineversion": "Wine-verzió",
         "ignoreGameUpdates": "Játékfrissítések figyelmen kívül hagyása",
         "autoUpdateGames": "Játékok automatikus frissítése",
         "disable_logs": "Naplók letiltása",
         "showMetalOverlay": "Statisztikai átfedés megjelenítése",
         "addgamestoapplications": "Játékok automatikus hozzáadása az Alkalmazásokhoz",
-        "alt-nile-bin": "Válasszon egy alternatív Nile binárist",
-        "autodxvknvapi": "A DXVK-NVAPI automatikus telepítése/frissítése az előtagon",
+        "alt-nile-bin": "Alternatív Nile bináris választása",
+        "autodxvknvapi": "A DXVK-NVAPI automatikus telepítése/frissítése a környezeten",
         "frameless-window": {
             "confirmation": {
-                "message": "Ez még mindig egy kísérleti funkció. Jelentse az esetleges hibákat a GitHubon.",
+                "message": "Ez még mindig egy kísérleti funkció. Jelentsd az esetleges hibákat a GitHubon.",
                 "title": "Kísérleti funkció következik"
             },
             "description": "Keret nélküli ablak használata (újraindítás szükséges)"
         },
         "gamescope": {
             "enableUpscaling": "Engedélyezi a felskálázást",
-            "missingMsg": "A gamescope nem található a PATH-on. Telepítse, vagy adja hozzá a PATH-hoz.",
+            "missingMsg": "A gamescope nem található a PATH-on. Telepítsd, vagy add hozzá a PATH-hoz.",
             "enableLimiter": "FPS korlátozó engedélyezése",
-            "enableForceGrabCursor": "Kurzor erőltetett megragadásának engedélyezése",
-            "missingMsgFlatpak": "Nem található a Gamescope kompatibilis verziója. Telepítse a Gamescope flatpak csomagját a 24.08-as futtatókörnyezettel, és indítsa újra a Heroicot."
+            "enableForceGrabCursor": "Mutató kényszerített megragadásának engedélyezése",
+            "missingMsgFlatpak": "Nem található a Gamescope kompatibilis verziója. Telepítse a Gamescope flatpak csomagját a 25.08-as futtatókörnyezettel, és indítsa újra a Heroicot.",
+            "warningFlatpak": "Nem található kompatibilis Gamescope-verzió. Telepítsd a Gamescope flatpak csomagját a 25.08-as futtatókörnyezettel és indítsd újra a Heroicot.",
+            "additionalOptionsWarning": "A beállítások változtatás nélkül kerülnek átadásra a Gamescope-nak. Az érvénytelen vagy nem támogatott kapcsolók megakadályozhatják a játék elindulását.",
+            "additionalOptionsDocs": "Nézd meg a Gamescope dokumentációját",
+            "enableLimiter-description": "Képkockasebesség korlátozása a Gamescope-pal",
+            "enableAdaptiveSync": "VRR (adaptív szinkronizáció) engedélyezése",
+            "enableUpscaling-description": "A játék renderelése a natív felbontás alatt, majd felskálázás",
+            "enableHDR": "HDR engedélyezése"
         },
         "disablePlaytimeSync": "Játék közbeni szinkronizáció letiltása",
         "experimental_features": {
@@ -739,55 +1027,295 @@
             "automaticWinetricksFixes": "Ismert javítások automatikus alkalmazása",
             "enableHelp": "Súgó összetevő",
             "cometSupport": "Comet támogatás",
-            "umuSupport": "Az umu használata Proton futtatókörnyezetként"
+            "umuSupport": "Az umu használata Proton futtatókörnyezetként",
+            "zoomPlatform": "Zoom Platform támogatása (csak Linux)"
         },
         "msync": "Az Msync engedélyezése",
         "allow_installation_broken_anticheat": {
             "confirmation": {
-                "message": "A hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok lehet, hogy futnak, de a többjátékos funkciók nem fognak működni. Ne kérjen támogatást, ha ennek tudatában telepíti.",
-                "title": "Biztos benne?",
+                "message": "A hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok lehet, hogy futnak, de a többjátékos funkciók nem fognak működni. Ne kérj támogatást, ha ennek tudatában telepíted.",
+                "title": "Biztos vagy benne?",
                 "understand": "Igen, megértettem"
             },
             "label": "A hibás vagy letiltott csalás elleni szoftverrel rendelkező játékok telepítésének engedélyezése"
         },
-        "before-launch-script-path": "Válasszon egy a játék indítása előtt futtatandó parancsfájlt",
-        "after-launch-script-path": "Válassza ki a játék kilépése után futtatandó parancsfájlt",
+        "before-launch-script-path": "Válassz egy a játék indítása előtt futtatandó parancsfájlt",
+        "after-launch-script-path": "Válaszd ki a játék kilépése után futtatandó parancsfájlt",
         "disableUMU": "Az umu letiltása",
         "verboseLogs": {
-            "description": "Bőbeszédű naplók engedélyezése"
+            "description": "Bőbeszédű naplók engedélyezése",
+            "hint": "Részletes napló készítése minden indításkor, ami hasznos lehet a problémák bejelentésekor"
         },
         "custom_css": {
-            "warning": "Figyelmeztetés: ez az egész előtét-alkalmazásra érvényes. Ez azt jelenti, hogy a hibás stílus használhatatlanná teheti a Heroicot. Ha szükséges, a beállítás kézileg megváltoztatható a `~/.config/heroic/config.json` fájlban. NE másoljon stílusokat olyan forrásokból, melyekben nem bízik."
+            "warning": "Figyelmeztetés: ez az egész felhasználói felületre érvényes. Ez azt jelenti, hogy a hibás stílus használhatatlanná teheti a Heroicot. Ha szükséges, a beállítás kézileg megváltoztatható a `~/.config/heroic/config.json` fájlban. NE másolj stílusokat olyan forrásokból, melyekben nem bízol."
         },
         "advertiseAvxForRosetta": "AVX hirdetése a Rosetta esetén",
         "dxfpslimit": "A DirectX-es játékok FPS-ének korlátozása",
-        "download-proton-steam": "A GE-Proton letöltése a Steam könyvtárába"
+        "download-proton-steam": "A GE-Proton letöltése a Steam könyvtárába",
+        "hdr": "HDR engedélyezése",
+        "wineWayland": "Wine-Wayland kényszerítése (kísérleti)",
+        "allow_non_ge_proton": {
+            "confirmation": {
+                "title": "Biztos benne?",
+                "dont_show": "Ne jelenjenek meg",
+                "show": "Értem, jelenjenek meg",
+                "message": "A Heroic használatához a GE-Proton verziót ajánljuk, mivel a nem GE-Proton verziókból hiányzik a winetricks és a protonfixes. Ennek ellenére használhatod őket, ha szeretnéd."
+            },
+            "info_label": "Nem GE-Proton verziók figyelmen kívül hagyva",
+            "label": "Nem GE-Proton verziók engedélyezése játékok futtatásához",
+            "wine_selector_warning": "A nem GE-Proton verziók alapértelmezetten figyelmen kívül vannak hagyva, engedélyezd őket a Globális speciális beállításokban"
+        },
+        "analyticsOptIn": "Anonim adatok küldése a Heroic fejlesztésének támogatására",
+        "no-tray-icon": "Rendszertálcaikon elrejtése (újraindítás szükséges)",
+        "show_valve_proton": {
+            "confirmation": {
+                "dont_show": "Ne jelenjenek meg",
+                "show": "Értem, jelenjenek meg",
+                "title": "Biztos vagy benne?",
+                "message": "A Heroic használatához a Proton egyedi ágait (GE-Proton, Proton-CachyOS, stb.) ajánljuk, mivel a Valve Proton-verziói nem tartalmazzák a winetricks és protonfixes funkciókat. Ha szeretnéd, továbbra is használhatod őket."
+            },
+            "label": "Nem GE-Proton verziók engedélyezése játékok futtatásához",
+            "wine_selector_warning": "A nem GE-Proton verziók alapértelmezetten figyelmen kívül vannak hagyva, engedélyezd őket a Globális speciális beállításokban",
+            "info_label": "A Valve Proton-verziók figyelmen kívül hagyva"
+        },
+        "WoW64": "Az új WoW64 mód kényszerítése",
+        "scripts": "Parancsfájlok",
+        "enable-quick-sync-menu": "Gyors mentés szinkronizálás menü engedélyezése a játék adatlapján",
+        "disable_gog_presence": "GOG-jelenlétfrissítések letiltása",
+        "start-in-console-mode": "Indítás konzol módban",
+        "nvidiaprime": {
+            "description": "PRIME megjelenítés-átadás (NVIDIA Optimus / AMD kapcsolható grafika)"
+        },
+        "hide-window-on-protocol-launch": "Heroic ablak elrejtése a játékok heroic:// hivatkozással történő indításakor",
+        "gamepad-initial-repeat-delay": "A játékvezérlő-bemenet kezdeti ismétlési késleltetése",
+        "gamepad-repeat-frequency": "A játékvezérlő-bemenet ismétlési gyakorisága",
+        "steamRuntime": {
+            "label": "Steam futtatókörnyezet (natív linuxos játékok)",
+            "noRuntimeOption": "Nincs (futtatás a gazdagépen)",
+            "defaultLabel": "Steam futtatókörnyezet (natív linuxos játékok)"
+        },
+        "tools": {
+            "open": "Megnyitás",
+            "selectExe": "EXE kiválasztása",
+            "running": "Futtatás…"
+        },
+        "allow-broken-anticheat": {
+            "description": "Olyan játékok telepítésének engedélyezése, amelyek csalás elleni védelme ismerten nem működik ezen a rendszeren"
+        },
+        "analytics": {
+            "description": "Névtelen használati adatok megosztása a Heroic fejlesztésének elősegítésére"
+        },
+        "darktrayicon": {
+            "description": "A tálcaikon sötét változatának használata, amely világos paneleken jobban látható"
+        },
+        "disableController": {
+            "description": "A Heroic ne reagáljon játékvezérlő-bemenetre"
+        },
+        "disableDiscounts": "Kedvezmények oldal letiltása",
+        "disableGOGAffiliate": "GOG-partnerhivatkozások letiltása",
+        "experimental_features_description": {
+            "cometSupport": "GOG Galaxy-funkciók, például az eredmények és a többjátékos mód engedélyezése",
+            "enableHelp": "Az éppen fölé vitt beállítást ismertető súgópanel megjelenítése az alkalmazásban",
+            "zoomPlatform": "A Zoom Platform áruház hozzáadása a könyvtárhoz"
+        },
+        "framelessWindow": {
+            "description": "A natív címsor elrejtése és a Heroic saját ablakvezérlőinek használata"
+        },
+        "minimizeOnLaunch": {
+            "description": "A Heroic háttérbe küldése a játék elindításakor"
+        },
+        "nvidiaPrime": {
+            "description": "A játék futtatása a dedikált NVIDIA GPU-n az integrált helyett"
+        },
+        "playtimeSync": {
+            "description": "A rögzített játékidő szinkronban tartása az áruházzal"
+        },
+        "winecfg": {
+            "description": "A Wine konfigurációs paneljének megnyitása ehhez a prefixhez"
+        },
+        "winetricks": {
+            "description": "Windows-könyvtárak és -összetevők telepítése ebbe a környezetbe"
+        },
+        "wow64": {
+            "description": "32 bites játékok futtatása 64 bites környezetben, külön környezet létrehozása nélkül"
+        },
+        "disable-gog-presence": {
+            "description": "GOG-játékállapot megosztásának kikapcsolása"
+        },
+        "autodxvk-description": "A DirectX 9-, 10- és 11-hívások lefordítása Vulkanra a jobb teljesítmény érdekében",
+        "start-in-console-mode-description": "Heroic megnyitása a kontrollerekhez tervezett nagyképernyős felületen",
+        "msync-description": "Többszálas játékok gyorsítása macOS szinkronizációs primitívek használatával",
+        "autoUpdateGames-description": "Játékfrissítések letöltése, amint megjelennek",
+        "fsync-description": "Fsync használata csak akkor, ha az NTSync nem érhető el",
+        "hdr-description": "",
+        "showfps-description": "Képkockasebesség-számláló megjelenítése a játék felett",
+        "hideChangelogsOnStartup-description": "A Heroic frissítései után megjelenő kiadási megjegyzések kihagyása",
+        "autovkd3d-description": "DirectX 12-hívások Vulkanra fordítása",
+        "addgamestosteam-description": "Steam-parancsikon létrehozása minden játék telepítésekor",
+        "mangohud-description": "Átfedés megjelenítése képkockasebességgel, hőmérsékletekkel és rendszerterheléssel",
+        "advertiseAvxForRosetta-description": "AVX-támogatás jelzése a játékoknak (egyes játékok igénylik Rosetta alatt)",
+        "ignoreGameUpdates-description": "A játék frissítésének teljes mellőzése, még új verzió megjelenésekor is",
+        "autodxvknvapi-description": "Az olyan NVIDIA-funkciók, mint a DLSS elérhetővé tétele a DXVK-n keresztül futó játékok számára",
+        "exit-to-tray-description": "Heroic futtatása a rendszertálcán kilépés helyett",
+        "dxfpslimit-description": "A DirectX-es játékok képkockasebességének korlátozása a hőtermelés és az energiafogyasztás csökkentése érdekében",
+        "download-no-https-description": "HTTPS mellőzése a játékfájlok lekérésekor (helyi CDN-gyorsítótár használatakor hasznos)",
+        "discordRPC-description": "Az éppen játszott játék megjelenítése a Discord-profilodon",
+        "preferSystemLibs-description": "A rendszerre telepített könyvtárak használata a csomagoltak helyett",
+        "esync-description": "Régi eventfd-szinkronizáció, csak régebbi Proton-/Wine-verziók használják",
+        "enableFSRHack-description": "Régi teljes képernyős felskálázás DirectX-es játékokhoz (csak X11)",
+        "offlinemode-description": "Játék elindítása az áruházhoz való csatlakozás nélkül",
+        "checkForUpdatesOnStartup-description": "Új Heroic-verzió keresése az alkalmazás minden indításakor",
+        "disableUMU-description": "A Proton közvetlen indítása az umu launcher használata helyett",
+        "gamemode-description": "A játék folyamatának előnyben részesítése a rendszerben futás közben",
+        "alt-aurelia-bin": "Alternatív Aurelia bináris választása",
+        "steamLaunchTarget": {
+            "downloadBuild": "Letöltés",
+            "missingBuild": "nincs letöltve",
+            "missingRuntime": "A Steam futtatókörnyezet nincs telepítve",
+            "info": {
+                "none": "Steam nélkül: a játék elindítása Steam nélkül. Az online funkciók és a DRM-védett játékok előfordulhat, hogy nem működnek.",
+                "runtime": "Wine-on belüli Steam futtatókörnyezet: egy különálló Steam klienst futtat a Wine-on belül, arra az esetre, ha nincs telepítve Steam a rendszeredre.",
+                "host": "Gazda Steam: csendben, a háttérben elindítja a telepített Steam kliensedet. Online játékhoz, többjátékos módhoz és a másolásvédelemhez (DRM) szükséges."
+            },
+            "native": "Natív",
+            "runtime": "Windowsos Steam",
+            "installRuntime": "Windowsos Steam telepítése",
+            "none": "Steam nélkül",
+            "automatic": "Automatikus",
+            "fallback": "Addig is a Játék gomb ezt használja:",
+            "title": "Indítandó játékverzió",
+            "host": "Gazda Steam",
+            "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád.",
+            "platformSwitchNoteNow": "A platformváltás a beállítások bezárásakor tölti le.",
+            "steamRunning": "A windowsos Steam meg van nyitva. Jelentkezz be abban az ablakban.",
+            "platformSwitchNote": "A platformváltás a következő indításkor tölti le.",
+            "signInOpened": "Jelentkezz be a windowsos Steam ablakában. Ez az oldal automatikusan frissül.",
+            "openingFailed": "A windowsos Steam nem nyílt meg. Ellenőrizd a naplót, és próbáld újra.",
+            "signIn": "Jelentkezz be a windowsos Steambe",
+            "opening": "Windowsos Steam megnyitása…"
+        },
+        "disableGOGAffiliateDescription": "A Heroicon keresztül vásárolt GOG-játékokkal támogatod a projektet.",
+        "addgamestosteam-real-description": "Minden telepített játék hozzáadása a Steam-könyvtáradhoz parancsikonként.",
+        "maxworkers-description": "A több feldolgozó gyorsabban tölt le, de nagyobb CPU- és sávszélesség-használattal jár. A „Maximum” minden magot igénybe vesz.",
+        "addgamestoapplications-description": "Alkalmazás-parancsikon létrehozása minden játék telepítésekor.",
+        "backups-restore-confirm": "Visszaállítod a mentési fájlokat a(z) {{date}} dátumú biztonsági mentésből?",
+        "backups": "Biztonsági mentések",
+        "wineWayland-description": "A játék futtatása a kísérleti Wine-Wayland illesztőprogrammal",
+        "useOptiScaler": "OptiScaler engedélyezése",
+        "backups-error-removed": "Ez a biztonsági mentés a méretkorlát miatt törölve lett",
+        "disableNTSync": "NTSync letiltása (hibaelhárítás)",
+        "useOptiScaler-description": "Az OptiScaler injektálása a DLSS, FSR és XeSS felskálázók átirányításához",
+        "nvapiMode": {
+            "off": "Ki",
+            "auto": "Automatikus (ajánlott)",
+            "label": "NVAPI / DLSS",
+            "force": "Kényszerítés"
+        },
+        "disableProtonFixes-description": "Az umu-protonfixes kihagyása ennél a játéknál",
+        "backups-restore-failed": "Nem sikerült visszaállítani a biztonsági mentést",
+        "hdrMode": {
+            "off": "Ki",
+            "auto": "Automatikus (ajánlott)",
+            "force": "Kényszerítés",
+            "label": "HDR"
+        },
+        "umuGameId": "UMU GAMEID felülbírálása",
+        "maxSaveBackupSize": "Biztonsági mentés méretkorlátja",
+        "disableGuideButton": {
+            "description": "Megakadályozza, hogy a Guide/PS gomb megnyomásakor megnyíljon a konzol mód. A könyvtárból továbbra is beléphetsz oda."
+        },
+        "backups-empty": "Még nincsenek biztonsági mentések",
+        "wineprefix-save-warning": "A Wine-környezet vagy a Wine-/Proton-verzió módosítása miatt a Heroic elveszítheti a játék mentéseinek helyét. A játék elindítása előtt ellenőrizd a Felhőmentések lapot.",
+        "backups-current": "Megegyezik a jelenlegi mentéseiddel",
+        "disableNTSync-description": "Visszaváltás fsyncre / wineserverre, ha egy játék NTSync használatakor lefagy vagy akadozik",
+        "disableProtonFixes": "UMU-játékjavítások letiltása",
+        "backups-summary": "{{changed}} módosítva, {{deleted}} törölve",
+        "backups-open-folder": "Biztonsági mentések mappájának megnyitása",
+        "backups-error-failed": "Nem sikerült biztonsági mentést készíteni a visszaállítás előtt",
+        "backupSaves": "Mentések biztonsági mentése minden szinkronizáláskor",
+        "backups-already-current-title": "A mentések naprakészek",
+        "enable-controller-in-console-mode": "Kontroller mindig engedélyezve konzol módban",
+        "backups-already-current-body": "Ez a biztonsági mentés megegyezik a jelenlegi mentéseiddel",
+        "backups-restored-body": "A mentési fájlok visszaállítása sikerült a kiválasztott biztonsági mentésből",
+        "gamepad-deadzone": "Analóg kar holtzónája",
+        "fsr4Upgrade-description": "A játék FSR 3.1-es DLL-fájljának cseréje FSR 4-re, ha támogatott",
+        "backupSize": "{{size}} GB",
+        "dlssUpgrade-description": "Újabb DLSS és Streamline DLL-ek használata, beleértve a többképes képkockagenerálást (Multi-Frame Generation) is",
+        "backups-error-incomplete": "Ez a biztonsági mentés hiányos, ezért nem állítható vissza",
+        "backups-restored-title": "Mentések visszaállítva",
+        "fsr4Upgrade": "FSR 3.1 frissítése FSR 4-re",
+        "backupSaves-description": "A módosított mentési fájlok biztonsági mentése minden szinkronizáláskor",
+        "backups-error-location": "A mentési hely megváltozott a biztonsági mentés készítése óta",
+        "disable_guide_button": "Konzolmód-parancsikon letiltása",
+        "dlssUpgrade": "DLSS / Streamline frissítése",
+        "backups-restore-button": "Visszaállítás",
+        "backups-restore": "Mentés visszaállítása",
+        "legendary-api-timeout": "Epic API időtúllépése (másodperc)",
+        "legendary-api-timeout-description": "A feladás előtt mennyi ideig várjon a Legendary az Epic kiszolgálóira. Növeld meg, ha az Epic könyvtárad betöltése időtúllépés miatt sikertelen, ez nagy könyvtárak esetén előfordulhat.",
+        "units": "Méret- és sebességegységek",
+        "units-description": "A méretek és sebességek megjelenítési módja.",
+        "units-info": "1 {{mib}} = 1 048 576 bájt; 1 {{mb}} = 1 000 000 bájt, így ugyanaz a méret vagy sebesség körülbelül 5%-kal magasabb lehet {{mb}}-ban.",
+        "units-option-mb": "{{unit}} (decimális)",
+        "units-option-mib": "{{unit}} (bináris)",
+        "aureliaLinuxRuntime": {
+            "none": "Nincs (futtatás a gazdagépen)",
+            "host": "nincs tároló",
+            "label": "Steam Linux Runtime",
+            "auto": "Automatikus",
+            "autoNative": "Automatikus ({{name}})"
+        },
+        "steam_linux_runtime": {
+            "enabled-description": "Mint a Steamben: a natív játékok a Steam által kiválasztott futtatókörnyezetet használják, a Proton pedig az általa igényelt futtatókörnyezetben fut. A játékok a saját beállításaikban felülbírálhatják ezt.",
+            "enabled": "Steames játékok futtatása a Steam Linux Runtime-ban",
+            "auto-install-description": "Ha ki van kapcsolva, az a játék, amelyiknek hiányzik a futtatókörnyezete, nélküle indul el.",
+            "auto-install": "Hiányzó Steam Linux Runtime-ok letöltése indítás előtt"
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "Nem sikerült megnyitni a windowsos Steamet.",
+            "checking": "Ellenőrzés…",
+            "loginOpened": "Jelentkezz be a windowsos Steam ablakában, majd frissítsd ezt az oldalt.",
+            "notInstalled": "A windowsos Steam nincs telepítve. Telepítsd, hogy Steam-DRM-mel védett Windows-játékokkal játszhass macOS-en.",
+            "running": "A windowsos Steam meg van nyitva. Jelentkezz be abban az ablakban.",
+            "notSignedIn": "A Windowsos Steam telepítve van, de nem vagy bejelentkezve.",
+            "install": "Windowsos Steam telepítése",
+            "opening": "Windowsos Steam megnyitása…",
+            "signIn": "Jelentkezz be a windowsos Steambe",
+            "ready": "A windowsos Steam készen áll.",
+            "unsupported": "Ez az Aurelia-verzió nem támogatja a windowsos Steamet.",
+            "openingFailed": "A windowsos Steam nem nyílt meg. Ellenőrizd a naplót, és próbáld újra.",
+            "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád."
+        },
+        "steamPlatformSwitchInstall-description": "A letöltés elindítása a játékbeállítások bezárásakor, miután kiválasztottad egy steames játék linuxos vagy windowsos verzióját, a következő indítás helyett",
+        "windowsSteamPrefix": "Windowsos Steam-környezet",
+        "steamPlatformSwitchInstall": "Steames játékverziók letöltése váltáskor"
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "BattlEye futtatókörnyezet telepítése…",
-            "name": "BattlEye csalás elleni futtatókörnyezet"
+            "name": "BattlEye AntiCheat futtatókörnyezet (régi)",
+            "hint": "Régi futtatókörnyezet a BattlEye-védelemmel ellátott játékokhoz"
         },
         "clear-cache": "Heroic gyorsítótár törlése",
         "copiedToClipboard": "Vágólapra másolva.",
         "copyToClipboard": "Összes beállítás másolása a vágólapra",
-        "default_hint": "A szakasz változtatásai csak alapértelmezett értékként lesznek használva a játékok telepítésekor. Ha egy már telepített játék beállításait módosítaná, akkor használja a játéklap Beállítások gombját.",
+        "default_hint": "A szakasz változtatásai csak alapértelmezett értékként lesznek használva a játékok telepítésekor. Ha egy már telepített játék beállításait módosítanád, akkor használd a játéklap Beállítások gombját.",
         "eacRuntime": {
             "gameModeRequired": {
-                "message": "A GameMode szükséges, hogy az EAC futtatókörnyezet működjön Flatpak mellett. Engedélyezi most?",
+                "message": "A GameMode szükséges, hogy az EAC futtatókörnyezet működjön Flatpak mellett. Engedélyezed most?",
                 "title": "GameMode szükséges"
             },
             "installing": "EAC futtatókörnyezet telepítése…",
-            "name": "EasyAntiCheat futtatókörnyezet"
+            "name": "EasyAntiCheat futtatókörnyezet (régi)",
+            "hint": "Régi futtatókörnyezet az Easy Anti-Cheat-védelemmel ellátott játékokhoz"
         },
         "gameMode": {
             "eacRuntimeEnabled": {
-                "message": "Az EAC futtatókörnyezet engedélyezve van, de a GameMode nélkül nem fog helyesen működni. Letiltja az EAC futtatókörnyezetet és a GameMode-ot?",
+                "message": "Az EAC futtatókörnyezet engedélyezve van, de a GameMode nélkül nem fog helyesen működni. Letiltod az EAC futtatókörnyezetet és a GameMode-ot?",
                 "title": "EAC futtatókörnyezet engedélyezve"
             }
         },
         "log": {
-            "long-log-hint": "A napló rövidítve van, az utolsó 1000 sor van megjelenítve."
+            "long-log-hint": "A napló rövidítve van, az utolsó 1000 sor van csak megjelenítve."
         },
         "navbar": {
             "advanced": "Speciális",
@@ -797,39 +1325,48 @@
             "other": "Egyéb",
             "sync": "Felhőmentések szinkronizálása",
             "wineExt": "Wine Extensions",
-            "systemInformation": "Rendszerinformációk",
-            "gamescope": "Gamescope"
+            "systemInformation": "Rendszer-információk",
+            "gamescope": "Gamescope",
+            "legacy": "Örökölt",
+            "categories": "Kategóriák",
+            "tabs": "Beállítási kategóriák",
+            "runners": "Futtatók",
+            "gamepad": "Játékvezérlő",
+            "importExport": "Importálás / Exportálás"
         },
         "open-config-file": "Beállítófájl megnyitása",
         "reset-heroic": "A Heroic visszaállítása",
         "saves": {
             "label": "Save Location:",
-            "warning": "A felhőmentés funkciója béta állapotú, szinkronizálás előtt készítsen biztonsági mentést a mentéseiről (ha esetleg valami rosszul sikerülne)",
-            "gog_linux_native_warning": "A natív linuxos játékok nem támogatják a GOG felhőmentési funkcióját. Használja inkább a windowsos verziót.",
+            "warning": "A felhőmentés funkciója béta állapotú, szinkronizálás előtt készíts biztonsági mentést a mentéseidről (ha esetleg valami rosszul sikerülne)",
+            "gog_linux_native_warning": "A natív linuxos játékok nem támogatják a GOG felhőmentési funkcióját. Használd inkább a windowsos verziót.",
             "not_supported": "Ez a játék nem támogatja a felhőmentéseket."
         },
         "systemInformation": {
-            "cpu": "CPU:",
-            "gpuWithNumber": "{{number}}. GPU:",
+            "cpu": "CPU",
+            "gpuWithNumber": "{{number}}. GPU",
             "cpuDescription": "{{numOfCores}}x {{modelName}}",
-            "systemSpecifications": "Rendszerspecifikációk:",
+            "systemSpecifications": "Rendszer-specifikációk:",
             "steamDeck": "Steam Deck {{model}}",
             "gpuDriver": "Illesztőprogram: {{driverVersion}}",
-            "os": "Operációs rendszer:",
-            "gpu": "GPU:",
+            "os": "Operációs rendszer",
+            "gpu": "GPU",
             "osVersion": "Verzió: {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (Flatpaken belül)",
-            "software": "Szoftver:",
+            "software": "Szoftver",
             "memoryStats": "{{percentUsed}}% használatban ({{usedGib}}/{{totalGib}})",
-            "systemModel": "Rendszermodell:",
+            "systemModel": "Rendszermodell",
             "showDetailed": "Részletes rendszerleírás megjelenítése",
-            "memory": "Memória:",
+            "memory": "Memória",
             "copyToClipboard": "Vágólapra másolás",
             "heroicVersion": "Heroic: {{heroicVersion}}",
             "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "nileVersion": "Nile: {{nileVersion}}",
             "legendaryVersion": "Legendary: {{legendaryVersion}}",
-            "cometVersion": "Comet: {{cometVersion}}"
+            "cometVersion": "Comet: {{cometVersion}}",
+            "cpuCores": "{{numOfCores}} processzormag",
+            "memoryPercent": "{{percentUsed}}% használatban",
+            "memoryUsage": "{{usedGib}} / {{totalGib}}"
         },
         "experimental_features": {
             "title": "Kísérleti funkciók"
@@ -843,39 +1380,157 @@
                 "help1": "Ez a művelet törli ezeket a gyorsítótárakat:",
                 "help10": "A Heroic beállításai",
                 "help4": "GOG könyvtárinformációk (játéklista, telepítési párbeszédablak információi, API-információk, tehát előfeltételek)",
-                "help5": "Amazan könyvtárinformációk (játéklista, telepítési párbeszédablak információi)",
+                "help5": "Amazon könyvtárinformációk (játéklista, telepítési párbeszédablak információi)",
                 "help6": "Ez NEM törli ezeket:",
                 "help7": "Áruházi bejelentkezések",
                 "help9": "Játékbeállítások",
                 "help3": "Legendary könyvtárinformációk (játéklista, telepítési párbeszédablak információi, játékinformációk)",
-                "help2": "Harmadik féltől származó játékinformációk (pontok, steam kompatibilitás, howlongtobeat, pcgamingwiki, applegamingwiki)"
+                "help2": "Harmadik féltől származó játékinformációk (pontok, steam kompatibilitás, howlongtobeat, pcgamingwiki, applegamingwiki)",
+                "description": "A játékokkal és áruházakkal kapcsolatos gyorsítótárazott adatok törlése, hogy a Heroic újra letöltse őket. A játékaid, bejelentkezési adataid és beállításaid megmaradnak."
             },
             "title": {
                 "resetHeroic": "A Heroic visszaállítása",
-                "clearCache": "Gyorsítótár törlése"
+                "clearCache": "Gyorsítótár törlése",
+                "clearImagesCache": "Képek gyorsítótárának törlése"
             },
             "details": "Részletek",
             "resetHeroic": {
-                "help": "Ez eltávolítja az összes beállítást és gyorsítótárazást, de nem távolítja el a telepített játékokat vagy az Epichez használt hitelesítési adatait. A Heroic hordozható verzióit (AppImage, WinPortable, …) kézileg kell újraindítani."
+                "help": "Ez eltávolítja az összes beállítást és gyorsítótárazást, de nem távolítja el a telepített játékokat vagy az Epichez használt hitelesítési adatokat. A Heroic hordozható verzióit (AppImage, WinPortable, …) kézileg kell újraindítani.",
+                "description": "A Heroic visszaállítása az alapértelmezett beállításokra. A telepített játékok és az áruházi bejelentkezések megmaradnak."
+            },
+            "clearImagesCache": {
+                "description": "Csak a letöltött borítóképeket törli, így azok lekérési korlátozással újra letöltődnek."
             }
         },
         "offline": {
-            "warning": "Ez a játék nem engedélyezi explicit módon a kapcsolat nélküli módot, saját felelősségére kapcsolja be. Lehet, hogy a játék nem fog működni."
+            "warning": "Ez a játék nem engedélyezi külön a kapcsolat nélküli módot, saját felelősségedre kapcsold be. Lehet, hogy a játék nem fog működni."
         },
         "custom_css": {
             "title": "Egyéni CSS stílus"
+        },
+        "launchOptions": "Indítási kapcsolók",
+        "legacy_warning": "Figyelmeztetés: ezek a beállítások elavultak, vagy csak régebbi Proton-/Wine-verziókra vonatkoznak. Csak hibaelhárítás céljából maradtak meg.",
+        "steamgriddb": {
+            "apikey": {
+                "title": "SteamGridDB API-kulcs",
+                "placeholder": "Add meg itt a SteamGridDB API-kulcsodat",
+                "placeholder_saved": "Kulcs mentve – gépelj a cseréhez, töröld az eltávolításhoz"
+            },
+            "help": {
+                "description": "Add meg a saját SteamGridDB API-kulcsodat a játékborítók keresésének engedélyezéséhez. A kulcs titkosítva kerül tárolásra, ha a rendszered támogatja. Itt szerezhetsz egyet: {{url}}"
+            }
+        },
+        "open-game-settings-file-hint": "Kattints a játék beállításfájljának megnyitásához",
+        "section": {
+            "downloads": "Letöltések",
+            "experimental": "Kísérleti funkciók",
+            "launch": "Indítási kapcsolók",
+            "wineTools": "Eszközök",
+            "wineVersion": "Wine",
+            "appearance": "Megjelenés",
+            "behaviour": "Működés",
+            "binaries": "Alternatív futtatható fájlok",
+            "controller": "Játékvezérlő",
+            "environment": "Indítóprogram és környezet",
+            "gameplay": "Játékmenet",
+            "graphics": "Grafika és fordítás",
+            "integrations": "Integrációk",
+            "language": "Nyelv és régió",
+            "locations": "Helyek",
+            "maintenance": "Testreszabás és karbantartás",
+            "performance": "Teljesítmény és átfedések",
+            "privacy": "Adatvédelem",
+            "runtimes": "Futtatókörnyezetek",
+            "system": "Rendszer",
+            "winePerformance": "Teljesítmény",
+            "steam": "Steam",
+            "epic": "Epic Games",
+            "gog": "GOG",
+            "legacyGraphics": "Grafika",
+            "umu": "UMU (Proton)",
+            "anticheat": "Csalás elleni futtatókörnyezetek",
+            "eosOverlay": "EOS-átfedés",
+            "amazon": "Amazon Games",
+            "gamescopeUpscaling": "Felskálázás",
+            "gamescopeLimiter": "Képkockasebesség-korlátozó",
+            "legacySync": "Szinkronizáció",
+            "gamescopeDisplay": "Megjelenítés",
+            "gamescopeAdditionalOptions": "További kapcsolók"
+        },
+        "pageSubtitle": {
+            "advanced": "Viselkedés, kísérleti funkciók és karbantartás",
+            "games_settings_defaults": "Az újonnan telepített játékokra alkalmazott alapértelmezett beállítások",
+            "general": "Az indítóprogram beállításainak testreszabása",
+            "log": "A Heroic naplóinak megtekintése és megosztása",
+            "systeminfo": "A hardvered és a Heroic által használt verziók",
+            "gamepad": "Kontrolleres navigáció, holtzóna és gombkiosztás",
+            "importExport": "A Heroic-beállítások biztonsági mentése vagy visszaállítása",
+            "runners": "Áruházintegrációk és futtatóspecifikus beállítások"
+        },
+        "clear-images-cache": "Képek gyorsítótárának törlése",
+        "gamepad": {
+            "button": {
+                "prevPage": "Lapozás felfelé",
+                "unbound": "Nincs hozzárendelve",
+                "alt": "Játék indítása / telepítése",
+                "main": "Megerősítés / kiválasztás",
+                "enter": "Küldés / billentyűzet megnyitása",
+                "context": "Beállítások menü",
+                "nextPage": "Lapozás lefelé",
+                "reset": "Visszaállítás alapértelmezettre",
+                "back": "Vissza",
+                "guide": "Konzol mód",
+                "nextTab": "Következő lap",
+                "prevTab": "Előző lap"
+            },
+            "detected": {
+                "empty": "Nem található kontroller. Nyomj meg rajta egy gombot, hogy a rendszer felismerje.",
+                "custom": "Egyéni",
+                "charging": "Töltés alatt",
+                "full": "Feltöltve",
+                "device": "Eszköz",
+                "mapping": "Böngészőbeli gombkiosztás",
+                "index": "Hely",
+                "discharging": "Akkumulátorról működik",
+                "copy": "Részletek másolása",
+                "vendor": "Gyártó / termék",
+                "description": "A rendszer által az egyes csatlakoztatott kontrollerekről jelentett adatok. Különösen hasznos olyan külső gyártótól származó kontrollereknél, amelyeket a rendszer hibásan ismer fel.",
+                "title": "Felismert kontroller",
+                "layout": "Heroic-kiosztás",
+                "battery": "Akkumulátor",
+                "id": "Rendszerazonosító",
+                "notReported": "A rendszer akkumulátort jelez, de a kontroller még nem jelenik meg a Heroicban. Nyomj meg rajta egy gombot."
+            },
+            "description": "Navigáció, ismétlési sebesség és a karok érzékenységének beállítása",
+            "buttonMapping": {
+                "title": "Gombkiosztás",
+                "description": "Válaszd ki, melyik fizikai gomb melyik műveletet indítja el"
+            }
+        },
+        "search": {
+            "placeholder": "Beállítások keresése",
+            "noResults": "Nem találhatók beállítások",
+            "results": "Találatok a beállításokban"
+        },
+        "copySettings": {
+            "description": "A jelenlegi Heroic-beállítás mentése JSON formátumban a vágólapra.",
+            "button": "Másolás"
         }
     },
     "Settings": "Beállítások",
     "sidebar": {
         "collapse": "Collapse sidebar",
-        "uncollapse": "Uncollapse sidebar"
+        "uncollapse": "Uncollapse sidebar",
+        "console": "Konzol mód",
+        "storesLogin": "Áruházi bejelentkezések"
     },
     "status": {
-        "installing": "Telepítés…",
+        "installing": "Telepítés",
         "logging": "Bejelentkezés…",
         "processing": "Fájlok feldolgozása, kis türelmet",
-        "preparing_login": "Bejelentkezés előkészítése… "
+        "preparing_login": "Bejelentkezés előkészítése… ",
+        "installed": "Telepítve",
+        "preparing": "Előkészítés…"
     },
     "store": "Epic Store",
     "stores": "Áruházak",
@@ -885,7 +1540,7 @@
     "toolbox": {
         "settings": {
             "default-wineprefix": "Az új konfigurációk számára prefix mappa kiválasztása",
-            "wineprefix": "Mappa kiválasztása az új Wine előtagok számára"
+            "wineprefix": "Mappa kiválasztása az új Wine-környezetek számára"
         }
     },
     "tooltip": {
@@ -899,41 +1554,56 @@
         "show": "Megjelenítés"
     },
     "two_col_table": {
-        "save_hint": "A táblázat módosításai nem kerülnek automatikusan mentésre. Kattintson a + gombra."
+        "save_hint": "A táblázat módosításai nem kerülnek automatikusan mentésre. Kattints a + gombra.",
+        "add": "Hozzáadás",
+        "edit": "Szerkesztés",
+        "remove": "Eltávolítás"
     },
     "Update Available!": "Frissítés érhető el.",
     "userselector": {
         "discord": "Discord",
-        "logging_out": "Kijelentkezés…",
+        "logging_out": "Kijelentkezés",
         "logout": "Kijelentkezés",
-        "logout_confirmation": "Biztos, hogy kijelentkezik?",
+        "logout_confirmation": "Biztosan kijelentkezel?",
         "manageaccounts": "Fiókok kezelése",
         "quit": "Kilépés",
         "cancel": "Mégse",
-        "quitMessage": "Biztos, hogy kilép?"
+        "quitMessage": "Biztosan kilépsz?",
+        "manage": "Kezelés"
     },
     "webview": {
         "controls": {
             "back": "Vissza",
             "forward": "Előre",
             "openInBrowser": "Megnyitás böngészőben",
-            "reload": "Lap újratöltése"
+            "reload": "Lap újratöltése",
+            "home": "Ugrás az áruház kezdőlapjára",
+            "disableGameInput": "Játékbemenet letiltása és visszatérés a Heroic kezeléséhez",
+            "enableGameInput": "Billentyűzet- és játékvezérlő-bemenet engedélyezése az oldalon"
         }
     },
     "wine": {
         "actions": "Művelet",
         "manager": {
-            "link": "Wine kezelő",
-            "not-found": "Nem található Wine verziók. Kattintson a frissítés gombra az újrapróbálkozáshoz.",
-            "title": "Wine kezelő",
-            "unzipping": "Kibontás"
+            "link": "Wine-kezelő",
+            "not-found": "Nem található Wine-verzió. Kattints a frissítés gombra az újrapróbálkozáshoz.",
+            "title": "Wine-kezelő",
+            "unzipping": "Kibontás",
+            "search": "Verziók keresése…",
+            "loading": "Wine verziók betöltése…",
+            "open_folder": "Mappa megnyitása",
+            "update": "Frissítés",
+            "settings": "Beállítások",
+            "no-results": "Nincs a keresésnek megfelelő Wine-verzió.",
+            "subtitle": "A Heroic által használható Wine-, Proton- és CrossOver-verziók letöltése és kezelése"
         },
         "release": "Kiadás dátuma",
-        "size": "Méret"
+        "size": "Méret",
+        "notes": "Megjegyzések"
     },
     "externalLink": {
         "dontAskAgain": "Ne kérdezze többet",
-        "warning": "Egy külső hivatkozás megnyitására készül."
+        "warning": "Egy külső hivatkozás megnyitására készülsz."
     },
     "wiki_info": {
         "not_found": "Nem találtunk további információt."
@@ -952,7 +1622,7 @@
         "install": "Telepítés",
         "loading": "Betöltés",
         "installing": "Telepítés folyamatban: {{component}}",
-        "openGUI": "Winetricks GUI megnyitása",
+        "openGUI": "Winetricks grafikus felületének megnyitása",
         "search": "Betűkészletek vagy összetevők keresése",
         "nothingYet": "Egyelőre semmit sem telepített a Winetricks",
         "installed": "Telepített összetevők:",
@@ -963,7 +1633,7 @@
         "cancel": "Mégse",
         "warning": "Figyelmeztetés",
         "remove-category": "Kategória eltávolítása",
-        "delete-question": "A folytatás végleg törli a kategóriát, és minden játék hozzárendelését megszünteti. Folytatja?",
+        "delete-question": "A folytatás végleg törli a kategóriát és minden játék hozzárendelését megszünteti. Folytatod?",
         "new-category": "Új kategória",
         "add-new-category": "Új kategória hozzáadása"
     },
@@ -975,16 +1645,23 @@
     },
     "emptyLibrary": {
         "noResults": "A jelenlegi szűrők nem adtak találatokat.",
-        "noGames": "A könyvtára üres.<br /><br />Kattintson <4>ide</4>, hogy bejelentkezzen az Epic, GOG.com vagy Amazon-fiókjába. Ezután a játékai meg fognak itt jelenni a Könyvtárban.<br /><br />A más forrásból származó játékok vagy alkalmazások használatához, kattintson <br /> a kézi hozzáadásukhoz."
+        "noGames": "A könyvtárad üres.<br /><br />Kattints <4>ide</4>, hogy bejelentkezz az Epic, GOG.com vagy Amazon-fiókodba. Ezután a játékai meg fognak itt jelenni a Könyvtárban.<br /><br />A más forrásból származó játékok vagy alkalmazások használatához, kattints <br /> a kézi hozzáadásukhoz.",
+        "noResultsTitle": "Nem található játék",
+        "description": "<0>Jelentkezz be</0> Epic-, GOG.com-, Amazon-, itch.io- vagy Zoom-fiókoddal, és a játékaid megjelennek itt. Más forrásokból származó játékokat kézzel is hozzáadhatsz.",
+        "title": "A könyvtárad üres.",
+        "backupHint": "Van Heroic-biztonsági mentésed? <2>Állíts vissza belőle, és folytasd onnan, ahol abbahagytad</2>."
     },
     "wineExplanation": {
-        "proton-ge": "A GE-Proton egy olyan Proton változat, melyet Glorious Eggroll készít. Steam melletti használathoz készült, de egyes nem steames játékok is jobban működhetnek ezzel a változattal. Hibakereséshez többnyire haszontalan naplófájlokat biztosít.",
-        "wine-ge": "A Wine-GE-Proton egy olyan Wine változat, melyet Glorious Eggroll készít. Elavult, a GE-Proton és az umu indító váltja."
+        "proton-ge": "A GE-Proton egy olyan Proton változat, melyet GloriousEggroll készít. Steam melletti használathoz készült, de egyes nem steames játékok is jobban működhetnek ezzel a változattal. Hibakereséshez többnyire haszontalan naplófájlokat biztosít.",
+        "gpt": "A Game Porting Toolkitet az Apple fejleszti, és Apple Silicon (M1 vagy újabb) chipekkel rendelkező Maceken ajánlott. Legjobban az újabb, DX12-t használó játékokkal működik.",
+        "wine-crossover": "A Wine-Crossover a Crossover nyílt forráskódú Wine-projektjén alapul, és Intel Maceken, valamint DX11 vagy régebbi játékokhoz ajánlott.",
+        "wine-staging-macos": "A Wine-Staging-macOS a fő Wine-projekten alapul, és Intel Maceken, valamint DX11 vagy régebbi játékokhoz ajánlott, különösen a DXMT eszközzel együtt használva.",
+        "proton-cachyos": "A Proton-CachyOS a Proton egy olyan változata, amelyet a CachyOS csapata tart karban. Olyan extra eszközöket tartalmaz, mint a DXVK-Sarek és a D7VK."
     },
     "adtraction-locked": {
-        "dont-show-again": "Ne jelenítse meg újra ezt a figyelmeztetést",
+        "dont-show-again": "Ne jelenjen meg újra ez a figyelmeztetés",
         "title": "A reklámkövetés le van tiltva",
-        "description": "Úgy néz ki, hogy a track.adtraction.com domaint nem lehetett betölteni, vagy le van tiltva. A reklámkövetéssel az összes, a GOG áruházban történő vásárlás pénzügyileg támogatja a Heroicot. Fontolja meg a tiltás eltávolítását, ha szeretne támogatni."
+        "description": "Úgy néz ki, hogy a track.adtraction.com domaint nem lehetett betölteni, vagy le van tiltva. A reklámkövetéssel az összes, a GOG áruházban történő vásárlás pénzügyileg támogatja a Heroicot. Fontold meg a tiltás eltávolítását, ha szeretnél támogatni."
     },
     "categories-manager": {
         "add-placeholder": "Új kategória hozzáadása",
@@ -1000,45 +1677,63 @@
     },
     "tour": {
         "library": {
-            "addGame": "Adja hozzá a saját játékait vagy alkalmazásait a könyvtárhoz, kattintson ide. Ez gyakorlatilag bármi lehet, még webcímek is.",
-            "filters": "Szűrje a játékait áruház, platform, kedvencek és továbbiak szerint, az alábbi lehetőségek használatával.",
-            "gameCard": "Kattintson bal egérgombbal a játékkártyára, hogy a játék oldalára navigáljon, és lássa a részleteit és módosítsa a beállításait, vagy kattintson jobb egérgombbal a helyi menü megnyitásához.",
+            "addGame": "Idekattintással adhatod hozzá saját játékaidat vagy alkalmazásaidat a könyvtárhoz. Ez gyakorlatilag bármi lehet, még webcím is.",
+            "filters": "Szűrd a játékokat áruház, platform, kedvencek és továbbiak szerint, az alábbi lehetőségek használatával.",
+            "gameCard": "Kattints egy kártyára a játék oldalának megnyitásához, ahol telepítheted, elindíthatod és módosíthatod a beállításait. Kattints rá jobb gombbal a gyorsmenühöz, amelyben többek között a telepítés, szerkesztés, kedvencekhez adás és elrejtés érhető el.",
             "welcome": {
-                "intro": "Üdvözli a Heroic könyvtára! Itt láthatja a különböző áruházakból származó összes játékát.",
-                "intro2": "Ha a könyvtár üres, akkor győződjön meg arról, hogy bejelentkezett-e a fiókjaiba a Fiókok kezelése oldalsáv-menüpont használatával, vagy adja hozzá kézileg a saját játékait a fenti Játék hozzáadása gombbal.",
-                "title": "Üdvözli a Heroic!",
+                "intro": "A könyvtárad egy helyen egyesíti az összes csatlakoztatott áruházat. Íme a leggyakrabban használt vezérlők.",
+                "intro2": "Ha a könyvtár üres, akkor győződj meg arról, hogy bejelentkeztél-e a fiókjaidba a Fiókok kezelése oldalsáv-menüpont használatával, vagy add hozzá kézileg a saját játékait a fenti Játék hozzáadása gombbal.",
+                "title": "Üdvözöl a Heroic!",
                 "title2": "A könyvtár kezelése!"
             },
-            "categories": "Szervezze kategóriákba a játékait, hogy rendezett legyen.",
+            "categories": "Szervezd kategóriákba a játékokat, hogy rendezett legyen.",
             "end": {
-                "intro": "Ennyi! Élvezze a játékait, és szórakozzon jól!",
-                "title": "Élvezze a játékait!"
+                "intro": "Ennyi! A könyvtárad készen áll – jó játékot!",
+                "title": "Élvezd a játékokat!"
             },
-            "refresh": "Frissítse a könyvtárát az új játékok és frissítések kereséséhez.",
-            "search": "Használja a keresősávot a játékai kereséséhez.",
-            "sortInstalled": "Rendezze a játékokat telepítési állapot alapján.",
-            "sortOptions": "Kattintson ide a játékok betűrend szerinti rendezéséhez.",
-            "viewToggle": "Váltson a játékai rács- és listanézete között.",
-            "steamInstall": "Használja ezt a gombot a Steam windowsos verziójának telepítéséhez, és játsszon a windowsos játékaival Crossover, Wine vagy GPTK segítségével."
+            "refresh": "Töltsd újra a könyvtárat az új játékok és frissítések kereséséhez.",
+            "search": "A keresés gépelés közben szűri a könyvtárat, és név alapján javasol játékokat. Nyomd meg a „/” billentyűt bárhol a könyvtárban a mezőre ugráshoz, az Esc billentyűt pedig a kilépéshez.",
+            "sortInstalled": "Rendezd a játékokat telepítési állapot alapján.",
+            "sortOptions": "Kattints ide a játékok betűrend szerinti rendezéséhez.",
+            "viewToggle": "Válts a játékok rács- és listanézete között.",
+            "steamInstall": "Használja ezt a gombot a Steam windowsos verziójának telepítéséhez, és játsszon a windowsos játékaival Crossover, Wine vagy GPTK segítségével.",
+            "sectionActionsTitle": "Konzol mód és Játék hozzáadása",
+            "filterControls": "Itt találhatók a Kategóriák és a Szűrők. A Kategóriák jelölőnégyzeteket használnak, és mutatják, hány van kiválasztva; a Szűrők az áruházakat, a platformokat és a megjelenítési beállításokat foglalják magukban, és jelzik, hány aktív.",
+            "welcomeTitle": "Könyvtárad",
+            "gameCardTitle": "Játékkártyád",
+            "endTitle": "Jó játékot!",
+            "sectionActions": "A konzol mód megnyitja a teljes képernyős, kontrolleres felületet, a játék hozzáadása pedig elindítja a varázslót egy alkalmazás, futtatható fájl, parancsfájl vagy webes URL külső hozzáadásához.",
+            "filterControlsTitle": "Kategóriák és szűrők",
+            "actions": "Ez a vezérlősáv vált a rács- és listanézet között, A-tól Z-ig rendez, előre sorolja a telepített játékokat, ki-be kapcsolja az ábécés sávot, frissíti a könyvtáradat, és újraindítja ezt a bemutatót.",
+            "empty": "A könyvtárad jelenleg üres. A bejelentkezéshez használd az oldalsáv Áruházak menüpontját, bármilyen külső játék hozzáadásához válaszd a Játék hozzáadása opciót, vagy állíts vissza egy Heroic biztonsági mentést a Beállításokban.",
+            "actionsTitle": "Könyvtári műveletek",
+            "emptyTitle": "Töltsük meg ezt!",
+            "searchTitle": "Keresés"
         },
         "next": "Következő",
         "sidebar": {
-            "accessibility": "Érje el az akadálymentesítési funkciókat az élménye testreszabásához.",
-            "accounts": "Kezelje az összekapcsolt áruházi fiókokat (Epic, GOG, Amazon), jelentkezzen be vagy ki belőlük.",
-            "community": "Csatlakozzon a közösségünkhöz a Discordon, és támogassa a Heroic fejlesztését.",
-            "docs": "Olvassa el a dokumentációt, hogy segítséget kapjon a Heroic használatához.",
-            "login": "Jelentkezzen be a játékáruház-fiókjába, hogy hozzáférjen a könyvtárához.",
+            "accessibility": "Érd el az akadálymentességi funkciókat az élményed testreszabásához.",
+            "accounts": "Kezeld az összekapcsolt áruházi fiókokat (Epic, GOG, Amazon), jelentkezz be vagy ki belőlük.",
+            "community": "Csatlakozz a közösségünkhöz Discordon és támogasd a Heroic fejlesztését.",
+            "docs": "Olvasd el a dokumentációt, hogy segítséget kapj a Heroic használatához.",
+            "login": "Jelentkezz be a játékáruház-fiókodba, hogy hozzáférj a könyvtáradhoz.",
             "quit": "Biztonságos kilépés az alkalmazásból.",
-            "settings": "Állítsa be a Heroic beállításait, a játékok alapértelmezéseit, nézze meg a naplókat és így tovább.",
+            "settings": "Állítsd be a Heroic beállításait, a játékok alapértelmezéseit, tekintsd meg a naplókat, stb.",
             "welcome": {
                 "title": "Oldalsáv-navigáció",
-                "intro": "Üdvözli a Heroic! Az oldalsáv tartalmazza az összes navigációs lehetőséget az alkalmazás felfedezéséhez."
+                "intro": "Üdvözlünk a Heroicban! Ez az oldalsáv a fő navigációs felületed minden képernyőn."
             },
-            "wine": "Kezelje vagy töltse le a Wine/Proton/GPTK új verzióját a windowsos játékok Linuxon vagy macOS-en való futtatásához.",
-            "downloads": "Kövesse és kezelje a játékletöltéseket és -telepítéseket.",
-            "library": "Érje el egy helyen a különböző áruházakból származó játékkönyvtárát.",
-            "stores": "Böngésszen és vásároljon játékokat a különböző áruházakban, köztük az Epicen, GOG-n vagy Amazonon.",
-            "version": "Nézze meg a Heroic jelenlegi verzióját, kattintson rá a legutóbbi változásnapló megtekintéséhez, és érje el ezt az útmutató a súgó ikonra kattintva."
+            "wine": "Kezeld vagy töltsd le a Wine/Proton/GPTK új verzióját a Windowsos játékok Linuxon vagy macOS-en való futtatásához.",
+            "downloads": "Kövesd és kezeld a játékletöltéseket és -telepítéseket.",
+            "library": "Érd el egy helyen a különböző áruházakból származó játékkönyvtárát.",
+            "stores": "Böngéssz és vásárolj játékokat különböző áruházakban, köztük az Epicen, GOG-on vagy Amazonon.",
+            "version": "Kattints a verziószámra a változásnapló elolvasásához; a mellette lévő kérdőjel gombbal pedig újrajátszhatod ezt a bemutatót.",
+            "communityIntro": "A Közösség menüpont megnyitja a Heroic dokumentációját, a Discord-szervert és a Támogass minket oldalt.",
+            "general": "Az Általános részben érhető el a Könyvtár, a Játékáruházak (beleértve a bejelentkezést), a Kedvezmények, a Letöltések, az Akadálymentesség és a Heroic beállításai, legalul pedig a Kilépés.",
+            "versionTitle": "Verzió és súgó",
+            "welcomeTitle": "Üdvözlünk a Heroicban!",
+            "communitySectionTitle": "Közösség",
+            "generalTitle": "Általános"
         },
         "skip": "Kihagyás",
         "startTour": "Bemutató indítása",
@@ -1049,6 +1744,548 @@
         "steam": {
             "error": "A Steam telepítése sikertelen! Olvassa el figyelmesen az utasításokat, és próbálja újra!",
             "success": "A windowsos Steam sikeresen telepítve!"
+        }
+    },
+    "analyticsModal": {
+        "disable": "Letiltás",
+        "enable": "Engedélyezés",
+        "info": {
+            "pt1": "A Heroic az alkalmazás fejlesztése érdekében 100%-ban anonim adatokat gyűjt.",
+            "pt2": "A Heroic a nyílt forráskódú, a Heroic csapata által saját szerveren üzemeltetett Plausible Analytics platformot használja alapvető adatok gyűjtésére: alkalmazásverzió, operációs rendszer, rendszer-architektúra, Linux-disztribúció, csatlakoztatott áruházak és ország.",
+            "pt3": "Soha nem gyűjt semmilyen személyes adatot, beleértve a felhasználónevet, IP-címet vagy e-mail-címet.",
+            "pt4": "Ezeket az adatokat arra használjuk, hogy betekintést nyerjünk, mire érdemes fókuszálnunk a korlátozott erőforrásaink és a felhasználói visszajelzések alapján.",
+            "pt5": "A Plausible Analytics teljes mértékben megfelel a GDPR, CCPA és PECR előírásainak.",
+            "pt6": "Átláthatóság céljából megtekintheted az általunk gyűjtött adatokat a Heroic naplóiban.",
+            "pt7": "Ezt a beállítást bármikor módosíthatod az Alkalmazásbeállításokban."
+        },
+        "title": "Névtelen analitika küldése"
+    },
+    "amazon-luna": "Amazon Luna",
+    "zoom-store": "Zoom Store",
+    "launch": {
+        "options": "Indítási kapcsolók…"
+    },
+    "discounts": {
+        "region": {
+            "countries": {
+                "IT": "Olaszország",
+                "ES": "Spanyolország",
+                "FI": "Finnország",
+                "GR": "Görögország",
+                "RO": "Románia",
+                "NO": "Norvégia",
+                "KR": "Dél-Korea",
+                "US": "Egyesült Államok",
+                "HU": "Magyarország",
+                "PT": "Portugália",
+                "NL": "Hollandia",
+                "AU": "Ausztrália",
+                "TW": "Tajvan",
+                "IL": "Izrael",
+                "JP": "Japán",
+                "DK": "Dánia",
+                "DE": "Németország",
+                "CZ": "Csehország",
+                "FR": "Franciaország",
+                "UA": "Ukrajna",
+                "GB": "Egyesült Királyság",
+                "SE": "Svédország",
+                "CN": "Kína",
+                "RU": "Oroszország",
+                "CA": "Kanada",
+                "PL": "Lengyelország",
+                "BR": "Brazília",
+                "CH": "Svájc",
+                "TR": "Törökország",
+                "ZA": "Dél-afrikai Köztársaság"
+            },
+            "auto": "Automatikus ({{code}})",
+            "label": "Áruház régiója"
+        },
+        "filters": {
+            "moreFilters": "Több szűrő",
+            "ageRating": "Életkornak megfelelő",
+            "os": "Operációs rendszer:",
+            "price": "Ár",
+            "activeCount_other": "{{count}} aktív",
+            "hideDlcs": "DLC-k elrejtése",
+            "ageRatingOption": "PEGI {{age}} vagy alacsonyabb",
+            "genres": "Műfajok",
+            "activeCount_one": "{{count}} aktív",
+            "lessFilters": "Kevesebb szűrő",
+            "rating": "Értékelés",
+            "sort": "Rendezés",
+            "genresPlaceholder": "Bármely műfaj",
+            "features": "Jellemzők",
+            "featuresPlaceholder": "Bármely jellemző",
+            "ageRatingAll": "Összes",
+            "pageSize": "Oldalanként",
+            "releaseYear": "Megjelenési év",
+            "hideOwned": "Meglévők elrejtése",
+            "wishlistOnly": "Csak kívánságlistás",
+            "platform": "Platform",
+            "platformAny": "Bármely platform",
+            "showMature": "Felnőtt tartalmak megjelenítése"
+        },
+        "sidebar": "Kedvezmények",
+        "sort": {
+            "priceDesc": "Ár: csökkenő",
+            "trending": "Felkapott",
+            "priceAsc": "Ár: növekvő",
+            "releaseDesc": "Megjelenési dátum: újtól a régiig",
+            "ratingAsc": "Értékelés: növekvő",
+            "releaseAsc": "Megjelenési dátum: régitől az újig",
+            "ratingDesc": "Értékelés: csökkenő",
+            "discount": "Legnagyobb kedvezmény"
+        },
+        "noMatches": "Nincs a jelenlegi szűrőknek megfelelő játék.",
+        "aria": {
+            "pagination": "Oldalszámozás",
+            "rating": "Értékelés: {{rating}} / 10"
+        },
+        "error": "Nem sikerült betölteni a kedvezményeket. Próbáld újra később.",
+        "empty": "Jelenleg nincsenek kedvezményes játékok.",
+        "loading": "Kedvezményes játékok betöltése…",
+        "title": "GOG kedvezmények",
+        "pagination": {
+            "prev": "Előző"
+        },
+        "tabs": {
+            "label": "Áruház",
+            "all": "Minden áruház"
+        },
+        "titleMulti": "Kedvezmények",
+        "currency": {
+            "label": "Pénznem"
+        },
+        "storeBadge": {
+            "gmgDrmHint": "Green Man Gaming — {{drm}}-kulcs, a Heroicon kívül beváltva",
+            "gmgHint": "Green Man Gaming — külső áruházhoz tartozó kulcs, nem telepíthető a Heroicon keresztül",
+            "humbleHint": "Humble Bundle — külső áruházhoz tartozó kulcs, nem telepíthető a Heroicon keresztül"
+        },
+        "view": {
+            "grid": "Rács",
+            "label": "Nézetmód",
+            "list": "Lista"
+        },
+        "affiliateBanner": "Az ezen az oldalon található hivatkozások partnerhivatkozások. A rajtuk keresztül történő játék vásárlásával a Heroic fejlesztését támogatod."
+    },
+    "steamgriddb": {
+        "error": {
+            "no-games": "Nem található játék.",
+            "no-grids": "Nem található borító ehhez a játékhoz.",
+            "search": "Nem sikerült játékokat keresni, ellenőrizd a SteamGridDB API-kulcsodat, majd próbáld újra",
+            "grids": "Nem sikerült lekérni a borítókat"
+        },
+        "picker": {
+            "search": "Játék keresése",
+            "title": "SteamGridDB-borítók",
+            "select-game": "Válassz egy játékot:"
+        }
+    },
+    "console": {
+        "update": {
+            "hintPrefix": "Nyomd meg a(z)",
+            "body": "Ehhez a játékhoz frissítés érhető el. Lépj ki a Konzol módból, és indítás előtt frissítsd a játékot.",
+            "title": "Frissítés szükséges",
+            "hintSuffix": "gombot a visszalépéshez"
+        },
+        "sort": {
+            "label": "Rendezés",
+            "last_played": "Utoljára játszva",
+            "alpha_asc": "A → Z",
+            "alpha_desc": "Z → A"
+        },
+        "cancel": {
+            "hintSuffix": "gombot 3 másodpercig a megszakításhoz",
+            "hintPrefix": "Tartsd lenyomva a(z)"
+        },
+        "quit": "Konzol bezárása",
+        "hints": {
+            "launch": "Indítás",
+            "sort": "Rendezés",
+            "navigate": "Navigálás",
+            "quit": "Kilépés",
+            "change_store": "Áruház váltása",
+            "hold_quit": "Tartsd nyomva a kilépéshez",
+            "toggle_installed": "Telepítettek be/ki"
+        },
+        "launching": "Indítás",
+        "card": {
+            "needsUpdate": "Frissítés szükséges"
+        },
+        "filter": {
+            "sideload": "Egyéb",
+            "all": "Összes"
+        },
+        "empty": "Nincsenek megjeleníthető telepített játékok. Telepíts valamit előbb.",
+        "games": "Telepített játékok",
+        "quitApp": "Alkalmazás bezárása",
+        "loading": "Könyvtár betöltése…",
+        "cancelInstall": {
+            "title": "Megszakítod a telepítést?",
+            "message": "A játék telepítése folyamatban van. Megszakítod a telepítést?"
+        },
+        "cancelUpdate": {
+            "title": "Megszakítod a frissítést?",
+            "message": "A játék letöltése folyamatban van. Megszakítod a frissítést?"
+        },
+        "install": {
+            "platform": "Platform",
+            "title": "Játék telepítése",
+            "wineLoading": "Betöltés…",
+            "path": "Telepítési hely",
+            "wine": "Wine",
+            "wineMissing": "Nincs kiválasztva"
+        },
+        "removeFromQueue": {
+            "message": "Ez a játék letöltési sorban van. Eltávolítod a sorból?"
+        },
+        "confirm": {
+            "enter": "Belépés konzol módba",
+            "message": "A konzol mód egy teljes képernyős, kontrollerbarát felület. Az oldalsáv és az ablakvezérlők el lesznek rejtve.",
+            "title": "Belépsz a konzol módba?"
+        },
+        "launchErrorNotLoggedIn": "Nem sikerült elindítani a játékot. Először be kell jelentkezned a Steambe.",
+        "launchError": "Nem sikerült elindítani a játékot. A részletekért nézd meg a naplófájlokat.",
+        "launchErrorPrefix": "Nem sikerült elindítani a játékot:",
+        "quitting": "Kilépés a konzolból",
+        "close": {
+            "hintSuffix": "gombot 3 másodpercig a játék bezárásához"
+        },
+        "quitHold": {
+            "hintSuffix": "gombot 3 másodpercig a kilépéshez"
+        }
+    },
+    "next": "Következő",
+    "common": {
+        "add": "Hozzáadás",
+        "cancel": "Mégse",
+        "warning": "Figyelmeztetés",
+        "clear_all": "Összes törlése",
+        "confirm": "Megerősítés",
+        "duplicate": "Duplikálás",
+        "edit": "Szerkesztés",
+        "remove": "Eltávolítás",
+        "save": "Mentés"
+    },
+    "General": "Általános",
+    "Accounts": "Fiókok",
+    "affiliate": {
+        "gogPrompt": {
+            "description": "A Heroic GOG-partnerhivatkozásokat használhat, amikor felkeresed a GOG áruházát. Ha a Heroicból továbblépve vásárolsz valamit, a GOG kis összegű jutalékot fizet nekünk, neked pedig ez semmilyen többletköltséggel nem jár. Nem látjuk és nem követjük nyomon, hogy milyen játékokat vásárolsz, vagy bármi mást a vásárlásaiddal kapcsolatban: a GOG csak azt tudja, hogy valaki a Heroicból érkezett. Ez a lehetőség alapértelmezés szerint ki van kapcsolva, és bármikor módosíthatod a Heroic speciális beállításaiban.",
+            "title": "Támogasd a Heroic fejlesztését GOG-vásárlásaiddal",
+            "toggle": "GOG-partnerhivatkozások használata"
+        }
+    },
+    "Community": "Közösség",
+    "itchio-store": "itch.io-áruház",
+    "Update available!": "Frissítés érhető el!",
+    "support": {
+        "actions": {
+            "open": "Megnyitás",
+            "sendEmail": "E-mail küldése",
+            "shop": "Áruház",
+            "copyEmail": "E-mail-cím másolása"
+        },
+        "title": "Támogass minket",
+        "donations": {
+            "github": {
+                "description": "Támogasd a Heroicot a GitHub Sponsorson keresztül, és mutasd meg ezt nyilvánosan."
+            },
+            "kofi": {
+                "description": "Egyszeri támogatás, amely közvetlenül a fejlesztést segíti."
+            },
+            "description": "Válaszd ki, hogyan szeretnéd támogatni a Heroic fejlesztését.",
+            "paypal": {
+                "description": "Egyszeri vagy rendszeres adomány az általad választott pénznemben."
+            },
+            "patreon": {
+                "description": "Rendszeres tagság kulisszatitkokkal és exkluzív hírekkel."
+            },
+            "title": "Adományok"
+        },
+        "affiliates": {
+            "title": "Partnerek",
+            "gmg": {
+                "description": "Hivatalos játékkulcsok remek áron."
+            },
+            "humble": {
+                "description": "Játékok, könyvek és csomagok jótékony célra."
+            },
+            "description": "Vásárolj a hivatkozásainkon keresztül, és a Heroic egy kis jutalékot kap, számodra többletköltség nélkül.",
+            "gog": {
+                "description": "DRM-mentes játékok és klasszikusok."
+            }
+        },
+        "email": {
+            "label": "E-mail"
+        },
+        "tags": {
+            "gameKeys": "Játékkulcsok",
+            "tip": "Egyszeri támogatás",
+            "bundles": "Csomagok",
+            "sponsor": "Szponzoráció",
+            "membership": "Tagság",
+            "drmFree": "DRM-mentes",
+            "donation": "Adomány"
+        },
+        "description": "A Heroic ingyenes és nyílt forráskódú, és ez mindig így is marad. A támogatásoddal a fejlesztők több időt fordíthatnak a program tökéletesítésére, játékokat vásárolhatnak az új funkciók teszteléséhez, kijavíthatják a hibákat, és megvalósíthatják a közösség által kért fejlesztéseket.",
+        "partnerships": {
+            "title": "Partneri kapcsolatok és sajtó",
+            "description": "Szponzorációval, márka-együttműködéssel vagy sajtómegkeresésekkel kapcsolatban lépj velünk kapcsolatba."
+        },
+        "headline": "Segíts még jobbá tenni a Heroicot"
+    },
+    "cloudSync": {
+        "back": "Vissza",
+        "button": {
+            "download": "Letöltés",
+            "sync": "Szinkronizálás",
+            "upload": "Feltöltés",
+            "view": "Megtekintés",
+            "keep": "Megtartás"
+        },
+        "column": {
+            "file": "Fájl",
+            "size": "Méret",
+            "modified": "Módosítva"
+        },
+        "never": "Soha",
+        "count": {
+            "failed_other": "{{count}} sikertelen",
+            "failed_one": "{{count}} sikertelen",
+            "skipped_one": "{{count}} kihagyva",
+            "conflicts_other": "{{count}} ütközés",
+            "conflicts_one": "{{count}} ütközés",
+            "skipped_other": "{{count}} kihagyva"
+        },
+        "hint": {
+            "checking": "Steam Felhő ellenőrzése…",
+            "cloudCopy": "Felhőbeli másolat: {{when}}",
+            "firstUpload": "Létrehozza az első felhőbeli másolatot",
+            "replaceCloud": "A(z) {{when}} dátumú felhőbeli másolat lecserélése",
+            "lastSync": "Utolsó szinkronizálás: {{when}}",
+            "neverSynced": "Még nem történt szinkronizálás a Heroicból",
+            "discardCloud": "A(z) {{when}} dátumú felhőbeli másolat elvetése",
+            "fileCount_one": "{{count}} fájl · {{size}}",
+            "cloudEmpty": "Még nincsenek fájlok a Steam Felhőben",
+            "fileCount_other": "{{count}} fájl · {{size}}"
+        },
+        "state": {
+            "ok": "A Steam Felhőben lévő mentések naprakészek",
+            "failed": "A Steam Felhő szinkronizálása sikertelen",
+            "syncing": "Steam Felhő-mentések szinkronizálása…",
+            "unknown": "A Steam Felhő-mentések még nincsenek szinkronizálva",
+            "conflicts": "A Steam Felhőben és ezen a számítógépen lévő mentések ütköznek",
+            "incomplete": "A Steam Felhő szinkronizálása nem fejeződött be"
+        },
+        "syncing": "Szinkronizálás… kis türelmet.",
+        "genericIssue": "Hiba történt a legutóbbi szinkronizálás során.",
+        "noFiles": "Ehhez a játékhoz nincsenek fájlok a Steam Felhőben.",
+        "section": {
+            "files": "Felhőbeli fájlok",
+            "actions": "Szinkronizálási műveletek"
+        },
+        "pull": "Mentések letöltése a felhőből",
+        "keepLocal": "Feloldás: ezen a számítógépen lévő mentések megtartása",
+        "sync": "Szinkronizálás most (mindkét irányban)",
+        "keepCloud": "Feloldás: Steam Felhő-mentések megtartása",
+        "viewFiles": "Felhőmentési fájlok megtekintése",
+        "push": "Helyi mentések feltöltése a felhőbe",
+        "lastSync": "Utolsó szinkronizálás: {{when}}"
+    },
+    "changelog": {
+        "view_full": "Teljes változásnapló megtekintése a GitHubon"
+    },
+    "import-export": {
+        "action": {
+            "download": "Hiányzók letöltése",
+            "browse": "Tallózás",
+            "ignore": "Megtartás",
+            "defaultPrefix": "Alapértelmezett környezet használata",
+            "skip": "Játék kihagyása"
+        },
+        "back": "Vissza",
+        "close": "Bezárás",
+        "installed-games": "Telepített játékok",
+        "next": "Következő",
+        "per-game": "Játék beállításai",
+        "platform": "Platform",
+        "rollback": {
+            "saved": "Mentés",
+            "run": "Utolsó importálás visszavonása",
+            "confirm-title": "Visszavonod az utolsó importálást?",
+            "done": "A visszaállítás megtörtént. A módosítások alkalmazásához indítsd újra a Heroicot.",
+            "hint": "Az utolsó importálás során készült egy visszaállítási pillanatkép. Ezzel a gombbal visszatérhetsz az abban rögzített állapothoz.",
+            "confirm-message": "Ezzel visszavonod az utolsó importálás során végrehajtott beállítás-, bejelentkezési és könyvtár-módosításokat. Ez a művelet nem vonható vissza.",
+            "failed": "A visszaállítás nem sikerült",
+            "running": "Visszavonás…"
+        },
+        "stage": {
+            "credentials": "Áruházi bejelentkezések",
+            "globalSettings": "Globális beállítások",
+            "perGameSettings": "Játék beállításai",
+            "categories": "Egyéni kategóriák",
+            "playtime": "Játékidő és játékelőzmények",
+            "libraryCache": "Telepített játékok és könyvtár",
+            "sideloadLibrary": "Külsőleg hozzáadott játékok",
+            "wineMetadata": "Wine- / Proton-verziók"
+        },
+        "step3": {
+            "title": "Globális beállítások",
+            "overwrite": "Jelenlegi globális beállítások felülírása",
+            "playtime_one": "Játékidő és játékelőzmények importálása ({{count}} játék)",
+            "none": "Ez a biztonsági mentés nem tartalmaz globális beállításokat.",
+            "playtimeHint": "Frissíti a helyi játékelőzményeket a biztonsági mentésben található adatokkal. A többi játék változatlan marad.",
+            "categories_other": "Egyéni kategóriák importálása ({{count}})",
+            "playtime_other": "Játékidő és játékelőzmények importálása ({{count}} játék)",
+            "overwriteBody": "Alapértelmezés szerint ki van kapcsolva. Kapcsold be, ha a biztonsági mentésben található beállításokkal szeretnéd lecserélni a jelenlegi Heroic-beállításaidat.",
+            "categoriesHint": "Lecseréli a jelenlegi egyéni kategóriáidat a biztonsági mentésben található kategóriákra.",
+            "toggle": "Globális beállítások importálása",
+            "categories_one": "Egyéni kategóriák importálása ({{count}})"
+        },
+        "step4": {
+            "none": "Nincs a jelenlegi szűrőknek megfelelő játék.",
+            "selectAll": "Összes kijelölése",
+            "filter": "Játékok szűrése",
+            "title": "Importálandó játékspecifikus beállítások",
+            "selectAllGames": "Összes játék kijelölése",
+            "selected": "{{selected}} közül {{total}} kijelölve",
+            "deselectAll": "Összes kijelölés megszüntetése"
+        },
+        "step5": {
+            "title": "Áruházi bejelentkezések",
+            "include": "Belefoglalás",
+            "found": "Megtalálható a biztonsági mentésben",
+            "missing": "Nem található a biztonsági mentésben",
+            "hint": "A bejelentkezési adatok változtatás nélkül kerülnek importálásra. Ha egy token lejárt, az áruház következő megnyitásakor újra be kell jelentkezned."
+        },
+        "step6": {
+            "prefixPath": "Wine-környezet",
+            "wine-downloadable": "Letölthető",
+            "wine-unavailable": "Nem érhető el",
+            "prefixPathsHint": "Minden környezet esetében külön válaszd ki, mit szeretnél tenni – általában az alapértelmezett környezet használata a legegyszerűbb megoldás.",
+            "installedOKHint": "Ezek a játékok telepítve voltak a forrásrendszeren, és a mappáik ezen a számítógépen is megvannak – változtatás nélkül újra bekerülnek a nyilvántartásba.",
+            "prefixPathsSummary_other": "Hiányzó Wine-környezetű játékok ({{count}})",
+            "prefixPathsSummary_one": "Hiányzó Wine-környezetű játékok ({{count}})",
+            "installPathsHint": "Ezeknek a játékoknak a telepítési mappái nem találhatók ezen a rendszeren. Töltsd le újra azokat, amelyekre szükséged van. A ki nem jelölt játékok az eredeti, érvénytelen útvonalukkal maradnak a listában.",
+            "installPathsSummary_other": "Hiányzó telepítési útvonalú játékok ({{count}})",
+            "wineSummary_one": "Hiányzó Wine- / Proton-verziók ({{count}})",
+            "downloadMissing": "A kiválasztott hiányzó játékok újbóli letöltése az importálás után",
+            "wineSummary_other": "Hiányzó Wine- / Proton-verziók ({{count}})",
+            "allGood": "Az összes telepítési útvonal és Wine-verzió elérhető ezen a rendszeren.",
+            "installedOKSummary_other": "Megtalált és használatra kész játékok ({{count}})",
+            "wineHint": "Ezek a verziók telepítve voltak a forrásrendszeren, de ezen a rendszeren hiányoznak. A letölthető verziók automatikusan bekerülnek a letöltési sorba.",
+            "installPathsSummary_one": "Hiányzó telepítési útvonalú játékok ({{count}})",
+            "installedOKSummary_one": "Megtalált és használatra kész játékok ({{count}})",
+            "title": "Könyvtár és rendszer"
+        },
+        "steps": {
+            "credentials": "Áruházi bejelentkezések",
+            "done": "Kész",
+            "global-settings": "Globális beállítások",
+            "per-game": "Játék beállításai",
+            "library-system": "Könyvtár és rendszer",
+            "summary": "Összefoglaló",
+            "pick-file": "Biztonsági mentés kiválasztása"
+        },
+        "summaryValue": "Érték",
+        "version": "Heroic verziója",
+        "wine-versions": "Wine-verziók",
+        "step7": {
+            "applying": "Biztonsági mentés alkalmazása…",
+            "wine-busy-hint": "Várd meg, amíg a Wine / Proton telepítése befejeződik",
+            "queued_one": "{{count}} játék bekerült a letöltési sorba.",
+            "rollback-hint": "A visszaállítási pillanatkép mentése megtörtént. Ezt az importálást később visszavonhatod a Beállítások > Importálás/Exportálás menüpontban.",
+            "restart-body": "Egyes beállítások a memóriában tárolódnak, ezért csak újraindítás után lépnek érvénybe.",
+            "restart-title": "Indítsd újra a Heroicot a módosítások alkalmazásához",
+            "wine-progress-title": "Wine- / Proton-verzió telepítése ({{current}}/{{total}})",
+            "queued_other": "{{count}} játék bekerült a letöltési sorba.",
+            "success": "A biztonsági mentés alkalmazása sikerült",
+            "failure": "Néhány lépést nem sikerült befejezni",
+            "restart-btn": "Újraindítás most",
+            "wine-progress-body": "Kérjük, várj – az Újraindítás és a Bezárás gomb a kiválasztott verziók telepítésének befejezéséig nem használható."
+        },
+        "invalid-backup": "Ez a fájl nem érvényes Heroic-biztonsági mentés.",
+        "step1": {
+            "hint": "Válassz egy korábban a Heroicból exportált Heroic-biztonságimentés-archívumot (.zip). Az alapértelmezett mappában található biztonsági mentések alább láthatók.",
+            "found": "Talált biztonsági mentések ebben a mappában:{{folder}}",
+            "none": "Nem találhatók Heroic-biztonsági mentések ebben a mappában. Ettől függetlenül tallózhatsz közöttük.",
+            "title": "Válaszd ki az importálandó biztonsági mentést",
+            "placeholder": "Nincs kiválasztva biztonsági mentés"
+        },
+        "export": {
+            "summary_other": "{{count}} közül {{total}} hozzáadva",
+            "run": "Exportálás",
+            "summary_one": "{{count}} közül {{total}} hozzáadva",
+            "output": "Kimeneti mappa",
+            "title": "Heroic exportálása",
+            "filename": "Fájlnév",
+            "output-placeholder": "Válassz egy mappát…",
+            "running": "Exportálás…",
+            "hint": "Csomagold egyetlen ZIP-fájlba a Heroic beállításait, bejelentkezési adatait és könyvtárát, hogy később visszaállíthasd vagy áthelyezhesd egy másik számítógépre.",
+            "done": "Mentés helye",
+            "failed": "Az exportálás nem sikerült",
+            "pickDir": "Válaszd ki, hová szeretnéd menteni a biztonsági mentést"
+        },
+        "categories": "Egyéni kategóriák",
+        "import": {
+            "hint": "Indítsd el a lépésenkénti varázslót egy korábban exportált Heroic-biztonsági mentés előnézetének megtekintéséhez és visszaállításához.",
+            "row": "Visszaállítás biztonsági mentésből",
+            "open": "Importálási varázsló megnyitása",
+            "title": "Heroic-biztonsági mentés importálása"
+        },
+        "platform-limitations": {
+            "paths": "Más operációs rendszerből származó telepítési útvonalak általában érvénytelenek, ezért előfordulhat, hogy az importált játékokat újra kell telepíteni, vagy a következő lépésekben javítani kell az útvonalukat.",
+            "works": "Az áruházi bejelentkezések, a könyvtár, a külsőleg hozzáadott játékok és az egyéni kategóriák minden platformon működnek.",
+            "settings": "A Globális beállítások nem létező eszközökre és mappákra hivatkozhatnak. A jelenlegi beállítások felülírása előtt ellenőrizd őket.",
+            "title": "A platformok közötti importálásnak vannak korlátai",
+            "wine": "A Wine-/Proton-verziók, környezetek és kapcsolódó beállítások csak Linuxon és macOS-en használhatók – Windows alatt kimaradnak."
+        },
+        "applying": "Alkalmazás…",
+        "summaryProperty": "Tulajdonság",
+        "apply": "Biztonsági mentés alkalmazása",
+        "validating": "Ellenőrzés…",
+        "wizard-title": "Heroic-biztonsági mentés importálása",
+        "created": "Létrehozva",
+        "step2": {
+            "title": "Biztonsági mentés összefoglalója"
+        },
+        "sideloaded": "Külsőleg hozzáadott",
+        "pick-backup": "Válassz egy Heroic-biztonságimentés-archívumot",
+        "unsupported-format": "Ez a biztonsági mentés a Heroic jelenlegi verziója által nem támogatott, újabb formátumot használ.",
+        "different-platform": "eltér a jelenlegitől ({{current}})"
+    },
+    "carousel": {
+        "pause": "Diavetítés szüneteltetése",
+        "play": "Diavetítés lejátszása",
+        "position": "{{index}}. / {{total}}",
+        "roleDescription": "diavetítés",
+        "show": "{{index}}. kép megjelenítése",
+        "slide": "dia",
+        "next": "Következő oldal",
+        "previous": "Előző oldal"
+    },
+    "uncategorized": "Kategorizálatlan",
+    "zoom": {
+        "collections": {
+            "extrasGroup": "További információk",
+            "extrasSummary_one": "{{count}} fájl · {{size}}",
+            "extrasSummary_other": "{{count}} fájl · {{size}}",
+            "gameGroup": "Játékfájlok",
+            "close": "Bezárás",
+            "noBuild": "Ehhez a platformhoz nem érhetők el játékfájlok.",
+            "noBuildHint": "Válassz másik platformot a fájlok megtekintéséhez.",
+            "title": "Telepítendő fájlok kiválasztása",
+            "loading": "Fájlok betöltése…",
+            "selectedTotal": "Kijelölve: {{size}}",
+            "selectOne": "A folytatáshoz jelölj ki legalább egy játékfájlt.",
+            "changePlatform": "Platform módosítása",
+            "loadError": "Nem sikerült betölteni a fájlokat.",
+            "noFiles": "Ehhez a termékhez nincsenek telepíthető fájlok.",
+            "retry": "Újrapróbálkozás",
+            "description": "Ez a termék több fájlt is tartalmaz. Válaszd ki, mit szeretnél telepíteni."
         }
     }
 }

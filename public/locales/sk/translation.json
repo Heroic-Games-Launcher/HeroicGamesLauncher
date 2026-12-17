@@ -8,8 +8,16 @@
         "zoom": "Zoom",
         "disable_dialog_backdrop_close": "Zakázať zatváranie dialógových okien kliknutím mimo",
         "titles_always_visible": "Vždy zobrazovať tituly hier v knižnici",
-        "content_font_family_default": "Obsah Fontána (Default: {{fontFamily}})",
-        "actions_font_family_default": "Akcie Font Family (Default: {{fontFamily}})"
+        "content_font_family_default": "Obsah Font Family (Default: {{fontFamily}})",
+        "actions_font_family_default": "Akcie Font Family (Default: {{fontFamily}})",
+        "disable_smooth_scrolling": "Vypnúť smooth scrolling (vyžaduje reštart)",
+        "disable_animations": "",
+        "section": {
+            "library": "Knižnica",
+            "motion": "",
+            "appearance": ""
+        },
+        "subtitle": ""
     },
     "add_game": "Pridať Hru",
     "All": "Všetky",
@@ -20,7 +28,16 @@
         "source": "Source",
         "status": "Status",
         "title": "Táto hra obsahuje anticheat",
-        "multiplayer_may_not_work": "Online funkcie hry nemusia fungovať kvôli odmietnutej alebo nefunkčnej podpore anticheatov."
+        "multiplayer_may_not_work": "Online funkcie hry nemusia fungovať kvôli odmietnutej alebo nefunkčnej podpore anticheatov.",
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -62,7 +79,7 @@
             },
             "generic": {
                 "message": "všeobecná chybová správa",
-                "title": "Select EXE to Run"
+                "title": "Vybrať EXE na Spustenie"
             },
             "launchAborted": "Launch aborted",
             "title": "Error",
@@ -90,7 +107,33 @@
             },
             "legendary": {
                 "generic": "Došlo k chybe! Skúste sa odhlásiť a prihlásiť na svojom účte Epic. {{newline}} {{error}}"
-            }
+            },
+            "executableNotFound": "",
+            "dxmt": {
+                "message": "",
+                "title": ""
+            },
+            "executableNotFoundMessage": "",
+            "remove": {
+                "steam": {
+                    "body": "Adding {{game}} to Steam failed with:{{newLine}} {{error}}",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "running": "",
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
+            },
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -99,11 +142,12 @@
                 "message": "There is a new Version available!",
                 "message-finished": "Do you want to restart Heroic now?",
                 "title": "Heroic Games Launcher",
-                "title-finished": "Update Finished"
+                "title-finished": "Update Finished",
+                "detailNoAutoupdate": ""
             }
         },
         "no": "NIE",
-        "ok": "Ok",
+        "ok": "OK",
         "protocol": {
             "install": {
                 "not_installed": "Is Not Installed, do you wish to Install it?"
@@ -123,7 +167,7 @@
             "title": "Vybrať EXE na Spustenie"
         },
         "select": {
-            "button": "Select",
+            "button": "Vybrať",
             "exe": "Vyberte EXE",
             "script": "Vybrať skript ..."
         },
@@ -165,28 +209,61 @@
                     "message": "Akýkoľvek neuložený postup sa môže stratiť"
                 }
             },
-            "snap": {
-                "checkbox": "Už nikdy nezobrazovať túto správu",
-                "title": "Heroic beží ako Snap",
-                "message": "Niektoré funkcie nie sú momentálne dostupné vo verzii aplikácie Snap a snažíme sa to napraviť.{{newLine}}Aktuálne obmedzenia sú: {{newLine}}Heroic nebude môcť nájsť Proton zo Steamu alebo Wine z Lutris .{{newLine}}{{newLine}}Gamescope, GameMode a MangoHud tiež nebudú fungovať, pretože Heroic k nim nemá prístup.{{newLine}}{{newLine}}Ak chcete získať prístup k tejto funkcii, nainštalujte si Heroic ako Flatpak , DEB alebo z AppImage."
+            "rosetta": {
+                "title": "",
+                "message": ""
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
-        "wineprefix": "Vyberte Wine Prefix Folder",
+        "wineprefix": "Vyberte Priečinok WinePrefix",
         "yes": "ÁNO",
         "dontShowAgain": "Už nezobrazovať",
         "choose-nile-binary": "Vyberte binárny Níl",
         "update": "Aktualizovať",
         "changelog": "Zoznam Zmien",
-        "postpone": "Odložiť"
+        "postpone": "Odložiť",
+        "cancel": "Cancel",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "",
+        "saveConflict": {
+            "cancel": "Cancel",
+            "title": "",
+            "keepCloud": "",
+            "keepLocal": "",
+            "message": "",
+            "detail": ""
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Cancel",
         "go_to_library": "Go to Library",
-        "login": "Login",
+        "login": "Prihlásiť sa",
         "sync": "Synchronizovať",
         "syncing": "Prebieha synchronizácia",
         "unsync": "Zrušiť synchronizáciu",
-        "continue": "ďalej"
+        "continue": "ďalej",
+        "close": "Zavrieť",
+        "backToLibrary": ""
     },
     "controller": {
         "hints": {
@@ -205,7 +282,15 @@
             "scroll": "Scroll",
             "select": "Select",
             "space": "Space",
-            "update_game": "Update game"
+            "update_game": "Update game",
+            "exit": "Exit",
+            "move_focus": "",
+            "previous_page": "",
+            "search": "",
+            "url_bar": "",
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Documentation",
@@ -216,30 +301,118 @@
         },
         "label": {
             "disk": "Disk",
-            "speed": "Download"
+            "speed": "Download",
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Downloads",
         "queue": {
             "end-time": "Finished at",
             "queue-time": "Added at",
             "start-time": "Started at",
-            "type": "Type"
+            "type": "Type",
+            "status": "Status"
         },
         "title": "Downloads",
-        "ETA": "Predpokladaný čas"
+        "ETA": "Predpokladaný čas",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "epic": {
         "offline-notification-body": "Heroic will maybe not work probably!",
         "offline-notification-title": "offline"
     },
     "Epic Games": "Epic Games",
-    "error": "Error",
+    "error": {
+        "recovery": "",
+        "version-caption": "Heroic Version",
+        "context": {
+            "error": "Error",
+            "store": "Store",
+            "game": "",
+            "runner": ""
+        },
+        "unknown-error": "Neznáma chyba",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
+    },
     "favourites": "Favourites",
     "game": {
         "status": "Status",
         "store": "Store",
         "title": "Game Title",
-        "modify": "Zmeniť Inštaláciu"
+        "modify": "Zmeniť Inštaláciu",
+        "settings": "Game settings",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -247,7 +420,10 @@
         },
         "library": {
             "refresh": "Obnoviť Knižnicu"
-        }
+        },
+        "abort": "About",
+        "install": "Inštalácia",
+        "uninstall": "Odinštalovať"
     },
     "globalSettings": "Global Settings",
     "GOG": "GOG",
@@ -270,7 +446,20 @@
         "show_installed_only": "Zobraziť iba nainštalované",
         "show_support_offline_only": "Zobraziť iba podporované offline",
         "categories": "Kategórie",
-        "show_third_party_managed_only": "Zobraziť iba spravované tretími stranami"
+        "show_third_party_managed_only": "Zobraziť iba spravované tretími stranami",
+        "show_updates_only": "",
+        "platforms": "Platform",
+        "stores": "Stores",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": "",
+        "categories_selected_other": "",
+        "filters_applied_other": "",
+        "categories_selected_one": "",
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "AMD's FSR helps boost framerate by upscaling lower resolutions in Fullscreen Mode. Image quality increases from 5 to 1 at the cost of a slight performance hit. Enabling may improve performance.",
@@ -341,14 +530,39 @@
             "fpsLimiter": "Počet FPS gamescope by mal limitovať na. napr. 60",
             "gameWidth": "Rozlíšenie šírky používané hrou. Gamescope predpokladá pomer strán 16:9.",
             "upscaleMethod": "Spôsob upscalingu, Ktorý by mal používať Gamescope.",
-            "upscaleWidth": "Rozlíšenie šírky používané gamescope. Predpokladá sa pomer strán 16:9."
+            "upscaleWidth": "Rozlíšenie šírky používané gamescope. Predpokladá sa pomer strán 16:9.",
+            "forceGrabCursor": "",
+            "hdr": "",
+            "windowType": "",
+            "adaptiveSync": ""
         },
         "dxvknvapi": "DXVK-NVAPI je implementácia NVAPI postavená na DXVK a linuxovom natívnom NVAPI, umožňuje použitie DLSS na GPU Nvidia.",
         "button": {
             "close": "Zatvoriť Pomocník",
             "open": "Otvoriť Pomocník"
         },
-        "dxfpslimit": "Sets a frame rate cap for DXVK games"
+        "dxfpslimit": "Sets a frame rate cap for DXVK games",
+        "download_proton_steam": "",
+        "wine-hdr": "",
+        "WoW64": "",
+        "wine-wayland": "",
+        "advertiseAvxForRosetta": "",
+        "analytics": "",
+        "nvidiaprime": {
+            "details": "Use dedicated graphics card to render game on multi-GPU systems. Only needed on gaming laptops or desktops that use a headless GPU for rendering (NVIDIA Optimus, AMD CrossFire)",
+            "link": ""
+        },
+        "hide-window-on-protocol-launch": "",
+        "dlssUpgrade": "",
+        "disableProtonFixes": "",
+        "fsr4Upgrade": "",
+        "nvapiMode": "",
+        "backupSaves": "",
+        "useOptiScaler": "",
+        "umuGameId": "",
+        "disableNTSync": "",
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -362,11 +576,11 @@
             "searching": "Trying to detect the correct save folder (click to cancel)"
         },
         "settings": "Nastavenia sa uložia automaticky",
-        "version": "Wine verzia"
+        "version": "Verzia Winu"
     },
     "infobox": {
         "help": "Pomoc",
-        "requirements": "Požiadavky na systém",
+        "requirements": "Systémové Požiadavky",
         "warning": "Warning",
         "wine-path": "Wine Path",
         "wine-prefix": {
@@ -376,10 +590,19 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate Windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a Windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         },
         "wine-path-invalid": "Vínna cesta je neplatná, vyberte si inú.",
-        "wine-path-none-found": "Nebola nájdená žiadna verzia Wine, stiahnite si ju z Wine Managera"
+        "wine-path-none-found": "Nebola nájdená žiadna verzia Wine, stiahnite si ju z Wine Managera",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "Select Install Path"
+        "path": "Select Install Path",
+        "anticheat": {
+            "details": "Podrobnosti",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        }
     },
     "label": {
         "loading": "Loading",
@@ -393,7 +616,13 @@
         "toggleLayout": {
             "grid": "Toggle to a grid layout",
             "list": "Toggle to a list layout"
-        }
+        },
+        "hideAlphabetFilter": "",
+        "showAlphabetFilter": "",
+        "gamesCount_one": "",
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Knižnica",
     "loading": {
@@ -406,7 +635,42 @@
         "gog": "GOG Login",
         "message": "Login with your platform. You can login to more than one platform at the same time.",
         "amazon": "Prihlásenie na Amazon",
-        "old-mac": "Vaša verzia systému macOS je {{version}}. Na prihlásenie je potrebný macOS 12 alebo novší."
+        "old-mac": "Vaša verzia systému macOS je {{version}}. Na prihlásenie je potrebný macOS 12 alebo novší.",
+        "zoom": "",
+        "itchio": "",
+        "button": "Prihlásiť sa",
+        "logout_confirm": {
+            "message": "Naozaj sa chcete odhlásiť?",
+            "title": "Logout"
+        },
+        "title_epic": "Epic Games",
+        "title_gog": "GOG",
+        "title_steam": "",
+        "gog_affiliate": {
+            "confirm": {
+                "title": "",
+                "message": ""
+            },
+            "activate": "Activate"
+        },
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "title_amazon": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "logged_in": "Prihlásiť sa",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Synchronizácia dokončená",
@@ -422,26 +686,29 @@
                 "steam": {
                     "corrupt": "{{game}} could not be added to all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.",
                     "success": "{{game}} was successfully added to Steam. A restart of Steam is required for changes to take effect.",
-                    "title": "Added to Steam"
+                    "title": "Added to Steam",
+                    "success-no-restart": "",
+                    "already": ""
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "{{game}} could not be removed from all found Steam users. See logs for more info. A restart of Steam is required for changes to take effect.",
                     "success": "{{game}} was successfully removed from Steam. A restart of Steam is required for changes to take effect.",
-                    "title": "Removed from Steam"
+                    "title": "Removed from Steam",
+                    "success-no-restart": ""
                 }
             },
             "reparing": "Dokončená oprava"
         },
         "install": {
-            "canceled": "Inštalácia bola zrušená",
+            "canceled": "Inštalácia zlyhala",
             "error": "Inštalácia zlyhala",
             "finished": "Inštalácia je dokončená",
             "imported": "Game Imported",
             "startInstall": "Installation Started",
             "failed": "Inštalácia zlyhala",
-            "paused": "Inštalácia pozastavená"
+            "paused": "Inštalácia zlyhala"
         },
         "moved": "Dokončené sťahovanie",
         "moving": "Moving Game",
@@ -456,6 +723,9 @@
             "started": "Update Started",
             "failed": "Aktualizacia neuspešná",
             "paused": "Aktualizácia pozastavená"
+        },
+        "import": {
+            "failed": ""
         }
     },
     "offline-message": {
@@ -463,7 +733,8 @@
         "ignore": "Ignore",
         "offline": "Offline",
         "offline-retry-in": "Offline. Retrying in {{seconds}} seconds.",
-        "retrying": "Retrying"
+        "retrying": "Retrying",
+        "hint-label": ""
     },
     "Open": "OTVORENÉ",
     "options": {
@@ -472,16 +743,22 @@
             "placeHolderKey": "NAME",
             "placeHolderValue": "E.g.: Path/To/ExtraFiles",
             "title": "Environment Variables",
-            "value": "Value"
+            "value": "Value",
+            "placeHolderV": ""
         },
         "env_variables": {
             "error": {
                 "empty_key": "Variable names can't be empty",
                 "equal_sign_in_key": "Variable names can't contain the \"=\" sign",
-                "space_in_key": "Variable names can't contain spaces"
+                "space_in_key": "Variable names can't contain spaces",
+                "duplicate_key": ""
             },
             "example": "Do NOT include the \"=\" sign, e.g: for a setting like \"MY_FLAG=123\", set MY_FLAG in NAME and 123 in VALUE.",
-            "info": "Set environment variables to append to the command."
+            "info": "Set environment variables to append to the command.",
+            "clear_all_confirm": "",
+            "add_new": "",
+            "bulk_edit": "",
+            "bulk_edit_error": ""
         },
         "gameargs": {
             "placeholder": "Sem vložte argumenty spúšťača",
@@ -513,14 +790,18 @@
             "borderless": "Bez Okrajov",
             "interger": "Integer Upscale",
             "nis": "NVIDIA Image Scale (NIS)",
-            "windowed": "Režim v okne"
+            "windowed": "Režim v okne",
+            "monitorResolution": "",
+            "upscaleMethod": "",
+            "windowType": ""
         }
     },
     "other": {
         "gogdl-version": "GOGDL Version: ",
         "legendary-version": "Legendary Version: ",
         "weblate": "Help Improve this translation.",
-        "nile-version": "Nílska verzia: "
+        "nile-version": "Nílska verzia: ",
+        "aurelia-version": ""
     },
     "Other": "Other",
     "placeholder": {
@@ -530,7 +811,9 @@
         "dxvkfpsvalue": "Positive integer value (e.g. 30, 60, ...)",
         "egs-prefix": "Predpona, kde je nainštalovaný EGS",
         "prefered_language": "2-char code (i.e.: \"en\" or \"fr\")",
-        "alt-nile-bin": "Pomocou vstavaného binárneho systému Níl..."
+        "alt-nile-bin": "Pomocou vstavaného binárneho systému Níl...",
+        "alt-aurelia-bin": "Using built-in Legendary binary...",
+        "umuGameId": ""
     },
     "platforms": {
         "linux": "Linux",
@@ -550,7 +833,8 @@
             "queued": "Queued",
             "remove": "Remove from Downloads",
             "pause": "Pozastaviť sťahovanie",
-            "resume": "Obnoviť sťahovanie"
+            "resume": "Obnoviť sťahovanie",
+            "paused": ""
         }
     },
     "Recent": "Played Recently",
@@ -597,7 +881,8 @@
             "removeConfirm": "Are you sure you want to uninstall the EOS Overlay?",
             "removeConfirmTitle": "Confirm overlay removal",
             "updateNow": "Update",
-            "updating": "Updating..."
+            "updating": "Updating...",
+            "description": ""
         },
         "esync": "Enable Esync",
         "exit-to-tray": "Výstup do systémovej lišty",
@@ -636,7 +921,8 @@
                 },
                 "error": {
                     "content": "Nahrať súbor denníka. Skontrolujte všeobecné logo Heroic pre podrobnosti",
-                    "title": "Nahrať zlyhal"
+                    "title": "Nahrať zlyhal",
+                    "manual_upload": ""
                 },
                 "header": "Nahrané protokolové súbory",
                 "hours-ago": "Nahrané {{hoursAgo, relativetime(hours)}}",
@@ -655,9 +941,15 @@
                 "gog": "GOG protokol",
                 "heroic": "Všeobecný hrdina denník",
                 "legendary": "Epic hry / Legendárny denník",
-                "nile": "Amazon / Nile log"
+                "nile": "Amazon / Nile log",
+                "zoom": "",
+                "itchio": "",
+                "steam": ""
             },
-            "show-uploads": "Zobraziť nahrané protokolové súbory"
+            "show-uploads": "Zobraziť nahrané protokolové súbory",
+            "error": "",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "mangohud": "Povoliť Mangohud (musí byť nainštalovaný Mangohud)",
         "manualsync": {
@@ -675,29 +967,26 @@
         "offlinemode": "Spustite hru offline",
         "prefered_language": "Prefered Language (Language Code)",
         "preferSystemLibs": "Prefer system libraries",
-        "primerun": {
-            "confirmation": {
-                "message": "Only one graphics card was detected in this system. Please note that this option is intended for multi-GPU systems with headless GPUs (like laptops). On single-GPU systems, the GPU is automatically used & enabling this option can cause issues. Do you really want to enable this option?",
-                "title": "Only 1 GPU detected"
-            },
-            "description": "Use Dedicated Graphics Card"
-        },
         "runexe": {
             "message": "Presuňte sem súbory",
-            "title": "Select EXE to Run"
+            "title": "Select EXE to Run",
+            "description": ""
         },
         "savefolder": {
             "not-found": "Save folder not found, please select it manually (click to retry)",
             "placeholder": "Vyberte presný priečinok na uloženie hier",
-            "warning": "Please check twice if the path is correct (click to retry)"
+            "warning": "Please check twice if the path is correct (click to retry)",
+            "retry": "",
+            "title": "",
+            "detect-failed": ""
         },
         "select_theme": "Select Theme",
         "showfps": "Zobraziť FPS (DX9, 10 a 11)",
         "start-in-tray": "Start Minimized",
         "steamruntime": "Use Steam Runtime",
-        "winecrossoverbottle": "CrossOver Bottle",
+        "winecrossoverbottle": "Fľaša CrossOver",
         "wineprefix": "Priečinok WinePrefix",
-        "wineversion": "Wine Version",
+        "wineversion": "Verzia Winu",
         "autoUpdateGames": "Automaticky aktualizovať hry",
         "ignoreGameUpdates": "Ignorovať aktualizácie hry",
         "disable_logs": "Zakázať denníky",
@@ -709,14 +998,23 @@
         "gamescope": {
             "missingMsg": "Na PATH sa nám nepodarilo nájsť gamescope. Nainštalujte ho alebo pridajte do PATH.",
             "enableUpscaling": "Zapne Upscalovanie",
-            "enableLimiter": "Zapnúť Limiter FPS"
+            "enableLimiter": "Zapnúť Limiter FPS",
+            "enableForceGrabCursor": "",
+            "warningFlatpak": "",
+            "additionalOptionsWarning": "",
+            "additionalOptionsDocs": "",
+            "enableLimiter-description": "",
+            "enableAdaptiveSync": "",
+            "enableHDR": "",
+            "enableUpscaling-description": ""
         },
         "experimental_features": {
             "enableHelp": "Komponent pomoci",
             "enableNewDesign": "Nový Dizajn",
             "automaticWinetricksFixes": "Automaticky použiť známe opravy",
             "cometSupport": "Podpora",
-            "umuSupport": "Použite umu ako Proton runtime"
+            "umuSupport": "Použite umu ako Proton runtime",
+            "zoomPlatform": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -735,12 +1033,254 @@
         },
         "before-launch-script-path": "Vyberte skript, ktorý sa má spustiť pred spustením hry",
         "disablePlaytimeSync": "Vypnúť Synchronizáciu Hrania",
-        "after-launch-script-path": "Vyberte skript, ktorý sa má spustiť po ukončení hry"
+        "after-launch-script-path": "Vyberte skript, ktorý sa má spustiť po ukončení hry",
+        "allow_non_ge_proton": {
+            "confirmation": {
+                "title": "Ste si istý?"
+            }
+        },
+        "show_valve_proton": {
+            "confirmation": {
+                "title": "Ste si istý?",
+                "show": "",
+                "dont_show": "",
+                "message": ""
+            },
+            "wine_selector_warning": "",
+            "label": "",
+            "info_label": ""
+        },
+        "WoW64": "",
+        "download-proton-steam": "",
+        "scripts": "",
+        "wineWayland": "",
+        "hdr": "",
+        "dxfpslimit": "",
+        "enable-quick-sync-menu": "",
+        "no-tray-icon": "",
+        "analyticsOptIn": "",
+        "verboseLogs": {
+            "description": "",
+            "hint": ""
+        },
+        "advertiseAvxForRosetta": "",
+        "disableUMU": "",
+        "custom_css": {
+            "warning": ""
+        },
+        "start-in-console-mode": "",
+        "disable_gog_presence": "",
+        "steamRuntime": {
+            "label": "Use Steam Runtime",
+            "noRuntimeOption": "None",
+            "defaultLabel": ""
+        },
+        "tools": {
+            "selectExe": "Vyberte EXE",
+            "open": "",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "gamepad-repeat-frequency": "",
+        "fsync-description": "",
+        "hide-window-on-protocol-launch": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "nvidiaprime": {
+            "description": ""
+        },
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "gamepad-initial-repeat-delay": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "alt-aurelia-bin": "Choose an Alternative Legendary Binary (needs restart)to use",
+        "steamLaunchTarget": {
+            "downloadBuild": "Download",
+            "missingBuild": "Celkom stiahnutých hier",
+            "missingRuntime": "VCRuntime not installed",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
+        },
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": "",
+        "backups-restore-confirm": "",
+        "backups": "",
+        "wineWayland-description": "",
+        "useOptiScaler": "",
+        "backups-error-removed": "",
+        "disableNTSync": "",
+        "useOptiScaler-description": "",
+        "nvapiMode": {
+            "off": "",
+            "auto": "",
+            "label": "",
+            "force": ""
+        },
+        "disableProtonFixes-description": "",
+        "backups-restore-failed": "",
+        "hdrMode": {
+            "off": "",
+            "auto": "",
+            "force": "",
+            "label": ""
+        },
+        "umuGameId": "",
+        "maxSaveBackupSize": "",
+        "disableGuideButton": {
+            "description": ""
+        },
+        "backups-empty": "",
+        "wineprefix-save-warning": "",
+        "backups-current": "",
+        "disableNTSync-description": "",
+        "disableProtonFixes": "",
+        "backups-summary": "",
+        "backups-open-folder": "",
+        "backups-error-failed": "",
+        "backupSaves": "",
+        "backups-already-current-title": "",
+        "enable-controller-in-console-mode": "",
+        "backups-already-current-body": "",
+        "backups-restored-body": "",
+        "gamepad-deadzone": "",
+        "fsr4Upgrade-description": "",
+        "backupSize": "",
+        "dlssUpgrade-description": "",
+        "backups-error-incomplete": "",
+        "backups-restored-title": "",
+        "fsr4Upgrade": "",
+        "backupSaves-description": "",
+        "backups-error-location": "",
+        "disable_guide_button": "",
+        "dlssUpgrade": "",
+        "backups-restore-button": "",
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Installing BattlEye Runtime...",
-            "name": "BattlEye AntiCheat Runtime"
+            "name": "BattlEye AntiCheat Runtime",
+            "hint": ""
         },
         "clear-cache": "Clear Heroic Cache",
         "copiedToClipboard": "Copied to Clipboard!",
@@ -752,7 +1292,8 @@
                 "title": "GameMode required"
             },
             "installing": "Installing EAC Runtime...",
-            "name": "EasyAntiCheat Runtime"
+            "name": "EasyAntiCheat Runtime",
+            "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -772,22 +1313,32 @@
             "sync": "Cloud Saves Sync",
             "wineExt": "Wine Extensions",
             "gamescope": "Gamescope",
-            "systemInformation": "Informácie o Systéme"
+            "systemInformation": "Informácie o Systéme",
+            "legacy": "",
+            "categories": "Kategórie",
+            "tabs": "",
+            "runners": "",
+            "gamepad": "",
+            "importExport": ""
         },
         "open-config-file": "Open Config File",
         "reset-heroic": "Reset Heroic",
         "saves": {
             "label": "Save Location:",
-            "warning": "Cloud Saves feature is in Beta, please backup your saves before syncing (in case something goes wrong)"
+            "warning": "Cloud Saves feature is in Beta, please backup your saves before syncing (in case something goes wrong)",
+            "not_supported": "",
+            "gog_linux_native_warning": ""
         },
         "advanced": {
             "details": "Podrobnosti",
             "title": {
                 "resetHeroic": "Reset Heroic",
-                "clearCache": "Vymazať Cache"
+                "clearCache": "Vymazať Cache",
+                "clearImagesCache": ""
             },
             "resetHeroic": {
-                "help": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards."
+                "help": "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of heroic needs to be restarted manually afterwards.",
+                "description": ""
             },
             "clearCache": {
                 "help9": "Game settings",
@@ -799,7 +1350,11 @@
                 "help2": "Informácie o hrách tretích strán (skóre, Kompatibilita so službou Steam, Howlongtobeat, PCgamingwiki, Applegamingwiki)",
                 "help3": "Informácie o knižnici Legendary (zoznam hier, informácie o dialógovom okne inštalácie, informácie o hre)",
                 "help4": "Informácie o knižnici GOG (zoznam hier, informácie o dialógovom okne inštalácie, informácie o api -t.j.: požiadavky-)",
-                "help5": "Informácie o knižnici Amazon (zoznam hier, informácie o dialógovom okne inštalácie)"
+                "help5": "Informácie o knižnici Amazon (zoznam hier, informácie o dialógovom okne inštalácie)",
+                "description": ""
+            },
+            "clearImagesCache": {
+                "description": ""
             }
         },
         "systemInformation": {
@@ -823,7 +1378,10 @@
             "memoryStats": "{{percentUsed}}% použité ({{usedGib}} / {{totalGib}}",
             "systemSpecifications": "PC Špecifikácie:",
             "memory": "Pamäť:",
-            "cometVersion": "Príchod: {{cometVersion}}"
+            "cometVersion": "Príchod: {{cometVersion}}",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
         },
         "offline": {
             "warning": "Táto hra výslovne neumožňuje offline režim, zapnite ho na vlastné riziko. Hra nemusí fungovať."
@@ -833,18 +1391,133 @@
         },
         "gamescope": {
             "searchMsg": "Hľadá sa spustiteľný súbor pre gamescope."
+        },
+        "launchOptions": "Možnosti spustenia...",
+        "legacy_warning": "",
+        "custom_css": {
+            "title": ""
+        },
+        "steamgriddb": {
+            "apikey": {
+                "title": "",
+                "placeholder": "",
+                "placeholder_saved": ""
+            },
+            "help": {
+                "description": ""
+            }
+        },
+        "section": {
+            "downloads": "Downloads",
+            "experimental": "Experimentálne Funkcie",
+            "launch": "Možnosti spustenia...",
+            "wineTools": "Nástroje",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "binaries": "",
+            "graphics": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "wineVersion": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "epic": "Epic Games",
+            "gog": "GOG",
+            "gamescopeAdditionalOptions": "Ďalšie možnosti",
+            "gamescopeDisplay": "",
+            "legacyGraphics": "",
+            "umu": "",
+            "anticheat": "",
+            "eosOverlay": "",
+            "amazon": "",
+            "gamescopeUpscaling": "",
+            "gamescopeLimiter": "",
+            "legacySync": ""
+        },
+        "open-game-settings-file-hint": "",
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": "",
+            "gamepad": "",
+            "importExport": "",
+            "runners": ""
+        },
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "back": "Back",
+                "prevPage": "",
+                "reset": "",
+                "unbound": "",
+                "alt": "",
+                "main": "",
+                "enter": "",
+                "context": "",
+                "guide": "",
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
+            },
+            "detected": {
+                "empty": "",
+                "custom": "",
+                "charging": "",
+                "full": "",
+                "device": "",
+                "mapping": "",
+                "index": "",
+                "discharging": "",
+                "copy": "",
+                "vendor": "",
+                "description": "",
+                "title": "",
+                "layout": "",
+                "battery": "",
+                "id": "",
+                "notReported": ""
+            },
+            "description": "",
+            "buttonMapping": {
+                "title": "",
+                "description": ""
+            }
+        },
+        "search": {
+            "placeholder": "",
+            "noResults": "",
+            "results": ""
+        },
+        "copySettings": {
+            "description": "",
+            "button": ""
         }
     },
     "Settings": "nastavenie",
     "sidebar": {
         "collapse": "Collapse sidebar",
-        "uncollapse": "Uncollapse sidebar"
+        "uncollapse": "Uncollapse sidebar",
+        "console": "",
+        "storesLogin": "Prihlásenie do obchodu"
     },
     "status": {
         "installing": "Inštaluje sa",
         "logging": "Logging In...",
         "processing": "Prebieha spracovanie súborov, čakajte",
-        "preparing_login": "Pripravuje sa prihlásenie... "
+        "preparing_login": "Pripravuje sa prihlásenie... ",
+        "installed": "Nainštalované",
+        "preparing": ""
     },
     "store": "Epic Store",
     "stores": "Stores",
@@ -868,7 +1541,10 @@
         "show": "Šou"
     },
     "two_col_table": {
-        "save_hint": "Changes in this table are not saved automatically. Click the + button"
+        "save_hint": "Changes in this table are not saved automatically. Click the + button",
+        "add": "Pridať",
+        "edit": "",
+        "remove": ""
     },
     "Update Available!": "Update Available!",
     "userselector": {
@@ -879,26 +1555,38 @@
         "manageaccounts": "Manage Accounts",
         "quit": "Quit",
         "cancel": "Cancel",
-        "quitMessage": "Si si isty ze chces skoncit?"
+        "quitMessage": "Si si isty ze chces skoncit?",
+        "manage": ""
     },
     "webview": {
         "controls": {
             "back": "Vráť sa",
             "forward": "Choď dopredu",
             "openInBrowser": "Otvoriť v prehliadači",
-            "reload": "Znovu načítať stránku"
+            "reload": "Znovu načítať stránku",
+            "enableGameInput": "",
+            "home": "",
+            "disableGameInput": ""
         }
     },
     "wine": {
         "actions": "Akcia",
         "manager": {
-            "link": "Wine Manager",
+            "link": "Wine Manager (Beta)",
             "not-found": "No Wine versions found. Please click the refresh icon to try again.",
-            "title": "Wine Manager",
-            "unzipping": "Unzipping"
+            "title": "Wine Manager (Beta)",
+            "unzipping": "Unzipping",
+            "search": "",
+            "loading": "",
+            "open_folder": "",
+            "update": "Aktualizovať",
+            "settings": "Nastavenia",
+            "no-results": "",
+            "subtitle": ""
         },
         "release": "Release Date",
-        "size": "Size"
+        "size": "Size",
+        "notes": ""
     },
     "externalLink": {
         "dontAskAgain": "Už sa nepýtaj",
@@ -931,7 +1619,7 @@
     "category-settings": {
         "cancel": "Cancel",
         "warning": "Warning",
-        "add-new-category": "Pridať Novú Kategóriu",
+        "add-new-category": "Pridať novú kategóriu",
         "delete-question": "Ak budete pokračovať, natrvalo sa odstráni táto kategória a zruší sa jej priradenie k všetkým hrám. Ďalej?",
         "new-category": "Nová Kategória",
         "remove-category": "Vymazať Kategóriu"
@@ -944,7 +1632,10 @@
     },
     "wineExplanation": {
         "proton-ge": "GE-Proton je variant Proton vytvorený spoločnosťou Glorious Eggroll. Je určený na použitie v službe Steam, ale niektoré hry mimo služby Steam môžu s týmto variantom fungovať lepšie. Poskytuje väčšinou zbytočné protokoly na riešenie problémov.",
-        "wine-ge": "Wine-GE-Proton je variant Winu vytvorený spoločnosťou Glorious Eggroll. Je to odporúčaný Wine na použitie mimo služby Steam. To poskytuje užitočné protokoly pri riešení problémov."
+        "gpt": "",
+        "wine-crossover": "",
+        "wine-staging-macos": "",
+        "proton-cachyos": ""
     },
     "categories-manager": {
         "rename": "Premenovať \"{{name}}\"",
@@ -964,9 +1655,615 @@
         "title": "Adtraction je blokovaný"
     },
     "emptyLibrary": {
-        "noResults": "Tieto filtre nemajú žiadne výsledky."
+        "noResults": "Tieto filtre nemajú žiadne výsledky.",
+        "noGames": "",
+        "description": "",
+        "noResultsTitle": "",
+        "title": "",
+        "backupHint": ""
     },
     "tour": {
-        "back": "Back"
+        "back": "Back",
+        "sidebar": {
+            "welcome": {
+                "title": "",
+                "intro": ""
+            },
+            "quit": "",
+            "docs": "",
+            "library": "",
+            "community": "",
+            "accessibility": "",
+            "wine": "",
+            "login": "",
+            "settings": "",
+            "downloads": "",
+            "accounts": "",
+            "stores": "",
+            "version": "",
+            "generalTitle": "generál",
+            "communityIntro": "",
+            "welcomeTitle": "",
+            "general": "",
+            "versionTitle": "",
+            "communitySectionTitle": ""
+        },
+        "library": {
+            "gameCard": "",
+            "welcome": {
+                "title": "",
+                "intro2": "",
+                "intro": "",
+                "title2": ""
+            },
+            "filters": "",
+            "search": "",
+            "refresh": "",
+            "end": {
+                "intro": "",
+                "title": ""
+            },
+            "viewToggle": "",
+            "categories": "",
+            "sortInstalled": "",
+            "sortOptions": "",
+            "addGame": "",
+            "sectionActionsTitle": "",
+            "filterControls": "",
+            "welcomeTitle": "",
+            "gameCardTitle": "",
+            "endTitle": "",
+            "sectionActions": "",
+            "filterControlsTitle": "",
+            "actions": "",
+            "empty": "",
+            "actionsTitle": "",
+            "searchTitle": "",
+            "emptyTitle": ""
+        },
+        "next": "",
+        "startTour": "",
+        "skip": "",
+        "done": ""
+    },
+    "analyticsModal": {
+        "disable": "Disable",
+        "enable": "Enable",
+        "info": {
+            "pt3": "",
+            "pt5": "",
+            "pt1": "",
+            "pt7": "",
+            "pt6": "",
+            "pt4": "",
+            "pt2": ""
+        },
+        "title": ""
+    },
+    "launch": {
+        "options": "Možnosti spustenia..."
+    },
+    "amazon-luna": "",
+    "zoom-store": "",
+    "discounts": {
+        "region": {
+            "countries": {
+                "IT": "",
+                "ES": "",
+                "FI": "",
+                "GR": "",
+                "RO": "",
+                "NO": "",
+                "KR": "",
+                "US": "",
+                "HU": "",
+                "PT": "",
+                "NL": "",
+                "AU": "",
+                "TW": "",
+                "IL": "",
+                "JP": "",
+                "DK": "",
+                "DE": "",
+                "CZ": "",
+                "FR": "",
+                "UA": "",
+                "GB": "",
+                "SE": "",
+                "CN": "",
+                "RU": "",
+                "CA": "",
+                "PL": "",
+                "BR": "",
+                "CH": "",
+                "TR": "",
+                "ZA": ""
+            },
+            "auto": "",
+            "label": ""
+        },
+        "filters": {
+            "moreFilters": "",
+            "ageRating": "",
+            "os": "Operačný Systém:",
+            "price": "",
+            "activeCount_other": "",
+            "hideDlcs": "",
+            "ageRatingOption": "",
+            "genres": "",
+            "activeCount_one": "",
+            "lessFilters": "",
+            "rating": "",
+            "sort": "",
+            "genresPlaceholder": "",
+            "features": "",
+            "featuresPlaceholder": "",
+            "ageRatingAll": "Všetky",
+            "pageSize": "",
+            "releaseYear": "",
+            "platform": "Platform",
+            "hideOwned": "",
+            "wishlistOnly": "",
+            "platformAny": "",
+            "showMature": ""
+        },
+        "sidebar": "Podrobnosti",
+        "sort": {
+            "priceDesc": "",
+            "trending": "",
+            "priceAsc": "",
+            "releaseDesc": "",
+            "ratingAsc": "",
+            "releaseAsc": "",
+            "ratingDesc": "",
+            "discount": ""
+        },
+        "noMatches": "",
+        "aria": {
+            "pagination": "",
+            "rating": ""
+        },
+        "error": "",
+        "empty": "",
+        "loading": "",
+        "title": "",
+        "pagination": {
+            "prev": ""
+        },
+        "tabs": {
+            "label": "Store",
+            "all": ""
+        },
+        "titleMulti": "Podrobnosti",
+        "currency": {
+            "label": ""
+        },
+        "view": {
+            "label": "",
+            "list": "",
+            "grid": ""
+        },
+        "storeBadge": {
+            "gmgDrmHint": "",
+            "gmgHint": "",
+            "humbleHint": ""
+        },
+        "affiliateBanner": ""
+    },
+    "steamgriddb": {
+        "error": {
+            "no-games": "",
+            "no-grids": "",
+            "search": "",
+            "grids": ""
+        },
+        "picker": {
+            "search": "Vyhľadajte hry",
+            "title": "",
+            "select-game": ""
+        }
+    },
+    "console": {
+        "update": {
+            "hintPrefix": "",
+            "body": "",
+            "title": "",
+            "hintSuffix": ""
+        },
+        "sort": {
+            "last_played": "Naposledy hrané",
+            "label": "",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
+        "cancel": {
+            "hintSuffix": "",
+            "hintPrefix": ""
+        },
+        "quit": "",
+        "hints": {
+            "launch": "Spúšťam",
+            "sort": "",
+            "navigate": "",
+            "quit": "Quit",
+            "change_store": "",
+            "hold_quit": "",
+            "toggle_installed": ""
+        },
+        "launching": "Spúšťam",
+        "card": {
+            "needsUpdate": ""
+        },
+        "filter": {
+            "sideload": "Other",
+            "all": "Všetky"
+        },
+        "empty": "",
+        "games": "Nainštalované hry",
+        "quitApp": "",
+        "loading": "",
+        "install": {
+            "platform": "Platform",
+            "title": "Install game",
+            "wineLoading": "Načítavam…",
+            "path": "Inštalácia",
+            "wineMissing": "Žiadna cesta nie je vybraná",
+            "wine": ""
+        },
+        "cancelUpdate": {
+            "title": "",
+            "message": ""
+        },
+        "removeFromQueue": {
+            "message": ""
+        },
+        "cancelInstall": {
+            "title": "",
+            "message": ""
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": "",
+        "quitting": "",
+        "close": {
+            "hintSuffix": ""
+        },
+        "quitHold": {
+            "hintSuffix": ""
+        }
+    },
+    "next": "",
+    "common": {
+        "add": "Pridať",
+        "cancel": "Cancel",
+        "warning": "Warning",
+        "edit": "",
+        "save": "",
+        "clear_all": "",
+        "duplicate": "",
+        "confirm": "",
+        "remove": ""
+    },
+    "General": "generál",
+    "Community": "",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "",
+            "toggle": "",
+            "description": ""
+        }
+    },
+    "Accounts": "",
+    "itchio-store": "",
+    "Update available!": "Update Available!",
+    "cloudSync": {
+        "back": "Back",
+        "button": {
+            "download": "Download",
+            "sync": "Synchronizovať",
+            "upload": "Nahrať",
+            "view": "",
+            "keep": ""
+        },
+        "column": {
+            "size": "Veľkosť",
+            "modified": "",
+            "file": ""
+        },
+        "never": "Nikdy",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "",
+            "cloudEmpty": "",
+            "fileCount_other": ""
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "support": {
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": ""
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": ""
+        },
+        "title": "",
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "",
+            "membership": "",
+            "drmFree": "",
+            "donation": ""
+        },
+        "actions": {
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": "",
+            "open": ""
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "download": "Sťahujem",
+            "browse": "",
+            "ignore": "",
+            "defaultPrefix": "",
+            "skip": ""
+        },
+        "back": "Back",
+        "close": "Zavrieť",
+        "installed-games": "Nainštalované hry",
+        "per-game": "Game settings",
+        "platform": "Platform",
+        "stage": {
+            "credentials": "Prihlásenie do obchodu",
+            "globalSettings": "Global Settings",
+            "perGameSettings": "Game settings",
+            "categories": "",
+            "playtime": "",
+            "libraryCache": "",
+            "sideloadLibrary": "",
+            "wineMetadata": ""
+        },
+        "step3": {
+            "title": "Global Settings",
+            "overwrite": "",
+            "playtime_one": "",
+            "none": "",
+            "playtimeHint": "",
+            "categories_other": "",
+            "playtime_other": "",
+            "overwriteBody": "",
+            "categoriesHint": "",
+            "toggle": "",
+            "categories_one": ""
+        },
+        "step4": {
+            "selectAll": "Vybrať Všetko",
+            "filter": "",
+            "none": "",
+            "title": "",
+            "selectAllGames": "",
+            "selected": "",
+            "deselectAll": ""
+        },
+        "step5": {
+            "title": "Prihlásenie do obchodu",
+            "include": "",
+            "found": "",
+            "missing": "",
+            "hint": ""
+        },
+        "step6": {
+            "prefixPath": "Wine Prefix",
+            "wine-downloadable": "Download",
+            "wine-unavailable": "Žiadne DLC dostupné",
+            "prefixPathsHint": "",
+            "installedOKHint": "",
+            "prefixPathsSummary_other": "",
+            "prefixPathsSummary_one": "",
+            "installPathsHint": "",
+            "installPathsSummary_other": "",
+            "wineSummary_one": "",
+            "downloadMissing": "",
+            "wineSummary_other": "",
+            "allGood": "",
+            "installedOKSummary_other": "",
+            "wineHint": "",
+            "installPathsSummary_one": "",
+            "installedOKSummary_one": "",
+            "title": ""
+        },
+        "steps": {
+            "credentials": "Prihlásenie do obchodu",
+            "global-settings": "Global Settings",
+            "per-game": "Game settings",
+            "library-system": "",
+            "done": "",
+            "summary": "",
+            "pick-file": ""
+        },
+        "summaryValue": "Value",
+        "version": "Heroic Version",
+        "wine-versions": "Verzia Winu",
+        "step7": {
+            "applying": "",
+            "wine-busy-hint": "",
+            "queued_one": "",
+            "rollback-hint": "",
+            "restart-body": "",
+            "restart-title": "",
+            "wine-progress-title": "",
+            "queued_other": "",
+            "success": "",
+            "failure": "",
+            "restart-btn": "",
+            "wine-progress-body": ""
+        },
+        "invalid-backup": "",
+        "step1": {
+            "hint": "",
+            "found": "",
+            "none": "",
+            "title": "",
+            "placeholder": ""
+        },
+        "export": {
+            "summary_other": "",
+            "run": "",
+            "summary_one": "",
+            "output": "",
+            "title": "",
+            "filename": "",
+            "output-placeholder": "",
+            "running": "",
+            "hint": "",
+            "done": "",
+            "failed": "",
+            "pickDir": ""
+        },
+        "categories": "",
+        "import": {
+            "hint": "",
+            "row": "",
+            "open": "",
+            "title": ""
+        },
+        "platform-limitations": {
+            "paths": "",
+            "works": "",
+            "settings": "",
+            "title": "",
+            "wine": ""
+        },
+        "applying": "",
+        "summaryProperty": "",
+        "rollback": {
+            "run": "",
+            "saved": "",
+            "confirm-title": "",
+            "done": "",
+            "hint": "",
+            "confirm-message": "",
+            "failed": "",
+            "running": ""
+        },
+        "apply": "",
+        "validating": "",
+        "wizard-title": "",
+        "created": "",
+        "step2": {
+            "title": ""
+        },
+        "sideloaded": "",
+        "next": "",
+        "pick-backup": "",
+        "unsupported-format": "",
+        "different-platform": ""
+    },
+    "uncategorized": "Nekategorizované",
+    "zoom": {
+        "collections": {
+            "gameGroup": "Game Title",
+            "close": "Zavrieť",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
+        }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": ""
     }
 }

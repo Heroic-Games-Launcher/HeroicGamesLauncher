@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ToggleSwitch } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
@@ -45,6 +45,10 @@ const UseFramelessWindow = () => {
 
   return (
     <ToggleSwitch
+      description={t(
+        'setting.framelessWindow.description',
+        'Hide the native title bar and use Heroic’s own window controls'
+      )}
       htmlId="framelessWindow"
       value={framelessWindow}
       handleChange={toggleFramelessWindow}

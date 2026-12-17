@@ -15,9 +15,10 @@ const dialog = {
 
 const app = {
   // app override
-  getPath: jest.fn().mockImplementation((path: string) => {
+  getPath: (path: string) => {
+    if (path === 'exe') return join(appBasePath, 'heroic')
     return join(appBasePath, path)
-  }),
+  },
   getVersion(): string {
     // TODO: What should we return here?
     return '1.0.0'
@@ -37,6 +38,7 @@ class Notification {
 class BrowserWindow {
   static windows: BrowserWindow[] = []
   options: BrowserWindowConstructorOptions = {}
+  webContents = new EventEmitter()
 
   constructor(options: BrowserWindowConstructorOptions) {
     this.options = options

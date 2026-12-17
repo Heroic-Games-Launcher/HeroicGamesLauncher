@@ -5,7 +5,7 @@ import { t } from 'i18next'
 import { type MinimalGameInfo, SerializedLibraryInfo } from './schemas'
 
 import { Path } from '../schemas'
-import { logError, LogPrefix } from '../logger/logger'
+import { logError, LogPrefix } from '../logger'
 import { getDiskInfo } from '../utils/filesystem'
 
 import type { PathLike } from 'fs'

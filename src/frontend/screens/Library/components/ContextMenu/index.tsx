@@ -1,26 +1,33 @@
-import React from 'react'
+import React, { type ReactElement } from 'react'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import './index.css'
+import { ListItemIcon } from '@mui/material'
 
 export interface Item {
+  icon: ReactElement
   label: string
   onclick: () => void
   show: boolean
+  tone?: 'default' | 'danger'
 }
 
 interface Props {
   children: React.ReactNode
   items: Item[]
+  className?: string
 }
 
-function ContextMenu({ children, items }: Props) {
+function ContextMenu({ children, items, className }: Props) {
   const [contextMenu, setContextMenu] = React.useState<{
     mouseX: number
     mouseY: number
   } | null>(null)
+  const hasVisibleItems = items.some((item) => item.show)
 
   const handleContextMenu = (event: React.MouseEvent) => {
+    if (!hasVisibleItems) return
+
     event.preventDefault()
     setContextMenu(
       contextMenu === null
@@ -42,7 +49,11 @@ function ContextMenu({ children, items }: Props) {
   }
 
   return (
-    <div onContextMenu={handleContextMenu} style={{ cursor: 'context-menu' }}>
+    <div
+      className={className}
+      onContextMenu={handleContextMenu}
+      style={{ cursor: hasVisibleItems ? 'context-menu' : undefined }}
+    >
       {children}
       <Menu
         open={contextMenu !== null}
@@ -56,9 +67,16 @@ function ContextMenu({ children, items }: Props) {
         }
       >
         {items.map(
-          ({ label, onclick, show }, i) =>
+          ({ label, onclick, show, icon, tone = 'default' }, i) =>
             show && (
-              <MenuItem key={i} onClick={() => handleClick(onclick)}>
+              <MenuItem
+                key={i}
+                className={
+                  tone === 'danger' ? 'contextMenu__item--danger' : undefined
+                }
+                onClick={() => handleClick(onclick)}
+              >
+                <ListItemIcon>{icon}</ListItemIcon>
                 {label}
               </MenuItem>
             )

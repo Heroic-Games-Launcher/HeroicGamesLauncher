@@ -1,17 +1,15 @@
-import React, { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { InfoBox, TextInputField } from 'frontend/components/UI'
+import { TextInputField } from 'frontend/components/UI'
 import useSetting from 'frontend/hooks/useSetting'
 
 const PreferedLanguage = () => {
   const { t } = useTranslation()
   const [languageCode, setLanguageCode] = useSetting('language', '')
 
-  const handleLanguageCode = (event: ChangeEvent<HTMLInputElement>) =>
-    setLanguageCode(event.currentTarget.value)
+  const handleLanguageCode = (newValue: string) => setLanguageCode(newValue)
 
   const languageInfo = (
-    <InfoBox text="infobox.help">
+    <>
       {t(
         'help.game_language.fallback',
         "Leave blank to use Heroic's language."
@@ -26,23 +24,23 @@ const PreferedLanguage = () => {
         'help.game_language.valid_codes',
         'Valid language codes are game-dependant.'
       )}
-    </InfoBox>
+    </>
   )
 
   return (
     <TextInputField
       label={t(
         'setting.prefered_language',
-        'Prefered Language (Language Code)'
+        'Prefered language (language code)'
       )}
       htmlId="prefered-language"
       placeholder={t(
         'placeholder.prefered_language',
-        '2-char code (i.e.: "en" or "fr")'
+        '2-char or 4-char code (i.e.: "fr" or "pt-BR")'
       )}
       value={languageCode}
       onChange={handleLanguageCode}
-      afterInput={languageInfo}
+      info={languageInfo}
     />
   )
 }

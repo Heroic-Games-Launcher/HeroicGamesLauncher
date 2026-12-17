@@ -1,7 +1,14 @@
-import { existsSync, mkdirSync, unlinkSync, writeFileSync } from 'graceful-fs'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  unlinkSync,
+  writeFileSync
+} from 'graceful-fs'
 import { GameInfo } from 'common/types'
 import { basename, dirname, extname, join } from 'path'
-import { getProductApi } from 'backend/storeManagers/gog/library'
+import { fileURLToPath } from 'url'
+import { libraryManagerMap } from '../storeManagers'
 import { downloadFile } from 'backend/utils'
 import { createAbortController } from 'backend/utils/aborthandler/aborthandler'
 import { heroicIconFolder as iconsFolder } from 'backend/constants/paths'
@@ -25,10 +32,17 @@ function downloadImage(
   outputFilePath: string
 ): string | undefined {
   try {
-    downloadFile({
+    // Preset artwork and user-picked images live on disk, not on the network.
+    if (imageURL.startsWith('file://')) {
+      copyFileSync(fileURLToPath(imageURL), outputFilePath)
+      return
+    }
+    void downloadFile({
       url: imageURL,
       dest: outputFilePath,
       abortSignal: createAbortController(imageURL).signal
+    }).catch((error) => {
+      console.log(`Downloading of ${imageURL} failed:`, error)
     })
   } catch (error) {
     return `Donwloading of ${imageURL} failed with:\n${error}`
@@ -82,7 +96,7 @@ async function getIcon(appName: string, gameInfo: GameInfo) {
     } else if (existsSync(linuxNativePath)) {
       return linuxNativePath
     }
-    const productApiData = await getProductApi(appName)
+    const productApiData = await libraryManagerMap['gog'].getProductApi(appName)
     if (productApiData && productApiData.data.images?.icon) {
       image = 'https:' + productApiData.data.images?.icon
       icon = `${iconsFolder}/${appName}.png` // Allow transparency

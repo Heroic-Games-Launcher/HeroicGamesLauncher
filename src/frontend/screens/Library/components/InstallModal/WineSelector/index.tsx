@@ -2,21 +2,23 @@ import {
   SelectField,
   ToggleSwitch,
   TextInputField,
-  PathSelectionBox
+  PathSelectionBox,
+  Icon,
+  Divider
 } from 'frontend/components/UI'
-import React from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { WineInstallation } from 'common/types'
 import { Trans, useTranslation } from 'react-i18next'
 import { removeSpecialcharacters } from 'frontend/helpers'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faWarning } from '@fortawesome/free-solid-svg-icons'
+import { TriangleAlert } from 'lucide-react'
+import { WineVersionListItem } from 'frontend/screens/Settings/components/WineVersionSelector'
 import { MenuItem } from '@mui/material'
+import { useAwaited } from 'frontend/hooks/useAwaited'
+import { repickWineVersion } from './selectDefaultWineVersion'
 
 type Props = {
-  setWineVersion: React.Dispatch<
-    React.SetStateAction<WineInstallation | undefined>
-  >
-  setWinePrefix: React.Dispatch<React.SetStateAction<string>>
+  setWineVersion: (newVersion: WineInstallation | undefined) => void
+  setWinePrefix: (newPrefix: string) => void
   setCrossoverBottle: React.Dispatch<React.SetStateAction<string>>
   winePrefix: string
   crossoverBottle: string
@@ -25,6 +27,12 @@ type Props = {
   title?: string
   appName: string
   initiallyOpen?: boolean
+  noDetails?: boolean
+  userPickedWineVersion: boolean
+  onWineVersionPicked: () => void
+  useSharedPrefix: boolean
+  setUseSharedPrefix: (value: boolean) => void
+  preferredWineType?: WineInstallation['type']
 }
 
 export default function WineSelector({
@@ -37,49 +45,149 @@ export default function WineSelector({
   crossoverBottle,
   setCrossoverBottle,
   initiallyOpen,
-  appName
+  appName,
+  noDetails = false,
+  userPickedWineVersion,
+  onWineVersionPicked,
+  useSharedPrefix,
+  setUseSharedPrefix,
+  preferredWineType
 }: Props) {
   const { t, i18n } = useTranslation('gamepage')
 
-  const [detailsOpen, setDetailsOpen] = React.useState(!!initiallyOpen)
-  const [useDefaultSettings, setUseDefaultSettings] = React.useState(false)
-  const [description, setDescription] = React.useState('')
+  const globalConfig = useAwaited(window.api.requestAppSettings)
 
-  React.useEffect(() => {
-    const getAppSettings = async () => {
-      const {
-        defaultWinePrefix: prefixFolder,
-        wineVersion,
-        winePrefix: defaultPrefix,
-        wineCrossoverBottle: defaultBottle
-      } = await window.api.requestAppSettings()
+  const sharedToggleDescription = useMemo(() => {
+    if (!globalConfig) return ''
+    return `${globalConfig.wineVersion.name}\n${globalConfig.defaultWinePrefix}`
+  }, [globalConfig])
 
-      if (!wineVersion || !defaultPrefix || !defaultBottle) return
-      setDescription(
-        `${wineVersion.name.replace('Proton - ', '')}\n${defaultPrefix}`
-      )
+  useEffect(() => {
+    if (!globalConfig) return
 
-      if (!useDefaultSettings && wineVersion.type === 'crossover') {
-        return setCrossoverBottle(defaultBottle)
-      }
-
-      if (useDefaultSettings) {
-        setWinePrefix(defaultPrefix)
-        setWineVersion(wineVersion)
-        setCrossoverBottle(defaultBottle)
-      } else {
-        const dirName =
-          removeSpecialcharacters(title) || removeSpecialcharacters(appName)
-        const suggestedWinePrefix = `${prefixFolder}/${dirName}`
-        setWinePrefix(suggestedWinePrefix)
-        setWineVersion(wineVersion || undefined)
-      }
+    if (useSharedPrefix) {
+      setWinePrefix(globalConfig.winePrefix)
+      setWineVersion(globalConfig.wineVersion)
+      setCrossoverBottle(globalConfig.wineCrossoverBottle)
+    } else {
+      const suggestedPrefix = `${globalConfig.defaultWinePrefixDir}/${removeSpecialcharacters(title ?? appName)}`
+      setWinePrefix(suggestedPrefix)
     }
-    getAppSettings()
-  }, [useDefaultSettings])
+  }, [
+    globalConfig,
+    useSharedPrefix,
+    setWinePrefix,
+    setWineVersion,
+    setCrossoverBottle,
+    title,
+    appName
+  ])
+
+  useEffect(() => {
+    if (!globalConfig || useSharedPrefix) return
+
+    // Presets can ask for a specific Wine flavour (plain Wine on macOS, for
+    // example). When one is requested and installed it takes precedence over
+    // the configured Game Defaults version.
+    const preferredVersion = preferredWineType
+      ? wineVersionList.find((version) => version.type === preferredWineType)
+      : undefined
+
+    const nextWineVersion = repickWineVersion(
+      wineVersion,
+      preferredVersion ?? globalConfig.wineVersion,
+      wineVersionList,
+      userPickedWineVersion
+    )
+
+    if (nextWineVersion !== wineVersion) {
+      setWineVersion(nextWineVersion)
+    }
+  }, [
+    wineVersion,
+    wineVersionList,
+    globalConfig,
+    setWineVersion,
+    useSharedPrefix,
+    userPickedWineVersion,
+    preferredWineType
+  ])
 
   const showPrefix = wineVersion?.type !== 'crossover'
   const showBottle = wineVersion?.type === 'crossover'
+
+  const mainContent = (
+    <>
+      <ToggleSwitch
+        htmlId="use-shared-wine-config"
+        title={t('setting.use-shared-wine-config', 'Use shared Wine prefix')}
+        value={useSharedPrefix}
+        handleChange={() => setUseSharedPrefix(!useSharedPrefix)}
+        description={sharedToggleDescription}
+      />
+      {useSharedPrefix && (
+        <div className="infoBox">
+          <Icon glyph={TriangleAlert} size="sm" />
+          <Trans
+            i18n={i18n}
+            i18nKey="setting.warn-use-shared-wine-config"
+            ns="gamepage"
+          >
+            Only use this option if you know what you are doing.
+            <br />
+            Sharing the same prefix for multiple games can create problems if
+            their dependencies are incompatible.
+          </Trans>
+        </div>
+      )}
+      {noDetails && <Divider className="sideloadWineDivider" />}
+      {showPrefix && (
+        <PathSelectionBox
+          type="directory"
+          onPathChange={setWinePrefix}
+          path={winePrefix}
+          pathDialogTitle={t('box.wineprefix', 'Select WinePrefix folder')}
+          label={t('install.wineprefix', 'WinePrefix')}
+          htmlId="setinstallpath"
+          noDeleteButton
+          disabled={useSharedPrefix}
+        />
+      )}
+      {showBottle && (
+        <TextInputField
+          label={t('setting.winecrossoverbottle', 'CrossOver bottle')}
+          htmlId="crossoverBottle"
+          value={crossoverBottle}
+          onChange={(newValue) => setCrossoverBottle(newValue)}
+          disabled={useSharedPrefix}
+        />
+      )}
+
+      <SelectField
+        label={`${t('install.wineversion')}:`}
+        htmlId="wineVersion"
+        value={wineVersion?.name || ''}
+        disabled={useSharedPrefix || wineVersionList.length === 0}
+        onChange={(e) => {
+          onWineVersionPicked()
+          setWineVersion(
+            wineVersionList.find((version) => version.name === e.target.value)
+          )
+        }}
+      >
+        {wineVersionList &&
+          wineVersionList.map((version, i) => (
+            <MenuItem key={i} value={version.name}>
+              <WineVersionListItem version={version} />
+            </MenuItem>
+          ))}
+      </SelectField>
+    </>
+  )
+
+  const [detailsOpen, setDetailsOpen] = useState(!!initiallyOpen)
+
+  if (noDetails) return mainContent
 
   return (
     <>
@@ -87,75 +195,7 @@ export default function WineSelector({
         <summary>
           {t('setting.show-wine-settings', 'Show Wine settings')}
         </summary>
-        <>
-          <ToggleSwitch
-            htmlId="use-wine-defaults"
-            title={t(
-              'setting.use-default-wine-settings',
-              'Use Default Wine Settings'
-            )}
-            value={useDefaultSettings}
-            handleChange={() => setUseDefaultSettings(!useDefaultSettings)}
-            description={description}
-          />
-          {useDefaultSettings && (
-            <div className="infoBox">
-              <FontAwesomeIcon icon={faWarning} />
-              <Trans
-                i18n={i18n}
-                i18nKey="setting.warn-use-default-wine-settings"
-                ns="gamepage"
-              >
-                Only use this option if you know what you are doing.
-                <br />
-                Sharing the same prefix for multiple games can create problems
-                if their dependencies are incompatible.
-              </Trans>
-            </div>
-          )}
-          {showPrefix && (
-            <PathSelectionBox
-              type="directory"
-              onPathChange={setWinePrefix}
-              path={winePrefix}
-              pathDialogTitle={t('box.wineprefix', 'Select WinePrefix Folder')}
-              label={t('install.wineprefix', 'WinePrefix')}
-              htmlId="setinstallpath"
-              noDeleteButton
-              disabled={useDefaultSettings}
-            />
-          )}
-          {showBottle && (
-            <TextInputField
-              label={t('setting.winecrossoverbottle', 'CrossOver Bottle')}
-              htmlId="crossoverBottle"
-              value={crossoverBottle}
-              onChange={(event) => setCrossoverBottle(event.target.value)}
-              disabled={useDefaultSettings}
-            />
-          )}
-
-          <SelectField
-            label={`${t('install.wineversion')}:`}
-            htmlId="wineVersion"
-            value={wineVersion?.name || ''}
-            disabled={useDefaultSettings || wineVersionList.length === 0}
-            onChange={(e) =>
-              setWineVersion(
-                wineVersionList.find(
-                  (version) => version.name === e.target.value
-                )
-              )
-            }
-          >
-            {wineVersionList &&
-              wineVersionList.map(({ name }, i) => (
-                <MenuItem value={name} key={i}>
-                  {name}
-                </MenuItem>
-              ))}
-          </SelectField>
-        </>
+        {mainContent}
       </details>
     </>
   )

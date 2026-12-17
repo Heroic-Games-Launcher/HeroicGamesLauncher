@@ -9,8 +9,21 @@
         "importpath": "Alege dosarul de joc pentru a importa",
         "move": {
             "message": "Acest lucru poate dura mult timp, ești sigur?",
-            "path": "Alegeți unde doriți să mutați",
-            "title": "Mutați Instalarea Jocului"
+            "path": "Alege unde dorești să muți",
+            "title": "Mutați Instalarea Jocului",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NU",
         "repair": {
@@ -21,15 +34,22 @@
             "title": "Selectează EXE-ul pentru rulare"
         },
         "select": {
-            "button": "Selectare"
+            "button": "Selectare",
+            "image": "Selectează Imagine"
         },
         "sideload": {
-            "exe": "Selectare Executabil"
+            "exe": "Selectare Executabil",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Continuați să instalați",
             "message": "Doriți să PĂSTRAȚI fișierele descărcate?",
-            "title": "Opriți instalarea"
+            "title": "Opriți instalarea",
+            "removeFromQueue": "Eliminare din coadă",
+            "titleQueued": "Eliminare din coadă",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Eliminarea prefixului: {{prefix}}{{newLine}}Notă: Acest lucru nu poate fi anulat și se vor șterge fișierele de salvare fără backup.",
@@ -39,7 +59,9 @@
             "title": "Dezinstalează",
             "prefix_warning": "Prefixul Wine pentru acest joc este prefixul implicit. Dacă vrei cu adevărat să-l ștergi, trebuie să o faci manual.",
             "dlc": "Doriți să dezinstalați acest {{title}} DLC?",
-            "cannotUninstallEpic": "Epic games nu poate fi dezinstalat în timp ce alt joc Epic este în curs de instalare."
+            "cannotUninstallEpic": "Epic games nu poate fi dezinstalat în timp ce alt joc Epic este în curs de instalare.",
+            "gameIsRunning": "{{title}} rulează. Inchide jocul pentru a-l dezinstala.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Acest joc are o actualizare, vrei să actualizezi acum?",
@@ -47,12 +69,30 @@
         },
         "wineprefix": "Selectați folderul WinePrefix",
         "yes": "DA",
-        "close": "Închide"
+        "close": "Închide",
+        "warning": {
+            "title": "Warning"
+        },
+        "ok": "O.K",
+        "offline_warning": {
+            "message": "",
+            "playAnyway": "Joacă oricum",
+            "title": "Avertisment offline"
+        },
+        "selectLaunchOption": {
+            "title": "Selectați opțiunea de lansare ({{seconds}}s)",
+            "body": "Vă rugăm să selectați o opțiune de lansare pentru acest joc (poate fi modificată ulterior din setările jocului):"
+        },
+        "sync": {
+            "force_download_warning": "Salvările locale vor fi șterse. Doriți să continuați?",
+            "force_upload_warning": "Salvările din cloud vor fi suprascrise. Doriți să continuați?"
+        },
+        "cancel": "Cancel"
     },
     "button": {
         "add_to_favourites": "Adaugă la favorite",
         "cancel": "Pauză/Anulează",
-        "continue": "Continuați descărcarea",
+        "continue": "Continuați Descărcarea",
         "finish": "Finalizare",
         "force_update": "Forțați actualizarea dacă este disponibilă",
         "force-innstall": "Instalare Forțată",
@@ -73,7 +113,27 @@
         "unhide_game": "Afișează jocul",
         "uninstall": "Dezinstalează",
         "update": "Actualizează",
-        "details": "Detalii"
+        "details": "Detalii",
+        "browse_files": "Răsfoiește Fișierele",
+        "browse_wine_prefix": "Răsfoiește Wine Prefix",
+        "changelog": "Arată Jurnalul modificărilor",
+        "play": "JOACĂ",
+        "edit-game": "Editează jocul",
+        "backToLibrary": "",
+        "favourite": "",
+        "unfavourite": "",
+        "steamStore": "",
+        "back": "Negru",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Neacceptat",
     "disabled": "Dezactivat",
@@ -95,11 +155,38 @@
         "totalPlayed": "Timp Jucat",
         "dlcs": "DLC-uri",
         "branch": {
-            "disabled": "Dezactivat"
+            "disabled": "Dezactivat",
+            "password": "Setează parola canalului privat",
+            "select": "Selectează canalul beta",
+            "setPrivateBranchPassword": "Setează parola canalului privat"
         },
         "builds": {
-            "version": "Versiune"
-        }
+            "version": "Versiune",
+            "buildsSelector": "Selectează versiunea jocului",
+            "toggle": "Pastrează jocul la o versiune specifică"
+        },
+        "changelogFor": "Jurnalul modificărilor pentru {{gameTitle}}",
+        "extra_info": "Informații extra",
+        "install_info": "Instalează info",
+        "modify": "Modifică Instalarea",
+        "achievements": "Realizări",
+        "details": "Game Defaults",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Despre",
+        "detailsSection": "Detalii",
+        "installation": "Opriți instalarea",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "heroicLogoAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Mutare",
@@ -128,7 +215,23 @@
         "game-scores": "Scoruri de joc",
         "installedInfo": "Informații instalate",
         "protondb-compatibility-info": "Nivelul de compatibilitate cu protoni",
-        "steamdeck-compatibility-info": "Compatibilitate cu SteamDeck"
+        "steamdeck-compatibility-info": "Compatibilitate cu SteamDeck",
+        "third-party-app": "Manager Third-Party",
+        "steamdeck": {
+            "verified": "",
+            "unknown": "",
+            "playable": "",
+            "unsupported": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLC-uri",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "Spatiu disponibil",
@@ -139,8 +242,29 @@
         "wineprefix": "WinePrefix",
         "wineversion": "Versiune Wine",
         "anticheat-warning": {
-            "ok": "Ok"
-        }
+            "ok": "Ok",
+            "cancel": "Nu",
+            "disabled_installation": "Acest joc folosește software anticheat care nu este compatibil cu sistemul tău de operare sau suportul nu a fost activat de dezvoltatorii jocului. Asta înseamnă că funcțiile multiplayer nu vor funcționa, iar tu (sau echipa Heroic) nu puteți face nimic în privința asta. <br /><br /> Pentru a instala acest joc și a-l încerca oricum, mergi la Setări, Avansat și bifează opțiunea de a permite instalarea jocurilor cu anticheat defect sau refuzat. <br /><br />Reține că nu există nicio soluție pentru asta și vei risca să fii restricționat (Ban Permanent) în joc.",
+            "install_anyway": "Da (Ințeleg că funcțiile multiplayer nu vor funcționa)",
+            "multiplayer_message": "Suportul pentru anti-cheat este defect sau refuzat. Jocul se poate deschide, dar funcțiile multiplayer nu vor funcționa. Doriți să îl instalați oricum?",
+            "title": "Anti-cheat defect/refuzat"
+        },
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC-uri",
+            "installation": "Opriți instalarea",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -149,7 +273,9 @@
         },
         "playing": {
             "start": "Joacă Acum",
-            "stop": "în joc (Stop)"
+            "stop": "în joc (Stop)",
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Sincronizează Salvările"
@@ -158,26 +284,35 @@
         "ubisoft": "Instalarea Ubisoft Connect",
         "steam": {
             "installing": "Se Instalează",
-            "pleaseWait": "Please wait..."
-        }
+            "pleaseWait": "Please wait...",
+            "installation": "Opriți instalarea"
+        },
+        "winetricks": "",
+        "redist": "",
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Opțiuni de Lansare..."
+        "options": "Opțiuni de Lansare...",
+        "default": ""
     },
     "not_logged_in": {
         "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
         "login": "Log in",
         "title": "You are NOT logged in",
-        "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:"
+        "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
+        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Raportați o problemă la rularea acestui joc",
     "sdl": {
         "title": "Selectați componentele de instalat"
     },
     "setting": {
-        "use-default-wine-settings": "Use Default Wine Settings",
-        "winecrossoverbottle": "CrossOver Bottle"
+        "winecrossoverbottle": "CrossOver Bottle",
+        "warn-use-shared-wine-config": "",
+        "show-wine-settings": "",
+        "use-shared-wine-config": ""
     },
     "sideload": {
         "field": {
@@ -187,17 +322,163 @@
             "exe": "Select Executable",
             "image": "App Image",
             "title": "Game/App Title",
-            "broser": "URL browser"
+            "broser": "URL browser",
+            "useragent": "",
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
-            "image": "Paste an Image URL here",
+            "image": "Lipește adresa URL a unei imagini sau selectează una de pe computer",
             "title": "Add a title to your Game/App",
-            "url": "Lipiți adresa URL a jocului aici"
+            "url": "Lipiți adresa URL a jocului aici",
+            "useragent": ""
+        },
+        "import-hint": {
+            "content": "",
+            "title": ""
+        },
+        "images": {
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "Verificați compatibilitatea",
+            "finish": "Finalizare",
+            "install": "Opriți instalarea",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Opriți instalarea",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Continuați să instalați"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Cancel"
+            },
+            "downloading": "",
+            "cancel": "Cancel",
+            "installed": "Instalat",
+            "add": "Adaugă",
+            "badge-launcher": "Lansează"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avansat"
         }
     },
     "specs": {
         "minimum": "Minim",
-        "recommended": "Recomandat"
+        "recommended": "Recomandat",
+        "other": "Other",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "Faceți clic pentru a actualiza",
@@ -224,7 +505,15 @@
         "downloading": "Downloading",
         "extracting": "Extragerea",
         "gog-goodie": "Acest joc nu pare a fi instalabil. Verificați conținutul descărcabil pe https://gog.com/account",
-        "goodie": "Nu se poate instala"
+        "goodie": "Nu se poate instala",
+        "redist": "",
+        "winetricks": "",
+        "importing": "Importă",
+        "moving-short": "Mutare",
+        "moving-preparing": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": ""
     },
     "submenu": {
         "addShortcut": "Adaugă scurtătură",
@@ -240,18 +529,151 @@
         "store": "Pagina magazinului",
         "verify": "Verificați și Reparați",
         "extraInfo": "Informații suplimentare",
-        "logs": "Bușteni"
+        "logs": "Bușteni",
+        "categories": "Categorii",
+        "more": "",
+        "options": "Options"
     },
     "help": {
-        "cloud_save_unsupported": "Acest joc nu acceptă salvări în cloud. Aceste informații sunt furnizate de dezvoltatorii jocului. Unele jocuri implementează propriul sistem de salvare în cloud"
+        "cloud_save_unsupported": "Acest joc nu acceptă salvări în cloud. Aceste informații sunt furnizate de dezvoltatorii jocului. Unele jocuri implementează propriul sistem de salvare în cloud.",
+        "content": {
+            "gamePage": "Arată toate detaliile și acțiunile jocului. Folosește meniul cu 3 puncte pentru mai multe opțiuni."
+        },
+        "title": {
+            "gamePage": "Pagina jocului"
+        }
     },
     "queue": {
         "label": {
             "canceled": "Canceled",
-            "remove": "Remove from Downloads"
+            "remove": "Remove from Downloads",
+            "resume": "",
+            "pause": ""
         }
     },
     "modifyInstall": {
-        "dlcsCollapsible": "DLC-uri"
+        "dlcsCollapsible": "DLC-uri",
+        "redMod": {
+            "collapsible": "",
+            "enable": ""
+        },
+        "nodlcs": "",
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
+    },
+    "third-party-managed": {
+        "header": "Acest joc este gestionat de o aplicație terță",
+        "notice2": "După ce apăsați pe Instalează, Heroic va rula aplicația pentru a finaliza procesul de instalare",
+        "notice1": "Acest joc este gestionat de o aplicație terță: \"{{application_name}}\""
+    },
+    "open-saves-folder": "",
+    "Open": "",
+    "wikiLink": "Informații importante despre acest joc, citește-le:&nbsp;<1>Deschide pagina</1>",
+    "edit-game": {
+        "advanced": "Avansat",
+        "cover": "Copertă",
+        "info": {
+            "cover": "Imagine de copertă",
+            "square": "Imagine pătrată"
+        },
+        "placeholder": {
+            "image": "Lipește un URL al unei imagini"
+        },
+        "reset": "Resetează la setările implicite",
+        "sgdb": {
+            "no-key-link": "Setări → Avansat",
+            "no-key-prefix": "Pentru a căuta pe SteamGridDB imagini de copertă, adaugă o cheie API în"
+        },
+        "square": "Artă pătrată",
+        "title": "Editează jocul"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Realizări",
+            "dlc": "DLC-uri",
+            "installInfo": "Dimensiune descărcare",
+            "launchOptions": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "Cancel",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Jocuri instalate",
+        "cancel": "Cancel",
+        "title": "Jocuri instalate"
     }
 }

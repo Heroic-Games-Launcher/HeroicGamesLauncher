@@ -1,11 +1,6 @@
-import React, { useMemo } from 'react'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader
-} from 'frontend/components/UI/Dialog'
-import sanitizeHtml from 'sanitize-html'
+import { Modal, ModalContent, ModalHeader } from 'frontend/components/UI/Modal'
 import { useTranslation } from 'react-i18next'
+import { useAwaited } from '../../../hooks/useAwaited'
 
 interface GameChangeLogProps {
   title: string
@@ -19,26 +14,23 @@ export default function GameChangeLog({
   backdropClick
 }: GameChangeLogProps) {
   const { t } = useTranslation('gamepage')
-  const santiziedChangeLog = useMemo(() => {
-    const sanitized = sanitizeHtml(changelog, {
-      disallowedTagsMode: 'discard'
-    })
-    return { __html: sanitized }
-  }, [changelog])
+  const sanitizedChangelog = useAwaited(window.api.sanitizeHtml, changelog)
+
+  if (!sanitizedChangelog) return <></>
 
   return (
-    <Dialog showCloseButton onClose={backdropClick}>
-      <DialogHeader onClose={backdropClick}>
+    <Modal showCloseButton onClose={backdropClick}>
+      <ModalHeader>
         {t('game.changelogFor', 'Changelog for {{gameTitle}}', {
           gameTitle: title
         })}
-      </DialogHeader>
-      <DialogContent className="changelogModalContent">
+      </ModalHeader>
+      <ModalContent className="changelogModalContent">
         <div
-          dangerouslySetInnerHTML={santiziedChangeLog}
+          dangerouslySetInnerHTML={{ __html: sanitizedChangelog }}
           className={'gameChangeLog'}
         />
-      </DialogContent>
-    </Dialog>
+      </ModalContent>
+    </Modal>
   )
 }

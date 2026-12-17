@@ -1,11 +1,9 @@
 import { app } from 'electron'
 import { open } from 'fs/promises'
-import path from 'path'
 import { z } from 'zod'
 
 import { TypeCheckedStoreBackend } from '../electron_store'
-import { getLogFile } from './logfile'
-import { logError, logInfo, LogPrefix } from './logger'
+import { getLogFilePath, logError, logInfo, LogPrefix } from '../logger'
 import { sendFrontendMessage } from '../ipc'
 
 import type { UploadedLogData } from 'common/types'
@@ -16,21 +14,26 @@ const uploadedLogFileStore = new TypeCheckedStoreBackend('uploadedLogs', {
   accessPropertiesByDotNotation: false
 })
 
-async function sendRequestToApi(formData: FormData, url = 'https://0x0.st') {
+async function sendRequestToApi(
+  formData: FormData | string,
+  url = 'https://dpaste.com/api/v2/'
+) {
   return fetch(url, {
     body: formData,
     method: 'post',
     headers: {
-      'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`
+      'User-Agent': `HeroicGamesLauncher/${app.getVersion()}`,
+      'Content-Type': 'application/x-www-form-urlencoded'
     }
   }).catch((err) => {
-    logError([`Failed to send data to 0x0.st:`, err], LogPrefix.LogUploader)
+    logError([`Failed to send data to dpaste.com:`, err], LogPrefix.LogUploader)
     return null
   })
 }
 
 const KiB = 1024
 const MiB = KiB * 1024
+const EXPIRY_DAYS = 2
 
 /**
  * Reads the first `size` bytes of a file
@@ -50,29 +53,34 @@ async function readPartOfFile(file: string, size: number) {
 }
 
 /**
- * Uploads the log file of a game / runner / Heroic to https://0x0.st
+ * Uploads the log file of a game / runner / Heroic to https://dpaste.com/api/v2/
  * @param name See {@link UploadedLogData.name}
- * @param appNameOrRunner Used to get the log file path. See {@link getLogFile}
+ * @param getLogFileArgs Used to get the log file path. See {@link getLogFilePath}
  * @returns `false` if an error occurred, otherwise the URL to the uploaded file and {@link UploadedLogData}
  */
 async function uploadLogFile(
   name: string,
-  appNameOrRunner: string
+  getLogFileArgs: Parameters<typeof getLogFilePath>[0]
 ): Promise<false | [string, UploadedLogData]> {
-  const fileLocation = getLogFile(appNameOrRunner)
-  const filename = path.basename(fileLocation)
-
+  const fileLocation = getLogFilePath(getLogFileArgs)
   const fileContents = await readPartOfFile(fileLocation, 10 * MiB)
-  const fileBlob = new Blob([fileContents])
 
-  const formData = new FormData()
-  formData.set('file', fileBlob, filename)
-  formData.set('expires', '24')
+  // const filename = path.basename(fileLocation)
+  // const fileBlob = new Blob([fileContents])
+
+  // const formData = new FormData()
+  // formData.set('file', fileBlob, filename)
+  // formData.set('expires', (EXPIRY_DAYS * 24).toString())
+
+  const formData = `content=${encodeURIComponent(fileContents.toString())}&expiry_days=${EXPIRY_DAYS}`
 
   const response = await sendRequestToApi(formData)
   if (!response) return false
 
-  const token = response.headers.get('X-Token')
+  // TODO: dpaste.com does not support deleting files, there's not token
+  // Setting 1 here so I don't have to remove all the code, in case 0x0.st
+  // starts working in the future. I'll hide the delete option.
+  const token = '1' // response.headers.get('X-Token')
   const responseText = (await response.text()).trim()
   const maybeUrl = z.string().url().safeParse(responseText)
   if (!response.ok || !token || !maybeUrl.success) {
@@ -142,8 +150,8 @@ async function getUploadedLogFiles(): Promise<Record<string, UploadedLogData>> {
   // Filter and delete expired logs
   for (const [key, value] of Object.entries(allStoredLogs)) {
     const timeDifferenceMs = Date.now() - value.uploadedAt
-    const timeDifferenceHours = timeDifferenceMs / 1000 / 60 / 60
-    if (timeDifferenceHours >= 24) {
+    const timeDifferenceDays = timeDifferenceMs / 1000 / 60 / 60 / 24
+    if (timeDifferenceDays >= EXPIRY_DAYS) {
       uploadedLogFileStore.delete(key)
     } else {
       validUploadedLogs[key] = value

@@ -10,7 +10,20 @@
         "move": {
             "message": "这可能需要很长的时间，你确定吗？",
             "path": "选择要移动的位置",
-            "title": "移动游戏安装"
+            "title": "移动游戏安装",
+            "steamMessage": "Steam的存储管理器将打开，以便将此游戏移至另一个驱动器。完成后，Heroic将刷新。",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "否",
         "repair": {
@@ -25,12 +38,18 @@
             "image": "选择图片"
         },
         "sideload": {
-            "exe": "选择可执行文件"
+            "exe": "选择可执行文件",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "保留安装",
-            "message": "要保留已下载的文件吗？",
-            "title": "停止安装"
+            "message": "保留目前已下载的文件以便稍后继续下载，或删除它们以释放磁盘空间。",
+            "title": "现在停止安装？",
+            "removeFromQueue": "从队列中删除",
+            "titleQueued": "从队列中删除",
+            "messageQueued": "目前尚未下载任何内容，因此将其从队列中移除并不会删除任何内容。",
+            "stopDeleteFiles": "停止并删除文件",
+            "stopKeepFiles": "停止并保留文件"
         },
         "uninstall": {
             "checkbox": "移除前缀：{{prefix}}{{newLine}}注：此操作无法撤销，并且会删除没有备份的保存文件。",
@@ -40,16 +59,35 @@
             "prefix_warning": "此游戏的 Wine 前缀是默认前缀。如果你真的想删除它，你必须手动进行。",
             "dlc": "你要卸载此 \"{{title}}\" (DLC) 吗？",
             "cannotUninstallEpic": "安装 Epic 游戏时不能卸载其他 Epic 游戏。",
-            "gameIsRunning": "{{title}} 运行中。关闭此游戏来卸载它。"
+            "gameIsRunning": "{{title}} 运行中。关闭此游戏来卸载它。",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "该游戏有更新，你想要现在更新吗？",
             "title": "游戏需要更新"
         },
-        "wineprefix": "选择 WinePrefix 文件夹",
+        "wineprefix": "选择 Wine 前缀文件夹",
         "yes": "是",
         "close": "关闭",
-        "select-install-path": "选择 Steam 安装路径"
+        "select-install-path": "选择 Steam 安装路径",
+        "selectLaunchOption": {
+            "body": "请为该游戏选择一个启动选项（稍后可在游戏设置中更改）：",
+            "title": "选择启动选项（{{seconds}}s）"
+        },
+        "warning": {
+            "title": "警告"
+        },
+        "sync": {
+            "force_download_warning": "本地保存将被擦除。要继续吗？",
+            "force_upload_warning": "云保存将被覆盖。要继续吗？"
+        },
+        "ok": "是",
+        "offline_warning": {
+            "message": "这款游戏可能无法在离线状态下正常运行。还是要玩吗？",
+            "playAnyway": "仍然运行",
+            "title": "离线警告"
+        },
+        "cancel": "取消"
     },
     "button": {
         "add_to_favourites": "添加到收藏",
@@ -68,7 +106,7 @@
         "remove_from_favourites": "从收藏夹移除",
         "remove_from_recent": "从最近删除",
         "run-exe-first": "先运行安装包",
-        "running-setup": "运行安装",
+        "running-setup": "正在运行安装程序。..",
         "sideload": {
             "edit": "编辑应用/游戏"
         },
@@ -78,7 +116,24 @@
         "details": "详细内容",
         "changelog": "显示更新日志",
         "browse_files": "浏览文件",
-        "browse_wine_prefix": "浏览 Wine Prefix"
+        "browse_wine_prefix": "浏览 Wine Prefix",
+        "play": "开始",
+        "edit-game": "编辑游戏",
+        "favourite": "添加到收藏",
+        "unfavourite": "从收藏夹移除",
+        "backToLibrary": "返回库",
+        "steamStore": "",
+        "back": "返回",
+        "next": "下一步",
+        "skip-installer": {
+            "title": "跳过",
+            "subtitle": "我已经有一个可以运行的游戏可执行文件来玩游戏了"
+        },
+        "run-installer": {
+            "subtitle": "这款游戏附带了一个安装程序，我需要先运行它才能开始玩游戏",
+            "title": "运行安装程序"
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "不支持",
     "disabled": "已禁用",
@@ -93,7 +148,7 @@
         "getting-install-size": "获取安装大小",
         "installSize": "安装大小",
         "language": "语言",
-        "lastPlayed": "上次游玩",
+        "lastPlayed": "上次玩",
         "neverPlayed": "从未玩过",
         "platform": "选择要安装的平台版本",
         "requirements": "系统要求",
@@ -112,8 +167,26 @@
         },
         "changelogFor": "{{gameTitle}} 更新记录",
         "modify": "修改安装",
-        "extra_info": "附加信息",
-        "install_info": "安装信息"
+        "extra_info": "额外信息",
+        "install_info": "安装信息",
+        "achievements": "成就",
+        "details": "游戏详情",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "关于",
+        "detailsSection": "详情",
+        "heroicLogoAlt": "Heroic 游戏启动器",
+        "info": "信息",
+        "installation": "停止安装",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "移动中",
@@ -143,7 +216,22 @@
         "installedInfo": "已安装信息",
         "protondb-compatibility-info": "Proton 兼容性级别",
         "steamdeck-compatibility-info": "SteamDeck 兼容性",
-        "third-party-app": "第三方管理器"
+        "third-party-app": "第三方管理器",
+        "steamdeck": {
+            "unsupported": "不支持",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlcs": "DLC",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": "无 DLC 可用"
     },
     "install": {
         "disk-space-left": "可用空间",
@@ -160,10 +248,25 @@
             "title": "反作弊损坏/被拒",
             "install_anyway": "是（我了解多玩家功能不会正常工作）",
             "multiplayer_message": "反作弊支持损坏或被拒绝。可以打开游戏但多玩家功能不会正常工作。你仍要安装它吗？",
-            "ok": "是",
+            "ok": "确定",
             "disabled_installation": "此游戏使用的反作弊软件与你的操作系统不兼容，或者游戏开发者未启用支持。这意味着多人游戏功能将无法使用，你（或 Heroic 团队）对此无能为力。<br /><br />要安装此游戏并尝试运行，请前往设置、高级，并勾选允许安装反作弊损坏或被拒绝的游戏选项。<br /><br />请注意，目前没有解决方案，你可能会在游戏中面临被封禁的风险。"
         },
-        "flatpak-path-not-writtable": "错误：未授予此路径沙盒访问权限，可能发生数据丢失。"
+        "flatpak-path-not-writtable": "错误：未授予此路径沙盒访问权限，可能发生数据丢失。",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "停止安装",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -171,8 +274,10 @@
             "not-installable-game": "游戏不可安装"
         },
         "playing": {
-            "start": "开始游戏",
-            "stop": "游戏中（停止）"
+            "start": "开始",
+            "stop": "游戏中（停止）",
+            "start_with_logs": "开始游戏（带日志）",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "存档同步中"
@@ -207,27 +312,31 @@
             "specificVersion-pt3": "该版本经过调整以通过 Heroic 运行，因为新版本的 Steam 无法在 macOS 上运行。",
             "installing": "安装中",
             "pleaseWait": "请等待"
-        }
+        },
+        "releaseDate": "发行日期",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "启动选项..."
+        "options": "启动选项...",
+        "default": "默认"
     },
     "not_logged_in": {
         "epic": "你在 Heroic 中未登录 Epic 账号。不要使用商店页面进行登录，请单击下面的按钮：",
         "gog": "你在 Heroic 中未登录 GOG 账号。不要使用商店页面进行登录，请单击下面的按钮：",
         "login": "登录",
         "title": "你未登录",
-        "amazon": "你在 Heroic 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮："
+        "amazon": "你在 Heroic 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
+        "zoom": "您在 Heroic 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮："
     },
     "report_problem": "报告运行此游戏时出现的问题",
     "sdl": {
         "title": "选择要安装的组件"
     },
     "setting": {
-        "use-default-wine-settings": "使用默认的 Wine 设置",
         "winecrossoverbottle": "CrossOver 容器",
         "show-wine-settings": "显示 Wine 设置",
-        "warn-use-default-wine-settings": "请只在你清楚选项的含义时才使用此选项。<br/>多个游戏共享相同的前缀可能带来问题，如果这些游戏的依赖项彼此不兼容的话。"
+        "warn-use-shared-wine-config": "请只在你清楚选项的含义时才使用此选项。<br/>多个游戏共享相同的前缀可能带来问题，如果这些游戏的依赖项彼此不兼容的话。",
+        "use-shared-wine-config": "使用共享 Wine 前置"
     },
     "sideload": {
         "field": {
@@ -239,22 +348,161 @@
             "title": "游戏/应用标题",
             "broser": "浏览器网址",
             "useragent": "自定义 User Agent",
-            "fullscreen": "启动全屏（按 F11 退出）"
+            "fullscreen": "启动全屏（按 F11 退出）",
+            "image-hint": "",
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "粘贴图片 URL 计算机中选择一张",
             "title": "添加标题到你的“游戏/应用”",
             "url": "在此处粘贴游戏网址",
-            "useragent": "在这里写一个定制的 user agent，该 UA 将用于此浏览器应用/游戏"
+            "useragent": "在这里写一个定制的 user agent，将用于此浏览器应用/游戏"
         },
         "import-hint": {
-            "title": "重要！你是否正添加一款来自 Epic/GOG/Amazon 商店的游戏？请单击此处！",
+            "title": "重要！你正添加一款来自 Epic/GOG/Amazon 的游戏吗？请点击此处！",
             "content": "不要用此功能来添加。<br />正确做法是， <3>登录</3> 商店账号，在你的库中寻找该游戏，打开安装对话框,，单击 &quot;导入游戏&quot; 按钮"
+        },
+        "images": {
+            "summary": "图片",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "检查兼容性",
+            "finish": "完成",
+            "images": "图片",
+            "install": "停止安装",
+            "install-desc": "运行安装程序",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "停止安装",
+                "options": "选项"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "保留安装"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "重试",
+            "add-again": "",
+            "next-steps": "",
+            "badge-launcher": "启动",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "取消"
+            },
+            "downloading": "",
+            "cancel": "取消",
+            "installed": "已安装",
+            "add": "添加"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "高级"
         }
     },
     "specs": {
         "minimum": "最低配置",
-        "recommended": "推荐配置"
+        "recommended": "推荐配置",
+        "notes": "附注",
+        "other": "其他"
     },
     "status": {
         "clickToUpdate": "单击更新",
@@ -284,7 +532,13 @@
         "goodie": "不可安装",
         "prerequisites": "正在安装必需的库等",
         "winetricks": "正在应用 Wintricks 修复",
-        "redist": "正在安装 Redistributables 包 ({{redist}})"
+        "redist": "正在安装 Redistributables 包 ({{redist}})",
+        "importing": "导入中",
+        "unavailable": "无 DLC 可用",
+        "moving-preparing": "准备中……",
+        "delisted": "",
+        "moving-short": "移动中",
+        "removed": "移除"
     },
     "submenu": {
         "addShortcut": "添加快捷方式",
@@ -301,10 +555,12 @@
         "verify": "验证和修复",
         "extraInfo": "额外信息",
         "logs": "日志",
-        "categories": "分类"
+        "categories": "分类",
+        "more": "",
+        "options": "选项"
     },
     "help": {
-        "cloud_save_unsupported": "本游戏不支持云存档。此信息由游戏开发商提供。有些游戏部署了自己的云保存系统",
+        "cloud_save_unsupported": "本游戏不支持云存档。此信息由游戏开发商提供。有些游戏部署了自己的云存档系统。",
         "content": {
             "gamePage": "显示所有游戏详情和操作。使用三点菜单查看更多选项。"
         },
@@ -319,7 +575,12 @@
             "collapsible": "REDmod 集成",
             "enable": "启用 mods"
         },
-        "versionCollapsable": "游戏版本"
+        "versionCollapsable": "游戏版本",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "此游戏由第三方程序管理",
@@ -335,5 +596,109 @@
             "remove": "从下载中删除",
             "canceled": "已取消"
         }
+    },
+    "open-saves-folder": "打开保存文件夹",
+    "edit-game": {
+        "advanced": "高级",
+        "sgdb": {
+            "no-key-link": "设置 → 高级",
+            "no-key-prefix": "要在 SteamGridDB 中搜索封面，请添加 API 密钥"
+        },
+        "placeholder": {
+            "image": "在此粘贴映像 URL"
+        },
+        "title": "编辑应用/游戏",
+        "cover": "封面艺术",
+        "info": {
+            "cover": "封面图片",
+            "square": "方形图片"
+        },
+        "reset": "重设为默认",
+        "square": "方形艺术"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "免费",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "成就",
+            "dlc": "DLC",
+            "installInfo": "下载大小",
+            "launchOptions": "启动选项",
+            "storeInfo": "系统信息"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "取消",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "已安装的游戏",
+        "cancel": "取消",
+        "title": "已安装的游戏"
     }
 }

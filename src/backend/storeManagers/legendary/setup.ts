@@ -1,16 +1,17 @@
 import { join } from 'path'
-import { getGameInfo } from './games'
-import { getInstallInfo } from './library'
+import { libraryManagerMap } from '..'
 import { sendGameStatusUpdate } from 'backend/utils'
 import { enable, getStatus, isEnabled } from './eos_overlay/eos_overlay'
 import { split } from 'shlex'
-import { logError, LogPrefix } from 'backend/logger/logger'
+import { logError, LogPrefix } from 'backend/logger'
 import { runWineCommand } from 'backend/launcher'
 import { GameConfig } from 'backend/game_config'
 import { epicRedistPath } from './constants'
+import { isLinux } from 'backend/constants/environment'
+import LogWriter from 'backend/logger/log_writer'
 
-export const legendarySetup = async (appName: string) => {
-  const gameInfo = getGameInfo(appName)
+export const legendarySetup = async (appName: string, logWriter: LogWriter) => {
+  const gameInfo = libraryManagerMap['legendary'].getGame(appName).getGameInfo()
   if (!gameInfo) {
     return
   }
@@ -41,10 +42,14 @@ export const legendarySetup = async (appName: string) => {
   if (
     gameInfo.install.platform &&
     winPlatforms.includes(gameInfo.install.platform) &&
-    !gameInfo.isEAManaged
+    !gameInfo.isEAManaged &&
+    !gameInfo.isUbisoftManaged
   ) {
     try {
-      const info = await getInstallInfo(appName, gameInfo.install.platform)
+      const info = await libraryManagerMap['legendary'].getInstallInfo(
+        appName,
+        gameInfo.install.platform
+      )
       if (
         info.manifest.prerequisites &&
         info.manifest.prerequisites.path.length > 0
@@ -84,11 +89,34 @@ export const legendarySetup = async (appName: string) => {
     } catch (e) {
       logError(`Failed to run EA App installer ${e}`, LogPrefix.Legendary)
     }
+  } else if (gameInfo.isUbisoftManaged) {
+    const installerPath = join(epicRedistPath, 'UbisoftConnectInstaller.exe')
+    console.log('Installing', installerPath)
+    try {
+      await runWineCommand({
+        gameSettings,
+        commandParts: [installerPath, '/S'],
+        wait: true,
+        protonVerb: 'run'
+      })
+    } catch (e) {
+      logError(`Failed to run Ubisoft installer ${e}`, LogPrefix.Legendary)
+    }
   }
 
-  const isOverlayEnabled = await isEnabled(appName)
+  // We only want to enable the EOS Overlay on linux
+  // On windows, the overlay is installed globally
+  // On mac, the overlay doesn't work
+  if (isLinux) {
+    const isOverlayEnabled = await isEnabled(appName)
 
-  if (getStatus().isInstalled && !isOverlayEnabled) {
-    await enable(appName)
+    if (!isOverlayEnabled) {
+      if (getStatus().isInstalled) {
+        void logWriter.logInfo('EOS Overlay: Enabling')
+        await enable(appName)
+      } else {
+        void logWriter.logInfo('EOS Overlay: Not Installed')
+      }
+    }
   }
 }

@@ -10,7 +10,20 @@
         "move": {
             "message": "Dette kan ta lang tid, er du sikker?",
             "path": "Velg hvor du ønsker å flytte filene",
-            "title": "Flytt spill-installasjon"
+            "title": "Flytt spill-installasjon",
+            "steamMessage": "Steams lagringshåndterer vil nå flytte spillet til en annen diskstasjon. Heroic vil oppdatere seg når Steam er ferdig.",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "NEI",
         "repair": {
@@ -25,12 +38,18 @@
             "image": "Velg bilde"
         },
         "sideload": {
-            "exe": "Velg kjørbar fil"
+            "exe": "Velg kjørbar fil",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Fortsett å installere",
             "message": "Behold nedlastede filer?",
-            "title": "Stopp installasjon"
+            "title": "Stopp installasjon",
+            "removeFromQueue": "Fjern fra køen",
+            "titleQueued": "Fjern fra køen",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Fjern prefix: {{prefix}}{{newLine}}Merk: Dette kan ikke angres og vil også slette ikke-sikkerhetskopierte lagringsfiler.",
@@ -41,7 +60,8 @@
             "prefix_warning": "Wineprefikset for dette spillet er standardprefikset. Hvis du virkelig vil slette det, må du gjøre det manuelt.",
             "dlc": "Vil du avinstallere \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Epic spill kan ikke avinstalleres når et annet Epic spill installeres.",
-            "gameIsRunning": "{{title}} kjører. Lukk spillet for å avinstallere det."
+            "gameIsRunning": "{{title}} kjører. Lukk spillet for å avinstallere det.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Dette spillet har en oppdatering. Vil du installere oppdatering nå?",
@@ -50,7 +70,25 @@
         "wineprefix": "Velg Wine-prefiksmappe",
         "yes": "Ja",
         "close": "Lukk",
-        "select-install-path": "Velg installasjonssti for Steam"
+        "select-install-path": "Velg installasjonssti for Steam",
+        "warning": {
+            "title": "Advarsel"
+        },
+        "selectLaunchOption": {
+            "body": "Velg et oppstartsalternativ for dette spillet (det kan endres senere i spillinnstillingene):",
+            "title": "Velg oppstartsalternativ ({{seconds}}s)"
+        },
+        "sync": {
+            "force_download_warning": "Lokale lagringsfiler vil slettes. Vil du fortsette?",
+            "force_upload_warning": "Lagrede filer på skyen vil overskrives. Vil du fortsette?"
+        },
+        "offline_warning": {
+            "message": "Det kan hende at dette spillet ikke fungerer uten internett. Vil du spille det allikevel?",
+            "playAnyway": "Spill likevel",
+            "title": "Offline-advarsel"
+        },
+        "ok": "OK",
+        "cancel": "Avbryt"
     },
     "button": {
         "add_to_favourites": "Legg til i favoritter",
@@ -79,7 +117,24 @@
         "details": "Detaljer",
         "changelog": "Vis endringslogg",
         "browse_wine_prefix": "Bla gjennom Wine Prefix",
-        "browse_files": "Bla gjennom filer"
+        "browse_files": "Bla gjennom filer",
+        "play": "Spill",
+        "edit-game": "Rediger spill",
+        "backToLibrary": "Tilbake til biblioteket",
+        "favourite": "Legg til i favoritter",
+        "unfavourite": "Fjern fra favoritter",
+        "steamStore": "Åpne Steam-side",
+        "back": "Tilbake",
+        "next": "Neste",
+        "skip-installer": {
+            "title": "Hopp over",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Ustøttet",
     "disabled": "Deaktivert",
@@ -113,8 +168,27 @@
         },
         "modify": "Endre installasjonen",
         "changelogFor": "Endringslogg for {{gameTitle}}",
-        "extra_info": "Ekstra info",
-        "install_info": "Installasjonsinfo"
+        "extra_info": "Ekstra",
+        "install_info": "Installasjonsinfo",
+        "achievements": "Prestasjoner",
+        "hoursPlayed": "{{hours}} timer spilt",
+        "about": "Om",
+        "details": "Spilldetaljer",
+        "hoursPlayedShort": "{{hours}} timer",
+        "overview": "Oversikt",
+        "tabs": "Spillinformasjon",
+        "detailsSection": "Detaljer",
+        "installation": "Stopp installasjon",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "heroicLogoAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Flytter",
@@ -144,7 +218,22 @@
         "installedInfo": "Installert informasjon",
         "protondb-compatibility-info": "Proton-kompatibilitetsnivå",
         "steamdeck-compatibility-info": "SteamDeck-kompatibilitet",
-        "third-party-app": "Tredjepartsbehandler"
+        "third-party-app": "Tredjepartsbehandler",
+        "developer": "Utvikler",
+        "genres": "Sjanger",
+        "steamdeck": {
+            "playable": "Spillbart",
+            "unknown": "Ukjent",
+            "unsupported": "Ikke kompatibelt",
+            "verified": "Verifisert"
+        },
+        "dlcs": "DLC",
+        "dlc": {
+            "disabled": "Deaktivert — trykk for å aktivere",
+            "enabled": "Aktivert — trykk for å deaktivere",
+            "notBought": "Ikke eid"
+        },
+        "scoreNotAvailable": "Ingen DLC tilgjengelig"
     },
     "install": {
         "disk-space-left": "Plass tilgjengelig",
@@ -162,7 +251,22 @@
             "cancel": "Nei",
             "title": "Anti-juks ødelagt/avvist"
         },
-        "flatpak-path-not-writtable": "Feil: Sandkassetilgang ikke gitt til denne stien, datatap vil forekomme."
+        "flatpak-path-not-writtable": "Feil: Sandkassetilgang ikke gitt til denne stien, datatap vil forekomme.",
+        "free": "gratis",
+        "steam-no-libraries": "Ingen biblioteksmapper fra Steam ble funnet — legg til en diskstasjon i Steam først.",
+        "steam-path": "Installasjonssti (Steam-bibliotek)",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC",
+            "installation": "Stopp installasjon",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -170,8 +274,10 @@
             "not-installable-game": "Spillet kan IKKE installeres"
         },
         "playing": {
-            "start": "Spill nå",
-            "stop": "Spiller (Stopp)"
+            "start": "Spill",
+            "stop": "Spiller (Stopp)",
+            "start_with_logs": "Spill med logging",
+            "start_with_logs_hint": "Starter spillet og loggfører hva spillet gjør, noe som kan hjelpe deg hvis du vil rapportere inn et problem"
         },
         "saves": {
             "syncing": "Synkroniserer spill-lagringer"
@@ -181,7 +287,7 @@
         "redist": "Installerer redistributables",
         "winetricks": "Installerer Winetricks-pakker",
         "steam": {
-            "pleaseWait": "Please wait...",
+            "pleaseWait": "Please wait",
             "abort": "Avbryt installering",
             "cancel": "Avbryt installering",
             "compatibility": "Vær oppmerksom på at ikke alle spill kommer til å fungere, og til og med hvis de gjør det, er det ikke garantert at de fungerer som forventet.",
@@ -195,28 +301,41 @@
             "installing": "Installerer",
             "launch": "Start Steam med Heroics kompatibilitetslag",
             "launching": "Starter Steam...",
-            "macOS": "macOS 14.0 eller nyere"
-        }
+            "macOS": "macOS 14.0 eller nyere",
+            "install-tooltip": "Dette installerer Windows-versjonen av Steam og kjører det gjennom et Heroic-kompatibilitetslag. \n\n    Noen spill, spesielt eldre spill, nyere 3D-spill, eller de med antijukseprogramvare, kan hende at ikke fungerer riktig. \n\n    ",
+            "notification": "Heroic vil si ifra når installasjonen er ferdig.",
+            "patience": "Hvis du ønsker å fortsette, bemerk at det kan ta noen minutter å fullføre, avhengig av internetthastigheten og systemkonfigurasjonen din.",
+            "ram": "8 GB RAM",
+            "recommended": "Anbefalte spesifikasjoner for en bedre opplevelse",
+            "select-path": "Velg innstallasjonsmappe for Steam",
+            "specificVersion-pt1": "Dette vil laste den en spesifikk versjon av Steam fra",
+            "specificVersion-pt2": "archive.org",
+            "specificVersion-pt3": "som har blitt modifisert for å fungere gjennom Heroic, siden nyere versjoner av Steam ikke fungerer på macOS."
+        },
+        "releaseDate": "Utgivelsesdato",
+        "steam-family-share": "Steam Familiedeling"
     },
     "launch": {
-        "options": "Startalternativer..."
+        "options": "Startalternativer...",
+        "default": "Standard"
     },
     "not_logged_in": {
         "epic": "Du er ikke logget inn med en Epic-konto i Heroic. Ikke bruk butikksiden for å logge inn, klikk i stedet på følgende knapp:",
         "gog": "Du er ikke logget inn med en GOG-konto i Heroic. Ikke bruk butikksiden for å logge inn, klikk i stedet på følgende knapp:",
         "login": "Logg inn",
         "title": "Du er IKKE logget inn",
-        "amazon": "Du er ikke logget inn med en Amazon-konto i Heroic. Ikke bruk butikksiden for å logge inn, klikk i stedet på følgende knapp:"
+        "amazon": "Du er ikke logget inn med en Amazon-konto i Heroic. Ikke bruk butikksiden for å logge inn, klikk i stedet på følgende knapp:",
+        "zoom": "Du har ikke logget inn i Zoom med Heroic. Ikke bruk butikksiden for å logge inn. Bruk heller følgende knapp istedenfor:"
     },
     "report_problem": "Rapporter et problem med å kjøre dette spillet",
     "sdl": {
         "title": "Velg komponenter som skal installeres"
     },
     "setting": {
-        "use-default-wine-settings": "Bruk standard Wine-innstillinger",
         "winecrossoverbottle": "CrossOver Bottle",
         "show-wine-settings": "Vis Wine-innstillinger",
-        "warn-use-default-wine-settings": "Bruk kun dette alternativet hvis du vet hva du gjør.<br/>Å dele samme prefiks for flere spill kan skape problemer hvis avhengighetene deres er inkompatible."
+        "warn-use-shared-wine-config": "Bruk kun dette alternativet hvis du vet hva du gjør.<br/>Å dele samme prefiks for flere spill kan skape problemer hvis avhengighetene deres er inkompatible.",
+        "use-shared-wine-config": "Bruk delt Wine-prefiks"
     },
     "sideload": {
         "field": {
@@ -228,7 +347,20 @@
             "title": "Spill/app tittel",
             "broser": "NettleserURL",
             "fullscreen": "Start fullskjerm (F11 for å avslutte)",
-            "useragent": "Egendefinert brukeragent"
+            "useragent": "Egendefinert brukeragent",
+            "cover-hint": "Forside/Heltekunst (klikk på bildet for å søke på SteamGridDB)",
+            "image-hint": "Stående forsidekunst (klikk på bildet for å søke på SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Lim inn en bilde-URL her eller velg et bilde fra datamaskinen din",
@@ -239,11 +371,137 @@
         "import-hint": {
             "content": "IKKE bruk denne egenskapen for det. <br /> Bruk heller, <3>logg inn på</3> butikken, let etter spillet i biblioteket ditt, åpne installasjonsdialogen, og klikk på &quot;Importer Spill&quot; knappen",
             "title": "Viktig! Legger du til et spill fra Epic/GOG/Amazon? Klikk her!"
+        },
+        "images": {
+            "summary": "Bilder",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "finish": "Fullfør",
+            "images": "Bilder",
+            "install": "Stopp installasjon",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": "",
+            "compat": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Stopp installasjon",
+                "options": "Options"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Fortsett å installere"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Avbryt"
+            },
+            "downloading": "",
+            "cancel": "Avbryt",
+            "installed": "Installert",
+            "add": "Legg til",
+            "badge-launcher": "Start"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Avansert"
         }
     },
     "specs": {
         "minimum": "Minimum",
-        "recommended": "Anbefalt"
+        "recommended": "Anbefalt",
+        "notes": "Bemerkninger",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Klikk for å oppdatere",
@@ -272,7 +530,14 @@
         "gog-goodie": "Dette spillet ser ikke ut til å være installerbart. Sjekk nedlastbart innhold på https://gog.com/account",
         "goodie": "Kan ikke installeres",
         "winetricks": "Aktiverer Winetricks-rettelser",
-        "redist": "Installerer Redistributables ({{redist}})"
+        "redist": "Installerer Redistributables ({{redist}})",
+        "importing": "Imporerer",
+        "removed": "Fjern",
+        "unavailable": "Ingen DLC tilgjengelig",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "Flytter",
+        "paused": "Satt på pause"
     },
     "submenu": {
         "addShortcut": "Legg til snarvei",
@@ -289,10 +554,12 @@
         "verify": "Bekreft og reparer",
         "extraInfo": "Ekstra info",
         "logs": "Logger",
-        "categories": "Kategorier"
+        "categories": "Kategorier",
+        "more": "Mer",
+        "options": "Options"
     },
     "help": {
-        "cloud_save_unsupported": "Dette spillet støtter ikke skylagring. Denne informasjonen er gitt av spillutviklerne. Noen spill implementerer sitt eget skylagringssystem",
+        "cloud_save_unsupported": "Dette spillet støtter ikke skylagring. Denne informasjonen er gitt av spillutviklerne. Noen spill implementerer sitt eget skylagringssystem.",
         "title": {
             "gamePage": "Spillside"
         },
@@ -307,7 +574,12 @@
             "collapsible": "REDmod-integrering",
             "enable": "Aktiver modifikasjoner"
         },
-        "versionCollapsable": "Spillversjon"
+        "versionCollapsable": "Spillversjon",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Dette spillet administreres av en tredjepartsapplikasjon",
@@ -323,5 +595,109 @@
         }
     },
     "wikiLink": "Viktig informasjon om dette spillet: les dette:&nbsp;<1>Åpne side</1>",
-    "Open": "Åpne"
+    "Open": "Åpne",
+    "open-saves-folder": "Åpne mappen med spilllageringer",
+    "edit-game": {
+        "advanced": "Avansert",
+        "cover": "Omslagskunst",
+        "info": {
+            "cover": "Bred forside",
+            "square": "Stående forside"
+        },
+        "placeholder": {
+            "image": "Lim inn en bildelenke"
+        },
+        "reset": "Tilbakestill til standard",
+        "sgdb": {
+            "no-key-link": "Innstillinger → Avansert",
+            "no-key-prefix": "For å søke etter forsidebilder i SteamGridDB, legg til en API-nøkkel i"
+        },
+        "square": "Stående forsidekunst",
+        "title": "Rediger spill"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Mapper installert av itch.io-appen er fullstendig importert, inkludert oppdateringer. For alle andre mapper kan ikke Heroic finne oppdateringer, og avinstallering vil ikke slette spillfilene."
+        },
+        "status": {
+            "unowned": "Ikke eid",
+            "free": "",
+            "bundle": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Prestasjoner",
+            "dlc": "DLC",
+            "installInfo": "Nedlastningsstørrelse",
+            "launchOptions": "Startalternativer",
+            "storeInfo": "Systeminformasjon"
+        },
+        "loggedOut": {
+            "failed": "Innhenting av {{data}} mislyktes.",
+            "message": "Det kan hende at nettfunksjoner ikke fungerer.",
+            "title": "Steam-konto er ikke logget inn på Heroic"
+        }
+    },
+    "store_status_warning": {
+        "agree": "Jeg samtykker",
+        "cancel": "Avbryt",
+        "title": "Advarsel",
+        "removed": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installerte spill",
+        "cancel": "Avbryt",
+        "title": "Installerte spill"
+    }
 }

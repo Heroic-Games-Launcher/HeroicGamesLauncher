@@ -1,9 +1,14 @@
-import { ExecResult, GameSettings, Runner, WineCommandArgs } from 'common/types'
+import {
+  ExecResult,
+  GameSettings,
+  Runner,
+  Tool,
+  WineCommandArgs
+} from 'common/types'
 
 import {
   existsSync,
   readFileSync,
-  writeFile,
   writeFileSync,
   readdirSync,
   copyFile,
@@ -15,29 +20,24 @@ import {
 import { spawn } from 'child_process'
 import {
   axiosClient,
-  calculateEta,
   downloadFile,
   execAsync,
   extractFiles,
-  getWineFromProton,
-  spawnAsync,
-  writeConfig
+  getWineFromProton
 } from '../utils'
 import { execOptions } from 'backend/constants/others'
-import { logError, logInfo, LogPrefix, logWarning } from '../logger/logger'
+import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import i18next from 'i18next'
 import { dirname, join } from 'path'
 import { isOnline } from '../online_monitor'
-import { notify, showDialogBoxModalAuto } from '../dialog/dialog'
+import { showDialogBoxModalAuto } from '../dialog/dialog'
 import {
-  prepareWineLaunch,
   runWineCommand,
   setupEnvVars,
   setupWineEnvVars,
-  validWine,
-  verifyWinePrefix
+  validWine
 } from '../launcher'
-import { chmod, mkdir, readFile } from 'fs/promises'
+import { chmod, copyFile as copyFilePromise, readFile } from 'fs/promises'
 import {
   any_gpu_supports_version,
   get_nvngx_path,
@@ -45,33 +45,49 @@ import {
 } from '../utils/graphics/vulkan'
 import { lt as semverLt } from 'semver'
 import { createAbortController } from '../utils/aborthandler/aborthandler'
-import { gameManagerMap } from '../storeManagers'
+import { libraryManagerMap } from '../storeManagers'
 import { sendFrontendMessage } from '../ipc'
 import {
   DAYS,
   downloadFile as downloadFileInet
 } from '../utils/inet/downloader'
 import { getUmuPath, isUmuSupported } from 'backend/utils/compatibility_layers'
-import { addNewApp } from 'backend/storeManagers/sideload/library'
-import { GlobalConfig } from 'backend/config'
+import { summarizeError } from 'backend/utils/error_summary'
 import { toolsPath, userHome } from 'backend/constants/paths'
-import { isLinux, isMac, isWindows } from 'backend/constants/environment'
+import {
+  isIntelMac,
+  isLinux,
+  isMac,
+  isWindows
+} from 'backend/constants/environment'
+import './dxmt'
+import { Game } from '../../common/types/game_manager'
+import { steamToolPrefix } from 'backend/storeManagers/steam/launch_options'
 
-interface Tool {
-  name: string
-  url: string
-  os: string
-  strip?: number
+type ReleasesResponse = {
+  assets: {
+    name: string
+    browser_download_url: string
+  }[]
 }
 
-async function installOrUpdateTool(tool: Tool) {
+export async function installOrUpdateTool(tool: Tool) {
   if (tool.os !== process.platform) return
 
   const {
     data: { assets }
-  } = await axiosClient.get(tool.url)
+  } = await axiosClient.get<ReleasesResponse>(tool.url)
 
-  const { name, browser_download_url: downloadUrl } = assets[0]
+  let asset = assets[0]
+  if (tool.name === 'dxvk-macOS' && asset.name.includes('-builtin')) {
+    // Do not use -builtin asset for dxvk macos
+    // TODO: implement proper use of the -builtin using the WINEDLLPATH_PREPEND
+    // env variable, check https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/pull/5342#issuecomment-3936553327
+    // for more details
+    asset = assets.find((asset) => asset.name.endsWith('repack.tar.gz'))!
+  }
+  const { name, browser_download_url: downloadUrl } = asset
+
   const latestVersion = name.replace('.tar.gz', '').replace('.tar.xz', '')
   const latestVersionArchivePath = `${toolsPath}/${tool.name}/${name}`
 
@@ -90,7 +106,7 @@ async function installOrUpdateTool(tool: Tool) {
 
   mkdirSync(join(toolsPath, tool.name), { recursive: true })
 
-  logInfo([`Updating ${tool.name} to:`, latestVersion], LogPrefix.DXVKInstaller)
+  logInfo([`Updating ${tool.name} to:`, latestVersion], LogPrefix.ToolInstaller)
 
   try {
     await downloadFile({
@@ -101,20 +117,34 @@ async function installOrUpdateTool(tool: Tool) {
   } catch (error) {
     logWarning(
       [`Error when downloading ${tool.name}`, error],
-      LogPrefix.DXVKInstaller
+      LogPrefix.ToolInstaller
     )
-    showDialogBoxModalAuto({
-      title: i18next.t('box.error.dxvk.title', 'DXVK/VKD3D error'),
-      message: i18next.t(
+
+    let title = ''
+    let message = ''
+
+    if (tool.name === 'dxmt') {
+      title = i18next.t('box.error.dxmt.title', 'DXMT download error')
+      message = i18next.t(
+        'box.error.dxmt.message',
+        'Error downloading DXMT! Check your connection!'
+      )
+    } else {
+      title = i18next.t('box.error.dxvk.title', 'DXVK/VKD3D error')
+      message = i18next.t(
         'box.error.dxvk.message',
         'Error installing DXVK/VKD3D! Check your connection!'
-      ),
+      )
+    }
+    showDialogBoxModalAuto({
+      title,
+      message,
       type: 'ERROR'
     })
     return
   }
 
-  logInfo(`Downloaded ${tool.name}, extracting...`, LogPrefix.DXVKInstaller)
+  logInfo(`Downloaded ${tool.name}, extracting...`, LogPrefix.ToolInstaller)
 
   const extractDestination = join(toolsPath, tool.name, latestVersion)
   mkdirSync(extractDestination, { recursive: true })
@@ -127,7 +157,7 @@ async function installOrUpdateTool(tool: Tool) {
 
   if (extractResult.status === 'done') {
     writeFileSync(installedVersionStorage, latestVersion)
-    logInfo(`${tool.name} updated!`, LogPrefix.DXVKInstaller)
+    logInfo(`${tool.name} updated!`, LogPrefix.ToolInstaller)
   }
 }
 
@@ -139,7 +169,7 @@ export const DXVK = {
     if (!isOnline()) {
       logWarning(
         'App offline, skipping possible DXVK update.',
-        LogPrefix.DXVKInstaller
+        LogPrefix.ToolInstaller
       )
       return
     }
@@ -163,12 +193,26 @@ export const DXVK = {
       },
       {
         name: 'dxvk-macOS',
-        url: 'https://api.github.com/repos/Gcenx/DXVK-macOS/releases/latest',
+        // url: 'https://api.github.com/repos/Gcenx/DXVK-macOS/releases/latest',
+        // TODO: go back to using latest once we implement the WINEDLLPATH_PREPEND
+        // env variable for dxvk-macos and dxmt
+        url: 'https://api.github.com/repos/Gcenx/DXVK-macOS/releases/tags/v1.10.3-20230507-repack',
         os: 'darwin'
       }
     ]
 
-    await Promise.all(tools.map(installOrUpdateTool))
+    await Promise.all(
+      tools.map((tool) =>
+        installOrUpdateTool(tool).catch((error) => {
+          // A blocked or rate limited GitHub API must not break the other
+          // tools, nor surface as an unhandled rejection.
+          logWarning(
+            `Could not update ${tool.name}: ${summarizeError(error)}`,
+            LogPrefix.ToolInstaller
+          )
+        })
+      )
+    )
   },
 
   installRemove: async (
@@ -180,7 +224,16 @@ export const DXVK = {
       // we don't want to install dxvk on the toolkit prefix since it breaks Apple's implementation
       logWarning(
         'Skipping DXVK install on Game Porting Toolkit prefix!',
-        LogPrefix.DXVKInstaller
+        LogPrefix.ToolInstaller
+      )
+      return true
+    }
+
+    if (isMac && gameSettings.wineVersion.name.endsWith('-DXMT')) {
+      // we don't want to install dxvk if we use DXMT
+      logWarning(
+        'Skipping DXVK install on Wine Staging with DXMT!',
+        LogPrefix.ToolInstaller
       )
       return true
     }
@@ -196,7 +249,7 @@ export const DXVK = {
     if (!isValidPrefix) {
       logWarning(
         'DXVK cannot be installed on a Proton or a invalid prefix!',
-        LogPrefix.DXVKInstaller
+        LogPrefix.ToolInstaller
       )
       // will return true anyway because otherwise the toggle will be stuck and the prefix might just not be crated yet.
       return true
@@ -207,11 +260,11 @@ export const DXVK = {
     const is64bitPrefix = existsSync(`${winePrefix}/drive_c/windows/syswow64`)
 
     if (!is64bitPrefix) {
-      logWarning('32-bit prefix detected!', LogPrefix.DXVKInstaller)
+      logWarning('32-bit prefix detected!', LogPrefix.ToolInstaller)
     }
 
     if (!existsSync(`${toolsPath}/${tool}/latest_${tool}`)) {
-      logWarning('dxvk not found!', LogPrefix.DXVKInstaller)
+      logWarning('dxvk not found!', LogPrefix.ToolInstaller)
       await DXVK.getLatest()
     }
 
@@ -222,9 +275,12 @@ export const DXVK = {
     const toolPathx32 = `${toolsPath}/${tool}/${globalVersion}/${
       tool === 'vkd3d' ? 'x86' : 'x32'
     }`
+
     const dlls32 = readdirSync(toolPathx32)
+
     const toolPathx64 = `${toolsPath}/${tool}/${globalVersion}/x64`
     const dlls64 = readdirSync(toolPathx64)
+
     const currentVersionCheck = `${winePrefix}/current_${tool}`
     let currentVersion = ''
 
@@ -235,19 +291,19 @@ export const DXVK = {
     }
 
     if (action === 'restore') {
-      logInfo(`Removing ${tool} version information`, LogPrefix.DXVKInstaller)
+      logInfo(`Removing ${tool} version information`, LogPrefix.ToolInstaller)
       if (existsSync(currentVersionCheck)) {
         rm(currentVersionCheck, { force: true }, (err) => {
           if (err) {
             logError(
               [`Error removing ${tool} version information`, err],
-              LogPrefix.DXVKInstaller
+              LogPrefix.ToolInstaller
             )
           }
         })
       }
 
-      logInfo('Removing DLL overrides', LogPrefix.DXVKInstaller)
+      logInfo('Removing DLL overrides', LogPrefix.ToolInstaller)
 
       // unregister the dlls on the wine prefix
       if (is64bitPrefix) {
@@ -287,7 +343,7 @@ export const DXVK = {
         })
       })
 
-      logInfo('Removing DXVK DLLs', LogPrefix.DXVKInstaller)
+      logInfo('Removing DXVK DLLs', LogPrefix.ToolInstaller)
 
       // removing DXVK dlls
       let dllsToRemove
@@ -307,12 +363,12 @@ export const DXVK = {
         try {
           rmSync(dllFile)
         } catch (err) {
-          logError([`Error removing ${dllFile}`, err], LogPrefix.DXVKInstaller)
+          logError([`Error removing ${dllFile}`, err], LogPrefix.ToolInstaller)
         }
       })
 
       // Restore stock Wine libraries
-      logInfo('Restoring Wine stock DLLs', LogPrefix.DXVKInstaller)
+      logInfo('Restoring Wine stock DLLs', LogPrefix.ToolInstaller)
 
       await runWineCommand({
         gameSettings,
@@ -323,58 +379,51 @@ export const DXVK = {
       return true
     }
 
-    logInfo([`installing ${tool} on...`, prefix], LogPrefix.DXVKInstaller)
+    logInfo([`installing ${tool} on...`, prefix], LogPrefix.ToolInstaller)
 
     if (currentVersion === globalVersion) {
-      logInfo(`${tool} already installed!`, LogPrefix.DXVKInstaller)
+      logInfo(`${tool} already installed!`, LogPrefix.ToolInstaller)
       return true
     }
 
     // copy the new dlls to the prefix
+    const copyTasks: Promise<void>[] = []
     if (is64bitPrefix) {
       dlls32.forEach((dll) => {
-        copyFile(
-          `${toolPathx32}/${dll}`,
-          `${winePrefix}/drive_c/windows/syswow64/${dll}`,
-          (err) => {
-            if (err) {
-              logError(
-                [`Error when copying ${dll}`, err],
-                LogPrefix.DXVKInstaller
-              )
-            }
-          }
+        copyTasks.push(
+          copyFilePromise(
+            `${toolPathx32}/${dll}`,
+            `${winePrefix}/drive_c/windows/syswow64/${dll}`
+          )
         )
       })
       dlls64.forEach((dll) => {
-        copyFile(
-          `${toolPathx64}/${dll}`,
-          `${winePrefix}/drive_c/windows/system32/${dll}`,
-          (err) => {
-            if (err) {
-              logError(
-                [`Error when copying ${dll}`, err],
-                LogPrefix.DXVKInstaller
-              )
-            }
-          }
+        copyTasks.push(
+          copyFilePromise(
+            `${toolPathx64}/${dll}`,
+            `${winePrefix}/drive_c/windows/system32/${dll}`
+          )
         )
       })
     } else {
       dlls32.forEach((dll) => {
-        copyFile(
-          `${toolPathx32}/${dll}`,
-          `${winePrefix}/drive_c/windows/system32/${dll}`,
-          (err) => {
-            if (err) {
-              logError(
-                [`Error when copying ${dll}`, err],
-                LogPrefix.DXVKInstaller
-              )
-            }
-          }
+        copyTasks.push(
+          copyFilePromise(
+            `${toolPathx32}/${dll}`,
+            `${winePrefix}/drive_c/windows/system32/${dll}`
+          )
         )
       })
+    }
+
+    try {
+      await Promise.all(copyTasks)
+    } catch (err) {
+      logError(
+        [`Error when copying ${tool} DLLs`, err],
+        LogPrefix.ToolInstaller
+      )
+      return false
     }
 
     // register dlls on the wine prefix
@@ -436,7 +485,7 @@ export const DXVK = {
                 if (err) {
                   logError(
                     [`Error when copying ${dll}`, err],
-                    LogPrefix.DXVKInstaller
+                    LogPrefix.ToolInstaller
                   )
                 }
               }
@@ -461,22 +510,23 @@ export const DXVK = {
         } else {
           logWarning(
             'Could not find nvngx.dll for DLSS!',
-            LogPrefix.DXVKInstaller
+            LogPrefix.ToolInstaller
           )
         }
       } catch (err) {
-        logError([`Error when finding nvngx.dll`, err], LogPrefix.DXVKInstaller)
+        logError([`Error when finding nvngx.dll`, err], LogPrefix.ToolInstaller)
       }
     }
 
-    writeFile(currentVersionCheck, globalVersion, (err) => {
-      if (err) {
-        logError(
-          [`Error when writing ${tool} version`, err],
-          LogPrefix.DXVKInstaller
-        )
-      }
-    })
+    try {
+      writeFileSync(currentVersionCheck, globalVersion)
+    } catch (err) {
+      logError(
+        [`Error when writing ${tool} version`, err],
+        LogPrefix.ToolInstaller
+      )
+      return false
+    }
     return true
   }
 }
@@ -518,7 +568,9 @@ export const Winetricks = {
     args: string[],
     returnOutput = false
   ) => {
-    const gameSettings = await gameManagerMap[runner].getSettings(appName)
+    const gameSettings = await getToolSettings(
+      libraryManagerMap[runner].getGame(appName)
+    )
 
     const { wineVersion } = gameSettings
 
@@ -570,7 +622,8 @@ export const Winetricks = {
         ...setupWineEnvVars(settingsWithWineVersion, appName),
         WINEPREFIX: winePrefix,
         PATH: `${winepath}:${process.env.PATH}`,
-        GAMEID: gui ? 'winetricks-gui' : 'umu-0',
+        GAMEID:
+          gameSettings.umuGameId?.trim() || (gui ? 'winetricks-gui' : 'umu-0'),
         UMU_RUNTIME_UPDATE: '0'
       }
 
@@ -585,7 +638,9 @@ export const Winetricks = {
         WINESERVER: wineServer,
         WINE: wineBin,
         WINE64: wineBin,
-        PATH: `/opt/homebrew/bin:${process.env.PATH}`
+        PATH: isIntelMac
+          ? `/opt/local/bin:/usr/local/bin:${process.env.PATH}`
+          : `/opt/local/bin:/opt/homebrew/bin:${process.env.PATH}`
       }
 
       const envs = isMac ? macEnvs : linuxEnvs
@@ -611,23 +666,7 @@ export const Winetricks = {
         }
       }, 1000)
 
-      // check if winetricks dependencies are installed
-      const dependencies = ['7z', 'cabextract', 'zenity', 'unzip', 'curl']
-      dependencies.forEach(async (dependency) => {
-        try {
-          await execAsync(`which ${dependency}`, { ...execOptions, env: envs })
-        } catch (error) {
-          appendMessage(
-            `${dependency} not installed! Winetricks might fail to install some packages or even open`
-          )
-          logWarning(
-            [
-              `${dependency} not installed! Winetricks might fail to install some packages or even open`
-            ],
-            LogPrefix.WineTricks
-          )
-        }
-      })
+      Winetricks.checkDependencies(envs, appendMessage)
 
       logInfo(`Running ${winetricks} ${args.join(' ')}`, LogPrefix.WineTricks)
 
@@ -717,8 +756,8 @@ export const Winetricks = {
       return []
     }
   },
-  listInstalled: async (runner: Runner, appName: string) => {
-    const gameSettings = await gameManagerMap[runner].getSettings(appName)
+  listInstalled: async (game: Game) => {
+    const gameSettings = await getToolSettings(game)
     const { winePrefix } = await getWineFromProton(gameSettings)
     const winetricksLogPath = join(winePrefix, 'winetricks.log')
     try {
@@ -737,6 +776,30 @@ export const Winetricks = {
       installingComponent = ''
       sendFrontendMessage('installing-winetricks-component', '')
     }
+  },
+  checkDependencies: async (
+    envs: Record<string, string>,
+    appendMessage: (message: string) => void
+  ) => {
+    // check if winetricks dependencies are installed
+    const dependencies = ['7z', 'cabextract', 'zenity', 'unzip', 'curl']
+    const missingDeps: string[] = []
+    for (const dependency of dependencies) {
+      try {
+        await execAsync(`which ${dependency}`, { ...execOptions, env: envs })
+      } catch {
+        missingDeps.push(dependency)
+        const message = `${dependency} not installed! Winetricks might fail to install some packages or even open`
+        appendMessage(message)
+        logWarning([message], LogPrefix.WineTricks)
+      }
+    }
+
+    if (missingDeps.length > 0 && isMac) {
+      const message = `Check https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/Using-Heroic-on-a-Mac-computer#winetricks-setup to install the missing dependencies.`
+      appendMessage(message)
+      logWarning([message], LogPrefix.WineTricks)
+    }
   }
 }
 
@@ -749,31 +812,37 @@ function getDxvkUrl(): string {
     return ''
   }
 
-  if (any_gpu_supports_version([1, 3, 0])) {
+  if (any_gpu_supports_version([1, 4, 0])) {
     const instance_version = get_vulkan_instance_version()
-    if (instance_version && semverLt(instance_version.join('.'), '1.3.0')) {
-      // FIXME: How does the instance version matter? Even with 1.2, newer DXVK seems to work fine
+    if (instance_version && semverLt(instance_version.join('.'), '1.4.0')) {
       logWarning(
-        'Vulkan 1.3 is supported by GPUs in this system, but instance version is outdated',
-        LogPrefix.DXVKInstaller
+        'Vulkan 1.4 is supported by GPUs in this system, but instance version is outdated',
+        LogPrefix.ToolInstaller
       )
     }
     return 'https://api.github.com/repos/doitsujin/dxvk/releases/latest'
   }
+  if (any_gpu_supports_version([1, 3, 0])) {
+    logInfo(
+      'The GPU(s) in this system support Vulkan 1.3, falling back to DXVK 2.7.1 for Wine',
+      LogPrefix.ToolInstaller
+    )
+    return 'https://api.github.com/repos/doitsujin/dxvk/releases/tags/v2.7.1'
+  }
   if (any_gpu_supports_version([1, 1, 0])) {
     logInfo(
-      'The GPU(s) in this system only support Vulkan 1.1/1.2, falling back to DXVK 1.10.3',
-      LogPrefix.DXVKInstaller
+      'The GPU(s) in this system only support Vulkan 1.1/1.2, falling back to DXVK 1.10.3 for Wine, or use DXVK-Sarek with proton-cachyos',
+      LogPrefix.ToolInstaller
     )
     return 'https://api.github.com/repos/doitsujin/dxvk/releases/tags/v1.10.3'
   }
   logWarning(
     'No GPU with Vulkan 1.1 support found, DXVK will not work',
-    LogPrefix.DXVKInstaller
+    LogPrefix.ToolInstaller
   )
   // FIXME: We currently lack a "Don't download at all" option here, but
   //        that would also need bigger changes in the frontend
-  return 'https://api.github.com/repos/doitsujin/dxvk/releases/latest'
+  return 'https://api.github.com/repos/doitsujin/dxvk/releases/tags/v1.10.3'
 }
 
 /**
@@ -791,25 +860,40 @@ function getVkd3dUrl(): string {
       // FIXME: How does the instance version matter? Even with 1.2, newer VKD3D seems to work fine
       logWarning(
         'Vulkan 1.3 is supported by GPUs in this system, but instance version is outdated',
-        LogPrefix.DXVKInstaller
+        LogPrefix.ToolInstaller
       )
     }
     return 'https://api.github.com/repos/Heroic-Games-Launcher/vkd3d-proton/releases/latest'
   }
   if (any_gpu_supports_version([1, 1, 0])) {
     logInfo(
-      'The GPU(s) in this system only support Vulkan 1.1/1.2, falling back to VKD3D 2.6',
-      LogPrefix.DXVKInstaller
+      'The GPU(s) in this system only support Vulkan 1.1/1.2, falling back to VKD3D 2.6 for Wine, or use DXVK-Sarek with proton-cachyos',
+      LogPrefix.ToolInstaller
     )
     return 'https://api.github.com/repos/Heroic-Games-Launcher/vkd3d-proton/releases/tags/v2.6'
   }
   logWarning(
     'No GPU with Vulkan 1.1 support found, VKD3D will not work',
-    LogPrefix.DXVKInstaller
+    LogPrefix.ToolInstaller
   )
   // FIXME: We currently lack a "Don't download at all" option here, but
   //        that would also need bigger changes in the frontend
-  return 'https://api.github.com/repos/Heroic-Games-Launcher/vkd3d-proton/releases/latest'
+  return 'https://api.github.com/repos/Heroic-Games-Launcher/vkd3d-proton/releases/tags/v2.6'
+}
+
+/** Settings with the tool-facing prefix. */
+async function getToolSettings(game: Game): Promise<GameSettings> {
+  const settings = await game.getSettings()
+  const { runner, app_name, install } = game.getGameInfo()
+  // Aurelia owns Linux Steam prefixes
+  if (runner !== 'steam' || !isLinux) return settings
+  const winePrefix = steamToolPrefix(
+    settings,
+    install.install_path,
+    app_name,
+    userHome
+  )
+  return winePrefix ? { ...settings, winePrefix } : settings
 }
 
 export async function runWineCommandOnGame(
@@ -817,14 +901,13 @@ export async function runWineCommandOnGame(
   appName: string,
   { commandParts, wait = false, protonVerb, startFolder }: WineCommandArgs
 ): Promise<ExecResult> {
-  if (gameManagerMap[runner].isNative(appName)) {
+  const game = libraryManagerMap[runner].getGame(appName)
+  if (game.isNative()) {
     logError('runWineCommand called on native game!', LogPrefix.Gog)
     return { stdout: '', stderr: '' }
   }
-  const { folder_name, install } = gameManagerMap[runner].getGameInfo(appName)
-  const gameSettings = await gameManagerMap[runner].getSettings(appName)
-
-  await prepareWineLaunch(runner, appName)
+  const { folder_name, install } = game.getGameInfo()
+  const gameSettings = await getToolSettings(game)
 
   return runWineCommand({
     gameSettings,
@@ -835,183 +918,4 @@ export async function runWineCommandOnGame(
     protonVerb,
     startFolder
   })
-}
-
-const STEAM_DOWNLOAD_URL = 'https://archive.org/download/SteamHeroic/Steam.zip'
-
-/**
- * Download and Install the Windows version of Steam on a Wine Prefix on macOS only
- */
-export const SteamWindows = {
-  downloadSteam: async () => {
-    const directory = `${toolsPath}/steam`
-    const fileName = 'Steam.zip'
-
-    if (!existsSync(directory)) {
-      mkdirSync(directory, { recursive: true })
-    }
-
-    if (!isOnline() || existsSync(join(directory, fileName))) {
-      return
-    }
-
-    const abortController = createAbortController('steam-download')
-
-    function handleProgress(
-      downloadedBytes: number,
-      downloadSpeed: number,
-      progress: number
-    ) {
-      const downloadSize = 718394478
-      sendFrontendMessage(`progressUpdate`, {
-        appName: 'steam',
-        status: 'installing',
-        runner: 'sideload',
-        progress: {
-          percent: progress,
-          bytes: downloadedBytes.toString(),
-          eta:
-            calculateEta(downloadedBytes, downloadSpeed, downloadSize) ||
-            '00:00:00'
-        }
-      })
-    }
-
-    try {
-      await downloadFile({
-        url: STEAM_DOWNLOAD_URL,
-        dest: join(directory, fileName),
-        abortSignal: abortController.signal,
-        progressCallback: handleProgress,
-        ignoreFailure: false
-      })
-    } catch (error) {
-      logError(['Error downloading Steam', error], LogPrefix.Backend)
-      throw new Error('Error downloading Steam')
-    }
-  },
-  installSteam: async (path: string) => {
-    const steamCoverArt =
-      'https://cdn2.steamgriddb.com/file/sgdb-cdn/grid/a7e8ba67562ea4d4ca0421066466ece4.png'
-    const steamSetupPath = join(toolsPath, 'steam', 'Steam.zip')
-    let { wineVersion } = GlobalConfig.get().getSettings()
-
-    if (wineVersion.type !== 'toolkit') {
-      const wineList = await GlobalConfig.get().getAlternativeWine()
-      const gptk = wineList.find((wine) => wine.type === 'toolkit')
-      if (gptk) {
-        wineVersion = gptk
-      }
-    }
-
-    if (!existsSync(steamSetupPath)) {
-      await SteamWindows.downloadSteam()
-    }
-
-    const gameSettings = await gameManagerMap['sideload'].getSettings('steam')
-    const isCrossover = gameSettings.wineVersion.type === 'crossover'
-    if (!gameSettings) {
-      return
-    }
-    writeConfig('steam', {
-      ...gameSettings,
-      winePrefix: path,
-      wineVersion,
-      launcherArgs:
-        '-noverifyfiles -nobootstrapupdate -skipinitialbootstrap -norepairfiles -overridepackageurl'
-    })
-
-    try {
-      if (!isCrossover) {
-        await verifyWinePrefix({
-          ...gameSettings,
-          winePrefix: path,
-          wineVersion
-        })
-      }
-
-      const unzipFile = join(steamSetupPath)
-      const unzipPath = join(path, 'drive_c', 'Program Files (x86)', 'Steam')
-      if (!existsSync(unzipPath)) {
-        await mkdir(unzipPath, { recursive: true })
-      }
-
-      logInfo('Extracting Steam...', LogPrefix.Backend)
-      await spawnAsync('unzip', ['-o', unzipFile, '-d', unzipPath])
-
-      // Add Steam to the library
-      const executable = join(unzipPath, 'steam.exe')
-
-      if (!existsSync(executable)) {
-        logError(['Steam executable not found', executable], LogPrefix.Backend)
-        showDialogBoxModalAuto({
-          title: i18next.t('box.error.steam.title', 'Steam error'),
-          message: i18next.t(
-            'box.error.steam.message',
-            'Steam installation failed! Please read the instructions carefully and try again! {{paragraph}} {{error}}',
-            {
-              paragraph: '\n \n',
-              error: i18next.t(
-                'box.error.steam.error',
-                'Steam executable not found. Installation was probably canceled by user or failed on Steam side.'
-              )
-            }
-          ),
-          type: 'ERROR'
-        })
-        throw new Error('Steam executable not found')
-      }
-
-      addNewApp({
-        app_name: 'steam',
-        runner: 'sideload',
-        art_cover: steamCoverArt,
-        art_square: steamCoverArt,
-        is_installed: true,
-        title: 'Steam for Windows',
-        canRunOffline: false,
-        install: {
-          executable,
-          is_dlc: false,
-          platform: 'windows'
-        },
-        description: 'Play Steam Windows Games on macOS'
-      })
-
-      logInfo(`Steam installed at ${dirname(executable)}`, LogPrefix.Backend)
-
-      notify({
-        title: i18next.t('notification.steam.success', 'Steam installed'),
-        body: i18next.t(
-          'notification.steam.success',
-          'Steam for Windows has been installed successfully!'
-        )
-      })
-    } catch (error) {
-      logError(['Error Installing Steam', error], LogPrefix.Backend)
-
-      notify({
-        title: i18next.t('notification.steam.error', 'Steam error'),
-        body: i18next.t(
-          'notification.steam.error',
-          'Steam installation failed! Please read the instructions carefully and try again!'
-        )
-      })
-
-      showDialogBoxModalAuto({
-        title: i18next.t('box.error.steam.title', 'Steam error'),
-        message: i18next.t(
-          'box.error.steam.message',
-          'Steam installation failed! Please read the instructions carefully and try again! {{paragraph}} {{error}}',
-          {
-            paragraph: '\n \n',
-            error: error
-          }
-        ),
-        type: 'ERROR'
-      })
-
-      throw new Error('Steam installation failed')
-    }
-  }
 }

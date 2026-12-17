@@ -2,10 +2,10 @@ import { existsSync, readFileSync } from 'graceful-fs'
 
 import { UserInfo } from 'common/types'
 import { clearCache } from '../../utils'
-import { logError, LogPrefix } from '../../logger/logger'
+import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { userInfo as user } from 'os'
 import { session } from 'electron'
-import { runRunnerCommand as runLegendaryCommand } from './library'
+import { libraryManagerMap } from '..'
 import { LegendaryCommand } from './commands'
 import { NonEmptyString } from './commands/base'
 import { configStore } from 'backend/constants/key_value_stores'
@@ -29,10 +29,13 @@ export class LegendaryUser {
     }
 
     try {
-      const res = await runLegendaryCommand(command, {
-        abortId: 'legendary-login',
-        logMessagePrefix: 'Logging in'
-      })
+      const res = await libraryManagerMap['legendary'].runRunnerCommand(
+        command,
+        {
+          abortId: 'legendary-login',
+          logMessagePrefix: 'Logging in'
+        }
+      )
 
       if (res.stderr.includes('ERROR: Logging in ')) {
         return errorMessage(res.stderr)
@@ -52,7 +55,7 @@ export class LegendaryUser {
   public static async logout() {
     const command: LegendaryCommand = { subcommand: 'auth', '--delete': true }
 
-    const res = await runLegendaryCommand(command, {
+    const res = await libraryManagerMap['legendary'].runRunnerCommand(command, {
       abortId: 'legendary-logout',
       logMessagePrefix: 'Logging out'
     })
@@ -65,17 +68,90 @@ export class LegendaryUser {
       return
     }
 
-    const ses = session.fromPartition('persist:epicstore')
+    const ses = session.fromPartition('persist:epic')
     await ses.clearStorageData()
     await ses.clearCache()
     await ses.clearAuthCache()
     await ses.clearHostResolverCache()
+    await ses.clearData()
     configStore.delete('userInfo')
     clearCache('legendary')
   }
 
   public static isLoggedIn() {
     return existsSync(legendaryUserInfo)
+  }
+
+  public static async getAuthToken(
+    forceRefresh = false
+  ): Promise<{ accessToken: string; accountId: string } | undefined> {
+    const readToken = () => {
+      try {
+        const data = JSON.parse(readFileSync(legendaryUserInfo, 'utf-8')) as {
+          access_token?: string
+          account_id?: string
+          expires_at?: string
+        }
+
+        if (!data.access_token || !data.account_id) {
+          return
+        }
+
+        return {
+          accessToken: data.access_token,
+          accountId: data.account_id,
+          expiresAt: data.expires_at
+        }
+      } catch (error) {
+        logWarning(
+          ['Unable to read Legendary token:', error],
+          LogPrefix.Legendary
+        )
+        return
+      }
+    }
+
+    let token = readToken()
+    if (!token) {
+      return
+    }
+
+    const expiresAt = token.expiresAt ? new Date(token.expiresAt).getTime() : 0
+    const expiresSoon = !expiresAt || expiresAt - Date.now() < 60 * 1000
+
+    if (forceRefresh || expiresSoon) {
+      try {
+        const res = await libraryManagerMap['legendary'].runRunnerCommand(
+          { subcommand: 'get-token', '--bearer': true, '--json': true },
+          {
+            abortId: 'legendary-get-token',
+            logMessagePrefix: 'Refreshing login token'
+          }
+        )
+
+        if (res.error || res.abort) {
+          logWarning(
+            [
+              'Failed to refresh Legendary token:',
+              res.error ?? 'abort by user'
+            ],
+            LogPrefix.Legendary
+          )
+        }
+      } catch (error) {
+        logWarning(
+          ['Failed to refresh Legendary token:', error],
+          LogPrefix.Legendary
+        )
+      }
+
+      token = readToken()
+      if (!token) {
+        return
+      }
+    }
+
+    return { accessToken: token.accessToken, accountId: token.accountId }
   }
 
   public static getUserInfo(): UserInfo | undefined {
@@ -95,7 +171,7 @@ export class LegendaryUser {
       return info
     } catch (error) {
       logError(
-        `User info file corrupted, check ${legendaryUserInfo}`,
+        [`User info file corrupted, check ${legendaryUserInfo}. Error:`, error],
         LogPrefix.Legendary
       )
       return

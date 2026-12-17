@@ -22,6 +22,10 @@ Heroic is built with Web Technologies:
 [![Jest](https://img.shields.io/badge/Jest-18DF16?style=for-the-badge&logo=jest&labelColor=gray&logoColor=18DF16)](https://jestjs.io/)
 [![Vite](https://img.shields.io/badge/Vite-BD34FE?style=for-the-badge&logo=vite&labelColor=gray)](https://vitejs.dev/)
 
+## Contributors Announcement
+
+### Due to the High Influx of new PRs recently, we are pausing new contributions until our team finds time to review all open PRs from outside colaborators. We thanks everyone that is willing to contribute to the project but the new number of open PRs is hard to bear for us. You can still contribute with opening Issues for Bugs and Feature Requests and translating the app on Weblate.
+
 ## Index
 
 - [Heroic Games Launcher](#heroic-games-launcher)
@@ -37,6 +41,7 @@ Heroic is built with Web Technologies:
       - [Debian, Ubuntu and Derivatives](#debian-ubuntu-and-derivatives)
       - [Arch (AUR)](#arch-aur)
       - [Fedora](#fedora)
+      - [Nix(OS)](#nixos)
       - [Other Distributions (AppImage and TAR.XZ)](#other-distributions-appimage-and-tarxz)
     - [Windows](#windows)
     - [macOS](#macos)
@@ -45,6 +50,8 @@ Heroic is built with Web Technologies:
     - [Building with VS Code](#building-with-vs-code)
     - [Quickly testing/debugging Heroic on your own system](#quickly-testingdebugging-heroic-on-your-own-system)
     - [Testing with Docker](#testing-with-docker)
+    - [Storybook](#storybook)
+    - [Development on nix](#development-on-nix)
   - [Sponsors](#sponsors)
   - [Screenshots](#screenshots)
   - [Credits](#credits)
@@ -75,14 +82,14 @@ Heroic is built with Web Technologies:
 ## Supported Operating Systems
 
 - Linux:
-  - Ubuntu 20.04LTS or newer
-  - Fedora 33 or newer
+  - Ubuntu (latest 2 LTS versions)
+  - Fedora (latest 2 versions)
   - Arch Linux & derivatives (Manjaro, Garuda, EndeavourOS)
   - Heroic will still _work_ on most distros, but it is up to you to _get_ it to work
     Chances are though that someone on our [Discord](https://discord.gg/rHJ2uqdquK) can help you
 - SteamOS (downloading using Discover only)
 - Windows 10 & 11
-- macOS 12 or newer
+- macOS 14 or newer
 
 ## Language Support
 
@@ -147,17 +154,16 @@ Heroic is available on Flathub, so you should be able to easily install it on mo
 
 #### Distribution-specific instructions
 
-If you're not using the Flatpak version, make sure you have all Wine dependencies installed:
-[Wine Dependencies](https://github.com/lutris/docs/blob/master/WineDependencies.md).
+If you're not using the Flatpak version, keep GE-Proton as your Wine runner. With umu enabled by default, no additional Wine dependencies are required.
 
 #### Debian, Ubuntu and Derivatives
 
 Download the file ending in .deb from the [latest release](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/latest).  
-Double-click it to open it up in your Software Manager, or run `sudo dpkg -i Heroic_*_amd64.deb` to install it directly.
+Double-click it to open it up in your Software Manager, or run `sudo dpkg -i Heroic*amd64.deb` to install it directly.
 
 #### Arch (AUR)
 
-We currently only support one AUR package: `heroic-games-launcher-bin`. Although you might find other packages there, do not ask support for them on this Github or on our Discord, ask their maintainers directly.
+We currently only support one AUR package: `heroic-games-launcher-bin`. Although you might find other packages there, do not ask support for them on this GitHub or on our Discord, ask their maintainers directly.
 
 - [![Stable version badge](https://img.shields.io/aur/version/heroic-games-launcher-bin?style=flat&label=heroic-games-launcher-bin)](https://aur.archlinux.org/packages/heroic-games-launcher-bin)  
   (stable release, recommended)
@@ -166,14 +172,37 @@ Please see [the Arch Wiki](https://wiki.archlinux.org/title/Arch_User_Repository
 
 #### Fedora
 
-##### COPR repo
+Heroic's RPM packages are signed. Import the public key once before installing:
 
-Heroic for Fedora is available on [this COPR repo](https://copr.fedorainfracloud.org/coprs/atim/heroic-games-launcher/).  
-Enable it with `sudo dnf copr enable atim/heroic-games-launcher`, then install Heroic with `sudo dnf install heroic-games-launcher-bin`
+```bash
+sudo rpm --import https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/latest/download/RPM-GPG-KEY-heroic.asc
+```
 
-##### Binary package from the releases page
+Then download the file ending in .rpm from the [latest release](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/latest) and install it with `sudo dnf install ./heroic-*.x86_64.rpm`.
 
-You can alternatively download the file ending in .rpm from the [latest release](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/latest) and install it with `sudo dnf install ./heroic-*.x86_64.rpm`
+The same key applies to other RPM-based distributions that enforce signature checking, such as openSUSE. Alternatively, you can use the Flatpak package.
+
+#### Nix(OS)
+
+Two community-maintained versions are available in [nixpkgs](https://search.nixos.org/packages?type=packages&query=heroic), named [heroic](https://github.com/NixOS/nixpkgs/blob/nixos-25.05/pkgs/by-name/he/heroic-unwrapped/package.nix#L110) (with an [FHS environment](https://nixos.org/manual/nixpkgs/stable/#sec-fhs-environments)) and [heroic-unwrapped](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/he/heroic-unwrapped/package.nix) (without FHS).
+
+- Nix shell: `nix-shell -p heroic`
+- NixOS:
+
+  ```nixos
+  # /etc/nixos/configuration.nix
+  { config, pkgs, ... }:
+
+  {
+    users.users.example = {
+      isNormalUser = true;
+      description = "Example user";
+      packages = with pkgs; [
+        heroic
+      ];
+    };
+  }
+  ```
 
 #### Other Distributions (AppImage and TAR.XZ)
 
@@ -255,6 +284,16 @@ To do that, open up the command palette (Ctrl + P), type in "task" and press Spa
 If you want to quickly test a change, or you're implementing features that require a lot of restarts, you can use Vite's development server to speed up the process:  
 Go to the "Run and Debug" tab of VSCode and start the "Launch Heroic (HMR & HR)" task (alternatively, if you're not using VSCode or just prefer the terminal, run `pnpm start`). Heroic will start up after a short while, and once you make any change to the code, it'll reload/restart.
 
+### Storybook
+
+The frontend's shared components and design tokens are documented in Storybook.
+Run `pnpm storybook` to browse them, and `pnpm test:storybook` to run the stories
+as tests. See [doc/storybook.md](doc/storybook.md) for details.
+
+### Development on Nix
+
+After cloning the repository, Nix users can use `nix-shell` to make Node.JS/pnpm available and automatically run [installation step](#development-environment) 3 and 4. See [shell.nix](shell.nix) for more information.
+
 ## Sponsors
 
 Thanks [Weblate](https://weblate.org/en/) for hosting our translations
@@ -291,3 +330,27 @@ Thanks [Signpath](https://signpath.io/?utm_source=foundation&utm_medium=github&u
 - URL: https://thoseawesomeguys.com/prompts/
 
 [![jump](https://img.shields.io/badge/Back%20to%20top-%20?style=flat&color=grey&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI0ZGRkZGRiI+PHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTQgMTJsMS40MSAxLjQxTDExIDcuODNWMjBoMlY3LjgzbDUuNTggNS41OUwyMCAxMmwtOC04LTggOHoiLz48L3N2Zz4=)](#heroic-games-launcher)
+
+### Tools We Use to Run Games
+
+Heroic would not be possible without the work done in many other projects:
+
+- Legendary: https://github.com/derrod/legendary (we use [a fork of it](https://github.com/Heroic-Games-Launcher/legendary))
+- GOGdl: https://github.com/Heroic-Games-Launcher/heroic-gogdl
+- Nile: https://github.com/imLinguin/nile
+- Comet: https://github.com/imLinguin/comet
+- Aurelia: https://github.com/Drackrath/Aurelia
+- GE-Proton: https://github.com/GloriousEggroll/proton-ge-custom
+- Proton-cachyos: https://github.com/CachyOS/proton-cachyos
+- umu-launcher: https://github.com/Open-Wine-Components/umu-launcher
+- DXVK: https://github.com/doitsujin/dxvk
+- VKD3D: https://github.com/HansKristian-Work/vkd3d-proton
+- Game-Porting-Toolkit: https://github.com/Gcenx/game-porting-toolkit
+- Wine-Staging: https://github.com/Gcenx/macOS_Wine_builds
+- Wine-Crossover: https://github.com/Gcenx/winecx
+- DXVK-MacOS: https://github.com/Gcenx/DXVK-macOS
+- DXMT: https://github.com/3Shain/dxmt
+- Heroic-Epic integration exe: https://github.com/Etaash-mathamsetty/heroic-epic-integration
+- vulkan helper: https://github.com/imLinguin/vulkan-helper-rs
+
+So be sure to follow and support those projects too!

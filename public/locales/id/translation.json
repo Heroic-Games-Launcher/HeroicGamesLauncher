@@ -8,8 +8,16 @@
         "zoom": "Perbesar",
         "disable_dialog_backdrop_close": "Nonaktifkan dialog penutup dengan mengeklik bagian luar",
         "titles_always_visible": "Selalu tampilkan judul di perpustakaan",
-        "actions_font_family_default": "Kelompok Font Tindakan (Default:",
-        "content_font_family_default": "Keluarga Font Konten (Default:"
+        "actions_font_family_default": "Keluarga Font Aksi (Default: {{fontFamily}})",
+        "content_font_family_default": "Keluarga Font Konten (Default: {{fontFamily}})",
+        "disable_animations": "Nonaktifkan animasi antarmuka",
+        "disable_smooth_scrolling": "Nonaktifkan pengguliran halus (memerlukan restart)",
+        "section": {
+            "library": "Pustaka",
+            "motion": "",
+            "appearance": ""
+        },
+        "subtitle": ""
     },
     "add_game": "Tambahkan Gim",
     "All": "Semua",
@@ -20,7 +28,16 @@
         "source": "Sumber",
         "status": "Status",
         "title": "Gim ini mengandung perangkat lunak anticheat",
-        "multiplayer_may_not_work": "Fitur multipemain mungkin tidak bekerja dikarenakan dukungan anticheat yang ditolak atau rusak."
+        "multiplayer_may_not_work": "Fitur multipemain mungkin tidak bekerja dikarenakan dukungan anticheat yang ditolak atau rusak.",
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -90,16 +107,43 @@
             },
             "legendary": {
                 "generic": "Sebuah kesalahan telah terjadi! Cobalah Keluar dan Masuk kembali di akun Epic Anda. {{newline}} {{error}}"
-            }
+            },
+            "executableNotFound": "File eksekusi tidak ditemukan",
+            "executableNotFoundMessage": "Heroic tidak bisa menemukan file eksekusi untuk permainan ini. Tolong ubah secara manual pada pengaturan permainan.",
+            "dxmt": {
+                "message": "Kesalahan saat mengunduh DXMT! Periksa koneksi Anda!",
+                "title": "Kesalahan Unduhan DXMT"
+            },
+            "remove": {
+                "steam": {
+                    "body": "Gagal menghapus {{game}} dari Steam dengan:{{newLine}} {{error}}",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "running": "Steam sedang berjalan. Tutup Steam dan coba lagi, atau mulai ulang Steam satu kali agar Heroic dapat mengelola pintasan saat Steam berjalan.",
+                "running-gamemode": "Steam perlu dimulai ulang satu kali agar Heroic dapat mengelola pintasan Steam di perangkat ini. Mulai ulang Steam dan coba lagi.",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
+            },
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
                 "changelog": "Buka log perubahan",
                 "detail": "Apakah Anda ingin mengunduh pembaruan di latar belakang?",
-                "message": "Ada Versi baru yang tersedia!",
+                "message": "There is a new Version available!",
                 "message-finished": "Apakah Anda ingin memulai ulang Heroic sekarang?",
                 "title": "Heroic Games Launcher",
-                "title-finished": "Pembaruan Selesai"
+                "title-finished": "Pembaruan Selesai",
+                "detailNoAutoupdate": "Pembaruan otomatis tidak didukung untuk format paket Anda. Silakan gunakan pengelola paket Anda untuk memperbarui."
             }
         },
         "no": "TIDAK",
@@ -115,12 +159,12 @@
         },
         "reset-heroic": {
             "question": {
-                "message": "Anda yakin ingin menyetel ulang Heroic? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus gim yang Terinstal atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Heroic perlu dijalankan ulang secara manual setelah melakukan proses ini.",
+                "message": "Anda yakin ingin menyetel ulang Heroic? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus permainan yang Terpasang atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Heroic perlu dijalankan ulang secara manual setelah melakukan proses ini.",
                 "title": "Reset Heroic"
             }
         },
         "runexe": {
-            "title": "Pilih EXE untuk Dijalankan"
+            "title": "pilih file EXE untuk dijalankan"
         },
         "select": {
             "button": "Pilih",
@@ -165,9 +209,18 @@
                     "message": "Kemajuan yang belum disimpan mungkin akan hilang"
                 }
             },
-            "snap": {
-                "checkbox": "Jangan munculkan pesan ini lagi",
-                "message": "Beberapa fitur tidak tersedia di versi Snap aplikasi untuk saat ini dan kami sedang berusaha untuk memperbaikinya.{{newLine}}Keterbatasan saat ini adalah: {{newLine}}Heroic tidak akan dapat menemukan Proton dari Steam atau Wine dari Lutris.{{newLine}}{{newLine}}Gamescope, GameMode, dan MangoHud juga tidak akan berfungsi karena Heroic tidak dapat mengaksesnya.{{newLine}}{{newLine}}Untuk mendapatkan akses ke fitur ini, silakan instal Heroic sebagai Flatpak, DEB, atau dari AppImage."
+            "rosetta": {
+                "message": "Heroic memerlukan Rosetta agar dapat berjalan dengan benar di macOS dengan chip Apple Silicon. Harap instal melalui terminal macOS dengan perintah berikut: \"softwareupdate --install-rosetta\" dan mulai ulang Heroic. ",
+                "title": "Rosetta tidak ditemukan"
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Pilih Folder Prefiks Wine",
@@ -176,7 +229,30 @@
         "choose-nile-binary": "Pilih Nile binary",
         "update": "Perbarui",
         "changelog": "Log Perubahan",
-        "postpone": "Tunda"
+        "postpone": "Tunda",
+        "cancel": "Batalkan",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "",
+        "saveConflict": {
+            "title": "",
+            "keepCloud": "",
+            "keepLocal": "",
+            "message": "",
+            "detail": "",
+            "cancel": "Batalkan"
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Batalkan",
@@ -185,7 +261,9 @@
         "sync": "Sinkronkan",
         "syncing": "Menyinkronkan",
         "unsync": "Batalkan sinkronisasi",
-        "continue": "Lanjutkan"
+        "continue": "Lanjutkan",
+        "close": "Tutup",
+        "backToLibrary": ""
     },
     "controller": {
         "hints": {
@@ -204,7 +282,15 @@
             "scroll": "Menggulir",
             "select": "Pilih",
             "space": "Spasi",
-            "update_game": "Perbarui gim"
+            "update_game": "Perbarui gim",
+            "exit": "Keluar",
+            "move_focus": "Pindahkan fokus",
+            "next_page": "Halaman berikutnya",
+            "previous_page": "Halaman sebelumnya",
+            "search": "Cari",
+            "url_bar": "Bilah URL",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Dokumentasi",
@@ -215,38 +301,129 @@
         },
         "label": {
             "disk": "Penyimpanan",
-            "speed": "Unduh"
+            "speed": "Unduh",
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Unduhan",
         "queue": {
             "end-time": "Selesai pada",
             "queue-time": "Ditambahkan pada",
             "start-time": "Dimulai pada",
-            "type": "Tipe"
+            "type": "Tipe",
+            "status": "Status"
         },
         "title": "Unduhan",
-        "ETA": "Perkiraan waktu"
+        "ETA": "Perkiraan waktu",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "epic": {
         "offline-notification-body": "Layanan daring mungkin tidak akan bekerja sepenuhnya karena server Epic Games sedang luring!",
         "offline-notification-title": "luring"
     },
     "Epic Games": "Epic Games",
-    "error": "Kesalahan",
+    "error": {
+        "recovery": "",
+        "version-caption": "Versi Heroic",
+        "context": {
+            "error": "Kesalahan",
+            "game": "Games",
+            "store": "Toko",
+            "runner": ""
+        },
+        "unknown-error": "Kesalahan tidak diketahui",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
+    },
     "favourites": "Favorit",
     "game": {
         "status": "Status",
         "store": "Toko",
         "title": "Judul Gim",
-        "modify": "Ubah Pemasangan"
+        "modify": "Ubah Pemasangan",
+        "settings": "Pengaturan gim",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
-            "component": "Tidak ada Gim yang ditemukan - Silakan coba keluar lalu masuk lagi atau salah satu opsi di bawah ini"
+            "component": "Tidak ada permainan yang ditemukan - Silakan coba keluar lalu masuk lagi atau salah satu opsi di bawah ini"
         },
         "library": {
             "refresh": "Segarkan Pustaka"
-        }
+        },
+        "abort": "Batalkan",
+        "install": "Instal",
+        "uninstall": "Copot"
     },
     "globalSettings": "Pengaturan Global",
     "GOG": "GOG",
@@ -264,7 +441,26 @@
         "all_categories": "Semua Kategori",
         "show_installed_only": "Tampilkan yang terinstal saja",
         "uncategorized": "Tidak dikategorikan",
-        "categories": "Kategori"
+        "categories": "Kategori",
+        "no_categories": "Tidak ada kategori khusus. Tambahkan kategori menggunakan menu setiap game.",
+        "only": "hanya",
+        "reset": "Atur Ulang",
+        "select_all": "Pilih Semua",
+        "show_support_offline_only": "Tampilkan yang mendukung mode offline saja",
+        "show_third_party_managed_only": "Tampilkan yang dikelola pihak ketiga saja",
+        "show_updates_only": "Tampilkan game dengan pembaruan saja",
+        "platforms": "Platform",
+        "stores": "Toko",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": "",
+        "categories_selected_other": "",
+        "filters_applied_other": "",
+        "categories_selected_one": "",
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": ""
     },
     "help": {
         "amdfsr": "FSR AMD membantu untuk meningkatkan framerate dengan meningkatkan resolusi yang lebih rendah dalam Mode Layar Penuh. Kualitas gambar meningkat dari 5 menjadi 1 dengan mengorbankan sedikit kinerja. Mengaktifkannya dapat meningkatkan kinerja.",
@@ -300,7 +496,7 @@
             "part3": "Sinkronisasi Manual: Pilih Unduh untuk mengunduh gim yang tersimpan di Awan. Unggah untuk mengunggah berkas lokal ke Awan. Unduh Paksa dan Unggah Paksa akan mengabaikan versi yang ada di penyimpanan lokal atau awan.",
             "part4": "Sinkroninasi Penyimpanan Secara Otomatis akan menyinkronkan penyimpanan setiap kali Anda Memulai Gim dan setelah Anda selesai bermain."
         },
-        "vkd3d": "VKD3D adalah lapisan translasi berbasis Vulkan untuk gim dengan DirectX 12. Mengaktifkannya dapat meningkatkan kompatibilitas secara signifikan. Tidak berpengaruh pada gim dengan DirectX versi lama.",
+        "vkd3d": "VKD3D adalah lapisan translasi berbasis Vulkan untuk game DirectX 12. Mengaktifkannya dapat meningkatkan kompatibilitas secara signifikan. Tidak berpengaruh pada game DirectX yang lebih lama, dan memerlukan DXVK.",
         "wine": {
             "part1": "Heroic mencari versi Wine, Proton, dan CrossOver di folder berikut ini:",
             "part2": "Untuk tempat lain, gunakan tautan simbolis ke salah satu folder ini"
@@ -315,7 +511,59 @@
             "library": "Pustaka"
         },
         "msync": "Fsync bertujuan untuk mengurangi overhead server Wine di gim dengan CPU intensif. Mengaktifkannya dapat meningkatkan kinerja pada kernel Linux yang didukung.",
-        "dxfpslimit": "Atur batas maksimal frame untuk gim DXVK"
+        "dxfpslimit": "Atur batas maksimal frame untuk gim DXVK",
+        "advertiseAvxForRosetta": "Mengaktifkan dukungan set instruksi AVX saat menjalankan game Windows melalui Rosetta di Mac dengan Apple Silicon. Ini mungkin diperlukan untuk beberapa game seperti Death Stranding yang membutuhkan dukungan AVX.",
+        "analytics": "Mengizinkan Heroic mengumpulkan data penggunaan anonim 100% untuk membantu meningkatkan aplikasi. Perlu dimulai ulang agar berpengaruh.",
+        "button": {
+            "close": "Tutup Bantuan",
+            "open": "Buka Bantuan"
+        },
+        "content": {
+            "accessibility": "Menampilkan pengaturan aksesibilitas.",
+            "customThemesPath": "Periksa wiki kami.",
+            "defaultInstallPath": "Ini adalah jalur default yang dipilih sebelumnya saat menginstal game.",
+            "downloadManager": "Menampilkan unduhan saat ini dan sebelumnya.",
+            "library": "Menampilkan semua game yang dimiliki.",
+            "login": "Masuk ke berbagai toko.",
+            "settingsDefault": "Menampilkan semua pengaturan Heroic dan pengaturan default untuk game.",
+            "settingsGame": "Tampilkan semua pengaturan untuk sebuah game.",
+            "wineManager": "Instal berbagai versi Wine, Proton, Crossover, dan lainnya."
+        },
+        "disablePlaytimeSync": "Menonaktifkan sinkronisasi waktu bermain dengan server toko yang bersangkutan (saat ini hanya GOG yang didukung).",
+        "download_proton_steam": "Jika diaktifkan, GE-Proton akan diunduh langsung ke direktori alat kompatibilitas Steam, bukan ke jalur default Heroic. Akan menggunakan jalur Steam yang diatur dalam pengaturan 'Jalur Steam Default' di atas.",
+        "dxvknvapi": "DXVK-NVAPI adalah implementasi NVAPI yang dibangun di atas DXVK dan NVAPI native Linux, yang memungkinkan penggunaan DLSS pada GPU Nvidia.",
+        "gamescope": {
+            "additionalOptions": "Tambahan flag baris perintah untuk diteruskan ke gamescope.",
+            "forceGrabCursor": "Selalu gunakan mode mouse relatif alih-alih bergantung pada visibilitas kursor. (Berguna ketika aplikasi sering kehilangan fokus.)",
+            "fpsLimiter": "Jumlah frame yang harus dibatasi oleh gamescope. Misalnya: 60.",
+            "fpsLimiterNoFocus": "Batas frame per detik yang diterapkan oleh gamescope jika game tidak difokuskan.",
+            "gameHeight": "Resolusi tinggi yang digunakan oleh game. Rasio aspek 16:9 diasumsikan oleh gamescope.",
+            "gameWidth": "Resolusi lebar yang digunakan oleh game. Rasio aspek 16:9 diasumsikan oleh gamescope.",
+            "upscaleHeight": "Resolusi tinggi yang digunakan oleh gamescope. Rasio aspek 16:9 diasumsikan.",
+            "upscaleMethod": "Metode peningkatan skala yang harus digunakan oleh gamescope.",
+            "upscaleWidth": "Resolusi lebar yang digunakan oleh gamescope. Rasio aspek 16:9 diasumsikan.",
+            "hdr": "",
+            "windowType": "",
+            "adaptiveSync": ""
+        },
+        "wine-hdr": "HDR meningkatkan warna dengan memberikan sorotan yang lebih terang dan kontras yang lebih dalam. Agar HDR berfungsi, baik tampilan maupun game harus mendukungnya.",
+        "wine-wayland": "Driver eksperimental Wine-Wayland memungkinkan game dijalankan secara native di bawah protokol tampilan Wayland. Mengaktifkannya dapat menyebabkan beberapa game tidak berfungsi.",
+        "WoW64": "Mode Wine WoW64 memungkinkan game Windows 32-bit dijalankan pada Wine 64-bit. Mengaktifkannya dapat meningkatkan performa, tetapi juga bisa menyebabkan gangguan pada game 32-bit lama.",
+        "nvidiaprime": {
+            "details": "Gunakan kartu grafis khusus untuk merender game pada sistem multi-GPU. Hanya diperlukan pada laptop gaming atau desktop yang menggunakan GPU terpisah untuk rendering (NVIDIA Optimus, AMD CrossFire)",
+            "link": "Periksa detail lebih lanjut di wiki kami"
+        },
+        "hide-window-on-protocol-launch": "Menjaga jendela Heroic tetap tersembunyi saat game diluncurkan dari pintasan eksternal, seperti fitur 'Tambahkan ke Steam'.",
+        "dlssUpgrade": "",
+        "disableProtonFixes": "",
+        "fsr4Upgrade": "",
+        "nvapiMode": "",
+        "backupSaves": "",
+        "useOptiScaler": "",
+        "umuGameId": "",
+        "disableNTSync": "",
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -343,10 +591,19 @@
             "message": "Wine membutuhkan WINEPREFIX untuk menjalankan aplikasi Windows. Prefiks ini mengandung berkas konfigurasi Wine dan reproduksi dari struktur berkas yang ada dalam partisi C: (penyimpanan utama dalam OS Windows). Berkas yang disimpan dari hasil reproduksi ini adalah, penyimpanan save gim dan perangkat lunak lainnya yang terinstal melalui winetricks."
         },
         "wine-path-invalid": "Lokasi Wine tidak valid, silakan pilih lokasi yang lain.",
-        "wine-path-none-found": "Tidak ada versi Wine yang ditemukan, unduh dari Wine Manager"
+        "wine-path-none-found": "Tidak ada versi Wine yang ditemukan, unduh dari Wine Manager",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "Pilih Lokasi Pemasangan"
+        "path": "Pilih Lokasi Pemasangan",
+        "anticheat": {
+            "details": "Detail",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        }
     },
     "label": {
         "loading": "Memuat",
@@ -354,13 +611,19 @@
     },
     "library": {
         "refresh": "Segarkan",
-        "sortAscending": "Urutkan Naik",
+        "sortAscending": "Sort Ascending",
         "sortByStatus": "Urutkan Berdasarkan Status",
-        "sortDescending": "Urutkan Turun",
+        "sortDescending": "Sort Descending",
         "toggleLayout": {
             "grid": "Rubah tata letak menjadi kisi",
             "list": "Rubah tata letak menjadi daftar"
-        }
+        },
+        "hideAlphabetFilter": "Sembunyikan Filter Alfabet",
+        "showAlphabetFilter": "Tampilkan Filter Alfabet",
+        "gamesCount_one": "",
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Pustaka",
     "loading": {
@@ -369,11 +632,46 @@
     },
     "login": {
         "alternative_method": "Metode Masuk Akun Alternatif",
-        "epic": "Masuk ke Epic Games",
-        "gog": "Masuk ke GOG",
+        "epic": "Masuk Epic Games",
+        "gog": "Masuk GOG",
         "message": "Masuk dengan platform akun anda. Anda dapat masuk ke lebih dari satu platform akun secara bersamaan.",
         "amazon": "Masuk ke Amazon",
-        "old-mac": "Versi macOS anda adalah {{version}}. macOS 12 atau lebih diperlukan untuk masuk."
+        "old-mac": "Versi macOS anda adalah {{version}}. macOS 12 atau lebih diperlukan untuk masuk.",
+        "zoom": "Login Zoom",
+        "itchio": "",
+        "button": "Masuk",
+        "logout_confirm": {
+            "message": "Apakah Anda yakin ingin keluar?",
+            "title": "Keluar"
+        },
+        "title_amazon": "Amazon Games",
+        "title_epic": "Game Epic",
+        "title_gog": "GOG",
+        "title_steam": "",
+        "gog_affiliate": {
+            "confirm": {
+                "title": "",
+                "message": ""
+            },
+            "activate": "Aktivasi"
+        },
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "logged_in": "Masuk",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        }
     },
     "message": {
         "sync": "Sinkronisasi Selesai",
@@ -389,20 +687,23 @@
                 "steam": {
                     "corrupt": "{{game}} tidak dapat ditambahkan dari pengguna Steam yang ditemukan. Lihat log untuk lebih banyak info. Steam perlu dijalankan ulang untuk melihat perubahan ini.",
                     "success": "{{game}} berhasil ditambahkan ke Steam. Perlu memuat ulang Steam untuk menerapkan perubahan.",
-                    "title": "Ditambahkan ke Steam"
+                    "title": "Ditambahkan ke Steam",
+                    "success-no-restart": "{{game}} berhasil ditambahkan ke Steam.",
+                    "already": ""
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "{{game}} tidak dapat dihapus dari pengguna Steam yang ditemukan. Lihat log untuk lebih banyak info. Steam perlu dijalankan ulang untuk melihat perubahan ini.",
                     "success": "{{game}} berhasil dihapus dari Steam. Perlu memuat ulang Steam untuk menerapkan perubahan.",
-                    "title": "Dihapus dari Steam"
+                    "title": "Dihapus dari Steam",
+                    "success-no-restart": "{{game}} berhasil dihapus dari Steam."
                 }
             },
             "reparing": "Perbaikan Selesai"
         },
         "install": {
-            "canceled": "Pemasangan Dibatalkan",
+            "canceled": "Pemasangan Gagal",
             "error": "Pemasangan Gagal",
             "finished": "Pemasangan Selesai",
             "imported": "Gim Diimpor",
@@ -423,6 +724,9 @@
             "started": "Pembaruan Dimulai",
             "failed": "Pembaruan gagal",
             "paused": "Pembaruan Dijeda"
+        },
+        "import": {
+            "failed": "Impor Gagal"
         }
     },
     "offline-message": {
@@ -430,7 +734,8 @@
         "ignore": "Ignore",
         "offline": "Offline",
         "offline-retry-in": "Luring. Mencoba dalam {{seconds}} detik.",
-        "retrying": "Mencoba kembali"
+        "retrying": "Mencoba kembali",
+        "hint-label": ""
     },
     "Open": "Buka",
     "options": {
@@ -439,20 +744,30 @@
             "placeHolderKey": "NAMA",
             "placeHolderValue": "Misalnya: Lokasi/Ke/BerkasEkstra",
             "title": "Variabel Lingkungan",
-            "value": "Nilai"
+            "value": "Nilai",
+            "placeHolderV": "NILAI"
         },
         "env_variables": {
             "error": {
                 "empty_key": "Nama variabel tidak bisa dikosongkan",
                 "equal_sign_in_key": "Nama variabel tidak dapat mengandung tanda \"=\"",
-                "space_in_key": "Nama variabel tidak dapat mengandung karakter spasi"
+                "space_in_key": "Nama variabel tidak dapat mengandung karakter spasi",
+                "duplicate_key": "Variabel dengan nama ini sudah ada"
             },
             "example": "Mohon JANGAN menambahkan tanda \"=\" , contoh: untuk pengaturan seperti \"MY_FLAG=123\", tolong set MY_FLAG di NAME dan 123 di VALUE.",
-            "info": "Set lingkungan variabel untuk menambahkan ke dalam pertintah command."
+            "info": "Set lingkungan variabel untuk menambahkan ke dalam pertintah command.",
+            "add_new": "Tambahkan Variabel Baru",
+            "bulk_edit": "Edit Massal",
+            "bulk_edit_error": "Beberapa variabel tidak valid. Pastikan semua baris mengikuti format KEY=VALUE.",
+            "clear_all_confirm": "Anda yakin ingin menghapus semua variabel lingkungan?"
         },
         "gameargs": {
             "placeholder": "Letakkan Argumen Peluncur di sini",
-            "title": "Argumen Gim (Untuk dijalankan setelah perintah):"
+            "title": "Argumen Game (ditambahkan ke perintah peluncuran game)",
+            "error": {
+                "command": "Sintaks %command% dari Steam tidak valid sebagai argumen game.",
+                "env": "Variabel lingkungan harus dikonfigurasi pada tabel di bawah ini."
+            }
         },
         "quote-args-with-spaces": "Peringatan: Pastikan untuk mengutip argumen dengan spasi! Misalnya: \"lokasi/dengan spasi/\"",
         "wrapper": {
@@ -467,14 +782,27 @@
             "fpsLimiter": "Pembatas FPS",
             "fullscreen": "Layar Penuh",
             "fpsLimiterNoFocus": "Pembatas FPS (Tidak Fokus)",
-            "stretch": "Lebarkan Gambar"
+            "stretch": "Lebarkan Gambar",
+            "additionalOptions": "Opsi Tambahan",
+            "borderless": "Tanpa Batas Bingkai (Borderless)",
+            "gameHeight": "Tinggi Game",
+            "gameWidth": "Lebar Game",
+            "interger": "Peningkatan Skala Bilangan Bulat",
+            "nis": "Skala Gambar NVIDIA (NIS)",
+            "upscaleHeight": "Tinggi Peningkatan Skala",
+            "upscaleWidth": "Lebar Peningkatan Skala",
+            "windowed": "Jendela (Windowed)",
+            "monitorResolution": "",
+            "upscaleMethod": "",
+            "windowType": ""
         }
     },
     "other": {
         "gogdl-version": "Versi GOGDL: ",
         "legendary-version": "Versi Legendary: ",
         "weblate": "Bantu kami untuk menerjemahkan Heroic.",
-        "nile-version": "Versi Nile: "
+        "nile-version": "Versi Nile: ",
+        "aurelia-version": ""
     },
     "Other": "Lainnya",
     "placeholder": {
@@ -483,8 +811,10 @@
         "custom_themes_path": "Pilih jalur untuk mencari file CSS khusus",
         "dxvkfpsvalue": "Nilai bilangan bulat positif (contohnya 30, 60, ...)",
         "egs-prefix": "Prefiks di mana EGS diinstal",
-        "prefered_language": "Kode 2 karakter (contohnya: \"en\" atau \"fr\")",
-        "alt-nile-bin": "Menggunakan Nile binary bawaan ..."
+        "prefered_language": "Kode 2 karakter atau 4 karakter (mis.: \"fr\" atau \"pt-BR\")",
+        "alt-nile-bin": "Menggunakan Nile binary bawaan ...",
+        "alt-aurelia-bin": "Menggunakan Nile binary bawaan ...",
+        "umuGameId": ""
     },
     "platforms": {
         "linux": "Linux",
@@ -504,7 +834,8 @@
             "queued": "Antrian",
             "remove": "Hapus dari Unduhan",
             "pause": "Jeda unduhan",
-            "resume": "Lanjutkan unduhan"
+            "resume": "Lanjutkan unduhan",
+            "paused": ""
         }
     },
     "Recent": "Dimainkan Baru-Baru Ini",
@@ -551,7 +882,8 @@
             "removeConfirm": "Apakah Anda yakin ingin mencopot EOS Overlay?",
             "removeConfirmTitle": "Konfirmasi penghapusan Overlay",
             "updateNow": "Update",
-            "updating": "Memperbarui..."
+            "updating": "Memperbarui...",
+            "description": ""
         },
         "esync": "Aktifkan Esync",
         "exit-to-tray": "Keluar ke Baki Sistem",
@@ -576,8 +908,49 @@
             "no-file": "Tidak ditemukan berkas log",
             "show-in-folder": "Tampilkan berkas log di dalam folder",
             "upload": {
-                "actions": "Aksi"
-            }
+                "actions": "Aksi",
+                "button": "Unggah file log",
+                "confirm": {
+                    "content": "Apakah Anda benar-benar ingin mengunggah \"{{name}}\"?",
+                    "title": "Unggah file log?"
+                },
+                "delete": "Minta penghapusan file log",
+                "done": {
+                    "content": "Telah diunggah ke {{url}} (URL disalin ke clipboard Anda)",
+                    "title": "Unggahan selesai"
+                },
+                "error": {
+                    "content": "Gagal mengunggah file log. Periksa log umum Heroic untuk detailnya.",
+                    "title": "Unggahan gagal",
+                    "manual_upload": "Klik tombol \"TAMPILKAN FILE LOG DI FOLDER\" dan unggah file \"launch.log\" secara manual ke Discord atau layanan berbagi file online mana pun."
+                },
+                "header": "File log yang diunggah",
+                "hours-ago": "Diunggah {{hoursAgo, relativetime(hours)}} yang lalu",
+                "minutes-ago": "Diunggah {{minutesAgo, relativetime(minutes)}} yang lalu",
+                "no-files": "Tidak ada file log yang diunggah",
+                "open": "Buka unggahan file log",
+                "title": "Judul log",
+                "upload-date": "Tanggal unggahan",
+                "uploading": {
+                    "content": "Mengunggah file log...",
+                    "title": "Sedang mengunggah"
+                }
+            },
+            "descriptiveNames": {
+                "game-log": "Log game dari {{gameTitle}}",
+                "gog": "Log GOG",
+                "heroic": "Log umum Heroic",
+                "legendary": "Log Epic Games / Legendary",
+                "nile": "Log Amazon / Nile",
+                "zoom": "Log Zoom",
+                "itchio": "",
+                "steam": ""
+            },
+            "join-heroic-discord": "Bergabunglah dengan Discord kami",
+            "show-uploads": "Tampilkan file log yang diunggah",
+            "error": "Kesalahan internal saat membaca file log",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "mangohud": "Aktifkan Mangohud (Mangohud perlu diinstal)",
         "manualsync": {
@@ -595,21 +968,18 @@
         "offlinemode": "Jalankan Game Secara Luring",
         "prefered_language": "Bahasa Pilihan (Kode Bahasa)",
         "preferSystemLibs": "Lebih memilih pustaka sistem",
-        "primerun": {
-            "confirmation": {
-                "message": "Hanya satu kartu grafis yang terdeteksi di sistem ini. Harap perhatikan bahwa opsi ini ditujukan untuk sistem multi-GPU dengan GPU tanpa kepala (seperti laptop). Pada sistem GPU tunggal, GPU digunakan secara otomatis & mengaktifkan opsi ini dapat menyebabkan masalah. Apakah Anda benar-benar ingin mengaktifkan opsi ini?",
-                "title": "Hanya 1 GPU yang terdeteksi"
-            },
-            "description": "Gunakan Kartu Grafis untuk Rendering"
-        },
         "runexe": {
             "message": "Seret dan Jatuhkan Berkas di sini",
-            "title": "Jalankan EXE di Prefiks"
+            "title": "Jalankan EXE di Prefiks",
+            "description": ""
         },
         "savefolder": {
             "not-found": "Folder penyimpanan tidak ditemukan, silakan pilih secara manual (klik untuk coba kembali)",
             "placeholder": "Pilih folder gim tersimpan yang tepat",
-            "warning": "Silakan periksa dua kali apakah lokasinya sudah benar (klik untuk coba kembali)"
+            "warning": "Silakan periksa dua kali apakah lokasinya sudah benar (klik untuk coba kembali)",
+            "retry": "",
+            "title": "",
+            "detect-failed": ""
         },
         "select_theme": "Pilih Tema",
         "showfps": "Tampilkan FPS (DX9, 10, dan 11)",
@@ -626,23 +996,285 @@
         "alt-nile-bin": "Pilih Nile Binary Alternatif",
         "autodxvknvapi": "Instal/ Perbarui Otomatis DXVK-NVAPI sesuai Prefiks",
         "gamescope": {
-            "enableLimiter": "Hidupkan Pembatas FPS"
+            "enableLimiter": "Hidupkan Pembatas FPS",
+            "enableForceGrabCursor": "Aktifkan Paksa Pengambilan Kursor",
+            "enableUpscaling": "Mengaktifkan Peningkatan Skala",
+            "missingMsg": "Kami tidak dapat menemukan gamescope di PATH. Instal atau tambahkan ke PATH.",
+            "warningFlatpak": "Kami tidak dapat menemukan versi Gamescope yang kompatibel. Instal paket flatpak Gamescope dengan runtime {{runtimeVersion}} dan mulai ulang Heroic.",
+            "additionalOptionsWarning": "",
+            "additionalOptionsDocs": "",
+            "enableLimiter-description": "",
+            "enableAdaptiveSync": "",
+            "enableUpscaling-description": "",
+            "enableHDR": "Aktifkan HDR"
         },
         "experimental_features": {
-            "enableNewDesign": "Desain baru"
+            "enableNewDesign": "Desain baru",
+            "cometSupport": "Dukungan Comet",
+            "enableHelp": "Komponen Bantuan",
+            "zoomPlatform": "Dukungan platform Zoom (hanya Linux)"
         },
         "frameless-window": {
             "description": "Gunakan frameless window (perlu restart)",
             "confirmation": {
-                "title": "Fitur Eksperimental"
+                "title": "Fitur Eksperimental",
+                "message": "Fitur ini masih bersifat eksperimental. Harap laporkan setiap masalah yang Anda temui di GitHub."
             }
         },
-        "msync": "Aktifkan Esync"
+        "msync": "Aktifkan Esync",
+        "advertiseAvxForRosetta": "Iklankan AVX untuk Rosetta",
+        "after-launch-script-path": "Pilih skrip untuk dijalankan setelah game keluar",
+        "allow_installation_broken_anticheat": {
+            "confirmation": {
+                "message": "Game dengan anticheat rusak atau ditolak mungkin dapat dijalankan, tetapi fitur multipemain tidak akan berfungsi. Jangan meminta dukungan jika Anda memasangnya dengan mengetahui hal ini.",
+                "title": "Apakah Anda yakin?",
+                "understand": "Saya mengerti"
+            },
+            "label": "Izinkan pemasangan game dengan anticheat rusak atau ditolak"
+        },
+        "analyticsOptIn": "Kirim data anonim untuk membantu pengembangan Heroic",
+        "before-launch-script-path": "Pilih skrip untuk dijalankan sebelum game diluncurkan",
+        "custom_css": {
+            "warning": "Peringatan: ini berlaku untuk seluruh antarmuka. Artinya, gaya yang salah dapat membuat Heroic tidak dapat digunakan. Jika diperlukan, pengaturan dapat diubah secara manual di `~/.config/heroic/config.json`. Jangan menyalin gaya dari sumber yang tidak tepercaya."
+        },
+        "disablePlaytimeSync": "Nonaktifkan sinkronisasi waktu bermain",
+        "disableUMU": "Nonaktifkan umu",
+        "download-proton-steam": "Unduh GE-Proton ke direktori Steam",
+        "dxfpslimit": "Batasi FPS Game DirectX",
+        "hdr": "Aktifkan HDR",
+        "no-tray-icon": "Sembunyikan Ikon Sistem Tray (memerlukan restart)",
+        "show_valve_proton": {
+            "confirmation": {
+                "dont_show": "Jangan tampilkan mereka",
+                "message": "Kami merekomendasikan penggunaan Proton fork kustom (GE-Proton, Proton-CachyOS, dll.) bersama Heroic karena build Proton dari Valve tidak memiliki winetricks dan protofixes. Namun, Anda tetap bisa menggunakannya jika diinginkan.",
+                "show": "Saya mengerti, tampilkan mereka",
+                "title": "Apakah Anda yakin?"
+            },
+            "info_label": "Versi Valve Proton diabaikan",
+            "label": "Izinkan penggunaan build Proton dari Valve untuk menjalankan game",
+            "wine_selector_warning": "Versi Proton dari Valve diabaikan secara default, aktifkan di pengaturan global lanjutan"
+        },
+        "verboseLogs": {
+            "description": "Aktifkan log mendetail",
+            "hint": ""
+        },
+        "wineWayland": "Aktifkan Wine-Wayland (Eksperimental) (versi Wine harus mendukungnya)",
+        "WoW64": "Aktifkan WoW64 (Eksperimental)",
+        "scripts": "Skrip:",
+        "enable-quick-sync-menu": "Aktifkan Menu Quick Save-Sync di halaman game",
+        "start-in-console-mode": "Mulai dalam Mode Konsol",
+        "disable_gog_presence": "Nonaktifkan pembaruan GOG Presence",
+        "hide-window-on-protocol-launch": "Sembunyikan jendela Heroic saat meluncurkan game dari tautan heroic://",
+        "nvidiaprime": {
+            "description": "Paksa penggunaan NVIDIA Optimus atau AMD Dynamic Switchable Graphics dGPU. HANYA gunakan ini untuk game OpenGL dan Vulkan."
+        },
+        "gamepad-initial-repeat-delay": "Delay repetisi awal input gamepad",
+        "gamepad-repeat-frequency": "Frekuensi repetisi input gamepad",
+        "steamRuntime": {
+            "label": "Gunakan Steam Runtime",
+            "noRuntimeOption": "None",
+            "defaultLabel": ""
+        },
+        "tools": {
+            "open": "Buka",
+            "selectExe": "Pilih EXE",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "fsync-description": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "alt-aurelia-bin": "Pilih Nile Binary Alternatif",
+        "steamLaunchTarget": {
+            "downloadBuild": "Download",
+            "missingBuild": "Jumlah yang Diunduh",
+            "missingRuntime": "VCRuntime belum terinstal",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
+        },
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": "",
+        "backups-restore-confirm": "",
+        "backups": "",
+        "wineWayland-description": "",
+        "useOptiScaler": "",
+        "backups-error-removed": "",
+        "disableNTSync": "",
+        "useOptiScaler-description": "",
+        "nvapiMode": {
+            "off": "",
+            "auto": "",
+            "label": "",
+            "force": ""
+        },
+        "disableProtonFixes-description": "",
+        "backups-restore-failed": "",
+        "hdrMode": {
+            "off": "",
+            "auto": "",
+            "force": "",
+            "label": ""
+        },
+        "umuGameId": "",
+        "maxSaveBackupSize": "",
+        "disableGuideButton": {
+            "description": ""
+        },
+        "backups-empty": "",
+        "wineprefix-save-warning": "",
+        "backups-current": "",
+        "disableNTSync-description": "",
+        "disableProtonFixes": "",
+        "backups-summary": "",
+        "backups-open-folder": "",
+        "backups-error-failed": "",
+        "backupSaves": "",
+        "backups-already-current-title": "",
+        "enable-controller-in-console-mode": "",
+        "backups-already-current-body": "",
+        "backups-restored-body": "",
+        "gamepad-deadzone": "",
+        "fsr4Upgrade-description": "",
+        "backupSize": "",
+        "dlssUpgrade-description": "",
+        "backups-error-incomplete": "",
+        "backups-restored-title": "",
+        "fsr4Upgrade": "",
+        "backupSaves-description": "",
+        "backups-error-location": "",
+        "disable_guide_button": "",
+        "dlssUpgrade": "",
+        "backups-restore-button": "",
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": ""
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Menginstal BattlEye Runtime...",
-            "name": "BattlEye AntiCheat Runtime"
+            "name": "BattlEye AntiCheat Runtime",
+            "hint": ""
         },
         "clear-cache": "Hapus Tembolok Heroic",
         "copiedToClipboard": "Disalin ke Papan Klip!",
@@ -654,7 +1286,8 @@
                 "title": "GameMode dibutuhkan"
             },
             "installing": "Menginstal EAC Runtime...",
-            "name": "EasyAntiCheat Runtime"
+            "name": "EasyAntiCheat Runtime",
+            "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -672,13 +1305,23 @@
             "log": "Log",
             "other": "Lainnya",
             "sync": "Sinkronisasi Penyimpanan",
-            "wineExt": "Ekstensi Wine"
+            "wineExt": "Ekstensi Wine",
+            "gamescope": "Gamescope",
+            "systemInformation": "Informasi Sistem",
+            "legacy": "Warisan",
+            "categories": "Kategori",
+            "tabs": "",
+            "runners": "",
+            "gamepad": "",
+            "importExport": ""
         },
         "open-config-file": "Buka Berkas Pengaturan",
         "reset-heroic": "Reset Heroic",
         "saves": {
             "label": "Lokasi Penyimpanan:",
-            "warning": "Fitur Cloud Saves masih dalam versi Beta, harap buat rekam cadang penyimpanan Anda sebelum menyinkronkan (jaga-jaga bila terjadi kesalahan)"
+            "warning": "Fitur Cloud Saves masih dalam versi Beta, harap buat rekam cadang penyimpanan Anda sebelum menyinkronkan (jaga-jaga bila terjadi kesalahan)",
+            "gog_linux_native_warning": "Game native Linux tidak mendukung fitur Cloud Saves milik GOG. Gunakan versi Windows sebagai gantinya.",
+            "not_supported": "Game ini tidak mendukung Cloud Saves."
         },
         "experimental_features": {
             "title": "Fitur Eksperimental"
@@ -686,29 +1329,189 @@
         "advanced": {
             "clearCache": {
                 "help8": "Gim Terinstal",
-                "help9": "Pengaturan gim"
+                "help9": "Pengaturan gim",
+                "help1": "Tindakan ini akan menghapus cache berikut:",
+                "help10": "Konfigurasi Heroic",
+                "help2": "Info game pihak ketiga (skor, kompatibilitas Steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
+                "help3": "Info pustaka Legendary (daftar game, info dialog instalasi, info game)",
+                "help4": "Info pustaka GOG (daftar game, info dialog instalasi, info API — misalnya: persyaratan)",
+                "help5": "Info pustaka Amazon (daftar game, info dialog instalasi)",
+                "help6": "Ini TIDAK akan menghapus:",
+                "help7": "Login toko",
+                "description": ""
             },
             "title": {
-                "resetHeroic": "Reset Heroic"
+                "resetHeroic": "Reset Heroic",
+                "clearCache": "Hapus Cache",
+                "clearImagesCache": ""
             },
             "resetHeroic": {
-                "help": "Anda yakin ingin menyetel ulang Heroic? Ini akan menghapus semua Pengaturan dan Tembolok tetapi tidak akan menghapus gim yang Terinstal atau kredensial Epic Anda. Versi portable (AppImage, WinPortable, ...) dari Heroic perlu dijalankan ulang secara manual setelah melakukan proses ini."
+                "help": "Ini akan menghapus semua Pengaturan dan Cache, tetapi tidak akan menghapus game yang terinstal atau kredensial Epic Anda. Versi portabel (AppImage, WinPortable, ...) dari Heroic perlu dimulai ulang secara manual setelahnya.",
+                "description": ""
+            },
+            "details": "Detail",
+            "clearImagesCache": {
+                "description": ""
             }
         },
         "systemInformation": {
-            "copyToClipboard": "Disalin ke Papan Klip!"
+            "copyToClipboard": "Disalin ke Papan Klip!",
+            "cometVersion": "Comet: {{cometVersion}}",
+            "cpu": "CPU:",
+            "cpuDescription": "{{numOfCores}}x {{modelName}}",
+            "gogdlVersion": "Gogdl: {{gogdlVersion}}",
+            "gpu": "GPU:",
+            "gpuDriver": "Driver: {{driverVersion}}",
+            "gpuWithNumber": "GPU {{number}}:",
+            "heroicVersion": "Heroic: {{heroicVersion}}",
+            "legendaryVersion": "Legendary: {{legendaryVersion}}",
+            "memory": "Memori:",
+            "memoryStats": "{{percentUsed}}% digunakan ({{usedGib}} / {{totalGib}})",
+            "nileVersion": "Nile: {{nileVersion}}",
+            "os": "Sistem Operasi:",
+            "osNameFlatpak": "{{osName}} (di dalam Flatpak)",
+            "osVersion": "Versi {{versionNumber}}",
+            "showDetailed": "Tampilkan spesifikasi sistem secara mendetail",
+            "software": "Perangkat Lunak:",
+            "steamDeck": "Steam Deck {{model}}",
+            "systemModel": "Model Sistem:",
+            "systemSpecifications": "Spesifikasi Sistem:",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
+        },
+        "custom_css": {
+            "title": "Gaya CSS Kustom"
+        },
+        "gamescope": {
+            "searchMsg": "Mencari file eksekusi gamescope."
+        },
+        "offline": {
+            "warning": "Game ini tidak secara eksplisit mengizinkan mode offline, aktifkan dengan risiko Anda sendiri. Game mungkin tidak berfungsi."
+        },
+        "launchOptions": "Opsi Peluncuran",
+        "legacy_warning": "Peringatan: Pengaturan pada tab ini sebagian besar sudah tidak berlaku dan mungkin tidak berfungsi sama sekali.",
+        "steamgriddb": {
+            "apikey": {
+                "title": "Kunci API SteamGridDB",
+                "placeholder": "Masukkan Kunci API SteamGridDB Anda di sini",
+                "placeholder_saved": "Kunci tersimpan — ketik untuk mengganti, kosongkan untuk menghapus"
+            },
+            "help": {
+                "description": "Berikan kunci API SteamGridDB Anda sendiri untuk mengaktifkan pencarian sampul game. Kunci disimpan dalam bentuk terenkripsi jika sistem Anda mendukungnya. Anda bisa mendapatkannya di [{{url}}](https://{{url}})"
+            }
+        },
+        "open-game-settings-file-hint": "Klik untuk membuka file setelan game",
+        "section": {
+            "downloads": "Unduhan",
+            "experimental": "Fitur Eksperimental",
+            "launch": "Opsi Peluncuran",
+            "wineTools": "Peralatan",
+            "wineVersion": "Wine",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "binaries": "",
+            "graphics": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "amazon": "Amazon Games",
+            "epic": "Game Epic",
+            "gog": "GOG",
+            "gamescopeDisplay": "",
+            "legacyGraphics": "",
+            "umu": "",
+            "anticheat": "",
+            "eosOverlay": "",
+            "gamescopeUpscaling": "",
+            "gamescopeLimiter": "",
+            "legacySync": "",
+            "gamescopeAdditionalOptions": "Opsi Tambahan"
+        },
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": "",
+            "gamepad": "",
+            "importExport": "",
+            "runners": ""
+        },
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "prevPage": "",
+                "unbound": "",
+                "alt": "",
+                "main": "",
+                "enter": "",
+                "context": "",
+                "nextPage": "",
+                "reset": "Atur ulang ke default",
+                "back": "Kembali",
+                "guide": "Mode Konsol",
+                "nextTab": "",
+                "prevTab": ""
+            },
+            "detected": {
+                "empty": "",
+                "custom": "",
+                "charging": "",
+                "full": "",
+                "device": "",
+                "mapping": "",
+                "index": "",
+                "discharging": "",
+                "copy": "",
+                "vendor": "",
+                "description": "",
+                "title": "",
+                "layout": "",
+                "battery": "",
+                "id": "",
+                "notReported": ""
+            },
+            "description": "",
+            "buttonMapping": {
+                "title": "",
+                "description": ""
+            }
+        },
+        "search": {
+            "placeholder": "",
+            "noResults": "",
+            "results": ""
+        },
+        "copySettings": {
+            "description": "",
+            "button": ""
         }
     },
     "Settings": "Pengaturan",
     "sidebar": {
         "collapse": "Tutup bilah samping",
-        "uncollapse": "Tampilkan bilah samping"
+        "uncollapse": "Tampilkan bilah samping",
+        "console": "Mode Konsol",
+        "storesLogin": "Login toko"
     },
     "status": {
         "installing": "Menginstal",
         "logging": "Masuk Akun...",
         "processing": "Memproses berkas, harap tunggu",
-        "preparing_login": "Persiapan Masuk Akun... "
+        "preparing_login": "Persiapan Masuk Akun... ",
+        "installed": "Terpasang",
+        "preparing": ""
     },
     "store": "Epic Store",
     "stores": "Toko",
@@ -732,7 +1535,10 @@
         "show": "Tampilkan"
     },
     "two_col_table": {
-        "save_hint": "Perubahan di tabel ini tidak disimpan secara otomatis. Klik tombol +"
+        "save_hint": "Perubahan di tabel ini tidak disimpan secara otomatis. Klik tombol +",
+        "add": "Tambah",
+        "edit": "Edit",
+        "remove": "Hapus"
     },
     "Update Available!": "Pembaruan Tersedia!",
     "userselector": {
@@ -743,14 +1549,18 @@
         "manageaccounts": "Kelola Akun",
         "quit": "Keluar",
         "cancel": "Batalkan",
-        "quitMessage": "Apakah Anda yakin ingin keluar?"
+        "quitMessage": "Apakah Anda yakin ingin keluar?",
+        "manage": ""
     },
     "webview": {
         "controls": {
             "back": "Kembali",
             "forward": "Maju",
             "openInBrowser": "Buka di peramban",
-            "reload": "Muat ulang halaman"
+            "reload": "Muat ulang halaman",
+            "home": "Buka beranda toko",
+            "enableGameInput": "",
+            "disableGameInput": ""
         }
     },
     "wine": {
@@ -759,10 +1569,18 @@
             "link": "Manajer Wine",
             "not-found": "Tidak ada versi Wine yang ditemukan. Klik ikon segarkan untuk mencoba lagi.",
             "title": "Manajer Wine",
-            "unzipping": "Mengekstrak"
+            "unzipping": "Mengekstrak",
+            "search": "Cari versi...",
+            "loading": "Memuat versi wine...",
+            "open_folder": "Buka Folder",
+            "update": "Perbarui",
+            "settings": "Pengaturan",
+            "no-results": "Tidak ada versi Wine yang cocok dengan pencarian Anda.",
+            "subtitle": ""
         },
         "release": "Release Date",
-        "size": "Ukuran"
+        "size": "Ukuran",
+        "notes": "Catatan"
     },
     "externalLink": {
         "dontAskAgain": "Jangan tanyakan lagi",
@@ -783,17 +1601,28 @@
     "Amazon Games": "Amazon Games",
     "winetricks": {
         "install": "Instal",
-        "loading": "Memuat"
+        "loading": "Memuat",
+        "installed": "Komponen yang terinstal:",
+        "installing": "Proses instalasi sedang berlangsung: {{component}}",
+        "loading-available": "Memuat komponen yang tersedia ...",
+        "no-components": "Tidak ada komponen yang tersedia",
+        "nothingYet": "Belum ada yang diinstal oleh Winetricks",
+        "openGUI": "Buka GUI Winetricks",
+        "search": "Cari font atau komponen"
     },
     "category-settings": {
         "cancel": "Batalkan",
         "warning": "Peringatan",
         "remove-category": "Hapus Kategori",
         "new-category": "Kategori Baru",
-        "add-new-category": "Buat Kategori Baru"
+        "add-new-category": "Buat Kategori Baru",
+        "delete-question": "Melanjutkan akan menghapus kategori ini secara permanen dan melepaskannya dari semua game. Lanjutkan?"
     },
     "window": {
-        "close": "Tutup"
+        "close": "Tutup",
+        "maximize": "Maksimalkan jendela",
+        "minimize": "Minimalkan jendela",
+        "restore": "Kembalikan ukuran jendela"
     },
     "categories-manager": {
         "add-placeholder": "Buat Kategori Baru",
@@ -813,6 +1642,624 @@
         "description": "Sepertinya domain track.adtraction.com gagal dimuat atau diblokir. Dengan adtraction, pembelian apa pun yang Anda lakukan di toko GOG akan mendukung Heroic secara finansial. Pertimbangkanlah untuk menghapus blokiran jika Anda ingin berkontribusi."
     },
     "tour": {
-        "back": "Kembali"
+        "back": "Kembali",
+        "done": "Selesai",
+        "library": {
+            "addGame": "Tambahkan game atau aplikasi Anda sendiri ke pustaka dengan mengklik di sini. Mereka bisa berupa apa saja, bahkan URL browser.",
+            "categories": "Atur game Anda ke dalam kategori untuk menjaga kerapian.",
+            "end": {
+                "intro": "Selesai! Nikmati game Anda dan bersenang-senanglah!",
+                "title": "Nikmati game Anda!"
+            },
+            "filters": "Filter game Anda berdasarkan toko, platform, favorit, dan lainnya menggunakan opsi ini.",
+            "gameCard": "Klik kiri pada kartu game untuk membuka halaman game dan melihat detailnya atau menyesuaikan pengaturan, atau klik kanan untuk membuka menu konteks.",
+            "refresh": "Segarkan pustaka Anda untuk memeriksa game baru atau pembaruan.",
+            "search": "Gunakan bilah Pencarian untuk mencari game Anda.",
+            "sortInstalled": "Urutkan game berdasarkan status instalasi.",
+            "sortOptions": "Klik di sini untuk mengurutkan game secara alfabetis.",
+            "viewToggle": "Beralih antara tampilan grid dan daftar untuk game Anda.",
+            "welcome": {
+                "intro": "Selamat datang di Pustaka Heroic! Di sinilah Anda dapat melihat semua game Anda dari berbagai toko.",
+                "intro2": "Jika pustaka kosong, pastikan Anda masuk dengan akun Anda menggunakan Kelola akun di bilah sisi atau tambahkan game Anda sendiri menggunakan tombol Tambah Game di atas.",
+                "title": "Selamat datang di Heroic!",
+                "title2": "Mengelola pustaka!"
+            },
+            "sectionActionsTitle": "",
+            "filterControls": "",
+            "welcomeTitle": "",
+            "gameCardTitle": "",
+            "endTitle": "",
+            "sectionActions": "",
+            "filterControlsTitle": "",
+            "actions": "",
+            "empty": "",
+            "actionsTitle": "",
+            "emptyTitle": "",
+            "searchTitle": "Cari"
+        },
+        "next": "Berikutnya",
+        "sidebar": {
+            "accessibility": "Akses fitur aksesibilitas untuk menyesuaikan pengalaman Anda.",
+            "accounts": "Kelola akun toko Anda yang terhubung (Epic, GOG, Amazon), keluar atau masuk ke akun tersebut.",
+            "community": "Bergabunglah dengan komunitas kami di Discord dan dukung pengembangan Heroic.",
+            "docs": "Baca dokumentasi untuk mendapatkan bantuan dalam menggunakan Heroic.",
+            "downloads": "Lacak dan kelola unduhan serta instalasi game Anda.",
+            "library": "Akses pustaka game Anda dari berbagai toko di satu tempat.",
+            "login": "Masuk ke akun toko game Anda untuk mengakses pustaka Anda.",
+            "quit": "Keluar dari aplikasi dengan aman.",
+            "settings": "Konfigurasikan pengaturan Heroic, pengaturan default game, periksa log, dan lainnya.",
+            "stores": "Jelajahi dan beli game di berbagai toko termasuk Epic, GOG, dan Amazon.",
+            "version": "Periksa versi Heroic Anda saat ini, klik untuk melihat catatan perubahan terbaru, dan akses tur ini dari ikon bantuan.",
+            "welcome": {
+                "intro": "Selamat datang di Heroic! Bilah sisi ini berisi semua opsi navigasi untuk menjelajahi aplikasi.",
+                "title": "Navigasi Bilah Sisi"
+            },
+            "wine": "Kelola atau unduh versi baru Wine/Proton/GPTK untuk menjalankan game Windows di Linux atau macOS.",
+            "communityIntro": "",
+            "general": "",
+            "versionTitle": "",
+            "communitySectionTitle": "",
+            "welcomeTitle": "Selamat datang di Heroic!",
+            "generalTitle": "Umum"
+        },
+        "skip": "Lewati",
+        "startTour": "Mulai Tur"
+    },
+    "analyticsModal": {
+        "disable": "Nonaktif",
+        "enable": "Aktif",
+        "info": {
+            "pt1": "Untuk meningkatkan aplikasi, Heroic mengumpulkan data anonim 100%.",
+            "pt2": "Heroic menggunakan platform sumber terbuka Plausible Analytics untuk mengumpulkan data dasar: Versi Aplikasi, Sistem Operasi, Toko yang Terhubung, dan Negara.",
+            "pt3": "Data pribadi apa pun tidak akan pernah dikumpulkan, termasuk nama pengguna, alamat IP, atau email Anda.",
+            "pt4": "Data ini digunakan untuk memberi kami wawasan tentang hal-hal yang perlu difokuskan selanjutnya, karena sumber daya kami terbatas dan berdasarkan masukan pengguna.",
+            "pt5": "Plausible Analytics sepenuhnya mematuhi GDPR, CCPA, dan PECR.",
+            "pt6": "Untuk transparansi, Anda dapat melihat data yang kami kumpulkan di log Heroic.",
+            "pt7": "Anda dapat mengubah pengaturan ini kapan saja di Pengaturan Aplikasi."
+        },
+        "title": "Kirim Analitik Anonim"
+    },
+    "amazon-luna": "Amazon Luna",
+    "emptyLibrary": {
+        "noGames": "Pustaka Anda kosong.<br /><br />Klik <4>di sini</4> untuk masuk dengan akun Epic, GOG.com, atau Amazon Anda. Setelah itu, game Anda akan muncul di Pustaka.<br /><br />Untuk menggunakan game atau aplikasi dari sumber lain, klik <br /> untuk menambahkannya secara manual.",
+        "noResults": "Filter saat ini tidak menghasilkan hasil apa pun.",
+        "noResultsTitle": "Tidak Ada Gim yang Ditemukan",
+        "description": "",
+        "title": "",
+        "backupHint": ""
+    },
+    "wineExplanation": {
+        "proton-ge": "GE-Proton adalah varian Proton yang dibuat oleh Glorious Eggroll. Versi ini dirancang untuk digunakan bersama peluncur umu (default di Heroic).",
+        "gpt": "Game Porting Toolkit dikembangkan oleh Apple dan direkomendasikan untuk Mac Apple Silicon dengan chip M1 ke atas serta paling baik digunakan untuk game terbaru yang menggunakan DX12.",
+        "wine-crossover": "Wine-Crossover didasarkan pada proyek Wine OpenSource Crossover dan direkomendasikan untuk Mac Intel serta untuk game DX11 atau yang lebih lama.",
+        "wine-staging-macos": "Wine-Staging-macOS didasarkan pada proyek Wine utama dan direkomendasikan untuk Mac Intel serta untuk game DX11 atau yang lebih lama, terutama bila dipasangkan dengan alat DXMT.",
+        "proton-cachyos": "Proton-CachyOS adalah varian Proton yang dikelola oleh tim CachyOS. Ini mencakup alat tambahan seperti DXVK-Sarek dan D7VK."
+    },
+    "zoom-store": "Toko Zoom",
+    "launch": {
+        "options": "Opsi Peluncuran…"
+    },
+    "discounts": {
+        "region": {
+            "countries": {
+                "IT": "Italia",
+                "ES": "Spanyol",
+                "FI": "Finlandia",
+                "GR": "Yunani",
+                "RO": "Rumania",
+                "NO": "Norwegia",
+                "KR": "Korea Selatan",
+                "US": "Amerika Serikat",
+                "HU": "Hungaria",
+                "PT": "Portugal",
+                "NL": "Belanda",
+                "AU": "Australia",
+                "TW": "Taiwan",
+                "IL": "Israel",
+                "JP": "Jepang",
+                "DK": "Denmark",
+                "DE": "Jerman",
+                "CZ": "Ceko",
+                "FR": "Prancis",
+                "UA": "Ukraina",
+                "GB": "Britania Raya",
+                "SE": "Swedia",
+                "CN": "Tiongkok",
+                "RU": "Rusia",
+                "CA": "Kanada",
+                "PL": "Polandia",
+                "BR": "Brasil",
+                "CH": "Swiss",
+                "TR": "Turki",
+                "ZA": "Afrika Selatan"
+            },
+            "auto": "Otomatis ({{code}})",
+            "label": "Wilayah toko"
+        },
+        "filters": {
+            "moreFilters": "Filter lebih banyak",
+            "ageRating": "Cocok untuk usia",
+            "os": "Sistem Operasi:",
+            "price": "Harga",
+            "activeCount_other": "{{count}} aktif",
+            "hideDlcs": "Sembunyikan DLC",
+            "ageRatingOption": "Tampilkan game berperingkat PEGI {{age}} atau lebih rendah",
+            "genres": "Genre",
+            "activeCount_one": "{{count}} aktif",
+            "lessFilters": "Filter lebih sedikit",
+            "rating": "Rating",
+            "sort": "Urutkan berdasarkan",
+            "genresPlaceholder": "Genre apa saja",
+            "features": "Fitur",
+            "featuresPlaceholder": "Fitur apa saja",
+            "ageRatingAll": "Semua",
+            "pageSize": "Per halaman",
+            "releaseYear": "Tahun rilis",
+            "hideOwned": "Sembunyikan yang Dimiliki",
+            "wishlistOnly": "Daftar Keinginan Saja",
+            "platform": "Platform",
+            "platformAny": "",
+            "showMature": ""
+        },
+        "sidebar": "Penawaran",
+        "sort": {
+            "priceDesc": "Harga: tinggi ke rendah",
+            "trending": "Sedang tren",
+            "priceAsc": "Harga: rendah ke tinggi",
+            "releaseDesc": "Tanggal rilis: baru ke lama",
+            "ratingAsc": "Rating: rendah ke tinggi",
+            "releaseAsc": "Tanggal rilis: lama ke baru",
+            "ratingDesc": "Rating: tinggi ke rendah",
+            "discount": "Diskon terbesar"
+        },
+        "noMatches": "Tidak ada game yang cocok dengan filter saat ini.",
+        "aria": {
+            "pagination": "Paginasi",
+            "rating": "Rating {{rating}} dari 10"
+        },
+        "error": "Tidak dapat memuat diskon. Silakan coba lagi nanti.",
+        "empty": "Tidak ada game dengan diskon yang tersedia saat ini.",
+        "loading": "Memuat game dengan diskon...",
+        "title": "Penawaran GOG",
+        "pagination": {
+            "prev": "Sebelumnya"
+        },
+        "tabs": {
+            "label": "Toko",
+            "all": "Semua toko"
+        },
+        "titleMulti": "Penawaran",
+        "currency": {
+            "label": "Mata Uang"
+        },
+        "storeBadge": {
+            "gmgDrmHint": "Green Man Gaming — kunci {{drm}}, diaktifkan di luar Heroic",
+            "gmgHint": "Green Man Gaming — kunci untuk toko eksternal, tidak dapat diinstal melalui Heroic",
+            "humbleHint": "Humble Bundle — kunci untuk toko eksternal, tidak dapat diinstal melalui Heroic"
+        },
+        "view": {
+            "grid": "Kisi",
+            "label": "Mode tampilan",
+            "list": "Daftar"
+        },
+        "affiliateBanner": ""
+    },
+    "steamgriddb": {
+        "error": {
+            "no-games": "Tidak Ada Gim yang Ditemukan",
+            "no-grids": "Tidak ada sampul yang ditemukan untuk game ini.",
+            "search": "Gagal mencari game, harap periksa kunci API SteamGridDB Anda dan coba lagi",
+            "grids": "Gagal mengambil grid"
+        },
+        "picker": {
+            "search": "Cari Game",
+            "title": "Sampul SteamGridDB",
+            "select-game": "Pilih Game:"
+        }
+    },
+    "console": {
+        "update": {
+            "hintPrefix": "Tekan",
+            "body": "Game ini memiliki pembaruan yang tersedia. Harap keluar dari Mode Konsol dan perbarui game sebelum meluncurkannya.",
+            "title": "Pembaruan diperlukan",
+            "hintSuffix": "untuk kembali"
+        },
+        "sort": {
+            "label": "Urutkan",
+            "last_played": "Terakhir Dimainkan",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
+        "cancel": {
+            "hintSuffix": "selama 3 detik untuk membatalkan",
+            "hintPrefix": "Tahan"
+        },
+        "quit": "Keluar dari Mode Konsol",
+        "hints": {
+            "launch": "Jalankan",
+            "sort": "Urutkan",
+            "navigate": "Navigasi",
+            "quit": "Keluar",
+            "change_store": "Ganti toko",
+            "hold_quit": "",
+            "toggle_installed": ""
+        },
+        "launching": "Meluncurkan",
+        "card": {
+            "needsUpdate": "Perlu pembaruan"
+        },
+        "filter": {
+            "sideload": "Other",
+            "all": "Semua"
+        },
+        "empty": "Tidak ada game yang terpasang untuk ditampilkan. Pasang sesuatu terlebih dahulu.",
+        "games": "Gim Terpasang",
+        "quitApp": "Keluar dari Aplikasi",
+        "loading": "Memuat perpustakaan Anda…",
+        "install": {
+            "platform": "Platform",
+            "title": "Instal gim",
+            "wineLoading": "Loading",
+            "path": "Instal ke",
+            "wine": "Wine",
+            "wineMissing": "Tidak dipilih"
+        },
+        "cancelInstall": {
+            "message": "Game ini sedang diinstal. Batalkan pemasangannya?",
+            "title": "Batalkan pemasangan?"
+        },
+        "cancelUpdate": {
+            "message": "Game ini sedang diunduh. Batalkan pembaruan yang sedang berlangsung?",
+            "title": "Batalkan pembaruan?"
+        },
+        "removeFromQueue": {
+            "message": "Game ini sedang antri untuk diunduh. Hapus dari antrian?"
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": "",
+        "quitting": "",
+        "close": {
+            "hintSuffix": ""
+        },
+        "quitHold": {
+            "hintSuffix": ""
+        }
+    },
+    "next": "Berikutnya",
+    "common": {
+        "add": "Tambah",
+        "cancel": "Batalkan",
+        "warning": "Peringatan",
+        "clear_all": "Hapus Semua",
+        "confirm": "Konfirmasi",
+        "duplicate": "Duplikasikan",
+        "edit": "Edit",
+        "remove": "Hapus",
+        "save": "Simpan"
+    },
+    "General": "Umum",
+    "Community": "",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "",
+            "toggle": "",
+            "description": ""
+        }
+    },
+    "Accounts": "",
+    "itchio-store": "",
+    "Update available!": "Pembaruan Tersedia!",
+    "support": {
+        "actions": {
+            "open": "Buka",
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": ""
+        },
+        "title": "Support Us",
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": ""
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": ""
+        },
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "",
+            "membership": "",
+            "drmFree": "",
+            "donation": ""
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "cloudSync": {
+        "back": "Kembali",
+        "button": {
+            "download": "Download",
+            "sync": "Sinkronisasi",
+            "upload": "Unggah",
+            "view": "",
+            "keep": ""
+        },
+        "column": {
+            "file": "Saring",
+            "size": "Ukuran",
+            "modified": ""
+        },
+        "never": "Tidak pernah",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "",
+            "cloudEmpty": "",
+            "fileCount_other": ""
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "download": "Mengunduh",
+            "browse": "",
+            "ignore": "",
+            "defaultPrefix": "",
+            "skip": ""
+        },
+        "back": "Kembali",
+        "close": "Tutup",
+        "installed-games": "Gim Terinstal",
+        "next": "Berikutnya",
+        "per-game": "Pengaturan gim",
+        "platform": "Platform",
+        "rollback": {
+            "saved": "Simpan",
+            "run": "",
+            "confirm-title": "",
+            "done": "",
+            "hint": "",
+            "confirm-message": "",
+            "failed": "",
+            "running": ""
+        },
+        "stage": {
+            "credentials": "Login toko",
+            "globalSettings": "Pengaturan Global",
+            "perGameSettings": "Pengaturan gim",
+            "categories": "",
+            "playtime": "",
+            "libraryCache": "",
+            "sideloadLibrary": "",
+            "wineMetadata": ""
+        },
+        "step3": {
+            "title": "Pengaturan Global",
+            "overwrite": "",
+            "playtime_one": "",
+            "none": "",
+            "playtimeHint": "",
+            "categories_other": "",
+            "playtime_other": "",
+            "overwriteBody": "",
+            "categoriesHint": "",
+            "toggle": "",
+            "categories_one": ""
+        },
+        "step4": {
+            "none": "Tidak ada game yang cocok dengan filter saat ini.",
+            "selectAll": "Pilih Semua",
+            "filter": "",
+            "title": "",
+            "selectAllGames": "",
+            "selected": "",
+            "deselectAll": ""
+        },
+        "step5": {
+            "title": "Login toko",
+            "include": "",
+            "found": "",
+            "missing": "",
+            "hint": ""
+        },
+        "step6": {
+            "prefixPath": "Prefiks Wine",
+            "wine-downloadable": "Download",
+            "wine-unavailable": "Tidak ada DLC yang tersedia",
+            "prefixPathsHint": "",
+            "installedOKHint": "",
+            "prefixPathsSummary_other": "",
+            "prefixPathsSummary_one": "",
+            "installPathsHint": "",
+            "installPathsSummary_other": "",
+            "wineSummary_one": "",
+            "downloadMissing": "",
+            "wineSummary_other": "",
+            "allGood": "",
+            "installedOKSummary_other": "",
+            "wineHint": "",
+            "installPathsSummary_one": "",
+            "installedOKSummary_one": "",
+            "title": ""
+        },
+        "steps": {
+            "credentials": "Login toko",
+            "done": "Selesai",
+            "global-settings": "Pengaturan Global",
+            "per-game": "Pengaturan gim",
+            "library-system": "",
+            "summary": "",
+            "pick-file": ""
+        },
+        "summaryValue": "Nilai",
+        "version": "Versi Heroic",
+        "wine-versions": "Versi Wine",
+        "step7": {
+            "applying": "",
+            "wine-busy-hint": "",
+            "queued_one": "",
+            "rollback-hint": "",
+            "restart-body": "",
+            "restart-title": "",
+            "wine-progress-title": "",
+            "queued_other": "",
+            "success": "",
+            "failure": "",
+            "restart-btn": "",
+            "wine-progress-body": ""
+        },
+        "invalid-backup": "",
+        "step1": {
+            "hint": "",
+            "found": "",
+            "none": "",
+            "title": "",
+            "placeholder": ""
+        },
+        "export": {
+            "summary_other": "",
+            "run": "",
+            "summary_one": "",
+            "output": "",
+            "title": "",
+            "filename": "",
+            "output-placeholder": "",
+            "running": "",
+            "hint": "",
+            "done": "",
+            "failed": "",
+            "pickDir": ""
+        },
+        "categories": "",
+        "import": {
+            "hint": "",
+            "row": "",
+            "open": "",
+            "title": ""
+        },
+        "platform-limitations": {
+            "paths": "",
+            "works": "",
+            "settings": "",
+            "title": "",
+            "wine": ""
+        },
+        "applying": "",
+        "summaryProperty": "",
+        "apply": "",
+        "validating": "",
+        "wizard-title": "",
+        "created": "",
+        "step2": {
+            "title": ""
+        },
+        "sideloaded": "",
+        "pick-backup": "",
+        "unsupported-format": "",
+        "different-platform": ""
+    },
+    "uncategorized": "Tidak dikategorikan",
+    "zoom": {
+        "collections": {
+            "gameGroup": "Judul Gim",
+            "close": "Tutup",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
+        }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": "",
+        "next": "Halaman berikutnya",
+        "previous": "Halaman sebelumnya"
     }
 }

@@ -10,7 +10,20 @@
         "move": {
             "message": "قد تستغرق هذه العملية وقتًا طويلًا، هل أنت متأكد؟",
             "path": "اختر وجهة النقل",
-            "title": "غير مكان تثبيت اللعبة"
+            "title": "غير مكان تثبيت اللعبة",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "لا",
         "repair": {
@@ -21,15 +34,22 @@
             "title": "اختر ملفًا تنفيذيًا لتشغيله"
         },
         "select": {
-            "button": "اختر"
+            "button": "اختر",
+            "image": "اختار الصورة"
         },
         "sideload": {
-            "exe": "اختر ملفًا تنفيذيًا"
+            "exe": "اختر ملفًا تنفيذيًا",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "تابع التثبيت",
             "message": "هل تريد إبقاء الملفات المُنزّلة؟",
-            "title": "أوقف التثبيت"
+            "title": "أوقف التثبيت",
+            "removeFromQueue": "أزل من قائمة الانتظار",
+            "titleQueued": "أزل من قائمة الانتظار",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "إزالة السابقة: {{newLine}}{{prefix}} ملاحظة: سيحذف هذا القرار ملفات التخزينات التي ليس لها نسخ احتياطية ولا يمكن التراجع عن هذا.",
@@ -40,7 +60,8 @@
             "prefix_warning": "سابقة واين لهذه اللعبة هي السابقة الافتراضية. إذا أردت حذفها فعليك فعل ذلك يدويًّا.",
             "dlc": "هل تريد إلغاء تثبيت محتوى قابل للتنزيل (DLC) الخاص ب {{title}} ؟",
             "cannotUninstallEpic": "لا يُزال أبك جيمز ريثما تُثبَّت لعبة منه.",
-            "gameIsRunning": "إن {{title}} قيد التشغيل. أغلق اللعبة لإلغاء تثبيتها."
+            "gameIsRunning": "إن {{title}} قيد التشغيل. أغلق اللعبة لإلغاء تثبيتها.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "هنالك تحديث متاح لهذه اللعبة، هل تريد تطبيقه الآن؟",
@@ -48,7 +69,25 @@
         },
         "wineprefix": "اختر مجلَّد سابقة واين",
         "yes": "نعم",
-        "close": "أغلق"
+        "close": "أغلق",
+        "warning": {
+            "title": "تحذير"
+        },
+        "ok": "حسنًا",
+        "offline_warning": {
+            "message": "هذه اللعبة قد لا تعمل بدون الاتصال بالانترنت. أتريد أن تلعب أيا يكن؟",
+            "playAnyway": "العب أيا يكن",
+            "title": "إنذار عدم الاتصال بالانترنت"
+        },
+        "selectLaunchOption": {
+            "title": "اختر وسيلة تشغيل ({{seconds}}s)",
+            "body": "من فضلك اختر وسيلة لتشغيل تلك اللعبة (يمكن تغييرها لاحقًا من اعدادات اللعبة):"
+        },
+        "sync": {
+            "force_download_warning": "سيتم ازالة بيانات الحفظ المحلية. أتود أن تكمل؟",
+            "force_upload_warning": "سيتم استبدال بيانات الحفظ السحابية. أتود أن تكمل؟"
+        },
+        "cancel": "ألغِ"
     },
     "button": {
         "add_to_favourites": "أضف للمفضلة",
@@ -75,7 +114,26 @@
         "uninstall": "ألغِ التثبيت",
         "update": "حدّث",
         "details": "التفاصيل",
-        "changelog": "عرض سجل التغيير"
+        "changelog": "عرض سجل التغيير",
+        "browse_files": "تصفح الملفات",
+        "browse_wine_prefix": "تصفح سابقة Wine",
+        "play": "العب",
+        "edit-game": "حرِّر التطبيق/اللعبة",
+        "favourite": "أضف للمفضلة",
+        "unfavourite": "احذف من المفضلة",
+        "backToLibrary": "العودة إلى المكتبة",
+        "steamStore": "",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "back": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "غير مدعوم",
     "disabled": "معطّل",
@@ -110,7 +168,25 @@
         "changelogFor": "سجل التغيير لـ {{gameTitle}}",
         "modify": "تعديل التثبيت",
         "extra_info": "معلومات إضافية",
-        "install_info": "معلومات التثبيت"
+        "install_info": "معلومات التثبيت",
+        "achievements": "الإنجازات",
+        "details": "تفاصيل اللعبة",
+        "tabs": "معلومات اللعبة",
+        "overview": "ملخص",
+        "hoursPlayedShort": "{{hours}} ساعات",
+        "about": "عن",
+        "detailsSection": "التفاصيل",
+        "heroicLogoAlt": "مشغل الألعاب هِرُوِك",
+        "info": "معلومات",
+        "installation": "إيقاف التثبيت",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "قيد النقل",
@@ -140,7 +216,22 @@
         "installedInfo": "معلومات المثبَّت",
         "protondb-compatibility-info": "طبقة توافق البروتون",
         "steamdeck-compatibility-info": "التوافق مع SteamDeck",
-        "third-party-app": "إدارة الأطراف الثالثة"
+        "third-party-app": "إدارة الأطراف الثالثة",
+        "genres": "التصنيفات",
+        "steamdeck": {
+            "verified": "موثق",
+            "unknown": "مجهول",
+            "playable": "قابل للعب",
+            "unsupported": "غير مدعومة"
+        },
+        "developer": "المطور",
+        "dlcs": "DLCs",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": "لا يوجد محتوى قابل للتنزيل (DLC) متاح"
     },
     "install": {
         "disk-space-left": "المساحة المتوفرة",
@@ -156,11 +247,26 @@
             "install": "حسنًا، وأعي أن لا جدوى في ذلك",
             "title": "مكافحة الغش تعطَّلت أو رُفِضت",
             "ok": "موافق",
-            "disabled_installation": "برنامج منع الغش لا يعمل و مزايا تعدد اللاعبين لن تعمل. لا يمكن تثبيت اللعبة. لتثبيت اللعبة الرجاء الغاء هذا التأكيد في الاعدادات المتقدمة.",
+            "disabled_installation": "هذه اللعبة تستخدم برنامج منع للغش غير متوافق مع نظام تشغيلك أو  أن الدعم لم يتم تفعيله من قبل المطورين. هذا يعني أن ميزات تعدد اللاعبين لن تعمل, لا يوجد شيء يمكن أن تقوم به أنت أو مطوري هيرويك بشأن هذا الأمر.<br /><br /> لتثبيت هذه اللعبة و تجربتها على أيّ حال, إذهب الى الإعدادات, ثم الى المتقدمة و فعِّل خيار السماح بتثبيت الالعاب التي تحتوي برامج منع الغش المعطلة أو الممنوعة.<br /><br />لاحظ أنه لا يوجد حل لهذا الأمر و أنك تعرض نفسك للحظر في هذه اللعبة",
             "install_anyway": "نعم (أفهم أن مزايا تعدد اللاعبين لن تعمل)",
             "multiplayer_message": "برنامج منع الغش لا يعمل. اللعبة قد تفتح و لكن مزايا تعدد اللاعبين لن تعمل. هل تريد تثبيتها على أي حال؟"
         },
-        "flatpak-path-not-writtable": "خطأ: ليس عند هذا المسار وصول للمعزل، وسوف تفقد بيانات."
+        "flatpak-path-not-writtable": "خطأ: ليس عند هذا المسار وصول للمعزل، وسوف تفقد بيانات.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs",
+            "installation": "إيقاف التثبيت",
+            "wine": "برنامج واين",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -169,7 +275,9 @@
         },
         "playing": {
             "start": "إلعب الآن",
-            "stop": "مشغّلة (أوقفها)"
+            "stop": "مشغّلة (أوقفها)",
+            "start_with_logs": "العب الأن (مع سجلات)",
+            "start_with_logs_hint": "يتم تشغيل اللعبة مع تسجيل سجل مفصل، مفيد عند الابلاغ عن مشكلة"
         },
         "saves": {
             "syncing": "قيد مزامنة ملفات التخزين"
@@ -180,28 +288,33 @@
         "winetricks": "تثبيت حزم Winetricks",
         "steam": {
             "installing": "قيد التثبيت",
-            "pleaseWait": "يُرجى الانتظار..."
-        }
+            "pleaseWait": "يُرجى الانتظار...",
+            "installation": "إيقاف التثبيت"
+        },
+        "releaseDate": "تاريخ الإصدار",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "خيارات التشغيل..."
+        "options": "خيارات التشغيل...",
+        "default": "افتراضي"
     },
     "not_logged_in": {
         "epic": "لم تقم بتسجيل الدخول بحساب أَبِك في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:",
         "gog": "لم تقم بتسجيل الدخول بحساب جي.أو.جي في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:",
         "login": "سجل الدخول",
         "title": "لم تُسجل الدخول",
-        "amazon": "لم تقم بتسجيل الدخول بحساب أَبِك في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:"
+        "amazon": "لم تقم بتسجيل الدخول بحساب أَبِك في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:",
+        "zoom": "لم تقم بتسجيل الدخول بحساب جي.أو.جي في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:"
     },
     "report_problem": "بلّغ عن مشكلة في تشغيل هذه اللعبة",
     "sdl": {
         "title": "اختر المكونات المراد تثبيتها"
     },
     "setting": {
-        "use-default-wine-settings": "استخدم إعدادات واين الافتراضية",
         "winecrossoverbottle": "قارورة كروس‌أوفر",
         "show-wine-settings": "إظهار إعدادات Wine",
-        "warn-use-default-wine-settings": "استخدم هذا الخيار فقط إذا كنت تعرف ما تفعله.<br/>يمكن أن تؤدي مشاركة نفس Prefix لألعاب متعددة إلى حدوث مشكلات إذا كانت تبعياتها غير متوافقة."
+        "warn-use-shared-wine-config": "استخدم هذا الخيار فقط إذا كنت تعرف ما تفعله.<br/>يمكن أن تؤدي مشاركة نفس Prefix لألعاب متعددة إلى حدوث مشكلات إذا كانت تبعياتها غير متوافقة.",
+        "use-shared-wine-config": "استخدم سابقة Wine المشتركة"
     },
     "sideload": {
         "field": {
@@ -213,18 +326,161 @@
             "title": "اسم اللعبة/التطبيق",
             "broser": "BrowserURL",
             "useragent": "وكيل مستخدمٍ مُخصَّص",
-            "fullscreen": "املأ الشاشة (F11 يصغِّرها)"
+            "fullscreen": "املأ الشاشة (F11 يصغِّرها)",
+            "cover-hint": "صورة الغلاف الرئيسية (اضغط على الصورة للبحث على \"SteamGridDB\")",
+            "image-hint": "صورة مربعة (اضغط على الصورة للبحث على \"SteamGridDB\")",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
-            "image": "الصق عنوان URL للصورة هنا",
+            "image": "الصق عنوان URL للصورة هنا أو اختار واحدة من جهازك",
             "title": "أضف عنوانًا إلى لعبتك/تطبيقك",
             "url": "الصق عنوان URL الخاص باللعبة هنا",
             "useragent": "اكتب وكيل مستخدمٍ هنا ليُستخدَم في هذا المتصفح"
+        },
+        "import-hint": {
+            "content": "لا تستخدم هذه الميزة لهذا الأمر..<br />بدل من ذلك, <3>سجل الدخول<3> الى المتجر, و ابحث عن اللعبة في مكتبتك, ثم افتح حوار الثبيت و انقر على زر الاستيراد",
+            "title": "مهم! هل أنت تضيف لعبة من ايبك/GOG/أمازون؟ أنقر هنا!"
+        },
+        "images": {
+            "summary": "الصور",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "تحقق من التوافق",
+            "finish": "أنهِ",
+            "images": "الصور",
+            "install": "إيقاف التثبيت",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "إيقاف التثبيت",
+                "options": "الخيارات"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "تابع التثبيت"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "ألغِ"
+            },
+            "downloading": "",
+            "cancel": "ألغِ",
+            "installed": "مثبت",
+            "add": "أضيف",
+            "badge-launcher": "شغِّل"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "الإعدادات المتقدمة"
         }
     },
     "specs": {
         "minimum": "الحد الأدنى",
-        "recommended": "الموصى به"
+        "recommended": "الموصى به",
+        "other": "آخر",
+        "notes": ""
     },
     "status": {
         "clickToUpdate": "انقر للتحديث",
@@ -253,7 +509,13 @@
         "goodie": "غير قابل للتثبيت",
         "gog-goodie": "لا يبدو أن هذه اللعبة قابلة للتثبيت. تحقق من المحتوى القابل للتنزيل على https://gog.com/account",
         "redist": "تثبيت العناصر القابلة لإعادة التوزيع {{redist}}",
-        "winetricks": "تطبيق إصلاحات Winetricks"
+        "winetricks": "تطبيق إصلاحات Winetricks",
+        "importing": "يتم الاستيراد",
+        "unavailable": "لا يوجد محتوى قابل للتنزيل (DLC) متاح",
+        "moving-preparing": "",
+        "delisted": "",
+        "removed": "",
+        "moving-short": "قيد النقل"
     },
     "submenu": {
         "addShortcut": "أضف اختصارًا",
@@ -267,10 +529,12 @@
         "removeShortcut": "أزل الاختصارات",
         "settings": "الإعدادات",
         "store": "صفحة المتجر",
-        "verify": "تحقق وأصلح",
+        "verify": "أكّد وأصلح",
         "extraInfo": "معلومات إضافية",
         "logs": "السجلَّات",
-        "categories": "الفئات"
+        "categories": "الفئات",
+        "more": "المزيد",
+        "options": "الخيارات"
     },
     "help": {
         "cloud_save_unsupported": "هذه اللعبة لا تدعم ملفَّات التخزين عبر السحابة. يوفِّر مطوِّروا اللعبة هذه المعلومات. تطبِّق بعض الألعاب أنظمة تخزين عبر السحابة خاصة بهم",
@@ -288,7 +552,12 @@
             "enable": "تمكين التعديلات (mods)"
         },
         "versionCollapsable": "نسخة اللعبة",
-        "nodlcs": "لا يوجد محتوى قابل للتنزيل (DLC) متاح"
+        "nodlcs": "لا يوجد محتوى قابل للتنزيل (DLC) متاح",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "هذه اللّعبة مدارة من قبل برنامج طرف ثالث",
@@ -303,5 +572,110 @@
             "resume": "استأنف التنزيل",
             "remove": "أزل من التنزيلات"
         }
+    },
+    "wikiLink": "معلومات مهمة حول هذه اللعبة, اقرأ هذا: &nbsp;<1>افتح الصفحة</1>",
+    "open-saves-folder": "افتح مجلد الحفظ",
+    "edit-game": {
+        "advanced": "الإعدادات المتقدمة",
+        "title": "حرِّر التطبيق/اللعبة",
+        "cover": "الغلاف",
+        "info": {
+            "cover": "صورة الغلاف",
+            "square": "صورة مربعة"
+        },
+        "placeholder": {
+            "image": "الصق رابط صورة"
+        },
+        "reset": "إعادة ضبط إلى الإعدادات الأصلية",
+        "sgdb": {
+            "no-key-link": "الإعدادات ← متقدم",
+            "no-key-prefix": "للبحث على \"SteamGridDB\" على صورة غلاف، أضف مفتاح الـAPI"
+        },
+        "square": "صورة مربعة فنية"
+    },
+    "itchio": {
+        "import": {
+            "warning": "يتم رفع جميع المجلدات المثبتة عن طريق itch.io، بما فيهم التحديثات. لأي مجلد آخر، Heroic لا يمكنه التحقق من التحديثات والغاء التثبيت لن يقوم بإزالة ملفات اللعبة."
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "الإنجازات",
+            "dlc": "محتوى قابل للتنزيل (DLC)",
+            "installInfo": "حجم التحميل",
+            "storeInfo": "معلومات النظام",
+            "launchOptions": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "ألغِ",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "الألعاب المثبتة",
+        "cancel": "ألغِ",
+        "title": "الألعاب المثبتة"
     }
 }

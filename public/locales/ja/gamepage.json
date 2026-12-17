@@ -10,7 +10,20 @@
         "move": {
             "message": "これには長い時間がかかる場合があります。よろしいですか?",
             "path": "移動先を選択してください",
-            "title": "ゲームのインストール場所を移動"
+            "title": "ゲームのインストール場所を移動",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "いいえ",
         "repair": {
@@ -21,15 +34,22 @@
             "title": "実行するEXEを選択してください"
         },
         "select": {
-            "button": "選択"
+            "button": "選択",
+            "image": "画像を選択"
         },
         "sideload": {
-            "exe": "実行可能ファイルを選択"
+            "exe": "実行可能ファイルを選択",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "インストールを続ける",
             "message": "ダウンロードしたファイルを保持しますか?",
-            "title": "インストールを中止"
+            "title": "インストールを中止",
+            "removeFromQueue": "キューから削除",
+            "titleQueued": "キューから削除",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "プレフィックスを削除: {{prefix}}{{newLine}}注意: これは元に戻すことができず、バックアップされていない保存ファイルも削除されます。",
@@ -39,15 +59,34 @@
             "prefix_warning": "このゲームが使用しているWine環境はデフォルトの環境です。本当に削除したい場合は、手動で行う必要があります。",
             "dlc": "\"{{title}}\"のDLCをアンインストールしますか?",
             "cannotUninstallEpic": "別のEpicゲームをインストール中に、Epicゲームをアンインストールすることはできません。",
-            "gameIsRunning": "{{title}}が実行中です。 アンインストールするにはゲームを終了してください。"
+            "gameIsRunning": "{{title}}が実行中です。 アンインストールするにはゲームを終了してください。",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "このゲームにはアップデートがありますが、今すぐアップデートしますか？",
             "title": "ゲームのアップデート"
         },
-        "wineprefix": "Wine環境フォルダを選択",
+        "wineprefix": "WinePrefixフォルダを選択",
         "yes": "はい",
-        "close": "閉じる"
+        "close": "閉じる",
+        "warning": {
+            "title": "警告"
+        },
+        "ok": "OK",
+        "offline_warning": {
+            "message": "このゲームはオフラインでは正常に動作しない可能性があります。それでもプレイしますか？",
+            "playAnyway": "とにかくプレイする",
+            "title": "オフラインに関する警告"
+        },
+        "selectLaunchOption": {
+            "title": "起動オプションを選択してください ({{seconds}}s)",
+            "body": "このゲームの起動オプションを選択してください（後からゲーム設定で変更可能です）："
+        },
+        "sync": {
+            "force_download_warning": "ローカルの保存データが消去されます。続行しますか？",
+            "force_upload_warning": "クラウドの保存データが上書きされます。続行しますか？"
+        },
+        "cancel": "キャンセル"
     },
     "button": {
         "add_to_favourites": "お気に入りに追加",
@@ -74,7 +113,26 @@
         "uninstall": "アンインストール",
         "update": "アップデート",
         "details": "詳細",
-        "changelog": "変更履歴を確認"
+        "changelog": "変更履歴を確認",
+        "browse_wine_prefix": "Wine Prefixを閲覧",
+        "play": "プレイ",
+        "browse_files": "ファイルを閲覧",
+        "edit-game": "App/ゲームを編集",
+        "favourite": "お気に入りに追加",
+        "unfavourite": "お気に入りから削除",
+        "backToLibrary": "",
+        "steamStore": "",
+        "back": "戻る",
+        "next": "進む",
+        "skip-installer": {
+            "title": "スキップ",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "非対応",
     "disabled": "無効",
@@ -109,7 +167,25 @@
         "changelogFor": "{{gameTitle}}の変更履歴",
         "modify": "インストールの変更",
         "extra_info": "追加情報",
-        "install_info": "インストール情報"
+        "install_info": "インストール情報",
+        "achievements": "実績",
+        "details": "ゲームの詳細",
+        "tabs": "",
+        "overview": "",
+        "hoursPlayedShort": "",
+        "about": "Heroicについて",
+        "detailsSection": "詳細",
+        "heroicLogoAlt": "Heroicゲームランチャー",
+        "info": "Info",
+        "installation": "インストールを中止",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "移動中",
@@ -139,7 +215,22 @@
         "installedInfo": "インストール情報",
         "protondb-compatibility-info": "Proton互換性レベル",
         "steamdeck-compatibility-info": "SteamDeck の互換性",
-        "third-party-app": "サードパーティマネージャー"
+        "third-party-app": "サードパーティマネージャー",
+        "genres": "ジャンル",
+        "steamdeck": {
+            "unsupported": "非対応",
+            "verified": "",
+            "unknown": "",
+            "playable": ""
+        },
+        "developer": "",
+        "dlcs": "DLC一覧",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": "DLCはありません"
     },
     "install": {
         "disk-space-left": "空き領域",
@@ -155,11 +246,26 @@
             "install": "はい（正しく機能しないことは理解しています）",
             "title": "アンチチート 破損/拒否",
             "ok": "Ok",
-            "disabled_installation": "アンチチートのサポートが壊れているか拒否されており、マルチプレイ機能が動作しません。 ゲームをインストールできません。 このゲームをインストールする場合は、詳細設定でこのチェックを無効にしてください。",
+            "disabled_installation": "このゲームは、お使いのOSと互換性のないアンチチートソフトウェアを使用しているか、ゲーム開発者によってそのサポートが有効化されていないようです。そのため、マルチプレイヤー機能は動作せず、これについてあなた（またはHeroicチーム）にできることは何もありません。<br /><br />それでもこのゲームをインストールして試してみたい場合は、[設定] > [詳細設定] へ進み、アンチチート機能が破損しているか無効化されているゲームのインストールを許可するオプションにチェックを入れてください。<br /><br />なお、この問題に対する解決策はなく、ゲーム内でアカウント停止処分を受けるリスクがあることにご注意ください。",
             "install_anyway": "OK（マルチプレイ機能が使えないことを理解しました）",
             "multiplayer_message": "アンチチートのサポートが壊れているか拒否されています。 マルチプレイ機能は動作しませんが、インストールしますか？"
         },
-        "flatpak-path-not-writtable": "エラー：このパスにサンドボックスへのアクセスが許可されていないため、データの損失が発生します。"
+        "flatpak-path-not-writtable": "エラー：このパスにサンドボックスへのアクセスが許可されていないため、データの損失が発生します。",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLC一覧",
+            "installation": "インストールを中止",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -168,7 +274,9 @@
         },
         "playing": {
             "start": "今すぐプレイ",
-            "stop": "プレイ中（中止）"
+            "stop": "プレイ中（中止）",
+            "start_with_logs": "今すぐプレイ (ログを出力する)",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "セーブデータを同期中"
@@ -180,28 +288,33 @@
         "redist": "再頒布可能ファイルのインストール",
         "steam": {
             "installing": "Installing",
-            "pleaseWait": "Please wait..."
-        }
+            "pleaseWait": "Please wait...",
+            "installation": "インストールを停止する"
+        },
+        "releaseDate": "リリース日",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "起動オプション…"
+        "options": "起動オプション…",
+        "default": "既定"
     },
     "not_logged_in": {
         "epic": "HeroicにEpicアカウントでログインしていません。ストアページを使用してログインせず、代わりに次のボタンをクリックしてください:",
         "gog": "HeroicにGOGアカウントでログインしていません。ストアページを使用してログインせず、代わりに次のボタンをクリックしてください:",
         "login": "ログイン",
         "title": "ログインしていません",
-        "amazon": "HeroicのAmazonアカウントでログインしていません。 ストアページを使用してログインしないでください。代わりに次のボタンをクリックしてください:"
+        "amazon": "HeroicのAmazonアカウントでログインしていません。 ストアページを使用してログインしないでください。代わりに次のボタンをクリックしてください:",
+        "zoom": "Heroicでは、Zoomアカウントでログインしていません。ストアページからログインせず、代わりに以下のボタンをクリックしてください："
     },
     "report_problem": "このゲームの実行に関する問題を報告",
     "sdl": {
         "title": "インストールするコンポーネントを選択"
     },
     "setting": {
-        "use-default-wine-settings": "デフォルトのWine設定を使用",
         "winecrossoverbottle": "CrossOverボトル",
         "show-wine-settings": "Wineの設定を表示する",
-        "warn-use-default-wine-settings": "このオプションは、自分で理解できる場合のみ使用してください。<br/>複数のゲームで同じprefixフォルダを共用すると、依存関係に互換性がない場合に問題が発生する可能性があります。"
+        "warn-use-shared-wine-config": "このオプションは、自分で理解できる場合のみ使用してください。<br/>複数のゲームで同じprefixフォルダを共用すると、依存関係に互換性がない場合に問題が発生する可能性があります。",
+        "use-shared-wine-config": "共有Wine prefixを使用する"
     },
     "sideload": {
         "field": {
@@ -213,10 +326,23 @@
             "title": "ゲーム/Appタイトル",
             "broser": "ブラウザURL",
             "useragent": "カスタムユーザーエージェント",
-            "fullscreen": "フルスクリーンで起動（F11で終了）"
+            "fullscreen": "フルスクリーンで起動（F11で終了）",
+            "cover-hint": "カバー／ヒーローアート (画像をクリックすると SteamGridDB で検索できます)",
+            "image-hint": "正方形アート (画像をクリックすると SteamGridDB で検索できます)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
-            "image": "ここにイメージURLをペーストしてください",
+            "image": "画像のURLを貼り付けるか、お使いのコンピュータから画像を選択してください",
             "title": "ゲーム/Appにタイトルを追加してください",
             "url": "ゲームのURLをここに貼り付けます",
             "useragent": "このブラウザゲーム/Appで使用するカスタムユーザーエージェントを入力します"
@@ -224,11 +350,137 @@
         "import-hint": {
             "content": "そのためにこの機能を使用しないでください。<br />代わりに、ストアに<3>ログイン</3>し、ライブラリでゲームを探し、インストールダイアログを開いて「ゲームのインポート」ボタンをクリックします。",
             "title": "重要! Epic/GOG/Amazonからゲームを追加しますか? ここをクリックしてください!"
+        },
+        "images": {
+            "summary": "画像",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "互換性を確認",
+            "finish": "終了",
+            "images": "画像",
+            "install": "インストールを中止",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "インストールを中止",
+                "options": "オプション"
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "インストールを続ける"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "キャンセル"
+            },
+            "downloading": "",
+            "cancel": "キャンセル",
+            "installed": "インストール済み",
+            "add": "追加",
+            "badge-launcher": "起動"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "詳細"
         }
     },
     "specs": {
         "minimum": "最低",
-        "recommended": "推奨"
+        "recommended": "推奨",
+        "notes": "注記",
+        "other": "その他"
     },
     "status": {
         "clickToUpdate": "クリックしてアップデート",
@@ -258,7 +510,13 @@
         "goodie": "インストール不可",
         "prerequisites": "前提条件のインストール",
         "winetricks": "Winetricksの修正を適用する",
-        "redist": "再頒布可能ファイルのインストール ({{redist}})"
+        "redist": "再頒布可能ファイルのインストール ({{redist}})",
+        "importing": "インポート中",
+        "removed": "削除",
+        "unavailable": "DLCはありません",
+        "moving-preparing": "",
+        "delisted": "",
+        "moving-short": "移動中"
     },
     "submenu": {
         "addShortcut": "ショートカットを追加",
@@ -275,10 +533,12 @@
         "verify": "検証と修復",
         "extraInfo": "追加情報",
         "logs": "ログ",
-        "categories": "カテゴリー"
+        "categories": "カテゴリー",
+        "more": "",
+        "options": "オプション"
     },
     "help": {
-        "cloud_save_unsupported": "このゲームはクラウドセーブに対応していません。この情報はゲーム開発者によって提供されたものです。一部のゲームでは、独自のクラウドセーブシステムを実装しているものもあります",
+        "cloud_save_unsupported": "このゲームはクラウドセーブに対応していません。この情報はゲーム開発者によって提供されたものです。一部のゲームでは、独自のクラウドセーブ機能を実装しているものもあります。",
         "content": {
             "gamePage": "すべてのゲームの詳細とアクションを表示します。より多くのオプションを表示するには、3つのドットメニューを使用します。"
         },
@@ -293,7 +553,12 @@
             "enable": "MODを有効化",
             "collapsible": "REDmodの統合"
         },
-        "versionCollapsable": "ゲームバージョン"
+        "versionCollapsable": "ゲームバージョン",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "notice2": "インストールをクリックすると、Heroicはインストールプロセスを完了するためにアプリケーションを実行します",
@@ -303,11 +568,115 @@
     "Open": "開く",
     "queue": {
         "label": {
-            "canceled": "Canceled",
-            "remove": "Remove from Downloads",
+            "canceled": "キャンセルされました",
+            "remove": "ダウンロードキューから削除",
             "pause": "ダウンロードを一時停止",
             "resume": "ダウンロードを再開"
         }
     },
-    "wikiLink": "このゲームに関する重要な情報については、こちらをご確認ください:&nbsp;<1>ページを開く</1>"
+    "wikiLink": "このゲームに関する重要な情報については、こちらをご確認ください:&nbsp;<1>ページを開く</1>",
+    "open-saves-folder": "保存フォルダを開く",
+    "edit-game": {
+        "advanced": "詳細",
+        "placeholder": {
+            "image": "ここにイメージURLをペーストしてください"
+        },
+        "title": "App/ゲームを編集",
+        "cover": "カバーアート",
+        "info": {
+            "cover": "カバー画像",
+            "square": "正方形画像"
+        },
+        "reset": "デフォルト設定に戻す",
+        "sgdb": {
+            "no-key-prefix": "SteamGridDBでカバーアートを検索するには、APIキーを追加してください",
+            "no-key-link": "[設定] → [詳細]"
+        },
+        "square": "正方形アート"
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "実績",
+            "dlc": "DLC",
+            "installInfo": "ダウンロードサイズ",
+            "storeInfo": "システム情報",
+            "launchOptions": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "キャンセル",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Installed Games",
+        "cancel": "キャンセル",
+        "title": "Installed Games"
+    }
 }

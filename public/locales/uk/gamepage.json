@@ -10,7 +10,20 @@
         "move": {
             "message": "Це може зайняти багато часу, ви впевнені?",
             "path": "Виберіть, куди ви хочете перемістити",
-            "title": "Перемістити встановлену гру"
+            "title": "Перемістити встановлену гру",
+            "steamMessage": "",
+            "steam-warning": "Майте на увазі, що це може зайняти багато часу. Під час перенесення Steam має бути закритий.",
+            "steam-duplicate": {
+                "keep-destination": "Зберегти копію в місці призначення",
+                "keep-source": "Зберегти поточну копію",
+                "message": "{{game}} уже встановлено в місці призначення бібліотеки:\n{{destination}}\n\nЯку копію залишити? Іншу буде видалено.",
+                "title": "Гру вже встановлено"
+            },
+            "steam-source": "Поточне розташування",
+            "steam-confirm": "Пересування",
+            "steam-destination": "Місце призначення",
+            "steam-close": "Закрийте Steam, якщо він працює. Повторний запуск відбудеться лише тоді, коли Steam був запущений.",
+            "steam-no-destination": "Немає іншої теки бібліотеки Steam, куди можна перемістити цю гру. Спочатку додайте диск у Steam."
         },
         "no": "НІ",
         "repair": {
@@ -25,12 +38,18 @@
             "image": "Вибрати зображення"
         },
         "sideload": {
-            "exe": "Вибрати виконуваний файл"
+            "exe": "Вибрати виконуваний файл",
+            "launcher-exe": "Виберіть виконуваний файл лаунчера"
         },
         "stopInstall": {
-            "keepInstalling": "Продовжити встановлення",
+            "keepInstalling": "Продовжити Встановлення",
             "message": "Бажаєте ЗАЛИШИТИ завантажені файли?",
-            "title": "Зупинити встановлення"
+            "title": "Зупинити встановлення",
+            "removeFromQueue": "Прибрати з Черги",
+            "titleQueued": "Прибрати з Черги",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Видалити префікс: {{prefix}}{{newLine}}Примітка: цю дію не можна скасувати, вона також видалить файли збережень, для яких не було створено резервної копію.",
@@ -40,7 +59,8 @@
             "prefix_warning": "Префікс Wine для цієї гри є типовим. Якщо ви справді бажаєте його видалити, вам потрібно зробити це вручну.",
             "dlc": "Бажаєте видалити \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Ігри з Epic Games не можна видалити, під час встановлення іншої гри.",
-            "gameIsRunning": "{{title}} запущено. Закрийте гру, щоб її видалити."
+            "gameIsRunning": "{{title}} запущено. Закрийте гру, щоб її видалити.",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Ця гра має оновлення, застосувати оновлення зараз?",
@@ -49,14 +69,32 @@
         "wineprefix": "Вибрати теку префікса Wine",
         "yes": "ТАК",
         "close": "Закрити",
-        "select-install-path": "Виберіть шлях встановлення Steam"
+        "select-install-path": "Виберіть шлях встановлення Steam",
+        "warning": {
+            "title": "Попередження"
+        },
+        "selectLaunchOption": {
+            "body": "Будь ласка виберіть варіант запуску для цієї гри (його можна змінити пізніше в налаштуваннях гри):",
+            "title": "Виберіть опцію запуску ({{seconds}}с)"
+        },
+        "sync": {
+            "force_download_warning": "Локальні збереження будуть видалені. Чи хочете ви продовжити?",
+            "force_upload_warning": "Дані, збережені в хмарі, будуть перезаписані. Чи хочете ви продовжити?"
+        },
+        "ok": "ГАРАЗД",
+        "offline_warning": {
+            "message": "Ця гра може працювати некоректно без мережі. Усе одно бажаєте грати?",
+            "playAnyway": "Усе одно грати",
+            "title": "Попередження про відсутність мережі"
+        },
+        "cancel": "Скасувати"
     },
     "button": {
         "add_to_favourites": "Додати до обраного",
         "cancel": "Призупинити/Скасувати",
         "continue": "Продовжити завантаження",
         "finish": "Завершити",
-        "force_update": "Примусове оновлення, якщо доступне",
+        "force_update": "Примусове Оновлення, Якщо Доступне",
         "force-innstall": "Примусове встановлення",
         "hide_game": "Приховати гру",
         "import": "Імпортувати гру",
@@ -78,7 +116,24 @@
         "details": "Подробиці",
         "changelog": "Показати журнал змін",
         "browse_wine_prefix": "Переглянути префікс Wine",
-        "browse_files": "Переглянути файли"
+        "browse_files": "Переглянути файли",
+        "play": "Грати",
+        "edit-game": "Редагувати гру",
+        "favourite": "Додати до обраного",
+        "unfavourite": "Вилучити з обраного",
+        "backToLibrary": "Повернутися до бібліотеки",
+        "steamStore": "",
+        "back": "Назад",
+        "next": "Далі",
+        "skip-installer": {
+            "title": "Пропустити",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Не підтримується",
     "disabled": "Вимкнено",
@@ -93,11 +148,11 @@
         "getting-install-size": "Отримання розміру встановлення",
         "installSize": "Розмір встановлення",
         "language": "Мова",
-        "lastPlayed": "Востаннє зіграно",
+        "lastPlayed": "Востаннє Зіграно",
         "neverPlayed": "Ніколи",
         "platform": "Виберіть версію платформи для встановлення",
-        "requirements": "Системні вимоги",
-        "totalPlayed": "Зіграно часу",
+        "requirements": "Системні Вимоги",
+        "totalPlayed": "Зіграно Часу",
         "dlcs": "DLCs (завантажуваний вміст)",
         "branch": {
             "disabled": "Вимкнено",
@@ -112,8 +167,26 @@
         },
         "changelogFor": "Журнал змін для {{gameTitle}}",
         "modify": "Змінити встановлення",
-        "extra_info": "Додаткова інформація",
-        "install_info": "Інформація про встановлення"
+        "extra_info": "Додатково",
+        "install_info": "Інформація про встановлення",
+        "achievements": "Досягнення",
+        "details": "Про гру",
+        "about": "Про програму",
+        "hoursPlayedShort": "{{hours}} годин",
+        "overview": "Огляд",
+        "tabs": "Інформація про гру",
+        "detailsSection": "Подробиці",
+        "heroicLogoAlt": "Heroic Games Launcher",
+        "info": "Info",
+        "installation": "Зупинити Встановлення",
+        "logoAlt": "",
+        "backgroundAlt": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Переміщення",
@@ -141,9 +214,24 @@
         "clickToOpen": "Натисніть, щоби відкрити",
         "game-scores": "Оцінки гри",
         "installedInfo": "Інформація про встановлення",
-        "protondb-compatibility-info": "Рейтинг сумісності ProtonDB",
+        "protondb-compatibility-info": "Рейтинг сумісності з Proton",
         "steamdeck-compatibility-info": "Сумісність із SteamDeck",
-        "third-party-app": "Сторонній менеджер"
+        "third-party-app": "Сторонній менеджер",
+        "genres": "Жанри",
+        "steamdeck": {
+            "unsupported": "Не Підтримується",
+            "playable": "Можна грати",
+            "unknown": "Невідомо",
+            "verified": "Перевірено"
+        },
+        "developer": "Розробник",
+        "dlcs": "DLCs (завантажуваний вміст)",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "scoreNotAvailable": "DLC недоступні"
     },
     "install": {
         "disk-space-left": "Доступно на диску",
@@ -163,7 +251,22 @@
             "install_anyway": "Так (я розумію, що функції багатоосібної гри не працюватимуть)",
             "multiplayer_message": "Підтримка античитів пошкоджена або відхилена. Гра може запуститися, але функції багатоосібної гри не працюватимуть. Ви все одно бажаєте її встановити?"
         },
-        "flatpak-path-not-writtable": "Помилка: доступ до пісочниці не надано для цього шляху, можлива втрата даних."
+        "flatpak-path-not-writtable": "Помилка: доступ до пісочниці не надано для цього шляху, можлива втрата даних.",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLCs (завантажуваний вміст)",
+            "installation": "Зупинити Встановлення",
+            "wine": "Wine",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": ""
     },
     "label": {
         "game": {
@@ -172,7 +275,9 @@
         },
         "playing": {
             "start": "Грати",
-            "stop": "Запущено (зупинити)"
+            "stop": "Запущено (зупинити)",
+            "start_with_logs": "Грати (із журналами)",
+            "start_with_logs_hint": "Запускає гру під час запису детального журналу, корисного, коли потрібно повідомити про проблему"
         },
         "saves": {
             "syncing": "Синхронізація збережень"
@@ -207,27 +312,31 @@
             "specificVersion-pt1": "Це завантажить певну версію Steam з",
             "specificVersion-pt2": "archive.org",
             "specificVersion-pt3": "створено для роботи через Heroic, оскільки нові версії Steam не працюватимуть на macOS."
-        }
+        },
+        "releaseDate": "Дата виходу",
+        "steam-family-share": ""
     },
     "launch": {
-        "options": "Параметри запуску..."
+        "options": "Параметри запуску...",
+        "default": "Типово"
     },
     "not_logged_in": {
         "epic": "Ви не увійшли в обліковий запис Epic у застосунку Heroic. Не використовуйте сторінку магазину для входу, натомість натисніть цю кнопку:",
         "gog": "Ви не увійшли в обліковий запис GOG у застосунку Heroic. Не використовуйте сторінку крамниці для входу, натомість натисніть цю кнопку:",
         "login": "Увійти",
         "title": "Ви НЕ авторизовані",
-        "amazon": "Ви не увійшли в обліковий запис Amazon у застосунку Heroic. Не використовуйте сторінку магазину для входу, натомість натисніть цю кнопку:"
+        "amazon": "Ви не увійшли в обліковий запис Amazon у застосунку Heroic. Не використовуйте сторінку магазину для входу, натомість натисніть цю кнопку:",
+        "zoom": "Ви не ввійшли в обліковий запис Zoom у Heroic. Не використовуйте сторінку крамниці для входу, натисніть наступну кнопку:"
     },
     "report_problem": "Повідомити про проблему із запуском цієї гри",
     "sdl": {
         "title": "Виберіть компоненти для встановлення"
     },
     "setting": {
-        "use-default-wine-settings": "Використовувати типові налаштування Wine",
         "winecrossoverbottle": "Пляшка CrossOver",
         "show-wine-settings": "Показати налаштування Wine",
-        "warn-use-default-wine-settings": "Використовуйте цей параметр, лише якщо ви знаєте, що робите.<br/>Використання одного префікса для кількох ігор може спричинити проблеми, якщо їхні залежності несумісні."
+        "warn-use-shared-wine-config": "Використовуйте цей параметр, лише якщо ви знаєте, що робите.<br/>Використання одного префікса для кількох ігор може спричинити проблеми, якщо їхні залежності несумісні.",
+        "use-shared-wine-config": "Використовувати спільний префікс Wine"
     },
     "sideload": {
         "field": {
@@ -239,7 +348,20 @@
             "title": "Назва гри/застосунку",
             "broser": "URL-адреса браузера",
             "useragent": "Власний User Agent",
-            "fullscreen": "Запуск повноекранного режиму (F11 для виходу)"
+            "fullscreen": "Запуск повноекранного режиму (F11 для виходу)",
+            "cover-hint": "Значок/Головне зображення (натисніть на зображення, щоби знайти на SteamGridDB)",
+            "image-hint": "Квадратний значок (натисніть на зображення, щоби знайти на SteamGridDB)",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "placeholder": {
             "image": "Вставте URL-адресу зображення або виберіть його з комп'ютера",
@@ -250,11 +372,137 @@
         "import-hint": {
             "content": "Не використовуйте цю функцію для цього. <br />Натомість, <3>увійдіть</3> у крамницю, знайдіть гру у вашій бібліотеці, відкрийте діалог встановлення та натисніть кнопку &quot;Імпортувати гру&quot;",
             "title": "Важливо! Ви додаєте гру з Epic/GOG/Amazon? Клацніть тут!"
+        },
+        "images": {
+            "summary": "Зображення",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "compat": "Перевірити Сумісність",
+            "finish": "Завершити",
+            "images": "Зображення",
+            "install": "Зупинити Встановлення",
+            "install-desc": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "compat-desc": "",
+            "images-desc": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": "",
+                "install": "Зупинити Встановлення",
+                "options": "Параметри"
+            },
+            "error": {
+                "description": "",
+                "title": "Щось пішло не так"
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "title": "",
+                "description": "",
+                "action": "Власний"
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "closing": {
+                "title": "",
+                "message": "",
+                "continue": "",
+                "cancel": "Продовжити Встановлення"
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "Спробувати ще раз",
+            "add-again": "",
+            "next-steps": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "warning": {
+                "continue": "",
+                "cancel": "Скасувати"
+            },
+            "downloading": "",
+            "cancel": "Скасувати",
+            "installed": "Встановлено",
+            "add": "Додати",
+            "badge-launcher": "Запустити"
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": "",
+            "title": "Розширені"
         }
     },
     "specs": {
         "minimum": "Мінімальні",
-        "recommended": "Рекомендовані"
+        "recommended": "Рекомендовані",
+        "notes": "Примітки",
+        "other": "Other"
     },
     "status": {
         "clickToUpdate": "Натисніть, щоб оновити",
@@ -284,7 +532,14 @@
         "goodie": "Без можливості встановлення",
         "prerequisites": "Встановлення залежностей",
         "winetricks": "Застосування виправлень Winetricks",
-        "redist": "Встановлення розповсюджуваних пакетів ({{redist}})"
+        "redist": "Встановлення розповсюджуваних пакетів ({{redist}})",
+        "importing": "Імпортування",
+        "removed": "Видалити",
+        "unavailable": "DLC недоступні",
+        "delisted": "",
+        "moving-preparing": "Підготовка…",
+        "moving-short": "Переміщення",
+        "paused": "Призупинено"
     },
     "submenu": {
         "addShortcut": "Додати ярлик",
@@ -293,18 +548,20 @@
         "disableEosOverlay": "Вимкнути накладання EOS",
         "enableEosOverlay": "Увімкнути накладання EOS",
         "move": "Перемістити гру",
-        "protondb": "Перевірити сумісність",
+        "protondb": "Перевірити Сумісність",
         "removeFromSteam": "Видалити з Steam",
         "removeShortcut": "Видалити ярлики",
         "settings": "Налаштування",
-        "store": "Сторінка в крамниці",
+        "store": "Сторінка в Крамниці",
         "verify": "Перевірити та виправити",
         "extraInfo": "Додаткова інформація",
         "logs": "Журнали",
-        "categories": "Категорії"
+        "categories": "Категорії",
+        "more": "Більше",
+        "options": "Параметри"
     },
     "help": {
-        "cloud_save_unsupported": "Ця гра не підтримує хмарні збереження. Ця інформація надана розробниками гри. У деяких іграх реалізована власна система збереження у хмарі",
+        "cloud_save_unsupported": "Ця гра не підтримує хмарні збереження. Ця інформація надана розробниками гри. У деяких іграх реалізована власна система збереження у хмарі.",
         "content": {
             "gamePage": "Показати всі подробиці гри та дії. Використовуйте меню з трьома крапками для додаткових параметрів."
         },
@@ -319,7 +576,12 @@
             "collapsible": "Інтеграція REDmod",
             "enable": "Увімкнути моди"
         },
-        "versionCollapsable": "Версія гри"
+        "versionCollapsable": "Версія гри",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "third-party-managed": {
         "header": "Цією грою керує сторонній застосунок",
@@ -335,5 +597,109 @@
             "remove": "Видалити із завантажених",
             "resume": "Відновити завантаження"
         }
+    },
+    "open-saves-folder": "Відкрити папку «Збереження»",
+    "edit-game": {
+        "advanced": "Розширені",
+        "cover": "Обкладинка",
+        "info": {
+            "cover": "Зображення значка",
+            "square": "Квадратне зображення"
+        },
+        "placeholder": {
+            "image": "Вставте URL-адресу зображення"
+        },
+        "reset": "Скинути до типових",
+        "sgdb": {
+            "no-key-link": "Налаштування → Розширені",
+            "no-key-prefix": "Аби шукати обкладинки на SteamGridDB, додайте API-ключ у"
+        },
+        "square": "Квадратний значок",
+        "title": "Редагувати гру"
+    },
+    "itchio": {
+        "import": {
+            "warning": "Теки, встановлені застосунком itch.io, повністю імпортуються, включаючи оновлення. Для будь-якої іншої теки Heroic не може перевірити наявність оновлень, а видалення не видалить файли гри."
+        },
+        "status": {
+            "bundle": "Набори",
+            "free": "Безплатно",
+            "unowned": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "Досягнення",
+            "dlc": "DLC",
+            "installInfo": "Розмір Завантаження",
+            "launchOptions": "Параметри запуску",
+            "storeInfo": "Інформація про систему"
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "store_status_warning": {
+        "cancel": "Скасувати",
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "delisted": ""
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "button": "Встановлені ігри",
+        "cancel": "Скасувати",
+        "title": "Встановлені ігри"
     }
 }
