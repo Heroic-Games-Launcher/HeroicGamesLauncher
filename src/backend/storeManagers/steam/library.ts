@@ -48,6 +48,7 @@ import {
 import type { SteamInstallLibrary } from 'common/types/steam'
 import { join } from 'path'
 import SteamGame from './games'
+import { fetchAppLaunchOptions } from './app_launch_options'
 import { dryRunLanguages } from './languages'
 import { dryRunDlcs } from './install_dlcs'
 import { withLinuxRuntimeEvents } from './linux_runtime'
@@ -58,7 +59,6 @@ import {
 import type {
   AureliaLibraryGame,
   AureliaDlcResponse,
-  AureliaLaunchOptionsResponse,
   AureliaDryRunResponse
 } from './aurelia_types'
 import { recoverOfflinePresence } from './offline_presence'
@@ -585,12 +585,9 @@ export default class SteamLibraryManager implements LibraryManager {
     const osList = aureliaPlatform(platform) ?? currentOsList
     return steamCall<LaunchOption[]>(
       async () => {
-        const response = await runAurelia<AureliaLaunchOptionsResponse>([
-          'launch-options',
-          appName
-        ])
+        const options = await fetchAppLaunchOptions(appName)
         return (
-          (response.launch_options ?? [])
+          options
             // Aurelia lists every platform's options
             .filter(
               (option) =>

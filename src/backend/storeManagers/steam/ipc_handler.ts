@@ -9,9 +9,11 @@ import {
   setAureliaExitWithHeroic,
   getSteamPlatformSwitchInstall,
   getSteamRuntimeStatus,
+  getSteamUpdateStaging,
   runAurelia,
   setSteamDownloadLimit,
-  setSteamPlatformSwitchInstall
+  setSteamPlatformSwitchInstall,
+  setSteamUpdateStaging
 } from './aurelia'
 import { describeError, isSteamSupported } from './utils'
 import {
@@ -22,6 +24,7 @@ import {
 } from './linux_runtime'
 import { logError, logWarning, LogPrefix } from 'backend/logger'
 import { isLinux } from 'backend/constants/environment'
+import { skipShaderReplay } from './shaders'
 import { isGptkRunner } from './runtime_runner'
 import { cancelSteamWineStop, ensureSteamWineRunner } from './steam_wine_runner'
 
@@ -76,6 +79,32 @@ addHandler('setSteamPlatformSwitchInstall', async (_e, mode) => {
     throw error
   }
 })
+
+addHandler('getSteamUpdateStaging', async () => {
+  try {
+    return await getSteamUpdateStaging()
+  } catch (error) {
+    logError(
+      ['Unable to read the update staging setting', describeError(error)],
+      LogPrefix.Steam
+    )
+    return undefined
+  }
+})
+
+addHandler('setSteamUpdateStaging', async (_e, mode) => {
+  try {
+    return await setSteamUpdateStaging(mode)
+  } catch (error) {
+    logError(
+      ['Unable to set the update staging setting', describeError(error)],
+      LogPrefix.Steam
+    )
+    throw error
+  }
+})
+
+addHandler('skipSteamShaders', async (_e, appName) => skipShaderReplay(appName))
 
 addHandler('getSteamCloudSyncStatus', (_e, appName) =>
   libraryManagerMap['steam'].getGame(appName).getCloudSyncStatus()
