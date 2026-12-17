@@ -3,9 +3,15 @@ import { logError, LogPrefix, logInfo } from 'backend/logger'
 import { execAsync, getSteamLibraries } from 'backend/utils'
 import { execSync } from 'child_process'
 import { GameSettings, WineInstallation } from 'common/types'
-import { existsSync, mkdirSync, readFileSync, readdirSync } from 'graceful-fs'
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  realpathSync
+} from 'graceful-fs'
 import { homedir } from 'os'
-import { dirname, join } from 'path'
+import { dirname, join, resolve } from 'path'
 import { PlistObject, parse as plistParse } from 'plist'
 import LaunchCommand from '../storeManagers/legendary/commands/launch'
 import { NonEmptyString } from '../storeManagers/legendary/commands/base'
@@ -109,6 +115,41 @@ export function getWineLibs(wineBin: string): {
   return ret
 }
 
+/**
+ * Resolves a Wine binary path to a canonical path so the same installation
+ * reached through different roots (e.g. symlinked Steam folders) is detected.
+ * Falls back to a normalized path when the binary does not exist.
+ */
+function canonicalWineBin(bin: string): string {
+  try {
+    return realpathSync(bin)
+  } catch {
+    return resolve(bin)
+  }
+}
+
+/**
+ * Drops installations that point to the same resolved binary, keeping the
+ * first one encountered (so distinct installations sharing a name survive).
+ */
+function dedupeWineInstallations(
+  installations: Iterable<WineInstallation>
+): Set<WineInstallation> {
+  const seenBins = new Set<string>()
+  const deduped = new Set<WineInstallation>()
+
+  for (const installation of installations) {
+    const key = canonicalWineBin(installation.bin)
+    if (seenBins.has(key)) {
+      continue
+    }
+    seenBins.add(key)
+    deduped.add(installation)
+  }
+
+  return deduped
+}
+
 export async function getLinuxWineSet(
   scanCustom?: boolean
 ): Promise<Set<WineInstallation>> {
@@ -199,7 +240,12 @@ export async function getLinuxWineSet(
     customWineSet = getCustomWinePaths()
   }
 
-  return new Set([...proton, ...altWine, ...defaultWineSet, ...customWineSet])
+  return dedupeWineInstallations([
+    ...proton,
+    ...altWine,
+    ...defaultWineSet,
+    ...customWineSet
+  ])
 }
 
 /// --------------- MACOS ------------------
