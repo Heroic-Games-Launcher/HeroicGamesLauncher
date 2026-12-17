@@ -1039,6 +1039,7 @@
     "library": {
         "alphabetFilter": "Filter by first letter",
         "backToTop": "Back to top",
+        "defaultName": "Library on {{diskLabel}} ({{mountPoint}})",
         "gamesCount_one": "{{count}} game",
         "gamesCount_other": "{{count}} games",
         "hideAlphabetFilter": "Hide alphabet filter",
@@ -1798,6 +1799,50 @@
         },
         "launchOptions": "Launch options",
         "legacy_warning": "Warning: these settings are deprecated or only apply to older Proton/Wine builds. They are kept for troubleshooting.",
+        "libraries": {
+            "addDialog": {
+                "addButtonLabel": "Add",
+                "failMessage": "Failed to add library. Make sure the provided path is writable",
+                "header": "Add Library",
+                "name": "Library name",
+                "pathDialogTitle": "Select path for library",
+                "pathLabel": "Library path"
+            },
+            "createNew": "New library...",
+            "deleteDialog": {
+                "cancelButton": "No",
+                "cantDeleteDefaultLibraryHeader": "Library isn't removable",
+                "cantDeleteDefaultLibraryMessage": "This library was automatically added by Heroic. It cannot be deleted.",
+                "cantDeleteNonEmptyLibraryHeader": "Library not empty",
+                "cantDeleteNonEmptyLibraryMessage": "This library cannot be deleted as it still contains {{numGames}} game(s). Move them to other libraries or uninstall them first.",
+                "confirmButton": "Yes",
+                "content": "Are you sure you want to delete the library \"{{libraryName}}\"?",
+                "noInfoWarning": "This library could not be loaded. It might be located in an inaccessible location (removable drive?) or has otherwise become corrupted. Deleting this library will not erase any data, but deleting and re-adding it will likely not resolve this issue.",
+                "title": "Delete library"
+            },
+            "diskUsage": "Disk usage:",
+            "diskUsageStat": "{{percentVal}}% ({{freeSpace}} free)",
+            "gameListEntry": {
+                "size": "Size: {{formattedSize}}",
+                "version": "Version: {{ver}}"
+            },
+            "gamesInLibraryTitle": "Games in library ({{numOfGames}})",
+            "infoUnreadable": "Failed to read library information. Make sure the disk containing the library is connected.",
+            "libraryIsEmptyMessage": "This library contains no games",
+            "removeButton": "Remove",
+            "renameButton": "Rename",
+            "renameDialog": {
+                "cancelButton": "Cancel",
+                "nameLabel": "New library name",
+                "saveButton": "Save",
+                "title": "Rename library"
+            }
+        },
+        "library": {
+            "addDialog": {
+                "existingLibraryImport": "Your existing library containing {{numGames}} game(s) will be imported"
+            }
+        },
         "log": {
             "long-log-hint": "Log truncated, last 1000 lines are shown!"
         },
@@ -1810,6 +1855,7 @@
             "general": "General",
             "importExport": "Import / Export",
             "legacy": "Legacy",
+            "libraries": "Libraries",
             "log": "Log",
             "other": "Other",
             "runners": "Runners",
