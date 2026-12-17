@@ -269,7 +269,7 @@ export async function runPresetInstaller(
       gameSettings,
       commandParts: [installerPath, ...args],
       wait: true,
-      protonVerb: 'run',
+      protonVerb: 'waitforexitandrun',
       options: { logWriters: [logWriter], env }
     })
 
