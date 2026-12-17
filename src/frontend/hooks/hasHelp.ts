@@ -1,5 +1,6 @@
 import ContextProvider from 'frontend/state/ContextProvider'
-import { useEffect, useContext } from 'react'
+import { HelpItem } from 'frontend/types'
+import { useEffect, useContext, useRef } from 'react'
 
 export const hasHelp = (
   helpItemId: string,
@@ -7,15 +8,26 @@ export const hasHelp = (
   content: JSX.Element
 ) => {
   const { help } = useContext(ContextProvider)
+  const { addHelpItem, removeHelpItem } = help
+  const registeredRef = useRef<{ id: string; item: HelpItem } | null>(null)
+
+  // Keep one item per id for the lifetime of the mount instead of creating a
+  // new object/JSX registration on every render of the caller.
+  if (!registeredRef.current || registeredRef.current.id !== helpItemId) {
+    registeredRef.current = {
+      id: helpItemId,
+      item: { title, content }
+    }
+  }
 
   useEffect(() => {
-    help.addHelpItem(helpItemId, {
-      title,
-      content
-    })
+    const registered = registeredRef.current
+    if (!registered) return
+
+    addHelpItem(registered.id, registered.item)
 
     return () => {
-      help.removeHelpItem(helpItemId)
+      removeHelpItem(registered.id)
     }
-  }, [])
+  }, [helpItemId, addHelpItem, removeHelpItem])
 }

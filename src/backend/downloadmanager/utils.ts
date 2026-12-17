@@ -8,6 +8,7 @@ import { isOnline } from '../online_monitor'
 import pathModule from 'path'
 import { existsSync, rmSync } from 'graceful-fs'
 import { gogdlConfigPath } from 'backend/storeManagers/gog/constants'
+import { ensureUmuRuntime } from 'backend/wine/runtimes/umu'
 
 async function installQueueElement(params: InstallParams): Promise<{
   status: DMStatus
@@ -26,7 +27,8 @@ async function installQueueElement(params: InstallParams): Promise<{
     branch,
     zoomFileIds
   } = params
-  const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
+  const game = libraryManagerMap[runner].getGame(appName)
+  const { title } = game.getGameInfo()
 
   if (!isOnline()) {
     logWarning(
@@ -79,23 +81,32 @@ async function installQueueElement(params: InstallParams): Promise<{
 
   let aborted = false
   try {
-    const { status, error } = await libraryManagerMap[runner]
-      .getGame(appName)
-      .install({
-        path: path.replaceAll("'", ''),
-        installDlcs,
-        skippedDlcs,
-        sdlList: sdlList.filter((el) => el !== ''),
-        platformToInstall,
-        installLanguage,
-        build,
-        branch,
-        zoomFileIds
-      })
+    const { status, error } = await game.install({
+      path: path.replaceAll("'", ''),
+      installDlcs,
+      skippedDlcs,
+      sdlList: sdlList.filter((el) => el !== ''),
+      platformToInstall,
+      installLanguage,
+      build,
+      branch,
+      zoomFileIds
+    })
 
     aborted = status === 'abort'
     if (status === 'error') {
       errorMessage(error ?? '')
+    }
+
+    if (status === 'done') {
+      try {
+        await ensureUmuRuntime(await game.getSettings(), game.isNative())
+      } catch (error) {
+        logWarning(
+          ['Failed to prepare UMU runtime after install:', error],
+          LogPrefix.DownloadManager
+        )
+      }
     }
 
     return { status }

@@ -342,3 +342,141 @@ test('lists backups saved in the default folder in the import wizard', async () 
     rmSync(home, { recursive: true, force: true })
   }
 })
+
+test('keeps import wizard actions visible and scrollable on a 400px-tall viewport', async () => {
+  const home = mkdtempSync(join(tmpdir(), 'heroic-e2e-short-'))
+  const { app, page } = await launch(home)
+
+  try {
+    await openImportExport(page)
+    await app.evaluate(({ BrowserWindow }) => {
+      BrowserWindow.getAllWindows()[0].setContentSize(800, 400)
+    })
+    await expect
+      .poll(() => page.evaluate(() => window.innerHeight))
+      .toBeLessThanOrEqual(420)
+
+    await test.step('export action stays reachable', async () => {
+      const exportButton = page.getByRole('button', {
+        name: 'Export',
+        exact: true
+      })
+      await exportButton.evaluate((el) => el.scrollIntoView({ block: 'end' }))
+      await expect
+        .poll(() =>
+          exportButton.evaluate((el) => {
+            const rect = el.getBoundingClientRect()
+            const hit = document.elementFromPoint(
+              rect.left + rect.width / 2,
+              rect.top + rect.height / 2
+            )
+            return (
+              rect.top >= 0 &&
+              rect.bottom <= window.innerHeight + 1 &&
+              Boolean(hit && (hit === el || el.contains(hit)))
+            )
+          })
+        )
+        .toBe(true)
+      await exportButton.click()
+      await expect(page.getByText('Saved to')).toBeVisible({ timeout: 30_000 })
+    })
+
+    await test.step('import wizard footer stays visible and body scrolls', async () => {
+      const openWizard = page.getByRole('button', {
+        name: 'Open import wizard'
+      })
+      await openWizard.evaluate((el) => el.scrollIntoView({ block: 'end' }))
+      await openWizard.click()
+
+      const dialog = page.getByRole('dialog')
+      await expect(dialog).toBeVisible()
+      await dialog
+        .getByRole('button', { name: /heroic-backup-.*\.zip/ })
+        .first()
+        .evaluate((el) => el.click())
+      await expect(
+        dialog.getByRole('heading', { name: 'Backup summary' })
+      ).toBeVisible({ timeout: 15_000 })
+
+      const metrics = await page.evaluate(() => {
+        const paper = document.querySelector<HTMLElement>(
+          '.MuiDialog-paper.Modal'
+        )
+        const content = document.querySelector<HTMLElement>('.Modal__content')
+        const footer = document.querySelector<HTMLElement>('.Modal__footer')
+        if (!paper || !content || !footer) return null
+        const paperRect = paper.getBoundingClientRect()
+        const footerRect = footer.getBoundingClientRect()
+        return {
+          paperBottom: paperRect.bottom,
+          footerTop: footerRect.top,
+          footerBottom: footerRect.bottom,
+          contentClientHeight: content.clientHeight,
+          contentScrollHeight: content.scrollHeight,
+          contentMinHeight: getComputedStyle(content).minHeight
+        }
+      })
+      expect(metrics).not.toBeNull()
+      expect(metrics!.footerTop).toBeGreaterThanOrEqual(0)
+      expect(metrics!.footerBottom).toBeLessThanOrEqual(
+        metrics!.paperBottom + 0.5
+      )
+      expect(metrics!.footerBottom).toBeLessThanOrEqual(400)
+      expect(metrics!.contentMinHeight).toBe('0px')
+      expect(metrics!.contentScrollHeight).toBeGreaterThan(
+        metrics!.contentClientHeight
+      )
+
+      const scrolled = await page.evaluate(() => {
+        const content = document.querySelector<HTMLElement>('.Modal__content')!
+        const before = content.scrollTop
+        content.scrollTop = content.scrollHeight
+        const after = content.scrollTop
+        content.scrollTop = 0
+        return { before, after }
+      })
+      expect(scrolled.after).toBeGreaterThan(scrolled.before)
+
+      for (let i = 0; i < 4; i++) {
+        await dialog.getByRole('button', { name: 'Next', exact: true }).click()
+      }
+      await expect(
+        dialog.getByRole('button', { name: 'Apply backup' })
+      ).toBeVisible()
+      const footerHit = await page.evaluate(() => {
+        const paper = document.querySelector<HTMLElement>(
+          '.MuiDialog-paper.Modal'
+        )!
+        const paperRect = paper.getBoundingClientRect()
+        return [
+          ...document.querySelectorAll<HTMLButtonElement>(
+            '.Modal__footer button'
+          )
+        ]
+          .filter((button) => !button.disabled)
+          .map((button) => {
+            const rect = button.getBoundingClientRect()
+            const hit = document.elementFromPoint(
+              rect.left + rect.width / 2,
+              rect.top + rect.height / 2
+            )
+            return {
+              text: button.textContent?.trim(),
+              withinPaper: rect.bottom <= paperRect.bottom + 0.5,
+              clickable: Boolean(
+                hit && (hit === button || button.contains(hit))
+              )
+            }
+          })
+      })
+      expect(footerHit).toEqual([
+        { text: 'Back', withinPaper: true, clickable: true },
+        { text: 'Apply backup', withinPaper: true, clickable: true }
+      ])
+    })
+  } finally {
+    await app.close()
+    rmSync(home, { recursive: true, force: true })
+  }
+})

@@ -34,7 +34,7 @@ jest.mock('frontend/helpers/library', () => ({
   repair: jest.fn()
 }))
 
-jest.mock('frontend/helpers/steamPrefix', () => ({
+jest.mock('common/steamPrefix', () => ({
   steamCompatdataPrefix: jest.fn(() => '/tmp/prefix')
 }))
 

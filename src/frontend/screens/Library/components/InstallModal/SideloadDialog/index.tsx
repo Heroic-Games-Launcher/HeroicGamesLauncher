@@ -398,7 +398,7 @@ export default function SideloadDialog({
         await window.api.runWineCommand({
           commandParts: [exeToRun],
           wait: true,
-          protonVerb: 'run',
+          protonVerb: 'waitforexitandrun',
           gameSettings: settingsWithAdvanced,
           logToApp: { appName: app_name, runner: 'sideload' }
         })
