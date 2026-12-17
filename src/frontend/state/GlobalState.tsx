@@ -25,6 +25,10 @@ import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
 
 import ContextProvider from './ContextProvider'
+import {
+  addHelpItem as addHelpItemToState,
+  removeHelpItem as removeHelpItemFromState
+} from './helpItems'
 import { clearInstallProgress } from './InstallProgress'
 
 import {
@@ -1607,16 +1611,19 @@ class GlobalState extends PureComponent<Props> {
 
   addHelpItem = (helpItemId: string, helpItem: HelpItem) => {
     this.setState((previous: StateProps) => {
-      const newItems = { ...previous.helpItems }
-      newItems[helpItemId] = helpItem
-      return { helpItems: newItems }
+      const helpItems = addHelpItemToState(
+        previous.helpItems,
+        helpItemId,
+        helpItem
+      )
+      return helpItems === previous.helpItems ? null : { helpItems }
     })
   }
 
   removeHelpItem = (helpItemId: string) => {
     this.setState((previous: StateProps) => {
-      delete previous.helpItems[helpItemId]
-      return { helpItems: { ...previous.helpItems } }
+      const helpItems = removeHelpItemFromState(previous.helpItems, helpItemId)
+      return helpItems === previous.helpItems ? null : { helpItems }
     })
   }
 
