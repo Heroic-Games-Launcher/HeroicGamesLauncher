@@ -36,9 +36,7 @@ export default class MigrationSystem {
       const wasApplied = await this.applyMigration(migration)
       if (wasApplied) appliedMigrations.push(migration.identifier)
     }
-    if (appliedMigrations.length > 0) {
-      this.migrationsStore.set('appliedMigrations', appliedMigrations)
-    }
+    this.migrationsStore.set('appliedMigrations', appliedMigrations)
   }
 
   private async applyMigration(migration: Migration): Promise<boolean> {
