@@ -1,67 +1,100 @@
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  Box,
-  LinearProgress,
-  Typography,
-  Paper,
-  type LinearProgressProps,
-  CircularProgress
-} from '@mui/material'
-import { Warning as WarningIcon } from '@mui/icons-material'
+import { useNavigate } from 'react-router-dom'
+import { FolderOpen } from 'lucide-react'
 
 import { size } from 'frontend/helpers'
 import { useAwaited } from 'frontend/hooks/useAwaited'
-import { CachedImage } from 'frontend/components/UI'
+import {
+  Alert,
+  CachedImage,
+  EmptyState,
+  ProgressBar,
+  SettingRow,
+  Skeleton,
+  Table
+} from 'frontend/components/UI'
+
+import type { TableColumn } from 'frontend/components/UI'
+import './index.css'
 
 import type { LibraryInfo } from 'backend/libraries/types'
-import { useNavigate } from 'react-router-dom'
 
-interface LibraryGameListEntryProps {
-  game: LibraryInfo['games'][number]
-}
+type LibraryGame = LibraryInfo['games'][number]
 
-const LibraryGameListEntry = React.memo(function LibraryGameListEntry({
-  game
-}: LibraryGameListEntryProps) {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
-  const gameInfo = useAwaited(() =>
-    window.api.getGameInfo(game.appName, game.runner)
-  )
+function GameTitleCell({ game }: { game: LibraryGame }) {
+  const gameInfo = useAwaited(window.api.getGameInfo, game.appName, game.runner)
 
-  if (!gameInfo) return <CircularProgress />
-
-  const { art_square, title } = gameInfo
+  if (!gameInfo) return <Skeleton width="60%" height="14px" />
 
   return (
-    <Box
-      sx={{ display: 'flex', alignItems: 'center', gap: 1, cursor: 'pointer' }}
-      onClick={() =>
-        navigate(`/gamepage/${game.runner}/${game.appName}`, {
-          state: { gameInfo }
-        })
+    <span className="LibraryGames__title">
+      <CachedImage src={gameInfo.art_square} className="LibraryGames__art" />
+      {gameInfo.title}
+    </span>
+  )
+}
+
+function GameSizeCell({ game }: { game: LibraryGame }) {
+  const gameInfo = useAwaited(window.api.getGameInfo, game.appName, game.runner)
+  return <>{gameInfo?.install.install_size ?? '-'}</>
+}
+
+const LibraryGameList = React.memo(function LibraryGameList({
+  info
+}: InfoProps) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+
+  const columns: TableColumn<LibraryGame>[] = useMemo(
+    () => [
+      {
+        key: 'title',
+        header: t('settings.libraries.gameList.game', 'Game'),
+        render: (game) => <GameTitleCell game={game} />
+      },
+      {
+        key: 'version',
+        header: t('settings.libraries.gameList.version', 'Version'),
+        render: (game) => game.version,
+        collapseOnNarrow: true
+      },
+      {
+        key: 'size',
+        header: t('settings.libraries.gameList.size', 'Size'),
+        align: 'end',
+        render: (game) => <GameSizeCell game={game} />
       }
-    >
-      <CachedImage src={art_square} style={{ height: '15vh' }} />
-      <Box>
-        <h4>{title}</h4>
-        <Box>
-          {t(
-            'settings.libraries.gameListEntry.size',
-            'Size: {{formattedSize}}',
-            {
-              formattedSize: gameInfo.install.install_size!
-            }
-          )}
-        </Box>
-        <Box>
-          {t('settings.libraries.gameListEntry.version', 'Version: {{ver}}', {
-            ver: game.version
-          })}
-        </Box>
-      </Box>
-    </Box>
+    ],
+    [t]
+  )
+
+  if (!info.games.length)
+    return (
+      <EmptyState
+        glyph={FolderOpen}
+        title={t(
+          'settings.libraries.libraryIsEmptyMessage',
+          'This library contains no games'
+        )}
+      />
+    )
+
+  return (
+    <Table
+      columns={columns}
+      rows={info.games}
+      rowKey={(game) => `${game.runner}_${game.appName}`}
+      caption={t(
+        'settings.libraries.gamesInLibraryTitle',
+        'Games in library ({{numOfGames}})',
+        { numOfGames: info.games.length }
+      )}
+      density="compact"
+      onRowClick={(game) =>
+        navigate(`/gamepage/${game.runner}/${game.appName}`)
+      }
+    />
   )
 })
 
@@ -69,90 +102,31 @@ interface InfoProps {
   info: LibraryInfo
 }
 
-const LibraryGameList = React.memo(function LibraryGameList({
-  info
-}: InfoProps) {
-  const { t } = useTranslation()
-
-  if (!info.games.length)
-    return (
-      <h5>
-        {t(
-          'settings.libraries.libraryIsEmptyMessage',
-          'This library contains no games'
-        )}
-      </h5>
-    )
-
-  return (
-    <Paper
-      sx={{
-        background: 'var(--navbar-background)',
-        color: 'currentColor',
-        p: 1.5
-      }}
-    >
-      <h5>
-        {t(
-          'settings.libraries.gamesInLibraryTitle',
-          'Games in library ({{numOfGames}})',
-          {
-            numOfGames: info.games.length
-          }
-        )}
-      </h5>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-        {info.games.map((game, i) => (
-          <LibraryGameListEntry key={i} game={game} />
-        ))}
-      </Box>
-    </Paper>
-  )
-})
-
 const LibraryDiskSpaceInfo = React.memo(function LibraryDiskSpaceInfo({
   info
 }: InfoProps) {
   const { t } = useTranslation()
-  const usedSpace = useMemo(() => info.totalSpace - info.freeSpace, [info])
-
-  const diskUsageColor: LinearProgressProps['color'] = useMemo(() => {
-    const percent = usedSpace / info.totalSpace
-    if (percent < 0.8) return 'success'
-    if (percent < 0.9) return 'warning'
-    return 'error'
-  }, [info, usedSpace])
+  const percentUsed =
+    ((info.totalSpace - info.freeSpace) / info.totalSpace) * 100
 
   return (
-    <Box>
-      <Typography>
-        {t('settings.libraries.diskUsage', 'Disk usage:')}
-      </Typography>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
-          flexWrap: 'nowrap',
-          gap: 1
-        }}
-      >
-        <LinearProgress
-          sx={{ flexGrow: 1 }}
-          variant="determinate"
-          value={(usedSpace / info.totalSpace) * 100}
-          color={diskUsageColor}
-        />
-        {t(
-          'settings.libraries.diskUsageStat',
-          '{{percentVal}}% ({{freeSpace}} free)',
-          {
-            percentVal: ((usedSpace / info.totalSpace) * 100).toFixed(),
-            freeSpace: size(info.freeSpace)
-          }
-        )}
-      </Box>
-    </Box>
+    <SettingRow
+      label={t('settings.libraries.diskUsage', 'Disk usage')}
+      description={t(
+        'settings.libraries.diskUsageStat',
+        '{{percentVal}}% ({{freeSpace}} free)',
+        {
+          percentVal: percentUsed.toFixed(),
+          freeSpace: size(info.freeSpace)
+        }
+      )}
+      layout="stacked"
+    >
+      <ProgressBar
+        value={percentUsed}
+        tone={percentUsed < 80 ? 'success' : 'warning'}
+      />
+    </SettingRow>
   )
 })
 
@@ -165,28 +139,18 @@ export default React.memo(function LibraryInfo({ info }: Props) {
 
   if (!info)
     return (
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'row',
-          alignItems: 'center',
-          gap: 1
-        }}
-      >
-        <WarningIcon />
-        <Typography>
-          {t(
-            'settings.libraries.infoUnreadable',
-            'Failed to read library information. Make sure the disk containing the library is connected.'
-          )}
-        </Typography>
-      </Box>
+      <Alert variant="warning">
+        {t(
+          'settings.libraries.infoUnreadable',
+          'Failed to read library information. Make sure the disk containing the library is connected.'
+        )}
+      </Alert>
     )
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <>
       <LibraryDiskSpaceInfo info={info} />
       <LibraryGameList info={info} />
-    </Box>
+    </>
   )
 })

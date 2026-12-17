@@ -1,13 +1,15 @@
-import React, { useCallback, useMemo, useState } from 'react'
-import { Box, MenuItem } from '@mui/material'
-import { Add as AddIcon } from '@mui/icons-material'
+import React, { useState } from 'react'
+import { MenuItem } from '@mui/material'
+import { Plus } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import { SelectField } from 'frontend/components/UI/index'
+import { Icon, SelectField } from 'frontend/components/UI'
 
 import LibrarySelectorItem from './LibrarySelectorItem'
 import LibraryCreationDialog from './LibraryCreationDialog'
+
+import './index.css'
 
 interface Props {
   selectedLibraryIndex: number
@@ -24,46 +26,36 @@ export default React.memo(function LibrarySelector({
   const { libraries } = useGlobalState.keys('libraries')
   const [showLibraryCreationDialog, setShowLibraryCreationDialog] =
     useState(false)
-
-  const createNewLibrary = useCallback(() => {
-    setShowLibraryCreationDialog(true)
-  }, [setShowLibraryCreationDialog])
-
-  const addLibraryItem = useMemo(() => {
-    if (!showAddOption) return <></>
-
-    return (
-      <MenuItem
-        value={Object.entries(libraries).length}
-        onClick={createNewLibrary}
-      >
-        <Box
-          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
-        >
-          <AddIcon />
-          <Box sx={{ ml: 1 }}>
-            {t('settings.libraries.createNew', 'New library...')}
-          </Box>
-        </Box>
-      </MenuItem>
-    )
-  }, [showAddOption, createNewLibrary, Object.entries(libraries).length])
+  const libraryEntries = Object.entries(libraries)
 
   return (
     <>
       <SelectField
         htmlId="library-selector"
+        ariaLabel={t('settings.libraries.selectorLabel', 'Library')}
+        extraClass="LibrarySelector"
         value={String(selectedLibraryIndex)}
         onChange={(e) => {
-          setSelectedLibraryIndex(Number(e.target.value))
+          const index = Number(e.target.value)
+          if (index < libraryEntries.length) setSelectedLibraryIndex(index)
         }}
       >
-        {Object.entries(libraries).map(([path, info], i) => (
-          <MenuItem key={i} value={i}>
+        {libraryEntries.map(([path, info], i) => (
+          <MenuItem key={path} value={String(i)}>
             <LibrarySelectorItem path={path} info={info} />
           </MenuItem>
         ))}
-        {addLibraryItem}
+        {showAddOption && (
+          <MenuItem
+            value={String(libraryEntries.length)}
+            onClick={() => setShowLibraryCreationDialog(true)}
+          >
+            <span className="LibrarySelectorItem">
+              <Icon glyph={Plus} size="md" />
+              {t('settings.libraries.createNew', 'New library...')}
+            </span>
+          </MenuItem>
+        )}
       </SelectField>
       {showAddOption && (
         <LibraryCreationDialog

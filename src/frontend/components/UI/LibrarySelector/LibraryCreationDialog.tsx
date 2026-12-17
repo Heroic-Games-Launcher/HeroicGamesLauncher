@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Box, Typography } from '@mui/material'
-import { Warning as WarningIcon, Info as InfoIcon } from '@mui/icons-material'
 
 import { Modal, ModalContent, ModalFooter, ModalHeader } from '../Modal'
+import Alert from '../Alert'
+import Button from '../Button'
 import PathSelectionBox from '../PathSelectionBox'
 import TextInputField from '../TextInputField'
+
+import './index.css'
 
 import type { LibraryInfo } from 'backend/libraries/types'
 
@@ -26,14 +28,18 @@ export default React.memo(function LibraryCreationDialog({
   const [existingInfo, setExistingInfo] = useState<LibraryInfo>()
   const [failedToAdd, setFailedToAdd] = useState(false)
 
-  const onClose = useCallback(() => {
-    close()
-    if (onUserCancel) onUserCancel()
+  const reset = useCallback(() => {
     setPath('')
     setName('')
     setExistingInfo(undefined)
     setFailedToAdd(false)
-  }, [setPath, setName])
+  }, [])
+
+  const onClose = useCallback(() => {
+    close()
+    if (onUserCancel) onUserCancel()
+    reset()
+  }, [close, onUserCancel, reset])
 
   useEffect(() => {
     if (!path) return
@@ -53,21 +59,22 @@ export default React.memo(function LibraryCreationDialog({
     if (wasAdded) {
       await window.api.libraries.rename(path, name)
       close()
+      reset()
     } else setFailedToAdd(true)
-  }, [path, name])
+  }, [path, name, close, reset])
 
   if (closed) return <></>
 
   return (
-    <Modal onClose={onClose} showCloseButton={true}>
+    <Modal onClose={onClose} showCloseButton size="sm">
       <ModalHeader>
         {t('settings.libraries.addDialog.header', 'Add Library')}
       </ModalHeader>
       <ModalContent>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+        <div className="LibraryCreationDialog__fields">
           <PathSelectionBox
-            htmlId={'library-path'}
-            type={'directory'}
+            htmlId="library-path"
+            type="directory"
             label={t('settings.libraries.addDialog.pathLabel', 'Library path')}
             onPathChange={setPath}
             path={path}
@@ -77,49 +84,44 @@ export default React.memo(function LibraryCreationDialog({
             )}
           />
           <TextInputField
-            htmlId={'library-name'}
+            htmlId="library-name"
             label={t('settings.libraries.addDialog.name', 'Library name')}
             value={name}
             onChange={setName}
-          ></TextInputField>
-        </Box>
+          />
 
-        {existingInfo && (
-          <Box sx={{ display: 'flex', alignItems: 'center', mt: 2 }}>
-            <InfoIcon />
-            <Typography>
+          {existingInfo && (
+            <Alert variant="info">
               {t(
                 'settings.library.addDialog.existingLibraryImport',
                 'Your existing library containing {{numGames}} game(s) will be imported',
-                {
-                  numGames: existingInfo.games.length
-                }
+                { numGames: existingInfo.games.length }
               )}
-            </Typography>
-          </Box>
-        )}
+            </Alert>
+          )}
 
-        {failedToAdd && (
-          <Box sx={{ display: 'flex', alignItems: 'center', mt: 2 }}>
-            <WarningIcon />
-            <Typography>
+          {failedToAdd && (
+            <Alert variant="error">
               {t(
                 'settings.libraries.addDialog.failMessage',
                 'Failed to add library. Make sure the provided path is writable'
               )}
-            </Typography>
-          </Box>
-        )}
+            </Alert>
+          )}
+        </div>
       </ModalContent>
 
       <ModalFooter>
-        <button
+        <Button variant="secondary" onClick={onClose}>
+          {t('settings.libraries.renameDialog.cancelButton', 'Cancel')}
+        </Button>
+        <Button
+          variant="primary"
           onClick={addLibrary}
           disabled={!name || !path}
-          className={'button is-primary'}
         >
           {t('settings.libraries.addDialog.addButtonLabel', 'Add')}
-        </button>
+        </Button>
       </ModalFooter>
     </Modal>
   )

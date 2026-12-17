@@ -1,26 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
-import { Box } from '@mui/material'
-import {
-  Delete as DeleteIcon,
-  Edit as EditIcon,
-  Warning as WarningIcon
-} from '@mui/icons-material'
 import { useTranslation } from 'react-i18next'
+import { Pencil, Trash2 } from 'lucide-react'
 
-import { Modal, ModalFooter, ModalHeader } from 'frontend/components/UI/Modal'
-import TextInputField from 'frontend/components/UI/TextInputField'
+import { Alert, Button, Icon, TextInputField } from 'frontend/components/UI'
+import {
+  Modal,
+  ModalContent,
+  ModalFooter,
+  ModalHeader
+} from 'frontend/components/UI/Modal'
 
 import type { LibraryInfo } from 'backend/libraries/types'
 
 interface RenameDialogProps {
-  closed: boolean
   close: () => void
   path: string
   info: LibraryInfo
 }
 
 const RenameDialog = React.memo(function RenameDialog({
-  closed,
   close,
   path,
   info
@@ -37,38 +35,39 @@ const RenameDialog = React.memo(function RenameDialog({
     if (success) close()
   }, [path, tempName, close])
 
-  if (closed) return <></>
-
   return (
-    <Modal showCloseButton={true} onClose={close}>
+    <Modal showCloseButton onClose={close} size="sm">
       <ModalHeader>
         {t('settings.libraries.renameDialog.title', 'Rename library')}
       </ModalHeader>
-      <Box>
+      <ModalContent>
         <TextInputField
-          htmlId={'library-name'}
+          htmlId="library-name"
           label={t(
             'settings.libraries.renameDialog.nameLabel',
             'New library name'
           )}
           value={tempName}
           onChange={setTempName}
-        ></TextInputField>
-      </Box>
+        />
+      </ModalContent>
       <ModalFooter>
-        <button className={'button is-primary'} onClick={changeLibraryName}>
-          {t('settings.libraries.renameDialog.saveButton', 'Save')}
-        </button>
-        <button className={'button is-tertiary'} onClick={close}>
+        <Button variant="secondary" onClick={close}>
           {t('settings.libraries.renameDialog.cancelButton', 'Cancel')}
-        </button>
+        </Button>
+        <Button
+          variant="primary"
+          disabled={!tempName}
+          onClick={changeLibraryName}
+        >
+          {t('settings.libraries.renameDialog.saveButton', 'Save')}
+        </Button>
       </ModalFooter>
     </Modal>
   )
 })
 
 interface DeleteDialogProps {
-  closed: boolean
   close: () => void
   path: string
   info: LibraryInfo | false
@@ -76,27 +75,12 @@ interface DeleteDialogProps {
 }
 
 const DeleteDialog = React.memo(function DeleteDialog({
-  closed,
   close,
   path,
   info,
   onDelete
 }: DeleteDialogProps) {
   const { t } = useTranslation()
-
-  const noInfoWarning = useMemo(() => {
-    if (!info)
-      return (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <WarningIcon />
-          {t(
-            'settings.libraries.deleteDialog.noInfoWarning',
-            'This library could not be loaded. It might be located in an inaccessible location (removable drive?) or has otherwise become corrupted. Deleting this library will not erase any data, but deleting and re-adding it will likely not resolve this issue.'
-          )}
-        </Box>
-      )
-    return <></>
-  }, [info])
 
   const deleteLibrary = useCallback(async () => {
     const success = await window.api.libraries.delete(path)
@@ -135,40 +119,46 @@ const DeleteDialog = React.memo(function DeleteDialog({
       ]
 
     return [undefined, undefined]
-  }, [info])
-
-  if (closed) return <></>
+  }, [info, t])
 
   if (cantDeleteTitle && cantDeleteMessage)
     return (
-      <Modal showCloseButton={true} onClose={close}>
+      <Modal showCloseButton onClose={close} size="sm">
         <ModalHeader>{cantDeleteTitle}</ModalHeader>
-        {cantDeleteMessage}
+        <ModalContent>{cantDeleteMessage}</ModalContent>
+        <ModalFooter>
+          <Button onClick={close}>{t('box.close', 'Close')}</Button>
+        </ModalFooter>
       </Modal>
     )
 
   return (
-    <Modal showCloseButton={true} onClose={close}>
+    <Modal showCloseButton onClose={close} size="sm" tone="destructive">
       <ModalHeader>
         {t('settings.libraries.deleteDialog.title', 'Delete library')}
       </ModalHeader>
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-        {noInfoWarning}
+      <ModalContent>
+        {!info && (
+          <Alert variant="warning">
+            {t(
+              'settings.libraries.deleteDialog.noInfoWarning',
+              'This library could not be loaded. It might be located in an inaccessible location (removable drive?) or has otherwise become corrupted. Deleting this library will not erase any data, but deleting and re-adding it will likely not resolve this issue.'
+            )}
+          </Alert>
+        )}
         {t(
           'settings.libraries.deleteDialog.content',
           'Are you sure you want to delete the library "{{libraryName}}"?',
-          {
-            libraryName: info ? info.name : path
-          }
+          { libraryName: info ? info.name : path }
         )}
-      </Box>
+      </ModalContent>
       <ModalFooter>
-        <button className={'button is-danger'} onClick={deleteLibrary}>
+        <Button variant="dangerSubtle" onClick={deleteLibrary}>
           {t('settings.libraries.deleteDialog.confirmButton', 'Yes')}
-        </button>
-        <button className={'button is-primary'} onClick={close}>
+        </Button>
+        <Button variant="secondary" onClick={close}>
           {t('settings.libraries.deleteDialog.cancelButton', 'No')}
-        </button>
+        </Button>
       </ModalFooter>
     </Modal>
   )
@@ -192,47 +182,38 @@ export default React.memo(function LibraryActions({
 
   return (
     <>
-      <Box
-        sx={{
-          display: 'flex',
-          width: '100%',
-          justifyContent: 'space-between',
-          gap: 1
-        }}
+      <Button
+        variant="ghost"
+        size="sm"
+        disabled={!info}
+        icon={<Icon glyph={Pencil} size="md" />}
+        onClick={() => setShowRenameDialog(true)}
       >
-        <button
-          className={'button is-secondary'}
-          disabled={!info}
-          style={{ width: '50%' }}
-          onClick={() => setShowRenameDialog(true)}
-        >
-          <EditIcon />
-          {t('settings.libraries.renameButton', 'Rename')}
-        </button>
-        <button
-          className={'button is-danger'}
-          style={{ width: '50%' }}
-          onClick={() => setShowDeleteDialog(true)}
-        >
-          <DeleteIcon />
-          {t('settings.libraries.removeButton', 'Remove')}
-        </button>
-      </Box>
-      {info && (
+        {t('settings.libraries.renameButton', 'Rename')}
+      </Button>
+      <Button
+        variant="dangerSubtle"
+        size="sm"
+        icon={<Icon glyph={Trash2} size="md" />}
+        onClick={() => setShowDeleteDialog(true)}
+      >
+        {t('settings.libraries.removeButton', 'Remove')}
+      </Button>
+      {info && showRenameDialog && (
         <RenameDialog
-          closed={!showRenameDialog}
           close={() => setShowRenameDialog(false)}
           path={path}
           info={info}
         />
       )}
-      <DeleteDialog
-        closed={!showDeleteDialog}
-        close={() => setShowDeleteDialog(false)}
-        path={path}
-        info={info}
-        onDelete={resetLibrarySelector}
-      />
+      {showDeleteDialog && (
+        <DeleteDialog
+          close={() => setShowDeleteDialog(false)}
+          path={path}
+          info={info}
+          onDelete={resetLibrarySelector}
+        />
+      )}
     </>
   )
 })

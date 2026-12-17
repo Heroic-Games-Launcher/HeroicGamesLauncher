@@ -79,6 +79,7 @@
         "choose-gogdl-binary": "Select GOGDL binary (needs restart)",
         "choose-legendary-binary": "Select Legendary binary",
         "choose-nile-binary": "Select Nile binary",
+        "close": "Close",
         "customWine": "Select the Wine or Proton binary",
         "default-install-path": "Choose default install path",
         "default-steam-path": "Steam path.",
@@ -1800,6 +1801,7 @@
         "launchOptions": "Launch options",
         "legacy_warning": "Warning: these settings are deprecated or only apply to older Proton/Wine builds. They are kept for troubleshooting.",
         "libraries": {
+            "addButton": "Add library",
             "addDialog": {
                 "addButtonLabel": "Add",
                 "failMessage": "Failed to add library. Make sure the provided path is writable",
@@ -1820,11 +1822,13 @@
                 "noInfoWarning": "This library could not be loaded. It might be located in an inaccessible location (removable drive?) or has otherwise become corrupted. Deleting this library will not erase any data, but deleting and re-adding it will likely not resolve this issue.",
                 "title": "Delete library"
             },
+            "description": "Folders Heroic keeps games in. A library on an external drive can be added to another Heroic install.",
             "diskUsage": "Disk usage:",
             "diskUsageStat": "{{percentVal}}% ({{freeSpace}} free)",
-            "gameListEntry": {
-                "size": "Size: {{formattedSize}}",
-                "version": "Version: {{ver}}"
+            "gameList": {
+                "game": "Game",
+                "size": "Size",
+                "version": "Version"
             },
             "gamesInLibraryTitle": "Games in library ({{numOfGames}})",
             "infoUnreadable": "Failed to read library information. Make sure the disk containing the library is connected.",
@@ -1836,7 +1840,8 @@
                 "nameLabel": "New library name",
                 "saveButton": "Save",
                 "title": "Rename library"
-            }
+            },
+            "selectorLabel": "Library"
         },
         "library": {
             "addDialog": {
