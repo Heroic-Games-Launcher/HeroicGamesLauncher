@@ -1070,10 +1070,16 @@ async function installFixes(appName: string, runner: Runner) {
   }
 }
 
-function getKnownFixesEnvVariables(appName: string, runner: Runner) {
+function getKnownFixesEnvVariables(
+  appName: string,
+  runner: Runner
+): Record<string, string> {
   const knownFixes = getKnownFixesFor(appName, runner)
+  const envVariables = knownFixes?.envVariables ?? {}
 
-  return knownFixes?.envVariables || {}
+  return Object.fromEntries(
+    Object.entries(envVariables).map(([key, value]) => [key, String(value)])
+  )
 }
 
 /**

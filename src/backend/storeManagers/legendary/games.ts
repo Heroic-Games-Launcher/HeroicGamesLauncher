@@ -1016,8 +1016,9 @@ export default class LegendaryGame implements Game {
     let commandEnv = {
       ...process.env,
       ...setupWrapperEnvVars({ appName: this.appName, appRunner: 'legendary' }),
-      ...setupEnvVars(gameSettings, gameInfo.install.install_path),
-      ...getKnownFixesEnvVariables(this.appName, 'legendary')
+      // Known fixes provide defaults; user-configured env variables must win
+      ...getKnownFixesEnvVariables(this.appName, 'legendary'),
+      ...setupEnvVars(gameSettings, gameInfo.install.install_path)
     }
 
     // Use the wrapper EXE to launch games.
