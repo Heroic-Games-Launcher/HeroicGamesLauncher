@@ -125,7 +125,7 @@
     "axios": "^1.20.0",
     "classnames": "^2.5.1",
     "cross-env": "^7.0.3",
-    "electron": "^45.1.0",
+    "electron": "^45.8.1",
     "electron-builder": "^26.18.0",
     "electron-devtools-installer": "^4.0.0",
     "electron-updater": "^6.8.11",

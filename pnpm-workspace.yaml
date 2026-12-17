@@ -61,3 +61,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@xhayper/discord-rpc@1.5.1'
+  - electron@45.8.1
