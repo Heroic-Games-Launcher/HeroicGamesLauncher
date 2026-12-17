@@ -76,4 +76,21 @@ describe('runPresetInstaller', () => {
       error: 'installer-exit-1'
     })
   })
+
+  it('runs the installer with waitforexitandrun so umu can apply fixes', async () => {
+    runWineCommandMock.mockResolvedValue({
+      stdout: '',
+      stderr: '',
+      code: 0
+    })
+
+    await runPresetInstaller('battlenet')
+
+    expect(runWineCommandMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        wait: true,
+        protonVerb: 'waitforexitandrun'
+      })
+    )
+  })
 })
