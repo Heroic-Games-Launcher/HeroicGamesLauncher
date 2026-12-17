@@ -9,7 +9,8 @@ import {
   InstallPlatform,
   InstallProgress,
   LaunchOption,
-  CloudSyncResult
+  CloudSyncResult,
+  GameSettings
 } from 'common/types'
 import { GameConfig } from '../../game_config'
 import { GlobalConfig } from '../../config'
@@ -86,6 +87,41 @@ import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
+
+async function copyFakeEpicExeToPrefix(
+  gameSettings: GameSettings,
+  logWriter: LogWriter
+): Promise<string | null> {
+  const fakeExeWinPath = 'C:\\windows\\command\\EpicGamesLauncher.exe'
+
+  try {
+    const fakeEpicExePathInPrefix = await getWinePath({
+      path: fakeExeWinPath,
+      gameSettings,
+      variant: 'unix'
+    })
+
+    if (!fakeEpicExePathInPrefix) {
+      const message =
+        'Could not resolve the Wine prefix path for the fake Epic Games Launcher executable. Continuing without the wrapper.'
+      logWriter.logWarning(message)
+      logWarning(message, LogPrefix.Legendary)
+      return null
+    }
+
+    // we copy the file inside the prefix to avoid permission issues
+    if (!existsSync(fakeEpicExePathInPrefix)) {
+      copyFileSync(fakeEpicExePath, fakeEpicExePathInPrefix)
+    }
+
+    return fakeExeWinPath
+  } catch (error) {
+    const message = `Failed to copy the fake Epic Games Launcher executable into the Wine prefix. Continuing without the wrapper: ${String(error)}`
+    logWriter.logWarning(message)
+    logWarning(message, LogPrefix.Legendary)
+    return null
+  }
+}
 
 function queuePlaytimeSession(
   session: EpicPlaytimeSession,
@@ -1021,28 +1057,9 @@ export default class LegendaryGame implements Game {
       ...setupEnvVars(gameSettings, gameInfo.install.install_path)
     }
 
-    // Use the wrapper EXE to launch games.
-    if (
+    const useFakeEpicExe =
       ![undefined, '0', 'false'].includes(commandEnv['USE_FAKE_EPIC_EXE']) &&
       existsSync(fakeEpicExePath)
-    ) {
-      if (isWindows) {
-        commandEnv['LEGENDARY_WRAPPER_EXE'] = fakeEpicExePath
-      } else {
-        // on linux and mac, we copy the fake exe
-        const fakeExeWinPath = 'C:\\windows\\command\\EpicGamesLauncher.exe'
-        const fakeEpicExePathInPrefix = await getWinePath({
-          path: fakeExeWinPath,
-          gameSettings,
-          variant: 'unix'
-        })
-
-        // we copy the file inside the prefix to avoid permission issues
-        if (!existsSync(fakeEpicExePathInPrefix))
-          copyFileSync(fakeEpicExePath, fakeEpicExePathInPrefix)
-        commandEnv['LEGENDARY_WRAPPER_EXE'] = fakeExeWinPath
-      }
-    }
 
     const wrappers = setupWrappers(
       gameSettings,
@@ -1090,6 +1107,22 @@ export default class LegendaryGame implements Game {
       }
 
       wineFlags = await getWineFlags(gameSettings, shlex.join(wrappers))
+    }
+
+    // Use the wrapper EXE to launch games. Copy it only after the Wine prefix
+    // has been prepared above, and never abort the launch if the copy fails.
+    if (useFakeEpicExe) {
+      if (isWindows) {
+        commandEnv['LEGENDARY_WRAPPER_EXE'] = fakeEpicExePath
+      } else {
+        const wrapperExe = await copyFakeEpicExeToPrefix(
+          gameSettings,
+          logWriter
+        )
+        if (wrapperExe) {
+          commandEnv['LEGENDARY_WRAPPER_EXE'] = wrapperExe
+        }
+      }
     }
 
     const appNameToLaunch =
