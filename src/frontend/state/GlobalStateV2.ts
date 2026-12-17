@@ -7,6 +7,7 @@ import type { GameSettingsModalType } from '../screens/Settings/components/Setti
 import { notify } from 'frontend/helpers'
 import { gameOverridesStore } from 'frontend/helpers/electronStores'
 import { t } from 'i18next'
+import type { LibraryInfo } from 'backend/libraries/types'
 
 type GameOverride = NonNullable<GameInfo['overrides']>
 
@@ -40,6 +41,8 @@ interface GlobalStateV2 {
 
   gameOverrides: Record<string, GameOverride>
   setGameOverrides: (overrides: Record<string, GameOverride>) => void
+
+  libraries: Record<string, LibraryInfo | false>
 }
 
 const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
@@ -85,6 +88,8 @@ const useGlobalStateRaw = create<GlobalStateV2>()((set) => ({
 
   gameOverrides: gameOverridesStore.get('overrides', {}),
   setGameOverrides: (gameOverrides) => set({ gameOverrides }),
+
+  libraries: {},
 
   refreshingWineVersions: false,
   refreshWineVersions: (fetch) => {
@@ -139,6 +144,22 @@ const useGlobalStateKeys = <Keys extends (keyof GlobalStateV2)[]>(
         [key in Keys[number]]: GlobalStateV2[key]
       }
   )
+
+void window.api.libraries
+  .getAll()
+  .then((libraries) => useGlobalStateRaw.setState({ libraries }))
+window.api.libraries.onLibraryPush((e, [path, info]) =>
+  useGlobalStateRaw.setState((state) => ({
+    libraries: { ...state.libraries, [path]: info }
+  }))
+)
+window.api.libraries.onLibraryDelete((e, path) =>
+  useGlobalStateRaw.setState((state) => {
+    const libraries = { ...state.libraries }
+    delete libraries[path]
+    return { libraries }
+  })
+)
 
 export default {
   ...useGlobalState,

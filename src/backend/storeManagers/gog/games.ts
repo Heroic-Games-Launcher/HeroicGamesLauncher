@@ -80,7 +80,7 @@ import { dialog } from 'electron'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
 import { getGogScreenshots } from '../storeManagerCommon/screenshots'
-import { Game, RemoveArgs } from 'common/types/game_manager'
+import { BaseGame, RemoveArgs } from 'common/types/game_manager'
 import {
   getWineFlagsArray,
   isUmuSupported
@@ -127,7 +127,9 @@ const promptGogSaveConflict = async (
   return undefined
 }
 
-export default class GOGGame implements Game {
+export default class GOGGame implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   private readonly id: string
 
   constructor(id: string) {

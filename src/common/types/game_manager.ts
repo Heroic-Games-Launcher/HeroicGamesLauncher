@@ -13,6 +13,8 @@ import {
 } from 'common/types'
 import { GOGCloudSavesLocation } from './gog'
 import type LogWriter from 'backend/logger/log_writer'
+import type { MinimalGameInfo } from 'backend/libraries/schemas'
+import type Library from 'backend/libraries/library'
 
 export interface InstallResult {
   status: 'done' | 'error' | 'abort'
@@ -28,7 +30,7 @@ export type RemoveArgs = {
   deleteFiles?: boolean
 }
 
-export interface Game {
+export interface BaseGame {
   getSettings: () => Promise<GameSettings>
   getGameInfo: () => GameInfo
   getExtraInfo: (lang?: string) => Promise<ExtraInfo>
@@ -71,6 +73,21 @@ export interface Game {
   isGameAvailable: () => Promise<boolean>
   getAchievements?: (lang: string) => Promise<GOGAchievement[]>
 }
+
+type StorageLibrarySupport =
+  | {
+      supportsStorageLibraries: false
+    }
+  | {
+      supportsStorageLibraries: true
+      importFromStorageLibrary: (
+        library: Library,
+        gameInfo: MinimalGameInfo
+      ) => Promise<true | string>
+      removeFromStorageLibrary: () => Promise<true | string>
+    }
+
+export type Game = BaseGame & StorageLibrarySupport
 
 interface BackupFile {
   source: () => string
