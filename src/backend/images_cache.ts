@@ -1,18 +1,19 @@
-import {
-  existsSync,
-  createWriteStream,
-  mkdirSync,
-  statSync,
-  unlinkSync,
-  rmSync
-} from 'graceful-fs'
 import { createHash } from 'crypto'
-import { readFile } from 'fs/promises'
+import {
+  createReadStream,
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  rmSync,
+  unlinkSync
+} from 'fs'
+import { stat, unlink, open } from 'fs/promises'
 import { extname, join } from 'path'
 import { fileURLToPath } from 'url'
 import axios from 'axios'
 import { protocol } from 'electron'
 import { appFolder } from './constants/paths'
+import { Readable } from 'stream'
 
 const imagesCachePath = join(appFolder, 'images-cache')
 
@@ -63,13 +64,21 @@ function detectImageMimeType(data: Buffer): string {
 
 async function responseFromFile(filePath: string): Promise<Response> {
   try {
-    const data = await readFile(filePath)
-    return new Response(data, {
+    const mimeTypeStream = await open(filePath, 'r')
+    const buffer = Buffer.alloc(128)
+    const { bytesRead } = await mimeTypeStream.read(buffer, 0, 128, 0)
+    await mimeTypeStream.close()
+    const stream = createReadStream(filePath)
+
+    // @ts-expect-error It seems node web api gets confused here
+    // as one prop is required in one variant and not another
+    return new Response(Readable.toWeb(stream), {
       status: 200,
       headers: {
         'Content-Type':
           localImageMimeTypes[extname(filePath).toLowerCase()] ??
-          detectImageMimeType(data)
+          detectImageMimeType(buffer.subarray(0, bytesRead)),
+        'Cache-Control': 'public, max-age=31536000, immutable'
       }
     })
   } catch {
@@ -116,11 +125,10 @@ function failedMarkerPath(digest: string): string {
   return `${join(imagesCachePath, digest)}.err`
 }
 
-function isRecentlyFailed(digest: string): boolean {
+async function isRecentlyFailed(digest: string): Promise<boolean> {
   const marker = failedMarkerPath(digest)
-  if (!existsSync(marker)) return false
   try {
-    const { mtimeMs } = statSync(marker)
+    const { mtimeMs } = await stat(marker)
     return Date.now() - mtimeMs < FAILED_MARKER_TTL_MS
   } catch {
     return false
@@ -142,12 +150,12 @@ async function downloadImage(
 ): Promise<boolean> {
   const marker = failedMarkerPath(digest)
   // Clean up a stale marker before a fresh attempt.
-  if (existsSync(marker)) {
-    try {
-      unlinkSync(marker)
-    } catch {
-      // ignore
+  try {
+    if (await stat(marker)) {
+      await unlink(marker)
     }
+  } catch {
+    // ignore
   }
   const cachePath = join(imagesCachePath, digest)
 
@@ -196,8 +204,12 @@ const getImageFromCache = async (url: string): Promise<Response> => {
   const cachePath = join(imagesCachePath, digest)
 
   // Serve from cache
-  if (existsSync(cachePath)) {
-    return responseFromFile(cachePath)
+  try {
+    if (await stat(cachePath)) {
+      return responseFromFile(cachePath)
+    }
+  } catch {
+    // ignore
   }
 
   // Not a downloadable URL
@@ -206,7 +218,7 @@ const getImageFromCache = async (url: string): Promise<Response> => {
   }
 
   // Skip recently failed downloads
-  if (isRecentlyFailed(digest)) {
+  if (await isRecentlyFailed(digest)) {
     return new Response(null, { status: 404 })
   }
 
@@ -220,8 +232,12 @@ const getImageFromCache = async (url: string): Promise<Response> => {
   }
 
   const ok = await pendingPromise
-  if (ok && existsSync(cachePath)) {
-    return responseFromFile(cachePath)
+  try {
+    if (ok && (await stat(cachePath))) {
+      return responseFromFile(cachePath)
+    }
+  } catch {
+    //ignore
   }
   // 404 triggers frontend fallback
   return new Response(null, { status: 404 })

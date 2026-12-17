@@ -1,15 +1,16 @@
 import './index.css'
 
-import {
+import React, {
   useContext,
   CSSProperties,
   useMemo,
   useRef,
   useState,
-  useEffect
+  useEffect,
+  useCallback
 } from 'react'
 
-import { FavouriteGame, GameInfo, Runner } from 'common/types'
+import { FavouriteGame, GameInfo, Runner, Status } from 'common/types'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowUpCircle,
@@ -27,7 +28,6 @@ import {
   Play,
   Settings,
   Trash2,
-  Users,
   X
 } from 'lucide-react'
 import {
@@ -46,8 +46,7 @@ import {
   GameActionButton,
   Icon,
   StoreBadge,
-  SvgButton,
-  Tooltip
+  SvgButton
 } from 'frontend/components/UI'
 import ContextMenu, { Item } from '../ContextMenu'
 import { hasProgress } from 'frontend/hooks/hasProgress'
@@ -56,23 +55,30 @@ import classNames from 'classnames'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { getCardStatus, getImageFormatting } from './constants'
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useStatus } from 'frontend/hooks/useStatus'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
-import LibraryContext from '../../LibraryContext'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
+import FamilyShareIcon from 'frontend/components/UI/FamilyShareIcon'
 
-interface Card {
-  buttonClick: () => void
+export interface Card {
+  handleGameCardClick: (
+    appName: string,
+    runner: Runner,
+    gameInfo: GameInfo
+  ) => void
   hasUpdate: boolean
   isRecent: boolean
   justPlayed: boolean
+  layout: string
   gameInfo: GameInfo
   forceCard?: boolean
   dataTour?: string
+  dataGameIndex?: number
+  visible?: boolean
 }
 
 const storage: Storage = window.localStorage
@@ -81,31 +87,15 @@ const PENDING_STATUSES = ['launching', 'syncing-saves', 'uninstalling']
 
 const GameCard = ({
   hasUpdate,
-  buttonClick,
+  handleGameCardClick,
   forceCard,
   isRecent = false,
   justPlayed = false,
   gameInfo: gameInfoFromProps,
-  dataTour
+  dataTour,
+  layout,
+  dataGameIndex
 }: Card) => {
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    // render an empty div until the card enters the viewport
-    // check GameList for the other side of this detection
-    const callback = (e: CustomEvent<{ appNames: string[] }>) => {
-      if (e.detail.appNames.includes(gameInfoFromProps.app_name)) {
-        setVisible(true)
-      }
-    }
-
-    window.addEventListener('visible-cards', callback)
-
-    return () => {
-      window.removeEventListener('visible-cards', callback)
-    }
-  }, [])
-
   const [gameInfo, setGameInfo] = useState<GameInfo>(gameInfoFromProps)
   const [showUninstallModal, setShowUninstallModal] = useState(false)
   const [isLaunching, setIsLaunching] = useState(false)
@@ -114,11 +104,17 @@ const GameCard = ({
   const [steamCover, setSteamCover] = useState<string>()
   const triedSteamCover = useRef(false)
   const coverErrorCount = useRef(0)
+  const previousStatus = useRef<Status | undefined>(undefined)
 
   const { t } = useTranslation('gamepage')
   const { t: t2 } = useTranslation()
 
   const navigate = useNavigate()
+
+  const onButtonClick = useCallback(() => {
+    if (gameInfo.runner !== 'sideload')
+      handleGameCardClick(gameInfo.app_name, gameInfo.runner, gameInfo)
+  }, [handleGameCardClick, gameInfo])
 
   const {
     hiddenGames,
@@ -133,8 +129,6 @@ const GameCard = ({
       'openGameLogsModal',
       'openGameCategoriesModal'
     )
-
-  const { layout } = useContext(LibraryContext)
 
   const {
     art_logo: logo = undefined,
@@ -151,7 +145,7 @@ const GameCard = ({
 
   // Steam's library_600x900 portrait is often missing
   // only after its real CDN URL fails fetch a wiki portrait.
-  const handleCoverError = (): void => {
+  const handleCoverError = useCallback(() => {
     if (runner !== 'steam' || triedSteamCover.current) return
     coverErrorCount.current += 1
     if (coverErrorCount.current < 2) return
@@ -166,14 +160,14 @@ const GameCard = ({
         setSteamCover(info?.pcgamingwiki?.cover || fallBackImage)
       })
       .catch(() => setSteamCover(fallBackImage))
-  }
+  }, [appName, runner, cover, gameInfo.title, setSteamCover])
 
   // No art anywhere: Heroic's card
-  const handleCoverGone = (): void => {
+  const handleCoverGone = useCallback(() => {
     if (runner === 'steam' && steamCover !== fallBackImage) {
       setSteamCover(fallBackImage)
     }
-  }
+  }, [runner, setSteamCover, steamCover])
 
   const isInstallable =
     gameInfo.installable === undefined || gameInfo.installable // If it's undefined we assume it's installable
@@ -193,20 +187,23 @@ const GameCard = ({
       ? formatSize(installSizeBytes, units)
       : (gameInstallInfo?.install_size ?? '0')
 
-  const { status, folder, label } = hasStatus(gameInfo, size)
+  const { status, folder, label } = useStatus(gameInfo, size)
 
   const isBrowserGame = gameInfo.install.platform === 'Browser'
 
   useEffect(() => {
-    setIsLaunching(false)
     const updateGameInfo = async () => {
       const newInfo = await getGameInfo(appName, runner)
       if (newInfo) {
         setGameInfo(newInfo)
       }
     }
-    updateGameInfo()
-  }, [status])
+    if (previousStatus.current && previousStatus.current !== status) {
+      setIsLaunching(false)
+      void updateGameInfo()
+    }
+    previousStatus.current = status
+  }, [status, appName, runner])
 
   async function handleUpdate() {
     if (gameInfo.runner !== 'sideload')
@@ -366,7 +363,7 @@ const GameCard = ({
     if (isInstalled) {
       const disabled =
         isLaunching ||
-        ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status!)
+        ['syncing-saves', 'launching', 'winetricks', 'redist'].includes(status)
       return (
         <GameActionButton
           iconOnly={grid}
@@ -393,7 +390,7 @@ const GameCard = ({
         variant={grid ? undefined : 'ghost'}
         label={t('button.install')}
         title={`${t('button.install')} (${title})`}
-        onClick={() => buttonClick()}
+        onClick={() => onButtonClick()}
       />
     )
   }
@@ -415,7 +412,7 @@ const GameCard = ({
 
   const isSideloaded = runner === 'sideload'
 
-  const handleEdit = () => {
+  const handleEdit = useCallback(() => {
     if (isSideloaded) {
       openInstallGameModal({ appName, runner, gameInfo })
       return
@@ -431,130 +428,220 @@ const GameCard = ({
         />
       )
     })
-  }
+  }, [appName, runner, gameInfo, isSideloaded, showDialogModal, t])
 
-  const items: Item[] = [
-    {
-      // remove from install queue
-      label: t('button.queue.remove'),
-      onclick: () => handleRemoveFromQueue(),
-      show: isQueued && !isInstalling,
-      icon: <Icon glyph={X} size="md" />
-    },
-    {
-      // stop if running
-      label: t('label.playing.stop'),
-      onclick: async () => handlePlay(runner),
-      show: isPlaying,
-      icon: <Icon glyph={X} size="md" />
-    },
-    {
-      // launch game
-      label: t('label.playing.start'),
-      onclick: async () => handlePlay(runner),
-      show: isInstalled && !isPlaying && !isUpdating && !isQueued,
-      icon: <Icon glyph={Play} size="md" />
-    },
-    {
-      // update
-      label: t('button.update', 'Update'),
-      onclick: async () => handleUpdate(),
-      show: hasUpdate && !isUpdating && !isQueued,
-      icon: <Icon glyph={ArrowUpCircle} size="md" />
-    },
-    {
-      // install
-      label: t('button.install'),
-      onclick: () => buttonClick(),
-      show: !isInstalled && !isQueued && isInstallable,
-      icon: <Icon glyph={Download} size="md" />
-    },
-    {
-      // cancel installation/update
-      label: t('button.cancel'),
-      onclick: async () => handlePlay(runner),
-      show: isInstalling || isUpdating,
-      icon: <Icon glyph={X} size="md" />
-    },
-    {
-      // open the game page
-      label: t('button.details', 'Details'),
-      onclick: openGameDetails,
-      show: true,
-      icon: <Icon glyph={ExternalLink} size="md" />
-    },
-    {
-      // settings
-      label: t('submenu.settings', 'Settings'),
-      onclick: () => openGameSettingsModal(gameInfo),
-      show: isInstalled && !isUninstalling && !isBrowserGame,
-      icon: <Icon glyph={Settings} size="md" />
-    },
-    {
-      label: t('submenu.logs', 'Logs'),
-      onclick: () => openGameLogsModal(gameInfo),
-      show: isInstalled && !isUninstalling && !isBrowserGame,
-      icon: <Icon glyph={FileText} size="md" />
-    },
-    {
-      label: isSideloaded
-        ? t('button.sideload.edit', 'Edit App/Game')
-        : t('edit-game.title', 'Edit Game'),
-      onclick: handleEdit,
-      show: true,
-      icon: <Icon glyph={Pencil} size="md" />
-    },
-    {
-      // hide
-      label: t('button.hide_game', 'Hide Game'),
-      onclick: () => hiddenGames.add(appName, title),
-      show: !isHiddenGame,
-      icon: <Icon glyph={EyeOff} size="md" />
-    },
-    {
-      // unhide
-      label: t('button.unhide_game', 'Unhide Game'),
-      onclick: () =>
-        hiddenGames.remove(
+  const handlePlay = useCallback(
+    async (runner: Runner) => {
+      if (!isInstalled && !isQueued && gameInfo.runner !== 'sideload') {
+        return install({
+          gameInfo,
+          installPath: folder || 'default',
+          isInstalling,
+          previousProgress,
+          progress,
+          t,
+          showDialogModal
+        })
+      }
+
+      if (isPlaying || isUpdating) {
+        return sendKill(appName, runner)
+      }
+
+      if (isQueued) {
+        storage.removeItem(appName)
+        return window.api.removeFromDMQueue(appName)
+      }
+
+      if (isInstalled) {
+        setIsLaunching(true)
+        const isOffline = connectivity.status !== 'online'
+        const notPlayableOffline = isOffline && !gameInfo.canRunOffline
+        await launch({
           appName,
-          isHiddenByDefault(gameInfo) ? title : undefined
-        ),
-      show: isHiddenGame,
-      icon: <Icon glyph={Eye} size="md" />
+          t,
+          runner,
+          hasUpdate,
+          showDialogModal,
+          notPlayableOffline
+        })
+        setIsLaunching(false)
+      }
+      return
     },
-    {
-      label: t('button.add_to_favourites', 'Add To Favourites'),
-      onclick: () => favouriteGames.add(appName, title),
-      show: !isFavouriteGame,
-      icon: <Icon glyph={Heart} size="md" />
-    },
-    {
-      label: t('submenu.categories', 'Categories'),
-      onclick: () => openGameCategoriesModal(gameInfo),
-      show: true,
-      icon: <Icon glyph={List} size="md" />
-    },
-    {
-      label: t('button.remove_from_favourites', 'Remove From Favourites'),
-      onclick: () => favouriteGames.remove(appName),
-      show: isFavouriteGame,
-      icon: <Icon glyph={HeartOff} size="md" />
-    },
-    {
-      label: t('button.remove_from_recent', 'Remove From Recent'),
-      onclick: async () => window.api.removeRecentGame(appName),
-      show: isRecent,
-      icon: <Icon glyph={ListX} size="md" />
-    },
-    {
-      // uninstall
-      label: t('button.uninstall'),
-      onclick: onUninstallClick,
-      show: isInstalled && !isUpdating && !isPlaying,
-      icon: <Icon glyph={Trash2} size="md" />,
-      tone: 'danger'
-    }
-  ]
+    [
+      isInstalled,
+      isQueued,
+      gameInfo,
+      isPlaying,
+      isUpdating,
+      folder,
+      isInstalling,
+      previousProgress,
+      progress,
+      t,
+      showDialogModal,
+      appName,
+      connectivity.status,
+      hasUpdate
+    ]
+  )
+
+  const items: Item[] = useMemo(
+    () => [
+      {
+        // remove from install queue
+        label: t('button.queue.remove'),
+        onclick: () => handleRemoveFromQueue(),
+        show: isQueued && !isInstalling,
+        icon: <Icon glyph={X} size="md" />
+      },
+      {
+        // stop if running
+        label: t('label.playing.stop'),
+        onclick: async () => handlePlay(runner),
+        show: isPlaying,
+        icon: <Icon glyph={X} size="md" />
+      },
+      {
+        // launch game
+        label: t('label.playing.start'),
+        onclick: async () => handlePlay(runner),
+        show: isInstalled && !isPlaying && !isUpdating && !isQueued,
+        icon: <Icon glyph={Play} size="md" />
+      },
+      {
+        // update
+        label: t('button.update', 'Update'),
+        onclick: async () => handleUpdate(),
+        show: hasUpdate && !isUpdating && !isQueued,
+        icon: <Icon glyph={ArrowUpCircle} size="md" />
+      },
+      {
+        // install
+        label: t('button.install'),
+        onclick: () => onButtonClick(),
+        show: !isInstalled && !isQueued && isInstallable,
+        icon: <Icon glyph={Download} size="md" />
+      },
+      {
+        // cancel installation/update
+        label: t('button.cancel'),
+        onclick: async () => handlePlay(runner),
+        show: isInstalling || isUpdating,
+        icon: <Icon glyph={X} size="md" />
+      },
+      {
+        // open the game page
+        label: t('button.details', 'Details'),
+        onclick: openGameDetails,
+        show: true,
+        icon: <Icon glyph={ExternalLink} size="md" />
+      },
+      {
+        // settings
+        label: t('submenu.settings', 'Settings'),
+        onclick: () => openGameSettingsModal(gameInfo),
+        show: isInstalled && !isUninstalling && !isBrowserGame,
+        icon: <Icon glyph={Settings} size="md" />
+      },
+      {
+        label: t('submenu.logs', 'Logs'),
+        onclick: () => openGameLogsModal(gameInfo),
+        show: isInstalled && !isUninstalling && !isBrowserGame,
+        icon: <Icon glyph={FileText} size="md" />
+      },
+      {
+        label: isSideloaded
+          ? t('button.sideload.edit', 'Edit App/Game')
+          : t('edit-game.title', 'Edit Game'),
+        onclick: handleEdit,
+        show: true,
+        icon: <Icon glyph={Pencil} size="md" />
+      },
+      {
+        // hide
+        label: t('button.hide_game', 'Hide Game'),
+        onclick: () => hiddenGames.add(appName, title),
+        show: !isHiddenGame,
+        icon: <Icon glyph={EyeOff} size="md" />
+      },
+      {
+        // unhide
+        label: t('button.unhide_game', 'Unhide Game'),
+        onclick: () =>
+          hiddenGames.remove(
+            appName,
+            isHiddenByDefault(gameInfo) ? title : undefined
+          ),
+        show: isHiddenGame,
+        icon: <Icon glyph={Eye} size="md" />
+      },
+      {
+        label: t('button.add_to_favourites', 'Add To Favourites'),
+        onclick: () => favouriteGames.add(appName, title),
+        show: !isFavouriteGame,
+        icon: <Icon glyph={Heart} size="md" />
+      },
+      {
+        label: t('submenu.categories', 'Categories'),
+        onclick: () => openGameCategoriesModal(gameInfo),
+        show: true,
+        icon: <Icon glyph={List} size="md" />
+      },
+      {
+        label: t('button.remove_from_favourites', 'Remove From Favourites'),
+        onclick: () => favouriteGames.remove(appName),
+        show: isFavouriteGame,
+        icon: <Icon glyph={HeartOff} size="md" />
+      },
+      {
+        label: t('button.remove_from_recent', 'Remove From Recent'),
+        onclick: async () => window.api.removeRecentGame(appName),
+        show: isRecent,
+        icon: <Icon glyph={ListX} size="md" />
+      },
+      {
+        // uninstall
+        label: t('button.uninstall'),
+        onclick: onUninstallClick,
+        show: isInstalled && !isUpdating && !isPlaying,
+        icon: <Icon glyph={Trash2} size="md" />,
+        tone: 'danger'
+      }
+    ],
+    [
+      appName,
+      favouriteGames,
+      gameInfo,
+      handleEdit,
+      handlePlay,
+      handleRemoveFromQueue,
+      handleUpdate,
+      hasUpdate,
+      hiddenGames,
+      isBrowserGame,
+      isFavouriteGame,
+      isHiddenGame,
+      isInstallable,
+      isInstalled,
+      isInstalling,
+      isPlaying,
+      isQueued,
+      isRecent,
+      isSideloaded,
+      isUninstalling,
+      isUpdating,
+      onButtonClick,
+      openGameCategoriesModal,
+      openGameDetails,
+      openGameLogsModal,
+      openGameSettingsModal,
+      runner,
+      t,
+      title
+    ]
+  )
 
   const wrapperClasses = classNames(grid ? 'gameCard' : 'gameListItem', {
     installed: isInstalled,
@@ -570,19 +657,8 @@ const GameCard = ({
   const showUpdateButton =
     hasUpdate && !isUpdating && !isQueued && !notAvailable
 
-  if (!visible) {
-    return (
-      <div
-        className={wrapperClasses}
-        data-app-name={appName}
-        data-invisible={true}
-        data-tour={dataTour}
-      ></div>
-    )
-  }
-
   return (
-    <div className="gameCardWrapper">
+    <div className="gameCardWrapper" data-game-index={dataGameIndex}>
       {showUninstallModal && (
         <UninstallModal
           appName={appName}
@@ -602,7 +678,7 @@ const GameCard = ({
               variant="success"
               onOverlay
               className={classNames('gameCardStatus', {
-                'gameCardStatus--pending': PENDING_STATUSES.includes(status!)
+                'gameCardStatus--pending': PENDING_STATUSES.includes(status)
               })}
             >
               {label}
@@ -633,16 +709,7 @@ const GameCard = ({
             }
           >
             <StoreBadge runner={runner} />
-            {gameInfo.isFamilyShare && (
-              <Tooltip
-                content={t('label.steam-family-share', 'Steam Family Sharing')}
-                asChild
-              >
-                <span className="family-share-icon">
-                  <Users />
-                </span>
-              </Tooltip>
-            )}
+            {gameInfo.isFamilyShare && <FamilyShareIcon />}
             {justPlayed ? (
               <CachedImage
                 src={art_cover || fallBackImage}
@@ -658,7 +725,6 @@ const GameCard = ({
                 }
                 fallback={art_cover}
                 className={imgClasses}
-                alt={title}
                 onError={handleCoverError}
                 onFinalError={handleCoverGone}
               />
@@ -716,7 +782,9 @@ const GameCard = ({
               {getStoreName(runner, t2('Other'))}
             </span>
           </div>
-          <CloudSyncStatus gameInfo={gameInfo} className="cloud-sync-icon" />
+          {runner === 'steam' && gameInfo.is_installed && (
+            <CloudSyncStatus gameInfo={gameInfo} className="cloud-sync-icon" />
+          )}
           <>
             <span className="icons">
               {showUpdateButton && (
@@ -750,45 +818,6 @@ const GameCard = ({
       </ContextMenu>
     </div>
   )
-
-  async function handlePlay(runner: Runner) {
-    if (!isInstalled && !isQueued && gameInfo.runner !== 'sideload') {
-      return install({
-        gameInfo,
-        installPath: folder || 'default',
-        isInstalling,
-        previousProgress,
-        progress,
-        t,
-        showDialogModal
-      })
-    }
-
-    if (isPlaying || isUpdating) {
-      return sendKill(appName, runner)
-    }
-
-    if (isQueued) {
-      storage.removeItem(appName)
-      return window.api.removeFromDMQueue(appName)
-    }
-
-    if (isInstalled) {
-      setIsLaunching(true)
-      const isOffline = connectivity.status !== 'online'
-      const notPlayableOffline = isOffline && !gameInfo.canRunOffline
-      await launch({
-        appName,
-        t,
-        runner,
-        hasUpdate,
-        showDialogModal,
-        notPlayableOffline
-      })
-      setIsLaunching(false)
-    }
-    return
-  }
 }
 
-export default GameCard
+export default React.memo(GameCard)

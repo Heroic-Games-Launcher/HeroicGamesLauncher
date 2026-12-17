@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import classNames from 'classnames'
 
-import { getActionButtonIndex, getBackButtonIndex } from '../../controller'
-import { useGamepadButtonPress, useGamepadInfo } from '../../hooks'
+import { useConsoleGamepadHandler } from '../../hooks'
 
 type ButtonId = 'confirm' | 'cancel' | 'dismiss'
 
@@ -61,10 +60,12 @@ export default function ConfirmDialog({
   const onBackKey = onDismiss ?? onCancel
 
   useEffect(() => {
-    // Read by gamepad.ts to block the global `back` action from navigating
-    // away from /console while this modal is open.
-    document.body.classList.add('console-ignore-back')
-    return () => document.body.classList.remove('console-ignore-back')
+    document.body.classList.add('console-ignore-back', 'console-modal-open')
+    return () =>
+      document.body.classList.remove(
+        'console-ignore-back',
+        'console-modal-open'
+      )
   }, [])
 
   useEffect(() => {
@@ -102,9 +103,34 @@ export default function ConfirmDialog({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focused, buttons, onBackKey, onConfirm, onCancel, onDismiss])
 
-  const { layout } = useGamepadInfo()
-  useGamepadButtonPress(getActionButtonIndex(layout), () => handlers[focused]())
-  useGamepadButtonPress(getBackButtonIndex(layout), () => onBackKey())
+  useConsoleGamepadHandler((action) => {
+    switch (action) {
+      case 'padLeft':
+      case 'leftStickLeft':
+        setFocused((f) => {
+          const idx = buttons.indexOf(f)
+          return buttons[(idx - 1 + buttons.length) % buttons.length]
+        })
+        return true
+      case 'padRight':
+      case 'leftStickRight':
+        setFocused((f) => {
+          const idx = buttons.indexOf(f)
+          return buttons[(idx + 1 + buttons.length) % buttons.length]
+        })
+        return true
+      case 'mainAction':
+      case 'enter':
+        handlers[focused]()
+        return true
+      case 'back':
+      case 'esc':
+        onBackKey()
+        return true
+      default:
+        return true
+    }
+  })
 
   const confirmKey = gamepadConnected ? actionButtonLabel : 'Enter'
   const dismissKey = gamepadConnected ? backButtonLabel : 'Esc'
