@@ -765,18 +765,37 @@ async function prepareLaunch(
   }
 
   let steamRuntime = undefined
-  const umuAvailable =
-    (await isInstalled('umu')) || (await getUmuPath()) !== defaultUmuPath
   const useUmu =
     (!isNative && (await isUmuSupported(gameSettings, false))) ||
     (isNative && gameSettings.steamRuntime)
 
-  if (useUmu && !umuAvailable) {
-    await download('umu')
-  }
-
   if (useUmu) {
-    steamRuntime = [await getUmuPath()]
+    let umuPath = await getUmuPath()
+    let umuAvailable = existsSync(umuPath)
+
+    // When online, let isInstalled() check whether a Heroic-managed runtime
+    // needs a refresh. Offline it cannot verify the version and returns false,
+    // so the local file check above is what keeps an installed UMU usable.
+    if (umuAvailable && !offlineMode && umuPath === defaultUmuPath) {
+      umuAvailable = await isInstalled('umu')
+    }
+
+    if (!umuAvailable && !offlineMode) {
+      const downloaded = await download('umu')
+      if (downloaded) {
+        umuPath = await getUmuPath()
+      }
+      umuAvailable = existsSync(umuPath)
+    }
+
+    if (umuAvailable) {
+      steamRuntime = [umuPath]
+    } else {
+      logWarning(
+        'UMU runtime is not available and could not be downloaded. Launching without UMU.',
+        LogPrefix.Backend
+      )
+    }
   }
 
   return {
