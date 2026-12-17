@@ -869,7 +869,7 @@ export async function getSteamUpdateStaging(): Promise<SteamUpdateStaging> {
     'config',
     'update-staging'
   ])
-  return toUpdateStaging(result)
+  return result.update_staging
 }
 
 export async function setSteamUpdateStaging(
@@ -881,13 +881,7 @@ export async function setSteamUpdateStaging(
     mode
   ])
   logInfo(['Steam update staging set to', mode], LogPrefix.Steam)
-  return toUpdateStaging(result)
-}
-
-function toUpdateStaging({
-  update_staging
-}: AureliaUpdateStagingResponse): SteamUpdateStaging {
-  return update_staging === 'in_place' ? 'in-place' : update_staging
+  return result.update_staging
 }
 
 /** The in-Wine Windows Steam runtime status. */

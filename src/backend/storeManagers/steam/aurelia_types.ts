@@ -1,4 +1,7 @@
-import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+import type {
+  SteamLinuxRuntimeChoice,
+  SteamUpdateStaging
+} from 'common/types/steam'
 
 // Data shapes
 
@@ -219,14 +222,27 @@ export interface AureliaGameLinuxRuntimeResponse {
 }
 
 /** `linux_runtime` line from `aurelia play --json`. */
-export interface AureliaLinuxRuntimeEvent {
-  event: 'linux_runtime'
-  state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
-  runtime: string
-  name: string
-  percent?: number
-  error?: string
-}
+export type AureliaLinuxRuntimeEvent =
+  | {
+      event: 'linux_runtime'
+      state:
+        | 'installing'
+        | 'progress'
+        | 'installed'
+        | 'install_failed'
+        | 'applied'
+      runtime: string
+      name: string
+      percent?: number
+      error?: string
+    }
+  | {
+      event: 'linux_runtime'
+      // Launch skips the container
+      state: 'host'
+      reason: string
+      message: string
+    }
 
 /** `shaders` line from `aurelia play --json`. */
 export interface AureliaShaderEvent {
@@ -237,8 +253,7 @@ export interface AureliaShaderEvent {
 
 /** Result of `aurelia config update-staging --json`. */
 export interface AureliaUpdateStagingResponse {
-  // Output uses `_`, arguments `-`
-  update_staging: 'auto' | 'stage' | 'in_place'
+  update_staging: SteamUpdateStaging
 }
 
 /** Result of `aurelia capabilities <command> --json`. */
