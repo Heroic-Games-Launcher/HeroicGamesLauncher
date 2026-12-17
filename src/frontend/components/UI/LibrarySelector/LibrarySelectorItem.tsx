@@ -21,7 +21,7 @@ export default React.memo(function LibrarySelectorItem({ path, info }: Props) {
   }, [info])
 
   return (
-    <Box display="flex" flexDirection="row" alignItems="center">
+    <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}>
       {icon}
       <Box sx={{ ml: 1 }}>
         <Typography>{info ? info.name : path}</Typography>

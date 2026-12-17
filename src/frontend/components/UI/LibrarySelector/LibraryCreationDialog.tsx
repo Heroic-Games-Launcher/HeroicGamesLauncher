@@ -64,7 +64,7 @@ export default React.memo(function LibraryCreationDialog({
         {t('settings.libraries.addDialog.header', 'Add Library')}
       </ModalHeader>
       <ModalContent>
-        <Box display="flex" flexDirection="column" gap={2}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           <PathSelectionBox
             htmlId={'library-path'}
             type={'directory'}
@@ -85,7 +85,7 @@ export default React.memo(function LibraryCreationDialog({
         </Box>
 
         {existingInfo && (
-          <Box display="flex" alignItems="center" mt={2}>
+          <Box sx={{ display: 'flex', alignItems: 'center', mt: 2 }}>
             <InfoIcon />
             <Typography>
               {t(
@@ -100,7 +100,7 @@ export default React.memo(function LibraryCreationDialog({
         )}
 
         {failedToAdd && (
-          <Box display="flex" alignItems="center" mt={2}>
+          <Box sx={{ display: 'flex', alignItems: 'center', mt: 2 }}>
             <WarningIcon />
             <Typography>
               {t(

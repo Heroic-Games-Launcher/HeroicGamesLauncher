@@ -28,7 +28,7 @@ import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
-import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
+import { BaseGame, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import {
   sendGameStatusUpdate,
   removeQuoteIfNecessary,
@@ -137,7 +137,9 @@ const macSteamRuntimeLaunches = new Set<string>()
 /**
  * Steam game manager.
  */
-export default class SteamGame implements Game {
+export default class SteamGame implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   public readonly id: string
   public readonly runner = 'steam'
 

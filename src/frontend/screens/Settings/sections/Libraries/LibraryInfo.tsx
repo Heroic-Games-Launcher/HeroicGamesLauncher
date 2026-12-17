@@ -36,10 +36,7 @@ const LibraryGameListEntry = React.memo(function LibraryGameListEntry({
 
   return (
     <Box
-      display="flex"
-      alignItems="center"
-      gap={1}
-      sx={{ cursor: 'pointer' }}
+      sx={{ display: 'flex', alignItems: 'center', gap: 1, cursor: 'pointer' }}
       onClick={() =>
         navigate(`/gamepage/${game.runner}/${game.appName}`, {
           state: { gameInfo }
@@ -104,7 +101,7 @@ const LibraryGameList = React.memo(function LibraryGameList({
           }
         )}
       </h5>
-      <Box display="flex" flexDirection="column" gap={1}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         {info.games.map((game, i) => (
           <LibraryGameListEntry key={i} game={game} />
         ))}
@@ -132,11 +129,13 @@ const LibraryDiskSpaceInfo = React.memo(function LibraryDiskSpaceInfo({
         {t('settings.libraries.diskUsage', 'Disk usage:')}
       </Typography>
       <Box
-        display="flex"
-        flexDirection="row"
-        alignItems="center"
-        flexWrap="nowrap"
-        gap={1}
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          flexWrap: 'nowrap',
+          gap: 1
+        }}
       >
         <LinearProgress
           sx={{ flexGrow: 1 }}
@@ -166,7 +165,14 @@ export default React.memo(function LibraryInfo({ info }: Props) {
 
   if (!info)
     return (
-      <Box display="flex" flexDirection="row" alignItems="center" gap={1}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 1
+        }}
+      >
         <WarningIcon />
         <Typography>
           {t(
@@ -178,7 +184,7 @@ export default React.memo(function LibraryInfo({ info }: Props) {
     )
 
   return (
-    <Box display="flex" flexDirection="column" gap={3}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
       <LibraryDiskSpaceInfo info={info} />
       <LibraryGameList info={info} />
     </Box>

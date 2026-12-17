@@ -30,7 +30,7 @@ export type RemoveArgs = {
   deleteFiles?: boolean
 }
 
-export interface Game {
+export interface BaseGame {
   getSettings: () => Promise<GameSettings>
   getGameInfo: () => GameInfo
   getExtraInfo: (lang?: string) => Promise<ExtraInfo>
@@ -72,13 +72,22 @@ export interface Game {
   stop: (stopWine?: boolean) => Promise<void>
   isGameAvailable: () => Promise<boolean>
   getAchievements?: (lang: string) => Promise<GOGAchievement[]>
-  // Only set if storage libraries are supported
-  importFromStorageLibrary?: (
-    library: Library,
-    gameInfo: MinimalGameInfo
-  ) => Promise<true | string>
-  removeFromStorageLibrary?: () => Promise<true | string>
 }
+
+type StorageLibrarySupport =
+  | {
+      supportsStorageLibraries: false
+    }
+  | {
+      supportsStorageLibraries: true
+      importFromStorageLibrary: (
+        library: Library,
+        gameInfo: MinimalGameInfo
+      ) => Promise<true | string>
+      removeFromStorageLibrary: () => Promise<true | string>
+    }
+
+export type Game = BaseGame & StorageLibrarySupport
 
 interface BackupFile {
   source: () => string

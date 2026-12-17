@@ -87,7 +87,7 @@ const DeleteDialog = React.memo(function DeleteDialog({
   const noInfoWarning = useMemo(() => {
     if (!info)
       return (
-        <Box display="flex" alignItems="center" gap={1}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <WarningIcon />
           {t(
             'settings.libraries.deleteDialog.noInfoWarning',
@@ -152,7 +152,7 @@ const DeleteDialog = React.memo(function DeleteDialog({
       <ModalHeader>
         {t('settings.libraries.deleteDialog.title', 'Delete library')}
       </ModalHeader>
-      <Box display="flex" flexDirection="column" gap={1}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         {noInfoWarning}
         {t(
           'settings.libraries.deleteDialog.content',
@@ -192,7 +192,14 @@ export default React.memo(function LibraryActions({
 
   return (
     <>
-      <Box display="flex" width="100%" justifyContent="space-between" gap={1}>
+      <Box
+        sx={{
+          display: 'flex',
+          width: '100%',
+          justifyContent: 'space-between',
+          gap: 1
+        }}
+      >
         <button
           className={'button is-secondary'}
           disabled={!info}

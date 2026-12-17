@@ -29,13 +29,15 @@ export default React.memo(function Libraries() {
       />
       {selectedLibrary && (
         <Box
-          width="100%"
-          display="flex"
-          flexDirection="column"
-          textAlign="start"
-          borderTop={1}
-          paddingTop={2}
-          gap={2}
+          sx={{
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            textAlign: 'start',
+            borderTop: 1,
+            paddingTop: 2,
+            gap: 2
+          }}
         >
           <LibraryActions
             path={selectedLibrary[0]}

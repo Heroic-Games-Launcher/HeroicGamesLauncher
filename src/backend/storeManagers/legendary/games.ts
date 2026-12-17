@@ -57,7 +57,7 @@ import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { Catalog, Product } from 'common/types/epic-graphql'
 import { EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
-import { Game, RemoveArgs } from 'common/types/game_manager'
+import { BaseGame, RemoveArgs } from 'common/types/game_manager'
 import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
 import { backupSaves } from 'backend/cloud_saves/backup'
 import {
@@ -113,7 +113,9 @@ function queuePlaytimeSession(
   epicPlaytimeSyncQueue.set('queue', queue)
 }
 
-export default class LegendaryGame implements Game {
+export default class LegendaryGame implements BaseGame {
+  readonly supportsStorageLibraries = true
+
   private readonly appName: LegendaryAppName
 
   constructor(appName: LegendaryAppName) {

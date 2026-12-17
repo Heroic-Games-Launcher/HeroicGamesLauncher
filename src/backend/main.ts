@@ -395,7 +395,23 @@ if (!gotTheLock) {
   app.whenReady().then(async () => {
     initLogger()
 
+    const settings = GlobalConfig.get().getSettings()
+    await i18next.use(Backend).init({
+      backend: {
+        addPath: path.join(publicDir, 'locales', '{{lng}}', '{{ns}}'),
+        allowMultiLoading: false,
+        loadPath: path.join(publicDir, 'locales', '{{lng}}', '{{ns}}.json')
+      },
+      debug: false,
+      returnEmptyString: false,
+      returnNull: false,
+      fallbackLng: 'en',
+      lng: settings.language,
+      supportedLngs: supportedLanguages
+    })
+
     await MigrationSystem.get().applyMigrations()
+    await LibraryManager.get().init()
 
     initOnlineMonitor()
     initStoreManagers()
@@ -433,8 +449,6 @@ if (!gotTheLock) {
       }
     })
 
-    const settings = GlobalConfig.get().getSettings()
-
     if (settings && settings.analyticsOptIn === true) {
       startPlausible()
     }
@@ -457,20 +471,6 @@ if (!gotTheLock) {
       })
     }
     runOnceWhenOnline(gogPresence.setPresence)
-    await i18next.use(Backend).init({
-      backend: {
-        addPath: path.join(publicDir, 'locales', '{{lng}}', '{{ns}}'),
-        allowMultiLoading: false,
-        loadPath: path.join(publicDir, 'locales', '{{lng}}', '{{ns}}.json')
-      },
-      debug: false,
-      returnEmptyString: false,
-      returnNull: false,
-      fallbackLng: 'en',
-      lng: settings.language,
-      supportedLngs: supportedLanguages
-    })
-    await LibraryManager.get().init()
 
     const mainWindow = await initializeWindow()
 

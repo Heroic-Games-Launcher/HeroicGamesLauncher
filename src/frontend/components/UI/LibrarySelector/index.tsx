@@ -37,7 +37,9 @@ export default React.memo(function LibrarySelector({
         value={Object.entries(libraries).length}
         onClick={createNewLibrary}
       >
-        <Box display="flex" flexDirection="row" alignItems="center">
+        <Box
+          sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center' }}
+        >
           <AddIcon />
           <Box sx={{ ml: 1 }}>
             {t('settings.libraries.createNew', 'New library...')}

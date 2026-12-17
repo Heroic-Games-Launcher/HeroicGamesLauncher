@@ -20,7 +20,7 @@ import {
 } from '../../shortcuts/shortcuts/shortcuts'
 import { notify } from '../../dialog/dialog'
 import { launchGame } from 'backend/storeManagers/storeManagerCommon/games'
-import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
+import { BaseGame, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { removePrefix } from 'backend/utils/uninstaller'
 import { removeRecentGame } from 'backend/recent_games/recent_games'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
@@ -29,7 +29,9 @@ import { getSteamScreenshotsByTitle } from 'backend/storeManagers/storeManagerCo
 
 import type LogWriter from 'backend/logger/log_writer'
 
-export default class SideloadGame implements Game {
+export default class SideloadGame implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   private readonly id: string
 
   constructor(id: string) {
