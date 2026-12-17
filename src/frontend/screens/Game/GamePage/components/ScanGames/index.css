@@ -1,5 +1,5 @@
 .scanGamesDialog .Modal__content {
-  min-height: 240px;
+  min-height: min(240px, 35vh);
 }
 
 .scanGamesDialog__subtitle {
