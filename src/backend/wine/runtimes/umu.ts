@@ -9,7 +9,7 @@ import { download } from './runtimes'
 /**
  * Returns whether running this game depends on the UMU runtime.
  */
-export async function gameUsesUmu(
+async function gameUsesUmu(
   gameSettings: GameSettings,
   isNative: boolean
 ): Promise<boolean> {
