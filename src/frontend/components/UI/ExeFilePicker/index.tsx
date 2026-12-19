@@ -15,7 +15,7 @@ import './index.css'
 
 export default function ExeFilePicker() {
   const [search, setSearch] = useState('')
-  const { epic, gog, amazon, zoom, sideloadedLibrary } =
+  const { epic, gog, amazon, zoom, sideloadedLibrary, itchio, humbleBundle } =
     useContext(ContextProvider)
   const { t } = useTranslation()
   const {
@@ -28,9 +28,19 @@ export default function ExeFilePicker() {
       ...epic.library,
       ...gog.library,
       ...amazon.library,
-      ...zoom.library
+      ...zoom.library,
+      ...itchio.library,
+      ...humbleBundle.library
     ],
-    [sideloadedLibrary, epic.library, gog.library, amazon.library, zoom.library]
+    [
+      sideloadedLibrary,
+      epic.library,
+      gog.library,
+      amazon.library,
+      zoom.library,
+      itchio.library,
+      humbleBundle.library
+    ]
   )
 
   const [nonNativeGames, setNonNativeGames] = useState<GameInfo[] | null>(null)
