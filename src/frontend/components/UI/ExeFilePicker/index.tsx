@@ -52,6 +52,7 @@ export default function ExeFilePicker() {
       }
 
       await Promise.all(allGames.map(addIfNonNative))
+      newNonNativeGames.sort((a, b) => a.title.localeCompare(b.title))
       setNonNativeGames(newNonNativeGames)
     }
     void filterAll()
