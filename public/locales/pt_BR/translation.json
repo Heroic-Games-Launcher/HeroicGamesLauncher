@@ -317,7 +317,9 @@
             "queue-time": "Adicionado às",
             "start-time": "Iniciou às",
             "type": "Tipo",
-            "status": "Status"
+            "status": "Status",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Downloads",
         "ETA": "Tempo estimado",
@@ -466,7 +468,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "O FSR da AMD ajuda a aumentar a taxa de quadros aumentando as resoluções mais baixas no modo de tela cheia. A qualidade da imagem aumenta de 5 para 1 ao custo de um pequeno impacto no desempenho. A ativação pode melhorar o desempenho.",
@@ -677,7 +680,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Sincronização completa",
@@ -951,7 +956,8 @@
                 "game-log": "Registro do jogo {{gameTitle}}",
                 "zoom": "Registro do Zoom",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Exibir arquivos de registro enviados",
             "error": "",
@@ -1008,7 +1014,8 @@
             "enableHelp": "Componente de ajuda",
             "umuSupport": "Usar umu como Proton runtime",
             "cometSupport": "Suporte ao Comet",
-            "zoomPlatform": "Suporte para a Plataforma Zoom (Apenas no Linux)"
+            "zoomPlatform": "Suporte para a Plataforma Zoom (Apenas no Linux)",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Desativar a sincronização do tempo de jogo",
         "frameless-window": {
@@ -1116,7 +1123,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1271,7 +1279,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1289,7 +1307,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Nunca"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1978,6 +2004,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "Contas",
@@ -2289,6 +2320,13 @@
         "position": "",
         "play": "",
         "next": "Próxima página",
-        "previous": "Página anterior"
+        "previous": "Página anterior",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }
