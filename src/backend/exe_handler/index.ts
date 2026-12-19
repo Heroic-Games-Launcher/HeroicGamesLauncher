@@ -1,5 +1,6 @@
 import { existsSync } from 'fs'
 import path from 'path'
+import { fileURLToPath } from 'url'
 
 import { logError, logInfo, LogPrefix, createGameLogWriter } from '../logger'
 import { sendFrontendMessage } from '../ipc'
@@ -83,9 +84,7 @@ function findExeInArgs(args: string[], workingDirectory?: string): Path | null {
     let exePath: string | null = null
 
     try {
-      // Try resolving file: URI first
-      const url = new URL(decodeURIComponent(arg))
-      if (url.protocol === 'file:') exePath = url.pathname
+      exePath = fileURLToPath(arg)
     } catch {
       exePath = arg
     }
