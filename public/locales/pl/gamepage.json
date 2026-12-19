@@ -266,7 +266,30 @@
         "components": {
             "required": "Wymagane"
         },
-        "steam-single-library": "Ta gra zostanie zainstalowana w Twojej bibliotece Steam"
+        "steam-single-library": "Ta gra zostanie zainstalowana w Twojej bibliotece Steam",
+        "steam": {
+            "install-windows-steam": "Zainstaluj Steam z Windowsa",
+            "windows-not-installed": "Steam z Windowsa nie jest zainstalowany. Zainstaluj go, aby zagrać w gry z Windowsa chronione DRM od Steama na macOS.",
+            "install-steam": "Zainstaluj Steam",
+            "windows-steam-open": "Steam z Windowsa jest włączony. Zaloguj się w jego oknie.",
+            "open-windows-steam": "Otwieranie Steam z Windowsa…",
+            "sign-in-windows-steam": "Zaloguj się do Steam z Windowsa",
+            "checking-windows-steam": "Otwieranie Steam z Windowsa…",
+            "windows-installed": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": ""
+        },
+        "steam-windows-library": "Steam z Windowsa",
+        "humble-windows-warning": {
+            "continue": "Kontynuuj",
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": ""
+        }
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Zaloguj się",
         "title": "NIE jesteś zalogowany",
         "amazon": "Nie jesteś zalogowany za pomocą konta Amazon w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
-        "zoom": "Nie jesteś zalogowany za pomocą konta Zoom w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
+        "zoom": "Nie jesteś zalogowany za pomocą konta Zoom w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:",
+        "humble-bundle": "Nie jesteś zalogowany za pomocą konta Amazon w Heroic. Nie używaj strony sklepu do zalogowania się, zamiast tego użyj przycisku poniżej:"
     },
     "report_problem": "Zgłoś problem z uruchamianiem tej gry",
     "sdl": {
