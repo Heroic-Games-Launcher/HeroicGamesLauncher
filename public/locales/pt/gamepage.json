@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -325,7 +348,8 @@
         "login": "Iniciar sessão",
         "title": "NÃO tem a sessão iniciada",
         "amazon": "Não tem a sessão iniciada com uma conta da Amazon no Heroic. Não use a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:",
-        "zoom": "Não tem a sessão iniciada numa conta Zoom no Heroic. Não utilize a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:"
+        "zoom": "Não tem a sessão iniciada numa conta Zoom no Heroic. Não utilize a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:",
+        "humble-bundle": ""
     },
     "report_problem": "Reportar algum problema que ocorra ao executar este jogo",
     "sdl": {
@@ -536,7 +560,8 @@
         "moving-preparing": "",
         "delisted": "",
         "removed": "",
-        "moving-short": "A mover"
+        "moving-short": "A mover",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Adicionar atalho",
