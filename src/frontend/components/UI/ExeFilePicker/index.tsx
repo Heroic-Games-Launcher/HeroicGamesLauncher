@@ -158,7 +158,7 @@ export default function ExeFilePicker() {
                   variant={'body2'}
                   sx={{ color: 'var(--text-secondary)', mt: 0.5 }}
                 >
-                  {t('exeFilePicker.file', 'File: {file}', {
+                  {t('exeFilePicker.file', 'File: {{file}}', {
                     file: basename
                   })}
                 </Typography>
