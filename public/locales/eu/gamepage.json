@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Jarraitu"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -302,7 +325,8 @@
         "login": "Log in",
         "title": "You are NOT logged in",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+        "humble-bundle": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Joko hau gauzatzean arazo baten berri ematea",
     "sdl": {
@@ -513,7 +537,8 @@
         "moving-preparing": "",
         "delisted": "",
         "unavailable": "",
-        "removed": ""
+        "removed": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Sarbide zuzena gehitu",

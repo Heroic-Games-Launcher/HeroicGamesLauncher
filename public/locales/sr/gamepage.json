@@ -282,7 +282,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -315,7 +338,8 @@
         "login": "Пријавите се",
         "title": "Нисте пријављени",
         "amazon": "Нисте пријављени са Epic налогом у Heroic-у. Немојте користити страницу продавнице за пријављивање, уместо тога кликните на следеће дугме:",
-        "zoom": "Нисте пријављени са GOG налогом у Heroic-у. Немојте користити страницу продавнице за пријављивање, уместо тога кликните на следеће дугме:"
+        "zoom": "Нисте пријављени са GOG налогом у Heroic-у. Немојте користити страницу продавнице за пријављивање, уместо тога кликните на следеће дугме:",
+        "humble-bundle": ""
     },
     "report_problem": "Пријавите проблем при покретању ове игре",
     "sdl": {
@@ -526,7 +550,8 @@
         "moving-short": "",
         "delisted": "",
         "unavailable": "",
-        "removed": ""
+        "removed": "",
+        "paused": ""
     },
     "help": {
         "cloud_save_unsupported": "Ова игра не подржава чување у облаку. Ове информације пружају програмери игре. Неке игре имплементирају сопствени систем чувања у облаку",

@@ -265,7 +265,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -304,7 +327,8 @@
         "login": "ログイン",
         "title": "ログインしていません",
         "amazon": "HeroicのAmazonアカウントでログインしていません。 ストアページを使用してログインしないでください。代わりに次のボタンをクリックしてください:",
-        "zoom": "Heroicでは、Zoomアカウントでログインしていません。ストアページからログインせず、代わりに以下のボタンをクリックしてください："
+        "zoom": "Heroicでは、Zoomアカウントでログインしていません。ストアページからログインせず、代わりに以下のボタンをクリックしてください：",
+        "humble-bundle": ""
     },
     "report_problem": "このゲームの実行に関する問題を報告",
     "sdl": {
@@ -516,7 +540,8 @@
         "unavailable": "DLCはありません",
         "moving-preparing": "",
         "delisted": "",
-        "moving-short": "移動中"
+        "moving-short": "移動中",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "ショートカットを追加",

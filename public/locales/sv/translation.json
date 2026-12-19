@@ -311,7 +311,9 @@
             "queue-time": "Lades till",
             "start-time": "Startades",
             "type": "Typ",
-            "status": "Status"
+            "status": "Status",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Hämtningar",
         "ETA": "Beräknad tid",
@@ -460,7 +462,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": "Gratis"
+        "show_free_only": "Gratis",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD:s FSR kan höja bildfrekvensen genom att skala upp en bild med lägre upplösning i helskärmsläge. När du går från nivå 5 till 1 ökar bildkvaliteten på bekostnad av lite prestanda.",
@@ -671,7 +674,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synkronisering slutförd",
@@ -945,7 +950,8 @@
                 "nile": "Amazon-/Nile-logg",
                 "zoom": "Zoom-logg",
                 "itchio": "itch.io-logg",
-                "steam": "Steam-/Aurelia-logg"
+                "steam": "Steam-/Aurelia-logg",
+                "humble": ""
             },
             "show-uploads": "Visa uppladdade loggfiler",
             "error": "Internt fel vid läsning av loggfil",
@@ -1002,7 +1008,8 @@
             "automaticWinetricksFixes": "Tillämpa kända fixar automatiskt",
             "umuSupport": "Använd umu som Proton körtid",
             "cometSupport": "Stöd för Comet",
-            "zoomPlatform": "Stöd för Zoom Platform (endast Linux)"
+            "zoomPlatform": "Stöd för Zoom Platform (endast Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1096,7 +1103,8 @@
         "experimental_features_description": {
             "enableHelp": "Visa en hjälppanel i appen som förklarar inställningen du håller pekaren över",
             "cometSupport": "Aktivera GOG Galaxy-funktioner som prestationer och flerspelarläge",
-            "zoomPlatform": "Lägg till spelbutiken Zoom Platform i biblioteket"
+            "zoomPlatform": "Lägg till spelbutiken Zoom Platform i biblioteket",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "Hämta speluppdateringar så snart de släpps",
         "analytics": {
@@ -1257,7 +1265,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1275,7 +1293,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Aldrig spelat"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1957,6 +1983,11 @@
             "title": "Stöd Heroic med dina GOG-köp",
             "toggle": "Använd GOG:s partnerlänkar",
             "description": "Heroic kan använda partnerlänkar när du besöker GOG-butiken. Om du klickar dig dit från Heroic och köper något får vi en liten provision från GOG utan att det kostar dig extra. Vi kan varken se eller spåra vilka spel du köper eller några andra uppgifter om dina köp. GOG får bara veta att någon kom från Heroic. Funktionen är avstängd som standard. Du kan ändra det när som helst i Heroics avancerade inställningar."
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2267,6 +2298,13 @@
         "position": "",
         "play": "",
         "next": "Nästa sida",
-        "previous": "Föregående sida"
+        "previous": "Föregående sida",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

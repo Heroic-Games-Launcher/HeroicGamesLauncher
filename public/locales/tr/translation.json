@@ -314,7 +314,9 @@
             "queue-time": "Eklenme zamanı",
             "start-time": "Başlangıç zamanı",
             "type": "Tür",
-            "status": "Durum"
+            "status": "Durum",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "İndirilenler",
         "ETA": "Tahmini süre",
@@ -463,7 +465,8 @@
         "categories_selected_one": "{{count}} kategori seçildi",
         "filters_applied_one": "{{count}} filtre uygulandı",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD'nin FSR 1.0 tam ekran düzeltmesi yalnızca X11 altında GE-Proton/TKG ile çalışır. Bu özellik, Valve Proton veya ana Wine sürümünde mevcut değildir ve Wine-Wayland ile uyumsuzdur.",
@@ -674,7 +677,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Eşitleme Tamamlandı",
@@ -948,7 +953,8 @@
                 "nile": "Amazon / Nile kaydı",
                 "zoom": "Zoom kaydı",
                 "itchio": "itch.io günlüğü",
-                "steam": "Steam / Aurelia günlüğü"
+                "steam": "Steam / Aurelia günlüğü",
+                "humble": ""
             },
             "show-uploads": "Yüklenmiş günlük dosyalarını göster",
             "error": "Log dosyasını okurken dahili bir hata oluştu",
@@ -1005,7 +1011,8 @@
             "automaticWinetricksFixes": "Bilinen düzeltmeleri kendiliğinden uygula",
             "cometSupport": "Comet desteği",
             "umuSupport": "Proton çalışma zamanı olarak umu kullan",
-            "zoomPlatform": "Zoom Platform desteği (yalnızca Linux)"
+            "zoomPlatform": "Zoom Platform desteği (yalnızca Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1111,7 +1118,8 @@
         "experimental_features_description": {
             "enableHelp": "Üzerine geldiğiniz ayarı açıklayan uygulama içi bir yardım paneli göster",
             "cometSupport": "Başarımlar ve çok oyunculu mod gibi GOG Galaxy özelliklerini etkinleştir",
-            "zoomPlatform": "Zoom Platform mağazasını kütüphanenize ekleyin"
+            "zoomPlatform": "Zoom Platform mağazasını kütüphanenize ekleyin",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "Oyun güncellemelerini yayınlanır yayınlanmaz indir",
         "analytics": {
@@ -1266,7 +1274,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1284,7 +1302,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "GOG oyunlarını Heroic üzerinden satın almak projeye destek olur.",
+        "aurelia-idle-timeout-never": "Hiç"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1973,6 +1999,11 @@
             "title": "GOG satın alımlarınızla Heroic'i destekleyin",
             "toggle": "GOG ortaklık bağlantılarını kullan",
             "description": "Heroic, GOG mağazasını ziyaret ettiğinizde GOG ortaklık bağlantılarını kullanabilir. Heroic üzerinden yönlendirildikten sonra bir şey satın alırsanız GOG bizimle küçük bir komisyon paylaşır; bu size ek bir maliyet getirmez. Hangi oyunları satın aldığınızı veya satın alımlarınızla ilgili başka herhangi bir bilgiyi görmeyiz ve takip etmeyiz: GOG yalnızca birinin Heroic'ten geldiğini bilir. Bu özellik varsayılan olarak kapalıdır ve istediğiniz zaman Heroic'in gelişmiş ayarlarından değiştirebilirsiniz."
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "Heroic, GOG mağazasını ziyaret ettiğinizde GOG ortaklık bağlantılarını kullanabilir. Heroic üzerinden yönlendirildikten sonra bir şey satın alırsanız GOG bizimle küçük bir komisyon paylaşır; bu size ek bir maliyet getirmez. Hangi oyunları satın aldığınızı veya satın alımlarınızla ilgili başka herhangi bir bilgiyi görmeyiz ve takip etmeyiz: GOG yalnızca birinin Heroic'ten geldiğini bilir. Bu özellik varsayılan olarak kapalıdır ve istediğiniz zaman Heroic'in gelişmiş ayarlarından değiştirebilirsiniz.",
+            "title": "GOG satın alımlarınızla Heroic'i destekleyin"
         }
     },
     "Accounts": "",
@@ -2284,6 +2315,13 @@
         "position": "",
         "play": "",
         "next": "Sonraki sayfa",
-        "previous": "Önceki sayfa"
+        "previous": "Önceki sayfa",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

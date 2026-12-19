@@ -311,7 +311,9 @@
             "queue-time": "أُضيف في",
             "start-time": "بُدئت في",
             "type": "النوع",
-            "status": "الحالة"
+            "status": "الحالة",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "التنزيلات",
         "ETA": "الوقت المقدَّر",
@@ -460,7 +462,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "تساعد تقنية إف.إس.آر من أي.إم.دي على رفع معدل الإطارات من خلال رفع جودة الدقة المنخفضة في وضع ملء الشاشة. تزداد جودة الصورة من 5 إلى 1 على حساب انخفاض طفيف في الأداء. قد يؤدي التمكين إلى تحسين الأداء.",
@@ -671,7 +674,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "اكتملت عملية المزامنة",
@@ -945,7 +950,8 @@
                 "game-log": "سجل التغيير لـ {{gameTitle}}",
                 "heroic": "",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "",
             "error": "",
@@ -1002,7 +1008,8 @@
             "enableHelp": "مكون المساعدة",
             "cometSupport": "دعم كوميت",
             "umuSupport": "استخدم يو.إم.يو. كمشغّل بروتون",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "يعطِّل مزامنة وقت اللعب",
         "gamescope": {
@@ -1097,7 +1104,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1258,7 +1266,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1276,7 +1294,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "لم تُلعب مطلقًا"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1958,6 +1984,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2268,6 +2299,13 @@
         "position": "",
         "play": "",
         "next": "الصفحة التالية",
-        "previous": "الصفحة السابقة"
+        "previous": "الصفحة السابقة",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

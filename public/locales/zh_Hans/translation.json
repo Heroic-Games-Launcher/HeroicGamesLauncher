@@ -468,7 +468,8 @@
         "categories_selected_one": "{{count}} 个分类已选中",
         "filters_applied_one": "{{count}} 条过滤规则已应用",
         "show_bundles_only": "",
-        "show_free_only": "免费"
+        "show_free_only": "免费",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
@@ -679,7 +680,9 @@
             "connected": "已关联",
             "connected_as": "账户 {{user}} 已关联",
             "not_connected": "未关联"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "同步成功",
@@ -953,7 +956,8 @@
                 "nile": "Amazon / Nile 日志",
                 "zoom": "Zoom 日志",
                 "itchio": "itch.io 日志",
-                "steam": "Steam / Aurelia 日志"
+                "steam": "Steam / Aurelia 日志",
+                "humble": ""
             },
             "show-uploads": "显示已上传的日志文件",
             "error": "读取日志文件时发生内部错误",
@@ -1010,7 +1014,8 @@
             "automaticWinetricksFixes": "自动应用已知的修复",
             "umuSupport": "将 umu 用作 Proton 运行时",
             "cometSupport": "Comet 支持",
-            "zoomPlatform": "Zoom 平台支持（仅 Linux）"
+            "zoomPlatform": "Zoom 平台支持（仅 Linux）",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "停用游戏时长同步",
         "gamescope": {
@@ -1116,7 +1121,8 @@
         "experimental_features_description": {
             "enableHelp": "显示应用内帮助面板，实时说明鼠标悬停处的设置",
             "cometSupport": "启用 GOG Galaxy 功能，例如成就、多人游戏等",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "及时下载游戏更新",
         "analytics": {
@@ -1273,7 +1279,17 @@
             "ready": "Windows Steam 已准备就绪。",
             "unsupported": "当前版本的 Aurelia 不支持 Windows Steam。",
             "openingFailed": "Windows Steam 启动失败。请查看日志并重试。",
-            "installDone": "Windows Steam 已安装。启动前请先登录。"
+            "installDone": "Windows Steam 已安装。启动前请先登录。",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "单位",
         "steamPlatformSwitchInstall-description": "若您已指定 Steam 游戏的 Linux 或 Windows 版本，游戏将在您关闭游戏设置时自动开始下载，而不用推迟到下次启动时进行",
@@ -1291,7 +1307,15 @@
         "legendary-api-timeout-description": "Legendary 等待 Epic 服务器响应的最长时间。如果加载 Epic 游戏库时出现超时错误（游戏库很大时可能会出现这种情况），请增加此值。",
         "units-option-mib": "{{unit}}（二进制）",
         "units-info": "1 {{mib}} = 1,048,576 字节，而 1 {{mb}} = 1,000,000 字节。因此在相同大小或速度下，以 {{mb}} 显示的数值会高出约 5%。",
-        "steamPlatformSwitchInstall": "平台切换时，立即下载 Steam 游戏版本"
+        "steamPlatformSwitchInstall": "平台切换时，立即下载 Steam 游戏版本",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "从未同步过"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1980,6 +2004,11 @@
             "title": "通过 GOG 交易来支持 Heroic",
             "toggle": "使用 GOG 返利链接",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2294,5 +2323,9 @@
         "loading": "正在加载图片",
         "expand": "全屏",
         "close": "退出全屏"
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }
