@@ -266,7 +266,30 @@
         "components": {
             "required": "Erforderlich"
         },
-        "steam-single-library": "Dieses Spiel wird in deiner Steam-Bibliothek installiert"
+        "steam-single-library": "Dieses Spiel wird in deiner Steam-Bibliothek installiert",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "Steam installieren"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Weiter"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Anmelden",
         "title": "Du bist NICHT angemeldet",
         "amazon": "Du bist nicht mit einem Amazon-Konto in Heroic angemeldet. Verwende zum Anmelden nicht die Store-Seite, sondern klicke stattdessen auf die folgende Schaltfläche:",
-        "zoom": "Du bist nicht mit einem Zoom Konto in Heroic angemeldet. Benutze nicht die Store Seite, benutze stattessen den folgenden Knopf:"
+        "zoom": "Du bist nicht mit einem Zoom Konto in Heroic angemeldet. Benutze nicht die Store Seite, benutze stattessen den folgenden Knopf:",
+        "humble-bundle": "Du bist mit keinem Epic-Account in Heroic angemeldet. Verwende nicht die Store-Seite, um dich anzumelden, sondern klicke stattdessen auf die folgende Schaltfläche:"
     },
     "report_problem": "Ein Problem bei der Ausführung dieses Spiels melden",
     "sdl": {
@@ -538,7 +562,8 @@
         "unavailable": "Keine Spieleerweiterungen verfügbar",
         "moving-short": "Wird verschoben",
         "moving-preparing": "",
-        "delisted": ""
+        "delisted": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Verknüpfung hinzufügen",
