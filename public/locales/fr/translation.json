@@ -317,7 +317,9 @@
             "queue-time": "Ajouté le",
             "start-time": "Commencé le",
             "type": "Type",
-            "status": "État"
+            "status": "État",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Téléchargements",
         "ETA": "Temps estimé",
@@ -384,7 +386,7 @@
         "unknown-game": "",
         "boundary": {
             "subtitle": "",
-            "title": ""
+            "title": "Quelque chose s'est mal passé"
         },
         "page": {
             "subtitle": "",
@@ -466,7 +468,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "Gratuit",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "L'astuce plein écran du FSR d'AMD ne fonctionne qu'avec GE-Proton/TKG sous X11. Cela n'est pas possible avec Proton de Valve ou la version principale de Wine, et est incompatible avec Wine-Wayland.",
@@ -677,7 +680,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronisation effectuée",
@@ -951,7 +956,8 @@
                 "nile": "Rapport sur Amazon / Nile",
                 "zoom": "Rapport d'événements de Zoom",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Afficher les rapports envoyés",
             "error": "Erreur interne lors de la lecture du fichier journal",
@@ -1015,7 +1021,8 @@
             "automaticWinetricksFixes": "Appliquer les corrections connues automatiquement",
             "cometSupport": "Intégration de Comet",
             "umuSupport": "Utiliser umu comme moteur de Proton",
-            "zoomPlatform": "Prise en charge de la plateforme Zoom (disponible seulement sur Linux)"
+            "zoomPlatform": "Prise en charge de la plateforme Zoom (disponible seulement sur Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1120,7 +1127,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1277,7 +1285,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1295,7 +1313,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Jamais"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1984,6 +2010,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2294,6 +2325,13 @@
         "position": "",
         "play": "",
         "next": "Page suivante",
-        "previous": "Page précédente"
+        "previous": "Page précédente",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }
