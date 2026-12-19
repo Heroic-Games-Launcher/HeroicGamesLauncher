@@ -264,7 +264,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "Instalar Steam"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Continuar"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -323,7 +346,8 @@
         "login": "Log in",
         "title": "NON se iniciou sesión",
         "amazon": "Non se iniciou sesión cunha conta de Amazon en Heroic. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
-        "zoom": "Non se iniciou sesión cunha conta de GOG en Heroic. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:"
+        "zoom": "Non se iniciou sesión cunha conta de GOG en Heroic. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:",
+        "humble-bundle": "Non se iniciou sesión cunha conta de Amazon en Heroic. Non uses a páxina da tenda para iniciar sesión, mellor fai clic no seguinte botón:"
     },
     "report_problem": "Avisar dun problema executando este xogo",
     "sdl": {
@@ -534,7 +558,8 @@
         "unavailable": "Ningún DLC dispoñible",
         "moving-short": "Movendo",
         "moving-preparing": "",
-        "delisted": ""
+        "delisted": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Engadir acceso directo",

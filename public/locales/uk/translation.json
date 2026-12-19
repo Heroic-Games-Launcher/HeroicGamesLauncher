@@ -317,7 +317,9 @@
             "queue-time": "Додано о",
             "start-time": "Почато о",
             "type": "Тип",
-            "status": "Стан"
+            "status": "Стан",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Завантаження",
         "ETA": "Розрахунковий час",
@@ -466,7 +468,8 @@
         "categories_selected_one": "Вибрано {{count}} категорію",
         "filters_applied_one": "Застосовано {{count}} фільтр",
         "show_bundles_only": "З наборів",
-        "show_free_only": "Безплатно"
+        "show_free_only": "Безплатно",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "Повноекранна оптимізація FSR 1.0 від AMD працює лише з GE-Proton/TKG у X11. Він недоступний у Valve Proton або основній гілці Wine і несумісний із Wine-Wayland.",
@@ -678,7 +681,9 @@
             "connected": "Під’єднано",
             "connected_as": "Під’єднано як {{user}}",
             "not_connected": "Не під’єднано"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Синхронізація завершена",
@@ -952,7 +957,8 @@
                 "legendary": "Журнал Epic Games / Legendary",
                 "zoom": "Журнал Zoom",
                 "itchio": "Журнал itch.io",
-                "steam": "Журнал Steam / Aurelia"
+                "steam": "Журнал Steam / Aurelia",
+                "humble": ""
             },
             "show-uploads": "Показати завантажені файли журналів",
             "error": "Внутрішня помилка читання файлу журналу",
@@ -1009,7 +1015,8 @@
             "automaticWinetricksFixes": "Автоматично застосовувати відомі виправлення",
             "cometSupport": "Підтримка Comet",
             "umuSupport": "Використовувати umu як середовище виконання Proton",
-            "zoomPlatform": "Підтримка платформи Zoom (лише Linux)"
+            "zoomPlatform": "Підтримка платформи Zoom (лише Linux)",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Вимкнути синхронізацію часу відтворення",
         "frameless-window": {
@@ -1122,7 +1129,8 @@
         "experimental_features_description": {
             "cometSupport": "Увімкнути такі функції GOG Galaxy, як досягнення та багатоосібна гра",
             "enableHelp": "Показати панель довідки в застосунку, що пояснює налаштування, на які ви наводите вказівник миші",
-            "zoomPlatform": "Додати платформу Zoom до своєї бібліотеки"
+            "zoomPlatform": "Додати платформу Zoom до своєї бібліотеки",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "Приховати нативну панель гри та використовувати власні елементи керування вікном Heroic"
@@ -1286,11 +1294,29 @@
             "ready": "Steam для Windows готовий.",
             "unsupported": "Ця версія Aurelia не підтримує Steam для Windows.",
             "openingFailed": "Windows Steam не відкрився. Перевірте журнал і спробуйте ще раз.",
-            "installDone": "Steam для Windows встановлено. Увійдіть у нього перед запуском."
+            "installDone": "Steam для Windows встановлено. Увійдіть у нього перед запуском.",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "steamPlatformSwitchInstall-description": "Починати завантаження після закриття налаштувань гри та вибору версії гри в Steam для Linux або Windows, а не під час її наступного запуску",
         "windowsSteamPrefix": "Префікс Steam для Windows",
-        "steamPlatformSwitchInstall": "Завантажувати версії ігор Steam під час перемикання"
+        "steamPlatformSwitchInstall": "Завантажувати версії ігор Steam під час перемикання",
+        "aurelia-idle-timeout-never": "Ніколи",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1979,6 +2005,11 @@
             "description": "Heroic може використовувати партнерські посилання GOG, коли ви відвідуєте крамницю GOG. Якщо ви купуєте щось після переходу від Heroic, GOG ділиться з нами невеликою комісією — без додаткових витрат для вас. Ми не бачимо і не відстежуємо, які ігри ви купуєте, або що-небудь ще про ваші покупки: тільки GOG знає, що хтось прийшов з Heroic. Типово це вимкнено, і ви можете змінити це, коли забажаєте, у розширених налаштуваннях Heroic.",
             "title": "Підтримуйте Heroic своїми покупками в GOG",
             "toggle": "Використовувати партнерські посилання GOG"
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Community": "Спільнота",
@@ -2290,6 +2321,13 @@
         "position": "{{index}} з {{total}}",
         "play": "Відтворити показ слайдів",
         "next": "Наступна сторінка",
-        "previous": "Попередня сторінка"
+        "previous": "Попередня сторінка",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "Установить Steam"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Продолжить"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Войти",
         "title": "Вы НЕ авторизованы",
         "amazon": "Вы не вошли в Heroic с учетной записью Amazon. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:",
-        "zoom": "Вы не вошли в Heroic под учетной записью Zoom. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:"
+        "zoom": "Вы не вошли в Heroic под учетной записью Zoom. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:",
+        "humble-bundle": "Вы не вошли в Heroic с учетной записью Amazon. Не используйте страницу магазина для входа, вместо этого нажмите следующую кнопку:"
     },
     "report_problem": "Сообщить о проблеме с запуском этой игры",
     "sdl": {
@@ -538,7 +562,8 @@
         "unavailable": "Нет доступных DLC",
         "moving-short": "Перемещение",
         "moving-preparing": "",
-        "delisted": ""
+        "delisted": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Создать ярлык",
