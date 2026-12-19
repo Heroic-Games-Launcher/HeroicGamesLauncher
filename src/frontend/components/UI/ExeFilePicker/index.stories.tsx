@@ -110,7 +110,10 @@ export const Empty: Story = {
 }
 
 export const Closed: Story = {
-  render: () => <ExeFilePicker />,
+  render: () => {
+    useGlobalState.setState({ exeRunDialog: { open: false } })
+    return <ExeFilePicker />
+  },
   play: async () => {
     await expect(screen.queryByRole('dialog')).toBeNull()
   }
