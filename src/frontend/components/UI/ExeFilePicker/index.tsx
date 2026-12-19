@@ -96,134 +96,130 @@ export default function ExeFilePicker() {
 
   const basename = exePath ? (exePath.split(/[/\\]/).pop() ?? exePath) : ''
 
+  if (!open) return <></>
+
   return (
-    <>
-      {open && (
-        <Modal onClose={handleClose} showCloseButton>
-          <ModalHeader>{t('exeFilePicker.title', 'Open EXE')}</ModalHeader>
-          <ModalContent>
+    <Modal onClose={handleClose} showCloseButton>
+      <ModalHeader>{t('exeFilePicker.title', 'Open EXE')}</ModalHeader>
+      <ModalContent>
+        <Box
+          width={'50vw'}
+          minHeight={'50vh'}
+          display={'flex'}
+          justifyContent={'center'}
+          flexDirection={'column'}
+          gap={1}
+        >
+          {filtered === null ? (
             <Box
-              width={'50vw'}
-              minHeight={'50vh'}
+              flexGrow={1}
               display={'flex'}
+              alignItems={'center'}
               justifyContent={'center'}
-              flexDirection={'column'}
-              gap={1}
             >
-              {filtered === null ? (
+              <Box
+                display={'flex'}
+                flexDirection={'column'}
+                alignItems={'center'}
+                gap={1}
+              >
+                <CircularProgress
+                  sx={{
+                    color: 'var(--text-default)'
+                  }}
+                />
+                <Typography>
+                  {t('exeFilePicker.loading', 'Loading game list...')}
+                </Typography>
+              </Box>
+            </Box>
+          ) : filtered.length === 0 ? (
+            <EmptyState
+              title={t('exeFilePicker.noGames', 'No games found')}
+              description={t(
+                'exeFilePicker.noGamesDescription',
+                'No non-native installed games match your search.'
+              )}
+            />
+          ) : (
+            <>
+              <Typography
+                variant={'subtitle2'}
+                sx={{ color: 'var(--text-secondary)' }}
+              >
+                {t(
+                  'exeFilePicker.description',
+                  'You have opened an executable file with ' +
+                    'Heroic. Please select the game you wish to run this ' +
+                    'EXE file on.'
+                )}
+              </Typography>
+              {basename && (
+                <Typography
+                  variant={'body2'}
+                  sx={{ color: 'var(--text-secondary)', mt: 0.5 }}
+                >
+                  {t('exeFilePicker.file', 'File: {file}', {
+                    file: basename
+                  })}
+                </Typography>
+              )}
+              {warning && (
                 <Box
-                  flexGrow={1}
                   display={'flex'}
                   alignItems={'center'}
                   justifyContent={'center'}
+                  gap={1}
                 >
-                  <Box
-                    display={'flex'}
-                    flexDirection={'column'}
-                    alignItems={'center'}
-                    gap={1}
-                  >
-                    <CircularProgress
-                      sx={{
-                        color: 'var(--text-default)'
-                      }}
-                    />
-                    <Typography>
-                      {t('exeFilePicker.loading', 'Loading game list...')}
-                    </Typography>
-                  </Box>
-                </Box>
-              ) : filtered.length === 0 ? (
-                <EmptyState
-                  title={t('exeFilePicker.noGames', 'No games found')}
-                  description={t(
-                    'exeFilePicker.noGamesDescription',
-                    'No non-native installed games match your search.'
-                  )}
-                />
-              ) : (
-                <>
+                  <WarningIcon sx={{ fill: 'var(--status-warning-hover)' }} />
                   <Typography
                     variant={'subtitle2'}
-                    sx={{ color: 'var(--text-secondary)' }}
+                    sx={{ color: 'var(--status-warning-hover)' }}
                   >
-                    {t(
-                      'exeFilePicker.description',
-                      'You have opened an executable file with ' +
-                        'Heroic. Please select the game you wish to run this ' +
-                        'EXE file on.'
-                    )}
+                    {warning}
                   </Typography>
-                  {basename && (
-                    <Typography
-                      variant={'body2'}
-                      sx={{ color: 'var(--text-secondary)', mt: 0.5 }}
-                    >
-                      {t('exeFilePicker.file', 'File: {file}', {
-                        file: basename
-                      })}
-                    </Typography>
-                  )}
-                  {warning && (
-                    <Box
-                      display={'flex'}
-                      alignItems={'center'}
-                      justifyContent={'center'}
-                      gap={1}
-                    >
-                      <WarningIcon
-                        sx={{ fill: 'var(--status-warning-hover)' }}
-                      />
-                      <Typography
-                        variant={'subtitle2'}
-                        sx={{ color: 'var(--status-warning-hover)' }}
-                      >
-                        {warning}
-                      </Typography>
-                    </Box>
-                  )}
-
-                  <Box sx={{ width: '100%', mt: 1 }}>
-                    <TextInputField
-                      htmlId="exe-file-picker-search"
-                      placeholder={t('exeFilePicker.search', 'Search games...')}
-                      value={search}
-                      onChange={setSearch}
-                    />
-                  </Box>
-                  <Box
-                    flexGrow={1}
-                    overflow={'auto'}
-                    display={'flex'}
-                    flexDirection={'column'}
-                    alignItems={'start'}
-                  >
-                    {filtered.map((g) => (
-                      <Button
-                        key={`${g.runner}-${g.app_name}`}
-                        onClick={() => handlePick(g.app_name, g.runner)}
-                        sx={{
-                          display: 'flex',
-                          color: 'var(--text-default)',
-                          gap: 1,
-                          justifyContent: 'start',
-                          width: '100%'
-                        }}
-                      >
-                        <CachedImage
-                          src={g.art_square}
-                          className="exeFilePicker__gameIcon"
-                        />
-                        <Typography>{g.title}</Typography>
-                      </Button>
-                    ))}
-                  </Box>
-                </>
+                </Box>
               )}
-            </Box>
-          </ModalContent>
-        </Modal>
-      )}
-    </>
+
+              <Box sx={{ width: '100%', mt: 1 }}>
+                <TextInputField
+                  htmlId="exe-file-picker-search"
+                  placeholder={t('exeFilePicker.search', 'Search games...')}
+                  value={search}
+                  onChange={setSearch}
+                />
+              </Box>
+              <Box
+                flexGrow={1}
+                overflow={'auto'}
+                display={'flex'}
+                flexDirection={'column'}
+                alignItems={'start'}
+              >
+                {filtered.map((g) => (
+                  <Button
+                    key={`${g.runner}-${g.app_name}`}
+                    onClick={() => handlePick(g.app_name, g.runner)}
+                    sx={{
+                      display: 'flex',
+                      color: 'var(--text-default)',
+                      gap: 1,
+                      justifyContent: 'start',
+                      width: '100%'
+                    }}
+                  >
+                    <CachedImage
+                      src={g.art_square}
+                      className="exeFilePicker__gameIcon"
+                    />
+                    <Typography>{g.title}</Typography>
+                  </Button>
+                ))}
+              </Box>
+            </>
+          )}
+        </Box>
+      </ModalContent>
+    </Modal>
   )
 }
