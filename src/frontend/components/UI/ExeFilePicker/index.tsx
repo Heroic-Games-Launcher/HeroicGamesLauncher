@@ -104,8 +104,6 @@ export default function ExeFilePicker() {
       <ModalHeader>{t('exeFilePicker.title', 'Open EXE')}</ModalHeader>
       <ModalContent>
         <Box
-          width={'50vw'}
-          minHeight={'50vh'}
           display={'flex'}
           justifyContent={'center'}
           flexDirection={'column'}
