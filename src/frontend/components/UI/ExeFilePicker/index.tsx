@@ -65,8 +65,9 @@ export default function ExeFilePicker() {
       newNonNativeGames.sort((a, b) => a.title.localeCompare(b.title))
       setNonNativeGames(newNonNativeGames)
     }
+    if (!open) return
     void filterAll()
-  }, [allGames])
+  }, [allGames, open])
 
   const filtered =
     search && nonNativeGames
