@@ -198,7 +198,8 @@
         "moving-short": "",
         "delisted": "",
         "unavailable": "",
-        "removed": ""
+        "removed": "",
+        "paused": ""
     },
     "box": {
         "change": {
@@ -473,7 +474,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -506,7 +530,8 @@
         "login": "Tizimga kirish",
         "title": "Siz tizimga kirmadingiz",
         "amazon": "Siz Heroic-da Amazon hisob qaydnomasi bilan tizimga kirmagansiz. Kirish uchun doʻkon sahifasidan foydalanmang, uning oʻrniga quyidagi tugmani bosing:",
-        "zoom": ""
+        "zoom": "",
+        "humble-bundle": ""
     },
     "report_problem": "Ushbu o'yinni ishga tushirishda muammo haqida xabar bering",
     "sdl": {
