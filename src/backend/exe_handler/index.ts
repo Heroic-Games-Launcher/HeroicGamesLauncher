@@ -1,14 +1,12 @@
 import { existsSync } from 'fs'
 import path from 'path'
 
-import { logError, logInfo, LogPrefix } from '../logger'
+import { logError, logInfo, LogPrefix, createGameLogWriter } from '../logger'
 import { sendFrontendMessage } from '../ipc'
 import { runWineCommandOnGame } from '../tools'
-import { getGame } from '../utils'
+import { getGame, sendGameStatusUpdate } from '../utils'
 import { isAccessibleWithinFlatpakSandbox } from '../utils/filesystem'
 import { Path } from '../schemas'
-import { sendGameStatusUpdate } from '../utils'
-import { createGameLogWriter } from '../logger'
 import { addRecentGame } from '../recent_games/recent_games'
 import { tsStore } from '../constants/key_value_stores'
 import {
