@@ -71,7 +71,7 @@ export default function ExeFilePicker() {
   }, [])
 
   const handlePick = useCallback(
-    async (appName: string, runner: Runner) => {
+    (appName: string, runner: Runner) => {
       if (!exePath) return
       // Close the dialog immediately — the exe runs in the background
       handleClose()
