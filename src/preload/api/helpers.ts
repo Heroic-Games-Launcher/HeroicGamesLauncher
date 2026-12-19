@@ -63,3 +63,8 @@ export const getSideloadPresetStatuses = makeHandlerInvoker('getSideloadPresetSt
 export const scanSideloadPresetGames = makeHandlerInvoker('scanSideloadPresetGames')
 export const addScannedSideloadGames = makeHandlerInvoker('addScannedSideloadGames')
 export const onPresetDownloadProgress = frontendListenerSlot('presetDownloadProgress')
+
+export const exe_handler = {
+  launchWithExeFile: makeHandlerInvoker('exe_handler.launchWithExeFile'),
+  handleShowExeFilePicker: frontendListenerSlot('exe_handler.showExeFilePicker')
+}
