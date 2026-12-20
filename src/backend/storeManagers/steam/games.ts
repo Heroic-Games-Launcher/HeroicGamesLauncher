@@ -1877,16 +1877,26 @@ export default class SteamGame implements Game {
           return false
         }
       } else if (useAureliaworks) {
+        const playCommand = [
+          'play',
+          this.id,
+          '--platform',
+          'windows',
+          '--steam-mode',
+          'none'
+        ]
+        const wineVersion = gameSettings.wineVersion
+        if (
+          wineVersion?.bin &&
+          (wineVersion.type === 'toolkit' ||
+            wineVersion.type === 'wine' ||
+            wineVersion.type === 'proton')
+        ) {
+          playCommand.push('--proton', wineVersion.bin)
+        }
+        playCommand.push('--json')
         const res = await libraryManagerMap['steam'].runRunnerCommand(
-          [
-            'play',
-            this.id,
-            '--platform',
-            'windows',
-            '--steam-mode',
-            'none',
-            '--json'
-          ],
+          playCommand,
           {
             abortId: this.id,
             logWriters: [logWriter]
