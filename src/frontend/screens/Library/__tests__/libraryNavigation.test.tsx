@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import React, { useContext, useEffect } from 'react'
+import React, { useContext, useLayoutEffect } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import {
   Link,
@@ -105,9 +105,11 @@ function GamePageStub() {
   }
   const backNavigation = getGamePageBackNavigation(location.state)
 
-  useEffect(() => {
-    // The real game page fills the viewport, which scrolls body back to top.
+  useLayoutEffect(() => {
+    // The real game page fills the viewport: Chromium clamps body to the top
+    // and fires a scroll event during the route transition.
     document.body.scrollTop = 0
+    document.body.dispatchEvent(new Event('scroll'))
   }, [])
 
   return (
@@ -184,6 +186,7 @@ describe('Library navigation state', () => {
   beforeEach(() => {
     window.localStorage.clear()
     clearRememberedLibraryNavigationState()
+    window.history.replaceState({}, '', '/')
     document.body.scrollTop = 0
     scrollTo = jest.fn((_x: number, y: number) => {
       document.body.scrollTop = y
@@ -223,6 +226,37 @@ describe('Library navigation state', () => {
       expect(
         screen.getByRole('button', { name: 'C' }).getAttribute('aria-pressed')
       ).toBe('true')
+      expect(scrollTo).toHaveBeenCalledWith(0, 640)
+      expect(document.body.scrollTop).toBe(640)
+      expect(container.querySelector(layoutClass(layout))).not.toBeNull()
+    }
+  )
+
+  it.each(['grid', 'list'])(
+    'ignores scroll events fired while leaving the Library before it unmounts (%s)',
+    (layout) => {
+      window.localStorage.setItem('layout', layout)
+      const { container } = renderLibrary()
+
+      fireEvent.click(screen.getByRole('button', { name: 'C' }))
+      document.body.scrollTop = 640
+      fireEvent.scroll(document.body)
+      scrollTo.mockClear()
+
+      // The hash router updates the URL before React unmounts the Library, so
+      // the scroll clamp can fire while this screen is still mounted.
+      window.location.hash = '#/gamepage/sideload/celeste'
+      document.body.scrollTop = 0
+      fireEvent.scroll(document.body)
+
+      fireEvent.click(screen.getByRole('link', { name: 'Celeste' }))
+      expect(screen.getByRole('heading', { name: 'Game page' })).toBeTruthy()
+      window.history.replaceState({}, '', '/')
+
+      fireEvent.click(screen.getByRole('link', { name: 'Back to library' }))
+
+      expect(screen.getByText('Celeste')).toBeTruthy()
+      expect(screen.queryByText('Doom')).toBeNull()
       expect(scrollTo).toHaveBeenCalledWith(0, 640)
       expect(document.body.scrollTop).toBe(640)
       expect(container.querySelector(layoutClass(layout))).not.toBeNull()

@@ -305,6 +305,14 @@ export default React.memo(function Library(): JSX.Element {
       restoredLibraryState?.scrollPosition ?? storedScrollPosition
 
     const storeScrollPosition = () => {
+      // The hash router updates the URL before React unmounts this screen.
+      // Ignore scroll events fired while leaving the Library (e.g. body being
+      // clamped to the top) so they cannot overwrite the remembered position.
+      const hashPath = window.location.hash.slice(1).split('?')[0]
+      if (hashPath && hashPath !== '/') {
+        return
+      }
+
       const currentScrollPosition = document.body.scrollTop
       storage?.setItem(
         'scrollPosition',
