@@ -40,8 +40,12 @@ function queueElement(
   }
 }
 
-function status(appName: string, value: GameStatus['status']): GameStatus {
-  return { appName, status: value }
+function status(
+  appName: string,
+  value: GameStatus['status'],
+  runner?: Runner
+): GameStatus {
+  return { appName, status: value, runner }
 }
 
 describe('getPendingUpdates', () => {
@@ -99,6 +103,49 @@ describe('getPendingUpdates', () => {
     })
     expect(allRows).toHaveLength(1)
     expect(allRows[0].game.runner).toBe('legendary')
+  })
+
+  it('matches queue and status entries by runner+appName to avoid cross-store collisions', () => {
+    const library = [
+      game({ app_name: 'same', runner: 'legendary', title: 'Epic copy' })
+    ]
+
+    const pendingWithGogQueue = getPendingUpdates({
+      gameUpdates: ['same'],
+      libraries: [library],
+      queueElements: [queueElement('same', 'gog')],
+      libraryStatus: []
+    })
+    expect(pendingWithGogQueue.map((item) => item.runner)).toEqual([
+      'legendary'
+    ])
+
+    const pendingWithGogStatus = getPendingUpdates({
+      gameUpdates: ['same'],
+      libraries: [library],
+      queueElements: [],
+      libraryStatus: [status('same', 'queued', 'gog')]
+    })
+    expect(pendingWithGogStatus.map((item) => item.runner)).toEqual([
+      'legendary'
+    ])
+
+    const pendingWithOwnerStatus = getPendingUpdates({
+      gameUpdates: ['same'],
+      libraries: [library],
+      queueElements: [],
+      libraryStatus: [status('same', 'queued', 'legendary')]
+    })
+    expect(pendingWithOwnerStatus).toHaveLength(0)
+
+    // When the status has no runner available, fall back to appName matching.
+    const pendingWithRunnerlessStatus = getPendingUpdates({
+      gameUpdates: ['same'],
+      libraries: [library],
+      queueElements: [],
+      libraryStatus: [status('same', 'queued')]
+    })
+    expect(pendingWithRunnerlessStatus).toHaveLength(0)
   })
 
   it('excludes games already in the queue or with an active library status', () => {
@@ -233,6 +280,77 @@ describe('buildUpdateRows', () => {
       ]
     })
     expect(doneRows).toHaveLength(0)
+  })
+
+  it('keeps a started update queued when the promise resolves before the store syncs', () => {
+    const rows = buildUpdateRows({
+      gameUpdates: ['hollow'],
+      libraries: [library],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [],
+      startedUpdates: {
+        hollow: { game: library[0], startedAt: 1000 }
+      },
+      finished: []
+    })
+
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({ key: 'hollow', state: 'queued' })
+    expect(isActionableRow(rows[0])).toBe(false)
+  })
+
+  it('does not confuse an update for the same appName from another runner', () => {
+    const epicOnly = [
+      game({ app_name: 'same', runner: 'legendary', title: 'Epic copy' })
+    ]
+    const gogQueue = [queueElement('same', 'gog')]
+
+    const queuedRows = buildUpdateRows({
+      gameUpdates: ['same'],
+      libraries: [epicOnly],
+      queueElements: gogQueue,
+      queueState: 'running',
+      libraryStatus: [],
+      startedUpdates: {},
+      finished: []
+    })
+    expect(queuedRows).toHaveLength(1)
+    expect(queuedRows[0].game.runner).toBe('legendary')
+    expect(queuedRows[0]).toMatchObject({ state: 'available' })
+    expect(isActionableRow(queuedRows[0])).toBe(true)
+
+    const statusRows = buildUpdateRows({
+      gameUpdates: ['same'],
+      libraries: [epicOnly],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [status('same', 'queued', 'gog')],
+      startedUpdates: {},
+      finished: []
+    })
+    expect(statusRows[0]).toMatchObject({ state: 'available' })
+
+    const finishedRows = buildUpdateRows({
+      gameUpdates: [],
+      libraries: [epicOnly],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [],
+      startedUpdates: {
+        same: { game: epicOnly[0], startedAt: 1000 }
+      },
+      finished: [
+        {
+          ...queueElement('same', 'gog'),
+          status: 'done' as const,
+          endTime: 2000
+        }
+      ]
+    })
+    expect(finishedRows).toHaveLength(1)
+    expect(finishedRows[0]).toMatchObject({ state: 'queued' })
+    expect(isActionableRow(finishedRows[0])).toBe(false)
   })
 
   it('keeps an unresolved session update non-actionable until the finished list catches up', () => {

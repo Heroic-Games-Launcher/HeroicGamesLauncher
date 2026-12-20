@@ -150,13 +150,19 @@ export default function UpdatesModal({
 
   const runUpdate = async (row: UpdateRow) => {
     const previous = startedRef.current[row.key]
-    updateStarted(row.key, { game: row.game, startedAt: Date.now() })
+    const started: StartedUpdate = {
+      game: row.game,
+      startedAt: Date.now(),
+      pending: true
+    }
+    updateStarted(row.key, started)
     try {
       await updateGame({
         appName: row.game.app_name,
         runner: row.game.runner,
         gameInfo: row.game
       })
+      updateStarted(row.key, { ...started, pending: false })
       setPending(row.key, false)
       if (mountedRef.current) {
         setAnnouncement(announceQueued(t, row.title))
@@ -198,13 +204,19 @@ export default function UpdatesModal({
 
     for (const row of targets) {
       const previous = startedRef.current[row.key]
-      updateStarted(row.key, { game: row.game, startedAt: Date.now() })
+      const started: StartedUpdate = {
+        game: row.game,
+        startedAt: Date.now(),
+        pending: true
+      }
+      updateStarted(row.key, started)
       try {
         await updateGame({
           appName: row.game.app_name,
           runner: row.game.runner,
           gameInfo: row.game
         })
+        updateStarted(row.key, { ...started, pending: false })
         queued += 1
       } catch {
         updateStarted(row.key, previous)

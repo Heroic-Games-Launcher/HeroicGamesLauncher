@@ -2,7 +2,8 @@ import type {
   DMQueueElement,
   DownloadManagerState,
   GameInfo,
-  GameStatus
+  GameStatus,
+  Runner
 } from 'common/types'
 import { supportsCapability } from 'common/runnerCapabilities'
 
@@ -11,6 +12,8 @@ type UpdateRowState = 'available' | 'queued' | 'updating' | 'paused' | 'failed'
 export interface StartedUpdate {
   game: GameInfo
   startedAt: number
+  /** True while the updateGame call is still in flight (modal disables it). */
+  pending?: boolean
 }
 
 export interface UpdateRow {
@@ -32,6 +35,13 @@ const ACTIVE_LIBRARY_STATUSES: GameStatus['status'][] = [
 
 function getGameDisplayTitle(game: GameInfo): string {
   return game.overrides?.title || game.title
+}
+
+// Compare runner+appName; only fall back to appName alone when either runner
+// is unavailable, so same-appName copies from different stores never collide.
+function runnersMatch(left?: Runner, right?: Runner): boolean {
+  if (!left || !right) return true
+  return left === right
 }
 
 function isUpdatableInstalledGame(game: GameInfo): boolean {
@@ -83,13 +93,16 @@ function isInQueueOrActive(
   libraryStatus: GameStatus[]
 ): boolean {
   const inQueue = queueElements.some(
-    (el) => el.params.appName === game.app_name
+    (el) =>
+      el.params.appName === game.app_name &&
+      runnersMatch(el.params.runner, game.runner)
   )
   if (inQueue) return true
 
   return libraryStatus.some(
     (status) =>
       status.appName === game.app_name &&
+      runnersMatch(status.runner, game.runner) &&
       ACTIVE_LIBRARY_STATUSES.includes(status.status)
   )
 }
@@ -113,13 +126,11 @@ function findQueueElement(
   queueElements: DMQueueElement[],
   game: GameInfo
 ): { element: DMQueueElement; index: number } | undefined {
-  let index = queueElements.findIndex(
+  const index = queueElements.findIndex(
     (el) =>
-      el.params.appName === game.app_name && el.params.runner === game.runner
+      el.params.appName === game.app_name &&
+      runnersMatch(el.params.runner, game.runner)
   )
-  if (index < 0) {
-    index = queueElements.findIndex((el) => el.params.appName === game.app_name)
-  }
   if (index < 0) return undefined
   return { element: queueElements[index], index }
 }
@@ -162,6 +173,7 @@ function getUpdateRowState(args: {
   const activeStatus = libraryStatus.some(
     (status) =>
       status.appName === game.app_name &&
+      runnersMatch(status.runner, game.runner) &&
       ACTIVE_LIBRARY_STATUSES.includes(status.status)
   )
   if (activeStatus) {
@@ -178,6 +190,7 @@ function getUpdateRowState(args: {
 function hasFinishedOutcome(
   finished: DMQueueElement[],
   appName: string,
+  runner: Runner | undefined,
   startedAt: number,
   status: 'done' | 'error'
 ): boolean {
@@ -185,6 +198,7 @@ function hasFinishedOutcome(
     (el) =>
       el.type === 'update' &&
       el.params.appName === appName &&
+      runnersMatch(el.params.runner, runner) &&
       el.status === status &&
       el.endTime >= startedAt
   )
@@ -226,12 +240,14 @@ export function buildUpdateRows(args: {
     const failed = hasFinishedOutcome(
       finished,
       appName,
+      started.game.runner,
       started.startedAt,
       'error'
     )
     const done = hasFinishedOutcome(
       finished,
       appName,
+      started.game.runner,
       started.startedAt,
       'done'
     )
@@ -248,22 +264,33 @@ export function buildUpdateRows(args: {
       continue
     }
 
-    if (entries.has(appName)) continue
-
-    if (isInQueueOrActive(started.game, queueElements, libraryStatus)) {
-      entries.set(appName, { game: started.game })
+    if (started.pending) {
+      if (!entries.has(appName)) {
+        entries.set(appName, { game: started.game })
+      }
       continue
     }
 
-    // Started here and not in gameUpdates anymore, but the finished list may
-    // not have caught up yet. Keep the row non-actionable until it resolves.
-    entries.set(appName, { game: started.game, forceQueued: true })
+    // The updateGame call resolved but the queue/store may not have caught up
+    // yet. Keep the row non-actionable even when an entry already exists,
+    // until a finished outcome arrives.
+    const existing = entries.get(appName)
+    entries.set(appName, {
+      game: existing?.game ?? started.game,
+      forceQueued: true
+    })
   }
 
   const rows = Array.from(entries.values()).map(({ game, forceQueued }) => {
     const started = startedUpdates[game.app_name]
     const failed = started
-      ? hasFinishedOutcome(finished, game.app_name, started.startedAt, 'error')
+      ? hasFinishedOutcome(
+          finished,
+          game.app_name,
+          started.game.runner,
+          started.startedAt,
+          'error'
+        )
       : false
     const rowState = getUpdateRowState({
       game,
