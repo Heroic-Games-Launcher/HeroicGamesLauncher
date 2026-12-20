@@ -1,0 +1,14 @@
+.DownloadManager__updatesBanner {
+  flex-wrap: wrap;
+}
+
+@container main-content (max-width: 700px) {
+  .DownloadManager__updatesBanner .Alert__body {
+    flex: 1 1 calc(100% - 32px);
+  }
+
+  .DownloadManager__updatesBanner .Alert__actions {
+    flex: 0 0 100%;
+    padding-inline-start: 32px;
+  }
+}

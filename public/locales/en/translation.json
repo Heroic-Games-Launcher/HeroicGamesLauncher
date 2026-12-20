@@ -609,7 +609,31 @@
             "status": "Status",
             "type": "Type"
         },
-        "title": "Downloads"
+        "title": "Downloads",
+        "updates": {
+            "announce": {
+                "allQueued_one": "{{count}} game added to the Downloads queue",
+                "allQueued_other": "{{count}} games added to the Downloads queue",
+                "queued": "{{title}} added to the Downloads queue"
+            },
+            "banner": {
+                "action": "View updates",
+                "description": "Update them one by one or all at once.",
+                "title_one": "{{count}} game update available",
+                "title_other": "{{count}} game updates available"
+            },
+            "modal": {
+                "count_one": "{{count}} game",
+                "count_other": "{{count}} games",
+                "failed": "Failed",
+                "title": "Updates available",
+                "update": "Update",
+                "updateAll": "Update all",
+                "updateGame": "Update {{title}}",
+                "updating": "Updating",
+                "updatingGame": "Updating {{title}}"
+            }
+        }
     },
     "emptyLibrary": {
         "backupHint": "Have a Heroic backup? <2>Restore from it to pick up where you left off</2>.",
