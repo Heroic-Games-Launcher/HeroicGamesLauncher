@@ -12,6 +12,7 @@ import React, {
 import ArrowDropUp from '@mui/icons-material/ArrowDropUpOutlined'
 import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import Fuse from 'fuse.js'
 
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -44,6 +45,11 @@ import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import { normalizeStoresFilters } from 'frontend/helpers/storesFilters'
+import {
+  getRememberedLibraryNavigationState,
+  rememberLibraryNavigationState,
+  type LibraryLocationState
+} from './navigationState'
 
 const storage = window.localStorage
 
@@ -82,6 +88,13 @@ export default React.memo(function Library(): JSX.Element {
     hiddenGames,
     gameUpdates
   } = useContext(ContextProvider)
+
+  const location = useLocation() as { state?: LibraryLocationState | null }
+  const [restoredLibraryState] = useState(() =>
+    location.state?.restoreLibraryState
+      ? getRememberedLibraryNavigationState()
+      : null
+  )
 
   hasHelp(
     'library',
@@ -261,7 +274,9 @@ export default React.memo(function Library(): JSX.Element {
   }
   const [alphabetFilterLetter, setAlphabetFilterLetter] = useState<
     string | null
-  >(null)
+  >(restoredLibraryState?.alphabetFilterLetter ?? null)
+  const alphabetFilterLetterRef = useRef(alphabetFilterLetter)
+  alphabetFilterLetterRef.current = alphabetFilterLetter
 
   const [sortDescending, setSortDescending] = useState(
     JSON.parse(storage?.getItem('sortDescending') || 'false')
@@ -283,13 +298,22 @@ export default React.memo(function Library(): JSX.Element {
 
   //Remember scroll position
   useLayoutEffect(() => {
-    const scrollPosition = parseInt(storage?.getItem('scrollPosition') || '0')
+    const storedScrollPosition = parseInt(
+      storage?.getItem('scrollPosition') || '0'
+    )
+    const scrollPosition =
+      restoredLibraryState?.scrollPosition ?? storedScrollPosition
 
     const storeScrollPosition = () => {
+      const currentScrollPosition = document.body.scrollTop
       storage?.setItem(
         'scrollPosition',
-        document.body.scrollTop.toString() || '0'
+        currentScrollPosition.toString() || '0'
       )
+      rememberLibraryNavigationState({
+        alphabetFilterLetter: alphabetFilterLetterRef.current,
+        scrollPosition: currentScrollPosition
+      })
     }
 
     document.body.addEventListener('scroll', storeScrollPosition)
@@ -298,7 +322,14 @@ export default React.memo(function Library(): JSX.Element {
     return () => {
       document.body.removeEventListener('scroll', storeScrollPosition)
     }
-  }, [])
+  }, [restoredLibraryState?.scrollPosition])
+
+  useEffect(() => {
+    rememberLibraryNavigationState({
+      alphabetFilterLetter,
+      scrollPosition: document.body.scrollTop
+    })
+  }, [alphabetFilterLetter])
 
   // bind back to top button
   useEffect(() => {

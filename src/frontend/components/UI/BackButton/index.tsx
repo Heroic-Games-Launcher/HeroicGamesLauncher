@@ -9,17 +9,20 @@ interface BackButtonProps {
   label: string
   iconOnly?: boolean
   className?: string
+  state?: unknown
 }
 
 export default function BackButton({
   to,
   label,
   iconOnly = false,
-  className
+  className,
+  state
 }: BackButtonProps) {
   return (
     <NavLink
       to={to}
+      state={state}
       title={label}
       aria-label={iconOnly ? label : undefined}
       className={classNames(
