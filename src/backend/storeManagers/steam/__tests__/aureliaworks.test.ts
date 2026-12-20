@@ -36,10 +36,6 @@ const response = {
   effective_path: '/config/aureliaworks',
   installed: null,
   aureliaworks_steam_install: 'in-wine',
-  aureliaworks_ticket_check: true,
-  aureliaworks_stats_writes: true,
-  aureliaworks_cloud_write: false,
-  aureliaworks_workshop_publish: false,
   aureliaworks_allowed_protected: [620]
 }
 
@@ -47,10 +43,6 @@ beforeEach(() => jest.clearAllMocks())
 
 describe('aureliaworksArgs', () => {
   it('passes only what changed', () => {
-    expect(aureliaworksArgs({ statsWrites: true })).toEqual([
-      '--stats-writes',
-      'on'
-    ])
     expect(aureliaworksArgs({ mode: 'auto' })).toEqual(['auto'])
     expect(aureliaworksArgs({ steamInstall: 'host' })).toEqual([
       '--steam-install',
@@ -59,13 +51,9 @@ describe('aureliaworksArgs', () => {
     expect(aureliaworksArgs({ disallow: '620' })).toEqual(['--disallow', '620'])
   })
 
-  it('confirms only the risky changes', () => {
-    expect(aureliaworksArgs({ cloudWrite: true })).toContain('--yes')
+  it('confirms only the risky change', () => {
     expect(aureliaworksArgs({ allow: '620' })).toContain('--yes')
-    expect(aureliaworksArgs({ cloudWrite: false })).toEqual([
-      '--cloud-write',
-      'off'
-    ])
+    expect(aureliaworksArgs({ mode: 'on' })).not.toContain('--yes')
   })
 
   it('keeps an empty path', () => {
@@ -81,10 +69,6 @@ describe('aureliaworks settings', () => {
       customPath: undefined,
       installDir: '/config/aureliaworks',
       steamInstall: 'in-wine',
-      ticketCheck: true,
-      statsWrites: true,
-      cloudWrite: false,
-      workshopPublish: false,
       allowedGames: ['620']
     })
     expect(run).toHaveBeenCalledWith(['config', 'aureliaworks'])

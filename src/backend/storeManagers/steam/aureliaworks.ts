@@ -12,8 +12,6 @@ import type { AureliaAureliaworksResponse } from './aurelia_types'
 
 const COMMAND = ['config', 'aureliaworks']
 
-const onOff = (value: boolean) => (value ? 'on' : 'off')
-
 function toSettings(
   response: AureliaAureliaworksResponse
 ): AureliaworksSettings {
@@ -22,10 +20,6 @@ function toSettings(
     customPath: response.aureliaworks_path ?? undefined,
     installDir: response.effective_path ?? undefined,
     steamInstall: response.aureliaworks_steam_install,
-    ticketCheck: response.aureliaworks_ticket_check,
-    statsWrites: response.aureliaworks_stats_writes,
-    cloudWrite: response.aureliaworks_cloud_write,
-    workshopPublish: response.aureliaworks_workshop_publish,
     allowedGames: (response.aureliaworks_allowed_protected ?? []).map(String)
   }
 }
@@ -37,22 +31,10 @@ export function aureliaworksArgs(change: AureliaworksChange): string[] {
   // Empty drops a custom folder
   if (change.path !== undefined) args.push(`--path=${change.path}`)
   if (change.steamInstall) args.push('--steam-install', change.steamInstall)
-  if (change.ticketCheck !== undefined) {
-    args.push('--ticket-check', onOff(change.ticketCheck))
-  }
-  if (change.statsWrites !== undefined) {
-    args.push('--stats-writes', onOff(change.statsWrites))
-  }
-  if (change.cloudWrite !== undefined) {
-    args.push('--cloud-write', onOff(change.cloudWrite))
-  }
-  if (change.workshopPublish !== undefined) {
-    args.push('--workshop-publish', onOff(change.workshopPublish))
-  }
   if (change.allow) args.push('--allow', change.allow)
   if (change.disallow) args.push('--disallow', change.disallow)
   // Heroic's dialog already asked
-  if (change.cloudWrite || change.allow) args.push('--yes')
+  if (change.allow) args.push('--yes')
   return args
 }
 

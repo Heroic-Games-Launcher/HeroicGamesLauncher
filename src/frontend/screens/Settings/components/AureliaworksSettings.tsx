@@ -7,8 +7,7 @@ import {
   Icon,
   PathSelectionBox,
   SelectField,
-  SettingRow,
-  ToggleSwitch
+  SettingRow
 } from 'frontend/components/UI'
 import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
 import useSetting from 'frontend/hooks/useSetting'
@@ -95,24 +94,6 @@ const AureliaworksSettings = () => {
     setSource(path)
     if (!path && !settings.customPath) return
     if (!(await save({ path }))) setSource('')
-  }
-
-  const toggleCloudWrite = () => {
-    if (settings.cloudWrite) {
-      void save({ cloudWrite: false })
-      return
-    }
-    confirm(
-      t(
-        'setting.aureliaworks.cloud-write-confirm-title',
-        'Let games write to Steam Cloud?'
-      ),
-      t(
-        'setting.aureliaworks.cloud-write-confirm',
-        'A game that writes a broken save can spread it to all your devices.'
-      ),
-      () => void save({ cloudWrite: true })
-    )
   }
 
   const gameName = (appId: string) =>
@@ -242,72 +223,6 @@ const AureliaworksSettings = () => {
               </MenuItem>
             </SelectField>
           )}
-
-          <ToggleSwitch
-            htmlId="aureliaworksTicketCheck"
-            value={settings.ticketCheck}
-            disabled={saving}
-            handleChange={() =>
-              void save({ ticketCheck: !settings.ticketCheck })
-            }
-            title={t(
-              'setting.aureliaworks.ticket-check',
-              'Check ownership with Steam before launching'
-            )}
-            description={t(
-              'setting.aureliaworks.ticket-check-description',
-              'Do not start a game if Steam gives no ownership ticket for it.'
-            )}
-          />
-
-          <ToggleSwitch
-            htmlId="aureliaworksStatsWrites"
-            value={settings.statsWrites}
-            disabled={saving}
-            handleChange={() =>
-              void save({ statsWrites: !settings.statsWrites })
-            }
-            title={t(
-              'setting.aureliaworks.stats-writes',
-              'Save stats, achievements and leaderboard scores'
-            )}
-            description={t(
-              'setting.aureliaworks.stats-writes-description',
-              'Games can change these on your Steam account. When off, they can only read them.'
-            )}
-          />
-
-          <ToggleSwitch
-            htmlId="aureliaworksCloudWrite"
-            value={settings.cloudWrite}
-            disabled={saving}
-            handleChange={toggleCloudWrite}
-            title={t(
-              'setting.aureliaworks.cloud-write',
-              'Let games write to Steam Cloud'
-            )}
-            description={t(
-              'setting.aureliaworks.cloud-write-description',
-              'Games can save and delete their own Steam Cloud files. When off, they can only read them.'
-            )}
-          />
-
-          <ToggleSwitch
-            htmlId="aureliaworksWorkshopPublish"
-            value={settings.workshopPublish}
-            disabled={saving}
-            handleChange={() =>
-              void save({ workshopPublish: !settings.workshopPublish })
-            }
-            title={t(
-              'setting.aureliaworks.workshop-publish',
-              'Let games publish to the Steam Workshop'
-            )}
-            description={t(
-              'setting.aureliaworks.workshop-publish-description',
-              'Games can create and change Workshop items on your Steam account.'
-            )}
-          />
 
           <TextInputWithIconField
             htmlId="aureliaworksAllowGame"

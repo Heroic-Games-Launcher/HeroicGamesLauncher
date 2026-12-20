@@ -214,10 +214,6 @@ export interface AureliaworksSettings {
   // Folder the library is in
   installDir?: string
   steamInstall: AureliaworksSteamInstall
-  ticketCheck: boolean
-  statsWrites: boolean
-  cloudWrite: boolean
-  workshopPublish: boolean
   // Anti-cheat games, by app id
   allowedGames: string[]
 }

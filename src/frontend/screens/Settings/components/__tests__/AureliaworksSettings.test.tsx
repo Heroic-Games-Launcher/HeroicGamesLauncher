@@ -32,10 +32,6 @@ const settings: Settings = {
   mode: 'on',
   installDir: '/config/aureliaworks',
   steamInstall: 'auto',
-  ticketCheck: true,
-  statsWrites: false,
-  cloudWrite: false,
-  workshopPublish: false,
   allowedGames: []
 }
 
@@ -52,8 +48,6 @@ async function show(initial?: Settings) {
   })
 }
 
-const toggle = (name: string) => screen.getByRole('checkbox', { name })
-
 beforeEach(() => {
   jest.resetAllMocks()
   api.setAureliaworksSettings.mockResolvedValue({ settings })
@@ -69,37 +63,21 @@ describe('AureliaworksSettings', () => {
   it('shows only mode and library while off', async () => {
     await show({ ...settings, mode: 'off' })
     expect(document.getElementById('aureliaworksPath')).not.toBeNull()
-    expect(screen.queryAllByRole('checkbox')).toHaveLength(0)
+    expect(document.getElementById('aureliaworksAllowGame')).toBeNull()
   })
 
-  it('saves stats writes directly', async () => {
-    api.setAureliaworksSettings.mockResolvedValue({
-      settings: { ...settings, statsWrites: true }
-    })
+  it('asks before allowing an anti-cheat game', async () => {
     await show(settings)
-    const name = 'Save stats, achievements and leaderboard scores'
-    await act(async () => {
-      fireEvent.click(toggle(name))
-      await Promise.resolve()
-    })
-    expect(api.setAureliaworksSettings).toHaveBeenCalledWith({
-      statsWrites: true
-    })
-    expect((toggle(name) as HTMLInputElement).checked).toBe(true)
-  })
-
-  it('asks before allowing Cloud writes', async () => {
-    await show(settings)
-    fireEvent.click(toggle('Let games write to Steam Cloud'))
+    const input = document.getElementById('aureliaworksAllowGame')!
+    fireEvent.input(input, { target: { value: '620' } })
+    fireEvent.keyDown(input, { key: 'Enter' })
     expect(api.setAureliaworksSettings).not.toHaveBeenCalled()
     const [dialog] = mockShowDialog.mock.calls[0]
     await act(async () => {
       dialog.buttons?.[0].onClick?.()
       await Promise.resolve()
     })
-    expect(api.setAureliaworksSettings).toHaveBeenCalledWith({
-      cloudWrite: true
-    })
+    expect(api.setAureliaworksSettings).toHaveBeenCalledWith({ allow: '620' })
   })
 
   it('installs a picked library once', async () => {
@@ -122,9 +100,9 @@ describe('AureliaworksSettings', () => {
 
   it('shows why a change failed', async () => {
     api.setAureliaworksSettings.mockResolvedValue({ error: 'not installed' })
-    await show(settings)
+    await show({ ...settings, allowedGames: ['620'] })
     await act(async () => {
-      fireEvent.click(toggle('Let games publish to the Steam Workshop'))
+      fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
       await Promise.resolve()
     })
     expect(mockShowDialog).toHaveBeenCalledWith(

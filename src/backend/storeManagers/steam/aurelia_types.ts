@@ -228,10 +228,6 @@ export interface AureliaAureliaworksResponse {
   aureliaworks_path: string | null
   effective_path: string | null
   aureliaworks_steam_install: AureliaworksSteamInstall
-  aureliaworks_ticket_check: boolean
-  aureliaworks_stats_writes: boolean
-  aureliaworks_cloud_write: boolean
-  aureliaworks_workshop_publish: boolean
   aureliaworks_allowed_protected?: number[]
 }
 
