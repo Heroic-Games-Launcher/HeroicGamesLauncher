@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
 import { Plus } from 'lucide-react'
@@ -10,81 +10,38 @@ import {
   SettingRow
 } from 'frontend/components/UI'
 import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
-import useSetting from 'frontend/hooks/useSetting'
+import {
+  isLibraryMissing,
+  useAureliaworks
+} from 'frontend/hooks/useAureliaworks'
 import ContextProvider from 'frontend/state/ContextProvider'
 import type {
-  AureliaworksChange,
   AureliaworksMode,
-  AureliaworksSettings as Settings,
   AureliaworksSteamInstall
 } from 'common/types/steam'
 
 /** Aurelia's stand-in for the Steam client. */
 const AureliaworksSettings = () => {
   const { t } = useTranslation()
-  const { platform, showDialogModal, steam } = useContext(ContextProvider)
-  const [altAureliaBin] = useSetting('altAureliaBin', '')
-  // Undefined: Aurelia lacks aureliaworks
-  const [settings, setSettings] = useState<Settings>()
-  const [saving, setSaving] = useState(false)
+  const { platform, steam } = useContext(ContextProvider)
+  const { settings, saving, save, allowGame } = useAureliaworks()
   // Library picked in this session
   const [source, setSource] = useState('')
+  // Mode waiting for a library
+  const [pendingMode, setPendingMode] = useState<AureliaworksMode>()
   const [newGame, setNewGame] = useState('')
-
-  useEffect(() => {
-    let active = true
-    void window.api.getAureliaworksSettings().then((result) => {
-      if (active) setSettings(result)
-    })
-    return () => {
-      active = false
-    }
-  }, [altAureliaBin])
 
   if (!settings) {
     return <></>
   }
 
-  const save = async (change: AureliaworksChange) => {
-    setSaving(true)
-    try {
-      const result = await window.api.setAureliaworksSettings(change)
-      if (result.settings) {
-        setSettings(result.settings)
-        return true
-      }
-      showDialogModal({
-        type: 'ERROR',
-        title: t(
-          'setting.aureliaworks.error',
-          'Could not change the aureliaworks settings'
-        ),
-        message: result.error?.includes('no stand-in is installed')
-          ? t(
-              'setting.aureliaworks.not-installed',
-              'No aureliaworks library is installed. Choose one below first.'
-            )
-          : result.error
-      })
-      return false
-    } finally {
-      setSaving(false)
-    }
-  }
+  const mode = pendingMode ?? settings.mode
 
-  const confirm = (title: string, message: string, onConfirm: () => void) =>
-    showDialogModal({
-      type: 'MESSAGE',
-      title,
-      message,
-      buttons: [
-        {
-          text: t('setting.aureliaworks.confirm', 'Allow'),
-          onClick: onConfirm
-        },
-        { text: t('box.cancel', 'Cancel') }
-      ]
-    })
+  const changeMode = async (newMode: AureliaworksMode) => {
+    setPendingMode(undefined)
+    const result = await save({ mode: newMode })
+    if (isLibraryMissing(result)) setPendingMode(newMode)
+  }
 
   const shownPath = source || settings.customPath || ''
 
@@ -93,7 +50,9 @@ const AureliaworksSettings = () => {
     if (path === shownPath) return
     setSource(path)
     if (!path && !settings.customPath) return
-    if (!(await save({ path }))) setSource('')
+    const result = await save({ path, mode: pendingMode })
+    if (result.settings) setPendingMode(undefined)
+    else setSource('')
   }
 
   const gameName = (appId: string) =>
@@ -103,26 +62,9 @@ const AureliaworksSettings = () => {
   const canAllow =
     /^[1-9]\d{0,9}$/.test(appId) && !settings.allowedGames.includes(appId)
 
-  const allowGame = () => {
+  const allowNewGame = () => {
     if (!canAllow) return
-    confirm(
-      t(
-        'setting.aureliaworks.allow-confirm-title',
-        'Use aureliaworks with anti-cheat in {{game}}?',
-        {
-          game: gameName(appId) ?? appId,
-          interpolation: { escapeValue: false }
-        }
-      ),
-      t(
-        'setting.aureliaworks.allow-confirm',
-        'Anti-cheat may ban your Steam account, because the game does not run with the real Steam client. Multiplayer is not expected to work.'
-      ),
-      () =>
-        void save({ allow: appId }).then((saved) => {
-          if (saved) setNewGame('')
-        })
-    )
+    allowGame(appId, gameName(appId) ?? appId, () => setNewGame(''))
   }
 
   return (
@@ -137,10 +79,10 @@ const AureliaworksSettings = () => {
           'setting.aureliaworks.mode-description',
           'Games load aureliaworks in place of the Steam client. It gets its answers from Steam through Aurelia. It does not support every game, and multiplayer may not connect. Applies from the next launch.'
         )}
-        value={settings.mode}
+        value={mode}
         disabled={saving}
         onChange={(event) =>
-          void save({ mode: event.target.value as AureliaworksMode })
+          void changeMode(event.target.value as AureliaworksMode)
         }
       >
         <MenuItem value="off">
@@ -157,33 +99,35 @@ const AureliaworksSettings = () => {
         </MenuItem>
       </SelectField>
 
-      <PathSelectionBox
-        htmlId="aureliaworksPath"
-        type="file"
-        label={t(
-          'setting.aureliaworks.path',
-          'Install or update the aureliaworks library'
-        )}
-        info={t(
-          'setting.aureliaworks.path-description',
-          'Choose a built libsteamclient.so or steamclient DLL, or enter the path of an aureliaworks checkout. Aurelia copies it to {{dir}}, so choose it again after every new build.',
-          {
-            dir: settings.installDir ?? '',
-            interpolation: { escapeValue: false }
-          }
-        )}
-        path={shownPath}
-        placeholder={t(
-          'setting.aureliaworks.path-placeholder',
-          'Choose a library to install...'
-        )}
-        pathDialogTitle={t(
-          'setting.aureliaworks.path-dialog',
-          'Select the aureliaworks library'
-        )}
-        disabled={saving}
-        onPathChange={(path) => void changePath(path)}
-      />
+      {mode !== 'off' && (
+        <PathSelectionBox
+          htmlId="aureliaworksPath"
+          type="file"
+          label={t(
+            'setting.aureliaworks.path',
+            'Install or update the aureliaworks library'
+          )}
+          info={t(
+            'setting.aureliaworks.path-description',
+            'Choose a built libsteamclient.so or steamclient DLL, or enter the path of an aureliaworks checkout. Aurelia copies it to {{dir}}, so choose it again after every new build.',
+            {
+              dir: settings.installDir ?? '',
+              interpolation: { escapeValue: false }
+            }
+          )}
+          path={shownPath}
+          placeholder={t(
+            'setting.aureliaworks.path-placeholder',
+            'Choose a library to install...'
+          )}
+          pathDialogTitle={t(
+            'setting.aureliaworks.path-dialog',
+            'Select the aureliaworks library'
+          )}
+          disabled={saving}
+          onPathChange={(path) => void changePath(path)}
+        />
+      )}
 
       {settings.mode !== 'off' && (
         <>
@@ -239,10 +183,10 @@ const AureliaworksSettings = () => {
             disabled={saving}
             onChange={setNewGame}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') allowGame()
+              if (event.key === 'Enter') allowNewGame()
             }}
             icon={<Icon glyph={Plus} size="md" />}
-            onIconClick={allowGame}
+            onIconClick={allowNewGame}
           />
           {settings.allowedGames.map((id) => (
             <SettingRow

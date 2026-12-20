@@ -60,10 +60,34 @@ describe('AureliaworksSettings', () => {
     expect(document.body.textContent).toBe('')
   })
 
-  it('shows only mode and library while off', async () => {
+  it('shows only the mode while off', async () => {
     await show({ ...settings, mode: 'off' })
-    expect(document.getElementById('aureliaworksPath')).not.toBeNull()
+    expect(document.getElementById('aureliaworksMode')).not.toBeNull()
+    expect(document.getElementById('aureliaworksPath')).toBeNull()
     expect(document.getElementById('aureliaworksAllowGame')).toBeNull()
+  })
+
+  it('asks for a missing library, then turns on', async () => {
+    await show({ ...settings, mode: 'off' })
+    api.setAureliaworksSettings.mockResolvedValueOnce({
+      error: 'no stand-in is installed in /config/aureliaworks'
+    })
+    fireEvent.mouseDown(screen.getByRole('combobox'))
+    await act(async () => {
+      fireEvent.click(screen.getByRole('option', { name: 'Always' }))
+      await Promise.resolve()
+    })
+    const input = document.getElementById('aureliaworksPath')!
+    await act(async () => {
+      fireEvent.input(input, { target: { value: '/lib/steamclient.so' } })
+      fireEvent.blur(input)
+      await Promise.resolve()
+    })
+    expect(api.setAureliaworksSettings).toHaveBeenLastCalledWith({
+      path: '/lib/steamclient.so',
+      mode: 'on'
+    })
+    expect(document.getElementById('aureliaworksAllowGame')).not.toBeNull()
   })
 
   it('asks before allowing an anti-cheat game', async () => {

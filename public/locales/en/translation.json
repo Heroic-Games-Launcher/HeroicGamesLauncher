@@ -1305,6 +1305,8 @@
             "allow-confirm": "Anti-cheat may ban your Steam account, because the game does not run with the real Steam client. Multiplayer is not expected to work.",
             "allow-confirm-title": "Use aureliaworks with anti-cheat in {{game}}?",
             "allow-description": "aureliaworks is not used for games with VAC, EasyAntiCheat or BattlEye unless you allow them here. Anti-cheat may ban your Steam account.",
+            "allow-this-game": "Use aureliaworks despite anti-cheat",
+            "allow-this-game-description": "Only matters if this game uses VAC, EasyAntiCheat or BattlEye. Anti-cheat may ban your Steam account.",
             "allowed": "Allowed despite anti-cheat",
             "confirm": "Allow",
             "disallow": "Remove",
