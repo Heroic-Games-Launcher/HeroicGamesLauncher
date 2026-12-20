@@ -223,6 +223,12 @@ export interface AureliaworksChange extends Partial<
   disallow?: string
 }
 
+/** Latest release against the installed one. */
+export interface AureliaworksUpdate {
+  latest: string
+  available: boolean
+}
+
 export interface AureliaworksResult {
   settings?: AureliaworksSettings
   // Release an install downloaded

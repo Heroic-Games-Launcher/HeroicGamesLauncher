@@ -36,6 +36,7 @@ const settings: Settings = {
 
 const api = {
   getAureliaworksSettings: jest.fn(),
+  checkAureliaworksUpdate: jest.fn(),
   setAureliaworksSettings: jest.fn()
 }
 
@@ -50,6 +51,7 @@ async function show(initial?: Settings) {
 beforeEach(() => {
   jest.resetAllMocks()
   api.setAureliaworksSettings.mockResolvedValue({ settings })
+  api.checkAureliaworksUpdate.mockResolvedValue(undefined)
   Object.defineProperty(window, 'api', { configurable: true, value: api })
 })
 
@@ -76,8 +78,11 @@ describe('AureliaworksSettings', () => {
       fireEvent.click(screen.getByRole('option', { name: 'Always' }))
       await Promise.resolve()
     })
+    const [dialog] = mockShowDialog.mock.calls[0]
+    expect(dialog.type).toBe('MESSAGE')
+    expect(dialog.buttons?.[0].text).toBe('Install')
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: 'Download' }))
+      dialog.buttons?.[0].onClick?.()
       await Promise.resolve()
     })
     expect(api.setAureliaworksSettings).toHaveBeenLastCalledWith({
@@ -101,7 +106,23 @@ describe('AureliaworksSettings', () => {
     expect(api.setAureliaworksSettings).toHaveBeenCalledWith({ allow: '620' })
   })
 
+  it('greys out Update when up to date', async () => {
+    api.checkAureliaworksUpdate.mockResolvedValue({
+      latest: 'v0.1.0',
+      available: false
+    })
+    await show(settings)
+    expect(
+      screen.getByRole('button', { name: 'Update' }).hasAttribute('disabled')
+    ).toBe(true)
+    expect(screen.getByText('Version {{version}} is installed.')).toBeTruthy()
+  })
+
   it('updates the library without changing the mode', async () => {
+    api.checkAureliaworksUpdate.mockResolvedValue({
+      latest: 'v0.2.0',
+      available: true
+    })
     await show(settings)
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Update' }))
@@ -111,6 +132,7 @@ describe('AureliaworksSettings', () => {
       install: true,
       mode: undefined
     })
+    expect(mockShowDialog).not.toHaveBeenCalled()
   })
 
   it('shows why a change failed', async () => {

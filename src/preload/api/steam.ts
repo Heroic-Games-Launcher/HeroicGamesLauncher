@@ -14,6 +14,7 @@ export const getSteamPlatformSwitchInstall = makeHandlerInvoker('getSteamPlatfor
 export const setSteamPlatformSwitchInstall = makeHandlerInvoker('setSteamPlatformSwitchInstall')
 export const setSteamDlcEnabled = makeHandlerInvoker('setSteamDlcEnabled')
 export const getAureliaworksSettings = makeHandlerInvoker('getAureliaworksSettings')
+export const checkAureliaworksUpdate = makeHandlerInvoker('checkAureliaworksUpdate')
 export const setAureliaworksSettings = makeHandlerInvoker('setAureliaworksSettings')
 export const getSteamLinuxRuntimeSettings = makeHandlerInvoker('getSteamLinuxRuntimeSettings')
 export const setSteamLinuxRuntimeSetting = makeHandlerInvoker('setSteamLinuxRuntimeSetting')

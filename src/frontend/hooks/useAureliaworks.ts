@@ -32,7 +32,8 @@ export function useAureliaworks(enabled = true) {
     }
   }, [altAureliaBin, enabled])
 
-  const save = async (change: AureliaworksChange) => {
+  // Quiet: caller handles a missing library
+  const save = async (change: AureliaworksChange, quiet = false) => {
     setSaving(true)
     try {
       const result = await window.api.setAureliaworksSettings(change)
@@ -40,18 +41,14 @@ export function useAureliaworks(enabled = true) {
         setSettings(result.settings)
         return result
       }
+      if (quiet && isLibraryMissing(result)) return result
       showDialogModal({
         type: 'ERROR',
         title: t(
           'setting.aureliaworks.error',
           'Could not change the aureliaworks settings'
         ),
-        message: isLibraryMissing(result)
-          ? t(
-              'setting.aureliaworks.not-installed',
-              'The aureliaworks library is not installed. Download it below first.'
-            )
-          : result.error
+        message: result.error
       })
       return result
     } finally {

@@ -1,7 +1,7 @@
-import { useContext, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
-import { Download, Plus } from 'lucide-react'
+import { Plus, Upload } from 'lucide-react'
 import { Button, Icon, SelectField, SettingRow } from 'frontend/components/UI'
 import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
 import {
@@ -11,40 +11,67 @@ import {
 import ContextProvider from 'frontend/state/ContextProvider'
 import type {
   AureliaworksMode,
+  AureliaworksUpdate,
   AureliaworksSteamInstall
 } from 'common/types/steam'
 
 /** Aurelia's stand-in for the Steam client. */
 const AureliaworksSettings = () => {
   const { t } = useTranslation()
-  const { platform, steam } = useContext(ContextProvider)
+  const { platform, showDialogModal, steam } = useContext(ContextProvider)
   const { settings, saving, save, allowGame } = useAureliaworks()
-  const [downloading, setDownloading] = useState(false)
-  // Version downloaded in this session
-  const [release, setRelease] = useState<string>()
-  // Mode waiting for a library
-  const [pendingMode, setPendingMode] = useState<AureliaworksMode>()
+  const [installing, setInstalling] = useState(false)
+  // Undefined until checked or if failed
+  const [update, setUpdate] = useState<AureliaworksUpdate>()
   const [newGame, setNewGame] = useState('')
+
+  const libraryInUse = !!settings && settings.mode !== 'off'
+  useEffect(() => {
+    if (!libraryInUse) return
+    let active = true
+    void window.api.checkAureliaworksUpdate().then((result) => {
+      if (active) setUpdate(result)
+    })
+    return () => {
+      active = false
+    }
+  }, [libraryInUse])
 
   if (!settings) {
     return <></>
   }
 
-  const mode = pendingMode ?? settings.mode
-
-  const changeMode = async (newMode: AureliaworksMode) => {
-    setPendingMode(undefined)
-    const result = await save({ mode: newMode })
-    if (isLibraryMissing(result)) setPendingMode(newMode)
+  // Also turns on a waiting mode
+  const install = async (mode?: AureliaworksMode) => {
+    setInstalling(true)
+    const result = await save({ install: true, mode })
+    setInstalling(false)
+    if (result.release) {
+      setUpdate({ latest: result.release, available: false })
+    }
   }
 
-  const download = async () => {
-    setDownloading(true)
-    const result = await save({ install: true, mode: pendingMode })
-    setDownloading(false)
-    if (!result.settings) return
-    setPendingMode(undefined)
-    setRelease(result.release)
+  const changeMode = async (mode: AureliaworksMode) => {
+    const result = await save({ mode }, true)
+    if (!isLibraryMissing(result)) return
+    showDialogModal({
+      type: 'MESSAGE',
+      title: t(
+        'setting.aureliaworks.install-title',
+        'aureliaworks is not installed'
+      ),
+      message: t(
+        'setting.aureliaworks.install-message',
+        'Install the latest aureliaworks release from GitHub to use it.'
+      ),
+      buttons: [
+        {
+          text: t('setting.aureliaworks.install', 'Install'),
+          onClick: () => void install(mode)
+        },
+        { text: t('box.cancel', 'Cancel') }
+      ]
+    })
   }
 
   const gameName = (appId: string) =>
@@ -71,7 +98,7 @@ const AureliaworksSettings = () => {
           'setting.aureliaworks.mode-description',
           'Games load aureliaworks in place of the Steam client. It gets its answers from Steam through Aurelia. It does not support every game, and multiplayer may not connect. Applies from the next launch.'
         )}
-        value={mode}
+        value={settings.mode}
         disabled={saving}
         onChange={(event) =>
           void changeMode(event.target.value as AureliaworksMode)
@@ -91,33 +118,37 @@ const AureliaworksSettings = () => {
         </MenuItem>
       </SelectField>
 
-      {mode !== 'off' && (
+      {settings.mode !== 'off' && (
         <SettingRow
           label={t('setting.aureliaworks.library', 'aureliaworks library')}
           description={
-            release
+            update?.available
               ? t(
-                  'setting.aureliaworks.library-installed',
-                  'Version {{version}} is installed.',
-                  { version: release }
+                  'setting.aureliaworks.library-update',
+                  'Version {{version}} is available.',
+                  { version: update.latest }
                 )
-              : t(
-                  'setting.aureliaworks.library-description',
-                  'Downloads the latest release from GitHub.'
-                )
+              : update
+                ? t(
+                    'setting.aureliaworks.library-current',
+                    'Version {{version}} is installed.',
+                    { version: update.latest }
+                  )
+                : t(
+                    'setting.aureliaworks.library-description',
+                    'Downloads the latest release from GitHub.'
+                  )
           }
         >
           <Button
-            variant="secondary"
-            icon={<Icon glyph={Download} size="md" />}
-            disabled={saving}
-            onClick={() => void download()}
+            variant="primary"
+            icon={<Icon glyph={Upload} size="md" />}
+            disabled={saving || update?.available === false}
+            onClick={() => void install()}
           >
-            {downloading
-              ? t('setting.aureliaworks.downloading', 'Downloading...')
-              : pendingMode
-                ? t('setting.aureliaworks.download', 'Download')
-                : t('setting.aureliaworks.update', 'Update')}
+            {installing
+              ? t('setting.aureliaworks.updating', 'Updating...')
+              : t('setting.aureliaworks.update', 'Update')}
           </Button>
         </SettingRow>
       )}

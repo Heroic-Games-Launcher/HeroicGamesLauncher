@@ -5,10 +5,13 @@ import {
   aureliaworksActive,
   aureliaworksArgs,
   getAureliaworksSettings,
+  libraryOutdated,
+  parseSums,
   setAureliaworksSettings
 } from '../aureliaworks'
 
 jest.mock('../aurelia', () => ({ runAureliaLocal: jest.fn() }))
+jest.mock('backend/utils', () => ({ axiosClient: { get: jest.fn() } }))
 jest.mock('backend/logger', () => ({
   logInfo: jest.fn(),
   logWarning: jest.fn(),
@@ -113,5 +116,42 @@ describe('aureliaworksActive', () => {
   it('is false in older Aurelia', async () => {
     run.mockRejectedValueOnce(new Error('unrecognized subcommand'))
     await expect(aureliaworksActive()).resolves.toBe(false)
+  })
+})
+
+describe('libraryOutdated', () => {
+  const sums = parseSums(
+    [
+      'aa  aureliaworks_linux_x86_64.so',
+      'BB *aureliaworks_linux_i686.so',
+      'cc  aureliaworks_windows_x86_64.dll',
+      'dd  aureliaworks-host.exe',
+      ''
+    ].join('\n')
+  )
+  const wine: [string, string][] = [
+    ['win64/steamclient64.dll', 'cc'],
+    ['win64/aureliaworks-host.exe', 'dd']
+  ]
+  const linux: [string, string][] = [
+    ['sdk64/steamclient.so', 'aa'],
+    ['sdk32/steamclient.so', 'bb']
+  ]
+
+  it('is current when every hash matches', () => {
+    expect(libraryOutdated(sums, new Map([...linux, ...wine]), true)).toBe(
+      false
+    )
+  })
+
+  it('ignores the Linux files on macOS', () => {
+    expect(libraryOutdated(sums, new Map(wine), false)).toBe(false)
+  })
+
+  it('wants an update for missing or changed files', () => {
+    expect(libraryOutdated(sums, new Map(wine), true)).toBe(true)
+    const custom = new Map([...linux, ...wine])
+    custom.set('sdk64/steamclient.so', 'ee')
+    expect(libraryOutdated(sums, custom, true)).toBe(true)
   })
 })
