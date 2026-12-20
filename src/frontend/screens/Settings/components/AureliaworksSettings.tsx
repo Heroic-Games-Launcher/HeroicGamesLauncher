@@ -1,14 +1,8 @@
 import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
-import { Plus } from 'lucide-react'
-import {
-  Button,
-  Icon,
-  PathSelectionBox,
-  SelectField,
-  SettingRow
-} from 'frontend/components/UI'
+import { Download, Plus } from 'lucide-react'
+import { Button, Icon, SelectField, SettingRow } from 'frontend/components/UI'
 import TextInputWithIconField from 'frontend/components/UI/TextInputWithIconField'
 import {
   isLibraryMissing,
@@ -25,8 +19,9 @@ const AureliaworksSettings = () => {
   const { t } = useTranslation()
   const { platform, steam } = useContext(ContextProvider)
   const { settings, saving, save, allowGame } = useAureliaworks()
-  // Library picked in this session
-  const [source, setSource] = useState('')
+  const [downloading, setDownloading] = useState(false)
+  // Version downloaded in this session
+  const [release, setRelease] = useState<string>()
   // Mode waiting for a library
   const [pendingMode, setPendingMode] = useState<AureliaworksMode>()
   const [newGame, setNewGame] = useState('')
@@ -43,16 +38,13 @@ const AureliaworksSettings = () => {
     if (isLibraryMissing(result)) setPendingMode(newMode)
   }
 
-  const shownPath = source || settings.customPath || ''
-
-  const changePath = async (path: string) => {
-    // Blur also reports unchanged paths
-    if (path === shownPath) return
-    setSource(path)
-    if (!path && !settings.customPath) return
-    const result = await save({ path, mode: pendingMode })
-    if (result.settings) setPendingMode(undefined)
-    else setSource('')
+  const download = async () => {
+    setDownloading(true)
+    const result = await save({ install: true, mode: pendingMode })
+    setDownloading(false)
+    if (!result.settings) return
+    setPendingMode(undefined)
+    setRelease(result.release)
   }
 
   const gameName = (appId: string) =>
@@ -100,33 +92,34 @@ const AureliaworksSettings = () => {
       </SelectField>
 
       {mode !== 'off' && (
-        <PathSelectionBox
-          htmlId="aureliaworksPath"
-          type="file"
-          label={t(
-            'setting.aureliaworks.path',
-            'Install or update the aureliaworks library'
-          )}
-          info={t(
-            'setting.aureliaworks.path-description',
-            'Choose a built libsteamclient.so or steamclient DLL, or enter the path of an aureliaworks checkout. Aurelia copies it to {{dir}}, so choose it again after every new build.',
-            {
-              dir: settings.installDir ?? '',
-              interpolation: { escapeValue: false }
-            }
-          )}
-          path={shownPath}
-          placeholder={t(
-            'setting.aureliaworks.path-placeholder',
-            'Choose a library to install...'
-          )}
-          pathDialogTitle={t(
-            'setting.aureliaworks.path-dialog',
-            'Select the aureliaworks library'
-          )}
-          disabled={saving}
-          onPathChange={(path) => void changePath(path)}
-        />
+        <SettingRow
+          label={t('setting.aureliaworks.library', 'aureliaworks library')}
+          description={
+            release
+              ? t(
+                  'setting.aureliaworks.library-installed',
+                  'Version {{version}} is installed.',
+                  { version: release }
+                )
+              : t(
+                  'setting.aureliaworks.library-description',
+                  'Downloads the latest release from GitHub.'
+                )
+          }
+        >
+          <Button
+            variant="secondary"
+            icon={<Icon glyph={Download} size="md" />}
+            disabled={saving}
+            onClick={() => void download()}
+          >
+            {downloading
+              ? t('setting.aureliaworks.downloading', 'Downloading...')
+              : pendingMode
+                ? t('setting.aureliaworks.download', 'Download')
+                : t('setting.aureliaworks.update', 'Update')}
+          </Button>
+        </SettingRow>
       )}
 
       {settings.mode !== 'off' && (

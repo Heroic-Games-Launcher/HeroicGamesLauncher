@@ -1,7 +1,7 @@
 import {
-  mergeLinuxHostRow,
   standInSelection,
-  withStandIn
+  withStandIn,
+  withoutDefaultSteam
 } from '../stand_in_targets'
 import type { AureliaLaunchTarget } from '../aurelia_types'
 
@@ -11,7 +11,7 @@ const row = (
   more: Partial<AureliaLaunchTarget> = {}
 ): AureliaLaunchTarget => ({
   id,
-  platform: id.startsWith('linux') ? 'linux' : 'windows',
+  platform: id.split('-')[0] as AureliaLaunchTarget['platform'],
   steam_mode,
   flags: [],
   available: true,
@@ -50,6 +50,14 @@ describe('withStandIn', () => {
     ])
   })
 
+  it('leaves native macOS games alone', () => {
+    const mac = [
+      row('macos', 'none', { default: true }),
+      row('macos-host', 'host')
+    ]
+    expect(withStandIn(mac)).toBe(mac)
+  })
+
   it('skips a build that is missing', () => {
     const missing = { available: false, missing: 'build' as const }
     const targets = withStandIn([
@@ -72,12 +80,23 @@ describe('standInSelection', () => {
   })
 })
 
-describe('mergeLinuxHostRow', () => {
-  it('drops the second native row, keeping the default', () => {
-    const merged = mergeLinuxHostRow([
-      row('linux', 'none'),
-      row('linux-host', 'host', { default: true })
+describe('withoutDefaultSteam', () => {
+  it('opts native builds out of Steam', () => {
+    const native = row('linux', 'none', { flags: ['--platform', 'linux'] })
+    expect(withoutDefaultSteam(native).flags).toEqual([
+      '--platform',
+      'linux',
+      '--steam-mode',
+      'none'
     ])
-    expect(summary(merged)).toEqual([['linux', 'none', true]])
+  })
+
+  it('leaves other choices alone', () => {
+    const host = row('linux-host', 'host', { flags: ['--steam'] })
+    const windowsRow = row('windows-standalone', 'none', {
+      flags: ['--steam-mode', 'none']
+    })
+    expect(withoutDefaultSteam(host)).toBe(host)
+    expect(withoutDefaultSteam(windowsRow)).toBe(windowsRow)
   })
 })

@@ -209,25 +209,23 @@ export type AureliaworksSteamInstall = 'auto' | 'host' | 'in-wine'
 /** Aurelia's stand-in steamclient settings. */
 export interface AureliaworksSettings {
   mode: AureliaworksMode
-  // Set by older Aurelia versions
-  customPath?: string
-  // Folder the library is in
-  installDir?: string
   steamInstall: AureliaworksSteamInstall
   // Anti-cheat games, by app id
   allowedGames: string[]
 }
 
 export interface AureliaworksChange extends Partial<
-  Omit<AureliaworksSettings, 'customPath' | 'installDir' | 'allowedGames'>
+  Omit<AureliaworksSettings, 'allowedGames'>
 > {
-  // Library to install, empty resets
-  path?: string
+  // Download the latest release
+  install?: boolean
   allow?: string
   disallow?: string
 }
 
 export interface AureliaworksResult {
   settings?: AureliaworksSettings
+  // Release an install downloaded
+  release?: string
   error?: string
 }

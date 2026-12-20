@@ -33,9 +33,7 @@ const run = jest.mocked(runAureliaLocal)
 const response = {
   aureliaworks: true,
   aureliaworks_mode: 'on',
-  aureliaworks_path: null,
-  effective_path: '/config/aureliaworks',
-  installed: null,
+  release: null,
   aureliaworks_steam_install: 'in-wine',
   aureliaworks_allowed_protected: [620]
 }
@@ -57,8 +55,11 @@ describe('aureliaworksArgs', () => {
     expect(aureliaworksArgs({ mode: 'on' })).not.toContain('--yes')
   })
 
-  it('keeps an empty path', () => {
-    expect(aureliaworksArgs({ path: '' })).toEqual(['--path='])
+  it('downloads and turns on together', () => {
+    expect(aureliaworksArgs({ mode: 'on', install: true })).toEqual([
+      'on',
+      '--install'
+    ])
   })
 })
 
@@ -67,8 +68,6 @@ describe('aureliaworks settings', () => {
     run.mockResolvedValueOnce(response)
     await expect(getAureliaworksSettings()).resolves.toEqual({
       mode: 'on',
-      customPath: undefined,
-      installDir: '/config/aureliaworks',
       steamInstall: 'in-wine',
       allowedGames: ['620']
     })
@@ -81,6 +80,13 @@ describe('aureliaworks settings', () => {
     )
     await expect(getAureliaworksSettings()).resolves.toBeUndefined()
     expect(logWarning).not.toHaveBeenCalled()
+  })
+
+  it('reports the downloaded release', async () => {
+    run.mockResolvedValueOnce({ ...response, release: 'v0.1.0' })
+    await expect(
+      setAureliaworksSettings({ install: true })
+    ).resolves.toMatchObject({ release: 'v0.1.0' })
   })
 
   it('returns the reason of a failed change', async () => {

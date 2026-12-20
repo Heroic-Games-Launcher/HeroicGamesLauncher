@@ -225,8 +225,8 @@ export interface AureliaGameLinuxRuntimeResponse {
 /** Result of `aurelia config aureliaworks --json`. */
 export interface AureliaAureliaworksResponse {
   aureliaworks_mode: AureliaworksMode
-  aureliaworks_path: string | null
-  effective_path: string | null
+  // Set after `--install` only
+  release: string | null
   aureliaworks_steam_install: AureliaworksSteamInstall
   aureliaworks_allowed_protected?: number[]
 }

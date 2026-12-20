@@ -123,7 +123,7 @@ import type {
 import { detectSteamDrm } from './drm'
 import { aureliaworksActive } from './aureliaworks'
 import {
-  mergeLinuxHostRow,
+  withoutDefaultSteam,
   standInSelection,
   withStandIn
 } from './stand_in_targets'
@@ -247,7 +247,7 @@ export default class SteamGame implements Game {
   }
 
   /**
-   * Split native Linux by Steam mode, drop impossible choices.
+   * Drop choices that can't work.
    */
   private viableLaunchTargets(
     targets: AureliaLaunchTarget[],
@@ -255,38 +255,12 @@ export default class SteamGame implements Game {
   ): AureliaLaunchTarget[] {
     const familyShare = !!libraryManagerMap['steam'].getGameInfo(this.id)
       ?.isFamilyShare
-    const hostMissing = targets.some(
-      (target) => target.missing === 'host-steam'
-    )
+    const choices = targets.map(withoutDefaultSteam)
 
-    const expanded = mergeLinuxHostRow(targets).flatMap(
-      (target): AureliaLaunchTarget[] => {
-        if (target.platform !== 'linux') return [target]
-        // Aurelia adds --steam for Family Sharing
-        const baseFlags = target.flags.filter((flag) => flag !== '--steam')
-        const hostTarget: AureliaLaunchTarget = {
-          ...target,
-          id: 'linux-host',
-          steam_mode: 'host',
-          flags: [...baseFlags, '--steam'],
-          missing: target.missing ?? (hostMissing ? 'host-steam' : null),
-          available: target.available && !hostMissing,
-          default: familyShare && target.default
-        }
-        const standalone: AureliaLaunchTarget = {
-          ...target,
-          steam_mode: 'none',
-          flags: baseFlags,
-          default: !familyShare && target.default
-        }
-        return [standalone, hostTarget]
-      }
-    )
-
-    if (standIn) return withStandIn(expanded)
+    if (standIn) return withStandIn(choices)
 
     // Borrowed licences need a Steam client
-    const viable = expanded.filter(
+    const viable = choices.filter(
       (target) =>
         target.missing !== 'host-steam' &&
         !(familyShare && target.steam_mode === 'none')

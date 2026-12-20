@@ -49,7 +49,7 @@ export function useAureliaworks(enabled = true) {
         message: isLibraryMissing(result)
           ? t(
               'setting.aureliaworks.not-installed',
-              'No aureliaworks library is installed. Choose one below first.'
+              'The aureliaworks library is not installed. Download it below first.'
             )
           : result.error
       })

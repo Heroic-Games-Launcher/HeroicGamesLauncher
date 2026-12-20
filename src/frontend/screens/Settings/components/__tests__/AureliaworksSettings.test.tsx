@@ -30,7 +30,6 @@ jest.mock('frontend/state/ContextProvider', () => {
 
 const settings: Settings = {
   mode: 'on',
-  installDir: '/config/aureliaworks',
   steamInstall: 'auto',
   allowedGames: []
 }
@@ -63,7 +62,7 @@ describe('AureliaworksSettings', () => {
   it('shows only the mode while off', async () => {
     await show({ ...settings, mode: 'off' })
     expect(document.getElementById('aureliaworksMode')).not.toBeNull()
-    expect(document.getElementById('aureliaworksPath')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Update' })).toBeNull()
     expect(document.getElementById('aureliaworksAllowGame')).toBeNull()
   })
 
@@ -77,14 +76,12 @@ describe('AureliaworksSettings', () => {
       fireEvent.click(screen.getByRole('option', { name: 'Always' }))
       await Promise.resolve()
     })
-    const input = document.getElementById('aureliaworksPath')!
     await act(async () => {
-      fireEvent.input(input, { target: { value: '/lib/steamclient.so' } })
-      fireEvent.blur(input)
+      fireEvent.click(screen.getByRole('button', { name: 'Download' }))
       await Promise.resolve()
     })
     expect(api.setAureliaworksSettings).toHaveBeenLastCalledWith({
-      path: '/lib/steamclient.so',
+      install: true,
       mode: 'on'
     })
     expect(document.getElementById('aureliaworksAllowGame')).not.toBeNull()
@@ -104,21 +101,15 @@ describe('AureliaworksSettings', () => {
     expect(api.setAureliaworksSettings).toHaveBeenCalledWith({ allow: '620' })
   })
 
-  it('installs a picked library once', async () => {
+  it('updates the library without changing the mode', async () => {
     await show(settings)
-    const input = document.getElementById('aureliaworksPath')!
-    fireEvent.blur(input)
-    expect(api.setAureliaworksSettings).not.toHaveBeenCalled()
-    for (let i = 0; i < 2; i++) {
-      await act(async () => {
-        fireEvent.input(input, { target: { value: '/lib/steamclient.so' } })
-        fireEvent.blur(input)
-        await Promise.resolve()
-      })
-    }
-    expect(api.setAureliaworksSettings).toHaveBeenCalledTimes(1)
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Update' }))
+      await Promise.resolve()
+    })
     expect(api.setAureliaworksSettings).toHaveBeenCalledWith({
-      path: '/lib/steamclient.so'
+      install: true,
+      mode: undefined
     })
   })
 

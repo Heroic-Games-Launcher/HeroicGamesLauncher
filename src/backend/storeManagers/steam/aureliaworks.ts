@@ -17,8 +17,6 @@ function toSettings(
 ): AureliaworksSettings {
   return {
     mode: response.aureliaworks_mode,
-    customPath: response.aureliaworks_path ?? undefined,
-    installDir: response.effective_path ?? undefined,
     steamInstall: response.aureliaworks_steam_install,
     allowedGames: (response.aureliaworks_allowed_protected ?? []).map(String)
   }
@@ -28,8 +26,7 @@ function toSettings(
 export function aureliaworksArgs(change: AureliaworksChange): string[] {
   const args: string[] = []
   if (change.mode) args.push(change.mode)
-  // Empty drops a custom folder
-  if (change.path !== undefined) args.push(`--path=${change.path}`)
+  if (change.install) args.push('--install')
   if (change.steamInstall) args.push('--steam-install', change.steamInstall)
   if (change.allow) args.push('--allow', change.allow)
   if (change.disallow) args.push('--disallow', change.disallow)
@@ -80,7 +77,10 @@ export async function setAureliaworksSettings(
       ...args
     ])
     logInfo(['aureliaworks settings changed:', args.join(' ')], LogPrefix.Steam)
-    return { settings: toSettings(response) }
+    return {
+      settings: toSettings(response),
+      release: response.release ?? undefined
+    }
   } catch (error) {
     logWarning(
       ['Unable to change the aureliaworks settings', error],
