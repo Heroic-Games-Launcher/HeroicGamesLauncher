@@ -262,7 +262,7 @@ async function startAureliaDaemon(): Promise<void> {
 }
 
 /** Local commands only: skips the daemon. */
-async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
+export async function runAureliaLocal<T>(commandParts: string[]): Promise<T> {
   const { dir, bin } = getAureliaBin()
   const res = await callRunner(
     [...commandParts, '--json'],

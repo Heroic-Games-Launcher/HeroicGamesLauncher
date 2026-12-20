@@ -199,3 +199,39 @@ export interface SteamLinuxRuntimeSettings {
   enabled: boolean
   autoInstall: boolean
 }
+
+/** When games use the stand-in. */
+export type AureliaworksMode = 'on' | 'auto' | 'off'
+
+/** Steam install paired with it. */
+export type AureliaworksSteamInstall = 'auto' | 'host' | 'in-wine'
+
+/** Aurelia's stand-in steamclient settings. */
+export interface AureliaworksSettings {
+  mode: AureliaworksMode
+  // Set by older Aurelia versions
+  customPath?: string
+  // Folder the library is in
+  installDir?: string
+  steamInstall: AureliaworksSteamInstall
+  ticketCheck: boolean
+  statsWrites: boolean
+  cloudWrite: boolean
+  workshopPublish: boolean
+  // Anti-cheat games, by app id
+  allowedGames: string[]
+}
+
+export interface AureliaworksChange extends Partial<
+  Omit<AureliaworksSettings, 'customPath' | 'installDir' | 'allowedGames'>
+> {
+  // Library to install, empty resets
+  path?: string
+  allow?: string
+  disallow?: string
+}
+
+export interface AureliaworksResult {
+  settings?: AureliaworksSettings
+  error?: string
+}
