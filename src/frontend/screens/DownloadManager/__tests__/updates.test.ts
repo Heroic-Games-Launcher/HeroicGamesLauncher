@@ -1,0 +1,255 @@
+import type { DMQueueElement, GameInfo, GameStatus, Runner } from 'common/types'
+import {
+  buildUpdateRows,
+  getPendingUpdates,
+  isActionableRow,
+  type StartedUpdate
+} from '../updates'
+
+function game(overrides: Partial<GameInfo> & { app_name: string }): GameInfo {
+  return {
+    runner: 'legendary',
+    title: overrides.app_name,
+    art_cover: '',
+    art_square: '',
+    install: {},
+    is_installed: true,
+    canRunOffline: true,
+    ...overrides
+  }
+}
+
+function queueElement(
+  appName: string,
+  runner: Runner = 'legendary',
+  extra: Partial<DMQueueElement> = {}
+): DMQueueElement {
+  return {
+    type: 'update',
+    params: {
+      appName,
+      runner,
+      gameInfo: game({ app_name: appName, runner }),
+      path: '',
+      platformToInstall: 'windows'
+    },
+    addToQueueTime: 0,
+    startTime: 0,
+    endTime: 0,
+    ...extra
+  }
+}
+
+function status(appName: string, value: GameStatus['status']): GameStatus {
+  return { appName, status: value }
+}
+
+describe('getPendingUpdates', () => {
+  it('keeps only installed, non-DLC games whose runner supports updates', () => {
+    const library = [
+      game({ app_name: 'installed', title: 'Installed' }),
+      game({ app_name: 'not-installed', is_installed: false }),
+      game({
+        app_name: 'dlc',
+        install: { is_dlc: true }
+      }),
+      game({ app_name: 'sideload', runner: 'sideload' }),
+      game({ app_name: 'zoom', runner: 'zoom' })
+    ]
+
+    const pending = getPendingUpdates({
+      gameUpdates: [
+        'installed',
+        'not-installed',
+        'dlc',
+        'sideload',
+        'zoom',
+        'missing'
+      ],
+      libraries: [library],
+      queueElements: [],
+      libraryStatus: []
+    })
+
+    expect(pending.map((item) => item.app_name)).toEqual(['installed'])
+  })
+
+  it('dedupes repeated appNames and prefers the runner already in the queue', () => {
+    const library = [
+      game({ app_name: 'same', runner: 'legendary', title: 'Epic copy' }),
+      game({ app_name: 'same', runner: 'gog', title: 'GOG copy' })
+    ]
+
+    const pending = getPendingUpdates({
+      gameUpdates: ['same', 'same'],
+      libraries: [library],
+      queueElements: [],
+      libraryStatus: [status('same', 'queued')]
+    })
+    expect(pending).toHaveLength(0)
+
+    const allRows = buildUpdateRows({
+      gameUpdates: ['same'],
+      libraries: [library],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [status('same', 'queued')],
+      startedUpdates: {},
+      finished: []
+    })
+    expect(allRows).toHaveLength(1)
+    expect(allRows[0].game.runner).toBe('legendary')
+  })
+
+  it('excludes games already in the queue or with an active library status', () => {
+    const library = [
+      game({ app_name: 'queued' }),
+      game({ app_name: 'updating' }),
+      game({ app_name: 'installing' }),
+      game({ app_name: 'moving' }),
+      game({ app_name: 'free' })
+    ]
+
+    const pending = getPendingUpdates({
+      gameUpdates: ['queued', 'updating', 'installing', 'moving', 'free'],
+      libraries: [library],
+      queueElements: [queueElement('queued')],
+      libraryStatus: [
+        status('updating', 'updating'),
+        status('installing', 'installing'),
+        status('moving', 'moving')
+      ]
+    })
+
+    expect(pending.map((item) => item.app_name)).toEqual(['free'])
+  })
+})
+
+describe('buildUpdateRows', () => {
+  const library = [
+    game({ app_name: 'hollow', title: 'Hollow Knight', runner: 'legendary' }),
+    game({
+      app_name: 'celeste',
+      title: 'Celeste',
+      runner: 'gog',
+      overrides: { title: 'Celeste (Override)' }
+    }),
+    game({ app_name: 'hades', title: 'Hades', runner: 'steam' })
+  ]
+
+  it('sorts A to Z using overrides.title when present', () => {
+    const rows = buildUpdateRows({
+      gameUpdates: ['hollow', 'hades', 'celeste'],
+      libraries: [library],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [],
+      startedUpdates: {},
+      finished: [],
+      locale: 'en'
+    })
+
+    expect(rows.map((row) => row.title)).toEqual([
+      'Celeste (Override)',
+      'Hades',
+      'Hollow Knight'
+    ])
+    expect(rows.every((row) => row.state === 'available')).toBe(true)
+    expect(rows.filter(isActionableRow)).toHaveLength(3)
+  })
+
+  it('maps queue and library states to inline rows', () => {
+    const rows = buildUpdateRows({
+      gameUpdates: ['hollow', 'celeste', 'hades'],
+      libraries: [library],
+      queueElements: [
+        queueElement('hollow', 'legendary'),
+        queueElement('celeste', 'gog', { pausedAt: 123 })
+      ],
+      queueState: 'running',
+      libraryStatus: [status('hades', 'queued')],
+      startedUpdates: {},
+      finished: []
+    })
+
+    expect(
+      rows.map(({ key, state, isCurrent }) => ({ key, state, isCurrent }))
+    ).toEqual([
+      { key: 'celeste', state: 'paused', isCurrent: false },
+      { key: 'hades', state: 'queued', isCurrent: false },
+      { key: 'hollow', state: 'updating', isCurrent: true }
+    ])
+  })
+
+  it('treats the current item as paused when the queue is paused/idle', () => {
+    const rows = buildUpdateRows({
+      gameUpdates: ['hollow'],
+      libraries: [library],
+      queueElements: [queueElement('hollow')],
+      queueState: 'paused',
+      libraryStatus: [],
+      startedUpdates: {},
+      finished: []
+    })
+
+    expect(rows[0]).toMatchObject({ state: 'paused', isCurrent: true })
+  })
+
+  it('pins a failed update started in the modal and clears it on success', () => {
+    const started: Record<string, StartedUpdate> = {
+      hollow: { game: library[0], startedAt: 1000 }
+    }
+    const failedFinished = [
+      { ...queueElement('hollow'), status: 'error' as const, endTime: 2000 }
+    ]
+
+    const failedRows = buildUpdateRows({
+      gameUpdates: [],
+      libraries: [library],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [],
+      startedUpdates: started,
+      finished: failedFinished
+    })
+
+    expect(failedRows).toHaveLength(1)
+    expect(failedRows[0]).toMatchObject({
+      key: 'hollow',
+      state: 'failed',
+      title: 'Hollow Knight'
+    })
+    expect(isActionableRow(failedRows[0])).toBe(true)
+
+    const doneRows = buildUpdateRows({
+      gameUpdates: [],
+      libraries: [library],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [],
+      startedUpdates: started,
+      finished: [
+        { ...queueElement('hollow'), status: 'done' as const, endTime: 2000 }
+      ]
+    })
+    expect(doneRows).toHaveLength(0)
+  })
+
+  it('keeps an unresolved session update non-actionable until the finished list catches up', () => {
+    const rows = buildUpdateRows({
+      gameUpdates: [],
+      libraries: [library],
+      queueElements: [],
+      queueState: 'idle',
+      libraryStatus: [],
+      startedUpdates: {
+        hollow: { game: library[0], startedAt: 1000 }
+      },
+      finished: []
+    })
+
+    expect(rows).toHaveLength(1)
+    expect(rows[0].state).toBe('queued')
+    expect(isActionableRow(rows[0])).toBe(false)
+  })
+})
