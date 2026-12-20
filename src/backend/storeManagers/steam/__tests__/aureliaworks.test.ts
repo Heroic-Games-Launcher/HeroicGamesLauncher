@@ -1,6 +1,8 @@
 import { logWarning } from 'backend/logger'
 import { runAureliaLocal } from '../aurelia'
+import { isSteamRunning } from 'backend/shortcuts/nonesteamgame/steamProcess'
 import {
+  aureliaworksActive,
   aureliaworksArgs,
   getAureliaworksSettings,
   setAureliaworksSettings
@@ -12,7 +14,18 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Steam: 'Steam' }
 }))
-jest.mock('backend/constants/environment', () => ({ isWindows: false }))
+jest.mock('backend/constants/environment', () => ({
+  isLinux: true,
+  isWindows: false
+}))
+jest.mock('backend/shortcuts/nonesteamgame/steamProcess', () => ({
+  isSteamRunning: jest.fn()
+}))
+jest.mock('backend/config', () => ({
+  GlobalConfig: {
+    get: () => ({ getSettings: () => ({ defaultSteamPath: '/steam' }) })
+  }
+}))
 
 const run = jest.mocked(runAureliaLocal)
 
@@ -90,5 +103,24 @@ describe('aureliaworks settings', () => {
     await expect(setAureliaworksSettings({ mode: 'on' })).resolves.toEqual({
       error: 'no stand-in is installed'
     })
+  })
+})
+
+describe('aureliaworksActive', () => {
+  it('follows the mode and a running Steam', async () => {
+    const active = async (mode: string, steam: boolean) => {
+      run.mockResolvedValueOnce({ ...response, aureliaworks_mode: mode })
+      jest.mocked(isSteamRunning).mockReturnValue(steam)
+      return aureliaworksActive()
+    }
+    await expect(active('on', true)).resolves.toBe(true)
+    await expect(active('off', false)).resolves.toBe(false)
+    await expect(active('auto', true)).resolves.toBe(false)
+    await expect(active('auto', false)).resolves.toBe(true)
+  })
+
+  it('is false in older Aurelia', async () => {
+    run.mockRejectedValueOnce(new Error('unrecognized subcommand'))
+    await expect(aureliaworksActive()).resolves.toBe(false)
   })
 })

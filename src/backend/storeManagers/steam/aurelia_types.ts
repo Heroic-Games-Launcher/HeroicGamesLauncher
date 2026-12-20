@@ -256,7 +256,7 @@ export interface AureliaCapabilitiesResponse {
 export interface AureliaLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
-  steam_mode: 'wine' | 'host' | 'none' | null
+  steam_mode: 'wine' | 'host' | 'none' | 'aureliaworks' | null
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean

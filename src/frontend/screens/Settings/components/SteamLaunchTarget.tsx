@@ -80,6 +80,8 @@ const SteamLaunchTarget = ({ state }: Props) => {
         return t('setting.steamLaunchTarget.runtime', 'Windows Steam')
       case 'host':
         return t('setting.steamLaunchTarget.host', 'Host Steam')
+      case 'aureliaworks':
+        return t('setting.steamLaunchTarget.aureliaworks', 'aureliaworks')
       case 'none':
         return t('setting.steamLaunchTarget.none', 'No Steam')
       default:
@@ -208,26 +210,39 @@ const SteamLaunchTarget = ({ state }: Props) => {
     current?.missing === 'steam-wine' ||
     current?.missing === 'steam-sign-in'
 
+  const standIn = targets.some((target) => target.steamMode === 'aureliaworks')
+
   const info = () => (
     <ul>
-      <li>
-        {t(
-          'setting.steamLaunchTarget.info.host',
-          'Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.'
-        )}
-      </li>
+      {standIn ? (
+        <li>
+          {t(
+            'setting.steamLaunchTarget.info.aureliaworks',
+            'aureliaworks: runs the game without a Steam client. It replaces Host Steam and No Steam while it is turned on in Settings → Runners.'
+          )}
+        </li>
+      ) : (
+        <li>
+          {t(
+            'setting.steamLaunchTarget.info.host',
+            'Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.'
+          )}
+        </li>
+      )}
       <li>
         {t(
           'setting.steamLaunchTarget.info.runtime',
           'Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system.'
         )}
       </li>
-      <li>
-        {t(
-          'setting.steamLaunchTarget.info.none',
-          'No Steam: starts the game without Steam. Online features and DRM-protected games may not work.'
-        )}
-      </li>
+      {!standIn && (
+        <li>
+          {t(
+            'setting.steamLaunchTarget.info.none',
+            'No Steam: starts the game without Steam. Online features and DRM-protected games may not work.'
+          )}
+        </li>
+      )}
     </ul>
   )
 

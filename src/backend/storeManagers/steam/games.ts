@@ -121,6 +121,12 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 import { detectSteamDrm } from './drm'
+import { aureliaworksActive } from './aureliaworks'
+import {
+  mergeLinuxHostRow,
+  standInSelection,
+  withStandIn
+} from './stand_in_targets'
 import {
   cancelSteamWineStop,
   ensureSteamWineRunner,
@@ -185,11 +191,11 @@ export default class SteamGame implements Game {
     if (this.isMacWindowsBuild()) {
       return this.macWindowsLaunchTargets()
     }
-    const res = await runAurelia<AureliaLaunchTargetsResponse>([
-      'launch-targets',
-      this.id
+    const [res, standIn] = await Promise.all([
+      runAurelia<AureliaLaunchTargetsResponse>(['launch-targets', this.id]),
+      aureliaworksActive()
     ])
-    return this.viableLaunchTargets(res.targets ?? [])
+    return this.viableLaunchTargets(res.targets ?? [], standIn)
   }
 
   /**
@@ -242,7 +248,8 @@ export default class SteamGame implements Game {
    * Split native Linux by Steam mode, drop impossible choices.
    */
   private viableLaunchTargets(
-    targets: AureliaLaunchTarget[]
+    targets: AureliaLaunchTarget[],
+    standIn: boolean
   ): AureliaLaunchTarget[] {
     const familyShare = !!libraryManagerMap['steam'].getGameInfo(this.id)
       ?.isFamilyShare
@@ -250,27 +257,31 @@ export default class SteamGame implements Game {
       (target) => target.missing === 'host-steam'
     )
 
-    const expanded = targets.flatMap((target): AureliaLaunchTarget[] => {
-      if (target.platform !== 'linux') return [target]
-      // Aurelia adds --steam for Family Sharing
-      const baseFlags = target.flags.filter((flag) => flag !== '--steam')
-      const hostTarget: AureliaLaunchTarget = {
-        ...target,
-        id: 'linux-host',
-        steam_mode: 'host',
-        flags: [...baseFlags, '--steam'],
-        missing: target.missing ?? (hostMissing ? 'host-steam' : null),
-        available: target.available && !hostMissing,
-        default: familyShare && target.default
+    const expanded = mergeLinuxHostRow(targets).flatMap(
+      (target): AureliaLaunchTarget[] => {
+        if (target.platform !== 'linux') return [target]
+        // Aurelia adds --steam for Family Sharing
+        const baseFlags = target.flags.filter((flag) => flag !== '--steam')
+        const hostTarget: AureliaLaunchTarget = {
+          ...target,
+          id: 'linux-host',
+          steam_mode: 'host',
+          flags: [...baseFlags, '--steam'],
+          missing: target.missing ?? (hostMissing ? 'host-steam' : null),
+          available: target.available && !hostMissing,
+          default: familyShare && target.default
+        }
+        const standalone: AureliaLaunchTarget = {
+          ...target,
+          steam_mode: 'none',
+          flags: baseFlags,
+          default: !familyShare && target.default
+        }
+        return [standalone, hostTarget]
       }
-      const standalone: AureliaLaunchTarget = {
-        ...target,
-        steam_mode: 'none',
-        flags: baseFlags,
-        default: !familyShare && target.default
-      }
-      return [standalone, hostTarget]
-    })
+    )
+
+    if (standIn) return withStandIn(expanded)
 
     // Borrowed licences need a Steam client
     const viable = expanded.filter(
@@ -301,7 +312,10 @@ export default class SteamGame implements Game {
           missing: target.missing,
           isDefault: target.default
         })),
-        selected: configStore.get('steamLaunchTarget', {})[this.id],
+        selected: standInSelection(
+          configStore.get('steamLaunchTarget', {})[this.id],
+          targets
+        ),
         pinsPlatform: isLinux && (await aureliaPinsPlatform())
       }
     } catch (error) {
@@ -376,7 +390,10 @@ export default class SteamGame implements Game {
   private async chosenLaunchTarget(
     targets: AureliaLaunchTarget[]
   ): Promise<AureliaLaunchTarget | undefined> {
-    const selected = configStore.get('steamLaunchTarget', {})[this.id]
+    const selected = standInSelection(
+      configStore.get('steamLaunchTarget', {})[this.id],
+      targets
+    )
     if (!selected) return undefined
     return pickLaunchTarget(
       targets,
@@ -480,7 +497,10 @@ export default class SteamGame implements Game {
     logWriter: LogWriter
   ): Promise<string[]> {
     if (!isLinux || !(await aureliaPinsPlatform())) return target.flags
-    const selected = configStore.get('steamLaunchTarget', {})[this.id]
+    const selected = standInSelection(
+      configStore.get('steamLaunchTarget', {})[this.id],
+      [target]
+    )
     // Automatic: Aurelia picks, nothing enforced
     const pinned =
       selected === target.id && target.platform !== 'macos'

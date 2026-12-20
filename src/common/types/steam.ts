@@ -33,7 +33,7 @@ export interface SteamLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
   // Only set for Windows builds
-  steamMode: 'wine' | 'host' | 'none' | null
+  steamMode: 'wine' | 'host' | 'none' | 'aureliaworks' | null
   available: boolean
   // What must be installed or signed in first
   missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
