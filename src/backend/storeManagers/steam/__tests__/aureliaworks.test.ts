@@ -16,6 +16,7 @@ jest.mock('backend/logger', () => ({
 }))
 jest.mock('backend/constants/environment', () => ({
   isLinux: true,
+  isMac: false,
   isWindows: false
 }))
 jest.mock('backend/shortcuts/nonesteamgame/steamProcess', () => ({
