@@ -1,4 +1,4 @@
-export interface LibraryNavigationState {
+interface LibraryNavigationState {
   alphabetFilterLetter: string | null
   scrollPosition: number
 }

@@ -1,4 +1,4 @@
-export interface GamePageBackNavigation {
+interface GamePageBackNavigation {
   to: string
   state?: { restoreLibraryState: true }
 }
