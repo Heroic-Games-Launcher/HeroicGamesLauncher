@@ -11,9 +11,11 @@ import { windowIcon } from './constants/paths'
 import { Path } from './schemas'
 import { isCLINoGui } from './constants/environment'
 import { GlobalConfig } from './config'
+import { hasSteamLaunchConfig } from './storeManagers/steam/launch_options'
 
-// Every runner that gets heroic:// shortcuts, which excludes steam
-const RUNNERS = z.enum([
+// Runners searched when a heroic:// launch URL has no explicit runner
+// (excludes steam to keep its shortcuts behavior unchanged)
+const NON_STEAM_RUNNERS = [
   'legendary',
   'gog',
   'sideload',
@@ -21,7 +23,10 @@ const RUNNERS = z.enum([
   'zoom',
   'itchio',
   'humble-bundle'
-])
+] as const
+const RUNNERS = z.enum(NON_STEAM_RUNNERS)
+// Explicit runner from a launch URL (tray, shortcuts) may be steam
+const LAUNCH_RUNNERS = z.enum([...NON_STEAM_RUNNERS, 'steam'])
 
 function parseHeroicUrl(args: string[]): URL | undefined {
   const urlStr = args.find((arg) => arg.startsWith('heroic://'))
@@ -116,7 +121,7 @@ async function handleLaunch(url: URL) {
   }
 
   let runner: Runner | undefined
-  const runnerParse = RUNNERS.safeParse(runnerStr)
+  const runnerParse = LAUNCH_RUNNERS.safeParse(runnerStr)
   if (runnerParse.success) {
     runner = runnerParse.data
   }
@@ -135,8 +140,11 @@ async function handleLaunch(url: URL) {
   const hideForThisLaunch =
     urlRequestsNoGui(url) ||
     GlobalConfig.get().getSettings().hideWindowOnProtocolLaunch === true
+  const isLaunchable =
+    is_installed ||
+    (gameInfo.runner === 'steam' && hasSteamLaunchConfig(settings))
 
-  if (is_installed) {
+  if (isLaunchable) {
     let launchOption: LaunchOption | undefined = undefined
     if (altExe)
       launchOption = {
