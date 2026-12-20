@@ -1,0 +1,209 @@
+import { useContext, useEffect, useState } from 'react'
+import type { DMQueueElement, GameInfo, GameStatus, Runner } from 'common/types'
+import ContextProvider from 'frontend/state/ContextProvider'
+import { expect, fn, screen, userEvent } from 'storybook/test'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+import UpdatesModal from '.'
+
+function game(
+  appName: string,
+  title: string,
+  runner: Runner = 'legendary'
+): GameInfo {
+  return {
+    runner,
+    app_name: appName,
+    title,
+    art_cover: '',
+    art_square: '',
+    install: {},
+    is_installed: true,
+    canRunOffline: true
+  }
+}
+
+function queueElement(
+  appName: string,
+  title: string,
+  runner: Runner = 'legendary',
+  extra: Partial<DMQueueElement> = {}
+): DMQueueElement {
+  const gameInfo = game(appName, title, runner)
+  return {
+    type: 'update',
+    params: {
+      appName,
+      runner,
+      gameInfo,
+      path: '',
+      platformToInstall: 'windows'
+    },
+    addToQueueTime: 0,
+    startTime: 0,
+    endTime: 0,
+    ...extra
+  }
+}
+
+const library = [
+  game('hollow', 'Hollow Knight'),
+  game('celeste', 'Celeste', 'gog'),
+  game('hades', 'Hades', 'steam'),
+  game('bastion', 'Bastion', 'gog'),
+  game('transistor', 'Transistor', 'steam'),
+  game('pyre', 'Pyre')
+]
+
+const longLibrary = Array.from({ length: 24 }, (_, index) =>
+  game(
+    `game-${index + 1}`,
+    `Game ${String(index + 1).padStart(2, '0')}`,
+    index % 2 === 0 ? 'legendary' : 'steam'
+  )
+)
+
+function WithUpdates({
+  contextLibrary = library,
+  updates,
+  libraryStatus = [],
+  children
+}: {
+  contextLibrary?: GameInfo[]
+  updates: string[]
+  libraryStatus?: GameStatus[]
+  children: React.ReactNode
+}) {
+  const appContext = useContext(ContextProvider)
+  return (
+    <ContextProvider.Provider
+      value={{
+        ...appContext,
+        epic: { ...appContext.epic, library: contextLibrary },
+        gameUpdates: updates,
+        libraryStatus
+      }}
+    >
+      {children}
+    </ContextProvider.Provider>
+  )
+}
+
+function FailedDemo({ onClose }: { onClose: () => void }) {
+  const [finished, setFinished] = useState<DMQueueElement[]>([])
+  const [updates, setUpdates] = useState(['hollow', 'celeste'])
+
+  useEffect(() => {
+    const original = window.api.updateGame
+    window.api.updateGame = async (args) => {
+      await original(args)
+      const target = library.find(
+        (item) => item.app_name === args.appName
+      ) as GameInfo
+      window.setTimeout(() => {
+        setUpdates((current) => current.filter((name) => name !== args.appName))
+        setFinished((current) => [
+          ...current,
+          queueElement(args.appName, target.title, args.runner, {
+            status: 'error',
+            endTime: Date.now() + 1
+          })
+        ])
+      }, 50)
+    }
+    return () => {
+      window.api.updateGame = original
+    }
+  }, [])
+
+  return (
+    <WithUpdates updates={updates}>
+      <UpdatesModal
+        queueElements={[]}
+        queueState="idle"
+        finished={finished}
+        onClose={onClose}
+      />
+    </WithUpdates>
+  )
+}
+
+const meta = {
+  title: 'Overlays/UpdatesModal',
+  component: UpdatesModal,
+  args: {
+    queueElements: [],
+    queueState: 'running',
+    finished: [],
+    onClose: fn()
+  },
+  parameters: {
+    docs: {
+      story: { inline: false, height: '560px' },
+      description: {
+        component:
+          'Lists games with updates as Available, Queued, Updating, Paused or Failed and lets the user update one or all.'
+      }
+    }
+  }
+} satisfies Meta<typeof UpdatesModal>
+
+export default meta
+
+type Story = StoryObj<typeof meta>
+
+export const Available: Story = {
+  render: (args) => (
+    <WithUpdates updates={['hollow', 'celeste', 'hades']}>
+      <UpdatesModal {...args} />
+    </WithUpdates>
+  )
+}
+
+export const MixedStates: Story = {
+  render: (args) => {
+    const queue = [
+      queueElement('hollow', 'Hollow Knight'),
+      queueElement('bastion', 'Bastion', 'gog', { pausedAt: 10 })
+    ]
+    return (
+      <WithUpdates
+        updates={['hollow', 'celeste', 'hades', 'bastion', 'transistor']}
+      >
+        <UpdatesModal {...args} queueElements={queue} queueState="running" />
+      </WithUpdates>
+    )
+  }
+}
+
+export const PausedCurrent: Story = {
+  render: (args) => {
+    const queue = [queueElement('hollow', 'Hollow Knight')]
+    return (
+      <WithUpdates updates={['hollow', 'celeste']}>
+        <UpdatesModal {...args} queueElements={queue} queueState="paused" />
+      </WithUpdates>
+    )
+  }
+}
+
+export const LongList: Story = {
+  render: (args) => {
+    const updates = longLibrary.map((item) => item.app_name)
+    return (
+      <WithUpdates contextLibrary={longLibrary} updates={updates}>
+        <UpdatesModal {...args} />
+      </WithUpdates>
+    )
+  }
+}
+
+export const FailedRow: Story = {
+  render: () => <FailedDemo onClose={fn()} />,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Update Celeste' })
+    )
+    await expect(await screen.findByText('Failed')).toBeInTheDocument()
+  }
+}
