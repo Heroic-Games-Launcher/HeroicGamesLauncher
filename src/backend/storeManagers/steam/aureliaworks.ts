@@ -1,5 +1,5 @@
 import { logInfo, logWarning, LogPrefix } from 'backend/logger'
-import { isLinux, isWindows } from 'backend/constants/environment'
+import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { GlobalConfig } from 'backend/config'
 import { isSteamRunning } from 'backend/shortcuts/nonesteamgame/steamProcess'
 import type {
@@ -61,8 +61,8 @@ export async function getAureliaworksSettings(): Promise<
 
 /** Would a launch use aureliaworks now? */
 export async function aureliaworksActive(): Promise<boolean> {
-  // Elsewhere Heroic runs Wine itself
-  if (!isLinux) return false
+  // Windows runs games natively, without Wine
+  if (!isLinux && !isMac) return false
   const mode = (await getAureliaworksSettings())?.mode
   if (mode !== 'auto') return mode === 'on'
   const { defaultSteamPath } = GlobalConfig.get().getSettings()
