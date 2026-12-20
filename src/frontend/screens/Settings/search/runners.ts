@@ -69,12 +69,5 @@ export const runnersSearchEntries: SettingsSearchEntry[] = [
     tab: 'runners',
     sectionKey: 'settings.section.steam',
     titleKey: 'setting.aurelia-idle-timeout'
-  },
-  {
-    id: 'aureliaworksMode',
-    tab: 'runners',
-    sectionKey: 'settings.section.steam',
-    titleKey: 'setting.aureliaworks.mode',
-    platforms: ['linux', 'darwin']
   }
 ]

@@ -218,7 +218,7 @@ const SteamLaunchTarget = ({ state }: Props) => {
         <li>
           {t(
             'setting.steamLaunchTarget.info.aureliaworks',
-            'aureliaworks: runs the game without a Steam client. It replaces Host Steam and No Steam while it is turned on in Settings → Runners.'
+            'aureliaworks: runs the game without a Steam client. It replaces Host Steam and No Steam while it is turned on in Settings → Advanced.'
           )}
         </li>
       ) : (

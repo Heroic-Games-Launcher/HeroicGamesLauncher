@@ -1636,7 +1636,7 @@
             "fallback": "Until then, Play uses",
             "host": "Host Steam",
             "info": {
-                "aureliaworks": "aureliaworks: runs the game without a Steam client. It replaces Host Steam and No Steam while it is turned on in Settings → Runners.",
+                "aureliaworks": "aureliaworks: runs the game without a Steam client. It replaces Host Steam and No Steam while it is turned on in Settings → Advanced.",
                 "host": "Host Steam: starts your installed Steam client silently in the background. Needed for online play, multiplayer and DRM.",
                 "none": "No Steam: starts the game without Steam. Online features and DRM-protected games may not work.",
                 "runtime": "Windows Steam: runs a separate Steam client inside Wine, for when Steam is not installed on your system."
