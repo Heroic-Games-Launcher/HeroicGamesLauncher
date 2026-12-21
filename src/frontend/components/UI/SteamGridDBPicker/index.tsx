@@ -120,13 +120,23 @@ export default function SteamGridDBPicker({
       <div className="SteamGridDBPicker__header">
         <div className="SteamGridDBPicker__title-group">
           {selectedGameId && (
-            <Button variant="primary" className="is-ghost" onClick={goBack}>
+            <Button
+              variant="primary"
+              className="is-ghost"
+              aria-label={t('button.back', 'Back')}
+              onClick={goBack}
+            >
               <Icon glyph={ArrowLeft} size="md" />
             </Button>
           )}
           <h3>{t('steamgriddb.picker.title', 'SteamGridDB covers')}</h3>
         </div>
-        <Button variant="primary" className="is-ghost" onClick={onClose}>
+        <Button
+          variant="primary"
+          className="is-ghost SteamGridDBPicker__close"
+          aria-label={t('button.close', 'Close')}
+          onClick={onClose}
+        >
           <Icon glyph={X} size="md" />
         </Button>
       </div>
