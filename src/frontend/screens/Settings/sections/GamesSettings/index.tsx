@@ -250,7 +250,7 @@ export default function GamesSettings({
   const activeTab = settingsTabs.some((tab) => tab.value === value)
     ? value
     : settingsTabs[0].value
-  const showTablist = settingsTabs.length > 1
+  const showTablist = !(isSideloaded && isBrowserGame)
 
   return (
     <>
