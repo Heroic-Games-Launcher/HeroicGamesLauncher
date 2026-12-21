@@ -1,9 +1,13 @@
 import type { DMQueueElement, GameInfo, GameStatus, Runner } from 'common/types'
+import { getPendingUpdates } from 'frontend/helpers/pendingUpdates'
 import {
   buildUpdateRows,
-  getPendingUpdates,
+  getRowSizeBytes,
+  getUpdateSizeKey,
   isActionableRow,
-  type StartedUpdate
+  validUpdateSizeBytes,
+  type StartedUpdate,
+  type UpdateRow
 } from '../updates'
 
 function game(overrides: Partial<GameInfo> & { app_name: string }): GameInfo {
@@ -169,6 +173,83 @@ describe('getPendingUpdates', () => {
     })
 
     expect(pending.map((item) => item.app_name)).toEqual(['free'])
+  })
+})
+
+describe('validUpdateSizeBytes', () => {
+  it('accepts only finite positive numbers', () => {
+    expect(validUpdateSizeBytes(1)).toBe(true)
+    expect(validUpdateSizeBytes(1024)).toBe(true)
+    expect(validUpdateSizeBytes(0)).toBe(false)
+    expect(validUpdateSizeBytes(-5)).toBe(false)
+    expect(validUpdateSizeBytes(Number.NaN)).toBe(false)
+    expect(validUpdateSizeBytes(Number.POSITIVE_INFINITY)).toBe(false)
+    expect(validUpdateSizeBytes(undefined)).toBe(false)
+    expect(validUpdateSizeBytes(null)).toBe(false)
+    expect(validUpdateSizeBytes('1024')).toBe(false)
+  })
+})
+
+describe('getRowSizeBytes', () => {
+  const baseRow = (overrides: Partial<UpdateRow> = {}): UpdateRow => ({
+    key: 'hollow',
+    game: game({ app_name: 'hollow', runner: 'gog' }),
+    title: 'Hollow',
+    state: 'available',
+    isCurrent: false,
+    ...overrides
+  })
+
+  it('prefers the queue sizeBytes when valid', () => {
+    const row = baseRow({
+      state: 'queued',
+      queueElement: {
+        ...queueElement('hollow', 'gog'),
+        params: {
+          ...queueElement('hollow', 'gog').params,
+          sizeBytes: 2048
+        }
+      }
+    })
+    const cache = { [getUpdateSizeKey(row.game)]: 4096 }
+    expect(getRowSizeBytes(row, cache)).toBe(2048)
+  })
+
+  it('ignores invalid queue sizeBytes and falls back to the cache', () => {
+    const queue = queueElement('hollow', 'gog')
+    const row = baseRow({
+      state: 'failed',
+      queueElement: {
+        ...queue,
+        params: { ...queue.params, sizeBytes: 0 }
+      }
+    })
+    expect(getRowSizeBytes(row, {})).toBeUndefined()
+    expect(
+      getRowSizeBytes(row, { [getUpdateSizeKey(row.game)]: 4096 })
+    ).toBe(4096)
+  })
+
+  it('returns undefined for missing or invalid cached values', () => {
+    const row = baseRow()
+    expect(getRowSizeBytes(row, {})).toBeUndefined()
+    expect(
+      getRowSizeBytes(row, { [getUpdateSizeKey(row.game)]: Number.NaN })
+    ).toBeUndefined()
+    expect(
+      getRowSizeBytes(row, { [getUpdateSizeKey(row.game)]: 0 })
+    ).toBeUndefined()
+  })
+
+  it('never reads install_size_bytes or install_size', () => {
+    const row = baseRow({
+      game: game({
+        app_name: 'hollow',
+        runner: 'gog',
+        install: { install_size_bytes: 999999, install_size: '900000' }
+      })
+    })
+    expect(getRowSizeBytes(row, {})).toBeUndefined()
   })
 })
 

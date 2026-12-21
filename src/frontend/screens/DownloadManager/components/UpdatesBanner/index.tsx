@@ -5,7 +5,7 @@ import { RefreshCw } from 'lucide-react'
 import { DMQueueElement } from 'common/types'
 import { Alert, Button } from 'frontend/components/UI'
 import ContextProvider from 'frontend/state/ContextProvider'
-import { getPendingUpdates } from '../../updates'
+import { getPendingUpdates } from 'frontend/helpers/pendingUpdates'
 
 interface Props {
   queueElements: DMQueueElement[]

@@ -5,7 +5,11 @@ import type {
   GameStatus,
   Runner
 } from 'common/types'
-import { supportsCapability } from 'common/runnerCapabilities'
+import {
+  ACTIVE_LIBRARY_STATUSES,
+  resolveUpdateGames,
+  runnersMatch
+} from 'frontend/helpers/pendingUpdates'
 
 type UpdateRowState = 'available' | 'queued' | 'updating' | 'paused' | 'failed'
 
@@ -25,101 +29,8 @@ export interface UpdateRow {
   queueElement?: DMQueueElement
 }
 
-const ACTIVE_LIBRARY_STATUSES: GameStatus['status'][] = [
-  'queued',
-  'updating',
-  'installing',
-  'repairing',
-  'moving'
-]
-
 function getGameDisplayTitle(game: GameInfo): string {
   return game.overrides?.title || game.title
-}
-
-// Compare runner+appName; only fall back to appName alone when either runner
-// is unavailable, so same-appName copies from different stores never collide.
-function runnersMatch(left?: Runner, right?: Runner): boolean {
-  if (!left || !right) return true
-  return left === right
-}
-
-function isUpdatableInstalledGame(game: GameInfo): boolean {
-  return (
-    Boolean(game.is_installed) &&
-    !game.install?.is_dlc &&
-    supportsCapability(game.runner, 'update')
-  )
-}
-
-function resolveUpdateGames(
-  gameUpdates: string[],
-  libraries: GameInfo[][],
-  queueElements: DMQueueElement[],
-  libraryStatus: GameStatus[]
-): GameInfo[] {
-  const allGames = libraries.flat()
-  const seen = new Set<string>()
-  const games: GameInfo[] = []
-
-  for (const appName of gameUpdates) {
-    if (seen.has(appName)) continue
-    seen.add(appName)
-
-    const preferredRunner =
-      queueElements.find((el) => el.params.appName === appName)?.params
-        .runner ??
-      libraryStatus.find((status) => status.appName === appName)?.runner
-
-    const candidates = allGames.filter(
-      (game) => game.app_name === appName && isUpdatableInstalledGame(game)
-    )
-    if (!candidates.length) continue
-
-    // Prefer the runner+appName pair already known to the queue/status when
-    // two stores happen to share an appName; otherwise keep the first match.
-    games.push(
-      candidates.find((game) => game.runner === preferredRunner) ??
-        candidates[0]
-    )
-  }
-
-  return games
-}
-
-function isInQueueOrActive(
-  game: GameInfo,
-  queueElements: DMQueueElement[],
-  libraryStatus: GameStatus[]
-): boolean {
-  const inQueue = queueElements.some(
-    (el) =>
-      el.params.appName === game.app_name &&
-      runnersMatch(el.params.runner, game.runner)
-  )
-  if (inQueue) return true
-
-  return libraryStatus.some(
-    (status) =>
-      status.appName === game.app_name &&
-      runnersMatch(status.runner, game.runner) &&
-      ACTIVE_LIBRARY_STATUSES.includes(status.status)
-  )
-}
-
-export function getPendingUpdates(args: {
-  gameUpdates: string[]
-  libraries: GameInfo[][]
-  queueElements: DMQueueElement[]
-  libraryStatus: GameStatus[]
-}): GameInfo[] {
-  const { gameUpdates, libraries, queueElements, libraryStatus } = args
-  return resolveUpdateGames(
-    gameUpdates,
-    libraries,
-    queueElements,
-    libraryStatus
-  ).filter((game) => !isInQueueOrActive(game, queueElements, libraryStatus))
 }
 
 function findQueueElement(
@@ -324,4 +235,24 @@ export function buildUpdateRows(args: {
 
 export function isActionableRow(row: UpdateRow): boolean {
   return row.state === 'available' || row.state === 'failed'
+}
+
+export function validUpdateSizeBytes(bytes: unknown): bytes is number {
+  return typeof bytes === 'number' && Number.isFinite(bytes) && bytes > 0
+}
+
+export function getUpdateSizeKey(
+  game: Pick<GameInfo, 'app_name' | 'runner'>
+): string {
+  return `${game.app_name}_${game.runner}`
+}
+
+export function getRowSizeBytes(
+  row: UpdateRow,
+  cache: Record<string, number | undefined>
+): number | undefined {
+  const queueSize = row.queueElement?.params?.sizeBytes
+  if (validUpdateSizeBytes(queueSize)) return queueSize
+  const cached = cache[getUpdateSizeKey(row.game)]
+  return validUpdateSizeBytes(cached) ? cached : undefined
 }
