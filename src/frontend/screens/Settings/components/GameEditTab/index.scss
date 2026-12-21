@@ -3,7 +3,30 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-md);
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
+}
+
+.gameEditTab .SettingsCard {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gameEditTab .textInputFieldWrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gameEditTab .textInputFieldWrapper input[type='text'],
+.gameEditTab .textInputFieldWrapper input[type='password'] {
+  min-width: 0;
+}
+
+.gameEditTab .Alert {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .gameEditTab__field {
@@ -25,6 +48,7 @@
   font-size: var(--body-sm);
   line-height: var(--leading-snug, 1.3);
   color: var(--on-panel-muted, var(--text-secondary));
+  overflow-wrap: anywhere;
 }
 
 .gameEditTab__platformValue {
@@ -47,6 +71,15 @@
 .sideloadArtworkFields.gameEditTab__artwork .sideloadImagesPreview {
   width: 100%;
   min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.sideloadArtworkFields.gameEditTab__artwork .sideloadImagesMain,
+.sideloadArtworkFields.gameEditTab__artwork .sideloadImagesForm,
+.sideloadArtworkFields.gameEditTab__artwork .sideloadImages {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .gameEditTab .proton-shortcuts {
@@ -62,6 +95,9 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-sm-fixed);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding-block: var(--space-md-fixed);
   background: var(--modal-background);
   border-top: 1px solid var(--panel-divider, var(--divider));
@@ -70,12 +106,15 @@
 .gameEditTab__status {
   display: flex;
   flex: 1 1 10rem;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xs-fixed);
   min-width: 0;
+  max-width: 100%;
   font-size: var(--body-sm);
   line-height: var(--leading-snug, 1.3);
   color: var(--on-panel-muted, var(--text-secondary));
+  overflow-wrap: anywhere;
 }
 
 .gameEditTab__status:focus {
@@ -101,10 +140,13 @@
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-sm-fixed);
+  min-width: 0;
+  max-width: 100%;
   margin-inline-start: auto;
 
   .Button {
     flex-shrink: 0;
+    max-width: 100%;
   }
 }
 
@@ -115,5 +157,136 @@
 
   .sideloadArtworkFields.gameEditTab__artwork .sideloadImagesPreview {
     max-width: 240px;
+  }
+}
+
+@container (max-width: 420px) {
+  .gameEditTab .SettingsCard {
+    padding: var(--space-sm-fixed);
+  }
+
+  .gameEditTab .SettingsCard__header {
+    gap: var(--space-xs-fixed);
+    margin-block-end: var(--space-sm-fixed);
+  }
+
+  .sideloadArtworkFields.gameEditTab__artwork {
+    gap: var(--space-sm-fixed);
+  }
+
+  .sideloadArtworkFields.gameEditTab__artwork .sideloadImagesPreview {
+    gap: var(--space-sm-fixed);
+    padding: var(--space-sm-fixed);
+  }
+
+  .gameEditTab__footerActions .Button {
+    padding-inline: var(--space-sm-fixed);
+  }
+}
+
+@container (max-width: 260px) {
+  .gameEditTab .SettingsCard {
+    padding: var(--space-2xs-fixed);
+  }
+
+  .gameEditTab .SettingsCard__title {
+    font-size: var(--body-md);
+  }
+
+  .gameEditTab .SettingsCard__header {
+    gap: var(--space-2xs-fixed);
+    margin-block-end: var(--space-2xs-fixed);
+  }
+
+  .sideloadArtworkFields.gameEditTab__artwork .sideloadImagesPreview {
+    gap: var(--space-2xs-fixed);
+    padding: var(--space-2xs-fixed);
+    border-width: 1px;
+  }
+
+  .sideloadArtworkFields.gameEditTab__artwork
+    .sideloadImagesPreview
+    .sideloadImages {
+    gap: var(--space-xs-fixed);
+  }
+
+  .sideloadArtworkFields.gameEditTab__artwork
+    .sideloadImagesPreview
+    .sideloadImagesPreview__caption {
+    letter-spacing: 0;
+  }
+
+  .gameEditTab__footer {
+    padding-block: var(--space-2xs-fixed);
+  }
+}
+
+@container (max-width: 180px) {
+  .gameEditTab .gameEditTab__platformRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs-fixed);
+  }
+
+  .gameEditTab .gameEditTab__platformRow .SettingRow__text {
+    width: 100%;
+  }
+
+  .gameEditTab .gameEditTab__platformRow > .SettingRow__control {
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+
+  .gameEditTab .gameEditTab__platformValue {
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    font-size: var(--body-sm);
+  }
+
+  .gameEditTab .gameEditTab__platformValue > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px), (max-height: 300px) {
+  .gameEditTab__footer {
+    gap: var(--space-2xs-fixed);
+    padding-block: var(--space-2xs-fixed);
+  }
+
+  .gameEditTab__status {
+    flex-basis: auto;
+    font-size: var(--text-xs);
+  }
+
+  .gameEditTab__footerActions {
+    gap: var(--space-2xs-fixed);
+  }
+
+  .gameEditTab__footerActions .Button {
+    padding-inline: var(--space-xs-fixed);
+  }
+}
+
+@media (max-width: 220px) {
+  .gameEditTab__footerActions {
+    width: 100%;
+  }
+
+  .gameEditTab__footerActions .Button {
+    flex-shrink: 1;
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding-inline: 0;
+    padding-block: var(--space-2xs-fixed);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug, 1.3);
+    white-space: normal;
+    text-align: center;
   }
 }

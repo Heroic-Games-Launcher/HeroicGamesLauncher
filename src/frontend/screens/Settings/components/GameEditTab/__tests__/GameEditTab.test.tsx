@@ -227,6 +227,9 @@ describe('GameEditTab fields', () => {
       screen.getByRole('button', { name: 'Discard changes' })
     ).toBeDisabled()
     expect(document.querySelector('.gameEditTab__status')).toBeEmptyDOMElement()
+    expect(
+      document.querySelector('.sideloadImages img.heroImage')
+    ).toBeInTheDocument()
   })
 
   it('strips special characters from the title', () => {
