@@ -5,7 +5,6 @@ import { useContext, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   AdvertiseAvxForRosetta,
-  AlternativeExe,
   AutoDXVK,
   AutoDXVKNVAPI,
   AutoVKD3D,
@@ -72,7 +71,7 @@ import { GameInfo } from 'common/types'
 import DisableUMU from '../../components/DisableUMU'
 import VerboseLogs from '../../components/VerboseLogs'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
-import SideloadAppEditor from '../../components/SideloadAppEditor'
+import GameEditTab from '../../components/GameEditTab'
 
 const windowsPlatforms = ['Win32', 'Windows', 'windows']
 function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
@@ -96,14 +95,14 @@ function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
 interface Props {
   // Overrides the remembered tab
   initialTab?: string
-  onSideloadDirtyChange?: (dirty: boolean) => void
-  onSideloadTitleSaved?: (title: string) => void
+  onEditDirtyChange?: (dirty: boolean) => void
+  onEditTitleSaved?: (title: string) => void
 }
 
 export default function GamesSettings({
   initialTab,
-  onSideloadDirtyChange,
-  onSideloadTitleSaved
+  onEditDirtyChange,
+  onEditTitleSaved
 }: Props = {}) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
@@ -209,13 +208,20 @@ export default function GamesSettings({
   const showOtherTab = shouldShowSettings('other')
   const showWineTab = shouldShowSettings('wine')
 
+  const hasGame = Boolean(gameInfo) && !isDefault
+  const isStore = hasGame && !isSideloaded
+  const singleEditPanel =
+    (isSideloaded && isBrowserGame) ||
+    (isStore && Boolean(gameInfo) && !gameInfo?.is_installed)
+
   const settingsTabs: TabItem<string>[] = []
-  if (isSideloaded)
-    settingsTabs.push({
-      value: 'app',
-      label: t('settings.navbar.app', 'App')
-    })
-  if (!(isSideloaded && isBrowserGame)) {
+  if (singleEditPanel) {
+    if (hasGame)
+      settingsTabs.push({
+        value: 'edit',
+        label: t('settings.navbar.edit', 'Edit')
+      })
+  } else {
     if (showWineTab)
       settingsTabs.push({
         value: 'wine',
@@ -245,12 +251,25 @@ export default function GamesSettings({
         value: 'legacy',
         label: t('settings.navbar.legacy', 'Legacy')
       })
+    if (hasGame) {
+      const editTab: TabItem<string> = {
+        value: 'edit',
+        label: t('settings.navbar.edit', 'Edit')
+      }
+      const legacyIndex = settingsTabs.findIndex(
+        (tab) => tab.value === 'legacy'
+      )
+      if (legacyIndex === -1) settingsTabs.push(editTab)
+      else settingsTabs.splice(legacyIndex, 0, editTab)
+    }
   }
 
-  const activeTab = settingsTabs.some((tab) => tab.value === value)
-    ? value
+  const hasEditTab = settingsTabs.some((tab) => tab.value === 'edit')
+  const normalizedValue = value === 'app' && hasEditTab ? 'edit' : value
+  const activeTab = settingsTabs.some((tab) => tab.value === normalizedValue)
+    ? normalizedValue
     : settingsTabs[0].value
-  const showTablist = !(isSideloaded && isBrowserGame)
+  const showTablist = !singleEditPanel
 
   return (
     <>
@@ -276,34 +295,33 @@ export default function GamesSettings({
         </Alert>
       )}
 
-      {isSideloaded && gameInfo && !isBrowserGame && (
-        <TabPanel
-          value={activeTab}
-          idPrefix="settings-games"
-          index={'app'}
-          keepMounted
+      {singleEditPanel && hasGame && gameInfo && (
+        <section
+          className="gameEditPanel"
+          aria-label={t('settings.navbar.edit', 'Edit')}
         >
-          <SideloadAppEditor
-            onDirtyChange={onSideloadDirtyChange}
-            onTitleSaved={onSideloadTitleSaved}
+          <GameEditTab
+            onDirtyChange={onEditDirtyChange}
+            onTitleSaved={onEditTitleSaved}
           />
-        </TabPanel>
+        </section>
       )}
 
-      {isSideloaded && gameInfo && isBrowserGame && (
-        <div
-          className="sideloadAppPanel"
-          aria-label={t('settings.navbar.app', 'App')}
-        >
-          <SideloadAppEditor
-            onDirtyChange={onSideloadDirtyChange}
-            onTitleSaved={onSideloadTitleSaved}
-          />
-        </div>
-      )}
-
-      {!(isSideloaded && isBrowserGame) && (
+      {!singleEditPanel && (
         <>
+          {hasGame && gameInfo && (
+            <TabPanel
+              value={activeTab}
+              idPrefix="settings-games"
+              index={'edit'}
+              keepMounted
+            >
+              <GameEditTab
+                onDirtyChange={onEditDirtyChange}
+                onTitleSaved={onEditTitleSaved}
+              />
+            </TabPanel>
+          )}
           <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
             <SettingsCard
               glyph={WineIcon}
@@ -404,7 +422,6 @@ export default function GamesSettings({
                 </>
               )}
               <VerboseLogs />
-              <AlternativeExe />
               <LaunchOptionSelector />
               <LauncherArgs />
             </SettingsCard>
@@ -511,7 +528,7 @@ export default function GamesSettings({
         </>
       )}
 
-      {!isDefault && !(isSideloaded && activeTab === 'app') && <FooterInfo />}
+      {!isDefault && activeTab !== 'edit' && <FooterInfo />}
     </>
   )
 }
