@@ -222,15 +222,14 @@ export default React.memo(function HeroicVersion({
               <Icon glyph={RefreshCw} size="lg" />
             </button>
             {isReleaseListOpen && (
-              <div
+              <section
                 id="heroic-update-list"
                 className="heroicUpdate__popover"
                 style={popoverStyle}
-                role="dialog"
                 aria-labelledby="heroic-update-title"
               >
                 {updateContent}
-              </div>
+              </section>
             )}
           </div>
         ) : (

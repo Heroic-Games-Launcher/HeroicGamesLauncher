@@ -188,7 +188,16 @@ export const CollapsedWithUpdatePopover: Story = {
     })
     await userEvent.click(trigger)
     await expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    await expect(await screen.findByRole('dialog')).toBeInTheDocument()
+    await expect(screen.queryByRole('dialog')).toBeNull()
+    const popover = await screen.findByRole('region', {
+      name: 'Update available!'
+    })
+    await expect(popover).toBeInTheDocument()
+    await expect(popover).toHaveAttribute('id', 'heroic-update-list')
+    await expect(trigger).toHaveAttribute(
+      'aria-controls',
+      popover.getAttribute('id')
+    )
     await expect(
       screen.getByRole('link', { name: /Stable\s*v3\.0\.1/ })
     ).toBeInTheDocument()
