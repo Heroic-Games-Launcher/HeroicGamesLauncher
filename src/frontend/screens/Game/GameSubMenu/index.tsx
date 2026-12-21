@@ -17,7 +17,6 @@ import SteamMoveModal from './SteamMoveModal'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import GameContext from '../GameContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 
 import {
   ArrowUpCircle,
@@ -230,21 +229,7 @@ export default function GamesSubmenu({
   }
 
   function handleEdit() {
-    if (isSideloaded) {
-      openGameSettingsModal(gameInfo, 'app')
-      return
-    }
-
-    showDialogModal({
-      showDialog: true,
-      title: t('edit-game.title', 'Edit Game'),
-      message: (
-        <EditGameDialog
-          gameInfo={gameInfo}
-          backdropClick={() => showDialogModal({ showDialog: false })}
-        />
-      )
-    })
+    openGameSettingsModal(gameInfo, 'edit')
   }
 
   async function handleEosOverlay() {
