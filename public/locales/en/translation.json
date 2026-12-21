@@ -1328,7 +1328,6 @@
         "backupSaves": "Back up saves on every sync",
         "backupSaves-description": "Store a backup of changed save files on every sync",
         "before-launch-script-path": "Select a script to run before the game is launched",
-        "change-target-exe": "Select an alternative EXE to run",
         "checkForUpdatesOnStartup": "Check for Heroic updates on startup",
         "checkForUpdatesOnStartup-description": "Look for a new Heroic version every time the app opens",
         "crossover-version": "Crossover/Wine version",
@@ -1748,6 +1747,33 @@
             "installing": "Installing EAC runtime...",
             "name": "EasyAntiCheat runtime (legacy)"
         },
+        "edit": {
+            "artwork": "Artwork",
+            "browserUrl": "Browser URL",
+            "details": "Details",
+            "discard": "Discard changes",
+            "error": {
+                "browserUrl": "Enter a valid URL",
+                "executable": "Select an executable",
+                "title": "Enter a title"
+            },
+            "executable": "Executable",
+            "executableOverride": "Executable override",
+            "executableOverrideHint": "Optional. Run this executable instead of the game's default one.",
+            "executableOverridePlaceholder": "Use the game's default executable",
+            "heroArt": "Cover/Hero art",
+            "keepEditing": "Keep editing",
+            "launch": "Launch",
+            "platform": "Platform",
+            "reset": "Reset to default",
+            "save": "Save changes",
+            "saved": "Changes saved",
+            "squareArt": "Square art",
+            "storeLinkHint": "This entry launches through its store link. Choose an executable only if you want to launch it directly instead.",
+            "unsaved": "Unsaved changes",
+            "unsavedMessage": "Your changes to {{title}} have not been saved.",
+            "unsavedTitle": "Discard unsaved changes?"
+        },
         "gameMode": {
             "eacRuntimeEnabled": {
                 "message": "The EAC runtime is enabled, which won't function correctly without GameMode. Do you want to disable the EAC runtime and GameMode?",
@@ -1803,8 +1829,8 @@
         },
         "navbar": {
             "advanced": "Advanced",
-            "app": "App",
             "categories": "Categories",
+            "edit": "Edit",
             "gamepad": "Gamepad",
             "games_settings_defaults": "Game defaults",
             "gamescope": "Gamescope",
@@ -1877,29 +1903,6 @@
             "winePerformance": "Performance",
             "wineTools": "Tools",
             "wineVersion": "Wine"
-        },
-        "sideload": {
-            "artwork": "Artwork",
-            "browserUrl": "Browser URL",
-            "details": "App details",
-            "discard": "Discard changes",
-            "error": {
-                "browserUrl": "Enter a valid URL",
-                "executable": "Select an executable",
-                "title": "Enter a title"
-            },
-            "executable": "Executable",
-            "heroArt": "Cover/Hero art",
-            "keepEditing": "Keep editing",
-            "launch": "Launch",
-            "platform": "Platform",
-            "save": "Save changes",
-            "saved": "Changes saved",
-            "squareArt": "Square art",
-            "storeLinkHint": "This entry launches through its store link. Choose an executable only if you want to launch it directly instead.",
-            "unsaved": "Unsaved changes",
-            "unsavedMessage": "Your changes to {{title}} have not been saved.",
-            "unsavedTitle": "Discard unsaved changes?"
         },
         "steamgriddb": {
             "apikey": {

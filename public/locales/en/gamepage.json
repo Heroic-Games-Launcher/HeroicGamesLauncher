@@ -136,21 +136,10 @@
     "cloud_save_unsupported": "Unsupported",
     "disabled": "Disabled",
     "edit-game": {
-        "advanced": "Advanced",
-        "cover": "Cover Art",
-        "info": {
-            "cover": "Cover Image",
-            "square": "Square Image"
-        },
-        "placeholder": {
-            "image": "Paste an image URL"
-        },
-        "reset": "Reset to default",
         "sgdb": {
             "no-key-link": "Settings → Advanced",
             "no-key-prefix": "To search SteamGridDB for cover art, add an API key in"
         },
-        "square": "Square Art",
         "title": "Edit Game"
     },
     "enabled": "Enabled",
