@@ -1,4 +1,4 @@
-.sideloadAppEditor {
+.gameEditTab {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -6,21 +6,28 @@
   min-width: 0;
 }
 
-.sideloadAppEditor__field {
+.gameEditTab__field {
   display: flex;
   flex-direction: column;
   gap: var(--space-2xs);
   min-width: 0;
 }
 
-.sideloadAppEditor__error {
+.gameEditTab__error {
   margin: 0;
   font-size: var(--body-sm);
   line-height: var(--leading-snug, 1.3);
   color: var(--text-destructive, var(--status-danger));
 }
 
-.sideloadAppEditor__platformValue {
+.gameEditTab__hint {
+  margin: 0;
+  font-size: var(--body-sm);
+  line-height: var(--leading-snug, 1.3);
+  color: var(--on-panel-muted, var(--text-secondary));
+}
+
+.gameEditTab__platformValue {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs-fixed);
@@ -28,7 +35,7 @@
   color: var(--on-panel, var(--text-default));
 }
 
-.sideloadArtworkFields.sideloadAppEditor__artwork {
+.sideloadArtworkFields.gameEditTab__artwork {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
   align-items: start;
@@ -37,16 +44,16 @@
   border-bottom: none;
 }
 
-.sideloadArtworkFields.sideloadAppEditor__artwork .sideloadImagesPreview {
+.sideloadArtworkFields.gameEditTab__artwork .sideloadImagesPreview {
   width: 100%;
   min-width: 0;
 }
 
-.sideloadAppEditor .proton-shortcuts {
+.gameEditTab .proton-shortcuts {
   justify-content: flex-start;
 }
 
-.sideloadAppEditor__footer {
+.gameEditTab__footer {
   position: sticky;
   bottom: 0;
   z-index: 2;
@@ -60,7 +67,7 @@
   border-top: 1px solid var(--panel-divider, var(--divider));
 }
 
-.sideloadAppEditor__status {
+.gameEditTab__status {
   display: flex;
   flex: 1 1 10rem;
   align-items: center;
@@ -71,15 +78,15 @@
   color: var(--on-panel-muted, var(--text-secondary));
 }
 
-.sideloadAppEditor__status:focus {
+.gameEditTab__status:focus {
   outline: none;
 }
 
-.sideloadAppEditor__status--saved {
+.gameEditTab__status--saved {
   color: var(--text-success, var(--on-panel));
 }
 
-.sideloadAppEditor__statusDot {
+.gameEditTab__statusDot {
   width: 8px;
   height: 8px;
   flex-shrink: 0;
@@ -87,7 +94,7 @@
   background: var(--accent);
 }
 
-.sideloadAppEditor__footerActions {
+.gameEditTab__footerActions {
   display: flex;
   flex: 1 1 auto;
   flex-wrap: wrap;
@@ -102,11 +109,11 @@
 }
 
 @container (max-width: 620px) {
-  .sideloadArtworkFields.sideloadAppEditor__artwork {
+  .sideloadArtworkFields.gameEditTab__artwork {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .sideloadArtworkFields.sideloadAppEditor__artwork .sideloadImagesPreview {
+  .sideloadArtworkFields.gameEditTab__artwork .sideloadImagesPreview {
     max-width: 240px;
   }
 }

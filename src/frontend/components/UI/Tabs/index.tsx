@@ -51,12 +51,19 @@ export default function Tabs<T extends string>({
 }: TabsProps<T>) {
   const tabsRef = useRef<Array<HTMLButtonElement | null>>([])
   const rootRef = useRef<HTMLDivElement>(null)
+  const itemValues = items.map((item) => item.value).join('|')
+
+  const scrollTabIntoView = (tab: HTMLElement | null | undefined) => {
+    tab?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+  }
 
   const focusTab = (index: number) => {
     const next = items[index]
     if (!next) return
 
-    tabsRef.current[index]?.focus()
+    const button = tabsRef.current[index]
+    button?.focus()
+    scrollTabIntoView(button)
     if (activation === 'auto') {
       onChange(next.value)
     }
@@ -96,6 +103,11 @@ export default function Tabs<T extends string>({
     event.preventDefault()
     focusTab(next)
   }
+
+  useEffect(() => {
+    const selectedIndex = itemValues.split('|').indexOf(value)
+    scrollTabIntoView(tabsRef.current[selectedIndex])
+  }, [value, itemValues])
 
   useEffect(() => {
     if (!gamepadNavigation) return
@@ -148,6 +160,7 @@ export default function Tabs<T extends string>({
 
       rememberGamepadTabListForFocus(root)
       next.click()
+      scrollTabIntoView(next)
       requestAnimationFrame(() => {
         const panelId = next.getAttribute('aria-controls')
         const panel = panelId ? document.getElementById(panelId) : null

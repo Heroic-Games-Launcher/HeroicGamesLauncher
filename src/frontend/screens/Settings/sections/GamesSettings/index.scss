@@ -93,3 +93,9 @@ details {
 .Field {
   text-align: left;
 }
+
+.gameEditPanel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
