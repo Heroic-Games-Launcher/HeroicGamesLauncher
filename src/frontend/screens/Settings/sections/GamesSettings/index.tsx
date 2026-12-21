@@ -72,6 +72,7 @@ import { GameInfo } from 'common/types'
 import DisableUMU from '../../components/DisableUMU'
 import VerboseLogs from '../../components/VerboseLogs'
 import { focusFirstSettingsControl } from 'frontend/helpers/settingsFocus'
+import SideloadAppEditor from '../../components/SideloadAppEditor'
 
 const windowsPlatforms = ['Win32', 'Windows', 'windows']
 function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
@@ -95,9 +96,15 @@ function getStartingTab(platform: string, gameInfo?: GameInfo | null): string {
 interface Props {
   // Overrides the remembered tab
   initialTab?: string
+  onSideloadDirtyChange?: (dirty: boolean) => void
+  onSideloadTitleSaved?: (title: string) => void
 }
 
-export default function GamesSettings({ initialTab }: Props = {}) {
+export default function GamesSettings({
+  initialTab,
+  onSideloadDirtyChange,
+  onSideloadTitleSaved
+}: Props = {}) {
   const { t } = useTranslation()
   const { platform } = useContext(ContextProvider)
   const { isDefault, appName, gameInfo } = useContext(SettingsContext)
@@ -203,52 +210,62 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const showWineTab = shouldShowSettings('wine')
 
   const settingsTabs: TabItem<string>[] = []
-  if (showWineTab)
+  if (isSideloaded)
     settingsTabs.push({
-      value: 'wine',
-      label: t('settings.section.wineVersion', 'Wine')
+      value: 'app',
+      label: t('settings.navbar.app', 'App')
     })
-  if (showOtherTab)
+  if (!(isSideloaded && isBrowserGame)) {
+    if (showWineTab)
+      settingsTabs.push({
+        value: 'wine',
+        label: t('settings.section.wineVersion', 'Wine')
+      })
+    if (showOtherTab)
+      settingsTabs.push({
+        value: 'other',
+        label: t('settings.navbar.other', 'Other')
+      })
     settingsTabs.push({
-      value: 'other',
-      label: t('settings.navbar.other', 'Other')
+      value: 'advanced',
+      label: t('settings.navbar.advanced', 'Advanced')
     })
-  settingsTabs.push({
-    value: 'advanced',
-    label: t('settings.navbar.advanced', 'Advanced')
-  })
-  if (showCloudSavesTab)
-    settingsTabs.push({
-      value: 'saves',
-      label: t('settings.navbar.sync', 'Cloud saves sync')
-    })
-  if (isLinux)
-    settingsTabs.push({
-      value: 'gamescope',
-      label: t('settings.navbar.gamescope', 'Gamescope')
-    })
-  if (isLinux && !isNative)
-    settingsTabs.push({
-      value: 'legacy',
-      label: t('settings.navbar.legacy', 'Legacy')
-    })
+    if (showCloudSavesTab)
+      settingsTabs.push({
+        value: 'saves',
+        label: t('settings.navbar.sync', 'Cloud saves sync')
+      })
+    if (isLinux)
+      settingsTabs.push({
+        value: 'gamescope',
+        label: t('settings.navbar.gamescope', 'Gamescope')
+      })
+    if (isLinux && !isNative)
+      settingsTabs.push({
+        value: 'legacy',
+        label: t('settings.navbar.legacy', 'Legacy')
+      })
+  }
 
   const activeTab = settingsTabs.some((tab) => tab.value === value)
     ? value
     : settingsTabs[0].value
+  const showTablist = settingsTabs.length > 1
 
   return (
     <>
-      <Tabs
-        items={settingsTabs}
-        value={activeTab}
-        onChange={handleChange}
-        aria-label={t('settings.navbar.tabs', 'Settings sections')}
-        className="settingsTabs"
-        idPrefix="settings-games"
-        activation="manual"
-        gamepadNavigation
-      />
+      {showTablist && (
+        <Tabs
+          items={settingsTabs}
+          value={activeTab}
+          onChange={handleChange}
+          aria-label={t('settings.navbar.tabs', 'Settings sections')}
+          className="settingsTabs"
+          idPrefix="settings-games"
+          activation="manual"
+          gamepadNavigation
+        />
+      )}
 
       {isDefault && (
         <Alert variant="warning">
@@ -257,6 +274,32 @@ export default function GamesSettings({ initialTab }: Props = {}) {
             'Changes in this section only apply as default values when installing games. If you want to change the settings of an already installed game, use the settings button in the game page.'
           )}
         </Alert>
+      )}
+
+      {isSideloaded && gameInfo && !isBrowserGame && (
+        <TabPanel
+          value={activeTab}
+          idPrefix="settings-games"
+          index={'app'}
+          keepMounted
+        >
+          <SideloadAppEditor
+            onDirtyChange={onSideloadDirtyChange}
+            onTitleSaved={onSideloadTitleSaved}
+          />
+        </TabPanel>
+      )}
+
+      {isSideloaded && gameInfo && isBrowserGame && (
+        <div
+          className="sideloadAppPanel"
+          aria-label={t('settings.navbar.app', 'App')}
+        >
+          <SideloadAppEditor
+            onDirtyChange={onSideloadDirtyChange}
+            onTitleSaved={onSideloadTitleSaved}
+          />
+        </div>
       )}
 
       <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
@@ -441,7 +484,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
         </TabPanel>
       )}
 
-      {!isDefault && <FooterInfo />}
+      {!isDefault && !(isSideloaded && activeTab === 'app') && <FooterInfo />}
     </>
   )
 }

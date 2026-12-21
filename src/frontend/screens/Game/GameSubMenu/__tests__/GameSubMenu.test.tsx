@@ -15,15 +15,16 @@ jest.mock('react-i18next', () => ({
   })
 }))
 
+const mockOpenGameSettingsModal = jest.fn()
+
 jest.mock('frontend/state/GlobalStateV2', () => ({
   __esModule: true,
   default: {
-    keys: () => ({ openGameCategoriesModal: jest.fn() })
+    keys: () => ({
+      openGameCategoriesModal: jest.fn(),
+      openGameSettingsModal: mockOpenGameSettingsModal
+    })
   }
-}))
-
-jest.mock('frontend/state/InstallGameModal', () => ({
-  openInstallGameModal: jest.fn()
 }))
 
 jest.mock('frontend/helpers', () => ({
