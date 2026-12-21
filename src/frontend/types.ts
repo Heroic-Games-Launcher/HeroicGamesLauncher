@@ -301,12 +301,12 @@ export interface LibraryContextType {
   setShowSupportOfflineOnly: (value: boolean) => void
   showThirdPartyManagedOnly: boolean
   setShowThirdPartyManagedOnly: (value: boolean) => void
-  showFreeOnly: boolean
-  setShowFreeOnly: (value: boolean) => void
-  showBundlesOnly: boolean
-  setShowBundlesOnly: (value: boolean) => void
-  showItchioSoftwareOnly: boolean
-  setShowItchioSoftwareOnly: (value: boolean) => void
+  showFreeGames: boolean
+  setShowFreeGames: (value: boolean) => void
+  showItchioBundles: boolean
+  setShowItchioBundles: (value: boolean) => void
+  showItchioSoftware: boolean
+  setShowItchioSoftware: (value: boolean) => void
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void

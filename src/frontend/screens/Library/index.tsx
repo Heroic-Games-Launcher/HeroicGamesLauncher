@@ -36,7 +36,12 @@ import {
 import { isGameHidden } from 'frontend/helpers/hiddenGames'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
-import { matchesItchioFilters } from './itchioFilters'
+import {
+  hasItchioBundleGames,
+  hasItchioFreeGames,
+  hasItchioSoftwareGames,
+  isItchioGameIncluded
+} from './itchioFilters'
 import { Category, PlatformsFilters, StoresFilters } from 'frontend/types'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import EmptyLibraryMessage from './components/EmptyLibrary'
@@ -234,33 +239,62 @@ export default React.memo(function Library(): JSX.Element {
     setShowSteamOwnedOnly(value)
   }
 
-  // Provenance of itch.io games: free, bundle and software games are owned
-  // like any other, so these narrow the list instead of adding a store.
-  // Bundle and software games are hidden unless their filter is on, so
-  // libraries with large bundles are not flooded by them.
-  const [showFreeOnly, setShowFreeOnly] = useState(
+  // Visibility toggles for itch.io category games (free, bundles, software).
+  // Each toggle adds its category on top of the selected stores instead of
+  // narrowing the list; category games stay hidden unless their toggle is on.
+  const [showFreeGames, setShowFreeGames] = useState(
     JSON.parse(storage.getItem('show_free_only') || 'false')
   )
-  const handleShowFreeOnly = (value: boolean) => {
+  const handleShowFreeGames = (value: boolean) => {
     storage.setItem('show_free_only', JSON.stringify(value))
-    setShowFreeOnly(value)
+    setShowFreeGames(value)
   }
 
-  const [showBundlesOnly, setShowBundlesOnly] = useState(
+  const [showItchioBundles, setShowItchioBundles] = useState(
     JSON.parse(storage.getItem('show_bundles_only') || 'false')
   )
-  const handleShowBundlesOnly = (value: boolean) => {
+  const handleShowItchioBundles = (value: boolean) => {
     storage.setItem('show_bundles_only', JSON.stringify(value))
-    setShowBundlesOnly(value)
+    setShowItchioBundles(value)
   }
 
-  const [showItchioSoftwareOnly, setShowItchioSoftwareOnly] = useState(
+  const [showItchioSoftware, setShowItchioSoftware] = useState(
     JSON.parse(storage.getItem('show_itchio_software_only') || 'false')
   )
-  const handleShowItchioSoftwareOnly = (value: boolean) => {
+  const handleShowItchioSoftware = (value: boolean) => {
     storage.setItem('show_itchio_software_only', JSON.stringify(value))
-    setShowItchioSoftwareOnly(value)
+    setShowItchioSoftware(value)
   }
+
+  const itchioHasBundleGames = hasItchioBundleGames(itchio.library)
+  const itchioHasFreeGames = hasItchioFreeGames(itchio.library)
+  const itchioHasSoftwareGames = hasItchioSoftwareGames(itchio.library)
+
+  useEffect(() => {
+    if (!itchio.username || refreshing || refreshingInTheBackground) {
+      return
+    }
+
+    if (showFreeGames && !itchioHasFreeGames) {
+      handleShowFreeGames(false)
+    }
+    if (showItchioBundles && !itchioHasBundleGames) {
+      handleShowItchioBundles(false)
+    }
+    if (showItchioSoftware && !itchioHasSoftwareGames) {
+      handleShowItchioSoftware(false)
+    }
+  }, [
+    itchio.username,
+    itchioHasFreeGames,
+    itchioHasBundleGames,
+    itchioHasSoftwareGames,
+    refreshing,
+    refreshingInTheBackground,
+    showFreeGames,
+    showItchioBundles,
+    showItchioSoftware
+  ])
 
   const [showCategories, setShowCategories] = useState(false)
 
@@ -543,7 +577,8 @@ export default React.memo(function Library(): JSX.Element {
       humbleBundle.email && displayedStores.includes('humble-bundle')
     const showSideloaded = displayedStores.includes('sideload')
     const showZoom = zoom.username && displayedStores.includes('zoom')
-    const showItchio = itchio.username && displayedStores.includes('itchio')
+    const showItchioStore =
+      !!itchio.username && displayedStores.includes('itchio')
     const showSteam = steam.enabled && displayedStores.includes('steam')
 
     const epicLibrary = showEpic ? epic.library : []
@@ -551,7 +586,15 @@ export default React.memo(function Library(): JSX.Element {
     const sideloadedApps = showSideloaded ? sideloadedLibrary : []
     const amazonLibrary = showAmazon ? amazon.library : []
     const zoomLibrary = showZoom ? zoom.library : []
-    const itchioLibrary = showItchio ? itchio.library : []
+    const itchioLibrary = itchio.username
+      ? itchio.library.filter((game) =>
+          isItchioGameIncluded(game, showItchioStore, {
+            showBundles: showItchioBundles,
+            showFree: showFreeGames,
+            showSoftware: showItchioSoftware
+          })
+        )
+      : []
     const steamLibrary = showSteam ? steam.library : []
     const humbleBundleLibrary = showHumbleBundle ? humbleBundle.library : []
 
@@ -626,16 +669,6 @@ export default React.memo(function Library(): JSX.Element {
         // Only hides Steam family-shared games; games from other stores (and
         // owned Steam games) are left untouched.
         library = library.filter((game) => !game.isFamilyShare)
-      }
-
-      if (showFreeOnly && itchio.username) {
-        library = library.filter((game) => game.itchio_status === 'free')
-      }
-
-      if (itchio.username) {
-        library = library.filter((game) =>
-          matchesItchioFilters(game, showBundlesOnly, showItchioSoftwareOnly)
-        )
       }
 
       if (!showNonAvailable) {
@@ -728,9 +761,9 @@ export default React.memo(function Library(): JSX.Element {
     showThirdPartyManagedOnly,
     showUpdatesOnly,
     showSteamOwnedOnly,
-    showFreeOnly,
-    showBundlesOnly,
-    showItchioSoftwareOnly,
+    showFreeGames,
+    showItchioBundles,
+    showItchioSoftware,
     gameUpdates
   ])
 
@@ -826,12 +859,12 @@ export default React.memo(function Library(): JSX.Element {
         setShowUpdatesOnly: handleShowUpdatesOnly,
         showSteamOwnedOnly,
         setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
-        showFreeOnly,
-        setShowFreeOnly: handleShowFreeOnly,
-        showBundlesOnly,
-        setShowBundlesOnly: handleShowBundlesOnly,
-        showItchioSoftwareOnly,
-        setShowItchioSoftwareOnly: handleShowItchioSoftwareOnly,
+        showFreeGames,
+        setShowFreeGames: handleShowFreeGames,
+        showItchioBundles,
+        setShowItchioBundles: handleShowItchioBundles,
+        showItchioSoftware,
+        setShowItchioSoftware: handleShowItchioSoftware,
         sortDescending,
         sortInstalled,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),
