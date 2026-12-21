@@ -9,8 +9,9 @@ export const SIDELOAD_IMAGE_FILTERS: Electron.FileFilter[] = [
 ]
 
 export function getSideloadFileFilters(
-  platform: InstallPlatform
+  platform: InstallPlatform | undefined
 ): Electron.FileFilter[] {
+  if (!platform) return []
   switch (platform) {
     case 'Windows':
     case 'windows':

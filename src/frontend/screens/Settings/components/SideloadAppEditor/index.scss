@@ -1,0 +1,112 @@
+.sideloadAppEditor {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.sideloadAppEditor__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  min-width: 0;
+}
+
+.sideloadAppEditor__error {
+  margin: 0;
+  font-size: var(--body-sm);
+  line-height: var(--leading-snug, 1.3);
+  color: var(--text-destructive, var(--status-danger));
+}
+
+.sideloadAppEditor__platformValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs-fixed);
+  font-size: var(--body-md);
+  color: var(--on-panel, var(--text-default));
+}
+
+.sideloadArtworkFields.sideloadAppEditor__artwork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 240px);
+  align-items: start;
+  gap: var(--space-lg);
+  padding: 0;
+  border-bottom: none;
+}
+
+.sideloadArtworkFields.sideloadAppEditor__artwork .sideloadImagesPreview {
+  width: 100%;
+  min-width: 0;
+}
+
+.sideloadAppEditor .proton-shortcuts {
+  justify-content: flex-start;
+}
+
+.sideloadAppEditor__footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm-fixed);
+  padding-block: var(--space-md-fixed);
+  background: var(--modal-background);
+  border-top: 1px solid var(--panel-divider, var(--divider));
+}
+
+.sideloadAppEditor__status {
+  display: flex;
+  flex: 1 1 10rem;
+  align-items: center;
+  gap: var(--space-xs-fixed);
+  min-width: 0;
+  font-size: var(--body-sm);
+  line-height: var(--leading-snug, 1.3);
+  color: var(--on-panel-muted, var(--text-secondary));
+}
+
+.sideloadAppEditor__status:focus {
+  outline: none;
+}
+
+.sideloadAppEditor__status--saved {
+  color: var(--text-success, var(--on-panel));
+}
+
+.sideloadAppEditor__statusDot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.sideloadAppEditor__footerActions {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm-fixed);
+  margin-inline-start: auto;
+
+  .Button {
+    flex-shrink: 0;
+  }
+}
+
+@container (max-width: 620px) {
+  .sideloadArtworkFields.sideloadAppEditor__artwork {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sideloadArtworkFields.sideloadAppEditor__artwork .sideloadImagesPreview {
+    max-width: 240px;
+  }
+}
