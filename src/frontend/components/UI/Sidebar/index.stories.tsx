@@ -265,6 +265,7 @@ function collapsedStory(width: string): Story {
       const item = canvasElement.querySelector(
         '[data-tour="sidebar-downloads"]'
       ) as HTMLElement
+      const icon = item.querySelector('.Sidebar__itemIcon') as HTMLElement
       const indicator = item.querySelector(
         '.Sidebar__itemIndicator'
       ) as HTMLElement
@@ -275,13 +276,38 @@ function collapsedStory(width: string): Story {
       const badge = item.querySelector('.Sidebar__itemBadge') as HTMLElement
       await expect(indicator).not.toBeNull()
       await expect(getComputedStyle(count).display).toBe('none')
-      await expect(getComputedStyle(svg).width).toBe('14px')
-      const indicatorRect = indicator.getBoundingClientRect()
-      const badgeRect = badge.getBoundingClientRect()
-      await expect(indicatorRect.width).toBeGreaterThan(0)
+      await expect(getComputedStyle(svg).display).toBe('none')
+      const indicatorStyle = getComputedStyle(indicator)
+      await expect(indicatorStyle.width).toBe('6px')
+      await expect(indicatorStyle.height).toBe('6px')
       await expect(
-        indicatorRect.bottom <= badgeRect.top ||
-          indicatorRect.top >= badgeRect.bottom
+        parseFloat(indicatorStyle.borderTopLeftRadius)
+      ).toBeGreaterThanOrEqual(3)
+      await expect(indicatorStyle.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+      const indicatorRect = indicator.getBoundingClientRect()
+      const iconRect = icon.getBoundingClientRect()
+      const badgeRect = badge.getBoundingClientRect()
+      const itemRect = item.getBoundingClientRect()
+      await expect(indicatorRect.width).toBeCloseTo(6, 1)
+      await expect(indicatorRect.height).toBeCloseTo(6, 0)
+      // centered under the icon horizontally (LTR and RTL)
+      await expect(
+        Math.abs(
+          (indicatorRect.left + indicatorRect.right) / 2 -
+            (iconRect.left + iconRect.right) / 2
+        )
+      ).toBeLessThanOrEqual(0.5)
+      // 2px below the icon and 2px above the item base
+      await expect(indicatorRect.top).toBeGreaterThanOrEqual(
+        iconRect.bottom + 2
+      )
+      await expect(
+        Math.abs(itemRect.bottom - indicatorRect.bottom - 2)
+      ).toBeLessThanOrEqual(0.5)
+      // no intersection with the accent badge
+      await expect(
+        indicatorRect.top >= badgeRect.bottom + 12 ||
+          indicatorRect.bottom <= badgeRect.top - 12
       ).toBe(true)
     }
   }
@@ -290,3 +316,8 @@ function collapsedStory(width: string): Story {
 export const Collapsed60WithIndicatorAndBadge: Story = collapsedStory('60')
 
 export const Collapsed72WithIndicatorAndBadge: Story = collapsedStory('72')
+
+export const Collapsed60RtlWithIndicatorAndBadge: Story = {
+  ...collapsedStory('60'),
+  globals: { direction: 'rtl' }
+}

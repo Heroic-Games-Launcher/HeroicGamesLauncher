@@ -177,19 +177,23 @@
 
       .Sidebar__itemIndicator {
         position: absolute;
-        inset-inline-end: 6px;
+        inset-inline: 0;
         bottom: 2px;
+        width: 6px;
+        height: 6px;
         margin: 0;
+        margin-inline: auto; /* centraliza sob o icone em LTR e RTL */
+        border-radius: var(--radius-pill);
+        background: currentColor;
         gap: 0;
+      }
 
-        .Sidebar__itemIndicatorCount {
-          display: none;
-        }
+      .Sidebar__itemIndicator svg {
+        display: none;
+      }
 
-        svg {
-          width: 14px;
-          height: 14px;
-        }
+      .Sidebar__itemIndicator .Sidebar__itemIndicatorCount {
+        display: none;
       }
 
       .Sidebar__itemBadge {
