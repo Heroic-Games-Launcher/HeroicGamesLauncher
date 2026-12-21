@@ -10,8 +10,8 @@
   z-index: 10;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: min-content 2fr min-content min-content;
-  grid-template-areas: 'icon' 'links' 'utils' 'updates' 'version';
+  grid-template-rows: min-content 2fr min-content auto;
+  grid-template-areas: 'icon' 'links' 'utils' 'footer';
   grid-area: sidebar;
   padding: 0;
   font-family: var(--secondary-font-family);
@@ -58,16 +58,13 @@
     overflow-x: hidden;
   }
 
-  .heroicVersion {
-    grid-area: version;
-    margin: 0;
-    -webkit-app-region: no-drag;
-  }
-
-  .heroicNewReleases {
-    grid-area: updates;
-    margin-block: 0 var(--space-sm);
-    margin-inline: var(--sidebar-horizontal-padding) var(--space-3xs);
+  .heroicVersionContainer {
+    grid-area: footer;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    container-type: inline-size;
+    container-name: heroic-footer;
   }
 
   .Sidebar__section {

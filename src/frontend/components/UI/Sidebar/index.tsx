@@ -177,7 +177,7 @@ export default React.memo(function Sidebar() {
           />
         )}
       </div>
-      <HeroicVersion />
+      <HeroicVersion isCollapsed={isCollapsed} />
       <div className="resizer" onMouseDown={handleDragStart} />
       <SidebarTour isCollapsed={isCollapsed} />
     </aside>
