@@ -79,6 +79,7 @@ export default function UpdatesModal({
   const mountedRef = useRef(true)
   const closedRef = useRef(false)
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const rowRefs = useRef<Record<string, HTMLLIElement | null>>({})
   const [sizeByKey, setSizeByKey] = useState<Record<string, number>>({})
   const sizeByKeyRef = useRef<Record<string, number>>({})
   const [checkingSizeKeys, setCheckingSizeKeys] = useState<Set<string>>(
@@ -242,7 +243,10 @@ export default function UpdatesModal({
         const next = { ...sizeByKeyRef.current, [sizeKey]: size }
         sizeByKeyRef.current = next
         setSizeByKey(next)
-        setSizeFocusKey(row.key)
+        const rowElement = rowRefs.current[row.key]
+        if (rowElement?.contains(document.activeElement)) {
+          setSizeFocusKey(row.key)
+        }
       }
     } catch {
       // A failed lookup silently returns the row to "Show size" for retry.
@@ -350,6 +354,9 @@ export default function UpdatesModal({
               onRequestSize={() => void requestSize(row)}
               registerButton={(key, element) => {
                 buttonRefs.current[key] = element
+              }}
+              registerRow={(key, element) => {
+                rowRefs.current[key] = element
               }}
             />
           ))}

@@ -23,6 +23,7 @@ interface Props {
   onUpdate: (row: UpdateRow) => void
   onRequestSize: () => void
   registerButton: (key: string, element: HTMLButtonElement | null) => void
+  registerRow: (key: string, element: HTMLLIElement | null) => void
 }
 
 export default function UpdateRowItem({
@@ -33,7 +34,8 @@ export default function UpdateRowItem({
   isPending,
   onUpdate,
   onRequestSize,
-  registerButton
+  registerButton,
+  registerRow
 }: Props) {
   const { t } = useTranslation()
   const units = useDisplayUnits((state) => state.units)
@@ -57,6 +59,11 @@ export default function UpdateRowItem({
   const showSizeLabel = t(
     'download-manager.updates.modal.showSizeGame',
     'Show download size for {{title}}',
+    { title }
+  )
+  const checkingSizeLabel = t(
+    'download-manager.updates.modal.checkingSizeGame',
+    'Checking download size for {{title}}',
     { title }
   )
   const sizeHint = t(
@@ -89,7 +96,7 @@ export default function UpdateRowItem({
   const preparing = state === 'updating' && !hasStarted
 
   return (
-    <li className="UpdateRow">
+    <li className="UpdateRow" ref={(element) => registerRow(row.key, element)}>
       <div className="UpdateRow__cover">
         {cover ? (
           <CachedImage src={cover} alt={title} />
@@ -101,7 +108,12 @@ export default function UpdateRowItem({
         <span className="UpdateRow__title" title={title}>
           {title}
         </span>
-        <span className="UpdateRow__store" title={sizeHint}>
+        <span
+          className="UpdateRow__store"
+          title={
+            sizeBytes !== undefined || showSizeAction ? sizeHint : undefined
+          }
+        >
           {storeName}
           {sizeBytes !== undefined
             ? ` · ${t(
@@ -114,7 +126,9 @@ export default function UpdateRowItem({
                   <button
                     type="button"
                     className="UpdateRow__sizeButton"
-                    aria-label={showSizeLabel}
+                    aria-label={
+                      isCheckingSize ? checkingSizeLabel : showSizeLabel
+                    }
                     aria-disabled={isCheckingSize ? 'true' : undefined}
                     aria-busy={isCheckingSize ? 'true' : undefined}
                     onClick={() => {

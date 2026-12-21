@@ -624,6 +624,7 @@
             },
             "modal": {
                 "checkingSize": "Checking…",
+                "checkingSizeGame": "Checking download size for {{title}}",
                 "count_one": "{{count}} game",
                 "count_other": "{{count}} games",
                 "downloadSize": "Download size",

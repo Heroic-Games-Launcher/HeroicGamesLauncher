@@ -577,11 +577,12 @@ describe('UpdatesModal', () => {
         'windows'
       )
       expect(
-        screen.getByRole('button', { name: 'Show download size for Celeste' })
-          .textContent
+        screen.getByRole('button', {
+          name: 'Checking download size for Celeste'
+        }).textContent
       ).toBe('Checking…')
       const checking = screen.getByRole('button', {
-        name: 'Show download size for Celeste'
+        name: 'Checking download size for Celeste'
       })
       expect(checking.getAttribute('aria-disabled')).toBe('true')
       expect(checking.getAttribute('aria-busy')).toBe('true')
@@ -607,6 +608,47 @@ describe('UpdatesModal', () => {
       )
       const meta = getMeta()
       expect(meta.getAttribute('title')).toBe(sizeHint)
+    })
+
+    it('keeps focus where the user moved it when the size lookup resolves', async () => {
+      let resolveInfo: (value: {
+        manifest: { download_size: number }
+      }) => void = () => undefined
+      mockGetInstallInfo.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            resolveInfo = resolve
+          })
+      )
+      renderModal({
+        context: makeContext({
+          library: [celeste],
+          gameUpdates: ['celeste']
+        })
+      })
+
+      const showSize = screen.getByRole('button', {
+        name: 'Show download size for Celeste'
+      })
+      showSize.focus()
+      fireEvent.click(showSize)
+
+      const close = screen.getByRole('button', { name: 'Close' })
+      close.focus()
+      expect(document.activeElement).toBe(close)
+
+      await act(() => {
+        resolveInfo({ manifest: { download_size: 1024 ** 3 } })
+        return Promise.resolve()
+      })
+
+      await waitFor(() =>
+        expect(getMeta().textContent).toBe('GOG · Download size 1\u00A0GiB')
+      )
+      expect(document.activeElement).toBe(close)
+      expect(document.activeElement).not.toBe(
+        screen.getByRole('button', { name: 'Update Celeste' })
+      )
     })
 
     it('silently returns to Show size on failure, ignores clicks while checking and allows retry', async () => {
@@ -828,6 +870,7 @@ describe('UpdatesModal', () => {
         expect(row.querySelector('.UpdateRow__store')?.textContent).toBe(
           'Epic Games'
         )
+        expect(getMeta(row).getAttribute('title')).toBeNull()
       }
       expect(
         screen.queryByRole('button', { name: /Show download size/ })
