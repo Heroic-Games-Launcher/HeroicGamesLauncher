@@ -254,27 +254,30 @@ function SideloadAppEditorContent({
   const handleOpenAdvancedSettings = () => {
     const go = () => {
       closeSettingsModal()
-      navigate('/settings/advanced')
+      void navigate('/settings/advanced')
     }
     if (!isDirty) {
       go()
       return
     }
     showDialogModal({
-      title: t('settings.sideload.unsavedTitle', 'Discard unsaved changes?'),
+      title: t(
+        'translation:settings.sideload.unsavedTitle',
+        'Discard unsaved changes?'
+      ),
       message: t(
-        'settings.sideload.unsavedMessage',
+        'translation:settings.sideload.unsavedMessage',
         'Your changes to {{title}} have not been saved.',
         { title: baseline.title }
       ),
       type: 'MESSAGE',
       buttons: [
         {
-          text: t('settings.sideload.keepEditing', 'Keep editing'),
+          text: t('translation:settings.sideload.keepEditing', 'Keep editing'),
           variant: 'primary'
         },
         {
-          text: t('settings.sideload.discard', 'Discard changes'),
+          text: t('translation:settings.sideload.discard', 'Discard changes'),
           variant: 'dangerSubtle',
           onClick: go
         }
@@ -293,7 +296,7 @@ function SideloadAppEditorContent({
     <div className="sideloadAppEditor">
       <SettingsCard
         glyph={AppWindow}
-        title={t('settings.sideload.details', 'App details')}
+        title={t('translation:settings.sideload.details', 'App details')}
       >
         <div className="sideloadAppEditor__field">
           <TextInputField
@@ -317,12 +320,12 @@ function SideloadAppEditorContent({
               id="sideload-title-error"
               role="alert"
             >
-              {t('settings.sideload.error.title', 'Enter a title')}
+              {t('translation:settings.sideload.error.title', 'Enter a title')}
             </p>
           )}
         </div>
         <SettingRow
-          label={t('settings.sideload.platform', 'Platform')}
+          label={t('translation:settings.sideload.platform', 'Platform')}
           className="sideloadAppEditor__platformRow"
         >
           <span className="sideloadAppEditor__platformValue">
@@ -334,12 +337,12 @@ function SideloadAppEditorContent({
 
       <SettingsCard
         glyph={Play}
-        title={t('settings.sideload.launch', 'Launch')}
+        title={t('translation:settings.sideload.launch', 'Launch')}
       >
         {!isBrowser && hasLaunchUrl && (
           <Alert variant="info">
             {t(
-              'settings.sideload.storeLinkHint',
+              'translation:settings.sideload.storeLinkHint',
               'This entry launches through its store link. Choose an executable only if you want to launch it directly instead.'
             )}
           </Alert>
@@ -356,7 +359,10 @@ function SideloadAppEditorContent({
                 pathDialogDefaultPath={executableDefaultPath}
                 pathDialogFilters={getSideloadFileFilters(installPlatform)}
                 htmlId="sideload-exe"
-                label={t('settings.sideload.executable', 'Executable')}
+                label={t(
+                  'translation:settings.sideload.executable',
+                  'Executable'
+                )}
                 noDeleteButton
                 aria-invalid={executableError}
                 aria-describedby={
@@ -370,7 +376,7 @@ function SideloadAppEditorContent({
                   role="alert"
                 >
                   {t(
-                    'settings.sideload.error.executable',
+                    'translation:settings.sideload.error.executable',
                     'Select an executable'
                   )}
                 </p>
@@ -390,7 +396,10 @@ function SideloadAppEditorContent({
           <>
             <div className="sideloadAppEditor__field">
               <TextInputField
-                label={t('settings.sideload.browserUrl', 'Browser URL')}
+                label={t(
+                  'translation:settings.sideload.browserUrl',
+                  'Browser URL'
+                )}
                 placeholder={tGame(
                   'sideload.placeholder.url',
                   'Paste the Game URL here'
@@ -415,7 +424,10 @@ function SideloadAppEditorContent({
                   id="sideload-game-url-error"
                   role="alert"
                 >
-                  {t('settings.sideload.error.browserUrl', 'Enter a valid URL')}
+                  {t(
+                    'translation:settings.sideload.error.browserUrl',
+                    'Enter a valid URL'
+                  )}
                 </p>
               )}
             </div>
@@ -452,7 +464,7 @@ function SideloadAppEditorContent({
 
       <SettingsCard
         glyph={ImageIcon}
-        title={t('settings.sideload.artwork', 'Artwork')}
+        title={t('translation:settings.sideload.artwork', 'Artwork')}
       >
         <ArtworkFields
           key={artworkKey}
@@ -463,8 +475,14 @@ function SideloadAppEditorContent({
           setHeroUrl={(value) => updateDraft('heroUrl', value)}
           hasSgdbKey={hasSgdbKey}
           onAdvancedSettings={handleOpenAdvancedSettings}
-          squareLabel={t('settings.sideload.squareArt', 'Square art')}
-          heroLabel={t('settings.sideload.heroArt', 'Cover/Hero art')}
+          squareLabel={t(
+            'translation:settings.sideload.squareArt',
+            'Square art'
+          )}
+          heroLabel={t(
+            'translation:settings.sideload.heroArt',
+            'Cover/Hero art'
+          )}
           squarePreviewSrc={draft.imageUrl || draft.heroUrl || fallbackImage}
           heroPreviewSrc={draft.heroUrl || draft.imageUrl || fallbackImage}
           className="sideloadAppEditor__artwork"
@@ -486,12 +504,12 @@ function SideloadAppEditorContent({
                 className="sideloadAppEditor__statusDot"
                 aria-hidden="true"
               />
-              {t('settings.sideload.unsaved', 'Unsaved changes')}
+              {t('translation:settings.sideload.unsaved', 'Unsaved changes')}
             </>
           ) : status === 'saved' ? (
             <>
               <Icon glyph={CircleCheck} size="sm" />
-              {t('settings.sideload.saved', 'Changes saved')}
+              {t('translation:settings.sideload.saved', 'Changes saved')}
             </>
           ) : null}
         </div>
@@ -502,7 +520,7 @@ function SideloadAppEditorContent({
             onClick={handleDiscard}
             disabled={!isDirty || saving}
           >
-            {t('settings.sideload.discard', 'Discard changes')}
+            {t('translation:settings.sideload.discard', 'Discard changes')}
           </Button>
           <Button
             variant="primary"
@@ -510,7 +528,7 @@ function SideloadAppEditorContent({
             onClick={handleSave}
             disabled={!canSave}
           >
-            {t('settings.sideload.save', 'Save changes')}
+            {t('translation:settings.sideload.save', 'Save changes')}
           </Button>
         </div>
       </div>
