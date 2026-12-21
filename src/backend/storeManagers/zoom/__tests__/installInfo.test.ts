@@ -178,6 +178,11 @@ describe('ZoomLibraryManager.getInstallInfo', () => {
     configStore.get.mockImplementation((key: string, fallback: unknown) =>
       key === 'installedFileIds' ? storedFileIds : fallback
     )
+    configStore.set.mockImplementation((key: string, value: unknown) => {
+      if (key === 'installedFileIds') {
+        storedFileIds = value
+      }
+    })
     zoomUserMock.makeRequest.mockResolvedValue(akalabethFilesResponse)
   })
 
@@ -306,6 +311,53 @@ describe('ZoomLibraryManager.getInstallInfo', () => {
     await expect(
       new ZoomLibraryManager().getInstallInfo(appName, 'windows')
     ).resolves.toBeUndefined()
+  })
+
+  it('round-trips installed file ids between mac variants and windows', () => {
+    const manager = new ZoomLibraryManager()
+    const ids = ['3e120cfa-85a7-4dc2-b487-e98b00cf3ecb']
+
+    manager.saveInstalledFileIds(appName, 'mac', ids)
+
+    expect(storedFileIds).toEqual({ [appName]: { windows: ids } })
+    for (const platform of ['windows', 'mac', 'osx', 'Mac', 'darwin']) {
+      expect(manager.getInstalledFileIds(appName, platform)).toEqual(ids)
+    }
+
+    const otherIds = ['another-file-id']
+    manager.saveInstalledFileIds(appName, 'windows', otherIds)
+    for (const platform of ['darwin', 'osx', 'mac', 'windows']) {
+      expect(manager.getInstalledFileIds(appName, platform)).toEqual(otherIds)
+    }
+  })
+
+  it('reads legacy installed file ids stored under a raw mac key', () => {
+    storedFileIds = {
+      [appName]: {
+        mac: ['ae222f51-92ab-4bf6-9126-aa5e88236f4d']
+      }
+    }
+
+    const manager = new ZoomLibraryManager()
+    for (const platform of ['windows', 'mac', 'osx', 'darwin']) {
+      expect(manager.getInstalledFileIds(appName, platform)).toEqual([
+        'ae222f51-92ab-4bf6-9126-aa5e88236f4d'
+      ])
+    }
+  })
+
+  it('finds installed file ids saved with a raw mac platform in getInstallInfo', async () => {
+    const manager = new ZoomLibraryManager()
+    manager.saveInstalledFileIds(appName, 'darwin', [
+      '3e120cfa-85a7-4dc2-b487-e98b00cf3ecb'
+    ])
+
+    for (const platform of ['windows', 'mac', 'osx', 'Mac']) {
+      const info = await manager.getInstallInfo(appName, platform)
+      expect(info?.installedFileIds).toEqual([
+        '3e120cfa-85a7-4dc2-b487-e98b00cf3ecb'
+      ])
+    }
   })
 
   it('keeps the description and extra info when building unified game info', () => {

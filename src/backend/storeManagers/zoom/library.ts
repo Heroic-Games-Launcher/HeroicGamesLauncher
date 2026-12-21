@@ -305,10 +305,28 @@ export default class ZoomLibraryManager implements LibraryManager {
       | Record<string, Record<string, string[]>>
       | null
       | undefined
-    return stored?.[appName]?.[platform]
+    const entry = stored?.[appName]
+    if (!entry) {
+      return undefined
+    }
+    const normalizedPlatform = normalizeInstallPlatform(platform)
+    if (entry[normalizedPlatform] !== undefined) {
+      return entry[normalizedPlatform]
+    }
+    // Legacy cache entries could be stored under the raw platform key
+    // (e.g. osx/mac/darwin) before platforms were normalized.
+    if (normalizedPlatform === 'windows') {
+      for (const legacyPlatform of ['mac', 'Mac', 'osx', 'darwin']) {
+        if (entry[legacyPlatform] !== undefined) {
+          return entry[legacyPlatform]
+        }
+      }
+    }
+    return entry[platform]
   }
 
   saveInstalledFileIds(appName: string, platform: string, ids: string[]) {
+    const normalizedPlatform = normalizeInstallPlatform(platform)
     const stored =
       (configStore.get('installedFileIds', {}) as
         | Record<string, Record<string, string[]>>
@@ -317,7 +335,7 @@ export default class ZoomLibraryManager implements LibraryManager {
 
     configStore.set('installedFileIds', {
       ...stored,
-      [appName]: { ...stored[appName], [platform]: ids }
+      [appName]: { ...stored[appName], [normalizedPlatform]: ids }
     })
   }
 
