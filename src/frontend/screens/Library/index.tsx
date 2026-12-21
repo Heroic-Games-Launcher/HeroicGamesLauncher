@@ -1,6 +1,7 @@
 import './index.css'
 
 import React, {
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -245,33 +246,36 @@ export default React.memo(function Library(): JSX.Element {
   const [showFreeGames, setShowFreeGames] = useState(
     JSON.parse(storage.getItem('show_free_only') || 'false')
   )
-  const handleShowFreeGames = (value: boolean) => {
+  const handleShowFreeGames = useCallback((value: boolean) => {
     storage.setItem('show_free_only', JSON.stringify(value))
     setShowFreeGames(value)
-  }
+  }, [])
 
   const [showItchioBundles, setShowItchioBundles] = useState(
     JSON.parse(storage.getItem('show_bundles_only') || 'false')
   )
-  const handleShowItchioBundles = (value: boolean) => {
+  const handleShowItchioBundles = useCallback((value: boolean) => {
     storage.setItem('show_bundles_only', JSON.stringify(value))
     setShowItchioBundles(value)
-  }
+  }, [])
 
   const [showItchioSoftware, setShowItchioSoftware] = useState(
     JSON.parse(storage.getItem('show_itchio_software_only') || 'false')
   )
-  const handleShowItchioSoftware = (value: boolean) => {
+  const handleShowItchioSoftware = useCallback((value: boolean) => {
     storage.setItem('show_itchio_software_only', JSON.stringify(value))
     setShowItchioSoftware(value)
-  }
+  }, [])
 
   const itchioHasBundleGames = hasItchioBundleGames(itchio.library)
   const itchioHasFreeGames = hasItchioFreeGames(itchio.library)
   const itchioHasSoftwareGames = hasItchioSoftwareGames(itchio.library)
 
   useEffect(() => {
-    if (!itchio.username || refreshing || refreshingInTheBackground) {
+    // refreshingInTheBackground stays true when idle (it only tells whether
+    // the last refresh ran in the background), so only block while a refresh
+    // is actually in progress.
+    if (!itchio.username || refreshing) {
       return
     }
 
@@ -290,10 +294,12 @@ export default React.memo(function Library(): JSX.Element {
     itchioHasBundleGames,
     itchioHasSoftwareGames,
     refreshing,
-    refreshingInTheBackground,
     showFreeGames,
     showItchioBundles,
-    showItchioSoftware
+    showItchioSoftware,
+    handleShowFreeGames,
+    handleShowItchioBundles,
+    handleShowItchioSoftware
   ])
 
   const [showCategories, setShowCategories] = useState(false)
