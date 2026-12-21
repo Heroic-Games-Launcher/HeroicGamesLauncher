@@ -231,7 +231,7 @@ export const KnownSizes: Story = {
   },
   play: async () => {
     await screen.findByRole('button', {
-      name: 'Show download size for Celeste'
+      name: 'Estimate Size for Celeste'
     })
     await expect(
       Array.from(document.querySelectorAll('.UpdateRow__store')).map(
@@ -240,7 +240,7 @@ export const KnownSizes: Story = {
     ).toContain('Epic Games · Download size 1.2\u00A0GiB')
     await expect(
       await screen.findByRole('button', {
-        name: 'Show download size for Transistor'
+        name: 'Estimate Size for Transistor'
       })
     ).toBeInTheDocument()
   }
@@ -271,7 +271,7 @@ export const CheckingSize: Story = {
   play: async () => {
     await userEvent.click(
       await screen.findByRole('button', {
-        name: 'Show download size for Celeste'
+        name: 'Estimate Size for Celeste'
       })
     )
     const button = await screen.findByRole('button', {
@@ -340,7 +340,7 @@ export const FailedKeepsCachedSize: Story = {
       'GOG · Download size 3\u00A0GiB'
     )
     await expect(
-      screen.queryByRole('button', { name: 'Show download size for Celeste' })
+      screen.queryByRole('button', { name: 'Estimate Size for Celeste' })
     ).toBeNull()
   }
 }
@@ -357,7 +357,7 @@ export const LongStoreName: Story = {
   play: async () => {
     await expect(
       await screen.findByRole('button', {
-        name: 'Show download size for Game With A Long Store Name'
+        name: 'Estimate Size for Game With A Long Store Name'
       })
     ).toBeInTheDocument()
   }

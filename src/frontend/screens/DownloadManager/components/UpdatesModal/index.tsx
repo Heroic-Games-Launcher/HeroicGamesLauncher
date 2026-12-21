@@ -249,7 +249,7 @@ export default function UpdatesModal({
         }
       }
     } catch {
-      // A failed lookup silently returns the row to "Show size" for retry.
+      // A failed lookup silently returns the row to "Estimate Size" for retry.
     } finally {
       checkingSizeRef.current.delete(sizeKey)
       if (mountedRef.current) {

@@ -58,7 +58,7 @@ export default function UpdateRowItem({
   )
   const showSizeLabel = t(
     'download-manager.updates.modal.showSizeGame',
-    'Show download size for {{title}}',
+    'Estimate Size for {{title}}',
     { title }
   )
   const checkingSizeLabel = t(
@@ -142,7 +142,7 @@ export default function UpdateRowItem({
                         )
                       : t(
                           'download-manager.updates.modal.showSize',
-                          'Show size'
+                          'Estimate Size'
                         )}
                   </button>
                 </>

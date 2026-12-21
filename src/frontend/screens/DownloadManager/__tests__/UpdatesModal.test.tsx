@@ -255,8 +255,8 @@ describe('UpdatesModal', () => {
       expect.stringContaining('Hades'),
       expect.stringContaining('Hollow Knight')
     ])
-    expect(getMeta(rows[0]).textContent).toBe('GOG · Show size')
-    expect(getMeta(rows[2]).textContent).toBe('Epic Games · Show size')
+    expect(getMeta(rows[0]).textContent).toBe('GOG · Estimate Size')
+    expect(getMeta(rows[2]).textContent).toBe('Epic Games · Estimate Size')
     expect(
       within(dialog).getByRole('button', { name: 'Update Celeste' })
     ).toBeTruthy()
@@ -524,7 +524,7 @@ describe('UpdatesModal', () => {
     const sizeHint =
       'Full package size for the latest version; the actual update may download less.'
 
-    it('opens with zero getInstallInfo calls, store + Show size meta and no total in the header', () => {
+    it('opens with zero getInstallInfo calls, store + Estimate Size meta and no total in the header', () => {
       renderModal({
         context: makeContext({
           library: [hollow, celeste, hades],
@@ -534,13 +534,13 @@ describe('UpdatesModal', () => {
 
       expect(mockGetInstallInfo).not.toHaveBeenCalled()
       const rows = screen.getAllByRole('listitem')
-      expect(getMeta(rows[0]).textContent).toBe('GOG · Show size')
-      expect(getMeta(rows[1]).textContent).toBe('Steam · Show size')
-      expect(getMeta(rows[2]).textContent).toBe('Epic Games · Show size')
+      expect(getMeta(rows[0]).textContent).toBe('GOG · Estimate Size')
+      expect(getMeta(rows[1]).textContent).toBe('Steam · Estimate Size')
+      expect(getMeta(rows[2]).textContent).toBe('Epic Games · Estimate Size')
       expect(
-        screen.getByRole('button', { name: 'Show download size for Celeste' })
+        screen.getByRole('button', { name: 'Estimate Size for Celeste' })
           .textContent
-      ).toBe('Show size')
+      ).toBe('Estimate Size')
       const celesteMeta = getMeta(rows[0])
       expect(celesteMeta.getAttribute('title')).toBe(sizeHint)
       expect(screen.getByText('3 games').textContent).toBe('3 games')
@@ -564,7 +564,7 @@ describe('UpdatesModal', () => {
       })
 
       const showSize = screen.getByRole('button', {
-        name: 'Show download size for Celeste'
+        name: 'Estimate Size for Celeste'
       })
       showSize.focus()
       fireEvent.click(showSize)
@@ -600,7 +600,7 @@ describe('UpdatesModal', () => {
       expect(mockGetInstallInfo).toHaveBeenCalledTimes(1)
       expect(
         screen.queryByRole('button', {
-          name: 'Show download size for Celeste'
+          name: 'Estimate Size for Celeste'
         })
       ).toBeNull()
       expect(document.activeElement).toBe(
@@ -628,7 +628,7 @@ describe('UpdatesModal', () => {
       })
 
       const showSize = screen.getByRole('button', {
-        name: 'Show download size for Celeste'
+        name: 'Estimate Size for Celeste'
       })
       showSize.focus()
       fireEvent.click(showSize)
@@ -651,7 +651,7 @@ describe('UpdatesModal', () => {
       )
     })
 
-    it('silently returns to Show size on failure, ignores clicks while checking and allows retry', async () => {
+    it('silently returns to Estimate Size on failure, ignores clicks while checking and allows retry', async () => {
       let rejectInfo: (error: Error) => void = () => undefined
       mockGetInstallInfo
         .mockImplementationOnce(
@@ -670,7 +670,7 @@ describe('UpdatesModal', () => {
       })
 
       const showSize = screen.getByRole('button', {
-        name: 'Show download size for Celeste'
+        name: 'Estimate Size for Celeste'
       })
       showSize.focus()
       fireEvent.click(showSize)
@@ -685,12 +685,12 @@ describe('UpdatesModal', () => {
       await waitFor(() =>
         expect(
           screen.getByRole('button', {
-            name: 'Show download size for Celeste'
+            name: 'Estimate Size for Celeste'
           }).textContent
-        ).toBe('Show size')
+        ).toBe('Estimate Size')
       )
       const retry = screen.getByRole('button', {
-        name: 'Show download size for Celeste'
+        name: 'Estimate Size for Celeste'
       })
       expect(retry.getAttribute('aria-disabled')).toBeNull()
       expect(retry.getAttribute('aria-busy')).toBeNull()
@@ -719,19 +719,19 @@ describe('UpdatesModal', () => {
 
       for (let attempt = 0; attempt < 3; attempt += 1) {
         const button = screen.getByRole('button', {
-          name: 'Show download size for Celeste'
+          name: 'Estimate Size for Celeste'
         })
         fireEvent.click(button)
         await waitFor(() =>
           expect(
             screen
               .getByRole('button', {
-                name: 'Show download size for Celeste'
+                name: 'Estimate Size for Celeste'
               })
               .getAttribute('aria-disabled')
           ).toBeNull()
         )
-        expect(getMeta().textContent).toBe('GOG · Show size')
+        expect(getMeta().textContent).toBe('GOG · Estimate Size')
       }
       expect(mockGetInstallInfo).toHaveBeenCalledTimes(3)
     })
@@ -756,7 +756,7 @@ describe('UpdatesModal', () => {
 
       fireEvent.click(
         screen.getByRole('button', {
-          name: 'Show download size for Celeste'
+          name: 'Estimate Size for Celeste'
         })
       )
       unmount()
@@ -793,7 +793,7 @@ describe('UpdatesModal', () => {
       expect(getMeta().textContent).toBe('GOG · Download size 5\u00A0GiB')
       expect(
         screen.queryByRole('button', {
-          name: 'Show download size for Celeste'
+          name: 'Estimate Size for Celeste'
         })
       ).toBeNull()
       expect(mockGetInstallInfo).not.toHaveBeenCalled()
@@ -815,14 +815,14 @@ describe('UpdatesModal', () => {
       expect(getMeta().textContent).toBe('GOG · Download size 5\u00A0GiB')
       expect(
         screen.queryByRole('button', {
-          name: 'Show download size for Celeste'
+          name: 'Estimate Size for Celeste'
         })
       ).toBeNull()
       expect(mockGetInstallInfo).not.toHaveBeenCalled()
       now.mockRestore()
     })
 
-    it('formats sizes with the display units and offers Show size for queued rows without sizeBytes', () => {
+    it('formats sizes with the display units and offers Estimate Size for queued rows without sizeBytes', () => {
       useDisplayUnits.getState().setUnits('mb')
       const sizedQueue = queueElement('hollow', 'legendary')
       sizedQueue.params.sizeBytes = 1_500_000_000
@@ -837,16 +837,16 @@ describe('UpdatesModal', () => {
       })
 
       const rows = screen.getAllByRole('listitem')
-      expect(getMeta(rows[0]).textContent).toBe('GOG · Show size')
+      expect(getMeta(rows[0]).textContent).toBe('GOG · Estimate Size')
       expect(getMeta(rows[1]).textContent).toBe(
         'Epic Games · Download size 1.5\u00A0GB'
       )
       expect(
-        screen.getByRole('button', { name: 'Show download size for Celeste' })
+        screen.getByRole('button', { name: 'Estimate Size for Celeste' })
       ).toBeTruthy()
     })
 
-    it('skips Show size for EA and Ubisoft managed games', () => {
+    it('skips Estimate Size for EA and Ubisoft managed games', () => {
       const eaGame = game({
         app_name: 'ea-game',
         title: 'EA Game',
@@ -872,9 +872,7 @@ describe('UpdatesModal', () => {
         )
         expect(getMeta(row).getAttribute('title')).toBeNull()
       }
-      expect(
-        screen.queryByRole('button', { name: /Show download size/ })
-      ).toBeNull()
+      expect(screen.queryByRole('button', { name: /Estimate Size/ })).toBeNull()
       expect(mockGetInstallInfo).not.toHaveBeenCalled()
     })
   })
