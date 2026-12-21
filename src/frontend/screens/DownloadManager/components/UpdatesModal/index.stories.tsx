@@ -275,7 +275,7 @@ export const CheckingSize: Story = {
       })
     )
     const button = await screen.findByRole('button', {
-      name: 'Show download size for Celeste'
+      name: 'Checking download size for Celeste'
     })
     await expect(button).toHaveTextContent('Checking…')
     await expect(button).toHaveAttribute('aria-disabled', 'true')

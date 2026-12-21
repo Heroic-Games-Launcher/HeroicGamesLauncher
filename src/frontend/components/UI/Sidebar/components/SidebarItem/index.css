@@ -199,6 +199,7 @@
         min-width: 18px;
         height: 18px;
         padding: 0 5px;
+        margin-inline-start: 0;
         font-size: 10px;
       }
 
