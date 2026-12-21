@@ -33,42 +33,42 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
   const { showDialogModal } = useContext(ContextProvider)
   const dirtyRef = useRef(false)
 
-  const { app_name: appName, runner, title } = gameInfo
-  const [currentTitle, setCurrentTitle] = useState(title)
+  const { app_name: appName, runner, title, overrides } = gameInfo
+  const [currentTitle, setCurrentTitle] = useState(overrides?.title || title)
 
   useEffect(() => {
-    setCurrentTitle(title)
-  }, [title, appName])
+    setCurrentTitle(overrides?.title || title)
+  }, [title, appName, overrides?.title])
 
   useEffect(() => {
     dirtyRef.current = false
   }, [appName])
 
-  const handleSideloadDirtyChange = useCallback((dirty: boolean) => {
+  const handleEditDirtyChange = useCallback((dirty: boolean) => {
     dirtyRef.current = dirty
   }, [])
 
-  const handleSideloadTitleSaved = useCallback((newTitle: string) => {
+  const handleEditTitleSaved = useCallback((newTitle: string) => {
     setCurrentTitle(newTitle)
   }, [])
 
   const handleClose = useCallback(() => {
     if (dirtyRef.current) {
       showDialogModal({
-        title: t('settings.sideload.unsavedTitle', 'Discard unsaved changes?'),
+        title: t('settings.edit.unsavedTitle', 'Discard unsaved changes?'),
         message: t(
-          'settings.sideload.unsavedMessage',
+          'settings.edit.unsavedMessage',
           'Your changes to {{title}} have not been saved.',
           { title: currentTitle }
         ),
         type: 'MESSAGE',
         buttons: [
           {
-            text: t('settings.sideload.keepEditing', 'Keep editing'),
+            text: t('settings.edit.keepEditing', 'Keep editing'),
             variant: 'primary'
           },
           {
-            text: t('settings.sideload.discard', 'Discard changes'),
+            text: t('settings.edit.discard', 'Discard changes'),
             variant: 'dangerSubtle',
             onClick: () => {
               dirtyRef.current = false
@@ -120,8 +120,8 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
           {type === 'settings' && (
             <GamesSettings
               initialTab={tab}
-              onSideloadDirtyChange={handleSideloadDirtyChange}
-              onSideloadTitleSaved={handleSideloadTitleSaved}
+              onEditDirtyChange={handleEditDirtyChange}
+              onEditTitleSaved={handleEditTitleSaved}
             />
           )}
           {type === 'log' && <LogSettings />}

@@ -62,7 +62,6 @@ import LibraryContext from '../../LibraryContext'
 import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 
 interface Card {
   buttonClick: () => void
@@ -415,21 +414,7 @@ const GameCard = ({
   const isSideloaded = runner === 'sideload'
 
   const handleEdit = () => {
-    if (isSideloaded) {
-      openGameSettingsModal(gameInfo, 'app')
-      return
-    }
-
-    showDialogModal({
-      showDialog: true,
-      title: t('edit-game.title', 'Edit Game'),
-      message: (
-        <EditGameDialog
-          gameInfo={gameInfo}
-          backdropClick={() => showDialogModal({ showDialog: false })}
-        />
-      )
-    })
+    openGameSettingsModal(gameInfo, 'edit')
   }
 
   const items: Item[] = [

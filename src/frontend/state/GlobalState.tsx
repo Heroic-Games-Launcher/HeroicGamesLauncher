@@ -182,7 +182,7 @@ const applyGameOverrides = (
   overrides: Record<string, GameOverride> = currentOverrides()
 ) => attachGameOverrides(lib, overrides)
 
-class GlobalState extends PureComponent<Props> {
+export class GlobalState extends PureComponent<Props> {
   loadLegendaryLibrary = (
     overrides: Record<string, GameOverride> = currentOverrides()
   ): Array<GameInfo> => {
@@ -1046,6 +1046,18 @@ class GlobalState extends PureComponent<Props> {
       amazon: {
         ...this.state.amazon,
         library: this.loadAmazonLibrary(overrides)
+      },
+      steam: {
+        ...this.state.steam,
+        library: applyGameOverrides(this.state.steam.library, overrides)
+      },
+      itchio: {
+        ...this.state.itchio,
+        library: applyGameOverrides(this.state.itchio.library, overrides)
+      },
+      humbleBundle: {
+        ...this.state.humbleBundle,
+        library: applyGameOverrides(this.state.humbleBundle.library, overrides)
       },
       sideloadedLibrary: applyGameOverrides(
         sideloadLibrary.get('games', []),
