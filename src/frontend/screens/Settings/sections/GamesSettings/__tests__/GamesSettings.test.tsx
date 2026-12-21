@@ -324,6 +324,39 @@ describe('GamesSettings tab order per platform', () => {
   })
 })
 
+describe('GamesSettings single-tab non-sideload runners', () => {
+  it('keeps the tablist and a labelled Advanced panel when only one tab shows', async () => {
+    renderSettings({
+      gameInfo: {
+        app_name: 'itch-1',
+        runner: 'itchio',
+        title: 'An itch.io game',
+        art_square: '',
+        art_cover: '',
+        install: { executable: '', platform: 'Windows' },
+        is_installed: true,
+        canRunOffline: true
+      } as GameInfo,
+      platform: 'win32',
+      initialTab: 'advanced'
+    })
+
+    expect(screen.getByRole('tablist')).toBeInTheDocument()
+    expect(tabLabels()).toEqual(['Advanced'])
+
+    const tab = screen.getByRole('tab', { name: 'Advanced' })
+    expect(tab).toHaveAttribute('id', 'settings-games-advanced')
+    expect(tab).toHaveAttribute('aria-selected', 'true')
+    expect(tab).toHaveAttribute('aria-controls', 'settings-gamespanel-advanced')
+
+    const panel = document.getElementById('settings-gamespanel-advanced')
+    expect(panel).toHaveAttribute('role', 'tabpanel')
+    expect(panel).toHaveAttribute('aria-labelledby', 'settings-games-advanced')
+    expect(panel).not.toHaveAttribute('hidden')
+    expect(document.getElementById('settings-games-advanced')).toBe(tab)
+  })
+})
+
 describe('GamesSettings App tab draft persistence', () => {
   it('keeps a dirty draft when switching tabs and does not ask for confirmation', async () => {
     const { showDialogModal } = renderSettings({
