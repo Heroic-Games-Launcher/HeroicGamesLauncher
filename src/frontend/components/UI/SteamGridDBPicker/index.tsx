@@ -1,5 +1,5 @@
 import './index.scss'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, LoaderCircle, Search, X } from 'lucide-react'
 import Icon from 'frontend/components/UI/Icon'
@@ -35,6 +35,8 @@ export default function SteamGridDBPicker({
   const [loading, setLoading] = useState(false)
   const [selectedGameId, setSelectedGameId] = useState<number | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const hasMountedRef = useRef(false)
 
   const handleSelectGame = useCallback(
     async (gameId: number) => {
@@ -115,23 +117,31 @@ export default function SteamGridDBPicker({
     }
   }, [initialTitle, searchGames])
 
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true
+      return
+    }
+    if (selectedGameId) {
+      closeButtonRef.current?.focus()
+    } else {
+      document.getElementById('steamgriddb-search')?.focus()
+    }
+  }, [selectedGameId])
+
   return (
     <div className={`SteamGridDBPicker SteamGridDBPicker--${mode}`}>
       <div className="SteamGridDBPicker__header">
         <div className="SteamGridDBPicker__title-group">
           {selectedGameId && (
-            <Button
-              variant="primary"
-              className="is-ghost"
-              aria-label={t('button.back', 'Back')}
-              onClick={goBack}
-            >
+            <Button variant="primary" className="is-ghost" onClick={goBack}>
               <Icon glyph={ArrowLeft} size="md" />
             </Button>
           )}
           <h3>{t('steamgriddb.picker.title', 'SteamGridDB covers')}</h3>
         </div>
         <Button
+          ref={closeButtonRef}
           variant="primary"
           className="is-ghost SteamGridDBPicker__close"
           aria-label={t('button.close', 'Close')}

@@ -4,7 +4,6 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   InstallPlatform,
   WineInstallation,
-  GameInfo,
   GameSettings,
   EnviromentVariable
 } from 'common/types'
@@ -94,7 +93,6 @@ export default function SideloadDialog({
     preset ? getSideloadPresetAppName(preset) : ''
   )
   const [runningSetup, setRunningSetup] = useState(false)
-  const [gameInfo, setGameInfo] = useState<Partial<GameInfo>>({})
   const [addingApp, setAddingApp] = useState(false)
   const [hasSgdbKey, setHasSgdbKey] = useState(false)
   const [environmentOptions, setEnvironmentOptions] = useState<
@@ -113,7 +111,7 @@ export default function SideloadDialog({
 
   const { platform, showDialogModal } = useContext(ContextProvider)
 
-  const appPlatform = gameInfo.install?.platform || platformToInstall
+  const appPlatform = platformToInstall
   const activePresetId = preset?.id
   const presetText = preset ? getSideloadPresetText(t, preset) : undefined
 
@@ -238,7 +236,7 @@ export default function SideloadDialog({
       title,
       install: {
         executable: selectedExe,
-        platform: gameInfo.install?.platform ?? platformToInstall
+        platform: platformToInstall
       },
       art_cover: heroUrl || imageUrl || fallbackImage,
       is_installed: true,

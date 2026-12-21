@@ -302,186 +302,213 @@ export default function GamesSettings({
         </div>
       )}
 
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
-        <SettingsCard
-          glyph={WineIcon}
-          title={t('settings.section.wineVersion', 'Wine')}
-        >
-          <WineVersionSelector />
-          <WinePrefix />
-          <CrossoverBottle />
-        </SettingsCard>
-        {!isCrossover && (
-          <>
+      {!(isSideloaded && isBrowserGame) && (
+        <>
+          <TabPanel value={activeTab} idPrefix="settings-games" index={'wine'}>
+            <SettingsCard
+              glyph={WineIcon}
+              title={t('settings.section.wineVersion', 'Wine')}
+            >
+              <WineVersionSelector />
+              <WinePrefix />
+              <CrossoverBottle />
+            </SettingsCard>
+            {!isCrossover && (
+              <>
+                <SettingsCard
+                  glyph={MonitorCog}
+                  title={t(
+                    'settings.section.graphics',
+                    'Graphics & translation'
+                  )}
+                >
+                  {!isAureliaProton && <AutoDXVK />}
+                  {isLinux && (
+                    <>
+                      {!window.isSteamDeck && !isAureliaProton && (
+                        <AutoDXVKNVAPI />
+                      )}
+                      {!isAureliaProton && <AutoVKD3D />}
+                      <ProtonNvapi />
+                      <ProtonUpscaling />
+                    </>
+                  )}
+                  <HdrMode />
+                  {isMac && <EnableDXVKFpsLimit />}
+                </SettingsCard>
+                <SettingsCard
+                  glyph={SlidersHorizontal}
+                  title={t('settings.section.winePerformance', 'Performance')}
+                >
+                  <EnableFsync />
+                  <DisableNTSync />
+                  <EnableWineWayland />
+                  <EnableWoW64 />
+                  <EnableMsync />
+                  <AdvertiseAvxForRosetta />
+                </SettingsCard>
+                <SettingsCard
+                  glyph={FlaskConical}
+                  title={t('settings.section.wineTools', 'Tools')}
+                >
+                  <Tools />
+                </SettingsCard>
+              </>
+            )}
+          </TabPanel>
+
+          <TabPanel value={activeTab} idPrefix="settings-games" index={'other'}>
+            <SettingsCard
+              glyph={Gauge}
+              title={t(
+                'settings.section.performance',
+                'Performance & overlays'
+              )}
+            >
+              {!isNative && <ShowFPS />}
+              <Mangohud />
+              <GameMode />
+              <NvidiaPrime />
+            </SettingsCard>
             <SettingsCard
               glyph={MonitorCog}
-              title={t('settings.section.graphics', 'Graphics & translation')}
+              title={t('settings.section.runtimes', 'Runtimes')}
             >
-              {!isAureliaProton && <AutoDXVK />}
-              {isLinux && (
-                <>
-                  {!window.isSteamDeck && !isAureliaProton && <AutoDXVKNVAPI />}
-                  {!isAureliaProton && <AutoVKD3D />}
-                  <ProtonNvapi />
-                  <ProtonUpscaling />
-                </>
-              )}
-              <HdrMode />
-              {isMac && <EnableDXVKFpsLimit />}
+              {isLinux && <PreferSystemLibs />}
+              <SteamRuntime />
+              <AureliaLinuxRuntime />
             </SettingsCard>
+            {showSteamCard && (
+              <SettingsCard
+                glyph={Gamepad2}
+                title={t('settings.section.steam', 'Steam')}
+              >
+                <SteamLaunchTarget state={steamTargets} />
+              </SettingsCard>
+            )}
+          </TabPanel>
+
+          <TabPanel
+            value={activeTab}
+            idPrefix="settings-games"
+            index={'advanced'}
+          >
             <SettingsCard
               glyph={SlidersHorizontal}
-              title={t('settings.section.winePerformance', 'Performance')}
+              title={t('settings.section.launch', 'Launch options')}
             >
-              <EnableFsync />
-              <DisableNTSync />
-              <EnableWineWayland />
-              <EnableWoW64 />
-              <EnableMsync />
-              <AdvertiseAvxForRosetta />
+              {!isSideloaded && (
+                <>
+                  <IgnoreGameUpdates />
+                  <OfflineMode />
+                </>
+              )}
+              <VerboseLogs />
+              <AlternativeExe />
+              <LaunchOptionSelector />
+              <LauncherArgs />
             </SettingsCard>
             <SettingsCard
-              glyph={FlaskConical}
-              title={t('settings.section.wineTools', 'Tools')}
+              glyph={ScrollText}
+              title={t('setting.scripts', 'Scripts')}
             >
-              <Tools />
+              <BeforeLaunchScriptPath />
+              <AfterLaunchScriptPath />
             </SettingsCard>
-          </>
-        )}
-      </TabPanel>
-
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'other'}>
-        <SettingsCard
-          glyph={Gauge}
-          title={t('settings.section.performance', 'Performance & overlays')}
-        >
-          {!isNative && <ShowFPS />}
-          <Mangohud />
-          <GameMode />
-          <NvidiaPrime />
-        </SettingsCard>
-        <SettingsCard
-          glyph={MonitorCog}
-          title={t('settings.section.runtimes', 'Runtimes')}
-        >
-          {isLinux && <PreferSystemLibs />}
-          <SteamRuntime />
-          <AureliaLinuxRuntime />
-        </SettingsCard>
-        {showSteamCard && (
-          <SettingsCard
-            glyph={Gamepad2}
-            title={t('settings.section.steam', 'Steam')}
-          >
-            <SteamLaunchTarget state={steamTargets} />
-          </SettingsCard>
-        )}
-      </TabPanel>
-
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'advanced'}>
-        <SettingsCard
-          glyph={SlidersHorizontal}
-          title={t('settings.section.launch', 'Launch options')}
-        >
-          {!isSideloaded && (
-            <>
-              <IgnoreGameUpdates />
-              <OfflineMode />
-            </>
-          )}
-          <VerboseLogs />
-          <AlternativeExe />
-          <LaunchOptionSelector />
-          <LauncherArgs />
-        </SettingsCard>
-        <SettingsCard
-          glyph={ScrollText}
-          title={t('setting.scripts', 'Scripts')}
-        >
-          <BeforeLaunchScriptPath />
-          <AfterLaunchScriptPath />
-        </SettingsCard>
-        <SettingsCard
-          glyph={TerminalSquare}
-          title={t('settings.section.environment', 'Wrapper & environment')}
-        >
-          <WrappersTable />
-          <EnvVariablesTable />
-        </SettingsCard>
-        {isLinux &&
-          wineVersion?.type === 'proton' &&
-          !isNative &&
-          !disableUMU &&
-          gameInfo?.runner !== 'steam' && (
             <SettingsCard
-              glyph={FlaskConical}
-              title={t('settings.section.umu', 'UMU (Proton)')}
+              glyph={TerminalSquare}
+              title={t('settings.section.environment', 'Wrapper & environment')}
             >
-              <UmuOptions />
+              <WrappersTable />
+              <EnvVariablesTable />
             </SettingsCard>
-          )}
-        {showPreferredLanguage && (
-          <SettingsCard
-            glyph={Globe}
-            title={t('settings.section.language', 'Language & region')}
-          >
-            <PreferedLanguage />
-          </SettingsCard>
-        )}
-      </TabPanel>
-
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'saves'}>
-        <SettingsCard
-          glyph={Save}
-          title={t('settings.navbar.sync', 'Cloud saves sync')}
-        >
-          <SyncSaves />
-        </SettingsCard>
-      </TabPanel>
-
-      <TabPanel value={activeTab} idPrefix="settings-games" index={'gamescope'}>
-        <Gamescope />
-      </TabPanel>
-
-      {isLinux && (
-        <TabPanel value={activeTab} idPrefix="settings-games" index={'legacy'}>
-          <Alert variant="warning">
-            {t(
-              'settings.legacy_warning',
-              'Warning: these settings are deprecated or only apply to older Proton/Wine builds. They are kept for troubleshooting.'
+            {isLinux &&
+              wineVersion?.type === 'proton' &&
+              !isNative &&
+              !disableUMU &&
+              gameInfo?.runner !== 'steam' && (
+                <SettingsCard
+                  glyph={FlaskConical}
+                  title={t('settings.section.umu', 'UMU (Proton)')}
+                >
+                  <UmuOptions />
+                </SettingsCard>
+              )}
+            {showPreferredLanguage && (
+              <SettingsCard
+                glyph={Globe}
+                title={t('settings.section.language', 'Language & region')}
+              >
+                <PreferedLanguage />
+              </SettingsCard>
             )}
-          </Alert>
-          <SettingsCard
-            glyph={Gauge}
-            title={t('settings.section.legacySync', 'Synchronization')}
+          </TabPanel>
+
+          <TabPanel value={activeTab} idPrefix="settings-games" index={'saves'}>
+            <SettingsCard
+              glyph={Save}
+              title={t('settings.navbar.sync', 'Cloud saves sync')}
+            >
+              <SyncSaves />
+            </SettingsCard>
+          </TabPanel>
+
+          <TabPanel
+            value={activeTab}
+            idPrefix="settings-games"
+            index={'gamescope'}
           >
-            <EnableEsync />
-          </SettingsCard>
-          <SettingsCard
-            glyph={MonitorCog}
-            title={t('settings.section.legacyGraphics', 'Graphics')}
-          >
-            <EnableFSR />
-            <EnableDXVKFpsLimit />
-          </SettingsCard>
-          {!isAureliaProton && (
-            <>
+            <Gamescope />
+          </TabPanel>
+
+          {isLinux && (
+            <TabPanel
+              value={activeTab}
+              idPrefix="settings-games"
+              index={'legacy'}
+            >
+              <Alert variant="warning">
+                {t(
+                  'settings.legacy_warning',
+                  'Warning: these settings are deprecated or only apply to older Proton/Wine builds. They are kept for troubleshooting.'
+                )}
+              </Alert>
               <SettingsCard
-                glyph={ShieldAlert}
-                title={t('settings.section.anticheat', 'Anti-cheat runtimes')}
+                glyph={Gauge}
+                title={t('settings.section.legacySync', 'Synchronization')}
               >
-                <EacRuntime />
-                <BattlEyeRuntime />
+                <EnableEsync />
               </SettingsCard>
               <SettingsCard
-                glyph={FlaskConical}
-                title={t('settings.section.umu', 'UMU (Proton)')}
+                glyph={MonitorCog}
+                title={t('settings.section.legacyGraphics', 'Graphics')}
               >
-                <DisableUMU />
+                <EnableFSR />
+                <EnableDXVKFpsLimit />
               </SettingsCard>
-            </>
+              {!isAureliaProton && (
+                <>
+                  <SettingsCard
+                    glyph={ShieldAlert}
+                    title={t(
+                      'settings.section.anticheat',
+                      'Anti-cheat runtimes'
+                    )}
+                  >
+                    <EacRuntime />
+                    <BattlEyeRuntime />
+                  </SettingsCard>
+                  <SettingsCard
+                    glyph={FlaskConical}
+                    title={t('settings.section.umu', 'UMU (Proton)')}
+                  >
+                    <DisableUMU />
+                  </SettingsCard>
+                </>
+              )}
+            </TabPanel>
           )}
-        </TabPanel>
+        </>
       )}
 
       {!isDefault && !(isSideloaded && activeTab === 'app') && <FooterInfo />}
