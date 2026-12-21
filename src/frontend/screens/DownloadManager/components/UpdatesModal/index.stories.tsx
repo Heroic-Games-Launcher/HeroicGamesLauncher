@@ -237,7 +237,7 @@ export const KnownSizes: Story = {
       Array.from(document.querySelectorAll('.UpdateRow__store')).map(
         (el) => el.textContent
       )
-    ).toContain('Epic Games · Download size 1.2\u00A0GiB')
+    ).toContain('Download size 1.2\u00A0GiB · Epic Games')
     await expect(
       await screen.findByRole('button', {
         name: 'Estimate Size for Transistor'
@@ -337,7 +337,7 @@ export const FailedKeepsCachedSize: Story = {
     )
     await expect(await screen.findByText('Failed')).toBeInTheDocument()
     await expect(document.querySelector('.UpdateRow__store')?.textContent).toBe(
-      'GOG · Download size 3\u00A0GiB'
+      'Download size 3\u00A0GiB · GOG'
     )
     await expect(
       screen.queryByRole('button', { name: 'Estimate Size for Celeste' })
@@ -360,5 +360,94 @@ export const LongStoreName: Story = {
         name: 'Estimate Size for Game With A Long Store Name'
       })
     ).toBeInTheDocument()
+  }
+}
+
+export const NarrowLongStoreName: Story = {
+  render: (args) => {
+    const humble = game('humble', 'Humble Store Game', 'humble-bundle')
+    const sized = game('sized', 'Sized Humble Game', 'humble-bundle')
+    const sizedQueue = withSize(
+      queueElement('sized', 'Sized Humble Game', 'humble-bundle'),
+      1.2 * 1024 ** 3
+    )
+    return (
+      <WithUpdates
+        contextLibrary={[humble, sized]}
+        updates={['humble', 'sized']}
+      >
+        <UpdatesModal
+          {...args}
+          queueElements={[sizedQueue]}
+          queueState="running"
+        />
+      </WithUpdates>
+    )
+  },
+  play: async () => {
+    await document.fonts.ready
+    const button = await screen.findByRole('button', {
+      name: 'Estimate Size for Humble Store Game'
+    })
+    const dialog = button.closest('.MuiDialog-paper') as HTMLElement
+    const metas = Array.from(
+      dialog.querySelectorAll<HTMLElement>('.UpdateRow__store')
+    )
+    const actionMeta = metas.find((meta) =>
+      meta.textContent?.includes('Estimate Size')
+    ) as HTMLElement
+    const sizedMeta = metas.find((meta) =>
+      meta.textContent?.includes('Download size')
+    ) as HTMLElement
+
+    const checkViewport = async (
+      viewportWidth: number,
+      viewportHeight: number,
+      expectsTruncation: boolean
+    ) => {
+      const paperWidth = Math.round(viewportWidth * 0.85)
+      const paperHeight = viewportHeight - 64
+      dialog.style.width = `${paperWidth}px`
+      dialog.style.maxWidth = `${paperWidth}px`
+      dialog.style.height = `${paperHeight}px`
+      dialog.style.maxHeight = `${paperHeight}px`
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => resolve(undefined))
+      )
+      const metaRect = actionMeta.getBoundingClientRect()
+      const range = document.createRange()
+      range.selectNodeContents(button)
+      const labelRects = Array.from(range.getClientRects())
+      await expect(labelRects.length).toBeGreaterThan(0)
+      for (const rect of labelRects) {
+        await expect(rect.left).toBeGreaterThanOrEqual(metaRect.left - 0.5)
+        await expect(rect.right).toBeLessThanOrEqual(metaRect.right + 0.5)
+      }
+      await expect(actionMeta.textContent).toBe('Estimate Size · Humble Bundle')
+      for (const meta of [actionMeta, sizedMeta]) {
+        const metaStyle = getComputedStyle(meta)
+        await expect(metaStyle.whiteSpace).toBe('nowrap')
+        await expect(metaStyle.overflow).toBe('hidden')
+        await expect(metaStyle.textOverflow).toBe('ellipsis')
+      }
+      await expect(sizedMeta.textContent).toMatch(
+        /^Download size .+ · Humble Bundle$/
+      )
+      if (expectsTruncation) {
+        await expect(sizedMeta.scrollWidth).toBeGreaterThan(
+          sizedMeta.clientWidth
+        )
+      } else {
+        await expect(actionMeta.scrollWidth).toBeLessThanOrEqual(
+          actionMeta.clientWidth
+        )
+        await expect(sizedMeta.scrollWidth).toBeLessThanOrEqual(
+          sizedMeta.clientWidth
+        )
+      }
+    }
+
+    await checkViewport(380, 320, true)
+    await checkViewport(500, 350, false)
   }
 }

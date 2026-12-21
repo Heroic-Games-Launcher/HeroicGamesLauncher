@@ -114,39 +114,42 @@ export default function UpdateRowItem({
             sizeBytes !== undefined || showSizeAction ? sizeHint : undefined
           }
         >
-          {storeName}
-          {sizeBytes !== undefined
-            ? ` · ${t(
+          {sizeBytes !== undefined && (
+            <>
+              {t(
                 'download-manager.updates.modal.downloadSize',
                 'Download size'
-              )} ${formatSize(sizeBytes, units)}`
-            : showSizeAction && (
-                <>
-                  {' · '}
-                  <button
-                    type="button"
-                    className="UpdateRow__sizeButton"
-                    aria-label={
-                      isCheckingSize ? checkingSizeLabel : showSizeLabel
-                    }
-                    aria-disabled={isCheckingSize ? 'true' : undefined}
-                    aria-busy={isCheckingSize ? 'true' : undefined}
-                    onClick={() => {
-                      if (!isCheckingSize) onRequestSize()
-                    }}
-                  >
-                    {isCheckingSize
-                      ? t(
-                          'download-manager.updates.modal.checkingSize',
-                          'Checking…'
-                        )
-                      : t(
-                          'download-manager.updates.modal.showSize',
-                          'Estimate Size'
-                        )}
-                  </button>
-                </>
-              )}
+              )}{' '}
+              {formatSize(sizeBytes, units)}
+              {' · '}
+            </>
+          )}
+          {showSizeAction && (
+            <>
+              <button
+                type="button"
+                className="UpdateRow__sizeButton"
+                aria-label={isCheckingSize ? checkingSizeLabel : showSizeLabel}
+                aria-disabled={isCheckingSize ? 'true' : undefined}
+                aria-busy={isCheckingSize ? 'true' : undefined}
+                onClick={() => {
+                  if (!isCheckingSize) onRequestSize()
+                }}
+              >
+                {isCheckingSize
+                  ? t(
+                      'download-manager.updates.modal.checkingSize',
+                      'Checking…'
+                    )
+                  : t(
+                      'download-manager.updates.modal.showSize',
+                      'Estimate Size'
+                    )}
+              </button>
+              {' · '}
+            </>
+          )}
+          {storeName}
         </span>
       </div>
       <div className="UpdateRow__trailing">

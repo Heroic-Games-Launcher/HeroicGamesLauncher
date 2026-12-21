@@ -255,8 +255,8 @@ describe('UpdatesModal', () => {
       expect.stringContaining('Hades'),
       expect.stringContaining('Hollow Knight')
     ])
-    expect(getMeta(rows[0]).textContent).toBe('GOG · Estimate Size')
-    expect(getMeta(rows[2]).textContent).toBe('Epic Games · Estimate Size')
+    expect(getMeta(rows[0]).textContent).toBe('Estimate Size · GOG')
+    expect(getMeta(rows[2]).textContent).toBe('Estimate Size · Epic Games')
     expect(
       within(dialog).getByRole('button', { name: 'Update Celeste' })
     ).toBeTruthy()
@@ -534,14 +534,16 @@ describe('UpdatesModal', () => {
 
       expect(mockGetInstallInfo).not.toHaveBeenCalled()
       const rows = screen.getAllByRole('listitem')
-      expect(getMeta(rows[0]).textContent).toBe('GOG · Estimate Size')
-      expect(getMeta(rows[1]).textContent).toBe('Steam · Estimate Size')
-      expect(getMeta(rows[2]).textContent).toBe('Epic Games · Estimate Size')
-      expect(
-        screen.getByRole('button', { name: 'Estimate Size for Celeste' })
-          .textContent
-      ).toBe('Estimate Size')
+      expect(getMeta(rows[0]).textContent).toBe('Estimate Size · GOG')
+      expect(getMeta(rows[1]).textContent).toBe('Estimate Size · Steam')
+      expect(getMeta(rows[2]).textContent).toBe('Estimate Size · Epic Games')
+      const celesteButton = screen.getByRole('button', {
+        name: 'Estimate Size for Celeste'
+      })
+      expect(celesteButton.textContent).toBe('Estimate Size')
       const celesteMeta = getMeta(rows[0])
+      expect(celesteMeta.firstElementChild).toBe(celesteButton)
+      expect(celesteMeta.textContent?.endsWith(' · GOG')).toBe(true)
       expect(celesteMeta.getAttribute('title')).toBe(sizeHint)
       expect(screen.getByText('3 games').textContent).toBe('3 games')
     })
@@ -587,7 +589,9 @@ describe('UpdatesModal', () => {
       expect(checking.getAttribute('aria-disabled')).toBe('true')
       expect(checking.getAttribute('aria-busy')).toBe('true')
       expect(document.activeElement).toBe(checking)
-      expect(getMeta().textContent).toBe('GOG · Checking…')
+      expect(getMeta().textContent).toBe('Checking… · GOG')
+      expect(getMeta().getAttribute('title')).toBe(sizeHint)
+      expect(getMeta().firstElementChild).toBe(checking)
 
       await act(() => {
         resolveInfo({ manifest: { download_size: 1.2 * 1024 ** 3 } })
@@ -595,7 +599,7 @@ describe('UpdatesModal', () => {
       })
 
       await waitFor(() =>
-        expect(getMeta().textContent).toBe('GOG · Download size 1.2\u00A0GiB')
+        expect(getMeta().textContent).toBe('Download size 1.2\u00A0GiB · GOG')
       )
       expect(mockGetInstallInfo).toHaveBeenCalledTimes(1)
       expect(
@@ -643,7 +647,7 @@ describe('UpdatesModal', () => {
       })
 
       await waitFor(() =>
-        expect(getMeta().textContent).toBe('GOG · Download size 1\u00A0GiB')
+        expect(getMeta().textContent).toBe('Download size 1\u00A0GiB · GOG')
       )
       expect(document.activeElement).toBe(close)
       expect(document.activeElement).not.toBe(
@@ -699,7 +703,7 @@ describe('UpdatesModal', () => {
 
       fireEvent.click(retry)
       await waitFor(() =>
-        expect(getMeta().textContent).toBe('GOG · Download size 1\u00A0GiB')
+        expect(getMeta().textContent).toBe('Download size 1\u00A0GiB · GOG')
       )
       expect(mockGetInstallInfo).toHaveBeenCalledTimes(2)
       consoleError.mockRestore()
@@ -731,7 +735,7 @@ describe('UpdatesModal', () => {
               .getAttribute('aria-disabled')
           ).toBeNull()
         )
-        expect(getMeta().textContent).toBe('GOG · Estimate Size')
+        expect(getMeta().textContent).toBe('Estimate Size · GOG')
       }
       expect(mockGetInstallInfo).toHaveBeenCalledTimes(3)
     })
@@ -790,7 +794,7 @@ describe('UpdatesModal', () => {
         queueElements: [sizedQueue],
         queueState: 'running'
       })
-      expect(getMeta().textContent).toBe('GOG · Download size 5\u00A0GiB')
+      expect(getMeta().textContent).toBe('Download size 5\u00A0GiB · GOG')
       expect(
         screen.queryByRole('button', {
           name: 'Estimate Size for Celeste'
@@ -812,7 +816,7 @@ describe('UpdatesModal', () => {
         ]
       })
       expect(screen.getByText('Failed')).toBeTruthy()
-      expect(getMeta().textContent).toBe('GOG · Download size 5\u00A0GiB')
+      expect(getMeta().textContent).toBe('Download size 5\u00A0GiB · GOG')
       expect(
         screen.queryByRole('button', {
           name: 'Estimate Size for Celeste'
@@ -837,9 +841,9 @@ describe('UpdatesModal', () => {
       })
 
       const rows = screen.getAllByRole('listitem')
-      expect(getMeta(rows[0]).textContent).toBe('GOG · Estimate Size')
+      expect(getMeta(rows[0]).textContent).toBe('Estimate Size · GOG')
       expect(getMeta(rows[1]).textContent).toBe(
-        'Epic Games · Download size 1.5\u00A0GB'
+        'Download size 1.5\u00A0GB · Epic Games'
       )
       expect(
         screen.getByRole('button', { name: 'Estimate Size for Celeste' })
