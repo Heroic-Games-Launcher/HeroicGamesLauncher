@@ -1803,6 +1803,7 @@
         },
         "navbar": {
             "advanced": "Advanced",
+            "app": "App",
             "categories": "Categories",
             "gamepad": "Gamepad",
             "games_settings_defaults": "Game defaults",
@@ -1876,6 +1877,29 @@
             "winePerformance": "Performance",
             "wineTools": "Tools",
             "wineVersion": "Wine"
+        },
+        "sideload": {
+            "artwork": "Artwork",
+            "browserUrl": "Browser URL",
+            "details": "App details",
+            "discard": "Discard changes",
+            "error": {
+                "browserUrl": "Enter a valid URL",
+                "executable": "Select an executable",
+                "title": "Enter a title"
+            },
+            "executable": "Executable",
+            "heroArt": "Cover/Hero art",
+            "keepEditing": "Keep editing",
+            "launch": "Launch",
+            "platform": "Platform",
+            "save": "Save changes",
+            "saved": "Changes saved",
+            "squareArt": "Square art",
+            "storeLinkHint": "This entry launches through its store link. Choose an executable only if you want to launch it directly instead.",
+            "unsaved": "Unsaved changes",
+            "unsavedMessage": "Your changes to {{title}} have not been saved.",
+            "unsavedTitle": "Discard unsaved changes?"
         },
         "steamgriddb": {
             "apikey": {

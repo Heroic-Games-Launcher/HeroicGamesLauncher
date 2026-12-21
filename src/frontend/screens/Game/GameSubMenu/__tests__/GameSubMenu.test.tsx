@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { GameInfo } from 'common/types'
 import { ContextType, GameContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -35,7 +35,7 @@ jest.mock('frontend/helpers/library', () => ({
   repair: jest.fn()
 }))
 
-jest.mock('frontend/helpers/steamPrefix', () => ({
+jest.mock('common/steamPrefix', () => ({
   steamCompatdataPrefix: jest.fn(() => '/tmp/prefix')
 }))
 
@@ -105,13 +105,17 @@ const makeIs = (
 const renderMenu = (
   isInstalled: boolean,
   isNative: boolean,
-  wineType: 'wine' | 'crossover' = 'wine'
+  wineType: 'wine' | 'crossover' = 'wine',
+  options: { runner?: GameInfo['runner']; gameInfo?: GameInfo } = {}
 ) => {
+  const menuGameInfo = options.gameInfo ?? gameInfo
+  const menuRunner = options.runner ?? menuGameInfo.runner
+  const showDialogModal = jest.fn()
   const context = {
     refresh: jest.fn(),
     platform: 'linux',
     libraryStatus: [],
-    showDialogModal: jest.fn()
+    showDialogModal
   } as unknown as ContextType
 
   const gameContext = {
@@ -126,23 +130,26 @@ const renderMenu = (
     }
   } as unknown as GameContextType
 
-  return render(
-    <ContextProvider.Provider value={context}>
-      <GameContext.Provider value={gameContext}>
-        <GamesSubmenu
-          appName={gameInfo.app_name}
-          isInstalled={isInstalled}
-          title={gameInfo.title}
-          storeUrl=""
-          runner="gog"
-          handleUpdate={jest.fn()}
-          handleChangeLog={jest.fn()}
-          disableUpdate={false}
-          gameInfo={gameInfo}
-        />
-      </GameContext.Provider>
-    </ContextProvider.Provider>
-  )
+  return {
+    ...render(
+      <ContextProvider.Provider value={context}>
+        <GameContext.Provider value={gameContext}>
+          <GamesSubmenu
+            appName={menuGameInfo.app_name}
+            isInstalled={isInstalled}
+            title={menuGameInfo.title}
+            storeUrl=""
+            runner={menuRunner}
+            handleUpdate={jest.fn()}
+            handleChangeLog={jest.fn()}
+            disableUpdate={false}
+            gameInfo={menuGameInfo}
+          />
+        </GameContext.Provider>
+      </ContextProvider.Provider>
+    ),
+    showDialogModal
+  }
 }
 
 beforeEach(() => {
@@ -178,5 +185,42 @@ describe('GamesSubmenu Wine prefix entry', () => {
     renderMenu(true, false, 'crossover')
 
     expect(screen.queryByText('Browse Wine prefix')).toBeNull()
+  })
+})
+
+describe('GamesSubmenu Edit entry', () => {
+  it('opens Game settings on the App tab for a sideloaded game', () => {
+    mockOpenGameSettingsModal.mockReset()
+    const sideloadGame = {
+      ...gameInfo,
+      app_name: 'sideload-1',
+      runner: 'sideload',
+      title: 'Sideloaded game',
+      is_installed: true
+    } as GameInfo
+    renderMenu(true, false, 'wine', {
+      runner: 'sideload',
+      gameInfo: sideloadGame
+    })
+
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Edit app/game' }))
+
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledTimes(1)
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(sideloadGame, 'app')
+  })
+
+  it('keeps the Edit Game dialog for non-sideload games', () => {
+    mockOpenGameSettingsModal.mockReset()
+    const { showDialogModal } = renderMenu(true, false)
+
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Edit game' }))
+
+    expect(mockOpenGameSettingsModal).not.toHaveBeenCalled()
+    expect(showDialogModal).toHaveBeenCalledWith(
+      expect.objectContaining({
+        showDialog: true,
+        title: 'Edit Game'
+      })
+    )
   })
 })
