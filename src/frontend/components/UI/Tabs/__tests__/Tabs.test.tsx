@@ -70,6 +70,54 @@ describe('Tabs keyboard navigation', () => {
     expect(onChange).toHaveBeenLastCalledWith('one')
   })
 
+  it('scrolls the selected tab and keyboard-focused tab into view', () => {
+    const scrollIntoView = jest.fn()
+    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
+      configurable: true,
+      writable: true,
+      value: scrollIntoView
+    })
+    const onChange = jest.fn()
+    const { rerender } = render(
+      <Tabs
+        items={items}
+        value="one"
+        onChange={onChange}
+        idPrefix="test"
+        activation="manual"
+      />
+    )
+
+    expect(scrollIntoView).toHaveBeenLastCalledWith({
+      inline: 'nearest',
+      block: 'nearest'
+    })
+    scrollIntoView.mockClear()
+
+    rerender(
+      <Tabs
+        items={items}
+        value="three"
+        onChange={onChange}
+        idPrefix="test"
+        activation="manual"
+      />
+    )
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    const selectedTab = screen.getByRole('tab', { name: 'Three' })
+    expect(scrollIntoView.mock.contexts[0]).toBe(selectedTab)
+
+    scrollIntoView.mockClear()
+    fireEvent.keyDown(selectedTab, { key: 'Home' })
+    const firstTab = screen.getByRole('tab', { name: 'One' })
+    expect(document.activeElement).toBe(firstTab)
+    expect(scrollIntoView).toHaveBeenCalledWith({
+      inline: 'nearest',
+      block: 'nearest'
+    })
+    expect(scrollIntoView.mock.contexts[0]).toBe(firstTab)
+  })
+
   it('only moves focus in manual mode', () => {
     const onChange = jest.fn()
     render(

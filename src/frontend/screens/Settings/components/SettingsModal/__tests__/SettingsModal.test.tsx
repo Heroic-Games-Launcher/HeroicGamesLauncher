@@ -96,7 +96,7 @@ const makeGameInfo = (overrides: Partial<GameInfo> = {}): GameInfo => ({
   ...overrides
 })
 
-function renderModal(gameInfo = makeGameInfo()) {
+function renderModal(gameInfo = makeGameInfo(), tab = 'edit') {
   const refreshLibrary = jest.fn().mockResolvedValue(undefined)
   const showDialogModal = jest.fn()
   const context = {
@@ -110,7 +110,7 @@ function renderModal(gameInfo = makeGameInfo()) {
     isOpen: true,
     type: 'settings',
     gameInfo,
-    tab: 'app'
+    tab
   }
 
   return {
@@ -147,18 +147,29 @@ beforeEach(() => {
       getProtonShortcuts: jest.fn().mockResolvedValue([]),
       addNewApp: jest.fn(),
       setSetting: jest.fn(),
+      setGameMetadataOverride: jest.fn(),
       openDialog: jest.fn().mockResolvedValue(''),
       logError: jest.fn()
     }
   })
 })
 
+const makeStoreGame = (overrides: Partial<GameInfo> = {}): GameInfo =>
+  makeGameInfo({
+    app_name: 'gog-1',
+    runner: 'gog',
+    title: 'Store game',
+    ...overrides
+  })
+
 const openEditor = async () => {
-  await screen.findByRole('heading', { name: 'App details' })
+  await screen.findByRole('heading', { name: 'Details' })
   return screen.getByRole('textbox', {
     name: 'Game/App Title'
   })
 }
+
+const subtitle = () => document.querySelector('.settingsModal__subtitle')
 
 describe('SettingsModal sideload close guard', () => {
   it('closes immediately when the App tab is clean', async () => {
@@ -191,9 +202,7 @@ describe('SettingsModal sideload close guard', () => {
     ).toEqual(['Keep editing', 'Discard changes'])
     expect(options.buttons[0].variant).toBe('primary')
     expect(mockCloseSettingsModal).not.toHaveBeenCalled()
-    expect(
-      screen.getByRole('heading', { name: 'App details' })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
     expect(title).toHaveValue('Dirty title')
 
     // Keep editing leaves everything unchanged.
@@ -235,6 +244,94 @@ describe('SettingsModal sideload close guard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'close' }))
 
     expect(showDialogModal).not.toHaveBeenCalled()
+    expect(mockCloseSettingsModal).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('SettingsModal store title and guards', () => {
+  it('starts the subtitle from the displayed override title and updates after save', async () => {
+    const gameInfo = makeStoreGame({
+      overrides: { title: 'Displayed override' }
+    })
+    const { showDialogModal } = renderModal(gameInfo)
+    const title = await openEditor()
+
+    expect(subtitle()).toHaveTextContent('Displayed override')
+    expect(title).toHaveValue('Displayed override')
+
+    fireEvent.input(title, { target: { value: 'Saved override' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    await screen.findByText('Changes saved')
+    expect(window.api.setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: 'Saved override',
+      art_cover: '',
+      art_square: ''
+    })
+    expect(subtitle()).toHaveTextContent('Saved override')
+    expect(showDialogModal).not.toHaveBeenCalled()
+  })
+
+  it('updates the subtitle back to the canonical title after Reset and Save', async () => {
+    const gameInfo = makeStoreGame({
+      title: 'Canonical title',
+      art_square: 'https://example.com/canonical-square.png',
+      art_cover: 'https://example.com/canonical-cover.png',
+      overrides: {
+        title: 'Custom title',
+        art_square: 'https://example.com/custom-square.png',
+        art_cover: 'https://example.com/custom-cover.png'
+      }
+    })
+    renderModal(gameInfo)
+    const title = await openEditor()
+
+    expect(subtitle()).toHaveTextContent('Custom title')
+    expect(title).toHaveValue('Custom title')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset to default' }))
+    expect(title).toHaveValue('Canonical title')
+    expect(await screen.findByText('Unsaved changes')).toBeInTheDocument()
+    expect(window.api.setGameMetadataOverride).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    await screen.findByText('Changes saved')
+    expect(window.api.setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: '',
+      art_cover: '',
+      art_square: ''
+    })
+    expect(subtitle()).toHaveTextContent('Canonical title')
+    expect(
+      screen.queryByRole('button', { name: 'Reset to default' })
+    ).toBeNull()
+  })
+
+  it('guards a dirty store draft with the displayed title', async () => {
+    const { showDialogModal } = renderModal(
+      makeStoreGame({ overrides: { title: 'Old displayed title' } })
+    )
+    const title = await openEditor()
+
+    fireEvent.input(title, { target: { value: 'Dirty store title' } })
+    await screen.findByText('Unsaved changes')
+
+    fireEvent.click(screen.getByRole('button', { name: 'close' }))
+
+    expect(showDialogModal).toHaveBeenCalledTimes(1)
+    const options = showDialogModal.mock.calls[0][0]
+    expect(options.title).toBe('Discard unsaved changes?')
+    expect(options.message).toBe(
+      'Your changes to Old displayed title have not been saved.'
+    )
+    expect(
+      options.buttons.map((button: { text: string }) => button.text)
+    ).toEqual(['Keep editing', 'Discard changes'])
+    expect(mockCloseSettingsModal).not.toHaveBeenCalled()
+
+    options.buttons[1].onClick()
     expect(mockCloseSettingsModal).toHaveBeenCalledTimes(1)
   })
 })

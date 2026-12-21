@@ -7,7 +7,7 @@ import type { ParsedProtonShorctut } from 'common/types/proton_shorctuts'
 import type { SettingsContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from '../../SettingsContext'
-import SideloadAppEditor from '.'
+import GameEditTab from '.'
 
 type SceneArgs = {
   gameInfo: GameInfo
@@ -72,6 +72,21 @@ const browserGame: GameInfo = {
   canRunOffline: false
 }
 
+const storeGame: GameInfo = {
+  app_name: 'gog-store-game',
+  runner: 'gog',
+  title: 'Hollow Knight',
+  art_square: 'https://example.com/store-square.png',
+  art_cover: 'https://example.com/store-cover.png',
+  install: {
+    executable: 'C:\\GOG\\Hollow Knight\\hollow_knight.exe',
+    platform: 'Windows',
+    install_path: 'C:\\GOG\\Hollow Knight'
+  },
+  is_installed: true,
+  canRunOffline: true
+}
+
 function EditorScene({
   gameInfo,
   platform = 'win32',
@@ -111,7 +126,7 @@ function EditorScene({
       config: {},
       isDefault: false,
       appName: gameInfo.app_name,
-      runner: 'sideload',
+      runner: gameInfo.runner,
       gameInfo,
       isMacNative: false,
       isLinuxNative: gameInfo.install.platform === 'linux'
@@ -130,7 +145,7 @@ function EditorScene({
           className="settingsDialogContent"
           style={{ width: 760, maxWidth: '95vw', padding: 16 }}
         >
-          <SideloadAppEditor
+          <GameEditTab
             onDirtyChange={onDirtyChange}
             onTitleSaved={onTitleSaved}
           />
@@ -141,7 +156,7 @@ function EditorScene({
 }
 
 const meta = {
-  title: 'Overlays/SideloadAppEditor',
+  title: 'Overlays/GameEditTab',
   component: EditorScene,
   args: {
     gameInfo: windowsGame,
@@ -152,7 +167,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Edits a sideloaded app inside the Game settings App tab: details, launch configuration, artwork and explicit save/discard.'
+          'Edits a sideloaded app or store game inside the Game settings Edit tab: details, launch configuration, artwork and explicit save/discard, with Reset to default for saved store metadata overrides.'
       }
     }
   }
@@ -165,7 +180,7 @@ type Story = StoryObj<typeof meta>
 export const WindowsApp: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole('heading', { name: 'App details' })
+      canvas.getByRole('heading', { name: 'Details' })
     ).toBeInTheDocument()
     await expect(
       canvas.getByRole('heading', { name: 'Launch' })
@@ -298,6 +313,185 @@ export const InvalidTitle: Story = {
     await userEvent.clear(title)
     await expect(canvas.getByRole('alert')).toHaveTextContent('Enter a title')
     await expect(title).toHaveAttribute('aria-invalid', 'true')
+    await expect(
+      canvas.getByRole('button', { name: 'Save changes' })
+    ).toBeDisabled()
+  }
+}
+
+export const StoreGameWithOverride: Story = {
+  args: {
+    gameInfo: {
+      ...storeGame,
+      overrides: {
+        title: 'Hollow Knight (Modded)',
+        art_square: 'https://example.com/custom-square.png',
+        art_cover: 'https://example.com/custom-cover.png'
+      }
+    }
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('heading', { name: 'Details' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('heading', { name: 'Launch' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('heading', { name: 'Artwork' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('textbox', { name: 'Game/App Title' })
+    ).toHaveValue('Hollow Knight (Modded)')
+    await expect(
+      canvas.getByRole('textbox', { name: 'Square art' })
+    ).toHaveValue('https://example.com/custom-square.png')
+    await expect(
+      canvas.getByRole('textbox', { name: 'Cover/Hero art' })
+    ).toHaveValue('https://example.com/custom-cover.png')
+    await expect(
+      canvas.getByRole('button', { name: 'Reset to default' })
+    ).toBeEnabled()
+    await expect(
+      canvas.getByRole('textbox', { name: 'Executable override' })
+    ).toHaveValue('')
+    await expect(
+      canvas.getByText(
+        "Optional. Run this executable instead of the game's default one."
+      )
+    ).toBeInTheDocument()
+    await expect(canvas.queryByText('Windows')).not.toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('textbox', { name: 'Browser URL' })
+    ).not.toBeInTheDocument()
+    await expect(
+      canvas.queryByText('Detected software')
+    ).not.toBeInTheDocument()
+  }
+}
+
+export const StoreGameWithExecutableOverride: Story = {
+  args: {
+    gameInfo: storeGame,
+    targetExe: '/home/user/games/alt-hollow-knight.exe'
+  },
+  play: async ({ canvas }) => {
+    const exe = canvas.getByRole('textbox', {
+      name: 'Executable override'
+    })
+    await expect(exe).toHaveValue('/home/user/games/alt-hollow-knight.exe')
+    await expect(exe).toHaveAttribute(
+      'placeholder',
+      "Use the game's default executable"
+    )
+    await expect(
+      canvas.queryByRole('button', { name: 'Reset to default' })
+    ).not.toBeInTheDocument()
+    const title = canvas.getByRole('textbox', { name: 'Game/App Title' })
+    await userEvent.type(title, ' Plus')
+    await expect(canvas.getByText('Unsaved changes')).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: 'Save changes' })
+    ).toBeEnabled()
+  }
+}
+
+export const SteamGameNoLaunchCard: Story = {
+  args: {
+    gameInfo: {
+      ...storeGame,
+      app_name: 'steam-store-game',
+      runner: 'steam',
+      title: 'Steam game'
+    }
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('heading', { name: 'Details' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('heading', { name: 'Artwork' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('heading', { name: 'Launch' })
+    ).not.toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('textbox', { name: 'Executable override' })
+    ).not.toBeInTheDocument()
+    await expect(canvas.queryByText('Platform')).not.toBeInTheDocument()
+  }
+}
+
+export const StoreGameNotInstalled: Story = {
+  args: {
+    gameInfo: {
+      ...storeGame,
+      app_name: 'gog-not-installed',
+      is_installed: false,
+      install: {}
+    }
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole('heading', { name: 'Details' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('heading', { name: 'Artwork' })
+    ).toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('heading', { name: 'Launch' })
+    ).not.toBeInTheDocument()
+    await expect(
+      canvas.queryByRole('textbox', { name: 'Executable override' })
+    ).not.toBeInTheDocument()
+    await expect(canvas.queryByText('Windows')).not.toBeInTheDocument()
+  }
+}
+
+export const ResetToDefaultDirty: Story = {
+  args: {
+    gameInfo: {
+      ...storeGame,
+      overrides: {
+        title: 'Custom Hollow Knight',
+        art_square: 'https://example.com/custom-square.png',
+        art_cover: 'https://example.com/custom-cover.png'
+      }
+    },
+    targetExe: '/home/user/games/alt.exe'
+  },
+  play: async ({ canvas }) => {
+    const textbox = (name: string) => canvas.getByRole('textbox', { name })
+    const reset = canvas.getByRole('button', { name: 'Reset to default' })
+
+    await expect(textbox('Game/App Title')).toHaveValue('Custom Hollow Knight')
+    await userEvent.click(reset)
+    await expect(textbox('Game/App Title')).toHaveValue('Hollow Knight')
+    await expect(textbox('Square art')).toHaveValue(
+      'https://example.com/store-square.png'
+    )
+    await expect(textbox('Cover/Hero art')).toHaveValue(
+      'https://example.com/store-cover.png'
+    )
+    await expect(textbox('Executable override')).toHaveValue(
+      '/home/user/games/alt.exe'
+    )
+    await expect(canvas.getByText('Unsaved changes')).toBeInTheDocument()
+    await expect(
+      canvas.getByRole('button', { name: 'Save changes' })
+    ).toBeEnabled()
+    await expect(reset).toBeInTheDocument()
+
+    await userEvent.click(
+      canvas.getByRole('button', { name: 'Discard changes' })
+    )
+    await expect(textbox('Game/App Title')).toHaveValue('Custom Hollow Knight')
+    await expect(textbox('Square art')).toHaveValue(
+      'https://example.com/custom-square.png'
+    )
+    await expect(textbox('Cover/Hero art')).toHaveValue(
+      'https://example.com/custom-cover.png'
+    )
     await expect(
       canvas.getByRole('button', { name: 'Save changes' })
     ).toBeDisabled()

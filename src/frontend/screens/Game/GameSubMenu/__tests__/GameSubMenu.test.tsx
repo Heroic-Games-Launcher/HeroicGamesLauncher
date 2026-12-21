@@ -39,7 +39,6 @@ jest.mock('common/steamPrefix', () => ({
   steamCompatdataPrefix: jest.fn(() => '/tmp/prefix')
 }))
 
-jest.mock('frontend/components/UI/EditGameDialog', () => () => null)
 jest.mock('frontend/components/UI/UninstallModal', () => () => null)
 jest.mock('../SteamMoveModal', () => () => null)
 
@@ -189,7 +188,7 @@ describe('GamesSubmenu Wine prefix entry', () => {
 })
 
 describe('GamesSubmenu Edit entry', () => {
-  it('opens Game settings on the App tab for a sideloaded game', () => {
+  it('opens Game settings on the Edit tab for a sideloaded game', () => {
     mockOpenGameSettingsModal.mockReset()
     const sideloadGame = {
       ...gameInfo,
@@ -206,21 +205,27 @@ describe('GamesSubmenu Edit entry', () => {
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit app/game' }))
 
     expect(mockOpenGameSettingsModal).toHaveBeenCalledTimes(1)
-    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(sideloadGame, 'app')
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(sideloadGame, 'edit')
   })
 
-  it('keeps the Edit Game dialog for non-sideload games', () => {
+  it('opens Game settings on the Edit tab for store games', () => {
     mockOpenGameSettingsModal.mockReset()
-    const { showDialogModal } = renderMenu(true, false)
+    const storeGame = {
+      ...gameInfo,
+      app_name: 'gog-1',
+      runner: 'gog',
+      title: 'A GOG game',
+      is_installed: true
+    } as GameInfo
+    const { showDialogModal } = renderMenu(true, false, 'wine', {
+      runner: 'gog',
+      gameInfo: storeGame
+    })
 
     fireEvent.click(screen.getByRole('menuitem', { name: 'Edit game' }))
 
-    expect(mockOpenGameSettingsModal).not.toHaveBeenCalled()
-    expect(showDialogModal).toHaveBeenCalledWith(
-      expect.objectContaining({
-        showDialog: true,
-        title: 'Edit Game'
-      })
-    )
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledTimes(1)
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(storeGame, 'edit')
+    expect(showDialogModal).not.toHaveBeenCalled()
   })
 })
