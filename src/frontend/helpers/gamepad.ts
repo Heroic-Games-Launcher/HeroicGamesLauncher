@@ -1056,9 +1056,11 @@ export const initGamepad = () => {
 
   const onModalFocus = (event: FocusEvent) => {
     const target = event.target as HTMLElement | null
+    const modal = target?.closest(MODAL_SELECTOR)
     if (
-      target?.closest(MODAL_SELECTOR) &&
-      !target.closest('.settingsDialogContent')
+      modal &&
+      !target?.closest('.settingsDialogContent') &&
+      !modal.querySelector('.settingsDialogContent')
     ) {
       clearGamepadActive()
     }

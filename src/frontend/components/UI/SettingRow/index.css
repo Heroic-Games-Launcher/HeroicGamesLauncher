@@ -108,7 +108,9 @@ body.gamepad-active .SettingRow.gamepad-focus {
   );
 }
 
-body.gamepad-active [data-gamepad-focused] {
+body.gamepad-active [data-gamepad-focused],
+body.gamepad-active [data-gamepad-focused]:focus,
+body.gamepad-active .settingsDialogContent [data-gamepad-focused]:focus {
   outline: 3px solid var(--gamepad-focus-ring);
   outline-offset: 2px;
 }

@@ -263,7 +263,7 @@ export default function ArtworkFields({
             undefined,
             imageLoading
           )}
-          {renderPreview('cover', heroSrc, heroLabel)}
+          {renderPreview('cover', heroSrc, heroLabel, 'heroImage')}
         </div>
       </div>
     </div>

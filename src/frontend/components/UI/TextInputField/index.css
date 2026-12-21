@@ -94,3 +94,24 @@
 .textInputFieldWrapper .smallMessage {
   margin: var(--space-md) 0;
 }
+
+.settingsDialogContent .textInputFieldWrapper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.settingsDialogContent .textInputFieldWrapper input[type='text'],
+.settingsDialogContent .textInputFieldWrapper input[type='password'] {
+  min-width: 0;
+}
+
+body.gamepad-active [data-gamepad-focused]:focus,
+body.gamepad-active .settingsDialogContent [data-gamepad-focused]:focus,
+body.gamepad-active
+  .settingsDialogContent
+  .textInputFieldWrapper
+  input[data-gamepad-focused]:focus,
+body.gamepad-active .textInputFieldWrapper input[data-gamepad-focused]:focus {
+  outline: 3px solid var(--gamepad-focus-ring);
+  outline-offset: 2px;
+}

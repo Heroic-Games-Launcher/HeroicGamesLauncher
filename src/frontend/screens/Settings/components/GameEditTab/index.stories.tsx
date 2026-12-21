@@ -178,7 +178,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const WindowsApp: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     await expect(
       canvas.getByRole('heading', { name: 'Details' })
     ).toBeInTheDocument()
@@ -204,6 +204,9 @@ export const WindowsApp: Story = {
     await expect(
       canvas.getByRole('button', { name: 'Discard changes' })
     ).toBeDisabled()
+    await expect(
+      canvasElement.querySelector('.sideloadImages img.heroImage')
+    ).toBeInTheDocument()
   }
 }
 

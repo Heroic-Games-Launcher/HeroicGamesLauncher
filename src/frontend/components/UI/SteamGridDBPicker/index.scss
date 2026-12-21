@@ -2,6 +2,9 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
   max-height: 70vh;
   overflow: hidden;
 
@@ -9,11 +12,15 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: var(--space-xs-fixed);
+    min-width: 0;
     border-bottom: 1px solid var(--panel-divider);
     padding-bottom: var(--space-xs);
 
     h3 {
       margin: 0;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
   }
 
@@ -21,6 +28,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    min-width: 0;
   }
 
   &__loading {
@@ -37,15 +45,20 @@
   }
 
   &__games {
+    min-width: 0;
+    max-width: 100%;
     overflow-y: auto;
+    overflow-x: hidden;
     max-height: 200px;
 
     h4 {
       margin-bottom: 0.5rem;
+      overflow-wrap: anywhere;
     }
 
     ul {
       list-style: none;
+      max-width: 100%;
       padding: 0;
       margin: 0;
 
@@ -53,6 +66,7 @@
         padding: 0.5rem;
         cursor: pointer;
         border-radius: var(--radius-xs);
+        overflow-wrap: anywhere;
 
         &:hover {
           background: color-mix(in oklab, var(--on-panel) 10%, transparent);
@@ -65,14 +79,20 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-xs);
+    min-width: 0;
+    max-width: 100%;
     overflow-y: scroll;
+    overflow-x: hidden;
     max-height: 300px;
     padding-bottom: 1rem;
   }
 
   &__grid-item {
+    flex: 0 0 auto;
     cursor: pointer;
     height: 150px;
+    min-width: 0;
+    max-width: 100%;
     border-radius: var(--radius-sm);
     overflow: hidden;
     aspect-ratio: 2/3;
@@ -102,5 +122,34 @@
     text-align: center;
     padding: var(--space-md);
     color: var(--text-neutral-muted);
+  }
+}
+
+@media (max-width: 480px) {
+  .SteamGridDBPicker__close.Button {
+    padding-inline: var(--space-xs-fixed);
+  }
+}
+
+@media (max-width: 360px) {
+  .SteamGridDBPicker {
+    gap: var(--space-xs-fixed);
+  }
+
+  .SteamGridDBPicker__grids {
+    max-height: 240px;
+    padding-bottom: var(--space-xs-fixed);
+  }
+
+  .SteamGridDBPicker__grid-item {
+    width: 100px;
+    height: auto;
+    aspect-ratio: 2 / 3;
+  }
+
+  .SteamGridDBPicker--heroes .SteamGridDBPicker__grid-item {
+    width: 160px;
+    height: auto;
+    aspect-ratio: 1600 / 650;
   }
 }

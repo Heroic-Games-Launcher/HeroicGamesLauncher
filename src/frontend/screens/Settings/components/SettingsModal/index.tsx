@@ -52,6 +52,31 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
     setCurrentTitle(newTitle)
   }, [])
 
+  const returnFocusFallback = useCallback(() => {
+    const cards = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        '.gameCard[data-app-name], .gameListItem[data-app-name]'
+      )
+    )
+    const card =
+      cards.find(
+        (element) =>
+          element.dataset.appName === appName &&
+          element.getAttribute('data-invisible') !== 'true'
+      ) ?? cards.find((element) => element.dataset.appName === appName)
+    if (card) {
+      const focusable = card.querySelector<HTMLElement>(
+        'a[href], button:not([disabled])'
+      )
+      if (focusable) return focusable
+    }
+    return (
+      document.querySelector<HTMLElement>('.settingsIcon') ??
+      document.querySelector<HTMLElement>('.game-actions .toggle') ??
+      null
+    )
+  }, [appName])
+
   const handleClose = useCallback(() => {
     if (dirtyRef.current) {
       showDialogModal({
@@ -107,6 +132,7 @@ function SettingsModal({ gameInfo, type, tab }: Props) {
   return (
     <Modal
       onClose={handleClose}
+      restoreFocusFallback={returnFocusFallback}
       showCloseButton
       size="lg"
       fullHeight={type === 'settings'}
