@@ -104,6 +104,36 @@
   color: var(--on-panel-muted, var(--text-secondary));
 }
 
+.UpdateRow__sizeButton {
+  appearance: none;
+  display: inline;
+  padding: 6px 4px;
+  margin: -6px -4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.UpdateRow__sizeButton:hover {
+  color: var(--on-panel, var(--text-default));
+}
+
+.UpdateRow__sizeButton[aria-disabled='true'] {
+  cursor: default;
+  text-decoration: none;
+}
+
+.UpdateRow__sizeButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .UpdateRow__trailing {
   grid-area: trailing;
   justify-self: end;

@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -18,6 +19,7 @@ import type {
 } from 'common/types'
 import type { ContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import UpdatesModal from '../components/UpdatesModal'
 
 jest.mock('react-i18next', () => ({
@@ -67,6 +69,10 @@ jest.mock('frontend/helpers/library', () => ({
   updateGame: (args: Record<string, unknown>) => mockUpdateGame(args)
 }))
 
+const mockGetInstallInfo = jest.fn<
+  Promise<{ manifest?: { download_size?: number } } | null>,
+  [string, string, string]
+>()
 jest.mock('frontend/helpers', () => ({
   getStoreName: (runner: string, other: string) =>
     (
@@ -78,7 +84,9 @@ jest.mock('frontend/helpers', () => ({
         itchio: 'itch.io',
         'humble-bundle': 'Humble Bundle'
       }) as Record<string, string>
-    )[runner] ?? other
+    )[runner] ?? other,
+  getInstallInfo: (appName: string, runner: string, platform: string) =>
+    mockGetInstallInfo(appName, runner, platform)
 }))
 
 function game(overrides: Partial<GameInfo> & { app_name: string }): GameInfo {
@@ -124,7 +132,8 @@ const hollow = game({
 const celeste = game({
   app_name: 'celeste',
   title: 'Celeste',
-  runner: 'gog'
+  runner: 'gog',
+  install: { platform: 'windows' }
 })
 const hades = game({ app_name: 'hades', title: 'Hades', runner: 'steam' })
 
@@ -162,6 +171,12 @@ function makeContext(options: {
     libraryStatus: options.libraryStatus ?? [],
     disableDialogBackdropClose: false
   } as unknown as ContextType
+}
+
+function getMeta(row: HTMLElement = screen.getAllByRole('listitem')[0]) {
+  const meta = row.querySelector<HTMLElement>('.UpdateRow__store')
+  if (!meta) throw new Error('missing UpdateRow meta')
+  return meta
 }
 
 function renderModal(options: {
@@ -211,6 +226,11 @@ beforeEach(() => {
   mockProgress = {}
   mockUpdateGame.mockReset()
   mockUpdateGame.mockResolvedValue(undefined)
+  mockGetInstallInfo.mockReset()
+})
+
+afterEach(() => {
+  useDisplayUnits.getState().setUnits('mib')
 })
 
 describe('UpdatesModal', () => {
@@ -235,8 +255,8 @@ describe('UpdatesModal', () => {
       expect.stringContaining('Hades'),
       expect.stringContaining('Hollow Knight')
     ])
-    expect(within(rows[0]).getByText('GOG')).toBeTruthy()
-    expect(within(rows[2]).getByText('Epic Games')).toBeTruthy()
+    expect(getMeta(rows[0]).textContent).toBe('GOG · Show size')
+    expect(getMeta(rows[2]).textContent).toBe('Epic Games · Show size')
     expect(
       within(dialog).getByRole('button', { name: 'Update Celeste' })
     ).toBeTruthy()
@@ -498,5 +518,321 @@ describe('UpdatesModal', () => {
     fireEvent.click(retry)
     await waitFor(() => expect(mockUpdateGame).toHaveBeenCalledTimes(2))
     now.mockRestore()
+  })
+
+  describe('update size', () => {
+    const sizeHint =
+      'Full package size for the latest version; the actual update may download less.'
+
+    it('opens with zero getInstallInfo calls, store + Show size meta and no total in the header', () => {
+      renderModal({
+        context: makeContext({
+          library: [hollow, celeste, hades],
+          gameUpdates: ['hollow', 'celeste', 'hades']
+        })
+      })
+
+      expect(mockGetInstallInfo).not.toHaveBeenCalled()
+      const rows = screen.getAllByRole('listitem')
+      expect(getMeta(rows[0]).textContent).toBe('GOG · Show size')
+      expect(getMeta(rows[1]).textContent).toBe('Steam · Show size')
+      expect(getMeta(rows[2]).textContent).toBe('Epic Games · Show size')
+      expect(
+        screen.getByRole('button', { name: 'Show download size for Celeste' })
+          .textContent
+      ).toBe('Show size')
+      const celesteMeta = getMeta(rows[0])
+      expect(celesteMeta.getAttribute('title')).toBe(sizeHint)
+      expect(screen.getByText('3 games').textContent).toBe('3 games')
+    })
+
+    it('checks size on demand once, shows Checking… with aria state and focuses Update on success', async () => {
+      let resolveInfo: (value: {
+        manifest: { download_size: number }
+      }) => void = () => undefined
+      mockGetInstallInfo.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            resolveInfo = resolve
+          })
+      )
+      renderModal({
+        context: makeContext({
+          library: [hollow, celeste, hades],
+          gameUpdates: ['hollow', 'celeste', 'hades']
+        })
+      })
+
+      const showSize = screen.getByRole('button', {
+        name: 'Show download size for Celeste'
+      })
+      showSize.focus()
+      fireEvent.click(showSize)
+      fireEvent.click(showSize)
+
+      expect(mockGetInstallInfo).toHaveBeenCalledTimes(1)
+      expect(mockGetInstallInfo).toHaveBeenCalledWith(
+        'celeste',
+        'gog',
+        'windows'
+      )
+      expect(
+        screen.getByRole('button', { name: 'Show download size for Celeste' })
+          .textContent
+      ).toBe('Checking…')
+      const checking = screen.getByRole('button', {
+        name: 'Show download size for Celeste'
+      })
+      expect(checking.getAttribute('aria-disabled')).toBe('true')
+      expect(checking.getAttribute('aria-busy')).toBe('true')
+      expect(document.activeElement).toBe(checking)
+      expect(getMeta().textContent).toBe('GOG · Checking…')
+
+      await act(() => {
+        resolveInfo({ manifest: { download_size: 1.2 * 1024 ** 3 } })
+        return Promise.resolve()
+      })
+
+      await waitFor(() =>
+        expect(getMeta().textContent).toBe('GOG · Download size 1.2\u00A0GiB')
+      )
+      expect(mockGetInstallInfo).toHaveBeenCalledTimes(1)
+      expect(
+        screen.queryByRole('button', {
+          name: 'Show download size for Celeste'
+        })
+      ).toBeNull()
+      expect(document.activeElement).toBe(
+        screen.getByRole('button', { name: 'Update Celeste' })
+      )
+      const meta = getMeta()
+      expect(meta.getAttribute('title')).toBe(sizeHint)
+    })
+
+    it('silently returns to Show size on failure, ignores clicks while checking and allows retry', async () => {
+      let rejectInfo: (error: Error) => void = () => undefined
+      mockGetInstallInfo
+        .mockImplementationOnce(
+          () =>
+            new Promise((_resolve, reject) => {
+              rejectInfo = reject
+            })
+        )
+        .mockResolvedValueOnce({ manifest: { download_size: 1024 ** 3 } })
+      const consoleError = jest.spyOn(console, 'error').mockImplementation()
+      renderModal({
+        context: makeContext({
+          library: [celeste],
+          gameUpdates: ['celeste']
+        })
+      })
+
+      const showSize = screen.getByRole('button', {
+        name: 'Show download size for Celeste'
+      })
+      showSize.focus()
+      fireEvent.click(showSize)
+      fireEvent.click(showSize)
+      expect(mockGetInstallInfo).toHaveBeenCalledTimes(1)
+
+      await act(() => {
+        rejectInfo(new Error('offline'))
+        return Promise.resolve()
+      })
+
+      await waitFor(() =>
+        expect(
+          screen.getByRole('button', {
+            name: 'Show download size for Celeste'
+          }).textContent
+        ).toBe('Show size')
+      )
+      const retry = screen.getByRole('button', {
+        name: 'Show download size for Celeste'
+      })
+      expect(retry.getAttribute('aria-disabled')).toBeNull()
+      expect(retry.getAttribute('aria-busy')).toBeNull()
+      expect(document.activeElement).toBe(retry)
+      expect(consoleError).not.toHaveBeenCalled()
+
+      fireEvent.click(retry)
+      await waitFor(() =>
+        expect(getMeta().textContent).toBe('GOG · Download size 1\u00A0GiB')
+      )
+      expect(mockGetInstallInfo).toHaveBeenCalledTimes(2)
+      consoleError.mockRestore()
+    })
+
+    it('silently ignores null, zero and NaN download sizes', async () => {
+      mockGetInstallInfo
+        .mockResolvedValueOnce(null)
+        .mockResolvedValueOnce({ manifest: { download_size: 0 } })
+        .mockResolvedValueOnce({ manifest: { download_size: Number.NaN } })
+      renderModal({
+        context: makeContext({
+          library: [celeste],
+          gameUpdates: ['celeste']
+        })
+      })
+
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const button = screen.getByRole('button', {
+          name: 'Show download size for Celeste'
+        })
+        fireEvent.click(button)
+        await waitFor(() =>
+          expect(
+            screen
+              .getByRole('button', {
+                name: 'Show download size for Celeste'
+              })
+              .getAttribute('aria-disabled')
+          ).toBeNull()
+        )
+        expect(getMeta().textContent).toBe('GOG · Show size')
+      }
+      expect(mockGetInstallInfo).toHaveBeenCalledTimes(3)
+    })
+
+    it('ignores a late lookup result after the modal closes', async () => {
+      let resolveInfo: (value: {
+        manifest: { download_size: number }
+      }) => void = () => undefined
+      mockGetInstallInfo.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            resolveInfo = resolve
+          })
+      )
+      const consoleError = jest.spyOn(console, 'error').mockImplementation()
+      const { unmount } = renderModal({
+        context: makeContext({
+          library: [celeste],
+          gameUpdates: ['celeste']
+        })
+      })
+
+      fireEvent.click(
+        screen.getByRole('button', {
+          name: 'Show download size for Celeste'
+        })
+      )
+      unmount()
+      await act(() => {
+        resolveInfo({ manifest: { download_size: 1024 ** 3 } })
+        return Promise.resolve()
+      })
+      expect(consoleError).not.toHaveBeenCalled()
+      consoleError.mockRestore()
+    })
+
+    it('shows queue sizeBytes without any lookup and retains it when the row fails', async () => {
+      const now = jest.spyOn(Date, 'now').mockReturnValue(1000)
+      const sizedQueue = queueElement('celeste', 'gog')
+      sizedQueue.params.sizeBytes = 5 * 1024 ** 3
+      const { rerenderModal } = renderModal({
+        context: makeContext({
+          library: [hollow, celeste],
+          gameUpdates: ['hollow', 'celeste']
+        })
+      })
+
+      fireEvent.click(screen.getByRole('button', { name: 'Update Celeste' }))
+      await waitFor(() => expect(mockUpdateGame).toHaveBeenCalledTimes(1))
+
+      rerenderModal({
+        context: makeContext({
+          library: [hollow, celeste],
+          gameUpdates: ['hollow', 'celeste']
+        }),
+        queueElements: [sizedQueue],
+        queueState: 'running'
+      })
+      expect(getMeta().textContent).toBe('GOG · Download size 5\u00A0GiB')
+      expect(
+        screen.queryByRole('button', {
+          name: 'Show download size for Celeste'
+        })
+      ).toBeNull()
+      expect(mockGetInstallInfo).not.toHaveBeenCalled()
+
+      rerenderModal({
+        context: makeContext({
+          library: [hollow, celeste],
+          gameUpdates: ['hollow']
+        }),
+        finished: [
+          {
+            ...queueElement('celeste', 'gog'),
+            status: 'error',
+            endTime: 2000
+          }
+        ]
+      })
+      expect(screen.getByText('Failed')).toBeTruthy()
+      expect(getMeta().textContent).toBe('GOG · Download size 5\u00A0GiB')
+      expect(
+        screen.queryByRole('button', {
+          name: 'Show download size for Celeste'
+        })
+      ).toBeNull()
+      expect(mockGetInstallInfo).not.toHaveBeenCalled()
+      now.mockRestore()
+    })
+
+    it('formats sizes with the display units and offers Show size for queued rows without sizeBytes', () => {
+      useDisplayUnits.getState().setUnits('mb')
+      const sizedQueue = queueElement('hollow', 'legendary')
+      sizedQueue.params.sizeBytes = 1_500_000_000
+      const unsizedQueue = queueElement('celeste', 'gog')
+      renderModal({
+        context: makeContext({
+          library: [hollow, celeste],
+          gameUpdates: ['hollow', 'celeste']
+        }),
+        queueElements: [sizedQueue, unsizedQueue],
+        queueState: 'running'
+      })
+
+      const rows = screen.getAllByRole('listitem')
+      expect(getMeta(rows[0]).textContent).toBe('GOG · Show size')
+      expect(getMeta(rows[1]).textContent).toBe(
+        'Epic Games · Download size 1.5\u00A0GB'
+      )
+      expect(
+        screen.getByRole('button', { name: 'Show download size for Celeste' })
+      ).toBeTruthy()
+    })
+
+    it('skips Show size for EA and Ubisoft managed games', () => {
+      const eaGame = game({
+        app_name: 'ea-game',
+        title: 'EA Game',
+        isEAManaged: true
+      })
+      const ubisoftGame = game({
+        app_name: 'ubisoft-game',
+        title: 'Ubisoft Game',
+        isUbisoftManaged: true
+      })
+      renderModal({
+        context: makeContext({
+          library: [eaGame, ubisoftGame],
+          gameUpdates: ['ea-game', 'ubisoft-game']
+        })
+      })
+
+      const rows = screen.getAllByRole('listitem')
+      expect(rows).toHaveLength(2)
+      for (const row of rows) {
+        expect(row.querySelector('.UpdateRow__store')?.textContent).toBe(
+          'Epic Games'
+        )
+      }
+      expect(
+        screen.queryByRole('button', { name: /Show download size/ })
+      ).toBeNull()
+      expect(mockGetInstallInfo).not.toHaveBeenCalled()
+    })
   })
 })

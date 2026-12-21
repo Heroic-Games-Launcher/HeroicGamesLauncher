@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { CircleX, Clock, Gamepad2, Pause, RefreshCw } from 'lucide-react'
+import { formatSize } from 'common/format'
+import { supportsCapability } from 'common/runnerCapabilities'
 import {
   Badge,
   Button,
@@ -8,25 +10,33 @@ import {
   ProgressBar
 } from 'frontend/components/UI'
 import { getStoreName } from 'frontend/helpers'
+import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
 import type { UpdateRow } from '../../updates'
 
 interface Props {
   row: UpdateRow
+  sizeBytes?: number
+  isCheckingSize: boolean
   isBulkRunning: boolean
   isPending: boolean
   onUpdate: (row: UpdateRow) => void
+  onRequestSize: () => void
   registerButton: (key: string, element: HTMLButtonElement | null) => void
 }
 
 export default function UpdateRowItem({
   row,
+  sizeBytes,
+  isCheckingSize,
   isBulkRunning,
   isPending,
   onUpdate,
+  onRequestSize,
   registerButton
 }: Props) {
   const { t } = useTranslation()
+  const units = useDisplayUnits((state) => state.units)
   const { game, title, state, isCurrent } = row
   const liveProgress = useInstallProgress(
     (store) => store[`${game.app_name}_${game.runner}`]
@@ -44,7 +54,21 @@ export default function UpdateRowItem({
     'Updating {{title}}',
     { title }
   )
+  const showSizeLabel = t(
+    'download-manager.updates.modal.showSizeGame',
+    'Show download size for {{title}}',
+    { title }
+  )
+  const sizeHint = t(
+    'download-manager.updates.modal.sizeHint',
+    'Full package size for the latest version; the actual update may download less.'
+  )
   const updateDisabled = isBulkRunning || isPending
+  const canLookupSize =
+    !game.isEAManaged &&
+    !game.isUbisoftManaged &&
+    supportsCapability(game.runner, 'update')
+  const showSizeAction = sizeBytes === undefined && canLookupSize
 
   const updateButton = (
     <Button
@@ -77,7 +101,39 @@ export default function UpdateRowItem({
         <span className="UpdateRow__title" title={title}>
           {title}
         </span>
-        <span className="UpdateRow__store">{storeName}</span>
+        <span className="UpdateRow__store" title={sizeHint}>
+          {storeName}
+          {sizeBytes !== undefined
+            ? ` · ${t(
+                'download-manager.updates.modal.downloadSize',
+                'Download size'
+              )} ${formatSize(sizeBytes, units)}`
+            : showSizeAction && (
+                <>
+                  {' · '}
+                  <button
+                    type="button"
+                    className="UpdateRow__sizeButton"
+                    aria-label={showSizeLabel}
+                    aria-disabled={isCheckingSize ? 'true' : undefined}
+                    aria-busy={isCheckingSize ? 'true' : undefined}
+                    onClick={() => {
+                      if (!isCheckingSize) onRequestSize()
+                    }}
+                  >
+                    {isCheckingSize
+                      ? t(
+                          'download-manager.updates.modal.checkingSize',
+                          'Checking…'
+                        )
+                      : t(
+                          'download-manager.updates.modal.showSize',
+                          'Show size'
+                        )}
+                  </button>
+                </>
+              )}
+        </span>
       </div>
       <div className="UpdateRow__trailing">
         {state === 'available' && updateButton}

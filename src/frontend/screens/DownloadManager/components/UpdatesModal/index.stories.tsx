@@ -207,3 +207,158 @@ export const FailedRow: Story = {
     await expect(await screen.findByText('Failed')).toBeInTheDocument()
   }
 }
+
+function withSize(element: DMQueueElement, sizeBytes: number): DMQueueElement {
+  return { ...element, params: { ...element.params, sizeBytes } }
+}
+
+export const KnownSizes: Story = {
+  render: (args) => {
+    const queue = [
+      withSize(queueElement('hollow', 'Hollow Knight'), 1.2 * 1024 ** 3),
+      withSize(
+        queueElement('bastion', 'Bastion', 'gog', { pausedAt: 10 }),
+        2 * 1024 ** 3
+      )
+    ]
+    return (
+      <WithUpdates
+        updates={['hollow', 'celeste', 'hades', 'bastion', 'transistor']}
+      >
+        <UpdatesModal {...args} queueElements={queue} queueState="running" />
+      </WithUpdates>
+    )
+  },
+  play: async () => {
+    await screen.findByRole('button', {
+      name: 'Show download size for Celeste'
+    })
+    expect(
+      Array.from(document.querySelectorAll('.UpdateRow__store')).map(
+        (el) => el.textContent
+      )
+    ).toContain('Epic Games · Download size 1.2\u00A0GiB')
+    await expect(
+      await screen.findByRole('button', {
+        name: 'Show download size for Transistor'
+      })
+    ).toBeInTheDocument()
+  }
+}
+
+function CheckingSizeDemo({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const original = window.api.getInstallInfo
+    window.api.getInstallInfo = () => new Promise(() => undefined)
+    return () => {
+      window.api.getInstallInfo = original
+    }
+  }, [])
+  return (
+    <WithUpdates updates={['hollow', 'celeste']}>
+      <UpdatesModal
+        queueElements={[]}
+        queueState="idle"
+        finished={[]}
+        onClose={onClose}
+      />
+    </WithUpdates>
+  )
+}
+
+export const CheckingSize: Story = {
+  render: () => <CheckingSizeDemo onClose={fn()} />,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole('button', {
+        name: 'Show download size for Celeste'
+      })
+    )
+    const button = await screen.findByRole('button', {
+      name: 'Show download size for Celeste'
+    })
+    await expect(button).toHaveTextContent('Checking…')
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+    await expect(button).toHaveAttribute('aria-busy', 'true')
+  }
+}
+
+function FailedSizedDemo({ onClose }: { onClose: () => void }) {
+  const [finished, setFinished] = useState<DMQueueElement[]>([])
+  const [updates, setUpdates] = useState(['hollow', 'celeste'])
+  const [queue, setQueue] = useState<DMQueueElement[]>([])
+
+  useEffect(() => {
+    const original = window.api.updateGame
+    window.api.updateGame = async (args) => {
+      await original(args)
+      const target = library.find(
+        (item) => item.app_name === args.appName
+      ) as GameInfo
+      const sized = withSize(
+        queueElement(args.appName, target.title, args.runner),
+        3 * 1024 ** 3
+      )
+      setQueue([sized])
+      window.setTimeout(() => {
+        setQueue([])
+        setUpdates((current) => current.filter((name) => name !== args.appName))
+        setFinished((current) => [
+          ...current,
+          queueElement(args.appName, target.title, args.runner, {
+            status: 'error',
+            endTime: Date.now() + 1
+          })
+        ])
+      }, 150)
+    }
+    return () => {
+      window.api.updateGame = original
+    }
+  }, [])
+
+  return (
+    <WithUpdates updates={updates}>
+      <UpdatesModal
+        queueElements={queue}
+        queueState="running"
+        finished={finished}
+        onClose={onClose}
+      />
+    </WithUpdates>
+  )
+}
+
+export const FailedKeepsCachedSize: Story = {
+  render: () => <FailedSizedDemo onClose={fn()} />,
+  play: async () => {
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Update Celeste' })
+    )
+    await expect(await screen.findByText('Failed')).toBeInTheDocument()
+    expect(document.querySelector('.UpdateRow__store')?.textContent).toBe(
+      'GOG · Download size 3\u00A0GiB'
+    )
+    await expect(
+      screen.queryByRole('button', { name: 'Show download size for Celeste' })
+    ).toBeNull()
+  }
+}
+
+export const LongStoreName: Story = {
+  render: (args) => {
+    const longGame = game('long', 'Game With A Long Store Name')
+    return (
+      <WithUpdates contextLibrary={[longGame]} updates={['long']}>
+        <UpdatesModal {...args} />
+      </WithUpdates>
+    )
+  },
+  play: async () => {
+    await expect(
+      await screen.findByRole('button', {
+        name: 'Show download size for Game With A Long Store Name'
+      })
+    ).toBeInTheDocument()
+  }
+}

@@ -225,9 +225,9 @@ describe('getRowSizeBytes', () => {
       }
     })
     expect(getRowSizeBytes(row, {})).toBeUndefined()
-    expect(
-      getRowSizeBytes(row, { [getUpdateSizeKey(row.game)]: 4096 })
-    ).toBe(4096)
+    expect(getRowSizeBytes(row, { [getUpdateSizeKey(row.game)]: 4096 })).toBe(
+      4096
+    )
   })
 
   it('returns undefined for missing or invalid cached values', () => {

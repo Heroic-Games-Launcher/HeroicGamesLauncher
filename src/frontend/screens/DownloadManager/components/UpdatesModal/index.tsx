@@ -11,11 +11,15 @@ import {
   ModalHeader
 } from 'frontend/components/UI/Modal'
 import ContextProvider from 'frontend/state/ContextProvider'
+import { getInstallInfo } from 'frontend/helpers'
 import { updateGame } from 'frontend/helpers/library'
 import { getIntlLocale } from 'frontend/helpers/intlLocale'
 import {
   buildUpdateRows,
+  getRowSizeBytes,
+  getUpdateSizeKey,
   isActionableRow,
+  validUpdateSizeBytes,
   type StartedUpdate,
   type UpdateRow
 } from '../../updates'
@@ -75,6 +79,13 @@ export default function UpdatesModal({
   const mountedRef = useRef(true)
   const closedRef = useRef(false)
   const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
+  const [sizeByKey, setSizeByKey] = useState<Record<string, number>>({})
+  const sizeByKeyRef = useRef<Record<string, number>>({})
+  const [checkingSizeKeys, setCheckingSizeKeys] = useState<Set<string>>(
+    new Set()
+  )
+  const checkingSizeRef = useRef<Set<string>>(new Set())
+  const [sizeFocusKey, setSizeFocusKey] = useState<string | null>(null)
 
   useEffect(() => {
     mountedRef.current = true
@@ -103,6 +114,22 @@ export default function UpdatesModal({
   })
   const actionableRows = rows.filter(isActionableRow)
   const actionableCount = actionableRows.length
+
+  useEffect(() => {
+    const knownSizes = rows.flatMap((row) => {
+      const size = row.queueElement?.params?.sizeBytes
+      return validUpdateSizeBytes(size)
+        ? [[getUpdateSizeKey(row.game), size] as const]
+        : []
+    })
+    if (knownSizes.length === 0) return
+    const current = sizeByKeyRef.current
+    if (knownSizes.every(([key, size]) => current[key] === size)) return
+    const next = { ...current }
+    for (const [key, size] of knownSizes) next[key] = size
+    sizeByKeyRef.current = next
+    setSizeByKey(next)
+  }, [rows])
 
   const updateStarted = (key: string, value: StartedUpdate | undefined) => {
     const next = { ...startedRef.current }
@@ -170,6 +197,64 @@ export default function UpdatesModal({
     } catch {
       updateStarted(row.key, previous)
       setPending(row.key, false)
+    }
+  }
+
+  useEffect(() => {
+    if (!sizeFocusKey) return
+    setSizeFocusKey(null)
+    const rowIndex = rows.findIndex((row) => row.key === sizeFocusKey)
+    const currentRow = rowIndex >= 0 ? rows[rowIndex] : undefined
+    const currentActionable =
+      currentRow &&
+      isActionableRow(currentRow) &&
+      !pendingActions.has(currentRow.key)
+        ? currentRow
+        : undefined
+    const nextActionable =
+      rowIndex >= 0
+        ? [...rows.slice(rowIndex + 1), ...rows.slice(0, rowIndex)].find(
+            (row) => isActionableRow(row) && !pendingActions.has(row.key)
+          )
+        : undefined
+    const target = currentActionable ?? nextActionable
+    if (target) buttonRefs.current[target.key]?.focus()
+  }, [sizeFocusKey, rows, pendingActions])
+
+  const requestSize = async (row: UpdateRow) => {
+    const game = row.game
+    const sizeKey = getUpdateSizeKey(game)
+    if (checkingSizeRef.current.has(sizeKey)) return
+    if (validUpdateSizeBytes(sizeByKeyRef.current[sizeKey])) return
+
+    checkingSizeRef.current.add(sizeKey)
+    if (mountedRef.current) {
+      setCheckingSizeKeys((previous) => new Set(previous).add(sizeKey))
+    }
+    try {
+      const installInfo = await getInstallInfo(
+        game.app_name,
+        game.runner,
+        game.install.platform ?? 'Windows'
+      )
+      const size = installInfo?.manifest?.download_size
+      if (mountedRef.current && validUpdateSizeBytes(size)) {
+        const next = { ...sizeByKeyRef.current, [sizeKey]: size }
+        sizeByKeyRef.current = next
+        setSizeByKey(next)
+        setSizeFocusKey(row.key)
+      }
+    } catch {
+      // A failed lookup silently returns the row to "Show size" for retry.
+    } finally {
+      checkingSizeRef.current.delete(sizeKey)
+      if (mountedRef.current) {
+        setCheckingSizeKeys((previous) => {
+          const next = new Set(previous)
+          next.delete(sizeKey)
+          return next
+        })
+      }
     }
   }
 
@@ -257,9 +342,12 @@ export default function UpdatesModal({
             <UpdateRowItem
               key={row.key}
               row={row}
+              sizeBytes={getRowSizeBytes(row, sizeByKey)}
+              isCheckingSize={checkingSizeKeys.has(getUpdateSizeKey(row.game))}
               isBulkRunning={isBulkRunning}
               isPending={pendingActions.has(row.key)}
               onUpdate={handleIndividualUpdate}
+              onRequestSize={() => void requestSize(row)}
               registerButton={(key, element) => {
                 buttonRefs.current[key] = element
               }}

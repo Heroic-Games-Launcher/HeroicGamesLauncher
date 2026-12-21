@@ -623,9 +623,14 @@
                 "title_other": "{{count}} game updates available"
             },
             "modal": {
+                "checkingSize": "Checking…",
                 "count_one": "{{count}} game",
                 "count_other": "{{count}} games",
+                "downloadSize": "Download size",
                 "failed": "Failed",
+                "showSize": "Show size",
+                "showSizeGame": "Show download size for {{title}}",
+                "sizeHint": "Full package size for the latest version; the actual update may download less.",
                 "title": "Updates available",
                 "update": "Update",
                 "updateAll": "Update all",
