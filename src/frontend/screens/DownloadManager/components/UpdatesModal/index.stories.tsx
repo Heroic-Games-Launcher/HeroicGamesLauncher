@@ -233,7 +233,7 @@ export const KnownSizes: Story = {
     await screen.findByRole('button', {
       name: 'Show download size for Celeste'
     })
-    expect(
+    await expect(
       Array.from(document.querySelectorAll('.UpdateRow__store')).map(
         (el) => el.textContent
       )
@@ -336,7 +336,7 @@ export const FailedKeepsCachedSize: Story = {
       await screen.findByRole('button', { name: 'Update Celeste' })
     )
     await expect(await screen.findByText('Failed')).toBeInTheDocument()
-    expect(document.querySelector('.UpdateRow__store')?.textContent).toBe(
+    await expect(document.querySelector('.UpdateRow__store')?.textContent).toBe(
       'GOG · Download size 3\u00A0GiB'
     )
     await expect(
