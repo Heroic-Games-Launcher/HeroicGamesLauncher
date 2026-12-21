@@ -22,7 +22,7 @@ import {
   StepperStep,
   ToggleSwitch
 } from 'frontend/components/UI'
-import { getGameInfo, getGameSettings, writeConfig } from 'frontend/helpers'
+import { getGameSettings, writeConfig } from 'frontend/helpers'
 import React, {
   useCallback,
   useContext,
@@ -56,7 +56,6 @@ type Props = {
   platformSelection: React.ReactNode
   wineSelector?: React.ReactNode
   backdropClick: () => void
-  appName?: string
   title: string
   setTitle: (title: string) => void
   preset?: SideloadPreset
@@ -76,7 +75,6 @@ export default function SideloadDialog({
   platformToInstall,
   platformSelection,
   wineSelector,
-  appName,
   title,
   setTitle,
   preset,
@@ -93,7 +91,7 @@ export default function SideloadDialog({
   const [imageUrl, setImageUrl] = useState('')
   const [heroUrl, setHeroUrl] = useState('')
   const [app_name, setApp_name] = useState(
-    preset ? getSideloadPresetAppName(preset) : (appName ?? '')
+    preset ? getSideloadPresetAppName(preset) : ''
   )
   const [runningSetup, setRunningSetup] = useState(false)
   const [gameInfo, setGameInfo] = useState<Partial<GameInfo>>({})
@@ -108,10 +106,7 @@ export default function SideloadDialog({
   const [installSilently, setInstallSilently] = useState(true)
   const [presetDownloadProgress, setPresetDownloadProgress] = useState(0)
   const [presetError, setPresetError] = useState('')
-  const editMode = Boolean(appName)
-  // An edit keeps the Wine setup the app was added with, and the dialog has no
-  // Wine selector for it, so the pick made during an install is not required.
-  const wineReady = editMode || wineSelectionValid
+  const wineReady = wineSelectionValid
   const presetStarted = useRef(false)
   const presetRunId = useRef(0)
   const installSubmitted = useRef(false)
@@ -173,45 +168,6 @@ export default function SideloadDialog({
   useEffect(() => {
     void window.api.steamgriddb.hasApiKey().then(setHasSgdbKey)
 
-    if (appName) {
-      void getGameInfo(appName, 'sideload').then((info) => {
-        if (!info || info.runner !== 'sideload') {
-          return
-        }
-        setGameInfo(info)
-        const {
-          art_cover,
-          art_square,
-          install: { executable, platform },
-          title,
-          browserUrl,
-          customUserAgent,
-          launchFullScreen
-        } = info
-
-        if (executable && platform) {
-          setSelectedExe(executable)
-        }
-
-        if (browserUrl) {
-          setGameUrl(browserUrl)
-        }
-
-        if (customUserAgent) {
-          setCustomUserAgent(customUserAgent)
-        }
-
-        if (launchFullScreen !== undefined) {
-          setLaunchFullScreen(launchFullScreen)
-        }
-
-        setTitle(title)
-        setImageUrl(art_square || '')
-        setHeroUrl(art_cover && art_cover !== art_square ? art_cover : '')
-      })
-      return
-    }
-
     if (preset) {
       setApp_name(getSideloadPresetAppName(preset))
       if (preset.web) {
@@ -228,7 +184,7 @@ export default function SideloadDialog({
   }, [])
 
   useEffect(() => {
-    if (!activePresetId || appName) {
+    if (!activePresetId) {
       return
     }
 
@@ -247,7 +203,7 @@ export default function SideloadDialog({
     return () => {
       active = false
     }
-  }, [activePresetId, appName])
+  }, [activePresetId])
 
   useEffect(() => {
     if (!activePresetId) {
@@ -294,19 +250,17 @@ export default function SideloadDialog({
       presetId: preset?.id
     })
 
-    if (!editMode) {
-      await window.api.writeConfig({
-        appName: app_name,
-        config: perGameSettings
-      })
-    }
+    await window.api.writeConfig({
+      appName: app_name,
+      config: perGameSettings
+    })
 
     setAddingApp(false)
 
     // When a launcher preset is added, check right away whether the prefix
     // already contains games. If it does, take the user to the launcher page
     // with the scan dialog open; if not, just close without an empty dialog.
-    if (preset?.kind === 'launcher' && !editMode) {
+    if (preset?.kind === 'launcher') {
       try {
         const scan = await window.api.scanSideloadPresetGames(preset.id)
         if (scan.games.length > 0) {
@@ -327,7 +281,7 @@ export default function SideloadDialog({
 
     backdropClick()
 
-    if (editMode || preset) {
+    if (preset) {
       return
     }
 
@@ -610,12 +564,12 @@ export default function SideloadDialog({
     }
 
     const steps: SupportedSteps[] = ['meta', 'images']
-    if (!editMode && shouldShowRunExe) {
+    if (shouldShowRunExe) {
       steps.push('compat', 'install')
     }
     steps.push('finish')
     return steps
-  }, [preset, platform, editMode, shouldShowRunExe])
+  }, [preset, platform, shouldShowRunExe])
 
   useEffect(() => {
     if (!preset?.launcher) {

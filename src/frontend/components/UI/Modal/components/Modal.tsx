@@ -18,7 +18,7 @@ type ModalTone = 'default' | 'destructive' | 'error'
 
 interface ModalProps {
   children: ReactNode
-  onClose: () => void
+  onClose: () => void | boolean
   size?: ModalSize
   tone?: ModalTone
   fullHeight?: boolean
@@ -56,8 +56,8 @@ export const Modal: React.FC<ModalProps> = ({
   }, [])
 
   const close = useCallback(() => {
+    if (onClose() === false) return
     setOpen(false)
-    onClose()
   }, [onClose])
 
   return (

@@ -63,7 +63,6 @@ import { formatSize } from 'common/format'
 import { useDisplayUnits } from 'frontend/state/DisplayUnits'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import EditGameDialog from 'frontend/components/UI/EditGameDialog'
-import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 
 interface Card {
   buttonClick: () => void
@@ -417,7 +416,7 @@ const GameCard = ({
 
   const handleEdit = () => {
     if (isSideloaded) {
-      openInstallGameModal({ appName, runner, gameInfo })
+      openGameSettingsModal(gameInfo, 'app')
       return
     }
 
