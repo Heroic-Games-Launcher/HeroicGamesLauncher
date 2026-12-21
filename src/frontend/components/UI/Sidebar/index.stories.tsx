@@ -1,7 +1,84 @@
-import { expect } from 'storybook/test'
+import { useContext } from 'react'
+import { Navigate } from 'react-router-dom'
+import type { GameInfo, GameStatus } from 'common/types'
+import ContextProvider from 'frontend/state/ContextProvider'
+import { expect, userEvent } from 'storybook/test'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import Sidebar from '.'
+
+function game(
+  appName: string,
+  title: string,
+  runner: GameInfo['runner'] = 'legendary'
+): GameInfo {
+  return {
+    runner,
+    app_name: appName,
+    title,
+    art_cover: '',
+    art_square: '',
+    install: {},
+    is_installed: true,
+    canRunOffline: true
+  }
+}
+
+const library = [
+  game('hollow', 'Hollow Knight'),
+  game('celeste', 'Celeste', 'gog'),
+  game('hades', 'Hades', 'steam')
+]
+
+const allUpdates = ['hollow', 'celeste', 'hades']
+
+function WithSidebarState({
+  updates = [],
+  libraryStatus = [],
+  children
+}: {
+  updates?: string[]
+  libraryStatus?: GameStatus[]
+  children: React.ReactNode
+}) {
+  const appContext = useContext(ContextProvider)
+  const epic = {
+    ...appContext.epic,
+    library: library.filter((item) => item.runner === 'legendary')
+  }
+  const gog = {
+    ...appContext.gog,
+    library: library.filter((item) => item.runner === 'gog')
+  }
+  const steam = {
+    ...appContext.steam,
+    library: library.filter((item) => item.runner === 'steam')
+  }
+  return (
+    <ContextProvider.Provider
+      value={{
+        ...appContext,
+        epic,
+        gog,
+        steam,
+        gameUpdates: updates,
+        libraryStatus
+      }}
+    >
+      {children}
+    </ContextProvider.Provider>
+  )
+}
+
+function SidebarFrame({ children }: { children: React.ReactNode }) {
+  return <div style={{ display: 'flex', minHeight: '100vh' }}>{children}</div>
+}
+
+const activeDownload: GameStatus = {
+  appName: 'other',
+  status: 'installing',
+  runner: 'gog'
+}
 
 const meta = {
   title: 'Patterns/Sidebar',
@@ -58,3 +135,158 @@ export const LinksToEveryScreen: Story = {
     await expect(links.length).toBeGreaterThan(0)
   }
 }
+
+export const PendingUpdates: Story = {
+  render: () => (
+    <WithSidebarState updates={allUpdates}>
+      <SidebarFrame>
+        <Sidebar />
+      </SidebarFrame>
+    </WithSidebarState>
+  ),
+  play: async ({ canvasElement }) => {
+    const indicator = canvasElement.querySelector(
+      '.Sidebar__itemIndicator'
+    ) as HTMLElement
+    await expect(indicator).not.toBeNull()
+    await expect(indicator.getAttribute('aria-label')).toBe(
+      '3 game updates available'
+    )
+    await expect(indicator.textContent).toBe('3')
+    await expect(canvasElement.querySelector('.Sidebar__itemBadge')).toBeNull()
+  }
+}
+
+export const PendingUpdatesActiveItem: Story = {
+  render: () => (
+    <WithSidebarState updates={allUpdates}>
+      <Navigate to="/download-manager" replace />
+      <SidebarFrame>
+        <Sidebar />
+      </SidebarFrame>
+    </WithSidebarState>
+  ),
+  play: async ({ canvas }) => {
+    const downloads = canvas.getByRole('link', { name: /Downloads/ })
+    await expect(downloads).toHaveClass('active')
+    await expect(
+      downloads.querySelector('.Sidebar__itemIndicator')
+    ).not.toBeNull()
+  }
+}
+
+export const PendingUpdatesHover: Story = {
+  render: () => (
+    <WithSidebarState updates={allUpdates}>
+      <SidebarFrame>
+        <Sidebar />
+      </SidebarFrame>
+    </WithSidebarState>
+  ),
+  play: async ({ canvas }) => {
+    const downloads = canvas.getByRole('link', { name: /Downloads/ })
+    await userEvent.hover(downloads)
+    await expect(
+      downloads.querySelector('.Sidebar__itemIndicator')
+    ).not.toBeNull()
+  }
+}
+
+export const PendingAndActiveDownloads: Story = {
+  render: () => (
+    <WithSidebarState updates={allUpdates} libraryStatus={[activeDownload]}>
+      <SidebarFrame>
+        <Sidebar />
+      </SidebarFrame>
+    </WithSidebarState>
+  ),
+  play: async ({ canvasElement }) => {
+    const item = canvasElement.querySelector(
+      '[data-tour="sidebar-downloads"]'
+    ) as HTMLElement
+    const indicator = item.querySelector('.Sidebar__itemIndicator')
+    const badge = item.querySelector('.Sidebar__itemBadge')
+    await expect(indicator?.textContent).toBe('3')
+    await expect(badge?.textContent).toBe('1')
+  }
+}
+
+export const ActiveDownloadsOnly: Story = {
+  render: () => (
+    <WithSidebarState libraryStatus={[activeDownload]}>
+      <SidebarFrame>
+        <Sidebar />
+      </SidebarFrame>
+    </WithSidebarState>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(
+      canvasElement.querySelector('.Sidebar__itemIndicator')
+    ).toBeNull()
+    await expect(
+      canvasElement.querySelector(
+        '[data-tour="sidebar-downloads"] .Sidebar__itemBadge'
+      )?.textContent
+    ).toBe('1')
+  }
+}
+
+export const NoUpdatesNoActiveDownloads: Story = {
+  render: () => (
+    <WithSidebarState>
+      <SidebarFrame>
+        <Sidebar />
+      </SidebarFrame>
+    </WithSidebarState>
+  ),
+  play: async ({ canvasElement }) => {
+    const item = canvasElement.querySelector('[data-tour="sidebar-downloads"]')
+    await expect(item?.querySelector('.Sidebar__itemIndicator')).toBeNull()
+    await expect(item?.querySelector('.Sidebar__itemBadge')).toBeNull()
+  }
+}
+
+function collapsedStory(width: string): Story {
+  return {
+    beforeEach: () => {
+      localStorage.setItem('sidebar-width', width)
+      return () => localStorage.removeItem('sidebar-width')
+    },
+    render: () => (
+      <WithSidebarState updates={allUpdates} libraryStatus={[activeDownload]}>
+        <SidebarFrame>
+          <Sidebar />
+        </SidebarFrame>
+      </WithSidebarState>
+    ),
+    play: async ({ canvasElement }) => {
+      const sidebar = canvasElement.querySelector('.Sidebar')
+      await expect(sidebar).toHaveClass('collapsed')
+      const item = canvasElement.querySelector(
+        '[data-tour="sidebar-downloads"]'
+      ) as HTMLElement
+      const indicator = item.querySelector(
+        '.Sidebar__itemIndicator'
+      ) as HTMLElement
+      const count = indicator.querySelector(
+        '.Sidebar__itemIndicatorCount'
+      ) as HTMLElement
+      const svg = indicator.querySelector('svg') as SVGElement
+      const badge = item.querySelector('.Sidebar__itemBadge') as HTMLElement
+      await expect(indicator).not.toBeNull()
+      await expect(getComputedStyle(count).display).toBe('none')
+      await expect(getComputedStyle(svg).width).toBe('14px')
+      const indicatorRect = indicator.getBoundingClientRect()
+      const badgeRect = badge.getBoundingClientRect()
+      await expect(indicatorRect.width).toBeGreaterThan(0)
+      await expect(
+        indicatorRect.bottom <= badgeRect.top ||
+          indicatorRect.top >= badgeRect.bottom
+      ).toBe(true)
+    }
+  }
+}
+
+export const Collapsed60WithIndicatorAndBadge: Story = collapsedStory('60')
+
+export const Collapsed72WithIndicatorAndBadge: Story = collapsedStory('72')

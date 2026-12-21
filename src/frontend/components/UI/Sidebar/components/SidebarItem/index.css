@@ -64,6 +64,29 @@
       }
     }
 
+    .Sidebar__itemIndicator {
+      margin-inline-start: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs-fixed);
+      flex-shrink: 0;
+      color: currentColor;
+      font-family: var(--primary-font-family);
+      font-size: var(--body-sm);
+      font-weight: var(--semibold);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    .Sidebar__itemIndicator + .Sidebar__itemBadge {
+      margin-inline-start: var(--space-2xs-fixed);
+    }
+
     .Sidebar__itemBadge {
       margin-inline-start: auto;
       display: inline-flex;
@@ -145,8 +168,28 @@
       padding: 10px 0;
       justify-content: center;
 
-      & > span:not(.Sidebar__itemIcon):not(.Sidebar__itemBadge) {
+      &
+        > span:not(.Sidebar__itemIcon):not(.Sidebar__itemBadge):not(
+          .Sidebar__itemIndicator
+        ) {
         display: none;
+      }
+
+      .Sidebar__itemIndicator {
+        position: absolute;
+        inset-inline-end: 6px;
+        bottom: 2px;
+        margin: 0;
+        gap: 0;
+
+        .Sidebar__itemIndicatorCount {
+          display: none;
+        }
+
+        svg {
+          width: 14px;
+          height: 14px;
+        }
       }
 
       .Sidebar__itemBadge {

@@ -1,9 +1,4 @@
-import type {
-  DMQueueElement,
-  GameInfo,
-  GameStatus,
-  Runner
-} from 'common/types'
+import type { DMQueueElement, GameInfo, GameStatus, Runner } from 'common/types'
 import { supportsCapability } from 'common/runnerCapabilities'
 
 export const ACTIVE_LIBRARY_STATUSES: GameStatus['status'][] = [
