@@ -29,6 +29,8 @@ interface Props {
   info?: ReactNode
   afterInput?: ReactNode
   disabled?: boolean
+  'aria-invalid'?: boolean | 'true' | 'false'
+  'aria-describedby'?: string
 }
 
 const PathSelectionBox = ({
@@ -45,7 +47,9 @@ const PathSelectionBox = ({
   label,
   info,
   afterInput,
-  disabled = false
+  disabled = false,
+  'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedBy
 }: Props) => {
   const { t } = useTranslation()
   // We only send `onPathChange` updates when the user is done editing, so we
@@ -98,6 +102,8 @@ const PathSelectionBox = ({
       label={label}
       info={info}
       afterInput={afterInput}
+      aria-invalid={ariaInvalid}
+      aria-describedby={ariaDescribedBy}
     />
   )
 }
