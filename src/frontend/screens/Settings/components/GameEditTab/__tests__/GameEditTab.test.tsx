@@ -8,7 +8,7 @@ import { GameInfo, WineInstallation } from 'common/types'
 import type { ContextType, SettingsContextType } from 'frontend/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
-import SideloadAppEditor from '..'
+import GameEditTab from '..'
 import fallbackImage from 'frontend/assets/heroic_card.jpg'
 
 const mockNavigate = jest.fn()
@@ -129,7 +129,7 @@ function renderEditor({
     setSetting,
     config: {},
     appName: gameInfo.app_name,
-    runner: 'sideload',
+    runner: gameInfo.runner,
     gameInfo,
     isDefault: false,
     isMacNative: false,
@@ -146,7 +146,7 @@ function renderEditor({
   const view = render(
     <ContextProvider.Provider value={context}>
       <SettingsContext.Provider value={settingsContext}>
-        <SideloadAppEditor
+        <GameEditTab
           onDirtyChange={onDirtyChange}
           onTitleSaved={onTitleSaved}
         />
@@ -161,7 +161,8 @@ function renderEditor({
     setSetting,
     addNewApp: window.api.addNewApp as jest.Mock,
     openDialog: window.api.openDialog as jest.Mock,
-    getProtonShortcuts: window.api.getProtonShortcuts as jest.Mock
+    getProtonShortcuts: window.api.getProtonShortcuts as jest.Mock,
+    setGameMetadataOverride: window.api.setGameMetadataOverride as jest.Mock
   }
 }
 
@@ -198,18 +199,17 @@ beforeEach(() => {
       openDialog: jest.fn().mockResolvedValue(''),
       getProtonShortcuts: jest.fn().mockResolvedValue([]),
       logError: jest.fn(),
-      setSetting: jest.fn()
+      setSetting: jest.fn(),
+      setGameMetadataOverride: jest.fn()
     }
   })
 })
 
-describe('SideloadAppEditor fields', () => {
+describe('GameEditTab fields', () => {
   it('loads the app details, read-only platform, executable and artwork', () => {
     renderEditor({ gameInfo: makeGameInfo() })
 
-    expect(
-      screen.getByRole('heading', { name: 'App details' })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Launch' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Artwork' })).toBeInTheDocument()
     expect(getInput('Game/App Title')).toHaveValue('Sideloaded game')
@@ -226,9 +226,7 @@ describe('SideloadAppEditor fields', () => {
     expect(
       screen.getByRole('button', { name: 'Discard changes' })
     ).toBeDisabled()
-    expect(
-      document.querySelector('.sideloadAppEditor__status')
-    ).toBeEmptyDOMElement()
+    expect(document.querySelector('.gameEditTab__status')).toBeEmptyDOMElement()
   })
 
   it('strips special characters from the title', () => {
@@ -270,7 +268,7 @@ describe('SideloadAppEditor fields', () => {
   })
 })
 
-describe('SideloadAppEditor validation', () => {
+describe('GameEditTab validation', () => {
   it('shows a title error and blocks save while the title is empty', async () => {
     renderEditor({ gameInfo: makeGameInfo() })
 
@@ -368,7 +366,7 @@ describe('SideloadAppEditor validation', () => {
   })
 })
 
-describe('SideloadAppEditor Browser launch settings', () => {
+describe('GameEditTab Browser launch settings', () => {
   it('shows Browser fields instead of the executable and shortcuts', () => {
     const { getProtonShortcuts } = renderEditor({
       gameInfo: makeBrowserGame(),
@@ -433,7 +431,7 @@ describe('SideloadAppEditor Browser launch settings', () => {
   })
 })
 
-describe('SideloadAppEditor save', () => {
+describe('GameEditTab save', () => {
   it('merges only the edited fields, clears targetExe, refreshes and stays open', async () => {
     const gameInfo = makeGameInfo({
       presetId: 'preset-1',
@@ -542,7 +540,7 @@ describe('SideloadAppEditor save', () => {
   })
 })
 
-describe('SideloadAppEditor artwork', () => {
+describe('GameEditTab artwork', () => {
   it('does not fetch artwork automatically and uses an accessible warning link', () => {
     renderEditor({ gameInfo: makeGameInfo(), hasSgdbKey: false })
 
@@ -700,7 +698,7 @@ describe('SideloadAppEditor artwork', () => {
   })
 })
 
-describe('SideloadAppEditor executable and detected software', () => {
+describe('GameEditTab executable and detected software', () => {
   it('uses the platform file filters and default path for the executable dialog', () => {
     const { openDialog } = renderEditor({
       gameInfo: makeGameInfo({
@@ -814,5 +812,511 @@ describe('SideloadAppEditor executable and detected software', () => {
     })
 
     expect(getProtonShortcuts).not.toHaveBeenCalled()
+  })
+})
+
+const makeStoreGame = (overrides: Partial<GameInfo> = {}): GameInfo => ({
+  app_name: 'gog-1',
+  runner: 'gog',
+  title: 'Store game',
+  art_square: 'https://example.com/store-square.png',
+  art_cover: 'https://example.com/store-cover.png',
+  install: {
+    executable: 'C:\\GOG\\game.exe',
+    platform: 'Windows',
+    install_path: 'C:\\GOG'
+  },
+  is_installed: true,
+  canRunOffline: true,
+  ...overrides
+})
+
+const encodedImage = (url: string) => `imagecache://${encodeURIComponent(url)}`
+
+const previewSrcs = () =>
+  Array.from(
+    document.querySelectorAll<HTMLImageElement>('.sideloadImages img')
+  ).map((image) => image.getAttribute('src'))
+
+describe('GameEditTab store fields', () => {
+  it('loads overrides or canonical metadata and hides sideload-only fields', () => {
+    const custom = makeStoreGame({
+      overrides: {
+        title: 'Override title',
+        art_square: 'https://example.com/override-square.png',
+        art_cover: 'https://example.com/override-cover.png'
+      }
+    })
+    const { unmount } = renderEditor({ gameInfo: custom })
+
+    expect(getInput('Game/App Title')).toHaveValue('Override title')
+    expect(getInput('Square art')).toHaveValue(
+      'https://example.com/override-square.png'
+    )
+    expect(getInput('Cover/Hero art')).toHaveValue(
+      'https://example.com/override-cover.png'
+    )
+    expect(screen.getByRole('heading', { name: 'Details' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Launch' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Artwork' })).toBeInTheDocument()
+    expect(screen.queryByText('Platform')).toBeNull()
+    expect(screen.queryByText('Windows')).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'Browser URL' })).toBeNull()
+    expect(
+      screen.queryByRole('textbox', { name: 'Custom User Agent' })
+    ).toBeNull()
+    expect(
+      screen.queryByRole('checkbox', { name: /Launch Fullscreen/ })
+    ).toBeNull()
+    expect(screen.queryByText('Detected software')).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'Executable' })).toBeNull()
+    expect(
+      screen.getByRole('textbox', { name: 'Executable override' })
+    ).toHaveValue('')
+    unmount()
+
+    renderEditor({ gameInfo: makeStoreGame() })
+    expect(getInput('Game/App Title')).toHaveValue('Store game')
+    expect(getInput('Square art')).toHaveValue(
+      'https://example.com/store-square.png'
+    )
+    expect(getInput('Cover/Hero art')).toHaveValue(
+      'https://example.com/store-cover.png'
+    )
+  })
+
+  it('keeps special characters in the store title without stripping', () => {
+    renderEditor({ gameInfo: makeStoreGame() })
+
+    changeInput('Game/App Title', "A:B?C*D/E&'")
+
+    expect(getInput('Game/App Title')).toHaveValue("A:B?C*D/E&'")
+  })
+
+  it('shows the Executable override only for installed non-Steam stores', () => {
+    for (const runner of [
+      'legendary',
+      'gog',
+      'nile',
+      'itchio',
+      'humble-bundle',
+      'zoom'
+    ] as const) {
+      const view = renderEditor({
+        gameInfo: makeStoreGame({ runner })
+      })
+      expect(
+        screen.getByRole('textbox', { name: 'Executable override' })
+      ).toHaveAttribute('placeholder', "Use the game's default executable")
+      expect(
+        screen.getByText(
+          "Optional. Run this executable instead of the game's default one."
+        )
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('textbox', { name: 'Executable override' })
+      ).toHaveAttribute('aria-describedby', 'edit-target-exe-hint')
+      view.unmount()
+    }
+
+    const steam = renderEditor({
+      gameInfo: makeStoreGame({ app_name: 'steam-1', runner: 'steam' })
+    })
+    expect(screen.queryByRole('heading', { name: 'Launch' })).toBeNull()
+    expect(
+      screen.queryByRole('textbox', { name: 'Executable override' })
+    ).toBeNull()
+    steam.unmount()
+
+    renderEditor({
+      gameInfo: makeStoreGame({ is_installed: false })
+    })
+    expect(screen.queryByRole('heading', { name: 'Launch' })).toBeNull()
+    expect(
+      screen.queryByRole('textbox', { name: 'Executable override' })
+    ).toBeNull()
+  })
+
+  it('opens the executable picker from the install path without filters', () => {
+    const { openDialog } = renderEditor({ gameInfo: makeStoreGame() })
+    const input = getInput('Executable override')
+    const iconButton = input
+      .closest('.textInputFieldWrapper')
+      ?.querySelector('button')
+    fireEvent.click(iconButton as HTMLButtonElement)
+
+    expect(openDialog).toHaveBeenCalledWith(
+      expect.objectContaining({
+        properties: ['openFile'],
+        title: 'Select EXE',
+        defaultPath: 'C:\\GOG'
+      })
+    )
+    const options = openDialog.mock.calls[0][0]
+    expect(options.filters).toBeUndefined()
+  })
+
+  it('validates the store title and blocks Save while empty', () => {
+    renderEditor({ gameInfo: makeStoreGame() })
+
+    changeInput('Game/App Title', '   ')
+
+    const input = getInput('Game/App Title')
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter a title')
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    expect(input).toHaveAttribute('aria-describedby', 'sideload-title-error')
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
+
+    changeInput('Game/App Title', 'A: B?')
+    expect(screen.queryByText('Enter a title')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+  })
+})
+
+describe('GameEditTab store save', () => {
+  it('saves metadata overrides without touching canonical fields or sideload APIs', async () => {
+    const gameInfo = makeStoreGame()
+    const onTitleSaved = jest.fn()
+    const { setGameMetadataOverride, addNewApp, refreshLibrary, setSetting } =
+      renderEditor({ gameInfo, onTitleSaved })
+
+    changeInput('Game/App Title', 'Custom: Title & Co')
+    changeInput('Square art', 'https://custom/square.png')
+    changeInput('Cover/Hero art', 'https://custom/hero.png')
+
+    const save = screen.getByRole('button', { name: 'Save changes' })
+    expect(save).toBeEnabled()
+    fireEvent.click(save)
+    fireEvent.click(save)
+
+    expect(setGameMetadataOverride).toHaveBeenCalledTimes(1)
+    expect(setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: 'Custom: Title & Co',
+      art_cover: 'https://custom/hero.png',
+      art_square: 'https://custom/square.png'
+    })
+    expect(addNewApp).not.toHaveBeenCalled()
+    expect(refreshLibrary).not.toHaveBeenCalled()
+    expect(setSetting).not.toHaveBeenCalled()
+    expect(gameInfo.title).toBe('Store game')
+    expect(gameInfo.art_square).toBe('https://example.com/store-square.png')
+    expect(gameInfo.art_cover).toBe('https://example.com/store-cover.png')
+    expect(gameInfo.install.executable).toBe('C:\\GOG\\game.exe')
+    expect(gameInfo.install.install_path).toBe('C:\\GOG')
+    expect(onTitleSaved).toHaveBeenCalledWith('Custom: Title & Co')
+    expect(screen.getByText('Changes saved')).toBeInTheDocument()
+    expect(save).toBeDisabled()
+    await waitFor(() =>
+      expect(document.activeElement?.id).toBe('sideload-title')
+    )
+  })
+
+  it('maps canonical values to empty strings and keeps other effective overrides', () => {
+    const gameInfo = makeStoreGame({
+      overrides: {
+        art_cover: 'https://old/hero.png',
+        art_square: 'https://old/square.png'
+      }
+    })
+    const { setGameMetadataOverride } = renderEditor({ gameInfo })
+
+    changeInput('Square art', 'https://new/square.png')
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    expect(setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: '',
+      art_cover: 'https://old/hero.png',
+      art_square: 'https://new/square.png'
+    })
+  })
+
+  it('sends all empty fields when manually restoring every canonical value', () => {
+    const gameInfo = makeStoreGame({
+      overrides: {
+        title: 'Old title',
+        art_cover: 'https://old/hero.png',
+        art_square: 'https://old/square.png'
+      }
+    })
+    const { setGameMetadataOverride } = renderEditor({ gameInfo })
+
+    changeInput('Game/App Title', gameInfo.title)
+    changeInput('Square art', gameInfo.art_square || '')
+    changeInput('Cover/Hero art', gameInfo.art_cover || '')
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    expect(setGameMetadataOverride).toHaveBeenCalledTimes(1)
+    expect(setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: '',
+      art_cover: '',
+      art_square: ''
+    })
+  })
+
+  it('saves only targetExe when metadata is unchanged', () => {
+    const { setGameMetadataOverride, setSetting, addNewApp, refreshLibrary } =
+      renderEditor({
+        gameInfo: makeStoreGame(),
+        config: { targetExe: '' }
+      })
+
+    const input = getInput('Executable override')
+    fireEvent.input(input, { target: { value: '/opt/game.exe' } })
+    fireEvent.blur(input)
+    expect(screen.getByText('Unsaved changes')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    expect(setGameMetadataOverride).not.toHaveBeenCalled()
+    expect(setSetting).toHaveBeenCalledTimes(1)
+    expect(setSetting).toHaveBeenCalledWith('targetExe', '/opt/game.exe')
+    expect(addNewApp).not.toHaveBeenCalled()
+    expect(refreshLibrary).not.toHaveBeenCalled()
+    expect(screen.getByText('Changes saved')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
+  })
+
+  it('clears targetExe with the delete icon and saves an empty value', async () => {
+    const { setGameMetadataOverride, setSetting } = renderEditor({
+      gameInfo: makeStoreGame(),
+      config: { targetExe: '/old/game.exe' }
+    })
+
+    const input = getInput('Executable override')
+    expect(input).toHaveValue('/old/game.exe')
+    const deleteButton = input
+      .closest('.textInputFieldWrapper')
+      ?.querySelector('button')
+    fireEvent.click(deleteButton as HTMLButtonElement)
+    await waitFor(() => expect(getInput('Executable override')).toHaveValue(''))
+    expect(screen.getByText('Unsaved changes')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    expect(setGameMetadataOverride).not.toHaveBeenCalled()
+    expect(setSetting).toHaveBeenCalledWith('targetExe', '')
+  })
+})
+
+describe('GameEditTab Reset to default', () => {
+  it('is only shown for store games with a saved metadata override', () => {
+    const plain = renderEditor({ gameInfo: makeStoreGame() })
+    expect(
+      screen.queryByRole('button', { name: 'Reset to default' })
+    ).toBeNull()
+    plain.unmount()
+
+    const store = renderEditor({
+      gameInfo: makeStoreGame({
+        overrides: { title: 'Custom title' }
+      })
+    })
+    expect(
+      screen.getByRole('button', { name: 'Reset to default' })
+    ).toBeInTheDocument()
+    store.unmount()
+
+    const sideload = renderEditor({
+      gameInfo: makeGameInfo({ overrides: { title: 'Custom title' } })
+    })
+    expect(
+      screen.queryByRole('button', { name: 'Reset to default' })
+    ).toBeNull()
+    sideload.unmount()
+  })
+
+  it('resets title and art without touching targetExe until Save, and Discard restores the baseline', async () => {
+    const gameInfo = makeStoreGame({
+      overrides: {
+        title: 'Custom title',
+        art_square: 'https://custom/square.png',
+        art_cover: 'https://custom/hero.png'
+      }
+    })
+    const onTitleSaved = jest.fn()
+    const { setGameMetadataOverride, setSetting } = renderEditor({
+      gameInfo,
+      config: { targetExe: '/old/target.exe' },
+      onTitleSaved
+    })
+
+    const exeInput = getInput('Executable override')
+    fireEvent.input(exeInput, { target: { value: '/new/target.exe' } })
+    fireEvent.blur(exeInput)
+    expect(getInput('Executable override')).toHaveValue('/new/target.exe')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset to default' }))
+
+    expect(getInput('Game/App Title')).toHaveValue('Store game')
+    expect(getInput('Square art')).toHaveValue(
+      'https://example.com/store-square.png'
+    )
+    expect(getInput('Cover/Hero art')).toHaveValue(
+      'https://example.com/store-cover.png'
+    )
+    expect(getInput('Executable override')).toHaveValue('/new/target.exe')
+    expect(setGameMetadataOverride).not.toHaveBeenCalled()
+    expect(setSetting).not.toHaveBeenCalled()
+    expect(screen.getByText('Unsaved changes')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }))
+    expect(getInput('Game/App Title')).toHaveValue('Custom title')
+    expect(getInput('Square art')).toHaveValue('https://custom/square.png')
+    expect(getInput('Cover/Hero art')).toHaveValue('https://custom/hero.png')
+    expect(getInput('Executable override')).toHaveValue('/old/target.exe')
+    expect(
+      screen.getByRole('button', { name: 'Reset to default' })
+    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset to default' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+
+    expect(setGameMetadataOverride).toHaveBeenCalledTimes(1)
+    expect(setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: '',
+      art_cover: '',
+      art_square: ''
+    })
+    expect(setSetting).not.toHaveBeenCalled()
+    expect(onTitleSaved).toHaveBeenCalledWith('Store game')
+    expect(screen.getByText('Changes saved')).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: 'Reset to default' })
+    ).toBeNull()
+  })
+
+  it('works with only an artwork override and hides Reset after saving it', () => {
+    const gameInfo = makeStoreGame({
+      overrides: { art_square: 'https://custom/square.png' }
+    })
+    const { setGameMetadataOverride } = renderEditor({ gameInfo })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Reset to default' }))
+    expect(getInput('Square art')).toHaveValue(
+      'https://example.com/store-square.png'
+    )
+    expect(screen.getByText('Unsaved changes')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    expect(setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: '',
+      art_cover: '',
+      art_square: ''
+    })
+    expect(
+      screen.queryByRole('button', { name: 'Reset to default' })
+    ).toBeNull()
+  })
+
+  it('Discard restores a dirty targetExe draft', async () => {
+    renderEditor({
+      gameInfo: makeStoreGame(),
+      config: { targetExe: '/old/target.exe' }
+    })
+
+    const input = getInput('Executable override')
+    fireEvent.input(input, { target: { value: '/other/target.exe' } })
+    fireEvent.blur(input)
+    await waitFor(() =>
+      expect(getInput('Executable override')).toHaveValue('/other/target.exe')
+    )
+    expect(screen.getByText('Unsaved changes')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }))
+    await waitFor(() =>
+      expect(getInput('Executable override')).toHaveValue('/old/target.exe')
+    )
+    expect(screen.queryByText('Unsaved changes')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled()
+  })
+})
+
+describe('GameEditTab store artwork and guard', () => {
+  it('falls back to the canonical store art in previews without auto fetching', async () => {
+    const gameInfo = makeStoreGame({
+      overrides: {
+        art_square: 'https://custom/square.png',
+        art_cover: 'https://custom/hero.png'
+      }
+    })
+    const { setGameMetadataOverride } = renderEditor({ gameInfo })
+
+    expect((axios as unknown as { get: jest.Mock }).get).not.toHaveBeenCalled()
+    expect(previewSrcs()).toEqual([
+      encodedImage('https://custom/square.png'),
+      encodedImage('https://custom/hero.png')
+    ])
+
+    changeInput('Square art', '')
+    changeInput('Cover/Hero art', '')
+
+    await waitFor(() =>
+      expect(previewSrcs()).toEqual([
+        encodedImage('https://example.com/store-square.png'),
+        encodedImage('https://example.com/store-cover.png')
+      ])
+    )
+    expect(previewSrcs()).not.toContain(encodedImage(fallbackImage))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    expect(setGameMetadataOverride).toHaveBeenCalledWith({
+      appName: 'gog-1',
+      title: '',
+      art_cover: '',
+      art_square: ''
+    })
+  })
+
+  it('opens and closes the SGDB picker from a store preview with Escape', async () => {
+    renderEditor({ gameInfo: makeStoreGame(), hasSgdbKey: true })
+
+    const preview = await screen.findByRole('button', { name: 'Square art' })
+    fireEvent.click(preview)
+    const searchInput = await screen.findByRole('textbox', {
+      name: 'Search game'
+    })
+    await waitFor(() => expect(searchInput).toHaveFocus())
+    fireEvent.keyDown(searchInput, { key: 'Escape' })
+
+    await waitFor(() =>
+      expect(screen.queryByText('SteamGridDB covers')).toBeNull()
+    )
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: 'Square art' })).toHaveFocus()
+    )
+    expect(mockCloseSettingsModal).not.toHaveBeenCalled()
+  })
+
+  it('guards the Settings link with the displayed saved title', () => {
+    const gameInfo = makeStoreGame({
+      overrides: { title: 'Old custom title' }
+    })
+    const { showDialogModal } = renderEditor({ gameInfo, hasSgdbKey: false })
+
+    changeInput('Game/App Title', 'Dirty title')
+    fireEvent.click(screen.getByRole('button', { name: 'Settings → Advanced' }))
+
+    expect(showDialogModal).toHaveBeenCalledTimes(1)
+    const options = showDialogModal.mock.calls[0][0]
+    expect(options.title).toBe('Discard unsaved changes?')
+    expect(options.message).toBe(
+      'Your changes to Old custom title have not been saved.'
+    )
+    expect(
+      options.buttons.map((button: { text: string }) => button.text)
+    ).toEqual(['Keep editing', 'Discard changes'])
+    expect(mockCloseSettingsModal).not.toHaveBeenCalled()
+
+    options.buttons[1].onClick()
+    expect(mockCloseSettingsModal).toHaveBeenCalledTimes(1)
+    expect(mockNavigate).toHaveBeenCalledWith('/settings/advanced')
   })
 })

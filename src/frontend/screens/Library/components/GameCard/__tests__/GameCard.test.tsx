@@ -73,7 +73,6 @@ jest.mock('frontend/components/UI', () => ({
 
 jest.mock('frontend/components/UI/CloudSyncStatus', () => () => null)
 jest.mock('frontend/components/UI/UninstallModal', () => () => null)
-jest.mock('frontend/components/UI/EditGameDialog', () => () => null)
 
 jest.mock('frontend/hooks/hasProgress', () => ({
   hasProgress: () => [0, undefined]
@@ -178,18 +177,18 @@ beforeEach(() => {
 })
 
 describe('GameCard Edit entry', () => {
-  it('opens Game settings on the App tab for a sideloaded executable', () => {
+  it('opens Game settings on the Edit tab for a sideloaded executable', () => {
     const gameInfo = makeGameInfo()
     renderCard(gameInfo)
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit App/Game' }))
 
     expect(mockOpenGameSettingsModal).toHaveBeenCalledTimes(1)
-    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(gameInfo, 'app')
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(gameInfo, 'edit')
     expect(mockShowDialogModal).not.toHaveBeenCalled()
   })
 
-  it('opens Game settings on the App tab for a sideloaded Browser app', () => {
+  it('opens Game settings on the Edit tab for a sideloaded Browser app', () => {
     const gameInfo = makeGameInfo({
       app_name: 'sideload-browser',
       install: { executable: '', platform: 'Browser' },
@@ -199,22 +198,37 @@ describe('GameCard Edit entry', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit App/Game' }))
 
-    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(gameInfo, 'app')
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(gameInfo, 'edit')
   })
 
-  it('keeps the Edit Game dialog for non-sideload games', () => {
-    const gameInfo = makeGameInfo({
+  it('opens Game settings on the Edit tab for installed and non-installed store games', () => {
+    const installed = makeGameInfo({
       app_name: 'gog-1',
       runner: 'gog',
-      title: 'A GOG game'
+      title: 'A GOG game',
+      is_installed: true
     })
-    renderCard(gameInfo)
+    const { unmount } = renderCard(installed)
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit Game' }))
 
-    expect(mockOpenGameSettingsModal).not.toHaveBeenCalled()
-    expect(mockShowDialogModal).toHaveBeenCalledWith(
-      expect.objectContaining({ showDialog: true, title: 'Edit Game' })
-    )
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledTimes(1)
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(installed, 'edit')
+    expect(mockShowDialogModal).not.toHaveBeenCalled()
+    unmount()
+
+    mockOpenGameSettingsModal.mockReset()
+    const notInstalled = makeGameInfo({
+      app_name: 'steam-1',
+      runner: 'steam',
+      title: 'A Steam game',
+      is_installed: false
+    })
+    renderCard(notInstalled)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit Game' }))
+
+    expect(mockOpenGameSettingsModal).toHaveBeenCalledWith(notInstalled, 'edit')
+    expect(mockShowDialogModal).not.toHaveBeenCalled()
   })
 })
