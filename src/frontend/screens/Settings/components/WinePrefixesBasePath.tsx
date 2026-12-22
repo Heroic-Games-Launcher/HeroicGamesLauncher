@@ -41,7 +41,7 @@ const WinePrefixesBasePath = () => {
           'Select a folder for new Wine prefixes'
         )}
         noDeleteButton
-        pathDialogDefaultPath={defaultWinePrefixDir || defaultPath}
+        pathDialogDefaultPath={defaultWinePrefixDir.trim() || defaultPath}
       />
       {isEmpty && (
         <Alert
