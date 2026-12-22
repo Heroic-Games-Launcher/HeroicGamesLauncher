@@ -13,6 +13,10 @@
   margin-inline: auto;
 }
 
+.DownloadManager .PageHeader__title:focus {
+  outline: none;
+}
+
 .DownloadManager__current {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 320px);

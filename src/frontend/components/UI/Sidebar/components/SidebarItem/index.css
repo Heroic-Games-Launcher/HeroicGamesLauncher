@@ -64,6 +64,29 @@
       }
     }
 
+    .Sidebar__itemIndicator {
+      margin-inline-start: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2xs-fixed);
+      flex-shrink: 0;
+      color: currentColor;
+      font-family: var(--primary-font-family);
+      font-size: var(--body-sm);
+      font-weight: var(--semibold);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    .Sidebar__itemIndicator + .Sidebar__itemBadge {
+      margin-inline-start: var(--space-2xs-fixed);
+    }
+
     .Sidebar__itemBadge {
       margin-inline-start: auto;
       display: inline-flex;
@@ -145,7 +168,31 @@
       padding: 10px 0;
       justify-content: center;
 
-      & > span:not(.Sidebar__itemIcon):not(.Sidebar__itemBadge) {
+      &
+        > span:not(.Sidebar__itemIcon):not(.Sidebar__itemBadge):not(
+          .Sidebar__itemIndicator
+        ) {
+        display: none;
+      }
+
+      .Sidebar__itemIndicator {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 2px;
+        width: 6px;
+        height: 6px;
+        margin: 0;
+        margin-inline: auto; /* centraliza sob o icone em LTR e RTL */
+        border-radius: var(--radius-pill);
+        background: currentColor;
+        gap: 0;
+      }
+
+      .Sidebar__itemIndicator svg {
+        display: none;
+      }
+
+      .Sidebar__itemIndicator .Sidebar__itemIndicatorCount {
         display: none;
       }
 
@@ -156,6 +203,7 @@
         min-width: 18px;
         height: 18px;
         padding: 0 5px;
+        margin-inline-start: 0;
         font-size: 10px;
       }
 

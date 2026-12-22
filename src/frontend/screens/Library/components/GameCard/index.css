@@ -392,8 +392,8 @@
   position: absolute;
   top: 10px;
   right: 56px;
-  width: 40px;
-  height: 40px;
+  width: var(--card-action-size);
+  height: var(--card-action-size);
   background: var(--card-overlay-bg, rgba(10, 14, 19, 0.72));
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -403,6 +403,43 @@
   justify-content: center;
   padding: 0;
   opacity: 1;
+  transition:
+    right 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    width 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    height 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* a status badge owns the top-right corner (grid only; list rows untouched) */
+.gameCard:has(> .gameCardStatus) > .icons > .updateIcon {
+  display: none;
+}
+
+@media (hover: hover) {
+  /* rest: the update button takes the StoreBadge slot (top 10 / right 10, 32x32) */
+  .gameCard > .icons > .updateIcon {
+    right: 10px;
+    width: 32px;
+    height: 32px;
+  }
+
+  /* hover / keyboard focus: back to today's expanded slot (top 10 / right 56, 40x40) */
+  .gameCardWrapper:hover .gameCard > .icons > .updateIcon,
+  .gameCard:focus-within > .icons > .updateIcon {
+    right: 56px;
+    width: var(--card-action-size);
+    height: var(--card-action-size);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gameCard > .icons > .updateIcon {
+    transition: none;
+  }
 }
 
 .gameCard > .icons > .playIcon,
@@ -609,6 +646,24 @@
 @media (prefers-reduced-motion: reduce) {
   .gameCard .StoreBadge {
     transform: none;
+  }
+}
+
+/* StoreBadge handoff only on cards with an update tile: wait until the tile
+   clears the corner on enter, fade out fast on leave so the returning tile
+   never crosses a still-visible plate */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .gameCard:has(.updateIcon) .StoreBadge {
+    transition:
+      opacity 100ms ease,
+      transform 100ms ease;
+  }
+
+  .gameCardWrapper:hover .gameCard:has(.updateIcon) .StoreBadge,
+  .gameCard:focus-within:has(.updateIcon) .StoreBadge {
+    transition:
+      opacity 180ms ease 70ms,
+      transform 180ms ease 70ms;
   }
 }
 
