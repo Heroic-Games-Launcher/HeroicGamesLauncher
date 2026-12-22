@@ -6,8 +6,7 @@ import type {
   DiscountStore,
   GogDealsRegion
 } from 'common/types/discounts'
-
-const GOG_AFFILIATE_ID = '1838482841'
+import { withGogAffiliate } from 'frontend/helpers/gogAffiliate'
 
 // Only country and currency vary by language. GOG's catalog API rejects
 // most locale values, so we always send en-US — the locale doesn't affect
@@ -224,21 +223,6 @@ export const getLocaleSettings = (
     DEFAULT_COUNTRY_CURRENCY
 
   return { countryCode, currencyCode, locale: 'en-US' }
-}
-
-// GOG's affiliate program requires links to use the af.gog.com domain with
-// the path of the original www.gog.com URL preserved, plus the ?as=<id>
-// affiliate parameter. Links pointing at www.gog.com directly are not
-// tracked by GOG even if ?as= is present.
-const withGogAffiliate = (storeLink: string): string => {
-  try {
-    const url = new URL(storeLink)
-    url.hostname = 'af.gog.com'
-    url.searchParams.set('as', GOG_AFFILIATE_ID)
-    return url.toString()
-  } catch {
-    return storeLink
-  }
 }
 
 // Our Humble affiliate deeplink base. Humble's impact catalog links embed the

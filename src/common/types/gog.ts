@@ -417,6 +417,8 @@ export interface ProductsEndpointData {
     all_products_url: string
     expanded_all_products_url: string
   }
+  // Requires expanded_dlcs
+  expanded_dlcs?: ProductsEndpointData[]
   // Requires expanded description
   description?: {
     lead: string

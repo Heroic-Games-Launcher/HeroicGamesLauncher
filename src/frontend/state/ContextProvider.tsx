@@ -2,7 +2,7 @@ import React from 'react'
 
 import { ContextType } from 'frontend/types'
 
-const initialContext: ContextType = {
+export const initialContext: ContextType = {
   epic: {
     library: [],
     login: async () => Promise.resolve(''),
