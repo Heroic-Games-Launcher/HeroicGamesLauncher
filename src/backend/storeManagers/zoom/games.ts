@@ -72,7 +72,7 @@ import {
 import { t } from 'i18next'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { sendFrontendMessage } from '../../ipc'
-import { Game } from 'common/types/game_manager'
+import { BaseGame } from 'common/types/game_manager'
 import { isLinux, isMac, isWindows } from 'backend/constants/environment'
 import { libraryManagerMap } from '..'
 import { isUmuSupported } from 'backend/utils/compatibility_layers'
@@ -82,7 +82,9 @@ import { getZoomScreenshots } from './screenshots'
 import type LogWriter from 'backend/logger/log_writer'
 import { rm, writeFile } from 'node:fs/promises'
 
-export default class ZoomGame implements Game {
+export default class ZoomGame implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   private readonly id: string
 
   constructor(id: string) {

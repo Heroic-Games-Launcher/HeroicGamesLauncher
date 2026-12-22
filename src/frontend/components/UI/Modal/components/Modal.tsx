@@ -70,14 +70,16 @@ export const Modal: React.FC<ModalProps> = ({
       }}
       scroll="paper"
       maxWidth={false}
-      PaperProps={{
-        className: classNames(
-          'Modal',
-          `Modal--${size}`,
-          `Modal--${tone}`,
-          { 'Modal--fullHeight': fullHeight },
-          className
-        )
+      slotProps={{
+        paper: {
+          className: classNames(
+            'Modal',
+            `Modal--${size}`,
+            `Modal--${tone}`,
+            { 'Modal--fullHeight': fullHeight },
+            className
+          )
+        }
       }}
     >
       <IconButton

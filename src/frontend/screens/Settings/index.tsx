@@ -25,7 +25,8 @@ import {
   SyncSaves,
   AdvancedSettings,
   SystemInfo,
-  ImportExportSettings
+  ImportExportSettings,
+  Libraries
 } from './sections'
 import { AppSettings } from 'common/types'
 import {
@@ -51,6 +52,7 @@ import {
   Copy,
   FileText,
   Gamepad2,
+  HardDrive,
   Joystick,
   MonitorCog,
   SlidersHorizontal,
@@ -95,6 +97,7 @@ function Settings() {
   const isAdvancedSetting = type === 'advanced'
   const isSystemInfo = type === 'systeminfo'
   const isImportExport = type === 'importexport'
+  const isLibraries = type === 'libraries'
   const showSettingsSearch =
     isGeneralSettings ||
     isGamepadSettings ||
@@ -304,6 +307,7 @@ function Settings() {
     runners: t('settings.navbar.runners', 'Runners'),
     gamepad: t('settings.navbar.gamepad', 'Gamepad'),
     advanced: t('settings.navbar.advanced', 'Advanced'),
+    libraries: t('settings.navbar.libraries', 'Libraries'),
     systeminfo: t('settings.navbar.systemInformation', 'System information'),
     log: t('settings.navbar.log', 'Log'),
     importexport: t('settings.navbar.importExport', 'Import / Export'),
@@ -378,6 +382,11 @@ function Settings() {
       value: 'advanced',
       label: t('settings.navbar.advanced', 'Advanced'),
       glyph: Wrench
+    },
+    {
+      value: 'libraries',
+      label: t('settings.navbar.libraries', 'Libraries'),
+      glyph: HardDrive
     },
     {
       value: 'systeminfo',
@@ -527,6 +536,7 @@ function Settings() {
                 {isLogSettings && <LogSettings />}
                 {isSystemInfo && <SystemInfo />}
                 {isImportExport && <ImportExportSettings />}
+                {isLibraries && <Libraries />}
                 <FooterInfo />
               </div>
             </div>
