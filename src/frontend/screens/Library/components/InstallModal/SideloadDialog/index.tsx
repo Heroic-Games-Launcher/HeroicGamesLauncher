@@ -399,6 +399,7 @@ export default function SideloadDialog({
           commandParts: [exeToRun],
           wait: true,
           protonVerb: 'run',
+          startFolder: 'workingDir',
           gameSettings: settingsWithAdvanced,
           logToApp: { appName: app_name, runner: 'sideload' }
         })
