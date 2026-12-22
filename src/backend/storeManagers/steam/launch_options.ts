@@ -122,6 +122,18 @@ function envWords(env: Map<string, string>): string[] {
   return [...env].map(([name, value]) => `${name}=${quoteToken(value)}`)
 }
 
+/**
+ * Whether the user configured a custom launch target (prefix or executable)
+ * for this Steam game. Such a game can be launched even when Aurelia's
+ * installed-games registry does not list it.
+ */
+export function hasSteamLaunchConfig(settings: {
+  steamPrefix?: string
+  targetExe?: string
+}): boolean {
+  return Boolean(settings.steamPrefix?.trim() || settings.targetExe?.trim())
+}
+
 /** Aurelia args for a custom prefix. */
 export function aureliaPrefixArgs(
   dir: string | undefined,

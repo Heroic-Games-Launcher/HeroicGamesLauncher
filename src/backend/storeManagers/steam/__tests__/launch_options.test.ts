@@ -1,6 +1,7 @@
 import {
   aureliaPrefixArgs,
   buildAureliaLaunchOptions,
+  hasSteamLaunchConfig,
   quoteToken,
   steamToolPrefix
 } from '../launch_options'
@@ -190,5 +191,19 @@ describe('steamToolPrefix', () => {
     expect(
       steamToolPrefix({ wineVersion: proton }, '/games/Game', '10', '/home/u')
     ).toBeUndefined()
+  })
+})
+
+describe('hasSteamLaunchConfig', () => {
+  it('is true with a custom prefix or executable', () => {
+    expect(hasSteamLaunchConfig({ steamPrefix: '/steam/prefix' })).toBe(true)
+    expect(hasSteamLaunchConfig({ targetExe: '/games/Game.exe' })).toBe(true)
+  })
+
+  it('is false without user launch settings', () => {
+    expect(hasSteamLaunchConfig({})).toBe(false)
+    expect(hasSteamLaunchConfig({ steamPrefix: '  ', targetExe: '' })).toBe(
+      false
+    )
   })
 })

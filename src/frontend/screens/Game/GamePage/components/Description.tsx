@@ -14,6 +14,8 @@ const Description = () => {
     gameExtraInfo?.about?.shortDescription ||
     gameExtraInfo?.about?.description ||
     gameInfo?.description ||
+    gameInfo?.extra?.about?.shortDescription ||
+    gameInfo?.extra?.about?.description ||
     t('generic.noDescription', 'No description available')
 
   const isLong = description.length > DESCRIPTION_PREVIEW_LENGTH

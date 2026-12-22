@@ -1,6 +1,7 @@
 import { axiosClient } from 'backend/utils'
 import { app } from 'electron'
 import { logError } from '../logger'
+import { notify } from '../dialog/dialog'
 import * as utils from '../utils'
 import { test_data } from './test_data/github-api-heroic-test-data.json'
 
@@ -59,11 +60,33 @@ describe('backend/utils.ts', () => {
   })
 
   describe('getLatestReleases', () => {
-    test('Simple version', async () => {
+    test('Simple version (stable only by default)', async () => {
       jest.spyOn(axiosClient, 'get').mockResolvedValue(test_data)
       jest.spyOn(app, 'getVersion').mockReturnValueOnce('2.4.0')
 
       const releases = await utils.getLatestReleases()
+      expect(releases).toMatchInlineSnapshot(`
+        [
+          {
+            "body": "2.5.2 HOTFIX #2 Release",
+            "html_url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v2.5.2",
+            "id": 200,
+            "name": "2.5.2 HOTFIX #2",
+            "prerelease": false,
+            "published_at": "2022-12-14T10:53:29Z",
+            "tag_name": "v2.5.2",
+            "type": "stable",
+          },
+        ]
+      `)
+      expect(notify).toHaveBeenCalledTimes(1)
+    })
+
+    test('Simple version with beta releases enabled', async () => {
+      jest.spyOn(axiosClient, 'get').mockResolvedValue(test_data)
+      jest.spyOn(app, 'getVersion').mockReturnValueOnce('2.4.0')
+
+      const releases = await utils.getLatestReleases(true)
       expect(releases).toMatchInlineSnapshot(`
         [
           {
@@ -88,13 +111,23 @@ describe('backend/utils.ts', () => {
           },
         ]
       `)
+      expect(notify).toHaveBeenCalledTimes(1)
     })
 
-    test('Complex version', async () => {
+    test('Complex version only has a newer beta when beta releases are disabled', async () => {
       jest.spyOn(axiosClient, 'get').mockResolvedValue(test_data)
       jest.spyOn(app, 'getVersion').mockReturnValueOnce('2.5.5-beta.3')
 
       const releases = await utils.getLatestReleases()
+      expect(releases).toMatchInlineSnapshot(`[]`)
+      expect(notify).not.toHaveBeenCalled()
+    })
+
+    test('Complex version with beta releases enabled', async () => {
+      jest.spyOn(axiosClient, 'get').mockResolvedValue(test_data)
+      jest.spyOn(app, 'getVersion').mockReturnValueOnce('2.5.5-beta.3')
+
+      const releases = await utils.getLatestReleases(true)
       expect(releases).toMatchInlineSnapshot(`
         [
           {
@@ -109,6 +142,7 @@ describe('backend/utils.ts', () => {
           },
         ]
       `)
+      expect(notify).toHaveBeenCalledTimes(1)
     })
 
     test('Empty version', async () => {

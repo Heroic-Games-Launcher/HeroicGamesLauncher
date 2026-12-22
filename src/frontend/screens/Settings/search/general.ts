@@ -62,6 +62,12 @@ export const generalSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.checkForUpdatesOnStartup'
   },
   {
+    id: 'showBetaReleases',
+    tab: 'general',
+    sectionKey: 'settings.section.downloads',
+    titleKey: 'setting.showBetaReleases'
+  },
+  {
     id: 'max_workers',
     tab: 'general',
     sectionKey: 'settings.section.downloads',

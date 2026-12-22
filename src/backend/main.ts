@@ -302,6 +302,8 @@ async function initializeWindow(): Promise<BrowserWindow> {
       startHash ? { hash: startHash } : undefined
     )
     if (globalConf.checkForUpdatesOnStartup) {
+      autoUpdater.allowPrerelease =
+        GlobalConfig.get().getSettings().showBetaReleases ?? false
       autoUpdater.checkForUpdates()
     }
   }
@@ -779,9 +781,10 @@ addHandler('getGameSdl', async (event, appName) =>
 addHandler('showUpdateSetting', () => !isFlatpak)
 
 addHandler('getLatestReleases', async () => {
-  const { checkForUpdatesOnStartup } = GlobalConfig.get().getSettings()
+  const { checkForUpdatesOnStartup, showBetaReleases } =
+    GlobalConfig.get().getSettings()
   if (checkForUpdatesOnStartup) {
-    return getLatestReleases()
+    return getLatestReleases(showBetaReleases)
   } else {
     return []
   }
