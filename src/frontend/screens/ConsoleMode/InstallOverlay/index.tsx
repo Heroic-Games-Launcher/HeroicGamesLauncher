@@ -11,8 +11,7 @@ import ContextProvider from 'frontend/state/ContextProvider'
 
 import type { GameInfo, InstallPlatform, WineInstallation } from 'common/types'
 
-import { getActionButtonIndex, getBackButtonIndex } from '../controller'
-import { useGamepadButtonPress, useGamepadInfo } from '../hooks'
+import { useConsoleGamepadHandler } from '../hooks'
 
 type PlatformOption = {
   value: InstallPlatform
@@ -84,10 +83,12 @@ export default function InstallOverlay({
   }, [])
 
   useEffect(() => {
-    // Read by gamepad.ts to block the global `back` action (which would
-    // pop out of /console via webContents.goBack()) while this modal is open.
-    document.body.classList.add('console-modal-open')
-    return () => document.body.classList.remove('console-modal-open')
+    document.body.classList.add('console-modal-open', 'console-ignore-back')
+    return () =>
+      document.body.classList.remove(
+        'console-modal-open',
+        'console-ignore-back'
+      )
   }, [])
 
   useEffect(() => {
@@ -235,12 +236,50 @@ export default function InstallOverlay({
     return () => window.removeEventListener('keydown', onKeyDown, true)
   }, [])
 
-  const { layout } = useGamepadInfo()
-  useGamepadButtonPress(getActionButtonIndex(layout), () => {
-    if (focused === 'install') void installGame()
-    else if (focused === 'cancel') onDismiss()
+  useConsoleGamepadHandler((action) => {
+    const h = handlersRef.current
+    switch (action) {
+      case 'padUp':
+      case 'leftStickUp':
+      case 'padDown':
+      case 'leftStickDown': {
+        const idx = h.visibleRows.indexOf(h.focused)
+        if (idx === -1) return true
+        const delta =
+          action === 'padDown' || action === 'leftStickDown' ? 1 : -1
+        const next = (idx + delta + h.visibleRows.length) % h.visibleRows.length
+        setFocused(h.visibleRows[next])
+        return true
+      }
+      case 'padLeft':
+      case 'leftStickLeft':
+      case 'padRight':
+      case 'leftStickRight': {
+        const delta =
+          action === 'padRight' || action === 'leftStickRight' ? 1 : -1
+        if (h.focused === 'platform') h.cyclePlatform(delta)
+        else if (h.focused === 'wine') h.cycleWine(delta)
+        else if (h.focused === 'cancel' || h.focused === 'install') {
+          setFocused(h.focused === 'install' ? 'cancel' : 'install')
+        }
+        return true
+      }
+      case 'mainAction':
+      case 'enter':
+        if (h.focused === 'install' && !(hasWine && !wineVersion)) {
+          void h.installGame()
+        } else if (h.focused === 'cancel') {
+          h.onDismiss()
+        }
+        return true
+      case 'back':
+      case 'esc':
+        h.onDismiss()
+        return true
+      default:
+        return true
+    }
   })
-  useGamepadButtonPress(getBackButtonIndex(layout), onDismiss)
 
   const showPlatform = availablePlatforms.length > 1
   const wineLabel =

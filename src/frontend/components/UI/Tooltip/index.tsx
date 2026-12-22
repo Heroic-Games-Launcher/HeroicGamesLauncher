@@ -4,19 +4,31 @@ import './index.css'
 
 type TooltipPlacement = 'top' | 'bottom' | 'left' | 'right'
 
+const TOOLTIP_CLASSES = { tooltip: 'Tooltip__popper' }
+
 interface TooltipProps {
   content: ReactNode
   children: ReactElement
   placement?: TooltipPlacement
   asChild?: boolean
+  skipTooltip?: boolean
 }
 
 export default function Tooltip({
   content,
   children,
   placement = 'top',
-  asChild = false
+  asChild = false,
+  skipTooltip = false
 }: TooltipProps) {
+  const renderedChild = asChild ? (
+    children
+  ) : (
+    <span className="Tooltip__anchor">{children}</span>
+  )
+  if (skipTooltip) {
+    return renderedChild
+  }
   return (
     <MuiTooltip
       title={<span className="Tooltip__content">{content}</span>}
@@ -24,9 +36,9 @@ export default function Tooltip({
       placement={placement}
       enterTouchDelay={0}
       leaveTouchDelay={6000}
-      classes={{ tooltip: 'Tooltip__popper' }}
+      classes={TOOLTIP_CLASSES}
     >
-      {asChild ? children : <span className="Tooltip__anchor">{children}</span>}
+      {renderedChild}
     </MuiTooltip>
   )
 }

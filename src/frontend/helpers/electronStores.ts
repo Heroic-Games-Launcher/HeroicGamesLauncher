@@ -4,6 +4,7 @@ import {
   ValidStoreName,
   StoreOptions,
   StoreStructure,
+  StoreData,
   TypeCheckedStore,
   UnknownGuard
 } from 'common/types/electron_store'
@@ -22,6 +23,12 @@ class TypeCheckedStoreFrontend<
 
   public has(key: string) {
     return window.api.storeHas(this.storeName, key)
+  }
+
+  public getAll() {
+    return window.api.storeGetAll(this.storeName) as StoreData<
+      StoreStructure[Name]
+    >
   }
 
   public get<KeyType extends string>(
@@ -80,6 +87,12 @@ class CacheStore<ValueType, KeyType extends string = string> {
   public get(key: KeyType): ValueType | undefined
   public get(key: KeyType, fallback: ValueType): ValueType
   public get(key: KeyType, fallback?: ValueType) {
+    if (!this.lifespan) {
+      return window.api.storeGet(this.storeName, key, fallback) as
+        | ValueType
+        | undefined
+    }
+
     if (!window.api.storeHas(this.storeName, key)) {
       return fallback
     }

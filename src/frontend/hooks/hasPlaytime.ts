@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { GameInfo } from 'common/types'
 import { timestampStore } from 'frontend/helpers/electronStores'
-import { hasStatus } from './hasStatus'
+import { useStatus } from './useStatus'
 
 export function hasPlaytime(gameInfo: GameInfo) {
   const { app_name: appName, runner } = gameInfo
   const [tsInfo, setTsInfo] = useState(timestampStore.get_nodefault(appName))
-  const { status } = hasStatus(gameInfo)
+  const { status } = useStatus(gameInfo)
 
   useEffect(() => {
     const storedInfo = timestampStore.get_nodefault(appName)
