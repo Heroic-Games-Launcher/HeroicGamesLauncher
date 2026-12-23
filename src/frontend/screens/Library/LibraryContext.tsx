@@ -38,6 +38,7 @@ const initialContext: LibraryContextType = {
   setShowItchioSoftwareOnly: () => null,
   showUpdatesOnly: false,
   setShowUpdatesOnly: () => null,
+  handleDownloadAllExtraInfo: () => null,
   showSteamOwnedOnly: false,
   setShowSteamOwnedOnly: () => null,
   setShowCategories: () => null,
@@ -45,7 +46,9 @@ const initialContext: LibraryContextType = {
   onToggleAlphabetFilter: () => null,
   alphabetFilterLetter: null,
   setAlphabetFilterLetter: () => null,
-  gamesForAlphabetFilter: [] as GameInfo[]
+  gamesForAlphabetFilter: [] as GameInfo[],
+  sortBy: 'title',
+  setSortBy: () => null
 }
 
 export default React.createContext(initialContext)

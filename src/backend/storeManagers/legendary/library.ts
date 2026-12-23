@@ -733,7 +733,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
       releaseInfo,
       customAttributes,
       categories,
-      mainGameItem
+      mainGameItem,
+      creationDate
     } = metadata
 
     // skip mods from the library
@@ -836,7 +837,8 @@ export default class LegendaryLibraryManager implements LibraryManager {
           shortDescription
         },
         reqs: [],
-        storeUrl: formatEpicStoreUrl(title)
+        storeUrl: formatEpicStoreUrl(title),
+        releaseDate: creationDate
       },
       dlcList: dlcItemList,
       folder_name: installFolder,
