@@ -1,5 +1,10 @@
 import { SteamUser } from '../user'
-import { hasAureliaSession, runAurelia } from '../aurelia'
+import {
+  hasAureliaSession,
+  parseAureliaJson,
+  runAurelia,
+  runAureliaCommand
+} from '../aurelia'
 
 const mockForget = jest.fn<void, [string]>()
 
@@ -27,6 +32,7 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Steam: 'Steam' }
 }))
+jest.mock('os', () => ({ hostname: () => 'deck' }))
 jest.mock('backend/utils', () => ({ clearCache: jest.fn() }))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('backend/utils/aborthandler/aborthandler', () => ({
@@ -61,5 +67,32 @@ describe('Steam account checks', () => {
       { steamId: '7', username: 'gabe' }
     ])
     expect(run).toHaveBeenCalledWith(['account'])
+  })
+})
+
+describe('Steam sign-in', () => {
+  const command = jest.mocked(runAureliaCommand)
+
+  beforeEach(() => {
+    command.mockResolvedValue({ stdout: '', stderr: '' })
+    jest.mocked(parseAureliaJson).mockReturnValue({ logged_in: true })
+  })
+
+  it('names the device for password logins', async () => {
+    await SteamUser.login({ username: 'gabe', password: 'pw' })
+    expect(command.mock.calls[0][0]).toEqual(
+      expect.arrayContaining(['--device-name', 'Heroic on deck'])
+    )
+  })
+
+  it('names the device for QR logins', async () => {
+    await SteamUser.loginQr()
+    expect(command.mock.calls.at(-1)?.[0]).toEqual([
+      'login',
+      '--qr',
+      '--device-name',
+      'Heroic on deck',
+      '--json'
+    ])
   })
 })
