@@ -121,6 +121,12 @@ import type {
   SteamPendingDlcChange
 } from 'common/types/steam'
 import { detectSteamDrm } from './drm'
+import { aureliaworksActive } from './aureliaworks'
+import {
+  withoutDefaultSteam,
+  standInSelection,
+  withStandIn
+} from './stand_in_targets'
 import {
   cancelSteamWineStop,
   ensureSteamWineRunner,
@@ -133,6 +139,7 @@ import type LogWriter from 'backend/logger/log_writer'
 const MAX_DLC_ATTEMPTS = 3
 /** Games currently launched through the in-Wine Steam client. */
 const macSteamRuntimeLaunches = new Set<string>()
+const macAureliaworksLaunches = new Set<string>()
 
 /**
  * Steam game manager.
@@ -185,11 +192,11 @@ export default class SteamGame implements Game {
     if (this.isMacWindowsBuild()) {
       return this.macWindowsLaunchTargets()
     }
-    const res = await runAurelia<AureliaLaunchTargetsResponse>([
-      'launch-targets',
-      this.id
+    const [res, standIn] = await Promise.all([
+      runAurelia<AureliaLaunchTargetsResponse>(['launch-targets', this.id]),
+      aureliaworksActive()
     ])
-    return this.viableLaunchTargets(res.targets ?? [])
+    return this.viableLaunchTargets(res.targets ?? [], standIn)
   }
 
   /**
@@ -212,6 +219,7 @@ export default class SteamGame implements Game {
     }
     const runtimeReady = runtime.installed && runtime.runnerConfigured
     const loggedIn = runtimeReady && (runtime.loggedIn || runtime.savedLogin)
+    const standIn = await aureliaworksActive()
     return [
       {
         id: 'windows-wine',
@@ -224,56 +232,35 @@ export default class SteamGame implements Game {
           : loggedIn
             ? null
             : 'steam-sign-in',
-        default: loggedIn
+        default: !standIn && loggedIn
       },
       {
         id: 'windows-standalone',
         platform: 'windows',
-        steam_mode: 'none',
-        flags: [],
+        steam_mode: standIn ? 'aureliaworks' : 'none',
+        flags: standIn ? ['--platform', 'windows', '--steam-mode', 'none'] : [],
         available: true,
         missing: null,
-        default: !loggedIn
+        default: standIn ? true : !loggedIn
       }
     ]
   }
 
   /**
-   * Split native Linux by Steam mode, drop impossible choices.
+   * Drop choices that can't work.
    */
   private viableLaunchTargets(
-    targets: AureliaLaunchTarget[]
+    targets: AureliaLaunchTarget[],
+    standIn: boolean
   ): AureliaLaunchTarget[] {
     const familyShare = !!libraryManagerMap['steam'].getGameInfo(this.id)
       ?.isFamilyShare
-    const hostMissing = targets.some(
-      (target) => target.missing === 'host-steam'
-    )
+    const choices = targets.map(withoutDefaultSteam)
 
-    const expanded = targets.flatMap((target): AureliaLaunchTarget[] => {
-      if (target.platform !== 'linux') return [target]
-      // Aurelia adds --steam for Family Sharing
-      const baseFlags = target.flags.filter((flag) => flag !== '--steam')
-      const hostTarget: AureliaLaunchTarget = {
-        ...target,
-        id: 'linux-host',
-        steam_mode: 'host',
-        flags: [...baseFlags, '--steam'],
-        missing: target.missing ?? (hostMissing ? 'host-steam' : null),
-        available: target.available && !hostMissing,
-        default: familyShare && target.default
-      }
-      const standalone: AureliaLaunchTarget = {
-        ...target,
-        steam_mode: 'none',
-        flags: baseFlags,
-        default: !familyShare && target.default
-      }
-      return [standalone, hostTarget]
-    })
+    if (standIn) return withStandIn(choices)
 
     // Borrowed licences need a Steam client
-    const viable = expanded.filter(
+    const viable = choices.filter(
       (target) =>
         target.missing !== 'host-steam' &&
         !(familyShare && target.steam_mode === 'none')
@@ -301,7 +288,10 @@ export default class SteamGame implements Game {
           missing: target.missing,
           isDefault: target.default
         })),
-        selected: configStore.get('steamLaunchTarget', {})[this.id],
+        selected: standInSelection(
+          configStore.get('steamLaunchTarget', {})[this.id],
+          targets
+        ),
         pinsPlatform: isLinux && (await aureliaPinsPlatform())
       }
     } catch (error) {
@@ -376,7 +366,10 @@ export default class SteamGame implements Game {
   private async chosenLaunchTarget(
     targets: AureliaLaunchTarget[]
   ): Promise<AureliaLaunchTarget | undefined> {
-    const selected = configStore.get('steamLaunchTarget', {})[this.id]
+    const selected = standInSelection(
+      configStore.get('steamLaunchTarget', {})[this.id],
+      targets
+    )
     if (!selected) return undefined
     return pickLaunchTarget(
       targets,
@@ -480,7 +473,10 @@ export default class SteamGame implements Game {
     logWriter: LogWriter
   ): Promise<string[]> {
     if (!isLinux || !(await aureliaPinsPlatform())) return target.flags
-    const selected = configStore.get('steamLaunchTarget', {})[this.id]
+    const selected = standInSelection(
+      configStore.get('steamLaunchTarget', {})[this.id],
+      [target]
+    )
     // Automatic: Aurelia picks, nothing enforced
     const pinned =
       selected === target.id && target.platform !== 'macos'
@@ -1733,17 +1729,26 @@ export default class SteamGame implements Game {
 
     const target = await this.resolveLaunchTarget(logWriter)
     const useWindowsSteam = isMacWindows && target?.steam_mode === 'wine'
+    const useAureliaworks =
+      isMacWindows && target?.steam_mode === 'aureliaworks'
     if (useWindowsSteam) {
       cancelSteamWineStop()
       macSteamRuntimeLaunches.add(this.id)
     } else {
       macSteamRuntimeLaunches.delete(this.id)
     }
+    if (useAureliaworks) {
+      macAureliaworksLaunches.add(this.id)
+    } else {
+      macAureliaworksLaunches.delete(this.id)
+    }
 
     if (useWindowsSteam) {
       await logWriter.logInfo(
         'Launching with the Windows Steam runtime (in-Wine)'
       )
+    } else if (useAureliaworks) {
+      await logWriter.logInfo('Launching with aureliaworks (Windows Wine)')
     } else if (isMacWindows) {
       const winePrep = await prepareWineLaunch(this, logWriter)
       if (!winePrep.success) {
@@ -1845,6 +1850,42 @@ export default class SteamGame implements Game {
           scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
           return false
         }
+      } else if (useAureliaworks) {
+        const playCommand = [
+          'play',
+          this.id,
+          '--platform',
+          'windows',
+          '--steam-mode',
+          'none'
+        ]
+        const wineVersion = gameSettings.wineVersion
+        if (
+          wineVersion?.bin &&
+          (wineVersion.type === 'toolkit' ||
+            wineVersion.type === 'wine' ||
+            wineVersion.type === 'proton')
+        ) {
+          playCommand.push('--proton', wineVersion.bin)
+        }
+        playCommand.push('--json')
+        const res = await libraryManagerMap['steam'].runRunnerCommand(
+          playCommand,
+          {
+            abortId: this.id,
+            logWriters: [logWriter]
+          }
+        )
+        launchCleanup(prep.rpcClient)
+        macAureliaworksLaunches.delete(this.id)
+        if (res.error && !res.error.includes('signal')) {
+          logError(
+            [`Failed to launch ${this.id} through aureliaworks`, res.error],
+            LogPrefix.Steam
+          )
+          await this.showLaunchFailure(res, logWriter)
+          return false
+        }
       } else if (isMacWindows) {
         let launched = false
         try {
@@ -1931,6 +1972,7 @@ export default class SteamGame implements Game {
     }
 
     macSteamRuntimeLaunches.delete(this.id)
+    macAureliaworksLaunches.delete(this.id)
     if (useWindowsSteam) {
       scheduleSteamWineStop(() => macSteamRuntimeLaunches.size > 0)
     }
@@ -2246,16 +2288,18 @@ export default class SteamGame implements Game {
     if (this.isMacWindowsBuild()) {
       const gameSettings = await this.getSettings()
       cancelSteamWineStop()
-      const stopWine = macSteamRuntimeLaunches.has(this.id)
-        ? runAurelia(['steam-wine', 'stop'])
-        : gameSettings.wineVersion.type === 'crossover'
-          ? runWineCommand({
-              gameSettings,
-              commandParts: ['wineboot', '-k'],
-              wait: true,
-              protonVerb: 'run'
-            })
-          : shutdownWine(gameSettings)
+      const stopWine = macAureliaworksLaunches.has(this.id)
+        ? runAurelia(['stop', this.id])
+        : macSteamRuntimeLaunches.has(this.id)
+          ? runAurelia(['steam-wine', 'stop'])
+          : gameSettings.wineVersion.type === 'crossover'
+            ? runWineCommand({
+                gameSettings,
+                commandParts: ['wineboot', '-k'],
+                wait: true,
+                protonVerb: 'run'
+              })
+            : shutdownWine(gameSettings)
       const results = await Promise.allSettled([this.stopDownload(), stopWine])
       for (const result of results) {
         if (result.status === 'rejected') {

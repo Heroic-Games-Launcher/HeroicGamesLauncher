@@ -34,6 +34,7 @@ import {
   ShowFPS,
   SteamRuntime,
   AureliaLinuxRuntime,
+  AureliaworksAllowAnticheat,
   SteamLaunchTarget,
   WinePrefix,
   WineVersionSelector,
@@ -346,6 +347,7 @@ export default function GamesSettings({ initialTab }: Props = {}) {
               <OfflineMode />
             </>
           )}
+          <AureliaworksAllowAnticheat />
           <VerboseLogs />
           <AlternativeExe />
           <LaunchOptionSelector />

@@ -80,6 +80,9 @@ import type {
   HeroicRollbackSnapshot
 } from './importExport'
 import type {
+  AureliaworksChange,
+  AureliaworksResult,
+  AureliaworksSettings,
   SteamAccount,
   SteamCloudFile,
   SteamCloudSyncDirection,
@@ -305,6 +308,10 @@ interface AsyncIPCFunctions {
   ) => Promise<'play' | 'switch'>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
+  getAureliaworksSettings: () => Promise<AureliaworksSettings | undefined>
+  setAureliaworksSettings: (
+    change: AureliaworksChange
+  ) => Promise<AureliaworksResult>
   getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
   setSteamLinuxRuntimeSetting: (
     key: 'enabled' | 'autoInstall',
