@@ -31,12 +31,12 @@ jest.mock('frontend/state/ContextProvider', () => {
 const settings: Settings = {
   mode: 'on',
   steamInstall: 'auto',
-  allowedGames: []
+  allowedGames: [],
+  update: {}
 }
 
 const api = {
   getAureliaworksSettings: jest.fn(),
-  checkAureliaworksUpdate: jest.fn(),
   setAureliaworksSettings: jest.fn()
 }
 
@@ -51,7 +51,6 @@ async function show(initial?: Settings) {
 beforeEach(() => {
   jest.resetAllMocks()
   api.setAureliaworksSettings.mockResolvedValue({ settings })
-  api.checkAureliaworksUpdate.mockResolvedValue(undefined)
   Object.defineProperty(window, 'api', { configurable: true, value: api })
 })
 
@@ -107,11 +106,10 @@ describe('AureliaworksSettings', () => {
   })
 
   it('greys out Update when up to date', async () => {
-    api.checkAureliaworksUpdate.mockResolvedValue({
-      latest: 'v0.1.0',
-      available: false
+    await show({
+      ...settings,
+      update: { installed: 'v0.1.0', latest: 'v0.1.0', available: false }
     })
-    await show(settings)
     expect(
       screen.getByRole('button', { name: 'Update' }).hasAttribute('disabled')
     ).toBe(true)
@@ -119,11 +117,17 @@ describe('AureliaworksSettings', () => {
   })
 
   it('updates the library without changing the mode', async () => {
-    api.checkAureliaworksUpdate.mockResolvedValue({
-      latest: 'v0.2.0',
-      available: true
+    await show({
+      ...settings,
+      update: { installed: 'v0.1.0', latest: 'v0.2.0', available: true }
     })
-    await show(settings)
+    expect(screen.getByText('Version {{version}} is available.')).toBeTruthy()
+    api.setAureliaworksSettings.mockResolvedValueOnce({
+      settings: {
+        ...settings,
+        update: { installed: 'v0.2.0', latest: 'v0.2.0', available: false }
+      }
+    })
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Update' }))
       await Promise.resolve()
@@ -133,6 +137,9 @@ describe('AureliaworksSettings', () => {
       mode: undefined
     })
     expect(mockShowDialog).not.toHaveBeenCalled()
+    expect(
+      screen.getByRole('button', { name: 'Update' }).hasAttribute('disabled')
+    ).toBe(true)
   })
 
   it('shows why a change failed', async () => {

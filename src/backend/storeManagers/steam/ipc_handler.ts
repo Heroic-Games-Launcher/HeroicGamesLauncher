@@ -14,7 +14,6 @@ import {
   setSteamPlatformSwitchInstall
 } from './aurelia'
 import {
-  checkAureliaworksUpdate,
   getAureliaworksSettings,
   setAureliaworksSettings
 } from './aureliaworks'
@@ -104,8 +103,6 @@ addHandler('setSteamDlcEnabled', async (_e, dlcAppId, enabled) =>
 )
 
 addHandler('getAureliaworksSettings', async () => getAureliaworksSettings())
-
-addHandler('checkAureliaworksUpdate', async () => checkAureliaworksUpdate())
 
 addHandler('setAureliaworksSettings', async (_e, change) =>
   setAureliaworksSettings(change)

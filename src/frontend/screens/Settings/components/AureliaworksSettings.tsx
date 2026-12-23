@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MenuItem } from '@mui/material'
 import { Plus, Upload } from 'lucide-react'
@@ -11,7 +11,6 @@ import {
 import ContextProvider from 'frontend/state/ContextProvider'
 import type {
   AureliaworksMode,
-  AureliaworksUpdate,
   AureliaworksSteamInstall
 } from 'common/types/steam'
 
@@ -21,34 +20,19 @@ const AureliaworksSettings = () => {
   const { platform, showDialogModal, steam } = useContext(ContextProvider)
   const { settings, saving, save, allowGame } = useAureliaworks()
   const [installing, setInstalling] = useState(false)
-  // Undefined until checked or if failed
-  const [update, setUpdate] = useState<AureliaworksUpdate>()
   const [newGame, setNewGame] = useState('')
-
-  const libraryInUse = !!settings && settings.mode !== 'off'
-  useEffect(() => {
-    if (!libraryInUse) return
-    let active = true
-    void window.api.checkAureliaworksUpdate().then((result) => {
-      if (active) setUpdate(result)
-    })
-    return () => {
-      active = false
-    }
-  }, [libraryInUse])
 
   if (!settings) {
     return <></>
   }
 
+  const { update } = settings
+
   // Also turns on a waiting mode
   const install = async (mode?: AureliaworksMode) => {
     setInstalling(true)
-    const result = await save({ install: true, mode })
+    await save({ install: true, mode })
     setInstalling(false)
-    if (result.release) {
-      setUpdate({ latest: result.release, available: false })
-    }
   }
 
   const changeMode = async (mode: AureliaworksMode) => {
@@ -122,17 +106,17 @@ const AureliaworksSettings = () => {
         <SettingRow
           label={t('setting.aureliaworks.library', 'aureliaworks library')}
           description={
-            update?.available
+            update.available
               ? t(
                   'setting.aureliaworks.library-update',
                   'Version {{version}} is available.',
                   { version: update.latest }
                 )
-              : update
+              : update.installed
                 ? t(
                     'setting.aureliaworks.library-current',
                     'Version {{version}} is installed.',
-                    { version: update.latest }
+                    { version: update.installed }
                   )
                 : t(
                     'setting.aureliaworks.library-description',
@@ -143,7 +127,7 @@ const AureliaworksSettings = () => {
           <Button
             variant="primary"
             icon={<Icon glyph={Upload} size="md" />}
-            disabled={saving || update?.available === false}
+            disabled={saving || update.available === false}
             onClick={() => void install()}
           >
             {installing

@@ -225,10 +225,13 @@ export interface AureliaGameLinuxRuntimeResponse {
 /** Result of `aurelia config aureliaworks --json`. */
 export interface AureliaAureliaworksResponse {
   aureliaworks_mode: AureliaworksMode
-  // Folder the library is in
-  effective_path: string | null
-  // Set after `--install` only
-  release: string | null
+  // Null for custom builds
+  installed_release: string | null
+  // Null if the lookup failed
+  latest_release: string | null
+  // Null without a release install
+  update_available: boolean | null
+  update_check_error: string | null
   aureliaworks_steam_install: AureliaworksSteamInstall
   aureliaworks_allowed_protected?: number[]
 }

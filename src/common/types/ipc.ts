@@ -83,7 +83,6 @@ import type {
   AureliaworksChange,
   AureliaworksResult,
   AureliaworksSettings,
-  AureliaworksUpdate,
   SteamAccount,
   SteamCloudFile,
   SteamCloudSyncDirection,
@@ -310,7 +309,6 @@ interface AsyncIPCFunctions {
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getAureliaworksSettings: () => Promise<AureliaworksSettings | undefined>
-  checkAureliaworksUpdate: () => Promise<AureliaworksUpdate | undefined>
   setAureliaworksSettings: (
     change: AureliaworksChange
   ) => Promise<AureliaworksResult>

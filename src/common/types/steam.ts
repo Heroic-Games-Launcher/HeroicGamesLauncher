@@ -212,10 +212,11 @@ export interface AureliaworksSettings {
   steamInstall: AureliaworksSteamInstall
   // Anti-cheat games, by app id
   allowedGames: string[]
+  update: AureliaworksUpdate
 }
 
 export interface AureliaworksChange extends Partial<
-  Omit<AureliaworksSettings, 'allowedGames'>
+  Omit<AureliaworksSettings, 'allowedGames' | 'update'>
 > {
   // Download the latest release
   install?: boolean
@@ -223,15 +224,17 @@ export interface AureliaworksChange extends Partial<
   disallow?: string
 }
 
-/** Latest release against the installed one. */
+/** Installed release against the latest. */
 export interface AureliaworksUpdate {
-  latest: string
-  available: boolean
+  // Unset for custom builds
+  installed?: string
+  // Unset if the lookup failed
+  latest?: string
+  // Unset without a release install
+  available?: boolean
 }
 
 export interface AureliaworksResult {
   settings?: AureliaworksSettings
-  // Release an install downloaded
-  release?: string
   error?: string
 }

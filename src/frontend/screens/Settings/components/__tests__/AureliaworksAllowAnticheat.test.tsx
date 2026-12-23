@@ -31,7 +31,8 @@ jest.mock('frontend/state/ContextProvider', () => {
 const settings: AureliaworksSettings = {
   mode: 'on',
   steamInstall: 'auto',
-  allowedGames: []
+  allowedGames: [],
+  update: {}
 }
 
 const api = {
