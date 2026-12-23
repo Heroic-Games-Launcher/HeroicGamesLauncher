@@ -47,12 +47,12 @@
         "title": "Tá bogearraí frith-chealaithe san áireamh sa chluiche seo",
         "removed": "Bainte an frith-aicearra",
         "fortnite_linux": {
-            "continue_installation": "",
-            "caveat": "",
-            "title": "",
-            "tracker_note": "",
-            "body": "",
-            "guide": ""
+            "continue_installation": "Lean ar aghaidh leis an suiteáil",
+            "caveat": "Ní thacaítear le Steam Deck ná le SteamOS i gcomhair Fortnite go fóill.",
+            "title": "Fortnite ar Linux (béite)",
+            "tracker_note": "D’fhéadfadh sé go liostaíonn AreWeAntiCheatYet Fortnite fós mar chluiche nach dtacaítear leis.",
+            "body": "Tá Easy Anti-Cheat do Linux curtha ar fáil ag Epic i Fortnite. Ritheann Fortnite trí Heroic, le cabhair ó Proton, ar chórais a chomhlíonann riachtanais Epic: Secure Boot (ag baint úsáide as eochracha do dháileacháin), TPM 2.0, agus IOMMU cumasaithe.",
+            "guide": "Léigh treoir socraithe Linux Epic"
         }
     },
     "box": {
@@ -107,11 +107,11 @@
                 "title": "Earráid Steam",
                 "running": "Tá Steam ag rith. Dún Steam agus déan iarracht arís, nó athsheol Steam uair amháin chun ligean do Heroic na aicearraí a bhainistiú agus Steam ag rith.",
                 "running-gamemode": "Caithfear Steam a atosú uair amháin sula mbeidh Heroic in ann aicearraí Steam a bhainistiú ar an bhfeiste seo. Atosaigh Steam agus bain triail as arís.",
-                "exe-not-found": "",
-                "no-windows-build": "",
-                "language-change": "",
-                "language-change-unknown": "",
-                "wine-not-ready": ""
+                "exe-not-found": "Níor aimsíodh comhad inrite an chluiche ag {{path}}",
+                "no-windows-build": "Níl iontráil seolta Windows ag an gcluiche Steam seo chun é a thosú.",
+                "language-change": "Níorbh fhéidir teanga {{game}} a athrú",
+                "language-change-unknown": "Níor thug Aurelia aon chúis. Tá sonraí sa loga Steam.",
+                "wine-not-ready": "Níl Wine cumraithe i gceart don chluiche seo."
             },
             "title": "Earráid",
             "uncaught-exception": {
@@ -138,11 +138,11 @@
                     "title": "Earráid agus an Cluiche á Bhaint de Steam"
                 }
             },
-            "steam-running": "",
+            "steam-running": "Tá Steam ag rith. Dún Steam, ansin bain triail as arís.",
             "steam-platform-switch": {
-                "title": ""
+                "title": "Níorbh fhéidir leagan an chluiche a athrú"
             },
-            "steam-move-no-library": ""
+            "steam-move-no-library": "Roghnaigh fillteán leabharlainne Steam chun an cluiche a aistriú chuige."
         },
         "info": {
             "update": {
@@ -229,7 +229,7 @@
                 }
             },
             "steam": {
-                "dlcChangeFailed": ""
+                "dlcChangeFailed": "Níorbh fhéidir le Steam an t-athrú DLC a chur i bhfeidhm do {{ids}} tar éis {{attempts}} iarracht. Athraigh suíomh an DLC arís chun triail eile a bhaint as."
             }
         },
         "wineprefix": "Roghnaigh Fillteán WinePrefix",
@@ -237,26 +237,26 @@
         "cancel": "Cealaigh",
         "steam": {
             "cloudIncomplete": {
-                "message": "",
-                "title": ""
+                "message": "Níorbh fhéidir gach comhad sábhála sa néal do {{game}} a íoslódáil, mar sin tá na comhaid shábhála ar an ríomhaire seo neamhiomlán. Má imríonn tú anois, d’fhéadfadh sé go scríobhfaí thar an dul chun cinn atá ar iarraidh sa néal.\n\n{{details}}",
+                "title": "Sábhálacha Steam Cloud neamhiomlána"
             },
             "cloudConflict": {
-                "title": "",
-                "keepCloud": "",
-                "keepLocal": "",
-                "message": ""
+                "title": "Coinbhleacht maidir le sábháil ar Steam Cloud",
+                "keepCloud": "Úsáid sábháil sa scamall",
+                "keepLocal": "Úsáid sábháil áitiúil",
+                "message": "Tá difríocht idir na sonraí sábháilte sa scamall agus na sonraí sábháilte áitiúla do {{game}}; roghnaigh cén chóip ar mhaith leat a choinneáil:\n\n{{files}}"
             }
         },
-        "choose-aurelia-binary": "",
+        "choose-aurelia-binary": "Roghnaigh comhad dénártha Aurelia",
         "saveConflict": {
             "cancel": "Cealaigh",
-            "title": "",
-            "keepCloud": "",
-            "keepLocal": "",
-            "message": "",
-            "detail": ""
+            "title": "Coinbhleacht sábhála",
+            "keepCloud": "Úsáid sábháil sa scamall",
+            "keepLocal": "Bain úsáid as sábhálacha an ríomhaire seo",
+            "message": "Tá difríocht idir na sonraí sábháilte sa scamall agus na sonraí sábháilte áitiúla do {{game}}. Roghnaigh cén chóip ar mhaith leat a choinneáil.",
+            "detail": "Má úsáidtear na comhaid shábhála ón ríomhaire seo, cuirfear in áit an chóip sa néal go buan iad. Ní chuirtear comhaid shábhála sa néal san áireamh i gcúltacaí áitiúla."
         },
-        "windowsSteamPrefix": ""
+        "windowsSteamPrefix": "Roghnaigh fillteán réimír Steam do Windows"
     },
     "help": {
         "title": {
@@ -268,7 +268,7 @@
             "wineManager": "Bainisteoir Fíona"
         },
         "advertiseAvxForRosetta": "Cumasaíonn sé seo tacaíocht do shraith treoracha AVX agus cluichí Windows á reáchtáil trí Rosetta ar ríomhairí Mac Apple Silicon. D’fhéadfadh sé seo a bheith riachtanach do roinnt cluichí cosúil le Death Stranding a bhfuil tacaíocht AVX ag teastáil uathu.",
-        "amdfsr": "Cuidíonn FSR AMD le ráta fráma a threisiú trí réiteach níos ísle a uasghrádú i Mód Lánscáileáin. Méadaíonn cáilíocht íomhá ó 5 go 1 ar chostas beagán feidhmíochta. D’fhéadfadh feabhas a chur ar fheidhmíocht trí chumasú.",
+        "amdfsr": "Ní oibríonn an cleas scáileáin iomláin do FSR 1.0 ó AMD ach le GE-Proton/TKG faoi X11. Níl sé ar fáil i Valve Proton ná i Wine bunúsach, agus níl sé comhoiriúnach le Wine-Wayland.",
         "analytics": "Cumasaíonn sé Heroic chun sonraí úsáide 100% gan ainm a bhailiú chun cabhrú leis an bhfeidhmchlár a fheabhsú. Ní mór atosú a dhéanamh chun go dtiocfaidh sé i bhfeidhm.",
         "button": {
             "close": "Dún Cabhair",
@@ -288,13 +288,13 @@
         "custom_themes_path": "Ná húsáid comhaid CSS ó fhoinsí neamhiontaofa. Má tá amhras ort, iarr athbhreithniú ar ár gcainéal Discord.",
         "custom_themes_wiki": "Seiceáil an Vicí le haghaidh tuilleadh sonraí maidir le téamaí saincheaptha a chur leis. Cliceáil anseo.",
         "disable_logs": "Cuir an bosca seiceála seo AR SIÚL chun an chuid is mó de na scríobh chuig comhaid loga a dhíchumasú (logáiltear faisnéis ríthábhachtach i gcónaí). Déan cinnte an socrú seo a mhúchadh sula dtuairiscíonn tú aon fhadhb.",
-        "disablePlaytimeSync": "Díchumasaíonn sé sioncrónú ama súgartha le freastalaithe an tsiopa áirithe (ní thacaítear ach le GOG faoi láthair)",
+        "disablePlaytimeSync": "Díchumasaíonn sé sioncronú an ama imeartha le freastalaithe an tsiopa shonraithe",
         "download_proton_steam": "Nuair a bheidh sé cumasaithe, déanfar GE-Proton a íoslódáil go díreach chuig eolaire uirlisí comhoiriúnachta Steam in ionad an chosáin réamhshocraithe Heroic. Úsáidfidh sé an cosán Steam atá socraithe sa socrú 'Cosán réamhshocraithe Steam' thuas.",
         "dxfpslimit": "Socraíonn sé uasteorainn ráta fráma do Chluichí DirectX (9-12)",
         "dxvk": "Is ciseal aistriúcháin bunaithe ar Vulkan é DXVK do chluichí DirectX 9, 10 agus 11. D’fhéadfadh sé go mbeadh feabhas ar chomhoiriúnacht má chuirtear ar chumas é. D’fhéadfadh fadhbanna a bheith mar thoradh air sin go háirithe i gcás cluichí DirectX níos sine.",
         "dxvknvapi": "Is cur i bhfeidhm de NVAPI é DXVK-NVAPI atá tógtha ar bharr DXVK agus an NVAPI dúchasach Linux, agus ceadaíonn sé úsáid DLSS ar GPUanna Nvidia.",
-        "esync": "Tá sé mar aidhm ag Esync forchostais fíona a laghdú i gcluichí a bhfuil go leor LAP iontu. D’fhéadfadh feabhas a chur ar fheidhmíocht trí chumasú.",
-        "fsync": "Tá sé mar aidhm ag Fsync forchostais fíona a laghdú i gcluichí a bhfuil go leor LAP iontu. D’fhéadfadh feabhas a chur ar fheidhmíocht ar chroíthe Linux a dtacaítear leo má chuirtear ar chumas é.",
+        "esync": "Níl Esync ábhartha ach i gcás Proton 10 agus leaganacha de Wine atá níos sine agus a bhfuil paistí curtha leo. Baineadh é as Proton 11, agus déanann an leagan bunúsach de Wine neamhaird de.",
+        "fsync": "Ní úsáidtear Fsync ach mar rogha eile nuair nach bhfuil NTSync ar fáil, mar shampla ar eithní níos sine ná 6.14 nó nuair nach bhfuil /dev/ntsync ar fáil.",
         "game_language": {
             "fallback": "Fág bán chun teanga Heroic a úsáid.",
             "in_game_config": "Ní thacaíonn gach cluiche leis an gcumraíocht seo, tá socruithe teanga sa chluiche ag cuid acu.",
@@ -311,9 +311,9 @@
             "upscaleHeight": "An taifeach airde a úsáideann Gamescope. Glactar leis go bhfuil cóimheas gné 16:9 ann.",
             "upscaleMethod": "An modh uasghrádaithe ba chóir do Gamescope a úsáid.",
             "upscaleWidth": "An taifeach leithead a úsáideann Gamescope. Glactar leis go bhfuil cóimheas gné 16:9 ann.",
-            "hdr": "",
-            "windowType": "",
-            "adaptiveSync": ""
+            "hdr": "Iarr ar gamescope aschur HDR a chumasú. Caithfidh an taispeáint, an comhdhéanóir agus an cluiche tacú le HDR.",
+            "windowType": "An chaoi a dtaispeánann gamescope fuinneog an chluiche.",
+            "adaptiveSync": "Cumasaigh ráta athnuachana inathraithe do fhuinneog an chluiche, má thacaíonn an taispeáint leis."
         },
         "general": "Sioncrónaigh le EGL má tá suiteáil oibre den Epic Games Launcher agat in áit eile agus más mian leat do chluichí a allmhairiú chun nach mbeidh ort iad a íoslódáil arís.",
         "mangohud": "Is forleagan é MangoHUD a thaispeánann agus a dhéanann monatóireacht ar FPS, teochtaí, ualach LAP/GPU agus acmhainní córais eile.",
@@ -329,7 +329,7 @@
         "steam_path": {
             "info": "Ligeann an cosán seo do Heroic a chinneadh cén leagan de Proton a úsáideann Steam, chun cluichí neamh-Steam a chur le Steam."
         },
-        "steamruntime": "Leabharlanna saincheaptha arna soláthar ag Steam chun cabhrú le cluichí Linux agus Windows (Proton) a rith. D’fhéadfadh feabhas a chur ar chomhoiriúnacht dá gcuirfí ar chumas iad.",
+        "steamruntime": "Rith cluichí dúchasacha Linux laistigh de choimeádán Steam Linux Runtime. Baineann an réamhshocrú domhanda le cluichí nach bhfuil rogha shonrach socraithe dóibh ina n-aonar; seoltar cluichí Proton go huathoibríoch trí umu.",
         "sync": {
             "part1": "Déanann Heroic iarracht buille faoi thuairim a thabhairt faoin bhfillteán sábhála ceart agus oibreoidh sé seo i bhformhór na gcásanna. Sa chás go bhfuil an fillteán mícheart, bain úsáid as an mbosca sáraithe chun é a athrú.",
             "part2": "Sa chás go n-athraíonn tú an fillteán réimír do Wine nó Proton, beidh ort an cosán a sheiceáil arís ós rud é go n-úsáideann Proton réimír (/pfx) agus ainm úsáideora (steamuser) difriúil. Mar sin, is féidir leat an cosán reatha a scriosadh go simplí, dul amach as an leathanach socruithe sioncrónaithe agus filleadh ar ais arís le go mbeidh Heroic in ann buille faoi thuairim a thabhairt faoin bhfillteán arís leis an réimír ceart.",
@@ -342,23 +342,23 @@
             "part2": "I gcás áiteanna eile, bain úsáid as nasc siombalach chuig ceann de na fillteáin seo"
         },
         "wine-hdr": "Feabhsaíonn HDR dathanna trí bhuaicphointí níos gile agus codarsnachtaí níos doimhne a sholáthar. Chun go n-oibreoidh HDR, ní mór don taispeáint agus don chluiche tacú leis.",
-        "wine-wayland": "Ligeann an tiománaí turgnamhach Wine-Wayland do chluichí rith go dúchasach faoin bprótacal taispeána Wayland. D’fhéadfadh sé go gcuirfeadh cumasú isteach ar roinnt cluichí.",
-        "WoW64": "Ligeann mód Wine WoW64 do chluichí Windows 32-giotán a bheith á rith ar Wine 64-giotán. D’fhéadfadh feabhas a chur ar fheidhmíocht trí chumasú, ach d’fhéadfadh sé go gcuirfeadh sé isteach ar chluichí 32-giotán níos sine freisin.",
+        "wine-wayland": "Cuireann an tiománaí Wine-Wayland ar chumas cluichí rith go dúchasach faoin bprótacal taispeána Wayland. Tá sé fós sa chéim thurgnamhach agus d’fhéadfadh sé fadhbanna a chruthú do chluichí áirithe. Ar GE-Proton agus Proton-CachyOS, úsáidtear PROTON_ENABLE_WAYLAND chuige seo; d’fhéadfadh sé nach dtabharfadh Valve Proton aird air.",
+        "WoW64": "Ritheann an mód nua WoW64 cluichí Windows 32-giotán ar réimír Wine 64-giotán, gan gá le leabharlanna óstacha 32-giotán. Tá tacaíocht iomlán dó i Wine 11, ach i gcás Proton, ní mór don úsáideoir é a roghnú go sonrach.",
         "nvidiaprime": {
             "details": "Bain úsáid as cárta grafaicí tiomnaithe chun cluiche a rindreáil ar chórais il-GPU. Ní gá ach ar ríomhairí glúine nó deisce cearrbhachais a úsáideann GPU gan cheann le haghaidh rindreála (NVIDIA Optimus, AMD CrossFire)",
             "link": "Seiceáil tuilleadh sonraí inár vicí"
         },
         "hide-window-on-protocol-launch": "Coinníonn sé an fhuinneog Heroic i bhfolach nuair a sheoltar cluiche ó aicearra seachtrach, cosúil leis an ngné 'Cuir le Steam'.",
-        "dlssUpgrade": "",
-        "disableProtonFixes": "",
-        "fsr4Upgrade": "",
-        "nvapiMode": "",
-        "backupSaves": "",
-        "useOptiScaler": "",
-        "umuGameId": "",
-        "disableNTSync": "",
-        "hdrMode": "",
-        "aureliaLinuxRuntime": ""
+        "dlssUpgrade": "Teastaíonn GE-Proton nó Proton-CachyOS agus GPU NVIDIA RTX. Déanann Valve Proton neamhaird de na hathróga seo.",
+        "disableProtonFixes": "Úsáid é seo nuair a chuireann réiteach Proton isteach ar an gcluiche. Ní bhaineann sé ach le réitigh a chuir umu i bhfeidhm; ní bhaineann sé le Proton féin.",
+        "fsr4Upgrade": "Teastaíonn GE-Proton, Proton-CachyOS nó umu-protonfixes. D’fhéadfadh sé go bhfuil an DLL nuashonraithe san áireamh cheana féin i Valve Proton.",
+        "nvapiMode": "Cumasaíonn Proton NVAPI de réir réamhshocraithe. Múch é má thuairteálann nó má reoann cluiche ar GPU nach bhfuil ó NVIDIA, nó cuir i bhfeidhm é i gcás cluichí nach gcumasaíonn DLSS go huathoibríoch.",
+        "backupSaves": "Bíonn cúltacaí incriminteach agus stóráiltear iad sa bhfillteán Saves_Backup laistigh de do chonair suiteála réamhshocraithe",
+        "useOptiScaler": "Teastaíonn GE-Proton, Proton-CachyOS nó umu-protonfixes. Úsáideach ar GPUanna AMD chun FSR 4 a úsáid i gcluichí nach dtugann rogha ach do DLSS.",
+        "umuGameId": "Úsáideann UMU GAMEID chun ceartúcháin Proton a chur i bhfeidhm agus chun meiteashonraí a stóráil. Ná socraigh é seo ach amháin nuair atá an cluiche ar iarraidh ó bhunachar sonraí UMU, nó nuair atá na ceartúcháin míchearta curtha i bhfeidhm.",
+        "disableNTSync": "Cuirtear NTSync i ngníomh go huathoibríoch ar eithne 6.14 agus níos nuaí. Ní bhíonn sé úsáideach é a dhíchumasú ach amháin chun fadhbanna a tháinig chun cinn i gcluichí áirithe a imscrúdú.",
+        "hdrMode": "Ligeann Auto don chluiche agus don chumadóir HDR a chaibidliú. Tá Force úsáideach ar chumadóirí nach dtuairiscíonn spás ceann HDR (mar shampla KDE Plasma nó Hyprland). Díchumasaíonn Off HDR do chluichí a bhfuil aschur nite amach nó briste acu.",
+        "aureliaLinuxRuntime": "Ritheann Aurelia cluichí Steam sa choimeádán a d’úsáidfeadh Steam féin. Roghnaigh timpeallacht rite eile, nó ná roghnaigh ceann ar bith, chun an cluiche a rith ar an óstchóras. Tiocfaidh sé seo i bhfeidhm an chéad uair eile a sheoltar an cluiche."
     },
     "placeholder": {
         "egs-prefix": "Roghnaigh Réimír ina bhfuil EGS suiteáilte",
@@ -369,7 +369,7 @@
         "dxvkfpsvalue": "Luach slánuimhir dhearfach (m.sh. 30, 60, ...)",
         "prefered_language": "Cód 2 charachtar nó 4 charachtar (i.e.: \"fr\" nó \"pt-BR\")",
         "alt-aurelia-bin": "Ag baint úsáide as dénártha Níle ionsuite...",
-        "umuGameId": ""
+        "umuGameId": "Fág bán chun an luach ó bhunachar sonraí UMU a úsáid"
     },
     "setting": {
         "eosOverlay": {
@@ -445,14 +445,15 @@
         "download-proton-steam": "Íoslódáil GE-Proton chuig eolaire Steam",
         "dxfpslimit": "Teorainn a chur le FPS Cluichí DirectX",
         "egs-sync": "Sioncrónaigh le Cluichí Epic Suiteáilte",
-        "enableFSRHack": "Cumasaigh FSR Hack (ní mór don leagan Wine tacú leis)",
-        "esync": "Cumasaigh Esync",
+        "enableFSRHack": "Wine FSR 1 (fshack, X11 amháin)",
+        "esync": "Cumasaigh Esync (seanleagan)",
         "exit-to-tray": "Scoir go Tráidire an Chórais",
         "experimental_features": {
             "cometSupport": "Tacaíocht Cóiméad",
             "enableHelp": "Comhpháirt chabhrach",
             "enableNewDesign": "Dearadh nua",
-            "zoomPlatform": "Tacaíocht Ardán Zoom (Linux amháin)"
+            "zoomPlatform": "Tacaíocht Ardán Zoom (Linux amháin)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -462,7 +463,7 @@
             "description": "Úsáid fuinneog gan fhráma (tá atosú ag teastáil)"
         },
         "FsrSharpnessStrenght": "Neart Géire FSR",
-        "fsync": "Cumasaigh Fsync",
+        "fsync": "Cúltaca Fsync",
         "gamemode": "Bain úsáid as GameMode (ní mór Feral Game Mode a shuiteáil)",
         "gamescope": {
             "enableForceGrabCursor": "Cumasaigh Cúrsóir Greamaithe Fórsa",
@@ -471,11 +472,11 @@
             "missingMsg": "Ní raibh muid in ann Gamescope a aimsiú ar an PATH. Suiteáil é nó cuir leis an PATH é.",
             "warningFlatpak": "Ní bhfuaireamar leagan comhoiriúnach de Gamescope. Suiteáil pacáiste flatpak Gamescope le ham-rith {{runtimeVersion}} agus atosú Heroic.",
             "enableHDR": "Cumasaigh HDR",
-            "additionalOptionsWarning": "",
-            "additionalOptionsDocs": "",
-            "enableLimiter-description": "",
-            "enableAdaptiveSync": "",
-            "enableUpscaling-description": ""
+            "additionalOptionsWarning": "Cuirtear roghanna ar aghaidh chuig gamescope mar atá siad. D’fhéadfadh sé nach n-éireoidh leis an gcluiche tosú má úsáidtear bratacha nach bhfuil bailí nó nach dtacaítear leo.",
+            "additionalOptionsDocs": "Seiceáil doiciméadú gamescope",
+            "enableLimiter-description": "Cuir teorainn leis an ráta frámaí trí gamescope",
+            "enableAdaptiveSync": "Cumasaigh sioncronú oiriúnaitheach (VRR)",
+            "enableUpscaling-description": "Laghdaigh an cluiche faoi bhun an bhunréitigh, agus ansin méadaigh an réiteach arís é"
         },
         "hdr": "Cumasaigh HDR",
         "hideChangelogsOnStartup": "Ná taispeáin logaí athraithe ar an Tosaithe",
@@ -491,7 +492,8 @@
                 "nile": "Log Amazon / Níle",
                 "zoom": "Log súmáil",
                 "itchio": "loga itch.io",
-                "steam": ""
+                "steam": "Loga Steam / Aurelia",
+                "humble": ""
             },
             "instructions": "Bí linn inár Discord agus féach ar an rannóg \"#-support\". Léigh an snáithe bioráilte \"Léigh Mé Ar dtús | Ceisteanna Coitianta\" agus lean na treoracha chun na logaí seo agus aon fhaisnéis ábhartha faoi do fhadhb a roinnt.",
             "instructions_title": "Conas fadhb a thuairisciú?",
@@ -560,7 +562,7 @@
             "warning": "Seiceáil faoi dhó le do thoil an bhfuil an cosán ceart (cliceáil chun iarracht eile a dhéanamh)",
             "retry": "Braith arís",
             "title": "Fillteán sábhála",
-            "detect-failed": ""
+            "detect-failed": "Níorbh fhéidir an fillteán sábhála a bhrath go huathoibríoch. Roghnaigh é de láimh thíos, nó seiceáil logchomhad Heroic chun tuilleadh sonraí a fháil."
         },
         "select_theme": "Roghnaigh Téama",
         "show_valve_proton": {
@@ -584,22 +586,22 @@
         },
         "wineprefix": "Fillteán WinePrefix",
         "wineversion": "Leagan Wine",
-        "wineWayland": "Cumasaigh Wine-Wayland (Turgnamhach) (Ní mór don leagan Wine tacú leis)",
-        "WoW64": "Cumasaigh WoW64 (Turgnamhach)",
+        "wineWayland": "Force Wine-Wayland (turgnamhach)",
+        "WoW64": "Cuir mód nua WoW64 i bhfeidhm",
         "scripts": "Scripteanna",
         "enable-quick-sync-menu": "Cumasaigh an Roghchlár Sábháil-Sioncrónaithe Tapa ar leathanach an chluiche",
         "disable_gog_presence": "Díchumasaigh nuashonruithe GOG Presence",
         "start-in-console-mode": "Tosaigh i Mód Consóil",
         "hide-window-on-protocol-launch": "Folaigh fuinneog Heroic agus cluichí á seoladh ó naisc heroic://",
         "nvidiaprime": {
-            "description": "Éirigh úsáid NVIDIA Optimus nó AMD Dynamic Switchable Graphics dGPU. Ná húsáid é seo ach amháin le haghaidh cluichí OpenGL agus Vulkan."
+            "description": "Díluchtú rindreála PRIME (NVIDIA Optimus / grafaicí in-athraithe AMD)"
         },
         "gamepad-initial-repeat-delay": "Moill athrá tosaigh ionchuir Gamepad",
         "gamepad-repeat-frequency": "Minicíocht athrá ionchuir Gamepad",
         "steamRuntime": {
-            "label": "Úsáid Am Rith Steam",
-            "noRuntimeOption": "Dada",
-            "defaultLabel": ""
+            "label": "Am rite Steam (cluichí dúchasacha Linux)",
+            "noRuntimeOption": "Ceann ar bith (rith ar an óstach)",
+            "defaultLabel": "Am rite réamhshocraithe Steam (cluichí dúchasacha Linux)"
         },
         "tools": {
             "open": "Oscail",
@@ -624,7 +626,8 @@
         "experimental_features_description": {
             "cometSupport": "Cumasaigh gnéithe GOG Galaxy, ar nós éachtaí agus ilimreora",
             "enableHelp": "Taispeáin painéal cabhrach laistigh den aip a mhíníonn an socrú a bhfuil an cúrsóir os a chionn",
-            "zoomPlatform": "Cuir siopa an Ardáin Zoom le do leabharlann"
+            "zoomPlatform": "Cuir siopa an Ardáin Zoom le do leabharlann",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "Folaigh an barra teidil dúchais agus bain úsáid as rialuithe fuinneoige Heroic féin"
@@ -653,7 +656,7 @@
         "start-in-console-mode-description": "Oscail Heroic sa chomhéadan foriomlán atá deartha do rialtáin",
         "msync-description": "Cuir dlús le cluichí ilsnáitheacha trí úsáid a bhaint as bunghnéithe sioncronaithe macOS",
         "autoUpdateGames-description": "Íoslódáil nuashonruithe cluiche a luaithe a eisítear iad",
-        "fsync-description": "Luathaigh cluichí ilsnáitheacha trí úsáid a bhaint as sioncronú futex",
+        "fsync-description": "Ná húsáid fsync ach amháin nuair nach bhfuil NTSync ar fáil",
         "hdr-description": "Rith an cluiche trí Wayland ionas gur féidir aschur HDR a úsáid",
         "showfps-description": "Tarraing comhaireamh ráta frámaí os cionn an chluiche",
         "hideChangelogsOnStartup-description": "Ná taispeáin na nótaí eisiúna a thaispeántar tar éis nuashonruithe Heroic",
@@ -668,8 +671,8 @@
         "download-no-https-description": "Seachain HTTPS agus comhaid cluiche á n-aisghabháil; úsáideach i gcás taisce CDN áitiúil",
         "discordRPC-description": "Taispeáin an cluiche atá á imirt agat ar do phróifíl Discord",
         "preferSystemLibs-description": "Úsáid na leabharlanna atá suiteáilte ar do chóras in áit na cinn a thagann leis an bpacáiste",
-        "esync-description": "Luathaigh cluichí ilsnáitheacha trí úsáid a bhaint as sioncronú eventfd",
-        "enableFSRHack-description": "Rindreáil an cluiche ag réiteach níos ísle agus méadaigh an réiteach chun níos mó frámaí a fháil",
+        "esync-description": "Sioncrónú oidhreachta eventfd, nach n-úsáidtear ach ag leaganacha níos sine de Proton/Wine",
+        "enableFSRHack-description": "Scálú suas scáileáin iomláin d’imreoirí DirectX (X11 amháin)",
         "offlinemode-description": "Seol an cluiche seo gan nascadh leis an siopa",
         "checkForUpdatesOnStartup-description": "Cuardaigh leagan nua de Heroic gach uair a osclaítear an aip",
         "disableUMU-description": "Seol Proton go díreach in áit dul tríd an seolaitheoir umu",
@@ -679,122 +682,140 @@
             "downloadBuild": "Íoslódáil",
             "missingBuild": "",
             "info": {
-                "none": "",
-                "runtime": "",
-                "host": ""
+                "none": "Gan Steam: seolann sé an cluiche gan Steam. D’fhéadfadh sé nach n-oibreoidh gnéithe ar líne ná cluichí atá cosanta ag DRM.",
+                "runtime": "Windows Steam: ritheann sé cliant Steam ar leith laistigh de Wine, le húsáid i gcás nach bhfuil Steam suiteáilte ar do chóras.",
+                "host": "Óstaigh Steam: seolann sé an cliant Steam atá suiteáilte agat go ciúin sa chúlra. Tá sé seo riachtanach le haghaidh súgartha ar líne, ilimreora agus DRM."
             },
-            "native": "",
-            "runtime": "",
-            "installRuntime": "",
-            "none": "",
-            "automatic": "",
-            "fallback": "",
-            "title": "",
-            "host": "",
+            "native": "Dúchasach",
+            "runtime": "Steam do Windows",
+            "installRuntime": "Suiteáil Steam do Windows",
+            "none": "Gan Steam",
+            "automatic": "Uathoibríoch",
+            "fallback": "Go dtí sin, úsáideann Play",
+            "title": "Leagan den chluiche le seoladh",
+            "host": "Óstáil Steam",
             "missingRuntime": "",
-            "installDone": "",
-            "platformSwitchNoteNow": "",
-            "steamRunning": "",
-            "platformSwitchNote": "",
-            "signInOpened": "",
-            "openingFailed": "",
-            "signIn": "",
-            "opening": ""
+            "installDone": "Tá Steam do Windows suiteáilte. Logáil isteach ann sula seolann tú é.",
+            "platformSwitchNoteNow": "Íoslódálann an t-ardán aistrithe é nuair a dhúnann tú na socruithe.",
+            "steamRunning": "Tá Steam ar Windows oscailte. Logáil isteach sa fhuinneog sin.",
+            "platformSwitchNote": "Má athraítear an t-ardán, íoslódálfar é an chéad uair eile a sheoltar an feidhmchlár.",
+            "signInOpened": "Logáil isteach i bhfuinneog Steam ar Windows. Déanfar an leathanach seo a nuashonrú go huathoibríoch.",
+            "openingFailed": "Níor oscail Steam ar Windows. Seiceáil an loga agus bain triail as arís.",
+            "signIn": "Logáil isteach i Windows Steam",
+            "opening": "Ag oscailt Steam do Windows…"
         },
         "addgamestoapplications-description": "Cruthaigh aicearra Steam gach uair a shuiteáiltear cluiche",
-        "disableGOGAffiliateDescription": "",
-        "addgamestosteam-real-description": "",
-        "maxworkers-description": "",
-        "backups-restore-confirm": "",
-        "backups": "",
-        "wineWayland-description": "",
-        "useOptiScaler": "",
-        "backups-error-removed": "",
-        "disableNTSync": "",
-        "useOptiScaler-description": "",
+        "disableGOGAffiliateDescription": "Cuidíonn ceannach cluichí GOG trí Heroic leis an tionscadal a thacú.",
+        "addgamestosteam-real-description": "Cuir gach cluiche atá suiteáilte le do leabharlann Steam mar aicearra.",
+        "maxworkers-description": "Íoslódálann níos mó oibrithe níos tapúla, ach caitheann siad níos mó acmhainní LAP agus bandaleithead. Úsáideann Max gach croí.",
+        "backups-restore-confirm": "Athchóirigh na comhaid shábhála ó {{date}}?",
+        "backups": "Sábháil cúltacaí",
+        "wineWayland-description": "Rith an cluiche tríd an tiománaí turgnamhach Wine-Wayland",
+        "useOptiScaler": "Cumasaigh OptiScaler",
+        "backups-error-removed": "Baineadh an cúltaca seo de bharr na teorann méide",
+        "disableNTSync": "Díchumasaigh NTSync (fabhtcheartú)",
+        "useOptiScaler-description": "Instealladh OptiScaler chun athmhapaáil a dhéanamh ar uasghrádaitheoirí DLSS, FSR agus XeSS",
         "nvapiMode": {
-            "off": "",
-            "auto": "",
-            "label": "",
-            "force": ""
+            "off": "As",
+            "auto": "Uath (molta)",
+            "label": "NVAPI / DLSS",
+            "force": "Fórsa"
         },
-        "disableProtonFixes-description": "",
-        "backups-restore-failed": "",
+        "disableProtonFixes-description": "Ná húsáid umu-protonfixes don chluiche seo",
+        "backups-restore-failed": "Níorbh fhéidir an cúltaca a athchóiriú",
         "hdrMode": {
-            "off": "",
-            "auto": "",
-            "force": "",
-            "label": ""
+            "off": "As",
+            "auto": "Uath (molta)",
+            "force": "Fórsa",
+            "label": "HDR"
         },
-        "umuGameId": "",
-        "maxSaveBackupSize": "",
+        "umuGameId": "Sárú ar UMU GAMEID",
+        "maxSaveBackupSize": "Teorainn méide an chúltaca",
         "disableGuideButton": {
-            "description": ""
+            "description": "Cuir stop leis an gcnaipe Guide/PS ó mhodh an chonsóil a oscailt. Is féidir leat dul isteach ann tríd an leabharlann fós."
         },
-        "backups-empty": "",
-        "wineprefix-save-warning": "",
-        "backups-current": "",
-        "disableNTSync-description": "",
-        "disableProtonFixes": "",
-        "backups-summary": "",
-        "backups-open-folder": "",
-        "backups-error-failed": "",
-        "backupSaves": "",
-        "backups-already-current-title": "",
-        "enable-controller-in-console-mode": "",
-        "backups-already-current-body": "",
-        "backups-restored-body": "",
-        "gamepad-deadzone": "",
-        "fsr4Upgrade-description": "",
+        "backups-empty": "Níl aon chúltacaí sábhála ann go fóill",
+        "wineprefix-save-warning": "Má athraíonn tú an réimír Wine nó an leagan Wine/Proton, d’fhéadfadh sé nach mbeadh a fhios ag Heroic a thuilleadh cá sábhálann an cluiche seo a chuid sonraí. Seiceáil an cluaisín ‘Cloud Saves’ sula seolann tú an cluiche.",
+        "backups-current": "Meaitseálann sé do shábháil reatha",
+        "disableNTSync-description": "Úsáid fsync/wineserver mar rogha chúltaca má bhíonn cluiche i bhfostú nó má bhíonn sé ag stadaíocht le NTSync",
+        "disableProtonFixes": "Díchumasaigh ceartúcháin cluiche UMU",
+        "backups-summary": "{{changed}} athraithe, {{deleted}} scriosta",
+        "backups-open-folder": "Oscail an fillteán cúltacaí",
+        "backups-error-failed": "Níorbh fhéidir cóip chúltaca shábháilteachta a chruthú roimh an athchóiriú",
+        "backupSaves": "Déan cúltaca de shábháil gach uair a dhéantar sioncronú",
+        "backups-already-current-title": "Tá na sonraí sábháilte cothrom le dáta cheana féin",
+        "enable-controller-in-console-mode": "Cumasaigh an rialtóir i gcónaí i Mód Consóil",
+        "backups-already-current-body": "Meaitseálann an cúltaca seo do shábháil reatha",
+        "backups-restored-body": "Athchóiríodh na comhaid shábhála ón gcúltaca roghnaithe",
+        "gamepad-deadzone": "Crios marbh an luamháin",
+        "fsr4Upgrade-description": "Cuir FSR 4 in áit an chomhaid DLL FSR 3.1 sa chluiche nuair a bheidh tacaíocht ann dó",
         "backupSize": "",
-        "dlssUpgrade-description": "",
-        "backups-error-incomplete": "",
-        "backups-restored-title": "",
-        "fsr4Upgrade": "",
-        "backupSaves-description": "",
-        "backups-error-location": "",
-        "disable_guide_button": "",
-        "dlssUpgrade": "",
-        "backups-restore-button": "",
-        "backups-restore": "",
+        "dlssUpgrade-description": "Úsáid comhaid DLL DLSS agus Streamline níos nuaí, lena n-áirítear giniúint ilfhrámaí",
+        "backups-error-incomplete": "Tá an cúltaca seo neamhiomlán agus ní féidir é a athchóiriú",
+        "backups-restored-title": "Sábhálacha athchóirithe",
+        "fsr4Upgrade": "Uasghrádaigh FSR 3.1 go FSR 4",
+        "backupSaves-description": "Stóráil cóip chúltaca de chomhaid shábhála atá athraithe gach uair a dhéantar sioncronú",
+        "backups-error-location": "Tá an suíomh sábhála athraithe ó rinneadh an cúltaca seo",
+        "disable_guide_button": "Díchumasaigh aicearra an mhodha consóil",
+        "dlssUpgrade": "Uasghrádaigh DLSS / Streamline",
+        "backups-restore-button": "Athchóirigh",
+        "backups-restore": "Athchóirigh cúltaca sábhála",
         "steam_linux_runtime": {
-            "enabled-description": "",
-            "enabled": "",
-            "auto-install-description": "",
-            "auto-install": ""
+            "enabled-description": "Ar nós Steam: úsáideann cluichí dúchasacha an t-am rite a roghnaíonn Steam dóibh, agus ritheann Proton san am rite a bhíonn ag teastáil uaidh féin. Is féidir le cluichí é seo a shárú ina gcuid socruithe.",
+            "enabled": "Rith cluichí Steam sa Steam Linux Runtime",
+            "auto-install-description": "Nuair a bhíonn sé múchta, ritheann cluiche, a bhfuil a am rite ar iarraidh, gan an t-am rite sin.",
+            "auto-install": "Íoslódáil na Steam Linux Runtimes atá ar iarraidh sula seolann tú an feidhmchlár"
         },
         "windowsSteamRuntime": {
-            "openFailed": "",
-            "checking": "",
-            "loginOpened": "",
-            "notInstalled": "",
-            "running": "",
-            "notSignedIn": "",
-            "install": "",
-            "opening": "",
-            "signIn": "",
-            "ready": "",
-            "unsupported": "",
-            "openingFailed": "",
-            "installDone": ""
+            "openFailed": "Níorbh fhéidir Windows Steam a oscailt.",
+            "checking": "Ag seiceáil…",
+            "loginOpened": "Logáil isteach i bhfuinneog Steam ar Windows, ansin athnuaigh an leathanach seo.",
+            "notInstalled": "Níl Windows Steam suiteáilte. Suiteáil é chun cluichí Windows a bhfuil DRM Steam acu a imirt ar macOS.",
+            "running": "Tá Steam ar Windows oscailte. Logáil isteach sa fhuinneog sin.",
+            "notSignedIn": "Tá Steam do Windows suiteáilte, ach níl tú logáilte isteach.",
+            "install": "Suiteáil Steam do Windows",
+            "opening": "Ag oscailt Steam do Windows…",
+            "signIn": "Logáil isteach i Windows Steam",
+            "ready": "Tá Steam do Windows réidh.",
+            "unsupported": "Ní thacaíonn an leagan seo de Aurelia le Windows Steam.",
+            "openingFailed": "Níor oscail Steam ar Windows. Seiceáil an loga agus bain triail as arís.",
+            "installDone": "Tá Steam do Windows suiteáilte. Logáil isteach ann sula seolann tú é.",
+            "wineVersionAutomatic": "Uath (molta)",
+            "runnerMissing": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
-        "units": "",
-        "steamPlatformSwitchInstall-description": "",
-        "units-description": "",
-        "windowsSteamPrefix": "",
+        "units": "Aonaid mhéide agus luais",
+        "steamPlatformSwitchInstall-description": "Cuir tús leis an íoslódáil nuair a dhúnann tú socruithe an chluiche tar éis duit leagan Linux nó Windows de chluiche Steam a roghnú, seachas nuair a sheoltar an cluiche an chéad uair eile",
+        "units-description": "An chaoi a léirítear méideanna agus luasanna.",
+        "windowsSteamPrefix": "Réimír Steam do Windows",
         "aureliaLinuxRuntime": {
-            "none": "",
-            "host": "",
-            "label": "",
-            "auto": "",
-            "autoNative": ""
+            "none": "Ceann ar bith (rith ar an óstach)",
+            "host": "gan choimeádán",
+            "label": "Am Rith Linux Steam",
+            "auto": "Uath",
+            "autoNative": "Uath ({{name}})"
         },
-        "legendary-api-timeout": "",
-        "units-option-mb": "",
-        "legendary-api-timeout-description": "",
-        "units-option-mib": "",
-        "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "legendary-api-timeout": "Teorainn ama API Epic (soicindí)",
+        "units-option-mb": "{{unit}} (deachúlach)",
+        "legendary-api-timeout-description": "An fad ama a fhanann Legendary le freastalaithe Epic sula n-éiríonn sé as. Méadaigh é má theipeann ar luchtú do leabharlann Epic le hearráid ama críochnaithe, rud a d'fhéadfadh tarlú le leabharlanna móra.",
+        "units-option-mib": "{{unit}} (dénártha)",
+        "units-info": "1 {{mib}} = 1,048,576 beart; 1 {{mb}} = 1,000,000 beart, mar sin léirítear an méid nó an luas céanna mar luach atá thart ar 5% níos airde i {{mb}}.",
+        "steamPlatformSwitchInstall": "Íoslódáil leaganacha de chluichí Steam agus tú ag athrú",
+        "aurelia-idle-timeout-description": "Coinníonn seirbhís chúlra Aurelia do sheisiún Steam réidh, agus dúnann sí nuair a bhíonn sé díomhaoin ar feadh na tréimhse seo. Ní stopann sí go deo i lár íoslódála nó aistrithe. Má bhíonn an tseirbhís ag rith, freagraíonn sí d'athrú laistigh de nóiméad amháin. Leis an rogha \"Dúnann Heroics\", stopann sí nuair a dhúntar Heroic.",
+        "aurelia-idle-timeout-minutes_other": "{{count}} nóiméad",
+        "aurelia-idle-timeout-heroic": "Dúnann Heroic",
+        "aurelia-idle-timeout-minutes_one": "{{count}} nóiméad",
+        "aurelia-idle-timeout": "Stop an tseirbhís chúlra Steam ina dhiaidh sin",
+        "disableHumbleAffiliateDescription": "Cuidíonn ceannach cluichí GOG trí Heroic leis an tionscadal a thacú.",
+        "aurelia-idle-timeout-never": "Choíche",
+        "disableHumbleAffiliate": ""
     },
     "button": {
         "login": "Logáil isteach",
@@ -848,8 +869,8 @@
             "previous_page": "Leathanach roimhe seo",
             "search": "Cuardaigh",
             "url_bar": "Barra URL",
-            "switch_tab": "",
-            "toggle": ""
+            "switch_tab": "Athraigh an cluaisín",
+            "toggle": "Scoránaigh"
         }
     },
     "dlc": {
@@ -870,7 +891,7 @@
             "disk": "Diosca",
             "speed": "Íoslódáil",
             "unit": "MB/s",
-            "disk-write": ""
+            "disk-write": "Scríobh ar dhiosca"
         },
         "link": "Íoslódálacha",
         "queue": {
@@ -878,7 +899,9 @@
             "queue-time": "Curtha leis ag",
             "start-time": "Thosaigh sé ag",
             "type": "Cineál",
-            "status": "Stádas"
+            "status": "Stádas",
+            "move-up": "Bog suas",
+            "move-down": "Bog síos"
         },
         "title": "Íoslódálacha",
         "empty": {
@@ -890,10 +913,10 @@
         },
         "pageSubtitle": "Cad atá á shuiteáil faoi láthair, cad a thiocfaidh ina dhiaidh sin, agus cad atá déanta cheana féin",
         "limit": {
-            "label": "",
-            "unlimited": "",
-            "tooltip": "",
-            "short": ""
+            "label": "Teorainn íoslódála",
+            "unlimited": "Gan teorainn",
+            "tooltip": "Teorainn íoslódála: {{limit}} (≈ {{speed}})",
+            "short": "Teorainn {{value}}"
         },
         "screen-off-error": {
             "message": "",
@@ -913,7 +936,7 @@
         "noResultsTitle": "Níor aimsíodh aon chluichí",
         "description": "<0>Logáil isteach</0> le do chuntais Epic, GOG.com, Amazon nó Zoom agus beidh do chuid cluichí le feiceáil anseo. Is féidir leat cluichí ó fhoinsí eile a chur leis de láimh freisin.",
         "title": "Tá do leabharlann folamh.",
-        "backupHint": ""
+        "backupHint": "An bhfuil cúltaca Heroic agat? <2>Déan athchóiriú uaidh chun leanúint ar aghaidh ón áit ar stop tú</2>."
     },
     "epic": {
         "offline-notification-body": "B’fhéidir nach n-oibreoidh seirbhísí ar líne go hiomlán mar go bhfuil freastalaithe Epic Games as líne!",
@@ -927,46 +950,46 @@
         "context": {
             "error": "Earráid",
             "store": "Siopa",
-            "game": "",
-            "runner": ""
+            "game": "Cluiche",
+            "runner": "Ruitheoir"
         },
         "unknown-error": "Earráid anaithnid",
-        "download-report": "",
+        "download-report": "Íoslódáil tuairisc earráide",
         "install-info": {
-            "trying-again": "",
-            "still-unavailable": "",
-            "description": "",
-            "title": "",
-            "try-again": ""
+            "trying-again": "Ag iarraidh arís…",
+            "still-unavailable": "Níl sé ar fáil fós. Bain triail as 'Athnuaigh an leabharlann' nó 'Glan an taisce' faoin rogha 'Tuilleadh'.",
+            "description": "Níorbh fhéidir le Heroic an fhaisnéis suiteála do {{game}} a luchtú ó {{store}}.",
+            "title": "Níl eolas suiteála ar fáil",
+            "try-again": "Déan iarracht arís"
         },
-        "reload": "",
-        "more-actions": "",
-        "unknown-runner": "",
-        "report-downloaded": "",
-        "version-caption": "",
-        "retry-page": "",
-        "report-copied": "",
-        "copy-failed": "",
+        "reload": "Athlódáil Heroic",
+        "more-actions": "Tuilleadh gníomhartha",
+        "unknown-runner": "Ruitheoir anaithnid",
+        "report-downloaded": "Tuairisc earráide íoslódáilte. Ceangail í le do cheist ar GitHub.",
+        "version-caption": "Laochúil {{version}}",
+        "retry-page": "Bain triail as an leathanach seo arís",
+        "report-copied": "Cóipeáladh an tuairisc earráide. Greamaigh í i d’eisiúint ar GitHub.",
+        "copy-failed": "Níorbh fhéidir cóipeáil. Bain triail as arís, nó oscail an fillteán logaí.",
         "reset-heroic": {
-            "message": ""
+            "message": "Baineann 'Athshocraigh Heroic' socruithe Heroic agus cumraíochtaí ar leith do gach cluiche amach, agus ansin atosaíonn sé an aip. Coinnítear cluichí atá suiteáilte, réimíreanna cluichí, comhaid a íoslódáladh, agus sonraí logála isteach do shiopaí."
         },
-        "copy-report": "",
-        "unknown-game": "",
+        "copy-report": "Cóipeáil tuairisc earráide",
+        "unknown-game": "Cluiche anaithnid",
         "boundary": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "Níorbh fhéidir le Heroic an scáileán seo a luchtú go hiomlán. De ghnáth, réitíonn athluchtú an fhadhb.",
+            "title": "Chuaigh rud éigin mícheart"
         },
         "page": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "Tá an chuid eile de Heroic fós ag obair. Téigh ar ais chuig do leabharlann, nó bain triail as an leathanach seo arís.",
+            "title": "Níorbh fhéidir an leathanach seo a luchtú"
         },
-        "report-download-failed": "",
-        "open-log-folder": "",
-        "report-copied-no-log": "",
-        "technical-details": "",
-        "unknown-store": "",
-        "show-full-message": "",
-        "report-issue": ""
+        "report-download-failed": "Níorbh fhéidir an tuairisc a íoslódáil. Bain triail as arís.",
+        "open-log-folder": "Oscail an fillteán logaí",
+        "report-copied-no-log": "Tuairisc earráide cóipeáilte, gan logchomhad Heroic (níor aimsíodh ceann ar bith).",
+        "technical-details": "Sonraí teicniúla",
+        "unknown-store": "Siopa anaithnid",
+        "show-full-message": "Taispeáin an teachtaireacht iomlán",
+        "report-issue": "Tuairiscigh ar GitHub"
     },
     "externalLink": {
         "dontAskAgain": "Ná fiafraigh arís",
@@ -980,16 +1003,16 @@
         "title": "Teideal an Chluiche",
         "settings": "Socruithe cluiche",
         "drm": {
-            "steam": "",
-            "none": "",
-            "denuvo": "",
-            "noSteamHint": "",
-            "thirdParty": "",
-            "steamworksHint": "",
-            "steamworks": "",
-            "steamHint": "",
-            "noSteam": "",
-            "noneHint": ""
+            "steam": "DRM Steam",
+            "none": "Níor aimsíodh aon DRM",
+            "denuvo": "Denuvo",
+            "noSteamHint": "Níor aimsíodh aon chlúdach DRM de chuid Steam. Níor seiceáladh DRM ó thríú páirtí.",
+            "thirdParty": "DRM tríú páirtí",
+            "steamworksHint": "Aimsíodh API Steamworks. D’fhéadfadh sé go mbeadh cliant Steam ag teastáil don chluiche seo.",
+            "steamworks": "Teastaíonn Steam",
+            "steamHint": "Braitheadh fillteán DRM de chuid Steam. Teastaíonn cliant Steam don chluiche seo.",
+            "noSteam": "Gan DRM Steam",
+            "noneHint": "Níor aimsíodh aon fhógra faoi DRM de chuid Steam ná faoi DRM tríú páirtí. Ní ráthaíonn sé seo go n-oibreoidh an cluiche gan Steam."
         }
     },
     "generic": {
@@ -1026,13 +1049,14 @@
         "display": "Taispeáint",
         "hidden": "I bhfolach",
         "non_available": "Níl ar fáil",
-        "show_steam_owned_only": "",
-        "categories_selected_other": "",
-        "filters_applied_other": "",
-        "categories_selected_one": "",
-        "filters_applied_one": "",
+        "show_steam_owned_only": "Ná taispeáin ach cluichí atá agat ar Steam",
+        "categories_selected_other": "{{count}} catagóir roghnaithe",
+        "filters_applied_other": "{{count}} scagaire curtha i bhfeidhm",
+        "categories_selected_one": "Catagóir {{count}} roghnaithe",
+        "filters_applied_one": "Scagaire {{count}} curtha i bhfeidhm",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "Saor in aisce",
+        "show_itchio_software_only": "Bogearraí & Sócmhainní Itch.io"
     },
     "status": {
         "installing": "Ag suiteáil",
@@ -1069,7 +1093,7 @@
         "wine-repfix": {
             "message": "Úsáideann Wine rud ar a dtugtar WINEPREFIX chun feidhmchláir Windows a chuimsiú. Tá comhaid chumraíochta Wine agus atáirgeadh d'ordlathas comhad C: (an príomhdhiosca ar chóras oibriúcháin Windows) sa réimír seo. Sa atáirgeadh seo den tiomántán C: stóráiltear do chuid comhad sábhála cluiche agus spleáchais a suiteáilte trí winetricks."
         },
-        "steam-wineprefix": ""
+        "steam-wineprefix": "Coinníonn Proton an réimír i bhfillteán pfx taobh istigh den fhillteán seo. Fág folamh é chun an fillteán a úsáideann Steam don chluiche seo a úsáid, laistigh den leabharlann Steam ina bhfuil sé suiteáilte."
     },
     "label": {
         "loading": "Ag luchtú",
@@ -1087,8 +1111,8 @@
         },
         "gamesCount_one": "{{count}} cluiche",
         "gamesCount_other": "{{count}} cluiche",
-        "alphabetFilter": "",
-        "backToTop": ""
+        "alphabetFilter": "Scag de réir na chéad litreach",
+        "backToTop": "Ar ais go dtí an barr"
     },
     "Library": "Leabharlann",
     "loading": {
@@ -1096,18 +1120,18 @@
         "website": "Ag luchtú an láithreáin ghréasáin"
     },
     "login": {
-        "alternative_method": "Modh Logála Isteach Malartach",
+        "alternative_method": "Logáil isteach eile",
         "amazon": "Logáil Isteach Amazon",
         "epic": "Logáil Isteach Cluichí Epic",
         "gog": "Logáil Isteach GOG",
-        "message": "Logáil isteach le do ardán. Is féidir leat logáil isteach i níos mó ná ardán amháin ag an am céanna.",
+        "message": "Logáil isteach in aon siopa a bhfuil cuntas gníomhach agat ann chun do chuid cluichí go léir a fheiceáil i do Leabharlann. Is féidir leat a bheith logáilte isteach iontu go léir ag an am céanna.",
         "old-mac": "Is é {{version}} do leagan macOS. Tá macOS 12 nó níos nuaí ag teastáil le logáil isteach.",
         "zoom": "Logáil Isteach ar Zoom",
         "itchio": "Logáil isteach ar itch.io",
         "button": "Logáil isteach",
         "logout_confirm": {
             "title": "Logáil amach",
-            "message": ""
+            "message": "An bhfuil tú cinnte gur mian leat logáil amach as {{store}}?"
         },
         "title_amazon": "Cluichí Amazon",
         "title_epic": "Epic Games",
@@ -1115,28 +1139,30 @@
         "gog_affiliate": {
             "confirm": {
                 "title": "Díchumasaigh nasc cleamhnaithe GOG",
-                "message": ""
+                "message": "Úsáidfidh Heroic naisc chleamhnaithe nuair a cheannaíonn tú cluichí ó GOG; cabhraíonn sé seo le maoiniú a chur ar fáil don fhorbairt, gan aon chostas breise ort féin. Is féidir leat an ghné seo a mhúchadh am ar bith sna socruithe ardleibhéil."
             },
-            "activate": ""
+            "activate": "Gníomhachtaigh anois"
         },
-        "title_steam": "",
-        "description_amazon": "",
-        "description_steam": "",
-        "gog_support": "",
-        "title_itchio": "",
-        "browse_store": "",
-        "description_gog": "",
-        "description_zoom": "",
-        "description_itchio": "",
+        "title_steam": "Steam",
+        "description_amazon": "Éiligh cluichí agus imir iad le Amazon Prime Gaming.",
+        "description_steam": "Ceannaigh agus imir cluichí ó Steam.",
+        "gog_support": "Cumasaigh naisc chleamhnaithe GOG chun cabhrú le tacaíocht a thabhairt do Heroic.",
+        "title_itchio": "itch.io",
+        "browse_store": "Brabhsáil an siopa",
+        "description_gog": "Ceannaigh agus imir cluichí atá saor ó DRM ó GOG.com.",
+        "description_zoom": "Ceannaigh agus imir cluichí atá saor ó DRM ó Zoom Platform.",
+        "description_itchio": "Faigh amach agus imir cluichí neamhspleácha ó itch.io.",
         "logged_in": "",
-        "title_zoom": "",
-        "description_epic": "",
+        "title_zoom": "Ardán Zoom",
+        "description_epic": "Ceannaigh agus imir cluichí ón Epic Games Store.",
         "logged_in_as": "",
         "status": {
-            "connected": "",
-            "connected_as": "",
-            "not_connected": ""
-        }
+            "connected": "Ceangailte",
+            "connected_as": "Ceangailte mar {{user}}",
+            "not_connected": "Gan nasc"
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Sioncrónú Críochnaithe",
@@ -1160,7 +1186,7 @@
                     "success": "Cuireadh {{game}} le Steam go rathúil. Tá atosú Steam ag teastáil chun na hathruithe a chur i bhfeidhm.",
                     "title": "Curtha le Steam",
                     "success-no-restart": "Cuireadh {{game}} le Steam go rathúil.",
-                    "already": ""
+                    "already": "Tá {{game}} curtha le Steam cheana féin."
                 }
             },
             "remove": {
@@ -1206,7 +1232,7 @@
         "offline": "As líne",
         "offline-retry-in": "As líne. Ag iarraidh arís i gceann {{seconds}} soicind.",
         "retrying": "Ag iarraidh arís",
-        "hint-label": ""
+        "hint-label": "Sonraí an tseiceáil nascachta"
     },
     "options": {
         "advanced": {
@@ -1253,9 +1279,9 @@
             "upscaleHeight": "Airde Uasghrádaithe",
             "upscaleWidth": "Leithead Uasghrádaithe",
             "windowed": "Fuinneogach",
-            "monitorResolution": "",
-            "upscaleMethod": "",
-            "windowType": ""
+            "monitorResolution": "Monatóir",
+            "upscaleMethod": "Modh uasghrádaithe",
+            "windowType": "Cineál fuinneoige"
         },
         "quote-args-with-spaces": "Rabhadh: Bí cinnte spásanna a úsáid sna hargóintí! M.sh.: \"cosán/le spásanna/\"",
         "wrapper": {
@@ -1272,13 +1298,13 @@
         "legendary-version": "Leagan Finscéalach: ",
         "nile-version": "Leagan na Níle: ",
         "weblate": "Cabhraigh le Heroic a aistriú.",
-        "aurelia-version": ""
+        "aurelia-version": "Leagan Aurelia: "
     },
     "Other": "Eile",
     "platforms": {
         "browser": "Brabhsálaí",
         "linux": "Linux",
-        "mac": "Mac",
+        "mac": "mac",
         "win": "Windows"
     },
     "please-wait": "Fan le do thoil...",
@@ -1319,16 +1345,16 @@
             "title": {
                 "clearCache": "Glan an Taisce",
                 "resetHeroic": "Athshocraigh Heroic",
-                "clearImagesCache": ""
+                "clearImagesCache": "Glan an taisce íomhánna"
             },
             "clearImagesCache": {
-                "description": ""
+                "description": "Scriosann sé an saothar ealaíne clúdaigh a íoslódáladh cheana féin, ionas go n-íoslódálfar arís é, agus teorannú á chur i bhfeidhm ar an ráta."
             }
         },
         "battlEyeRuntime": {
             "installing": "Ag suiteáil BattlEye Runtime...",
             "name": "Am Rith Frith-Cheat BattlEye",
-            "hint": "Suiteáil an t-am rite a theastaíonn do chluichí atá cosanta ag BattlEye"
+            "hint": "Am rite oidhreachta do chluichí atá cosanta le BattlEye"
         },
         "clear-cache": "Glan an Taisce Laochra",
         "copiedToClipboard": "Cóipeáilte chuig an nGearrthaisce!",
@@ -1343,8 +1369,8 @@
                 "title": "Mód Cluiche ag teastáil"
             },
             "installing": "Ag suiteáil EAC Runtime...",
-            "name": "Am Rith EasyAntiCheat",
-            "hint": "Suiteáil an t-am rite a theastaíonn do chluichí atá cosanta ag EasyAntiCheat"
+            "name": "Am rite EasyAntiCheat (seanleagan)",
+            "hint": "Timpeallacht rite oidhreachta do chluichí atá cosanta le EasyAntiCheat"
         },
         "experimental_features": {
             "title": "Gnéithe Turgnamhacha"
@@ -1373,9 +1399,9 @@
             "legacy": "Oidhreacht",
             "categories": "Catagóirí",
             "tabs": "Rannáin socruithe",
-            "runners": "",
-            "gamepad": "",
-            "importExport": ""
+            "runners": "Ruitheoirí",
+            "gamepad": "Rialtán cluiche",
+            "importExport": "Iompórtáil / Easpórtáil"
         },
         "offline": {
             "warning": "Ní cheadaíonn an cluiche seo mód as líne go sainráite, mar sin is ar do phriacal féin atá sé seo a chur air. Seans nach n-oibreoidh an cluiche."
@@ -1414,7 +1440,7 @@
             "memoryUsage": "{{usedGib}} de {{totalGib}}"
         },
         "launchOptions": "Roghanna Seolta",
-        "legacy_warning": "Rabhadh: Tá na socruithe ar an táb seo imithe i léig den chuid is mó agus b'fhéidir nach n-oibreoidh siad ar chor ar bith.",
+        "legacy_warning": "Rabhadh: tá na socruithe seo as feidhm, nó ní bhaineann siad ach le leaganacha níos sine de Proton/Wine. Coinnítear iad chun cabhrú le fabhtcheartú.",
         "steamgriddb": {
             "apikey": {
                 "title": "Eochair API SteamGridDB",
@@ -1448,19 +1474,19 @@
             "system": "Córas",
             "winePerformance": "Feidhmíocht",
             "wineTools": "Uirlisí",
-            "steam": "",
+            "steam": "Steam",
             "amazon": "Cluichí Amazon",
             "epic": "Epic Games",
             "gog": "GOG",
             "gamescopeAdditionalOptions": "Roghanna Breise",
             "gamescopeDisplay": "Taispeáint",
-            "legacyGraphics": "",
-            "umu": "",
-            "anticheat": "",
-            "eosOverlay": "",
-            "gamescopeUpscaling": "",
-            "gamescopeLimiter": "",
-            "legacySync": ""
+            "legacyGraphics": "Grafaicí",
+            "umu": "UMU (Proton)",
+            "anticheat": "Amanna rite frith-chalaoise",
+            "eosOverlay": "Forleagan EOS",
+            "gamescopeUpscaling": "Uasghrádú scála",
+            "gamescopeLimiter": "Teorannóir frámaí",
+            "legacySync": "Sioncronú"
         },
         "pageSubtitle": {
             "advanced": "Comhaid dhénártha, gnéithe turgnamhacha agus cothabháil",
@@ -1468,58 +1494,58 @@
             "general": "Cumraigh do shainroghanna seolta",
             "log": "Léigh agus roinn logaí laochúla",
             "systeminfo": "Do chrua-earraí agus na leaganacha a ritheann Heroic",
-            "gamepad": "",
-            "importExport": "",
-            "runners": ""
+            "gamepad": "Nascleanúint rialtóra, crios marbh agus mapáil cnaipí",
+            "importExport": "Cúltaca a dhéanamh de do chumraíocht Heroic nó í a athchóiriú",
+            "runners": "Comhtháthaithe siopa agus roghanna a bhaineann go sonrach le rithneoirí"
         },
-        "clear-images-cache": "",
+        "clear-images-cache": "Glan an taisce íomhánna",
         "copySettings": {
             "button": "Cóipeáil",
-            "description": ""
+            "description": "Sábháil an chumraíocht Heroic reatha mar JSON chuig an ngearrthaisce."
         },
         "gamepad": {
             "button": {
                 "back": "Ar ais",
                 "guide": "Mód Consóil",
                 "reset": "Athshocraigh go réamhshocraithe",
-                "prevPage": "",
-                "unbound": "",
-                "alt": "",
-                "main": "",
-                "enter": "",
-                "context": "",
-                "nextPage": "",
-                "nextTab": "",
-                "prevTab": ""
+                "prevPage": "Leathanach suas",
+                "unbound": "Gan a bheith ceangailte",
+                "alt": "Imir / suiteáil an cluiche",
+                "main": "Deimhnigh / roghnaigh",
+                "enter": "Cuir isteach / oscail an méarchlár",
+                "context": "Roghchlár roghanna",
+                "nextPage": "Scrollaigh síos",
+                "nextTab": "An chéad chluuaisín eile",
+                "prevTab": "Cluaisín roimhe seo"
             },
             "detected": {
-                "empty": "",
-                "custom": "",
-                "charging": "",
-                "full": "",
-                "device": "",
-                "mapping": "",
-                "index": "",
-                "discharging": "",
-                "copy": "",
-                "vendor": "",
-                "description": "",
-                "title": "",
-                "layout": "",
-                "battery": "",
-                "id": "",
-                "notReported": ""
+                "empty": "Níor aimsíodh aon rialtóir. Brúigh cnaipe air ionas go n-aithneoidh an córas é.",
+                "custom": "Saincheaptha",
+                "charging": "Muirearú",
+                "full": "Lán",
+                "device": "Gléas",
+                "mapping": "Mapáil sa bhrabhsálaí",
+                "index": "Sliotán",
+                "discharging": "Ar an gceallra",
+                "copy": "Cóipeáil sonraí",
+                "vendor": "Díoltóir / táirge",
+                "description": "An méid a thuairiscíonn an córas i gcomhair gach rialtóra atá ceangailte. Áisiúil i gcás rialtóirí ó thríú páirtithe nach bhfuil na cnaipí mapáilte i gceart iontu.",
+                "title": "Rialaitheoir braite",
+                "layout": "Leagan amach laochúil",
+                "battery": "Ceallraí",
+                "id": "Aitheantóir córais",
+                "notReported": "Tuairiscíonn an córas go bhfuil ceallraí ann, ach níl an rialtóir le feiceáil ag Heroic go fóill. Brúigh cnaipe air."
             },
-            "description": "",
+            "description": "Nascleanúint, luas athrá, agus cé chomh maith is a thugann na malacha maithiúnas",
             "buttonMapping": {
-                "title": "",
-                "description": ""
+                "title": "Mapáil cnaipí",
+                "description": "Roghnaigh cén cnaipe fisiciúil a spreagann gach gníomh"
             }
         },
         "search": {
-            "placeholder": "",
-            "noResults": "",
-            "results": ""
+            "placeholder": "Socruithe cuardaigh",
+            "noResults": "Níor aimsíodh aon socruithe",
+            "results": "Torthaí socruithe"
         }
     },
     "Settings": "Socruithe",
@@ -1544,34 +1570,34 @@
             "addGame": "Cuir do chluichí nó d’aipeanna féin leis an leabharlann trí chliceáil anseo. Is féidir leo a bheith rud ar bith, fiú URLanna Brabhsálaí.",
             "categories": "Eagraigh do chluichí i gcatagóirí chun rudaí a choinneáil slachtmhar.",
             "end": {
-                "intro": "Sin é! Bain sult as do chluichí agus bíodh spraoi agat!",
+                "intro": "Sin é! Tá do leabharlann réidh — bain sult as do chluichí!",
                 "title": "Bain sult as do chluichí!"
             },
             "filters": "Scag do chluichí de réir siopa, ardáin, rogha agus tuilleadh ag baint úsáide as na roghanna seo.",
-            "gameCard": "Cliceáil ar chlé ar chárta an chluiche chun nascleanúint a dhéanamh chuig leathanach an chluiche agus chun sonraí a fheiceáil agus socruithe a choigeartú nó cliceáil ar dheis chun an roghchlár comhthéacs a oscailt.",
+            "gameCard": "Cliceáil cárta chun leathanach an chluiche a oscailt, áit ar féidir leat é a shuiteáil, a imirt agus socruithe a choigeartú. Cliceáil ar dheis air le haghaidh roghchlár tapa le suiteáil, eagar, rogha is fearr leat, folaigh agus tuilleadh.",
             "refresh": "Athnuaigh do leabharlann chun cluichí nó nuashonruithe nua a sheiceáil.",
-            "search": "Bain úsáid as an mbarra cuardaigh chun do chluichí a chuardach.",
+            "search": "Déanann an cuardach scagadh ar an leabharlann de réir mar a chlóscríobhann tú, agus molann sé cluichí de réir ainm. Brúigh / áit ar bith sa leabharlann chun an réimse a roghnú, agus brúigh Esc chun imeacht uaidh.",
             "sortInstalled": "Sórtáil cluichí de réir stádais suiteáilte.",
             "sortOptions": "Cliceáil anseo chun cluichí a shórtáil in ord aibítre.",
             "steamInstall": "Úsáid an cnaipe seo chun leagan Windows de Steam a shuiteáil agus do chluichí Windows a imirt ag baint úsáide as Crossover, Wine nó GPTK.",
             "viewToggle": "Athraigh idir radharc eangaí agus liosta le do chluichí.",
             "welcome": {
-                "intro": "Fáilte go dtí Leabharlann Laochra! Seo an áit ar féidir leat do chluichí go léir a fheiceáil i siopaí éagsúla.",
+                "intro": "Tugann do leabharlann gach siopa atá nasctha le chéile. Seo iad na rialuithe a úsáidfidh tú is minice.",
                 "intro2": "Mura bhfuil an leabharlann folamh, déan cinnte logáil isteach le do chuntais ag baint úsáide as Bainistigh cuntais ar an mbarra taoibh nó cuir do chluichí féin leis ag baint úsáide as an gcnaipe Cuir Cluiche Leis thuas.",
                 "title": "Fáilte go dtí Heroic!",
                 "title2": "Ag bainistiú na leabharlainne!"
             },
-            "sectionActionsTitle": "",
-            "filterControls": "",
-            "welcomeTitle": "",
-            "gameCardTitle": "",
-            "endTitle": "",
-            "sectionActions": "",
-            "filterControlsTitle": "",
-            "actions": "",
-            "empty": "",
-            "actionsTitle": "",
-            "emptyTitle": "",
+            "sectionActionsTitle": "Mód consóil agus Cuir cluiche leis",
+            "filterControls": "Tá catagóirí agus scagairí le fáil anseo. Úsáidtear boscaí seiceála do chatagóirí, agus léirítear cé mhéad atá roghnaithe; clúdaíonn scagairí siopaí, ardáin agus roghanna taispeána, agus léirítear cé mhéad atá gníomhach.",
+            "welcomeTitle": "Do leabharlann",
+            "gameCardTitle": "Do chárta cluiche",
+            "endTitle": "Bíodh spraoi agat!",
+            "sectionActions": "Osclaíonn mód an chonsóil comhéadan rialaithe lánscáileáin, agus osclaíonn 'Cuir cluiche leis' an draoi chun aip, comhad inrite, script nó URL gréasáin a luchtú ar an gcóras.",
+            "filterControlsTitle": "Catagóirí agus scagairí",
+            "actions": "Athraíonn an cnaipe seo idir amharc greille agus liosta, déanann sé sórtáil ó A go Z, grúpálann sé cluichí atá suiteáilte ar dtús, taispeánann nó folaíonn sé an barra aibítre, athnuaitear do leabharlann, agus atosaíonn sé an turas seo.",
+            "empty": "Tá do leabharlann folamh faoi láthair. Bain úsáid as Siopaí sa bharra taoibh chun síniú isteach, bain úsáid as Cuir cluiche leis chun aon rud is mian leat a luchtú ar an taobh, nó athchóirigh cúltaca Heroic ó Socruithe.",
+            "actionsTitle": "Gníomhartha leabharlainne",
+            "emptyTitle": "Líonaimis é seo",
             "searchTitle": "Cuardaigh"
         },
         "next": "Ar Aghaidh",
@@ -1586,15 +1612,15 @@
             "quit": "Scoir an feidhmchlár go sábháilte.",
             "settings": "Cumraigh socruithe Heroic, réamhshocruithe cluiche, seiceáil logaí agus tuilleadh.",
             "stores": "Brabhsáil agus siopaigh cluichí i siopaí éagsúla lena n-áirítear Epic, GOG, agus Amazon.",
-            "version": "Seiceáil do leagan reatha de Heroic, cliceáil air chun an loga athruithe is déanaí a fheiceáil, agus rochtain a fháil ar an turas seo ón deilbhín cabhrach.",
+            "version": "Cliceáil ar an leagan chun an loga athruithe a léamh; athsheinnfidh an cnaipe leis an gcomhartha ceiste in aice leis an turas seo.",
             "welcome": {
-                "intro": "Fáilte go Heroic! Tá na roghanna nascleanúna go léir chun an aip a iniúchadh sa bharra taoibh seo.",
+                "intro": "Fáilte go Heroic! Is í an barra taoibh seo an príomhmhodh nascleanúna agat ar gach scáileán.",
                 "title": "Nascleanúint Barra Taobh"
             },
             "wine": "Bainistigh nó íoslódáil leagan nua de Wine/Proton/GPTK le haghaidh cluichí Windows a rith ar Linux nó macOS.",
-            "communityIntro": "",
-            "general": "",
-            "versionTitle": "",
+            "communityIntro": "Osclaíonn Community an doiciméadúchán do Heroic, an freastalaí Discord agus an leathanach 'Tacaigh linn'.",
+            "general": "Is é Ginearálta an áit a bhfaigheann tú rochtain ar do Leabharlann, Siopaí Cluichí (lena n-áirítear logáil isteach), Margaí, Íoslódálacha, Inrochtaineacht agus Socruithe Laochra, agus Scoir ag an mbun.",
+            "versionTitle": "Leagan agus cabhair",
             "welcomeTitle": "Fáilte go dtí Heroic!",
             "communitySectionTitle": "Pobal",
             "generalTitle": "Ginearálta"
@@ -1693,7 +1719,7 @@
             "price": "Praghas",
             "activeCount_other": "{{count}} gníomhach",
             "hideDlcs": "Folaigh DLCanna",
-            "ageRatingOption": "Taispeáin cluichí a bhfuil rátáil PEGI {{age}} nó níos ísle acu",
+            "ageRatingOption": "PEGI {{age}} nó níos ísle",
             "genres": "Seánraí",
             "activeCount_one": "{{count}} gníomhach",
             "lessFilters": "Níos lú scagairí",
@@ -1708,8 +1734,8 @@
             "hideOwned": "Folaigh Úinéireacht",
             "wishlistOnly": "Liosta Mianta Amháin",
             "platform": "Ardán",
-            "platformAny": "",
-            "showMature": ""
+            "platformAny": "Ardán ar bith",
+            "showMature": "Taispeáin NSFW"
         },
         "region": {
             "countries": {
@@ -1803,8 +1829,8 @@
             "sort": "Sórtáil",
             "navigate": "Loingseoireacht",
             "change_store": "Athraigh siopa",
-            "hold_quit": "",
-            "toggle_installed": ""
+            "hold_quit": "Coinnigh chun scor",
+            "toggle_installed": "Scoránaigh an Stádas Suiteála"
         },
         "launching": "Ag lainseáil",
         "update": {
@@ -1816,8 +1842,8 @@
         "sort": {
             "label": "Sórtáil",
             "last_played": "Imríodh go deireanach",
-            "alpha_asc": "",
-            "alpha_desc": ""
+            "alpha_asc": "A → Z",
+            "alpha_desc": "Z → A"
         },
         "cancel": {
             "hintSuffix": "le haghaidh 3s le cealú",
@@ -1850,19 +1876,19 @@
             "message": "Tá an cluiche seo i scuaine le híoslódáil. Bain den scuaine é?"
         },
         "confirm": {
-            "enter": "",
-            "message": "",
-            "title": ""
+            "enter": "Cuir isteach i Mód Consóil",
+            "message": "Is comhéadan lánscáileáin é Mód Consóil atá oiriúnach le húsáid le rialtóir. Beidh an barra taoibh agus rialuithe na fuinneoige i bhfolach.",
+            "title": "Dul isteach i Mód Consóil?"
         },
-        "launchErrorNotLoggedIn": "",
-        "launchError": "",
-        "launchErrorPrefix": "",
-        "quitting": "",
+        "launchErrorNotLoggedIn": "Theip ar an gcluiche a sheoladh. Caithfidh tú logáil isteach i Steam ar dtús.",
+        "launchError": "Theip ar sheoladh an chluiche. Seiceáil na logaí le haghaidh sonraí.",
+        "launchErrorPrefix": "Theip ar sheoladh an chluiche:",
+        "quitting": "Ag fágáil an chonsóil",
         "close": {
-            "hintSuffix": ""
+            "hintSuffix": "le haghaidh 3s chun an cluiche a dhúnadh"
         },
         "quitHold": {
-            "hintSuffix": ""
+            "hintSuffix": "do 3s éirí as"
         }
     },
     "steamgriddb": {
@@ -1901,6 +1927,11 @@
             "description": "Is féidir le Heroic naisc chleamhnaithe GOG a úsáid nuair a thugann tú cuairt ar an siopa GOG. Má cheannaíonn tú rud éigin tar éis duit cliceáil tríd ó Heroic, roinneann GOG coimisiún beag linn — gan aon chostas breise ort féin. Ní fheicimid ná ní rianaímid na cluichí a cheannaíonn tú, ná aon rud eile a bhaineann le do cheannacháin: níl a fhios ag GOG ach gur tháinig duine éigin ó Heroic. Tá an ghné seo díchumasaithe de réir réamhshocraithe, ach is féidir leat é a athrú am ar bith i socruithe ardleibhéil Heroic.",
             "title": "Tacaigh le Heroic trí do cheannacháin ar GOG",
             "toggle": "Úsáid naisc chleamhnaithe GOG"
+        },
+        "humblePrompt": {
+            "title": "Tacaigh le Heroic trí do cheannacháin ar GOG",
+            "toggle": "",
+            "description": ""
         }
     },
     "itchio-store": "Siopa itch.io",
@@ -1908,58 +1939,58 @@
     "support": {
         "actions": {
             "open": "Oscail",
-            "sendEmail": "",
-            "shop": "",
-            "copyEmail": ""
+            "sendEmail": "Seol ríomhphost",
+            "shop": "Siopa",
+            "copyEmail": "Cóipeáil ríomhphost"
         },
         "donations": {
             "github": {
-                "description": ""
+                "description": "Déan urraíocht ar Heroic trí GitHub agus léirigh do thacaíocht go poiblí."
             },
             "kofi": {
-                "description": ""
+                "description": "Tabhartas aonuaire a théann díreach i dtreo na forbartha."
             },
-            "description": "",
+            "description": "Roghnaigh an chaoi ar mhaith leat tacú le forbairt Heroic.",
             "paypal": {
-                "description": ""
+                "description": "Síntiús aonuaire nó athfhillteach sa airgeadra is fearr leat."
             },
             "patreon": {
-                "description": ""
+                "description": "Ballraíocht athfhillteach le nuashonruithe ón taobh thiar den láthair."
             },
-            "title": ""
+            "title": "Síntiúis"
         },
         "affiliates": {
-            "title": "",
+            "title": "Comhpháirtithe",
             "gmg": {
-                "description": ""
+                "description": "Eochracha cluiche oifigiúla ar phraghsanna den scoth."
             },
             "humble": {
-                "description": ""
+                "description": "Cluichí, leabhair agus pacáistí ar mhaithe le carthanacht."
             },
-            "description": "",
+            "description": "Ceannaigh trí na naisc atá againn, agus gheobhaidh Heroic coimisiún beag — gan aon chostas breise ort féin.",
             "gog": {
-                "description": ""
+                "description": "Cluichí agus clasaicí saor ó DRM."
             }
         },
         "email": {
-            "label": ""
+            "label": "Ríomhphost"
         },
-        "title": "",
+        "title": "Tacaigh linn",
         "tags": {
-            "gameKeys": "",
-            "tip": "",
-            "bundles": "",
-            "sponsor": "",
-            "membership": "",
-            "drmFree": "",
-            "donation": ""
+            "gameKeys": "Eochracha cluiche",
+            "tip": "Leid aonuaire",
+            "bundles": "Bearta",
+            "sponsor": "Urraitheoir",
+            "membership": "Ballraíocht",
+            "drmFree": "Saor ó DRM",
+            "donation": "Síntiús"
         },
-        "description": "",
+        "description": "Tá Heroic saor in aisce agus foinse oscailte, agus fanfaidh sé mar sin i gcónaí. Tugann bhur dtacaíocht níos mó ama do na forbróirí chun feabhas a chur air — trí chluichí a cheannach chun gnéithe nua a thástáil, fabhtanna a cheartú, agus rudaí a fhorbairt a bhíonn á n-iarraidh ag an bpobal.",
         "partnerships": {
-            "title": "",
-            "description": ""
+            "title": "Comhpháirtíochtaí agus an preas",
+            "description": "Le haghaidh urraíochtaí, comhpháirtíochtaí branda nó fiosrúcháin ón bpreas, déan teagmháil linn."
         },
-        "headline": ""
+        "headline": "Cabhraigh linn Heroic a dhéanamh níos fearr fós"
     },
     "cloudSync": {
         "back": "Ar ais",
@@ -1967,68 +1998,68 @@
             "download": "Íoslódáil",
             "sync": "Sioncrónaigh",
             "upload": "Uaslódáil",
-            "view": "",
-            "keep": ""
+            "view": "Amharc",
+            "keep": "Coinnigh"
         },
         "column": {
             "size": "Méid",
-            "modified": "",
-            "file": ""
+            "modified": "Athraithe",
+            "file": "Comhad"
         },
         "never": "Choíche",
         "count": {
-            "failed_other": "",
-            "failed_one": "",
-            "skipped_one": "",
-            "conflicts_other": "",
-            "conflicts_one": "",
-            "skipped_other": ""
+            "failed_other": "Theip ar {{count}}",
+            "failed_one": "Theip ar {{count}}",
+            "skipped_one": "scipeáil {{count}}",
+            "conflicts_other": "{{count}} contrártha",
+            "conflicts_one": "{{count}} contrártha",
+            "skipped_other": "scipeáil {{count}}"
         },
         "hint": {
-            "checking": "",
-            "cloudCopy": "",
-            "firstUpload": "",
-            "replaceCloud": "",
-            "lastSync": "",
-            "neverSynced": "",
-            "discardCloud": "",
-            "fileCount_one": "",
-            "cloudEmpty": "",
-            "fileCount_other": ""
+            "checking": "Ag seiceáil Steam Cloud…",
+            "cloudCopy": "Cóip ón néal ó {{when}}",
+            "firstUpload": "Cruthaíonn sé an chéad chóip sa scamall",
+            "replaceCloud": "Cuirtear in áit an chóip sa Néal ó {{when}}",
+            "lastSync": "Sioncronaithe go deireanach {{when}}",
+            "neverSynced": "Níl sé sioncronaithe ó Heroic go fóill",
+            "discardCloud": "Diúltaíonn sé don chóip sa Néal ó {{when}}",
+            "fileCount_one": "{{count}} comhad · {{size}}",
+            "cloudEmpty": "Níl aon rud i Steam Cloud go fóill",
+            "fileCount_other": "{{count}} comhad · {{size}}"
         },
         "state": {
-            "ok": "",
-            "failed": "",
-            "syncing": "",
-            "unknown": "",
-            "conflicts": "",
-            "incomplete": ""
+            "ok": "Tá na sábhálacha ar Steam Cloud cothrom le dáta",
+            "failed": "Theip ar shioncronú Steam Cloud",
+            "syncing": "Ag sioncronú comhaid shábhála Steam Cloud…",
+            "unknown": "Níl sábhálacha Steam Cloud sioncronaithe go fóill",
+            "conflicts": "Tá coinbhleacht ann idir sábhálacha Steam Cloud agus an ríomhaire seo",
+            "incomplete": "Níl sioncronú Steam Cloud críochnaithe"
         },
-        "syncing": "",
-        "genericIssue": "",
-        "noFiles": "",
+        "syncing": "Ag sioncronú… fan le do thoil.",
+        "genericIssue": "Bhí fadhb leis an sioncronú deireanach.",
+        "noFiles": "Níl aon chomhaid i Steam Cloud don chluiche seo.",
         "section": {
-            "files": "",
-            "actions": ""
+            "files": "Comhaid néil",
+            "actions": "Gníomhartha sioncronaithe"
         },
-        "pull": "",
-        "keepLocal": "",
-        "sync": "",
-        "keepCloud": "",
-        "viewFiles": "",
-        "push": "",
-        "lastSync": ""
+        "pull": "Íoslódáil comhaid shábhála ón néal",
+        "keepLocal": "Réiteach: coinnigh comhaid shábhála an ríomhaire seo",
+        "sync": "Sioncronaigh anois (sa dá threo)",
+        "keepCloud": "Réiteach: coinnigh sábhálacha Steam Cloud",
+        "viewFiles": "Féach ar chomhaid shábhála sa scamall",
+        "push": "Uaslódáil sábhálacha áitiúla chuig an néal",
+        "lastSync": "An sioncronú deireanach: {{when}}"
     },
     "changelog": {
-        "view_full": ""
+        "view_full": "Féach ar an loga athruithe iomlán ar GitHub"
     },
     "import-export": {
         "action": {
             "browse": "Brabhsálaí",
-            "download": "",
-            "ignore": "",
-            "defaultPrefix": "",
-            "skip": ""
+            "download": "Íoslódáil ar iarraidh",
+            "ignore": "Coinnigh",
+            "defaultPrefix": "Úsáid an réimír réamhshocraithe",
+            "skip": "Scipeáil an cluiche"
         },
         "back": "Ar ais",
         "close": "Dún",
@@ -2037,149 +2068,149 @@
         "platform": "Ardán",
         "rollback": {
             "saved": "Sábháil",
-            "run": "",
-            "confirm-title": "",
-            "done": "",
-            "hint": "",
-            "confirm-message": "",
-            "failed": "",
-            "running": ""
+            "run": "Cealaigh an t-allmhairiú deireanach",
+            "confirm-title": "Cealaigh an t-allmhairiú deireanach?",
+            "done": "Cuireadh an filleadh ar ais i bhfeidhm. Atosaigh Heroic chun na hathruithe go léir a chur i bhfeidhm.",
+            "hint": "Sábháladh seat fill ar ais le linn an allmhairithe dheireanaigh. Úsáid an cnaipe seo chun filleadh ar an staid sin.",
+            "confirm-message": "Cuirfidh sé seo socruithe, logálacha isteach agus athruithe leabharlainne a rinneadh leis an allmhairiú deireanach ar ais. Ní féidir é seo a chealú.",
+            "failed": "Theip ar an bhfilleadh siar",
+            "running": "Ag filleadh ar ais..."
         },
         "stage": {
             "credentials": "Logáil isteach siopa",
             "globalSettings": "Socruithe Domhanda",
-            "perGameSettings": "",
-            "categories": "",
-            "playtime": "",
-            "libraryCache": "",
-            "sideloadLibrary": "",
-            "wineMetadata": ""
+            "perGameSettings": "Socruithe in aghaidh an chluiche",
+            "categories": "Catagóirí saincheaptha",
+            "playtime": "Am súgartha agus stair an tsúgartha",
+            "libraryCache": "Cluichí suiteáilte agus leabharlann",
+            "sideloadLibrary": "Cluichí a luchtaíodh ón taobh amuigh",
+            "wineMetadata": "Leaganacha Wine / Proton"
         },
         "step3": {
             "title": "Socruithe Domhanda",
-            "overwrite": "",
-            "playtime_one": "",
-            "none": "",
-            "playtimeHint": "",
-            "categories_other": "",
-            "playtime_other": "",
-            "overwriteBody": "",
-            "categoriesHint": "",
-            "toggle": "",
-            "categories_one": ""
+            "overwrite": "Sáraigh na socruithe domhanda reatha",
+            "playtime_one": "Iompórtáil am súgartha agus stair an súgartha ({{count}} cluiche)",
+            "none": "Níl socruithe domhanda sa chúltaca seo.",
+            "playtimeHint": "Déanann sé stair an imeartha áitiúil a nuashonrú leis na sonraí sa chúltaca; ní dhéantar aon athrú ar chluichí eile.",
+            "categories_other": "Iompórtáil catagóirí saincheaptha ({{count}})",
+            "playtime_other": "Iompórtáil am súgartha agus stair an súgartha ({{count}} cluiche)",
+            "overwriteBody": "Múchta de réir réamhshocraithe. Cuir é seo ar siúl chun do shocruithe Heroic reatha a athsholáthar leis na socruithe atá sa chúltaca.",
+            "categoriesHint": "Cuireann sé na catagóirí saincheaptha atá agat faoi láthair in áit na gcatagóirí ón gcúltaca.",
+            "toggle": "Iompórtáil socruithe domhanda",
+            "categories_one": "Iompórtáil catagóirí saincheaptha ({{count}})"
         },
         "step4": {
             "none": "Níl aon chluiche ag teacht leis na scagairí reatha.",
             "selectAll": "Roghnaigh Uile",
-            "filter": "",
-            "title": "",
-            "selectAllGames": "",
-            "selected": "",
-            "deselectAll": ""
+            "filter": "Scag cluichí",
+            "title": "Socruithe in aghaidh an chluiche le hiompórtáil",
+            "selectAllGames": "Roghnaigh gach cluiche",
+            "selected": "{{selected}} as {{total}} roghnaithe",
+            "deselectAll": "Díroghnaigh gach rud"
         },
         "step5": {
             "title": "Logáil isteach siopa",
-            "include": "",
-            "found": "",
-            "missing": "",
-            "hint": ""
+            "include": "Cuir san áireamh",
+            "found": "Aimsithe i gcúltaca",
+            "missing": "Gan a bheith sa chúltaca",
+            "hint": "Déantar dintiúir a allmhairiú mar atá siad. Má tá comhartha imithe in éag, iarrfar ort logáil isteach arís an chéad uair eile a osclóidh tú an siopa."
         },
         "step6": {
             "prefixPath": "Réimír Wine",
             "wine-unavailable": "Níl ar fáil",
-            "prefixPathsHint": "",
-            "installedOKHint": "",
-            "prefixPathsSummary_other": "",
-            "prefixPathsSummary_one": "",
-            "installPathsHint": "",
-            "wine-downloadable": "",
-            "installPathsSummary_other": "",
-            "wineSummary_one": "",
-            "downloadMissing": "",
-            "wineSummary_other": "",
-            "allGood": "",
-            "installedOKSummary_other": "",
-            "wineHint": "",
-            "installPathsSummary_one": "",
-            "installedOKSummary_one": "",
-            "title": ""
+            "prefixPathsHint": "Socraigh cad ba cheart a dhéanamh le gach réimír ar leith — is minic gurb é an réiteach is simplí ná athrú go dtí an réimír réamhshocraithe.",
+            "installedOKHint": "Suiteáladh na cluichí seo ar an gcóras foinseach agus tá a bhfillteáin fós ann ar an meaisín seo — clárófar arís iad mar atá siad.",
+            "prefixPathsSummary_other": "Cluichí a bhfuil réimíreanna Wine ar iarraidh uathu ({{count}})",
+            "prefixPathsSummary_one": "Cluichí a bhfuil réimíreanna Wine ar iarraidh uathu ({{count}})",
+            "installPathsHint": "Níl na fillteáin suiteála a d’úsáid na cluichí seo ar an gcóras seo. Íoslódáil arís na cinn is mian leat a fháil ar ais; fanfaidh na cluichí nach bhfuil roghnaithe ar an liosta, agus a gcosán bunaidh (atá briste) fós luaite leo.",
+            "wine-downloadable": "In-íoslódáilte",
+            "installPathsSummary_other": "Cluichí a bhfuil cosáin suiteála ar iarraidh astu ({{count}})",
+            "wineSummary_one": "Leaganacha Wine / Proton atá ar iarraidh ({{count}})",
+            "downloadMissing": "Athíoslódáil cluichí roghnaithe atá ar iarraidh tar éis allmhairithe",
+            "wineSummary_other": "Leaganacha Wine / Proton atá ar iarraidh ({{count}})",
+            "allGood": "Tá gach cosán suiteála agus gach leagan de Wine i láthair ar an gcóras seo.",
+            "installedOKSummary_other": "Cluichí aimsithe agus réidh ({{count}})",
+            "wineHint": "Suiteáladh na leaganacha seo ar an gcóras foinseach, ach tá siad ar iarraidh go háitiúil. Cuirfear na leaganacha is féidir a íoslódáil sa scuaine go huathoibríoch.",
+            "installPathsSummary_one": "Cluichí a bhfuil cosáin suiteála ar iarraidh astu ({{count}})",
+            "installedOKSummary_one": "Cluichí aimsithe agus réidh ({{count}})",
+            "title": "Leabharlann agus córas"
         },
         "steps": {
             "credentials": "Logáil isteach siopa",
             "done": "Déanta",
             "global-settings": "Socruithe Domhanda",
-            "library-system": "",
-            "summary": "",
-            "pick-file": "",
-            "per-game": ""
+            "library-system": "Leabharlann & córas",
+            "summary": "Achoimre",
+            "pick-file": "Roghnaigh comhad cúltaca",
+            "per-game": "Socruithe an chluiche"
         },
         "summaryValue": "Luach",
         "version": "Leagan Heroic",
         "wine-versions": "Leagan Wine",
         "step7": {
-            "applying": "",
-            "wine-busy-hint": "",
-            "queued_one": "",
-            "rollback-hint": "",
-            "restart-body": "",
-            "restart-title": "",
-            "wine-progress-title": "",
-            "queued_other": "",
-            "success": "",
-            "failure": "",
-            "restart-btn": "",
-            "wine-progress-body": ""
+            "applying": "Ag cur cúltaca i bhfeidhm...",
+            "wine-busy-hint": "Fan go gcríochnóidh Wine / Proton an tsuiteáil",
+            "queued_one": "Cuireadh {{count}} cluiche leis an scuabaire íoslódála.",
+            "rollback-hint": "Sábháladh seat chun filleadh ar staid roimhe seo. Is féidir leat an t-iompórtáil seo a chealú níos déanaí faoi Socruithe > Iompórtáil/Easpórtáil.",
+            "restart-body": "Stóráiltear socruithe áirithe sa chuimhne, agus ní thagann siad i bhfeidhm ach amháin tar éis atosaigh.",
+            "restart-title": "Atosaigh an modh Laochúil chun na hathruithe go léir a chur i bhfeidhm",
+            "wine-progress-title": "Ag suiteáil leagan Wine / Proton ({{current}}/{{total}})",
+            "queued_other": "Cuireadh {{count}} cluiche leis an scuabaire íoslódála.",
+            "success": "Cúltaca curtha i bhfeidhm",
+            "failure": "Níorbh fhéidir roinnt céimeanna a chríochnú",
+            "restart-btn": "Atosaigh anois",
+            "wine-progress-body": "Fan le do thoil — Tá Atosaigh agus Dún díchumasaithe go dtí go mbeidh suiteáil na leaganacha roghnaithe go léir críochnaithe."
         },
-        "invalid-backup": "",
+        "invalid-backup": "Ní cúltaca bailí Heroic é an comhad seo.",
         "step1": {
-            "hint": "",
-            "found": "",
-            "none": "",
-            "title": "",
-            "placeholder": ""
+            "hint": "Roghnaigh cartlann chúltaca Heroic (.zip) a onnmhairíodh ó Heroic roimhe seo. Tá na cúltacaí atá i d’fhillteán réamhshocraithe liostaithe thíos.",
+            "found": "Cóipeanna cúltaca aimsithe i {{folder}}",
+            "none": "Níor aimsíodh aon chúltacaí Heroic san fhillteán seo. Is féidir leat cuardach a dhéanamh ar cheann fós.",
+            "title": "Roghnaigh comhad cúltaca le hiompórtáil",
+            "placeholder": "Níl aon chomhad cúltaca roghnaithe"
         },
         "export": {
-            "summary_other": "",
-            "run": "",
-            "summary_one": "",
-            "output": "",
-            "title": "",
-            "filename": "",
-            "output-placeholder": "",
-            "running": "",
-            "hint": "",
-            "done": "",
-            "failed": "",
-            "pickDir": ""
+            "summary_other": "{{count}} as {{total}} san áireamh",
+            "run": "Easpórtáil",
+            "summary_one": "{{count}} as {{total}} san áireamh",
+            "output": "Fillteán aschuir",
+            "title": "Easpórtáil Heroic",
+            "filename": "Ainm comhaid",
+            "output-placeholder": "Roghnaigh fillteán...",
+            "running": "Ag easpórtáil...",
+            "hint": "Pacáil socruithe, logálacha agus leabharlann Heroic i gcomhad zip amháin, ar féidir leat a athchóiriú níos déanaí nó a aistriú chuig meaisín eile.",
+            "done": "Sábháilte chuig",
+            "failed": "Theip ar an onnmhairiú",
+            "pickDir": "Roghnaigh cá háit ar cheart an cúltaca a shábháil"
         },
-        "categories": "",
+        "categories": "Catagóirí saincheaptha",
         "import": {
-            "hint": "",
-            "row": "",
-            "open": "",
-            "title": ""
+            "hint": "Cuir tús le draoi céim ar chéim chun réamhamharc a fháil ar chúltaca Heroic a onnmhairíodh roimhe seo, agus chun é a chur i bhfeidhm.",
+            "row": "Athchóirigh ó chomhad cúltaca",
+            "open": "Oscail an draoi allmhairithe",
+            "title": "Iompórtáil cúltaca Heroic"
         },
         "platform-limitations": {
-            "paths": "",
-            "works": "",
-            "settings": "",
-            "title": "",
-            "wine": ""
+            "paths": "Is minic nach mbíonn na conairí suiteála ó chóras oibriúcháin eile bailí; dá bhrí sin, d’fhéadfadh sé go mbeadh gá cluichí allmhairithe a athshuiteáil, nó a gconairí a cheartú sna céimeanna a leanann.",
+            "works": "Oibríonn sonraí logála isteach siopaí, leabharlanna cluichí, míreanna a suiteáladh ó fhoinsí seachtracha, agus catagóirí saincheaptha ar aon ardán.",
+            "settings": "D’fhéadfadh sé go ndéanfadh socruithe domhanda tagairt d’uirlisí agus d’fhillteáin nach bhfuil ann anseo — déan iad a athbhreithniú sula ndéanann tú na socruithe atá agat faoi láthair a fhorscríobh.",
+            "title": "Tá teorainneacha ag baint le hallmhairiú thar ardáin éagsúla",
+            "wine": "Ní bhaineann leaganacha Wine/Proton, réimíreanna agus socruithe gaolmhara leo ach le Linux agus macOS — déantar neamhaird díobh ar Windows."
         },
-        "applying": "",
-        "summaryProperty": "",
-        "apply": "",
-        "per-game": "",
-        "validating": "",
-        "wizard-title": "",
-        "created": "",
+        "applying": "Á chur i bhfeidhm...",
+        "summaryProperty": "Maoin",
+        "apply": "Cuir cúltaca i bhfeidhm",
+        "per-game": "Socruithe an chluiche",
+        "validating": "Á bhailíochtú...",
+        "wizard-title": "Iompórtáil cúltaca Heroic",
+        "created": "Cruthaithe",
         "step2": {
-            "title": ""
+            "title": "Achoimre ar chúltaca"
         },
-        "sideloaded": "",
-        "pick-backup": "",
-        "unsupported-format": "",
-        "different-platform": ""
+        "sideloaded": "Lódáilte ón taobh",
+        "pick-backup": "Roghnaigh cartlann chúltaca Heroic",
+        "unsupported-format": "Úsáideann an cúltaca seo formáid atá níos nuaí ná an ceann a thacaíonn an leagan seo de Heroic leis.",
+        "different-platform": "difriúil ón gceann reatha ({{current}})"
     },
     "uncategorized": "Gan catagóir",
     "zoom": {
@@ -2187,40 +2218,47 @@
             "back": "Ar ais",
             "extrasGroup": "Breise",
             "close": "Dún",
-            "extrasSummary_other": "",
-            "noBuild": "",
-            "noBuildHint": "",
-            "title": "",
-            "loading": "",
-            "gameGroup": "",
-            "extrasSummary_one": "",
-            "selectedTotal": "",
-            "selectOne": "",
-            "changePlatform": "",
-            "loadError": "",
-            "noFiles": "",
-            "retry": "",
-            "description": ""
+            "extrasSummary_other": "{{count}} comhad · {{size}}",
+            "noBuild": "Níl comhaid chluiche ar fáil don ardán seo.",
+            "noBuildHint": "Roghnaigh ardán eile chun a chuid comhad a fheiceáil.",
+            "title": "Roghnaigh comhaid le suiteáil",
+            "loading": "Comhaid á luchtú…",
+            "gameGroup": "Comhaid chluiche",
+            "extrasSummary_one": "{{count}} comhad · {{size}}",
+            "selectedTotal": "Roghnaithe: {{size}}",
+            "selectOne": "Roghnaigh comhad cluiche amháin ar a laghad chun leanúint ar aghaidh.",
+            "changePlatform": "Athraigh ardán",
+            "loadError": "Níorbh fhéidir na comhaid a luchtú.",
+            "noFiles": "Níl aon chomhaid le suiteáil ag an táirge seo.",
+            "retry": "Bain triail as arís",
+            "description": "Tá níos mó ná comhad amháin sa táirge seo. Roghnaigh na cinn is mian leat a shuiteáil."
         }
     },
     "install": {
         "anticheat": {
             "details": "Sonraí",
-            "hideDetails": ""
+            "hideDetails": "Folaigh sonraí"
         },
         "dlc": {
-            "selectAllDescription": "",
-            "title": ""
+            "selectAllDescription": "Roghnaigh gach DLC atá ar fáil don chluiche seo.",
+            "title": "Roghnaigh chun a shuiteáil"
         }
     },
     "carousel": {
-        "slide": "",
-        "show": "",
-        "roleDescription": "",
-        "pause": "",
-        "position": "",
-        "play": "",
+        "slide": "sleamhnán",
+        "show": "Taispeáin íomhá {{index}}",
+        "roleDescription": "carúsal",
+        "pause": "Sos an taispeántas sleamhnán",
+        "position": "{{index}} de {{total}}",
+        "play": "Seinn taispeántas sleamhnán",
         "next": "An chéad leathanach eile",
-        "previous": "Leathanach roimhe seo"
+        "previous": "Leathanach roimhe seo",
+        "close": "Dún an radharc lánscáileáin",
+        "loading": "Íomhá á luchtú",
+        "expand": "Féach ar an íomhá ar an scáileán iomlán"
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

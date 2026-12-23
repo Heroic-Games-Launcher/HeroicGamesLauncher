@@ -311,7 +311,9 @@
             "queue-time": "Προστέθηκε στις",
             "start-time": "Ξεκίνησε στις",
             "type": "Type",
-            "status": "Κατάσταση"
+            "status": "Κατάσταση",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Downloads",
         "ETA": "Αναμενόμενη ώρα",
@@ -459,7 +461,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "Το FSR της AMD συμβάλλει στην ενίσχυση του ρυθμού καρέ αναβαθμίζοντας χαμηλότερες αναλύσεις σε λειτουργία πλήρους οθόνης. Η ποιότητα της εικόνας αυξάνεται από 5 σε 1 με το κόστος μιας μικρής μείωσης της απόδοσης. Η ενεργοποίηση μπορεί να βελτιώσει την απόδοση.",
@@ -670,7 +673,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Ο συγχρονισμός ολοκληρώθηκε",
@@ -943,7 +948,8 @@
                 "nile": "Αρχείο καταγραφής του Amazon / Nile",
                 "zoom": "Αρχείο καταγραφής του Zoom",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "join-heroic-discord": "Γίνετε μέλος του Discord μας",
             "show-uploads": "Εμφάνιση μεταφορτωμένων αρχείων καταγραφής",
@@ -1016,7 +1022,8 @@
             "cometSupport": "Υποστήριξη Comet",
             "enableNewDesign": "Νέα σχεδίαση",
             "enableHelp": "Στοιχείο βοήθειας",
-            "zoomPlatform": "Υποστήριξη πλατφόρμας Zoom (μόνο για Linux)"
+            "zoomPlatform": "Υποστήριξη πλατφόρμας Zoom (μόνο για Linux)",
+            "steamExperimentalSupport": ""
         },
         "allow_non_ge_proton": {
             "confirmation": {
@@ -1093,7 +1100,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1254,7 +1262,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1272,7 +1290,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Ποτέ"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1953,6 +1979,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2263,6 +2294,15 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "previous": "",
+        "next": "",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

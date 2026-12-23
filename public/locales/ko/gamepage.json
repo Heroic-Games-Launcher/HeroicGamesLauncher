@@ -264,7 +264,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -302,7 +325,8 @@
         "login": "로그인",
         "title": "로그인하지 않았음",
         "amazon": "Heroic에서 아마존 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
-        "zoom": "Heroic에서 GOG 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:"
+        "zoom": "Heroic에서 GOG 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
+        "humble-bundle": ""
     },
     "report_problem": "이 게임을 실행 중 문제 있음을 보고하기",
     "sdl": {
@@ -513,7 +537,8 @@
         "moving-preparing": "",
         "delisted": "",
         "removed": "",
-        "moving-short": "이동하는 중"
+        "moving-short": "이동하는 중",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "바로가기 추가",

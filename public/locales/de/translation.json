@@ -316,7 +316,9 @@
             "queue-time": "Hinzugefügt am",
             "start-time": "Gestartet am",
             "type": "Typ",
-            "status": "Status"
+            "status": "Status",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Downloads",
         "ETA": "Geschätzte Zeit",
@@ -465,7 +467,8 @@
         "categories_selected_one": "{{count}} Kategorie ausgewählt",
         "filters_applied_one": "{{count}} Filter angewendet",
         "show_bundles_only": "",
-        "show_free_only": "Kostenlos"
+        "show_free_only": "Kostenlos",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMDs FSR hilft bei der Verbesserung der Bildrate durch Hochskalieren niedrigerer Auflösungen im Vollbildmodus. Die Bildqualität wird von 5 auf 1 erhöht, allerdings auf Kosten einer leichten Leistungseinbuße. Das Aktivieren kann die Leistung verbessern.",
@@ -676,7 +679,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronisation abgeschlossen",
@@ -950,7 +955,8 @@
                 "nile": "Amazon / Nile Log",
                 "zoom": "Zoom-Log",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Hochgeladene Log-Dateien anzeigen",
             "error": "Interner Fehler beim Lesen der Protokolldatei",
@@ -1007,7 +1013,8 @@
             "enableHelp": "Hilfe aktivieren",
             "umuSupport": "umu als Proton Laufzeit verwenden",
             "cometSupport": "Comet Support",
-            "zoomPlatform": "Zoom-Plattform-Support (nur Linux)"
+            "zoomPlatform": "Zoom-Plattform-Support (nur Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1108,7 +1115,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1263,7 +1271,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1281,7 +1299,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Nie"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1970,6 +1996,11 @@
             "title": "Unterstütze Heroic mit Deinen GOG Käufen",
             "toggle": "Nutze GOG Affiliate Links",
             "description": "Heroic kann GOG Affiliate-Links verwenden, wenn Du den GOG Store besuchst. Wenn Du etwas kaufst, nachdem Du von Heroic weitergeleitet wurdest, teilt GOG eine kleine Provision bei uns – ohne zusätzliche Kosten für Dich. Wir sehen oder verfolgen nicht welche Spiele Du kaufst, oder irgendetwas über Deine Einkäufe: Nur GOG weiß, dass jemand von Heroic kam. Dies ist standardmäßig aus, und Du kannst es in Heroic's erweiterten Einstellungen ändern wann Du möchtest."
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2281,6 +2312,13 @@
         "position": "",
         "play": "",
         "next": "Nächste Seite",
-        "previous": "Vorherige Seite"
+        "previous": "Vorherige Seite",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

@@ -317,7 +317,9 @@
             "queue-time": "Lagt til",
             "start-time": "Startet",
             "type": "Type",
-            "status": ""
+            "status": "",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Nedlastninger",
         "ETA": "Beregnet tid",
@@ -465,7 +467,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMDs FSR bidrar til å øke bildefrekvensen ved å oppskalere lavere oppløsninger i fullskjermmodus. Bildekvaliteten øker fra 5 til 1 på bekostning av et lite ytelsestreff. Aktivering kan forbedre ytelsen.",
@@ -676,7 +679,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synkronisering fullført",
@@ -949,7 +954,8 @@
                 "gog": "GOG-logg",
                 "zoom": "Zoom-logg",
                 "itchio": "itch.io-logg",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Vis opplastede loggfiler",
             "join-heroic-discord": "Bli med i vår discord",
@@ -1030,7 +1036,8 @@
             "enableHelp": "Hjelpskomponent",
             "cometSupport": "Comet støtte",
             "enableNewDesign": "Nytt design",
-            "zoomPlatform": "Støtte for Zoom-plattformen (bare for Linux)"
+            "zoomPlatform": "Støtte for Zoom-plattformen (bare for Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1109,7 +1116,8 @@
         "experimental_features_description": {
             "cometSupport": "Aktiver GOG Galaxys funksjonalitet, blant annet utmerkelser og flerspiller",
             "enableHelp": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "minimizeOnLaunch": {
             "description": "Send Heroic til bakgrunnen når et spill starter"
@@ -1261,7 +1269,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1279,7 +1297,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1970,6 +1996,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Update available!": "Oppdatering tilgjengelig!",
@@ -2278,6 +2309,13 @@
         "position": "",
         "play": "",
         "next": "Neste side",
-        "previous": "Forrige side"
+        "previous": "Forrige side",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

@@ -266,7 +266,30 @@
         "components": {
             "required": "Requis"
         },
-        "steam-single-library": "Ce jeu sera installé dans votre bibliothèque Steam"
+        "steam-single-library": "Ce jeu sera installé dans votre bibliothèque Steam",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -325,7 +348,8 @@
         "login": "Connexion",
         "title": "Vous n'êtes PAS connecté(e)",
         "amazon": "Vous n'êtes pas connecté(e) avec un compte Amazon dans Heroic. N'utilisez pas la page de la boutique pour vous connecter, cliquez plutôt sur ce bouton :",
-        "zoom": "Aucun compte Zoom n'est connecté. N'employez pas la page de la boutique pour vous connecter, mais cliquez sur le bouton suivant :"
+        "zoom": "Aucun compte Zoom n'est connecté. N'employez pas la page de la boutique pour vous connecter, mais cliquez sur le bouton suivant :",
+        "humble-bundle": ""
     },
     "report_problem": "Signaler un problème de fonctionnement du jeu",
     "sdl": {
@@ -536,7 +560,8 @@
         "unavailable": "Aucune extension n'est disponible",
         "moving-preparing": "",
         "delisted": "",
-        "moving-short": "Déplacement"
+        "moving-short": "Déplacement",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Ajouter un raccourci",

@@ -4,6 +4,8 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 
 import LogSettings from '..'
+import type { ContextType } from 'frontend/types'
+import type { PartialDeep } from 'type-fest'
 
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -25,12 +27,13 @@ jest.mock('frontend/state/GlobalStateV2', () => ({
 
 jest.mock('frontend/state/ContextProvider', () => {
   const React = jest.requireActual<typeof import('react')>('react')
-  return React.createContext({
+  return React.createContext<PartialDeep<ContextType>>({
     epic: { library: [] },
     gog: { library: [] },
     amazon: { library: [] },
     zoom: { library: [], username: '' },
     itchio: { library: [], username: '' },
+    humbleBundle: { library: [] },
     steam: { library: [], enabled: false },
     sideloadedLibrary: []
   })
