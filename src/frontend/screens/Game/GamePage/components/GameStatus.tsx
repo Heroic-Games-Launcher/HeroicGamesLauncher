@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import classNames from 'classnames'
 import { ProgressBar } from 'frontend/components/UI'
+import SteamShaderStatus from './SteamShaderStatus'
 
 interface Props {
   gameInfo: GameInfo
@@ -128,7 +129,9 @@ const GameStatus = ({ gameInfo, progress }: Props) => {
     (is.moving && (moveHasProgress || preparingMove))
 
   if (!label && !showProgress) {
-    return null
+    return runner === 'steam' ? (
+      <SteamShaderStatus appName={gameInfo.app_name} />
+    ) : null
   }
 
   return (

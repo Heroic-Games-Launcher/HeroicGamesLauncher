@@ -31,7 +31,8 @@ import {
   PlaytimeSync,
   AnalyticsOptIn,
   BackupSaves,
-  SteamPlatformSwitchInstall
+  SteamPlatformSwitchInstall,
+  SteamUpdateStaging
 } from '../../components'
 
 export default function GeneralSettings() {
@@ -72,6 +73,7 @@ export default function GeneralSettings() {
         <CheckUpdatesOnStartup />
         <MaxWorkers />
         <SteamPlatformSwitchInstall />
+        <SteamUpdateStaging />
         <DownloadUnits />
       </SettingsCard>
 

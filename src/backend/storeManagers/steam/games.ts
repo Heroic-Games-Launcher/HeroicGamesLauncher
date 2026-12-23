@@ -79,7 +79,9 @@ import {
   makeAureliaPlatformInstallHandler,
   AureliaError
 } from './aurelia'
+import { fetchAppLaunchOptions } from './app_launch_options'
 import { applySteamLinuxRuntime } from './linux_runtime'
+import { trackShaderReplay } from './shaders'
 import {
   aureliaPlatform,
   describeError,
@@ -90,6 +92,7 @@ import {
   isSteamRunningError,
   reportSteamRunning,
   steamRunningMessage,
+  notifySteamBlocked,
   pickLaunchTarget,
   withoutPlatformFlag
 } from './utils'
@@ -107,7 +110,6 @@ import type {
   AureliaCloudConflict,
   AureliaCloudSyncResponse,
   AureliaLaunchOption,
-  AureliaLaunchOptionsResponse,
   AureliaLaunchTarget,
   AureliaLaunchTargetsResponse,
   AureliaMoveResult
@@ -239,41 +241,15 @@ export default class SteamGame implements Game {
   }
 
   /**
-   * Split native Linux by Steam mode, drop impossible choices.
+   * Drop choices this game can't use.
    */
   private viableLaunchTargets(
     targets: AureliaLaunchTarget[]
   ): AureliaLaunchTarget[] {
     const familyShare = !!libraryManagerMap['steam'].getGameInfo(this.id)
       ?.isFamilyShare
-    const hostMissing = targets.some(
-      (target) => target.missing === 'host-steam'
-    )
-
-    const expanded = targets.flatMap((target): AureliaLaunchTarget[] => {
-      if (target.platform !== 'linux') return [target]
-      // Aurelia adds --steam for Family Sharing
-      const baseFlags = target.flags.filter((flag) => flag !== '--steam')
-      const hostTarget: AureliaLaunchTarget = {
-        ...target,
-        id: 'linux-host',
-        steam_mode: 'host',
-        flags: [...baseFlags, '--steam'],
-        missing: target.missing ?? (hostMissing ? 'host-steam' : null),
-        available: target.available && !hostMissing,
-        default: familyShare && target.default
-      }
-      const standalone: AureliaLaunchTarget = {
-        ...target,
-        steam_mode: 'none',
-        flags: baseFlags,
-        default: !familyShare && target.default
-      }
-      return [standalone, hostTarget]
-    })
-
     // Borrowed licences need a Steam client
-    const viable = expanded.filter(
+    const viable = targets.filter(
       (target) =>
         target.missing !== 'host-steam' &&
         !(familyShare && target.steam_mode === 'none')
@@ -648,19 +624,16 @@ export default class SteamGame implements Game {
     launchArguments: LaunchOption | undefined,
     logWriter: LogWriter
   ): Promise<AureliaLaunchOption | undefined> {
-    let response: AureliaLaunchOptionsResponse
+    let appOptions: AureliaLaunchOption[]
     try {
-      response = await runAurelia<AureliaLaunchOptionsResponse>([
-        'launch-options',
-        this.id
-      ])
+      appOptions = await fetchAppLaunchOptions(this.id)
     } catch (error) {
       await logWriter.logWarning(
         `Could not list Windows launch options: ${describeError(error)}`
       )
       return undefined
     }
-    const options = (response.launch_options ?? []).filter(
+    const options = appOptions.filter(
       (option) =>
         option.executable &&
         (!option.oslist ||
@@ -845,11 +818,7 @@ export default class SteamGame implements Game {
 
     let executable: string | undefined
     try {
-      const response = await runAurelia<AureliaLaunchOptionsResponse>([
-        'launch-options',
-        this.id
-      ])
-      const options = (response.launch_options ?? []).filter(
+      const options = (await fetchAppLaunchOptions(this.id)).filter(
         (option) => option.executable
       )
       const entry =
@@ -868,7 +837,7 @@ export default class SteamGame implements Game {
     }
 
     if (!executable) {
-      return unscanned
+      return { ...unscanned, pending: true }
     }
     return detectSteamDrm(installPath, executable)
   }
@@ -878,7 +847,17 @@ export default class SteamGame implements Game {
     const cacheKey = `${this.id}-${steamLang}`
     const cached = extraInfoStore.get(cacheKey)
     if (cached) {
-      return cached
+      if (!cached.steamDrm?.pending) return cached
+      // Steam sent no launch options before
+      const scan = await this.getSteamDrmInfo()
+      if (scan.pending) return cached
+      const { notice, storeChecked } = cached.steamDrm
+      const rescanned = {
+        ...cached,
+        steamDrm: { ...scan, notice, storeChecked }
+      }
+      extraInfoStore.set(cacheKey, rescanned)
+      return rescanned
     }
 
     const localDrm = await this.getSteamDrmInfo()
@@ -1231,6 +1210,8 @@ export default class SteamGame implements Game {
         `Steam finished installing ${gameInfo.title} (${this.id})`,
         LogPrefix.Steam
       )
+    } else if (result.status === 'error') {
+      notifySteamBlocked(gameInfo.title, result)
     }
     return result
   }
@@ -1904,14 +1885,17 @@ export default class SteamGame implements Game {
           'playing',
           logWriter
         )
-        const res = await libraryManagerMap['steam'].runRunnerCommand(
-          playCommand,
-          {
+        const shaderReplay = trackShaderReplay(this.id)
+        const res = await libraryManagerMap['steam']
+          .runRunnerCommand(playCommand, {
             abortId: this.id,
             logWriters: [logWriter],
-            onOutput: platformInstall.onOutput
-          }
-        )
+            onOutput: (data, _child, stream) => {
+              platformInstall.onOutput(data)
+              shaderReplay.onOutput(data, stream)
+            }
+          })
+          .finally(() => shaderReplay.settle())
         await platformInstall.settle()
 
         launchCleanup(prep.rpcClient)
@@ -2188,6 +2172,8 @@ export default class SteamGame implements Game {
     if (result.status === 'done') {
       this.invalidateExtraInfoCache()
       await libraryManagerMap['steam'].refresh()
+    } else if (result.status === 'error') {
+      notifySteamBlocked(this.getGameInfo().title, result)
     }
     return result
   }

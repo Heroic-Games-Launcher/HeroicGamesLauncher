@@ -88,6 +88,8 @@ import type {
   SteamDLCInfo,
   SteamInstallLibrary,
   SteamLaunchTargets,
+  SteamShaderReplay,
+  SteamUpdateStaging,
   SteamLinuxRuntimeChoice,
   SteamLinuxRuntimeGame,
   SteamLinuxRuntimeSettings,
@@ -303,6 +305,11 @@ interface AsyncIPCFunctions {
   setSteamPlatformSwitchInstall: (
     mode: 'play' | 'switch'
   ) => Promise<'play' | 'switch'>
+  getSteamUpdateStaging: () => Promise<SteamUpdateStaging | undefined>
+  setSteamUpdateStaging: (
+    mode: SteamUpdateStaging
+  ) => Promise<SteamUpdateStaging>
+  skipSteamShaders: (appName: string) => Promise<boolean>
   focusGameWindow: () => Promise<void>
   setSteamDlcEnabled: (dlcAppId: string, enabled: boolean) => Promise<void>
   getSteamLinuxRuntimeSettings: () => Promise<SteamLinuxRuntimeSettings>
@@ -654,6 +661,7 @@ interface FrontendMessages {
   steamLoginStatus: (status: { state: string; message?: string }) => void
   steamCloudSyncStatusChanged: (status: SteamCloudSyncStatus) => void
   steamDataFetchFailed: (failure: SteamDataFetchFailure) => void
+  steamShaderReplay: (replay: SteamShaderReplay) => void
   metadataChanged: (
     overrides: Record<
       string,

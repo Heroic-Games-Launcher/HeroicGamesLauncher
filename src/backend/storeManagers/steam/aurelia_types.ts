@@ -1,4 +1,7 @@
-import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+import type {
+  SteamLinuxRuntimeChoice,
+  SteamUpdateStaging
+} from 'common/types/steam'
 
 // Data shapes
 
@@ -219,13 +222,38 @@ export interface AureliaGameLinuxRuntimeResponse {
 }
 
 /** `linux_runtime` line from `aurelia play --json`. */
-export interface AureliaLinuxRuntimeEvent {
-  event: 'linux_runtime'
-  state: 'installing' | 'progress' | 'installed' | 'install_failed' | 'applied'
-  runtime: string
-  name: string
+export type AureliaLinuxRuntimeEvent =
+  | {
+      event: 'linux_runtime'
+      state:
+        | 'installing'
+        | 'progress'
+        | 'installed'
+        | 'install_failed'
+        | 'applied'
+      runtime: string
+      name: string
+      percent?: number
+      error?: string
+    }
+  | {
+      event: 'linux_runtime'
+      // Launch skips the container
+      state: 'host'
+      reason: string
+      message: string
+    }
+
+/** `shaders` line from `aurelia play --json`. */
+export interface AureliaShaderEvent {
+  event: 'shaders'
+  state: 'started' | 'processing' | 'finished' | 'skipped'
   percent?: number
-  error?: string
+}
+
+/** Result of `aurelia config update-staging --json`. */
+export interface AureliaUpdateStagingResponse {
+  update_staging: SteamUpdateStaging
 }
 
 /** Result of `aurelia capabilities <command> --json`. */
@@ -239,7 +267,7 @@ export interface AureliaCapabilitiesResponse {
 export interface AureliaLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
-  steam_mode: 'wine' | 'host' | 'none' | null
+  steam_mode: 'wine' | 'host' | 'none'
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean
