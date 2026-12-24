@@ -469,7 +469,8 @@
         "show_bundles_only": "От пакети",
         "show_free_only": "Безплатно",
         "itchio_bundle_category": "Пакет от Itch.io",
-        "itchio_software_category": "Софтуер и материали от Itch.io"
+        "itchio_software_category": "Софтуер и материали от Itch.io",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "Хакът за режима на цял екран за FSR 1.0 на AMD работи само с GE-Proton/TKG под X11. Той не е наличен за Valve Proton или обикновения Wine, както и е несъвместим с Wine-Wayland.",
@@ -680,7 +681,9 @@
             "connected": "Свързано",
             "connected_as": "Свързано с потребител: {{user}}",
             "not_connected": "Не е свързано"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Синхронизацията е завършена",
@@ -925,7 +928,8 @@
                 "nile": "Журнал на Amazon / Nile",
                 "zoom": "Журнал на Zoom",
                 "itchio": "Журнал на itch.io",
-                "steam": "Журнал на Steam / Aurelia"
+                "steam": "Журнал на Steam / Aurelia",
+                "humble": ""
             },
             "upload": {
                 "title": "Заглавие на журнала",
@@ -1011,7 +1015,8 @@
             "automaticWinetricksFixes": "Автоматично прилагане на известните поправки",
             "umuSupport": "Използване на umu като среда за изпълнение на Proton",
             "cometSupport": "Поддръжка на Comet",
-            "zoomPlatform": "Поддръжка на Zoom (само за Линукс)"
+            "zoomPlatform": "Поддръжка на Zoom (само за Линукс)",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Изключване на синхронизирането на игралното време",
         "frameless-window": {
@@ -1124,7 +1129,8 @@
         "experimental_features_description": {
             "cometSupport": "Включване на функционалностите на GOG Galaxy — като постижения и игра в мрежа",
             "enableHelp": "Показване на помощен панел в приложението, съдържащ информация относно настройката, която посочвате",
-            "zoomPlatform": "Добавяне на магазина на Zoom в библиотеката"
+            "zoomPlatform": "Добавяне на магазина на Zoom в библиотеката",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "Скриване на стандартната заглавна лента и използване на собственото оформление за прозореца на Heroic"
@@ -1288,11 +1294,29 @@
             "ready": "Steam за Уиндоус е готов.",
             "unsupported": "Тази версия на Aurelia не поддържа Steam за Уиндоус.",
             "openingFailed": "Steam за Уиндоус не се отвори. Проверете журнала и опитайте отново.",
-            "installDone": "Steam за Уиндоус е инсталиран. Впишете се преди да пускате игри."
+            "installDone": "Steam за Уиндоус е инсталиран. Впишете се преди да пускате игри.",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "steamPlatformSwitchInstall-description": "Стартиране на свалянето при затваряне на настройките за дадена игра, след избиране на това дали да се ползва версията за Линукс или Уиндоус за игра от Steam — вместо това да става при следващото ѝ пускане",
         "windowsSteamPrefix": "Префикс на Steam за Уиндоус",
-        "steamPlatformSwitchInstall": "Сваляне на версиите на игрите за Steam при превключване"
+        "steamPlatformSwitchInstall": "Сваляне на версиите на игрите за Steam при превключване",
+        "aurelia-idle-timeout-description": "Услугата на Aurelia, която работи на заден план, поддържа Вашата сесия на Steam в готовност — тя ще бъде изключена след посоченото време. Услугата никога не спира докато протича сваляне или преместване. Ако има работеща услуга, то промяната тук ще се отрази след минута. Ако е избрано „Затваряне на Heroic“, тя ще спре когато Heroic бъде затворен.",
+        "aurelia-idle-timeout-minutes_other": "{{count}} минути",
+        "aurelia-idle-timeout-heroic": "Затваряне на Heroic",
+        "aurelia-idle-timeout-minutes_one": "{{count}} минута",
+        "aurelia-idle-timeout": "Спиране на фоновата услуга на Steam след",
+        "aurelia-idle-timeout-never": "Никога",
+        "disableHumbleAffiliate": "",
+        "disableHumbleAffiliateDescription": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1981,6 +2005,11 @@
             "description": "Heroic може да използва партньорски препратки, когато посещавате магазина на GOG. Ако купите нещо след щракване в Heroic, GOG ни дава малка комисионна — без това да Ви струва допълнително. Ние не виждаме и не следим нито кои игри купувате, нито нищо друго свързано с покупките Ви: GOG разбира единствено, че сте дошли от Heroic. По подразбиране, това е изключено, и може да го промените по всяко време в Разширените настройки на Heroic.",
             "title": "Подкрепете Heroic чрез покупките си в GOG",
             "toggle": "Използване на партньорски препратки към GOG"
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Community": "Общност",
@@ -2296,5 +2325,9 @@
         "close": "Затваряне на изгледа на цял екран",
         "expand": "Преглед на изображението на цял екран",
         "loading": "Зареждане на изображението"
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

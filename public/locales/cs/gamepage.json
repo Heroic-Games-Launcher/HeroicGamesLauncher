@@ -266,7 +266,30 @@
         "components": {
             "required": "Povinné"
         },
-        "steam-single-library": "Tato hra bude nainstalována do vaší knihovny Steam"
+        "steam-single-library": "Tato hra bude nainstalována do vaší knihovny Steam",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Log in",
         "title": "Nejste přihlášeni",
         "amazon": "V Heroic nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
-        "zoom": "Nejste přihlášeni k účtu Zoom v Heroic. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:"
+        "zoom": "Nejste přihlášeni k účtu Zoom v Heroic. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:",
+        "humble-bundle": ""
     },
     "report_problem": "Nahlásit problém se spouštěním této hry",
     "sdl": {

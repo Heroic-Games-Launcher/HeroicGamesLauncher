@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "Instal·la Steam"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Continua"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Inicia la sessió",
         "title": "No has iniciat sessió",
         "amazon": "No has iniciat sessió amb un compte d'Amazon a l'Heroic. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:",
-        "zoom": "No has iniciat sessió amb un compte Zoom a Heroic. No utilitzes la pàgina de la botiga per iniciar la sessió, en compte d'això fes clic al botó següent:"
+        "zoom": "No has iniciat sessió amb un compte Zoom a Heroic. No utilitzes la pàgina de la botiga per iniciar la sessió, en compte d'això fes clic al botó següent:",
+        "humble-bundle": "No has iniciat sessió amb un compte d'Amazon a l'Heroic. No facis servir la pàgina de la botiga per a iniciar-la, fes-ho millor amb aquest botó:"
     },
     "report_problem": "Informa d'un problema quan s'executa el joc",
     "sdl": {
@@ -538,7 +562,8 @@
         "unavailable": "No hi ha DLC disponibles",
         "moving-preparing": "",
         "delisted": "",
-        "moving-short": "S'està movent"
+        "moving-short": "S'està movent",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Afegeix una drecera",

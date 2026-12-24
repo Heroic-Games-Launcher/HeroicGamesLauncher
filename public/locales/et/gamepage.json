@@ -266,7 +266,30 @@
         "components": {
             "required": "Vajalik"
         },
-        "steam-single-library": "See mäng paigaldatakse teie Steami varamusse"
+        "steam-single-library": "See mäng paigaldatakse teie Steami varamusse",
+        "steam": {
+            "install-windows-steam": "Paigalda Windowsi Steam",
+            "windows-not-installed": "Windowsi Steam ei ole paigaldatud. Paigaldage see, et mängida Steami DRM-iga Windowsi mänge macOS-il.",
+            "install-steam": "Paigalda Steam",
+            "windows-steam-open": "Windowsi Steam on avatud. Logige sellesse aknasse sisse.",
+            "open-windows-steam": "Avan Windowsi Steami…",
+            "sign-in-windows-steam": "Logi Windowsi Steami sisse",
+            "checking-windows-steam": "Avan Windowsi Steami…",
+            "windows-installed": "Windowsi Steam paigaldatud. Enne käivitamist logige sellesse sisse.",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": ""
+        },
+        "steam-windows-library": "Windowsi Steam",
+        "humble-windows-warning": {
+            "continue": "Jätka",
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": ""
+        }
     },
     "label": {
         "game": {
@@ -325,7 +348,8 @@
         "login": "Logi sisse",
         "title": "Te EI OLE sisse logitud",
         "amazon": "Te ei ole Heroicus Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
-        "zoom": "Te ei ole Heroicus Zoomi kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
+        "zoom": "Te ei ole Heroicus Zoomi kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:",
+        "humble-bundle": "Te ei ole Heroicus Amazoni kontoga sisse logitud. Ärge kasutage sisselogimiseks poelehekülge. Klikkige selle asemel seda nuppu:"
     },
     "report_problem": "Teatage selle mängu töötamise probleemist",
     "sdl": {

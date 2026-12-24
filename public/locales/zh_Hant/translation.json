@@ -311,7 +311,9 @@
             "queue-time": "新增於",
             "start-time": "開始於",
             "type": "類型",
-            "status": "狀態"
+            "status": "狀態",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "下載",
         "ETA": "預計時間",
@@ -459,7 +461,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR 通過在全螢幕模式下提高較低解析度來提高畫面幀率。影像品質從 5 提高到 1，但代價是效能稍有下降。啟用可能會提高效能。",
@@ -670,7 +673,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "同步完成",
@@ -944,7 +949,8 @@
                 "game-log": "{{gameTitle}} 更新日誌",
                 "heroic": "",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "",
             "error": "",
@@ -1014,7 +1020,8 @@
             "enableHelp": "幫助元件",
             "enableNewDesign": "新設計",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "allow_installation_broken_anticheat": {
             "confirmation": {
@@ -1088,7 +1095,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1249,7 +1257,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1267,7 +1285,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1949,6 +1975,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2257,6 +2288,15 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "previous": "",
+        "next": "",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

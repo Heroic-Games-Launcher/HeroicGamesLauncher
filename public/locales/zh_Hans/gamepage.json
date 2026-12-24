@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "登录",
         "title": "你未登录",
         "amazon": "你在 Heroic 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
-        "zoom": "您在 Heroic 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮："
+        "zoom": "您在 Heroic 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮：",
+        "humble-bundle": ""
     },
     "report_problem": "报告运行此游戏时出现的问题",
     "sdl": {
@@ -538,7 +562,8 @@
         "moving-preparing": "准备中……",
         "delisted": "",
         "moving-short": "移动中",
-        "removed": "移除"
+        "removed": "移除",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "添加快捷方式",

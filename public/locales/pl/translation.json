@@ -469,7 +469,8 @@
         "show_bundles_only": "Z zestawów",
         "show_free_only": "Darmowe",
         "itchio_bundle_category": "Zestaw itch.io",
-        "itchio_software_category": "Programy i assety itch.io"
+        "itchio_software_category": "Programy i assety itch.io",
+        "show_itchio_software_only": "Programy i assety itch.io"
     },
     "help": {
         "amdfsr": "Pełnoekranowy hack AMD FSR 1.0 działa tylko z GE-Proton/TKG na X11. Nie jest on dostępny w Protonie od Valve lub głównej gałęzi Wine i jest niekompatybilny z Wine-Wayland.",
@@ -681,7 +682,9 @@
             "connected": "Połączono",
             "connected_as": "Połączono jako {{user}}",
             "not_connected": "Nie połączono"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronizacja zakończona",
@@ -955,7 +958,8 @@
                 "nile": "Log Amazon / Nile",
                 "zoom": "Log Zoom",
                 "itchio": "Log itch.io",
-                "steam": "Log Steam / Aurelia"
+                "steam": "Log Steam / Aurelia",
+                "humble": ""
             },
             "show-uploads": "Pokaż przesłane pliki logu",
             "error": "Błąd wewnętrzny przy odczytywaniu pliku logu",
@@ -1012,7 +1016,8 @@
             "enableHelp": "Element pomocy",
             "cometSupport": "Wsparcie Comet",
             "umuSupport": "Używanie umu jako środowiska uruchomieniowego Proton",
-            "zoomPlatform": "Wsparcie platformy Zoom (tylko Linux)"
+            "zoomPlatform": "Wsparcie platformy Zoom (tylko Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1124,7 +1129,8 @@
         "experimental_features_description": {
             "cometSupport": "Włącz funkcje GOG Galaxy, takie jak osiągnięcia i gra wieloosobowa",
             "enableHelp": "Pokaż panel pomocy wewnątrz aplikacji, wyjaśniający ustawienie, nad którym się znajdujesz",
-            "zoomPlatform": "Dodaj sklep platformy Zoom do swojej biblioteki"
+            "zoomPlatform": "Dodaj sklep platformy Zoom do swojej biblioteki",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Heroic"
@@ -1288,11 +1294,29 @@
             "ready": "Steam z Windowsa jest gotowy.",
             "unsupported": "Ta wersja Aurelia nie wspiera Steam z Windowsa.",
             "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
-            "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego."
+            "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
+            "wineVersionAutomatic": "Automatycznie (zalecane)",
+            "runnerMissing": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "steamPlatformSwitchInstall-description": "Rozpocznij pobieranie po wybraniu wersji gry ze Steam (pod Linuksa bądź pod Windowsa), gdy zamkniesz ustawienia gry, a nie przy jej następnym uruchomieniu",
         "windowsSteamPrefix": "Prefiks Steam z Windowsa",
-        "steamPlatformSwitchInstall": "Pobierz wersje gry ze Steam po przełączeniu"
+        "steamPlatformSwitchInstall": "Pobierz wersje gry ze Steam po przełączeniu",
+        "disableHumbleAffiliateDescription": "Kupowanie gier na GOG przez Heroic wspiera rozwój projektu.",
+        "aurelia-idle-timeout-never": "Nigdy",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1981,6 +2005,11 @@
             "description": "Heroic może używać linków afiliacyjnych GOG-a, gdy odwiedzasz ten sklep. Jeśli kupisz coś po kliknięciu w to przez Heroic, GOG podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier ani innych rzeczy związanych z Twoimi zakupami: GOG wie tylko o tym, że ktoś trafił do nich przez Heroic. Ta opcja jest domyślnie wyłączona; możesz to zmienić, jeśli chcesz, w Zaawansowanych ustawieniach Heroic.",
             "title": "Wspieraj Heroic zakupami na GOG-u",
             "toggle": "Użyj linków afiliacyjnych GOG-a"
+        },
+        "humblePrompt": {
+            "title": "Wspieraj Heroic zakupami na GOG-u",
+            "toggle": "",
+            "description": ""
         }
     },
     "Community": "Społeczność",
@@ -2297,5 +2326,9 @@
             "loading": "Ładowanie plików…",
             "retry": "Spróbuj ponownie"
         }
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

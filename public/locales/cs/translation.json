@@ -317,7 +317,9 @@
             "queue-time": "Přidáno",
             "start-time": "Spuštěno",
             "type": "Typ",
-            "status": "Status"
+            "status": "Status",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Stahování",
         "ETA": "Předpokládaný čas",
@@ -468,7 +470,8 @@
         "show_bundles_only": "",
         "show_free_only": "Zdarma",
         "itchio_bundle_category": "Balíček na Itch.io",
-        "itchio_software_category": "Software a zdroje na Itch.io"
+        "itchio_software_category": "Software a zdroje na Itch.io",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "Hack pro režim celé obrazovky FSR 1.0 od AMD funguje pouze s GE-Proton/TKG pod X11. Není k dispozici ve Valve Proton ani v upstreamové verzi Wine a není kompatibilní s Wine-Wayland.",
@@ -679,7 +682,9 @@
             "connected": "Přihlášen",
             "connected_as": "Přihlášen jako {{user}}",
             "not_connected": "Nepřihlášen"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronizace dokončena",
@@ -953,7 +958,8 @@
                 "nile": "Protokol Amazon / Nile",
                 "zoom": "Zoom log",
                 "itchio": "Log itch.io",
-                "steam": "Protokol Steam / Aurelia"
+                "steam": "Protokol Steam / Aurelia",
+                "humble": ""
             },
             "show-uploads": "Zobrazit nahrané soubory protokolů",
             "error": "Vnitřní chyba při čtení souboru protokolu",
@@ -1010,7 +1016,8 @@
             "automaticWinetricksFixes": "Automaticky použít známé opravy",
             "umuSupport": "Použít umu jako runtime Protonu",
             "cometSupport": "Podpora Comet",
-            "zoomPlatform": "Podpora platformy Zoom (pouze Linux)"
+            "zoomPlatform": "Podpora platformy Zoom (pouze Linux)",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Zakázat synchronizaci času hraní",
         "gamescope": {
@@ -1121,7 +1128,8 @@
         "experimental_features_description": {
             "cometSupport": "Aktivujte funkce GOG Galaxy, jako jsou achievementy a multiplayer",
             "enableHelp": "Zobrazit panel nápovědy v aplikaci s vysvětlením nastavení, nad kterým se právě nachází kurzor",
-            "zoomPlatform": "Přidejte obchod Zoom Platform do své knihovny"
+            "zoomPlatform": "Přidejte obchod Zoom Platform do své knihovny",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "Skrýt nativní lištu s názvem okna a použít vlastní ovládací prvky okna Heroic"
@@ -1273,7 +1281,17 @@
             "ready": "Windows Steam je připraven.",
             "unsupported": "Tato verze Aurelia nepodporuje Steam pro Windows.",
             "openingFailed": "Windows Steam se neotevřel. Zkontrolujte protokol a zkuste to znovu.",
-            "installDone": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste."
+            "installDone": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste.",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "Jednotky velikosti a rychlosti",
         "steamPlatformSwitchInstall-description": "Stahování spusťte až po zavření nastavení hry poté, co si vyberete verzi hry na Steam pro Linux nebo Windows, a ne až při jejím příštím spuštění",
@@ -1291,7 +1309,15 @@
         "legendary-api-timeout-description": "Jak dlouho má Legendary čekat na servery Epic, než to vzdá. Tuto hodnotu zvyšte, pokud se načítání vaší knihovny Epic nezdaří kvůli chybě časového limitu, k čemuž může docházet u rozsáhlých knihoven.",
         "units-option-mib": "{{unit}} (binární)",
         "units-info": "1 {{mib}} = 1 048 576 bajtů; 1 {{mb}} = 1 000 000 bajtů, takže stejná velikost nebo rychlost se v {{mb}} jeví o přibližně 5 % vyšší.",
-        "steamPlatformSwitchInstall": "Při přechodu na jinou platformu si stáhněte verze her ze Steamu"
+        "steamPlatformSwitchInstall": "Při přechodu na jinou platformu si stáhněte verze her ze Steamu",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Nikdy"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1981,6 +2007,11 @@
             "title": "Podpořte Heroic svými nákupy na GOGu",
             "toggle": "Použít partnerské odkazy GOG",
             "description": "Heroic může při vaší návštěvě obchodu GOG používat partnerské odkazy GOG. Pokud si po prokliku z Heroicu něco zakoupíte, GOG nám vyplatí malou provizi – bez jakýchkoli dodatečných nákladů pro vás. Nevidíme ani nesledujeme, které hry kupujete, ani žádné další údaje o vašich nákupech: GOG ví pouze to, že někdo přišel z Heroicu. Tato funkce je ve výchozím nastavení vypnutá a můžete ji kdykoli změnit v pokročilých nastaveních Heroicu."
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "itchio-store": "Obchod itch.io",
@@ -2290,6 +2321,13 @@
         "position": "{{index}} z {{total}}",
         "play": "Přehrát prezentaci",
         "next": "Další stránka",
-        "previous": "Předchozí stránka"
+        "previous": "Předchozí stránka",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

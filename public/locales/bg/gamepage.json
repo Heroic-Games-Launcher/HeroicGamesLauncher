@@ -266,7 +266,30 @@
         "components": {
             "required": "Необходимо"
         },
-        "steam-single-library": "Тази игра ще бъда инсталирана в библиотеката Ви в Steam"
+        "steam-single-library": "Тази игра ще бъда инсталирана в библиотеката Ви в Steam",
+        "steam": {
+            "install-windows-steam": "Инсталиране на Steam за Уиндоус",
+            "windows-not-installed": "Steam за Уиндоус не е инсталиран. Инсталирайте го, за да може да играете игри за Уиндоус със Steam DRM под МакОС.",
+            "install-steam": "Инсталиране на Steam",
+            "windows-steam-open": "Steam за Уиндоус е отворен. Впишете с в прозореца му.",
+            "open-windows-steam": "Отваряне на Steam за Уиндоус…",
+            "sign-in-windows-steam": "Вписване в Steam за Уиндоус",
+            "checking-windows-steam": "Отваряне на Steam за Уиндоус…",
+            "windows-installed": "Steam за Уиндоус е инсталиран. Впишете се преди да пускате игри.",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": ""
+        },
+        "steam-windows-library": "Steam за Уиндоус",
+        "humble-windows-warning": {
+            "continue": "Продължаване",
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": ""
+        }
     },
     "label": {
         "game": {
@@ -325,7 +348,8 @@
         "login": "Вписване",
         "title": "НЕ сте се вписали",
         "amazon": "Не сте се вписали с профил от Amazon в Heroic. Не използвайте страницата на магазина за вписване, вместо това натиснете следния бутон:",
-        "zoom": "Не сте се вписали с профил от Zoom в Heroic. Не използвайте страницата на магазина за вписване, вместо това натиснете следния бутон:"
+        "zoom": "Не сте се вписали с профил от Zoom в Heroic. Не използвайте страницата на магазина за вписване, вместо това натиснете следния бутон:",
+        "humble-bundle": "Не сте се вписали с профил от Amazon в Heroic. Не използвайте страницата на магазина за вписване, вместо това натиснете следния бутон:"
     },
     "report_problem": "Докладване за проблем с пускането на тази игра",
     "sdl": {

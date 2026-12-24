@@ -315,7 +315,9 @@
             "end-time": "Baigta –",
             "queue-time": "Pridėta –",
             "start-time": "Pradėta –",
-            "status": "Būsena/Būklė"
+            "status": "Būsena/Būklė",
+            "move-up": "",
+            "move-down": ""
         },
         "ETA": "Numatytas laikas",
         "title": "Atsisiuntimai",
@@ -390,7 +392,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "title": {
@@ -599,7 +602,8 @@
             "automaticWinetricksFixes": "Automatiškai pritaikyti žinomus sutaisymus",
             "cometSupport": "„Comet“ palaikymas",
             "umuSupport": "Naudoti „umu“ kaip „Pronton“ vykdantįjį",
-            "zoomPlatform": "„Zoom“ platformos palaikymas (tik „Linux“)"
+            "zoomPlatform": "„Zoom“ platformos palaikymas (tik „Linux“)",
+            "steamExperimentalSupport": ""
         },
         "crossover-version": "„Crossover“/„Wine“ versija",
         "default-install-path": "Numatytas įdiegimo kelias",
@@ -651,7 +655,8 @@
                 "nile": "„Amazon“ / „Nile“ žurnalas",
                 "zoom": "„Zoom“ žurnalas",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "join-heroic-discord": "Prisijunkite prie mūsų „Discord“",
             "show-in-folder": "Rodyti žurnalo failą aplanke/-ale",
@@ -805,7 +810,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -960,7 +966,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -978,7 +994,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Niekada"
     },
     "settings": {
         "advanced": {
@@ -1359,7 +1383,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "offline-message": {
         "ignore": "Ignoruoti",
@@ -1912,6 +1938,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2233,6 +2264,13 @@
         "position": "",
         "play": "",
         "next": "Kitas puslapis",
-        "previous": "Praeitas puslapis"
+        "previous": "Praeitas puslapis",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }
