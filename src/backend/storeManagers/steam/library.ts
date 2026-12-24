@@ -296,11 +296,13 @@ export default class SteamLibraryManager implements LibraryManager {
 
   getGameInfo(appName: string): GameInfo | undefined {
     if (!library.size) {
-      const installed = installedGamesStore.get('installed', [])
+      const installed = new Map(
+        installedGamesStore
+          .get('installed', [])
+          .map((info) => [info.appName, info])
+      )
       for (const game of libraryStore.get('games', [])) {
-        const installedInfo = installed.find(
-          (value) => value.appName === game.app_name
-        )
+        const installedInfo = installed.get(game.app_name)
         if (installedInfo) {
           game.is_installed = true
           game.install = installedInfo
