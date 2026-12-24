@@ -5,6 +5,8 @@ import type { GameInfo } from 'common/types'
 
 const mockGetLaunchPlatform = jest.fn()
 const mockLibraryGames = jest.fn<GameInfo[], []>()
+const mockInstalled = jest.fn<{ appName: string }[], []>()
+const mockInstalledSet = jest.fn<void, unknown[]>()
 const mockLoggedIn = jest.fn<boolean, []>()
 const mockOnline = jest.fn<boolean, []>()
 const mockLibrarySet = jest.fn<void, unknown[]>()
@@ -33,7 +35,10 @@ jest.mock('../electronStores', () => ({
     get: () => mockLibraryGames(),
     set: (...args: unknown[]) => mockLibrarySet(...args)
   },
-  installedGamesStore: { get: () => [], set: jest.fn() },
+  installedGamesStore: {
+    get: () => mockInstalled(),
+    set: (...args: unknown[]) => mockInstalledSet(...args)
+  },
   installInfoStore: {
     get: (key: string) => mockInstallInfoGet(key),
     set: (key: string, value: unknown) => mockInstallInfoSet(key, value),
@@ -98,6 +103,7 @@ const chasmOptions = {
 async function clearLibrary() {
   mockLoggedIn.mockReturnValue(false)
   mockLibraryGames.mockReturnValue([])
+  mockInstalled.mockReturnValue([])
   await new SteamLibraryManager().refresh()
 }
 
@@ -105,6 +111,7 @@ function storeGame(is_installed: boolean) {
   mockLibraryGames.mockReturnValue([
     { app_name: '312200', is_installed, install: {} } as GameInfo
   ])
+  mockInstalled.mockReturnValue(is_installed ? [{ appName: '312200' }] : [])
 }
 
 describe('SteamLibraryManager.getLaunchOptions', () => {
@@ -167,6 +174,35 @@ describe('SteamLibraryManager.getGameInfo', () => {
     expect(manager.getGameInfo('312200')?.title).toBe('Chasm')
     expect(manager.getGameInfo('1501750')?.title).toBe('Lords of the Fallen')
     expect(mockLibraryGames).toHaveBeenCalledTimes(1)
+  })
+
+  it('trusts the installed store over a stale library flag', async () => {
+    await clearLibrary()
+    mockLibraryGames.mockReturnValue([
+      { app_name: '312200', is_installed: true, install: {} } as GameInfo
+    ])
+    expect(new SteamLibraryManager().getGameInfo('312200')?.is_installed).toBe(
+      false
+    )
+  })
+})
+
+describe('SteamLibraryManager.markInstalled', () => {
+  it('keeps other installs when the library is not loaded', async () => {
+    await clearLibrary()
+    storeGame(true)
+    jest.mocked(runAurelia).mockResolvedValue([
+      {
+        app_id: 1501750,
+        is_installed: true,
+        install_path: '/games/lotf'
+      }
+    ])
+    await new SteamLibraryManager().markInstalled('1501750')
+    expect(mockInstalledSet).toHaveBeenLastCalledWith('installed', [
+      { appName: '312200' },
+      expect.objectContaining({ appName: '1501750' })
+    ])
   })
 })
 

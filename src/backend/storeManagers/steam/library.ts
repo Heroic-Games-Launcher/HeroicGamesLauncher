@@ -296,17 +296,14 @@ export default class SteamLibraryManager implements LibraryManager {
 
   getGameInfo(appName: string): GameInfo | undefined {
     if (!library.size) {
-      const installed = new Map(
-        installedGamesStore
-          .get('installed', [])
-          .map((info) => [info.appName, info])
-      )
+      for (const info of installedGamesStore.get('installed', [])) {
+        if (info.appName) installedGames.set(info.appName, info)
+      }
+      // Installed store wins: library cache isn't rewritten on uninstall
       for (const game of libraryStore.get('games', [])) {
-        const installedInfo = installed.get(game.app_name)
-        if (installedInfo) {
-          game.is_installed = true
-          game.install = installedInfo
-        }
+        const installedInfo = installedGames.get(game.app_name)
+        game.is_installed = !!installedInfo
+        game.install = installedInfo ?? {}
         library.set(game.app_name, game)
       }
     }
@@ -539,10 +536,11 @@ export default class SteamLibraryManager implements LibraryManager {
       platform: marked.platform,
       appName
     }
+    // Loads installedGames first, else the write drops other installs
+    const cached = this.getGameInfo(appName)
     installedGames.set(appName, installed)
     installedGamesStore.set('installed', Array.from(installedGames.values()))
 
-    const cached = this.getGameInfo(appName)
     if (cached) {
       cached.is_installed = true
       cached.install = installed
