@@ -163,12 +163,8 @@ describe('SteamLibraryManager.getGameInfo', () => {
     await clearLibrary()
     mockLibraryGames.mockClear()
     mockLibraryGames.mockReturnValue([
-      { app_name: '312200', title: 'Chasm', install: {} } as GameInfo,
-      {
-        app_name: '1501750',
-        title: 'Lords of the Fallen',
-        install: {}
-      } as GameInfo
+      { app_name: '312200', title: 'Chasm' } as GameInfo,
+      { app_name: '1501750', title: 'Lords of the Fallen' } as GameInfo
     ])
     const manager = new SteamLibraryManager()
     expect(manager.getGameInfo('312200')?.title).toBe('Chasm')
@@ -179,23 +175,23 @@ describe('SteamLibraryManager.getGameInfo', () => {
   it('trusts the installed store over a stale library flag', async () => {
     await clearLibrary()
     mockLibraryGames.mockReturnValue([
-      { app_name: '312200', is_installed: true, install: {} } as GameInfo
+      { app_name: '312200', is_installed: true } as GameInfo
     ])
-    expect(new SteamLibraryManager().getGameInfo('312200')?.is_installed).toBe(
-      false
-    )
+    const manager = new SteamLibraryManager()
+    expect(manager.getGameInfo('312200')?.is_installed).toBe(false)
   })
 })
 
 describe('SteamLibraryManager.markInstalled', () => {
-  it('keeps other installs when the library is not loaded', async () => {
+  it('keeps other installs when library not loaded', async () => {
     await clearLibrary()
     storeGame(true)
     jest.mocked(runAurelia).mockResolvedValue([
       {
         app_id: 1501750,
+        name: 'Lords of the Fallen',
         is_installed: true,
-        install_path: '/games/lotf'
+        install_path: '/lib/steamapps/common/Lords of the Fallen'
       }
     ])
     await new SteamLibraryManager().markInstalled('1501750')

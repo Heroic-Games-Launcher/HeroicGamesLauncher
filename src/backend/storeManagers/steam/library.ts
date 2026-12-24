@@ -299,7 +299,6 @@ export default class SteamLibraryManager implements LibraryManager {
       for (const info of installedGamesStore.get('installed', [])) {
         if (info.appName) installedGames.set(info.appName, info)
       }
-      // Installed store wins: library cache isn't rewritten on uninstall
       for (const game of libraryStore.get('games', [])) {
         const installedInfo = installedGames.get(game.app_name)
         game.is_installed = !!installedInfo
