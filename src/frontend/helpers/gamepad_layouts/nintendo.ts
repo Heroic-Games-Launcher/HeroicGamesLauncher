@@ -185,6 +185,7 @@ export function checkWiiU(
     pressed: boolean,
     ctrlIdx: number
   ) => void
+  overrides: ButtonOverrides = {}
 ) {
   const B = buttons[0], // bottom button
     A = buttons[1], // right button
