@@ -184,7 +184,7 @@ export function checkWiiU(
     action: ValidGamepadAction,
     pressed: boolean,
     ctrlIdx: number
-  ) => void
+  ) => void,
   overrides: ButtonOverrides = {}
 ) {
   const B = buttons[0], // bottom button
