@@ -60,6 +60,7 @@
         "accountName": "Bejelentkezés fióknévvel",
         "signingIn": "Bejelentkezés…",
         "password": "Jelszó",
-        "welcome": "Bejelentkezés a Steambe"
+        "welcome": "Bejelentkezés a Steambe",
+        "loadingLibrary": ""
     }
 }

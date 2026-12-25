@@ -9,12 +9,15 @@ interface Props {
   DLCList: DLCInfo[]
   dlcsToInstall: string[]
   setDlcsToInstall: (dlcs: string[]) => void
+  // Size text per DLC
+  dlcSizes?: Record<string, string>
 }
 
 const DLCDownloadListing: React.FC<Props> = ({
   DLCList,
   setDlcsToInstall,
-  dlcsToInstall
+  dlcsToInstall,
+  dlcSizes
 }) => {
   const { t } = useTranslation()
 
@@ -61,6 +64,7 @@ const DLCDownloadListing: React.FC<Props> = ({
             htmlId={`dlcSelector-${app_name}`}
             value={dlcsToInstall.includes(app_name)}
             title={title}
+            description={dlcSizes?.[app_name]}
             handleChange={() => handleDlcToggle(app_name)}
           />
         ))}

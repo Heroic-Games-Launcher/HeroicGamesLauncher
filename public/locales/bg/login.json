@@ -60,6 +60,7 @@
         "accountName": "Вписване с име на акаунт",
         "signingIn": "Вписване…",
         "password": "Парола",
-        "welcome": "Вписване в Steam"
+        "welcome": "Вписване в Steam",
+        "loadingLibrary": "Вписването е завършено. Зареждане на библиотеката…"
     }
 }

@@ -116,6 +116,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     gameUpdates,
     platform,
     refreshLibrary,
+    humbleBundle,
     showDialogModal,
     connectivity
   } = useContext(ContextProvider)
@@ -254,12 +255,12 @@ export default React.memo(function GamePage(): JSX.Element | null {
     const updateAchievements = async () => {
       if (!isPlaying && previousIsPlaying.current)
         window.api.clearAchievementCache(appName)
-      // Only Aurelia localizes achievements by the UI language
+      // Steam (Aurelia) and GOG localize achievements by the UI language
       setAchievements(
         await window.api.getAchievements(
           appName,
           runner,
-          runner === 'steam' ? i18n.language : undefined
+          runner === 'steam' || runner === 'gog' ? i18n.language : undefined
         )
       )
     }
@@ -285,7 +286,14 @@ export default React.memo(function GamePage(): JSX.Element | null {
       }
     }
     updateGameInfo()
-  }, [status, gog.library, epic.library, isMoving, i18n.language])
+  }, [
+    status,
+    gog.library,
+    epic.library,
+    humbleBundle.library,
+    isMoving,
+    i18n.language
+  ])
 
   useEffect(() => {
     const updateConfig = async () => {
@@ -363,6 +371,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
     status,
     epic.library,
     gog.library,
+    humbleBundle.library,
     gameInfo,
     settingsModalProps.isOpen,
     isOffline

@@ -23,6 +23,7 @@ type InstallArgs = {
   previousProgress: InstallProgress | null
   progress: InstallProgress
   installDlcs?: Array<string>
+  skippedDlcs?: Array<string>
   t: TFunction<'gamepage'>
   showDialogModal: (options: DialogModalOptions) => void
   setInstallPath?: (path: string) => void
@@ -44,6 +45,7 @@ async function install({
   setInstallPath,
   sdlList = [],
   installDlcs = [],
+  skippedDlcs,
   installLanguage = 'en-US',
   platformToInstall = 'Windows',
   build,
@@ -95,6 +97,7 @@ async function install({
     appName,
     path: installPath,
     installDlcs,
+    skippedDlcs,
     sdlList,
     installLanguage,
     runner,
@@ -488,6 +491,7 @@ export const normalizeTitle = (title: string) => {
 
 export const epicCategories = ['all', 'legendary', 'epic']
 export const gogCategories = ['all', 'gog']
+export const humbleBundleCategories = ['all', 'humble-bundle']
 export const sideloadedCategories = ['all', 'sideload']
 export const amazonCategories = ['all', 'nile', 'amazon']
 export const zoomCategories = ['all', 'zoom']

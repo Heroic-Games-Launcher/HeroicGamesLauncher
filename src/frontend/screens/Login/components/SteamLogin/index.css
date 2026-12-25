@@ -111,3 +111,23 @@
     height: 1px;
   }
 }
+
+/* Hidden form keeps the modal size */
+.steam-login-body {
+  position: relative;
+}
+
+.steam-login-columns.is-hidden {
+  visibility: hidden;
+}
+
+/* Shown while the library loads after sign-in */
+.steam-login-success {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}

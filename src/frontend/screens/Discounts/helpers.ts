@@ -266,10 +266,12 @@ const AFFILIATE_STRATEGIES: Record<DiscountStore, AffiliateStrategy> = {
 
 export const getAffiliateLink = (
   product: CatalogProduct,
-  disableGOGAffiliate = true
+  disableGOGAffiliate = true,
+  disableHumbleAffiliate = true
 ): string => {
   const store = product.store ?? 'gog'
   if (store === 'gog' && disableGOGAffiliate) return product.storeLink
+  if (store === 'humble' && disableHumbleAffiliate) return product.storeLink
   const strategy = AFFILIATE_STRATEGIES[store]
   return strategy.kind === 'rewrite'
     ? strategy.rewrite(product.storeLink)

@@ -97,6 +97,7 @@ export default function ConsoleMode() {
     steam,
     zoom,
     itchio,
+    humbleBundle,
     libraryStatus,
     sideloadedLibrary,
     refreshLibrary,
@@ -154,7 +155,8 @@ export default function ConsoleMode() {
       amazon.library.length === 0 &&
       zoom.library.length === 0 &&
       itchio.library.length === 0 &&
-      steam.library.length === 0
+      steam.library.length === 0 &&
+      humbleBundle.library.length === 0
     ) {
       void refreshLibrary({ runInBackground: true })
     }
@@ -175,6 +177,7 @@ export default function ConsoleMode() {
       ...steam.library,
       ...zoom.library,
       ...itchio.library,
+      ...humbleBundle.library,
       ...sideloadedLibrary
     ]
     return all.filter(
@@ -192,6 +195,7 @@ export default function ConsoleMode() {
     steam.library,
     zoom.library,
     itchio.library,
+    humbleBundle.library,
     sideloadedLibrary,
     hiddenGames
   ])
@@ -253,6 +257,11 @@ export default function ConsoleMode() {
         enabled: storesWithGames.has('sideload')
       },
       { key: 'zoom', label: 'ZOOM', enabled: storesWithGames.has('zoom') },
+      {
+        key: 'humble-bundle',
+        label: 'Humble',
+        enabled: storesWithGames.has('humble-bundle')
+      },
       {
         key: 'itchio',
         label: 'itch.io',

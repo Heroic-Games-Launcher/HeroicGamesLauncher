@@ -11,6 +11,7 @@ import ImportCommand from './import'
 import CleanupCommand from './cleanup'
 import AuthCommand from './auth'
 import EglSyncCommand from './egl_sync'
+import GetTokenCommand from './get_token'
 
 interface BaseLegendaryCommand {
   '-v'?: true
@@ -39,4 +40,5 @@ export type LegendaryCommand = BaseLegendaryCommand &
     | CleanupCommand
     | AuthCommand
     | EglSyncCommand
+    | GetTokenCommand
   )

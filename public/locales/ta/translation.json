@@ -29,7 +29,15 @@
         "status": "நிலை",
         "title": "இந்த விளையாட்டில் ஏமாற்று எதிர்ப்பு மென்பொருள் உள்ளது",
         "multiplayer_may_not_work": "மறுக்கப்பட்ட அல்லது உடைந்த ஆன்டிகீட் உதவி காரணமாக மல்டிபிளேயர் நற்பொருத்தங்கள் செயல்படாது.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -105,7 +113,12 @@
                 "message": "நீராவி நிறுவல் தோல்வியடைந்தது! தயவுசெய்து வழிமுறைகளை கவனமாகப் படித்து மீண்டும் முயற்சிக்கவும்! {{paragraph}} {{error}}",
                 "title": "நீராவி பிழை",
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
             "executableNotFound": "இயங்கக்கூடியது கிடைக்கவில்லை",
             "dxmt": {
@@ -119,7 +132,11 @@
                     "title": ""
                 }
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -204,6 +221,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "WinePrefix கோப்புறையைத் தேர்ந்தெடு",
@@ -237,7 +257,8 @@
             "keepLocal": "",
             "message": "",
             "detail": ""
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "ரத்து செய்",
@@ -273,7 +294,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "ஆவணப்படுத்தல்",
@@ -285,7 +308,8 @@
         "label": {
             "disk": "வட்டு",
             "speed": "பதிவிறக்கு",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "பதிவிறக்கங்கள்",
         "queue": {
@@ -293,7 +317,9 @@
             "queue-time": "இல் சேர்க்கப்பட்டது",
             "start-time": "இல் தொடங்கியது",
             "type": "வகை",
-            "status": "நிலை"
+            "status": "நிலை",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "பதிவிறக்கங்கள்",
         "ETA": "கணிக்கப்பட்ட நேரம்",
@@ -307,7 +333,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -332,9 +360,47 @@
         "context": {
             "error": "Error",
             "game": "விளையாட்டுகள்",
-            "store": "கடை"
+            "store": "கடை",
+            "runner": ""
         },
-        "unknown-error": "அறியப்படாத பிழை"
+        "unknown-error": "அறியப்படாத பிழை",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
     },
     "favourites": "பிடித்தவை",
     "game": {
@@ -342,7 +408,19 @@
         "store": "கடை",
         "title": "விளையாட்டு தலைப்பு",
         "modify": "நிறுவலை மாற்றவும்",
-        "settings": "விளையாட்டு அமைப்புகள்"
+        "settings": "விளையாட்டு அமைப்புகள்",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "தரவிறக்கம் செய்யக்கூடிய உள்ளடக்கம்கள் எதுவும் இல்லை"
+        }
     },
     "generic": {
         "error": {
@@ -387,7 +465,10 @@
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD இன் FSR ஆனது முழுத்திரை பயன்முறையில் குறைந்த தெளிவுத்திறனை அதிகரிப்பதன் மூலம் ஃப்ரேம்ரேட்டை அதிகரிக்க உதவுகிறது. ஒரு சிறிய செயல்திறன் வெற்றியின் விலையில் படத்தின் தரம் 5 முதல் 1 வரை அதிகரிக்கிறது. இயக்குவது செயல்திறனை மேம்படுத்தலாம்.",
@@ -489,7 +570,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -517,12 +599,18 @@
             "message": "விண்டோஸ் பயன்பாடுகளை இணைக்க ஒயின் முன்னொட்டு எனப்படும் ஒயின் பயன்படுத்துகிறது. இந்த முன்னொட்டு ஒயின் உள்ளமைவு கோப்புகள் மற்றும் C: (Windows OS இல் உள்ள முக்கிய வட்டு) கோப்பு படிநிலையின் மறுஉருவாக்கம் ஆகியவற்றைக் கொண்டுள்ளது. சி: டிரைவின் இந்த மறுஉருவாக்கத்தில், உங்கள் கேம் சேமிப்பு கோப்புகள் மற்றும் ஒயின்ட்ரிக்ஸ் மூலம் நிறுவப்பட்ட சார்புகள் சேமிக்கப்படும்."
         },
         "wine-path-invalid": "ஒயின் பாதை தவறானது, வேறொன்றைத் தேர்ந்தெடுக்கவும்.",
-        "wine-path-none-found": "ஒயின் பதிப்பு எதுவும் கிடைக்கவில்லை, ஒயின் மேலாளரிடமிருந்து ஒன்றைப் பதிவிறக்கவும்"
+        "wine-path-none-found": "ஒயின் பதிப்பு எதுவும் கிடைக்கவில்லை, ஒயின் மேலாளரிடமிருந்து ஒன்றைப் பதிவிறக்கவும்",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Select Install Path",
         "anticheat": {
-            "details": "விவரங்கள்"
+            "details": "விவரங்கள்",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -541,7 +629,9 @@
         "hideAlphabetFilter": "எழுத்துக்கள் வடிகட்டியை மறைக்கவும்",
         "showAlphabetFilter": "எழுத்துக்கள் வடிகட்டியைக் காட்டு",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "விளையாட்டு பட்டியல்",
     "loading": {
@@ -584,7 +674,14 @@
         "description_itchio": "",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "ஒத்திசைவு நிறைவடைந்தது",
@@ -857,7 +954,8 @@
                 "nile": "அமேசான் / நைல் பதிவு",
                 "zoom": "பெரிதாக்கு பதிவு",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "பதிவேற்றிய பதிவு கோப்புகளைக் காண்பி",
             "join-heroic-discord": "எங்கள் கருத்து வேறுபாட்டில் சேரவும்",
@@ -934,7 +1032,8 @@
             "enableNewDesign": "புதிய வடிவமைப்பு",
             "enableHelp": "உதவி கூறு",
             "cometSupport": "வால்மீன் உதவி",
-            "zoomPlatform": "சூம் பிளாட்ஃபார்ம் உதவி (லினக்ச் மட்டும்)"
+            "zoomPlatform": "சூம் பிளாட்ஃபார்ம் உதவி (லினக்ச் மட்டும்)",
+            "steamExperimentalSupport": ""
         },
         "msync": "Msync ஐ இயக்கு",
         "allow_installation_broken_anticheat": {
@@ -1008,7 +1107,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1084,7 +1184,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1141,7 +1249,63 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "ஒருபோதும் இல்லை"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1337,7 +1501,9 @@
                 "enter": "",
                 "context": "",
                 "guide": "",
-                "nextPage": ""
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1759,7 +1925,8 @@
             "navigate": "",
             "quit": "வெளியேறு",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "",
         "card": {
@@ -1827,6 +1994,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2113,7 +2285,38 @@
         "collections": {
             "back": "பின்னே",
             "gameGroup": "விளையாட்டு தலைப்பு",
-            "close": "மூடு"
+            "close": "மூடு",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": "",
+        "previous": "",
+        "next": "",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

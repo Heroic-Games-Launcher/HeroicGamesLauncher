@@ -188,6 +188,14 @@ const UninstallModal: React.FC<UninstallModalProps> = function ({
                     title: gameTitle
                   })}
             </div>
+            {runner === 'steam' && (
+              <p className="default-wine-warning">
+                {t(
+                  'gamepage:box.uninstall.steam_restart',
+                  'Steam closes while the game is removed and starts again if it was running.'
+                )}
+              </p>
+            )}
             {showWineCheckbox && (
               <ToggleSwitch
                 htmlId="uninstallCheckbox"

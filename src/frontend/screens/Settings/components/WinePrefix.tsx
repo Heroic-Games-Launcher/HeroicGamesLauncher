@@ -5,7 +5,7 @@ import useSetting from 'frontend/hooks/useSetting'
 import { Alert, PathSelectionBox } from 'frontend/components/UI'
 import SettingsContext from '../SettingsContext'
 import { defaultWineVersion } from '../util'
-import { steamCompatdataPrefix } from 'frontend/helpers/steamPrefix'
+import { steamCompatdataPrefix } from 'common/steamPrefix'
 
 const WinePrefix = () => {
   const { t } = useTranslation()

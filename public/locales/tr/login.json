@@ -60,6 +60,7 @@
         "signingIn": "Oturum açılıyor…",
         "submitCode": "Kodu gönder",
         "username": "Kullanıcı adı",
-        "welcome": "Steam'de oturum açın"
+        "welcome": "Steam'de oturum açın",
+        "loadingLibrary": ""
     }
 }

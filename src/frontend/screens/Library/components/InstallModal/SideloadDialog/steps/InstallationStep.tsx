@@ -10,7 +10,6 @@ type Props = {
   title: string
   handleRunExe: () => void
   onSkip: () => void
-  onFinish: () => void
   runningSetup: boolean
 }
 
@@ -19,7 +18,6 @@ export default function InstallationStep({
   title,
   handleRunExe,
   onSkip,
-  onFinish,
   runningSetup
 }: Props) {
   const { t } = useTranslation('gamepage')
@@ -59,9 +57,6 @@ export default function InstallationStep({
             onClick={onSkip}
           >
             {t('button.skip-waiting', 'Skip waiting')}
-          </Button>
-          <Button variant="primary" onClick={onFinish}>
-            {t('button.finish', 'Finish')}
           </Button>
         </div>
       </div>

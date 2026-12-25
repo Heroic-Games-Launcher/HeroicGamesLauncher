@@ -26,7 +26,13 @@ const handleQuit = window.api.quit
 
 const openDiscordLink = window.api.openDiscordLink
 
-export const size = fileSize.partial({ base: 2 }) as (arg: unknown) => string
+const formatSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
+// filesize throws on NaN/undefined, which would crash the whole page, so
+// render nothing for missing or invalid sizes instead
+export const size = (arg: unknown) =>
+  arg != null && arg !== '' && Number.isFinite(Number(arg))
+    ? formatSize(arg)
+    : ''
 
 const sendKill = window.api.kill
 
@@ -153,6 +159,8 @@ const getStoreName = (runner: Runner, other: string) => {
       return 'Zoom Platform'
     case 'sideload':
       return 'Sideloaded'
+    case 'humble-bundle':
+      return 'Humble Bundle'
     default:
       return other
   }

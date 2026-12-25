@@ -60,6 +60,7 @@
             "deviceConfirmation": ""
         },
         "accountName": "",
-        "welcome": ""
+        "welcome": "",
+        "loadingLibrary": ""
     }
 }

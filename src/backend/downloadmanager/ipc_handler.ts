@@ -4,10 +4,12 @@ import {
   cancelCurrentDownload,
   cancelQueuedDownload,
   getQueueInformation,
+  moveQueueItem,
   pauseCurrentDownload,
   removeFromQueue,
   resumeCurrentDownload
 } from './downloadqueue'
+import './e2eMock'
 
 import type { DMQueueElement } from 'common/types'
 
@@ -63,6 +65,9 @@ addHandler('updateGame', async (_e, args) => {
 })
 
 addListener('removeFromDMQueue', (e, appName) => removeFromQueue(appName))
+addListener('reorderDMQueueItem', (e, appName, targetAppName, place) =>
+  moveQueueItem(appName, targetAppName, place)
+)
 addListener('resumeCurrentDownload', () => void resumeCurrentDownload())
 addListener('pauseCurrentDownload', () => pauseCurrentDownload())
 addListener('cancelDownload', (e, removeDownloaded) =>

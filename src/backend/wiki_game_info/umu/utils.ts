@@ -13,7 +13,8 @@ const storeMapping: Record<Runner, string> = {
   sideload: 'sideload',
   zoom: 'zoomplatform',
   itchio: 'itchio',
-  steam: 'none'
+  steam: 'none',
+  'humble-bundle': 'humble'
 }
 
 export async function getUmuId(

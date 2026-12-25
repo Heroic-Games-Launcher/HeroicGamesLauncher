@@ -38,6 +38,17 @@
   margin-inline-start: 16px;
 }
 
+// Sizes start under the title
+.InstallModal__dialog .Modal__meta {
+  flex-basis: 100%;
+  margin-inline-start: 0;
+}
+
+// Info lines align with inputs
+.InstallModal__content .smallInputInfo {
+  margin-inline-start: 0;
+}
+
 .InstallModal__sizes {
   display: flex;
   flex-wrap: wrap;
@@ -82,6 +93,13 @@
   gap: var(--space-xs);
   margin: var(--space-md) 0;
   color: var(--text-secondary);
+}
+
+.InstallModal__steamLibraryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
 }
 
 .InstallModal__toggle {

@@ -8,7 +8,7 @@
         "zoom": "Zoom",
         "disable_dialog_backdrop_close": "Zet vensters sluiten bij het klikken buiten deze vensters uit",
         "titles_always_visible": "Laat altijd titels in mijn bibliotheek zien",
-        "actions_font_family_default": "Acties Lettertypefamilie (Standaard: {{fontFamily}})",
+        "actions_font_family_default": "Acties lettertype (standaard: {{fontFamily}})",
         "content_font_family_default": "Acties Lettertypefamilie (Standaard: {{fontFamily}})",
         "disable_animations": "UI animaties uitschakelen",
         "disable_smooth_scrolling": "Glad scrollen uitschakelen (vereist herstart)",
@@ -19,7 +19,7 @@
         },
         "subtitle": ""
     },
-    "add_game": "Voeg game toe",
+    "add_game": "Game toevoegen",
     "All": "Allemaal",
     "anticheat": {
         "anticheats": "Anticheats",
@@ -29,7 +29,15 @@
         "status": "Status",
         "title": "Deze game bevat anticheat software",
         "multiplayer_may_not_work": "Multiplayer functies werken misschien niet vanwege geblokkeerde of niet werkende Anticheat ondersteuning.",
-        "removed": ""
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
     "box": {
         "cache-cleared": {
@@ -114,9 +122,18 @@
             },
             "steam": {
                 "running": "",
-                "running-gamemode": ""
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
             },
-            "steam-running": ""
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "info": {
             "update": {
@@ -147,7 +164,7 @@
             }
         },
         "runexe": {
-            "title": "Selecteer EXE om uit te voeren"
+            "title": "Selecteer EXE om te starten"
         },
         "select": {
             "button": "Selecteer",
@@ -178,7 +195,7 @@
         "warning": {
             "epic": {
                 "import": "Epic Servers are having major outage right now, the game cannot be imported!",
-                "install": "Epic Servers are having major outage right now, the game cannot be installed!",
+                "install": "Epic Servers hebben momenteel een grote storing, de game kan niet worden geïnstalleerd!",
                 "update": "Epic Servers are having major outage right now, the game cannot be updated!"
             },
             "title": "Warning",
@@ -201,6 +218,9 @@
                     "message": "",
                     "title": ""
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "Selecteer een WinePrefix map",
@@ -210,7 +230,7 @@
         "update": "Update",
         "postpone": "Stel uit",
         "changelog": "Updatelog",
-        "cancel": "Cancel",
+        "cancel": "Annuleren",
         "steam": {
             "cloudIncomplete": {
                 "message": "",
@@ -231,7 +251,8 @@
             "message": "",
             "detail": "",
             "cancel": "Cancel"
-        }
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Cancel",
@@ -240,9 +261,9 @@
         "sync": "Synchroniseer",
         "syncing": "Synchroniseren",
         "unsync": "De-synchroniseren",
-        "continue": "Continue",
+        "continue": "Ga verder",
         "close": "sluit",
-        "backToLibrary": ""
+        "backToLibrary": "Terug naar Bibliotheek"
     },
     "controller": {
         "hints": {
@@ -267,7 +288,9 @@
             "previous_page": "",
             "search": "",
             "url_bar": "",
-            "next_page": ""
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Documentation",
@@ -279,7 +302,8 @@
         "label": {
             "disk": "Disk",
             "speed": "Download",
-            "unit": ""
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Downloads",
         "queue": {
@@ -287,7 +311,9 @@
             "queue-time": "Added at",
             "start-time": "Started at",
             "type": "Type",
-            "status": "Status"
+            "status": "Status",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Downloads",
         "ETA": "Geschatte tijd",
@@ -301,7 +327,9 @@
         "pageSubtitle": "",
         "limit": {
             "label": "",
-            "unlimited": ""
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
         },
         "screen-off-error": {
             "message": "",
@@ -326,9 +354,47 @@
         "context": {
             "error": "Fout",
             "game": "Spellen",
-            "store": "Winkel"
+            "store": "Winkel",
+            "runner": ""
         },
-        "unknown-error": "Unknown error"
+        "unknown-error": "Unknown error",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "report-issue": "",
+        "preparing-report": "",
+        "back-to-library": "Terug naar Bibliotheek"
     },
     "favourites": "Favourites",
     "game": {
@@ -336,7 +402,19 @@
         "store": "Store",
         "title": "Game Title",
         "modify": "Pas installatie aan",
-        "settings": "Game settings"
+        "settings": "Game settings",
+        "drm": {
+            "steam": "",
+            "none": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "error": {
@@ -376,12 +454,15 @@
         "stores": "Stores",
         "display": "",
         "hidden": "",
-        "non_available": "",
+        "non_available": "Niet beschikbaar",
         "show_steam_owned_only": "",
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
-        "filters_applied_one": ""
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD's FSR helps boost framerate by upscaling lower resolutions in Fullscreen Mode. Image quality increases from 5 to 1 at the cost of a slight performance hit. Enabling may improve performance.",
@@ -483,7 +564,8 @@
         "useOptiScaler": "",
         "umuGameId": "",
         "disableNTSync": "",
-        "hdrMode": ""
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -511,12 +593,18 @@
             "message": "Wine uses what is called a WINEPREFIX to encapsulate Windows applications. This prefix contains the Wine configuration files and a reproduction of the file hierarchy of C: (the main disk on a Windows OS). In this reproduction of the C: drive, your game save files and dependencies installed via winetricks are stored."
         },
         "wine-path-invalid": "Wine Path is ongeldig, selecteer een andere.",
-        "wine-path-none-found": "Er is geen Wine-versie gevonden, download er een van de Wine Manager"
+        "wine-path-none-found": "Er is geen Wine-versie gevonden, download er een van de Wine Manager",
+        "steam-wineprefix": ""
     },
     "install": {
         "path": "Select Install Path",
         "anticheat": {
-            "details": "Details"
+            "details": "Details",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
         }
     },
     "label": {
@@ -535,7 +623,9 @@
         "hideAlphabetFilter": "Verstop Alfabet Filter",
         "showAlphabetFilter": "Toon Alfabet Filter",
         "gamesCount_one": "",
-        "gamesCount_other": ""
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Bibliotheek",
     "loading": {
@@ -578,7 +668,14 @@
         "logged_in": "Inloggen",
         "title_zoom": "",
         "description_epic": "",
-        "logged_in_as": ""
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronisatie compleet",
@@ -726,7 +823,7 @@
     "platforms": {
         "linux": "Linux",
         "mac": "Mac",
-        "win": "Window",
+        "win": "Windows",
         "browser": "Browser"
     },
     "please-wait": "Een ogenblik geduld aub....",
@@ -852,7 +949,8 @@
                 "nile": "Amazon / Nile logboek",
                 "zoom": "Zoom logboek",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Laat geüploade logboek-bestanden zien",
             "error": "",
@@ -938,7 +1036,8 @@
             "enableNewDesign": "Nieuw uiterlijk",
             "cometSupport": "Ondersteunt door Comet",
             "enableHelp": "Hulpcomponent",
-            "zoomPlatform": "Zoom Platform ondersteuning (alleen Linux)"
+            "zoomPlatform": "Zoom Platform ondersteuning (alleen Linux)",
+            "steamExperimentalSupport": ""
         },
         "allow_non_ge_proton": {
             "confirmation": {
@@ -1001,7 +1100,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1077,7 +1177,15 @@
             "automatic": "",
             "fallback": "",
             "title": "",
-            "host": ""
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
         },
         "disableGOGAffiliateDescription": "",
         "addgamestosteam-real-description": "",
@@ -1134,7 +1242,63 @@
         "disable_guide_button": "",
         "dlssUpgrade": "",
         "backups-restore-button": "",
-        "backups-restore": ""
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Nooit"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1219,9 +1383,9 @@
         },
         "systemInformation": {
             "systemModel": "Systeemmodel:",
-            "copyToClipboard": "Kopieer naar klembord",
+            "copyToClipboard": "Kopiëren naar klembord",
             "gpuDriver": "Stuurprogramma: {{driverVersion}}",
-            "os": "Besturingssysteem:",
+            "os": "Besturingssysteem",
             "memoryStats": "{{percentUsed}}% gebruikt {{usedGib}} / {{totalGib}}",
             "cpuDescription": "{{numOfCores}}x{{modelName}}",
             "memory": "Geheugen:",
@@ -1281,7 +1445,7 @@
             "runtimes": "",
             "gameplay": "",
             "appearance": "",
-            "wineVersion": "",
+            "wineVersion": "Wine",
             "performance": "",
             "locations": "",
             "winePerformance": "",
@@ -1318,7 +1482,7 @@
         "gamepad": {
             "button": {
                 "prevPage": "",
-                "reset": "",
+                "reset": "Reset naar standaard",
                 "unbound": "",
                 "alt": "",
                 "main": "",
@@ -1326,7 +1490,9 @@
                 "context": "",
                 "guide": "",
                 "nextPage": "",
-                "back": "Back"
+                "back": "Back",
+                "nextTab": "",
+                "prevTab": ""
             },
             "detected": {
                 "empty": "",
@@ -1745,7 +1911,8 @@
             "navigate": "",
             "quit": "Stop",
             "change_store": "",
-            "hold_quit": ""
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "",
         "card": {
@@ -1769,7 +1936,7 @@
             "wineLoading": "Loading",
             "path": "Installeer op",
             "wineMissing": "Geen pad geselecteerd",
-            "wine": ""
+            "wine": "Wine"
         },
         "removeFromQueue": {
             "message": ""
@@ -1813,6 +1980,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2098,7 +2270,38 @@
     "zoom": {
         "collections": {
             "gameGroup": "Game Title",
-            "close": "Sluit"
+            "close": "Sluit",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": "",
+            "extrasGroup": "Extra"
         }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": "",
+        "previous": "",
+        "next": "",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

@@ -8,6 +8,7 @@ import {
 } from '../utils'
 import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 
+jest.mock('backend/config')
 jest.mock('backend/launcher', () => ({ callRunner: jest.fn() }))
 jest.mock('backend/utils', () => ({
   getAureliaBin: () => ({ dir: '', bin: 'aurelia' })
@@ -118,7 +119,10 @@ describe('pickLaunchTarget', () => {
 describe('isSteamSupported', () => {
   const load = async (
     env: { isMac: boolean; isFlatpak: boolean },
-    aureliaExists = false
+    {
+      aureliaExists = false,
+      steamExperimentalSupport = false
+    }: { aureliaExists?: boolean; steamExperimentalSupport?: boolean } = {}
   ) => {
     let mod: typeof import('../utils') | undefined
     await jest.isolateModulesAsync(async () => {
@@ -129,6 +133,11 @@ describe('isSteamSupported', () => {
       jest.doMock('graceful-fs', () => ({
         existsSync: () => aureliaExists
       }))
+      const { GlobalConfig: IsolatedGlobalConfig } =
+        await import('backend/config')
+      IsolatedGlobalConfig.setConfigValue('experimentalFeatures', {
+        steamExperimentalSupport
+      })
       mod = await import('../utils')
     })
     return mod!
@@ -139,18 +148,36 @@ describe('isSteamSupported', () => {
     expect(utils.isSteamSupported()).toBe(true)
   })
 
-  it('is disabled in the Flatpak', async () => {
+  it('is disabled in the Flatpak until enabled in Advanced settings', async () => {
     const utils = await load({ isMac: false, isFlatpak: true })
     expect(utils.isSteamSupported()).toBe(false)
+
+    const enabled = await load(
+      { isMac: false, isFlatpak: true },
+      { steamExperimentalSupport: true }
+    )
+    expect(enabled.isSteamSupported()).toBe(true)
+  })
+
+  it('is disabled on macOS until enabled in Advanced settings', async () => {
+    const utils = await load(
+      { isMac: true, isFlatpak: false },
+      { aureliaExists: true }
+    )
+    expect(utils.isSteamSupported()).toBe(false)
+
+    const enabled = await load(
+      { isMac: true, isFlatpak: false },
+      { aureliaExists: true, steamExperimentalSupport: true }
+    )
+    expect(enabled.isSteamSupported()).toBe(true)
   })
 
   it('is disabled on macOS without an Aurelia binary', async () => {
-    const utils = await load({ isMac: true, isFlatpak: false })
+    const utils = await load(
+      { isMac: true, isFlatpak: false },
+      { steamExperimentalSupport: true }
+    )
     expect(utils.isSteamSupported()).toBe(false)
-  })
-
-  it('is supported on macOS when Aurelia is available', async () => {
-    const utils = await load({ isMac: true, isFlatpak: false }, true)
-    expect(utils.isSteamSupported()).toBe(true)
   })
 })

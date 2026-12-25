@@ -58,6 +58,10 @@ body:has(.MuiDialog-root) {
   overflow: hidden !important;
 }
 
+body:has(.CarouselFullscreen) {
+  overflow: hidden !important;
+}
+
 .simple-keyboard-wrapper {
   display: none;
   &[open] {

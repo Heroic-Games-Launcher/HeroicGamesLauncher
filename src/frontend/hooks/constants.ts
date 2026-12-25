@@ -18,16 +18,23 @@ export function getStatusLabel({
   size,
   percent
 }: StatusArgs): string {
+  const pausedLabel = t('gamepage:status.paused', 'Paused')
   const statusMap: Partial<Record<Status, string>> = {
     notSupportedGame: t('gamepage:status.notSupportedGame', 'Not Supported'),
     notAvailable: t('gamepage:status.gameNotAvailable', 'Game not available'),
     playing: t('gamepage:status.playing', 'Playing'),
     queued: `${t('gamepage:status.queued', 'Queued')}`,
     uninstalling: t('gamepage:status.uninstalling', 'Uninstalling'),
-    updating: `${t('gamepage:status.updating')} ${Math.ceil(percent || 0)}%`,
-    installing: `${t('gamepage:status.downloading', 'Downloading')} ${Math.ceil(
-      percent || 0
-    )}%`,
+    updating:
+      statusContext === 'paused'
+        ? pausedLabel
+        : `${t('gamepage:status.updating')} ${Math.ceil(percent || 0)}%`,
+    installing:
+      statusContext === 'paused'
+        ? pausedLabel
+        : `${t('gamepage:status.downloading', 'Downloading')} ${Math.ceil(
+            percent || 0
+          )}%`,
     extracting: t('gamepage:status.extracting', 'Extracting'),
     'syncing-saves': t('gamepage:status.syncingSaves', 'Syncing Saves'),
     moving: t('gamepage:gamecard.moving', 'Moving'),

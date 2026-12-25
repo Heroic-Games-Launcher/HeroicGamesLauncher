@@ -29,7 +29,15 @@
         "status": "Status",
         "title": "Ta gra wykorzystuje system antycheat",
         "multiplayer_may_not_work": "Funkcje wieloosobowe mogą nie działać z powodu odmowy lub uszkodzenia wsparcia systemu antycheat.",
-        "removed": "Usunięto antycheat"
+        "removed": "Usunięto antycheat",
+        "fortnite_linux": {
+            "continue_installation": "Kontynuuj instalację",
+            "caveat": "W tej chwili Steam Deck i SteamOS nie obsługują jeszcze Fortnite.",
+            "title": "Fortnite na Linuksie (beta)",
+            "tracker_note": "AreWeAntiCheatYet wciąż może jeszcze uznawać Fortnite za niewspierany.",
+            "body": "Epic rozpoczął wsparcie Easy Anti-Cheat dla Linuksa w grze Fortnite. Fortnite uruchamia się w Heroic przez Protona na systemach, które spełniają wymagania Epic: włączone Secure Boot (za pomocą kluczy Twojej dystrybucji), TPM 2.0 i IOMMU.",
+            "guide": "Przeczytaj poradnik konfiguracji Linuksa od Epic"
+        }
     },
     "box": {
         "cache-cleared": {
@@ -107,7 +115,10 @@
                 "running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie bądź zrestartuj Steama, aby pozwolić Heroicowi na zarządzanie skrótami, gdy Steam jest uruchomiony.",
                 "running-gamemode": "Zanim Heroic będzie w stanie zarządzać skrótami Steama na tym urządzeniu, konieczny jest jednorazowy restart Steama. Wykonaj tę czynność i spróbuj ponownie.",
                 "language-change": "Nie udało się zmienić języka: {{game}}",
-                "language-change-unknown": "Aurelia nie przekazała powodu. Szczegóły znajdują się w logu Steam."
+                "language-change-unknown": "Aurelia nie przekazała powodu. Szczegóły znajdują się w logu Steam.",
+                "exe-not-found": "W {{path}} nie znaleziono pliku wykonywalnego gry",
+                "no-windows-build": "Ta gra Steam nie ma wpisu uruchamiania Windowsa, aby rozpocząć.",
+                "wine-not-ready": "Wine nie jest skonfigurowany poprawnie dla tej gry."
             },
             "executableNotFound": "Nie znaleziono pliku wykonywalnego",
             "executableNotFoundMessage": "Heroic nie mógł znaleźć pliku wykonywalnego tej gry. Wybierz go ręcznie w ustawieniach gry.",
@@ -121,7 +132,11 @@
                     "title": "Błąd podczas usuwania gry ze Steama"
                 }
             },
-            "steam-running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie."
+            "steam-running": "Uruchomiono Steama. Zamknij go i spróbuj ponownie.",
+            "steam-platform-switch": {
+                "title": "Nie udało się zmienić wersji gry"
+            },
+            "steam-move-no-library": "Wybierz folder biblioteki Steam, do którego chcesz przenieść grę."
         },
         "info": {
             "update": {
@@ -206,6 +221,9 @@
                     "message": "Heroic wykrył, że plikiem wykonywalnym dla \"{{title}}\" jest instalator ({{exe}}).\n\nHeroic spróbuje uruchomić go dyskretnie i zainstalować grę w folderze:\n{{path}}\n\nJeśli potem gra się nie uruchomi, otwórz ustawienia gry > Zaawansowane > Alternatywny plik exe i wybierz konkretny plik wykonywalny gry.\n\nKontynuować uruchamianie?",
                     "title": "Wykryto instalator"
                 }
+            },
+            "steam": {
+                "dlcChangeFailed": "Po {{attempts}} próbach Steam nie mógł zastosować zmiany DLC dla {{ids}}. Przełącz opcję DLC ponownie, aby ponowić próbę."
             }
         },
         "wineprefix": "Wybierz folder z prefiksem Wine",
@@ -239,7 +257,8 @@
             "cancel": "Anuluj",
             "keepCloud": "Użyj zapisów z chmury",
             "message": "Zapisy w chmurze i na dysku dla gry {{game}} się różnią. Wybierz kopię, którą chcesz zachować."
-        }
+        },
+        "windowsSteamPrefix": "Wybierz folder z prefiksem Steam dla Windowsa"
     },
     "button": {
         "cancel": "Anuluj",
@@ -275,7 +294,9 @@
             "previous_page": "Poprzednia strona",
             "search": "Wyszukaj",
             "url_bar": "Pasek URL",
-            "move_focus": "Oznacz element"
+            "move_focus": "Oznacz element",
+            "switch_tab": "Zmień kartę",
+            "toggle": "Przełącz"
         }
     },
     "docs": "Dokumentacja",
@@ -296,7 +317,9 @@
             "queue-time": "Dodano o",
             "start-time": "Rozpoczęto o",
             "type": "Typ",
-            "status": "Stan"
+            "status": "Stan",
+            "move-down": "Przesuń w dół",
+            "move-up": "Przesuń w górę"
         },
         "title": "Pobrane",
         "ETA": "Szacowany czas",
@@ -385,7 +408,19 @@
         "store": "Sklep",
         "title": "Tytuł gry",
         "modify": "Modyfikuj instalację",
-        "settings": "Ustawienia gry"
+        "settings": "Ustawienia gry",
+        "drm": {
+            "steam": "DRM od Steam",
+            "none": "Nie znaleziono DRM",
+            "denuvo": "Denuvo",
+            "noSteamHint": "Nie znaleziono wrappera DRM od Steam. Nie sprawdzano obecności DRM firm trzecich.",
+            "thirdParty": "DRM firm trzecich",
+            "steamworksHint": "Wykryto API Steamworks. Gra może wymagać klienta Steam.",
+            "steamworks": "Potrzebny Steam",
+            "steamHint": "Wykryto wrapper DRM od Steam. Gra wymaga klienta Steam.",
+            "noSteam": "Brak DRM od Steam",
+            "noneHint": "Nie znaleziono informacji o DRM Steam ani firm trzecich. Nie ma jednak gwarancji, że gra uruchomi się bez Steam."
+        }
     },
     "generic": {
         "error": {
@@ -432,7 +467,10 @@
         "categories_selected_one": "Wybrano {{count}} kategorię",
         "filters_applied_one": "Zastosowano {{count}} filtr",
         "show_bundles_only": "Z zestawów",
-        "show_free_only": "Darmowe"
+        "show_free_only": "Darmowe",
+        "itchio_bundle_category": "Zestaw itch.io",
+        "itchio_software_category": "Programy i assety itch.io",
+        "show_itchio_software_only": "Programy i assety itch.io"
     },
     "help": {
         "amdfsr": "Pełnoekranowy hack AMD FSR 1.0 działa tylko z GE-Proton/TKG na X11. Nie jest on dostępny w Protonie od Valve lub głównej gałęzi Wine i jest niekompatybilny z Wine-Wayland.",
@@ -475,7 +513,7 @@
         },
         "disable_logs": "Zaznacz to pole, aby wyłączyć większość zapisów w logach (krytyczne informacje są zawsze rejestrowane). Pamiętaj, aby ODZNACZYĆ to ustawienie przed zgłoszeniem jakiegokolwiek problemu.",
         "dxvknvapi": "DXVK-NVAPI jest implementacją NVAPI zbudowaną na postawie DXVK i natywnego NVAPI Linuksa, pozwala na używanie DLSS na GPU Nvidii.",
-        "disablePlaytimeSync": "Wyłącza synchronizację czasu gry z serwerem danego sklepu (obecnie jedynie GOG jest wspierany)",
+        "disablePlaytimeSync": "Wyłącza synchronizację czasu gry z serwerem danego sklepu",
         "gamescope": {
             "fpsLimiterNoFocus": "Limit klatek na sekundę, który gamescope powinien zastosować, jeżeli kursor nie jest skupiony na grze.",
             "upscaleMethod": "Metoda skalowania, która powinna być stosowana przez gamescope.",
@@ -534,7 +572,8 @@
         "useOptiScaler": "Wymaga GE-Proton, Proton-CachyOS lub umu-protonfixes. Przydatne na kartach graficznych AMD, gdy chcesz uruchomić FSR 4 w grach, które informują tylko o DLSS.",
         "umuGameId": "UMU używa GAMEID, aby zastosować poprawki Protona i metadane ze sklepu. Ustaw tę opcję, tylko gdy gry nie ma w bazie danych UMU lub zastosowane zostały złe poprawki.",
         "disableNTSync": "NTSync jest włączony automatycznie na jądrach w wersji 6.14 i nowszej. Jego wyłączenie jest przydatne tylko w przypadku rozwiązywania problemów z regresjami w konkretnych tytułach.",
-        "hdrMode": "Opcja Automatycznie pozwala grze i menedżerowi okien negocjować ustawienia HDR. Opcja Wymuś jest przydatna w menedżerach okien, które nie zgłaszają przestrzeni HDR (np. KDE Plasma lub Hyprland). Opcja Wyłączone wyłącza HDR w grach z wyblakłym lub uszkodzonym sygnałem."
+        "hdrMode": "Opcja Automatycznie pozwala grze i menedżerowi okien negocjować ustawienia HDR. Opcja Wymuś jest przydatna w menedżerach okien, które nie zgłaszają przestrzeni HDR (np. KDE Plasma lub Hyprland). Opcja Wyłączone wyłącza HDR w grach z wyblakłym lub uszkodzonym sygnałem.",
+        "aureliaLinuxRuntime": "Aurelia uruchamia gry Steam w kontenerze, którego używałby Steam. Wybierz inne środowisko uruchomieniowe lub nie wybieraj nic - wtedy gra uruchomi się na hoście. Zmiany stosowane przy następnym uruchomieniu."
     },
     "info": {
         "heroic": {
@@ -643,7 +682,9 @@
             "connected": "Połączono",
             "connected_as": "Połączono jako {{user}}",
             "not_connected": "Nie połączono"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronizacja zakończona",
@@ -917,7 +958,8 @@
                 "nile": "Log Amazon / Nile",
                 "zoom": "Log Zoom",
                 "itchio": "Log itch.io",
-                "steam": "Log Steam / Aurelia"
+                "steam": "Log Steam / Aurelia",
+                "humble": ""
             },
             "show-uploads": "Pokaż przesłane pliki logu",
             "error": "Błąd wewnętrzny przy odczytywaniu pliku logu",
@@ -974,7 +1016,8 @@
             "enableHelp": "Element pomocy",
             "cometSupport": "Wsparcie Comet",
             "umuSupport": "Używanie umu jako środowiska uruchomieniowego Proton",
-            "zoomPlatform": "Wsparcie platformy Zoom (tylko Linux)"
+            "zoomPlatform": "Wsparcie platformy Zoom (tylko Linux)",
+            "steamExperimentalSupport": ""
         },
         "frameless-window": {
             "confirmation": {
@@ -1086,7 +1129,8 @@
         "experimental_features_description": {
             "cometSupport": "Włącz funkcje GOG Galaxy, takie jak osiągnięcia i gra wieloosobowa",
             "enableHelp": "Pokaż panel pomocy wewnątrz aplikacji, wyjaśniający ustawienie, nad którym się znajdujesz",
-            "zoomPlatform": "Dodaj sklep platformy Zoom do swojej biblioteki"
+            "zoomPlatform": "Dodaj sklep platformy Zoom do swojej biblioteki",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Heroic"
@@ -1147,11 +1191,19 @@
                 "none": "Bez Steam: uruchamia grę bez Steam. Funkcje online i gry chronione zabezpieczeniami DRM mogą nie działać.",
                 "runtime": "Środowisko Steam w Wine: uruchamia wydzielonego klienta Steam wewnątrz Wine, gdy nie jest on zainstalowany w systemie."
             },
-            "installRuntime": "Zainstaluj środowisko Steam",
+            "installRuntime": "Zainstaluj Steam z Windowsa",
             "native": "Natywnie",
             "none": "Bez Steam",
-            "runtime": "Środowisko Steam w Wine",
-            "title": "Wariant gry do uruchomienia"
+            "runtime": "Steam z Windowsa",
+            "title": "Wariant gry do uruchomienia",
+            "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
+            "platformSwitchNoteNow": "Zmiana platformy spowoduje jej pobranie po zamknięciu ustawień.",
+            "steamRunning": "Otwarto Steam z Windowsa. Zaloguj się w jego oknie.",
+            "platformSwitchNote": "Zmiana platformy spowoduje jej pobranie przy następnym uruchomieniu.",
+            "signInOpened": "Zaloguj się w oknie Steam z Windowsa. Ta strona odświeży się automatycznie.",
+            "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
+            "signIn": "Zaloguj się do Steam z Windowsa",
+            "opening": "Otwieranie Steam z Windowsa…"
         },
         "addgamestoapplications-description": "Twórz skrót do aplikacji po zainstalowaniu gry.",
         "addgamestosteam-real-description": "Dodaj każdą z zainstalowanych gier do swojej biblioteki Steam jako jej skrót.",
@@ -1217,8 +1269,54 @@
         "legendary-api-timeout": "Czas oczekiwania na odpowiedź API Epic (w sekundach)",
         "legendary-api-timeout-description": "Jak długo narzędzie Legendary ma czekać na odpowiedź serwerów Epic, zanim zakończy działanie. Zwiększ tę wartość, jeśli ładowanie Twojej biblioteki Epic kończy się niepowodzeniem z powodu przekroczenia czasu żądania (tak może się dziać, gdy w bibliotece masz dużo gier).",
         "aureliaLinuxRuntime": {
-            "none": "Brak (uruchom na hoście)"
-        }
+            "none": "Brak (uruchom na hoście)",
+            "host": "bez kontenera",
+            "label": "Steam Linux Runtime",
+            "auto": "Automatycznie",
+            "autoNative": "Automatycznie ({{name}})"
+        },
+        "steam_linux_runtime": {
+            "enabled-description": "Jak w Steam: gry natywne używają środowiska, które wybierze dla nich Steam, zaś Proton uruchamia się w środowisku, które go wymaga. Gry mogą nadpisywać te opcje w swoich ustawieniach.",
+            "enabled": "Uruchom gry Steam w Steam Linux Runtime",
+            "auto-install-description": "Gdy ta opcja jest wyłączona, gra, której brakuje środowiska uruchomieniowego, uruchamia się bez niego.",
+            "auto-install": "Przed uruchomieniem pobierz brakujące pliki Steam Linux Runtime"
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "Nie udało się otworzyć Steam z Windowsa.",
+            "checking": "Sprawdzanie…",
+            "loginOpened": "Zaloguj się w oknie Steam z Windowsa, a następnie odśwież tę stronę.",
+            "notInstalled": "Steam z Windowsa nie jest zainstalowany. Zainstaluj go, aby zagrać w gry z Windowsa chronione DRM od Steama na macOS.",
+            "running": "Steam z Windowsa jest włączony. Zaloguj się w jego oknie.",
+            "notSignedIn": "Steam z Windowsa jest zainstalowany, ale nie zalogowano się w nim.",
+            "install": "Zainstaluj Steam z Windowsa",
+            "opening": "Otwieranie Steam z Windowsa…",
+            "signIn": "Zaloguj się do Steam z Windowsa",
+            "ready": "Steam z Windowsa jest gotowy.",
+            "unsupported": "Ta wersja Aurelia nie wspiera Steam z Windowsa.",
+            "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
+            "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
+            "wineVersionAutomatic": "Automatycznie (zalecane)",
+            "runnerMissing": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
+        },
+        "steamPlatformSwitchInstall-description": "Rozpocznij pobieranie po wybraniu wersji gry ze Steam (pod Linuksa bądź pod Windowsa), gdy zamkniesz ustawienia gry, a nie przy jej następnym uruchomieniu",
+        "windowsSteamPrefix": "Prefiks Steam z Windowsa",
+        "steamPlatformSwitchInstall": "Pobierz wersje gry ze Steam po przełączeniu",
+        "disableHumbleAffiliateDescription": "Kupowanie gier na GOG przez Heroic wspiera rozwój projektu.",
+        "aurelia-idle-timeout-never": "Nigdy",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1419,7 +1517,9 @@
                 "nextPage": "Przewiń w dół",
                 "reset": "Zresetuj do ustawień domyślnych",
                 "back": "Wróć",
-                "guide": "Tryb konsolowy"
+                "guide": "Tryb konsolowy",
+                "nextTab": "Następna karta",
+                "prevTab": "Poprzednia karta"
             },
             "detected": {
                 "empty": "Nie wykryto kontrolera. Naciśnij na nim jakiś przycisk, dzięki czemu poinformuje o nim system.",
@@ -1905,6 +2005,11 @@
             "description": "Heroic może używać linków afiliacyjnych GOG-a, gdy odwiedzasz ten sklep. Jeśli kupisz coś po kliknięciu w to przez Heroic, GOG podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier ani innych rzeczy związanych z Twoimi zakupami: GOG wie tylko o tym, że ktoś trafił do nich przez Heroic. Ta opcja jest domyślnie wyłączona; możesz to zmienić, jeśli chcesz, w Zaawansowanych ustawieniach Heroic.",
             "title": "Wspieraj Heroic zakupami na GOG-u",
             "toggle": "Użyj linków afiliacyjnych GOG-a"
+        },
+        "humblePrompt": {
+            "title": "Wspieraj Heroic zakupami na GOG-u",
+            "toggle": "",
+            "description": ""
         }
     },
     "Community": "Społeczność",
@@ -2193,7 +2298,12 @@
         "position": "{{index}} z {{total}}",
         "roleDescription": "karuzela",
         "show": "Pokaż obraz {{index}}",
-        "slide": "slajd"
+        "slide": "slajd",
+        "next": "Następny obraz",
+        "previous": "Poprzedni obraz",
+        "close": "Zamknij widok pełnoekranowy",
+        "expand": "Wyświetl obraz na pełnym ekranie",
+        "loading": "Ładowanie obrazu"
     },
     "uncategorized": "Bez kategorii",
     "zoom": {
@@ -2216,5 +2326,9 @@
             "loading": "Ładowanie plików…",
             "retry": "Spróbuj ponownie"
         }
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

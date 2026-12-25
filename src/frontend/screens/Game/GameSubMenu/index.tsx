@@ -14,7 +14,7 @@ import { NavLink } from 'react-router-dom'
 import { CircularProgress, SvgIcon } from '@mui/material'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
-import { steamCompatdataPrefix } from 'frontend/helpers/steamPrefix'
+import { steamCompatdataPrefix } from 'common/steamPrefix'
 import GameContext from '../GameContext'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import useGlobalState from 'frontend/state/GlobalStateV2'
@@ -333,7 +333,10 @@ export default function GamesSubmenu({
     !isThirdPartyManaged
 
   const hasWine =
-    !is.win && !is.native && gameSettings?.wineVersion.type !== 'crossover'
+    isInstalled &&
+    !is.win &&
+    !is.native &&
+    gameSettings?.wineVersion.type !== 'crossover'
 
   const onBrowseFiles = useCallback(() => {
     const path = gameInfo.install.install_path || gameInfo.folder_name

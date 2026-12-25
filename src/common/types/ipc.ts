@@ -95,6 +95,8 @@ import type {
   SteamWindowsRuntimeStatus
 } from './steam'
 import { ParsedProtonShorctut } from './proton_shorctuts'
+import type { IOptions as SanitizeHtmlOptions } from 'sanitize-html'
+import { HumbleBundleUserInfo } from './humble_bundle'
 
 // ts-prune-ignore-next
 interface SyncIPCFunctions {
@@ -140,6 +142,11 @@ interface SyncIPCFunctions {
   addShortcut: (appName: string, runner: Runner, fromMenu: boolean) => void
   removeShortcut: (appName: string, runner: Runner) => void
   removeFromDMQueue: (appName: string) => void
+  reorderDMQueueItem: (
+    appName: string,
+    targetAppName: string,
+    place: 'before' | 'after'
+  ) => void
   clearDMFinished: () => void
   abort: (id: string) => void
   'connectivity-changed': (newStatus: ConnectivityStatus) => void
@@ -199,6 +206,8 @@ interface TestSyncIPCFunctions {
   resetGogdlCommandStub: () => void
   setNileCommandStub: (stubs: RunnerCommandStub[]) => void
   resetNileCommandStub: () => void
+  setDMQueueStub: (elements: DMQueueElement[]) => void
+  resetDMQueueStub: () => void
 }
 
 // ts-prune-ignore-next
@@ -281,8 +290,14 @@ interface AsyncIPCFunctions {
     resolve: 'cloud' | 'local'
   ) => Promise<SteamCloudSyncStatus>
   listSteamCloudFiles: (appName: string) => Promise<SteamCloudFile[]>
-  getSteamInstallLibraries: () => Promise<SteamInstallLibrary[]>
+  getSteamInstallLibraries: (
+    platform?: InstallPlatform
+  ) => Promise<SteamInstallLibrary[]>
   getSteamDownloadLimit: () => Promise<number>
+  getAureliaIdleTimeout: () => Promise<number | undefined>
+  setAureliaIdleTimeout: (minutes: number) => Promise<number>
+  getAureliaExitWithHeroic: () => Promise<boolean | undefined>
+  setAureliaExitWithHeroic: (enabled: boolean) => Promise<boolean>
   setSteamDownloadLimit: (kbit: number) => Promise<number>
   getSteamPlatformSwitchInstall: () => Promise<'play' | 'switch' | undefined>
   setSteamPlatformSwitchInstall: (
@@ -312,6 +327,15 @@ interface AsyncIPCFunctions {
     status: 'done' | 'error'
     error?: string
   }>
+  setSteamWineRunner: (bin: string) => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  stopSteamWineRuntime: () => Promise<{
+    status: 'done' | 'error'
+    error?: string
+  }>
+  getHumbleBundleUserInfo: () => Promise<HumbleBundleUserInfo | undefined>
   isLoggedIn: () => boolean
   login: (sid: string) => Promise<{
     status: 'done' | 'failed'
@@ -320,6 +344,10 @@ interface AsyncIPCFunctions {
   authGOG: (code: string) => Promise<{
     status: 'done' | 'error'
     data?: UserData
+  }>
+  authHumbleBundle: () => Promise<{
+    status: 'done' | 'error'
+    data?: HumbleBundleUserInfo
   }>
   authAmazon: (data: NileRegisterData) => Promise<{
     status: 'done' | 'failed'
@@ -347,6 +375,7 @@ interface AsyncIPCFunctions {
   logoutLegendary: () => Promise<void>
   logoutAmazon: () => Promise<void>
   logoutItchio: () => Promise<void>
+  logoutHumble: () => Promise<void>
 
   getAlternativeWine: () => Promise<WineInstallation[]>
   readConfig: (config_class: 'library' | 'user') => Promise<GameInfo[] | string>
@@ -515,6 +544,7 @@ interface AsyncIPCFunctions {
   getGogWishlist: () => Promise<string[]>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
+  sanitizeHtml: (input: string, options?: SanitizeHtmlOptions) => string
   'steamgriddb.hasApiKey': () => Promise<boolean>
   'steamgriddb.setApiKey': (key: string) => Promise<void>
   'steamgriddb.searchGame': (

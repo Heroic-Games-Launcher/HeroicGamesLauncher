@@ -32,6 +32,12 @@ export const advancedSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.disableGOGAffiliate'
   },
   {
+    id: 'disableHumbleAffiliate',
+    tab: 'advanced',
+    sectionKey: 'settings.section.behaviour',
+    titleKey: 'setting.disableHumbleAffiliate'
+  },
+  {
     id: 'disableAnticheatCheck',
     tab: 'advanced',
     sectionKey: 'settings.section.behaviour',

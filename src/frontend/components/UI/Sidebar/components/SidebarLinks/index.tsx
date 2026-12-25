@@ -31,6 +31,7 @@ export default function SidebarLinks() {
     gog,
     zoom,
     itchio,
+    humbleBundle,
     platform,
     disableDiscounts,
     refreshLibrary,
@@ -53,7 +54,8 @@ export default function SidebarLinks() {
       (gog.username && !gog.library.length) ||
       (amazon.user_id && !amazon.library.length) ||
       (zoom.username && !zoom.library.length) ||
-      (itchio.username && !itchio.library.length)
+      (itchio.username && !itchio.library.length) ||
+      (humbleBundle.email && !humbleBundle.library.length)
     if (shouldRefresh) {
       return refreshLibrary({ runInBackground: true })
     }

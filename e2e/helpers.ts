@@ -50,6 +50,7 @@ async function resetAllStubs(app: ElectronApplication) {
   await resetLegendaryCommandStub(app)
   await resetGogdlCommandStub(app)
   await resetNileCommandStub(app)
+  await resetDMQueueStub(app)
 }
 
 async function resetLegendaryCommandStub(app: ElectronApplication) {
@@ -70,9 +71,16 @@ async function resetNileCommandStub(app: ElectronApplication) {
   })
 }
 
+async function resetDMQueueStub(app: ElectronApplication) {
+  await app.evaluate(({ ipcMain }) => {
+    ipcMain.emit('resetDMQueueStub')
+  })
+}
+
 export {
   electronTest,
   resetLegendaryCommandStub,
   resetGogdlCommandStub,
-  resetNileCommandStub
+  resetNileCommandStub,
+  resetDMQueueStub
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { InstallProgress, Runner } from 'common/types'
 import { useInstallProgress } from 'frontend/state/InstallProgress'
 
@@ -19,18 +19,25 @@ export const hasProgress = (appName: string, runner: Runner) => {
     }
   )
 
+  // A late or resumed update can report a lower counter than the one
+  // already shown; never display a percent below the highest shown.
+  const maxPercentRef = useRef(previousProgress.percent ?? 0)
+
   const calculatePercent = useCallback(
     (newProgress: InstallProgress) => {
+      let percent = newProgress.percent
       // current/100 * (100-heroic_stored) + heroic_stored
-      if (newProgress.percent && previousProgress.percent) {
-        const currentPercent = newProgress.percent
-        const storedPercent = previousProgress.percent
-        const newPercent: number = Math.round(
-          (currentPercent / 100) * (100 - storedPercent) + storedPercent
+      if (percent && previousProgress.percent) {
+        percent = Math.round(
+          (percent / 100) * (100 - previousProgress.percent) +
+            previousProgress.percent
         )
-        return newPercent
       }
-      return newProgress.percent
+      if (percent === undefined) {
+        return percent
+      }
+      maxPercentRef.current = Math.max(maxPercentRef.current, percent)
+      return maxPercentRef.current
     },
     [previousProgress]
   )
@@ -38,6 +45,21 @@ export const hasProgress = (appName: string, runner: Runner) => {
   const installationProgress = useInstallProgress(
     (state) => state[`${appName}_${runner}`]
   )
+
+  const hadInstallationProgressRef = useRef(false)
+
+  // clearInstallProgress removes the store entry on done/error; following
+  // that transition restarts the clamp for the next install.
+  useEffect(() => {
+    if (installationProgress) {
+      hadInstallationProgressRef.current = true
+      return
+    }
+    if (hadInstallationProgressRef.current) {
+      maxPercentRef.current = 0
+      hadInstallationProgressRef.current = false
+    }
+  }, [installationProgress])
 
   useEffect(() => {
     if (installationProgress) {

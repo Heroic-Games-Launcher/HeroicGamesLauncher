@@ -60,6 +60,7 @@
         "accountName": "Logige sisse konto nimega",
         "signingIn": "Sisselogimine…",
         "password": "Parool",
-        "welcome": "Logi sisse Steami"
+        "welcome": "Logi sisse Steami",
+        "loadingLibrary": "Sisse logitud, laen teie varamut…"
     }
 }

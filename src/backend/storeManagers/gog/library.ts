@@ -7,6 +7,7 @@ import {
   GOGImportData,
   ExecResult,
   CallRunnerOptions,
+  InstallPlatform,
   LaunchOption
 } from 'common/types'
 import {
@@ -1126,6 +1127,17 @@ export default class GOGLibraryManager implements LibraryManager {
       ?.replace('{formatter}', '')
       .replace('{ext}', 'jpg')
 
+    const isMacNative = Boolean(
+      info.supported_operating_systems.find((os) => os.slug === 'osx')
+    )
+    const isLinuxNative = Boolean(
+      info.supported_operating_systems.find((os) => os.slug === 'linux')
+    )
+    const availablePlatforms: InstallPlatform[] = []
+    if (isLinuxNative) availablePlatforms.push('linux')
+    if (isMacNative) availablePlatforms.push('Mac')
+    availablePlatforms.push('Windows')
+
     const object: GameInfo = {
       runner: 'gog',
       developer: info.game.developers.map((dev) => dev.name).join(', '),
@@ -1151,12 +1163,9 @@ export default class GOGLibraryManager implements LibraryManager {
       save_folder: '',
       title: ((info.title['*'] || info.game.title['*']) ?? '').trim(),
       canRunOffline: true,
-      is_mac_native: Boolean(
-        info.supported_operating_systems.find((os) => os.slug === 'osx')
-      ),
-      is_linux_native: Boolean(
-        info.supported_operating_systems.find((os) => os.slug === 'linux')
-      ),
+      is_mac_native: isMacNative,
+      is_linux_native: isLinuxNative,
+      availablePlatforms,
       thirdPartyManagedApp: undefined
     }
 
@@ -1372,6 +1381,9 @@ export default class GOGLibraryManager implements LibraryManager {
     certificate?: string,
     accessToken?: string
   ): Promise<{ isUpdated: boolean; data?: GamesDBData | undefined }> {
+    if (store == 'humble-bundle') {
+      store = 'humble'
+    }
     const pieceId = `${store}_${game_id}`
     const cachedData = !forceUpdate ? apiInfoCache.get(pieceId) : null
     if (cachedData && cachedData?.id && !forceUpdate) {

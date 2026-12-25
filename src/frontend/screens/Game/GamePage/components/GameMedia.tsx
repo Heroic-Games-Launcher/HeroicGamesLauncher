@@ -17,7 +17,8 @@ const STORE_NAMES: Record<string, string> = {
   nile: 'Amazon Games',
   zoom: 'ZOOM',
   itchio: 'itch.io',
-  sideload: 'Sideloaded'
+  sideload: 'Sideloaded',
+  'humble-bundle': 'Humble Bundle'
 }
 
 const GameMedia = ({ gameInfo }: Props) => {

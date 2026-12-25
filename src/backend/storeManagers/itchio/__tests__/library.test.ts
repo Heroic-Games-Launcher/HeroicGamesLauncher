@@ -38,7 +38,6 @@ jest.mock('backend/logger', () => ({
   logError: jest.fn(),
   LogPrefix: { Itchio: 'Itchio' }
 }))
-jest.mock('backend/constants/environment', () => ({ isLinux: true }))
 jest.mock('backend/importExport/constants', () => ({ BACKUP_PATHS: {} }))
 
 type ButlerdHandler = (params: Record<string, unknown>) => unknown
@@ -187,6 +186,68 @@ describe('itch.io library refresh', () => {
     await new ItchioLibraryManager().refresh()
 
     expect(refreshedLibrary()).toHaveLength(1)
+  })
+
+  it('marks games with a Linux upload as native on Linux', async () => {
+    mockButlerd({
+      'Fetch.ProfileOwnedKeys': () => ({
+        items: [
+          {
+            id: 1,
+            gameId: 40,
+            game: { ...makeGame(40, 'Linux only'), platforms: { linux: true } }
+          },
+          {
+            id: 2,
+            gameId: 41,
+            game: {
+              ...makeGame(41, 'Linux and Windows'),
+              platforms: { linux: true, windows: true }
+            }
+          },
+          {
+            id: 3,
+            gameId: 42,
+            game: {
+              ...makeGame(42, 'Windows only'),
+              platforms: { windows: true }
+            }
+          },
+          {
+            id: 4,
+            gameId: 43,
+            game: {
+              ...makeGame(43, 'All platforms'),
+              platforms: { linux: true, osx: true, windows: true }
+            }
+          }
+        ]
+      }),
+      'Fetch.ProfileBundleOwnerships': () => ({}),
+      'Fetch.ProfileOwnedBundles': () => ({ items: [] }),
+      'Fetch.ProfileCollections': () => ({ items: [] })
+    })
+
+    await new ItchioLibraryManager().refresh()
+
+    const library = refreshedLibrary()
+    const linuxOnly = libraryEntry(library, 'Linux only')
+    expect(linuxOnly.is_linux_native).toBe(true)
+    expect(linuxOnly.availablePlatforms).toEqual(['linux'])
+
+    const both = libraryEntry(library, 'Linux and Windows')
+    expect(both.is_linux_native).toBe(true)
+    expect(both.availablePlatforms).toEqual(['linux', 'Windows'])
+
+    const windowsOnly = libraryEntry(library, 'Windows only')
+    expect(windowsOnly.is_linux_native).toBe(false)
+    expect(windowsOnly.availablePlatforms).toEqual(['Windows'])
+
+    expect(libraryEntry(library, 'All platforms').availablePlatforms).toEqual([
+      'linux',
+      'Mac',
+      'Windows'
+    ])
   })
 
   it('keeps the owned games when the bundle/collection sources fail', async () => {

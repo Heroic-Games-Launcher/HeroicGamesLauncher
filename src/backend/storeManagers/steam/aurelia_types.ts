@@ -61,6 +61,8 @@ export interface AureliaLibraryGame {
   size_on_disk?: number | null
   // Store type, or "Removed"/"Delisted"
   type?: string | null
+  // PICS type, `list --license` only
+  pics_type?: string | null
 }
 
 interface AureliaDlcEntry {
@@ -119,10 +121,32 @@ export interface AureliaDryRunResponse {
   languages?: string[]
   default_language?: string | null
   installed_language?: string | null
+  // Base game only, newer Aurelia
+  base?: AureliaInstallSize
+  dlcs?: AureliaDryRunDlc[]
+}
+
+interface AureliaInstallSize {
+  download_size: number
+  disk_size: number
+}
+
+/** A DLC with its own depots. */
+interface AureliaDryRunDlc extends AureliaInstallSize {
+  app_id: number
+  name?: string | null
+  // null when Steam didn't answer
+  owned?: boolean | null
+  selected?: boolean
 }
 
 export interface AureliaConfigShowResponse {
   steam_library_path: string
+}
+
+/** Result of `aurelia config daemon-idle-timeout --json`. */
+export interface AureliaDaemonIdleTimeoutResponse {
+  daemon_idle_timeout_mins: number
 }
 
 /** Result of `aurelia config download-limit --json`. */

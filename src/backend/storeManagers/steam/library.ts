@@ -49,6 +49,7 @@ import type { SteamInstallLibrary } from 'common/types/steam'
 import { join } from 'path'
 import SteamGame from './games'
 import { dryRunLanguages } from './languages'
+import { dryRunDlcs } from './install_dlcs'
 import { withLinuxRuntimeEvents } from './linux_runtime'
 import {
   notifyRecentGamesChanged,
@@ -60,6 +61,7 @@ import type {
   AureliaLaunchOptionsResponse,
   AureliaDryRunResponse
 } from './aurelia_types'
+import { recoverOfflinePresence } from './offline_presence'
 
 const library: Map<string, GameInfo> = new Map()
 
@@ -80,6 +82,8 @@ export default class SteamLibraryManager implements LibraryManager {
   async init(): Promise<void> {
     if (!isSteamSupported()) return
     await this.refresh()
+    // Heroic quit mid offline game
+    void recoverOfflinePresence()
     // Offline start keeps the cache
     if (!isOnline()) runOnceWhenOnline(async () => this.refresh())
   }
@@ -153,30 +157,12 @@ export default class SteamLibraryManager implements LibraryManager {
         continue
       }
       if (!isLibraryApp(game)) continue
-      const appId = String(game.app_id)
-      const info = this.steamToUnifiedInfo(game)
+      this.addGame(game)
+    }
 
-      // The game is only shown via Steam Family sharing when the user doesn't
-      // own a license for it themselves.
-      if (game.is_family_shared) {
-        info.isFamilyShare = true
-      }
-
-      if (game.type === 'Removed') {
-        info.storeStatus = 'removed'
-      } else if (game.type === 'Delisted') {
-        info.storeStatus = 'delisted'
-      }
-
-      if (game.is_installed && game.install_path) {
-        const installed = this.toInstalledInfo(appId, game)
-        info.is_installed = true
-        info.install = installed
-        installedGames.set(appId, installed)
-      }
-
-      library.set(appId, info)
-      sendFrontendMessage('pushGameToLibrary', info)
+    // Hidden unless "Hidden" filter ticked
+    for (const game of await this.listLicenseOnlyGames()) {
+      if (!library.has(String(game.app_id))) this.addGame(game, true)
     }
 
     installedGamesStore.set('installed', Array.from(installedGames.values()))
@@ -207,6 +193,61 @@ export default class SteamLibraryManager implements LibraryManager {
     logInfo(`Found ${library.size} Steam games`, LogPrefix.Steam)
 
     return { stdout: 'Library refreshed', stderr: '' }
+  }
+
+  /** Stores and pushes one `list` entry. */
+  private addGame(game: AureliaLibraryGame, licenseOnly = false): void {
+    const appId = String(game.app_id)
+    const info = this.steamToUnifiedInfo(game)
+
+    // The game is only shown via Steam Family sharing when the user doesn't
+    // own a license for it themselves.
+    if (game.is_family_shared) {
+      info.isFamilyShare = true
+    }
+    if (licenseOnly) {
+      info.licenseOnly = true
+    }
+
+    if (game.type === 'Removed') {
+      info.storeStatus = 'removed'
+    } else if (game.type === 'Delisted') {
+      info.storeStatus = 'delisted'
+    }
+
+    if (game.is_installed && game.install_path) {
+      const installed = this.toInstalledInfo(appId, game)
+      info.is_installed = true
+      info.install = installed
+      installedGames.set(appId, installed)
+    }
+
+    library.set(appId, info)
+    sendFrontendMessage('pushGameToLibrary', info)
+  }
+
+  /** Licensed games `GetOwnedGames` may skip. */
+  private async listLicenseOnlyGames(): Promise<AureliaLibraryGame[]> {
+    try {
+      const games = await runAurelia<unknown>([
+        'list',
+        '--license',
+        '--filter',
+        'Game;Delisted;Removed'
+      ])
+      if (!Array.isArray(games)) return []
+      // Filter also admits removed DLC
+      return games.filter(
+        (game): game is AureliaLibraryGame =>
+          isLibraryGame(game) && game.pics_type?.toLowerCase() === 'game'
+      )
+    } catch (error) {
+      logWarning(
+        ['Unable to list licensed Steam games', describeError(error)],
+        LogPrefix.Steam
+      )
+      return []
+    }
   }
 
   /**
@@ -356,6 +397,7 @@ export default class SteamLibraryManager implements LibraryManager {
           manifest: {
             download_size: dryRun.download_size,
             disk_size: dryRun.disk_size,
+            ...(dryRun.base ? { base: dryRun.base } : {}),
             ...dryRunLanguages(dryRun)
           },
           game: {
@@ -367,7 +409,7 @@ export default class SteamLibraryManager implements LibraryManager {
             external_activation: '',
             is_dlc: false,
             launch_options: launchOptions,
-            owned_dlc: [],
+            owned_dlc: dryRunDlcs(dryRun),
             platform_versions: {},
             title: game?.title ?? appName
           },
@@ -516,11 +558,13 @@ export default class SteamLibraryManager implements LibraryManager {
    * installed into, with each drive's free space. Backs the install dialog's
    * drive-selection dropdown.
    */
-  async getInstallLibraries(): Promise<SteamInstallLibrary[]> {
+  async getInstallLibraries(
+    platform?: InstallPlatform
+  ): Promise<SteamInstallLibrary[]> {
     if (!isSteamSupported()) {
       return []
     }
-    return getSteamInstallLibraries()
+    return getSteamInstallLibraries(platform)
   }
 
   async getLaunchOptions(appName: string): Promise<LaunchOption[]> {

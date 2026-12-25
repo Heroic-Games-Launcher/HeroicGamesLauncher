@@ -67,6 +67,7 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
   const [phase, setPhase] = useState<Phase>('idle')
   const [error, setError] = useState<string | false>(false)
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
+  const [authenticated, setAuthenticated] = useState(false)
 
   const [qrUrl, setQrUrl] = useState<string | null>(null)
   const [qrScanned, setQrScanned] = useState(false)
@@ -82,6 +83,11 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
     if (!mounted.current) return
     onSuccess?.()
     backdropClick()
+  }
+
+  // Swap the form for a spinner
+  const markAuthenticated = () => {
+    if (mounted.current) setAuthenticated(true)
   }
 
   // Typed QR outcomes from the backend.
@@ -124,7 +130,7 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
       })
     ]
 
-    void steam.loginQr().then((result) => {
+    void steam.loginQr(markAuthenticated).then((result) => {
       qrDone.current = true
       if (result.status === 'done') {
         finish()
@@ -186,7 +192,7 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
     // Steam rejects two concurrent auth sessions
     window.api.cancelSteamQrLogin()
     loginActive.current = true
-    const result = await steam.login({ username, password })
+    const result = await steam.login({ username, password }, markAuthenticated)
     loginActive.current = false
     if (!mounted.current) return
     if (result.status === 'done') {
@@ -252,116 +258,136 @@ function SteamLoginForm({ backdropClick, onSuccess }: Props) {
           <strong>{t('steam.welcome', 'Sign in to Steam')}</strong>
         </div>
 
-        <div className="steam-login-columns">
-          <div className="steam-login-column steam-credentials">
-            <span className="steam-section-title">
-              {t('steam.accountName', 'Sign in with account name')}
-            </span>
-            <label className="steam-field-label" htmlFor="steam-username">
-              {t('steam.username', 'Username')}
-            </label>
-            <input
-              id="steam-username"
-              type="text"
-              className="sid-input"
-              placeholder={t('steam.username', 'Username')}
-              value={username}
-              autoFocus
-              disabled={busy}
-              onChange={(e) => setUsername(e.target.value)}
-            />
-            <label className="steam-field-label" htmlFor="steam-password">
-              {t('steam.password', 'Password')}
-            </label>
-            <input
-              id="steam-password"
-              type="password"
-              className="sid-input"
-              placeholder={t('steam.password', 'Password')}
-              value={password}
-              disabled={busy}
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !primaryDisabled && phase === 'idle') {
-                  void handleLogin()
-                }
-              }}
-            />
-
-            {phase === 'guard' && (
-              <>
-                <label className="steam-field-label" htmlFor="steam-guard">
-                  {guardLabel}
-                </label>
-                <input
-                  id="steam-guard"
-                  type="text"
-                  className="sid-input"
-                  placeholder={t('steam.guard.placeholder', 'Steam Guard code')}
-                  value={code}
-                  autoFocus
-                  onChange={(e) => setCode(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') handleSubmitCode()
-                  }}
-                />
-              </>
-            )}
-
-            {phase === 'device' && (
-              <Alert variant="info">
-                {t(
-                  'steam.guard.deviceConfirmation',
-                  'Approve this sign-in in your Steam Mobile app.'
-                )}
-              </Alert>
-            )}
-
-            {phase === 'submitting' && (
+        <div className="steam-login-body">
+          {authenticated && (
+            <div className="steam-login-success" role="status">
+              <Icon glyph={RefreshCw} size="lg" className="lucide-spin" />
               <p className="steam-status">
-                {spinner}
-                {statusMessage ?? t('steam.signingIn', 'Signing in…')}
+                {t('steam.loadingLibrary', 'Signed in, loading your library…')}
               </p>
-            )}
+            </div>
+          )}
+          <div
+            className={`steam-login-columns${authenticated ? ' is-hidden' : ''}`}
+            aria-hidden={authenticated}
+          >
+            <div className="steam-login-column steam-credentials">
+              <span className="steam-section-title">
+                {t('steam.accountName', 'Sign in with account name')}
+              </span>
+              <label className="steam-field-label" htmlFor="steam-username">
+                {t('steam.username', 'Username')}
+              </label>
+              <input
+                id="steam-username"
+                type="text"
+                className="sid-input"
+                placeholder={t('steam.username', 'Username')}
+                value={username}
+                autoFocus
+                disabled={busy}
+                onChange={(e) => setUsername(e.target.value)}
+              />
+              <label className="steam-field-label" htmlFor="steam-password">
+                {t('steam.password', 'Password')}
+              </label>
+              <input
+                id="steam-password"
+                type="password"
+                className="sid-input"
+                placeholder={t('steam.password', 'Password')}
+                value={password}
+                disabled={busy}
+                onChange={(e) => setPassword(e.target.value)}
+                onKeyDown={(e) => {
+                  if (
+                    e.key === 'Enter' &&
+                    !primaryDisabled &&
+                    phase === 'idle'
+                  ) {
+                    void handleLogin()
+                  }
+                }}
+              />
 
-            {error && <Alert variant="error">{error}</Alert>}
+              {phase === 'guard' && (
+                <>
+                  <label className="steam-field-label" htmlFor="steam-guard">
+                    {guardLabel}
+                  </label>
+                  <input
+                    id="steam-guard"
+                    type="text"
+                    className="sid-input"
+                    placeholder={t(
+                      'steam.guard.placeholder',
+                      'Steam Guard code'
+                    )}
+                    value={code}
+                    autoFocus
+                    onChange={(e) => setCode(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') handleSubmitCode()
+                    }}
+                  />
+                </>
+              )}
 
-            <Button
-              variant="primary"
-              fullWidth
-              className="steam-signin-btn"
-              onClick={onPrimary}
-              disabled={primaryDisabled}
-            >
-              {primaryLabel()}
-            </Button>
-          </div>
-
-          <div className="steam-login-divider" role="separator"></div>
-
-          <div className="steam-login-column steam-qr-column">
-            <span className="steam-section-title">
-              {t('steam.qr.title', 'Or sign in with QR')}
-            </span>
-            {qrUrl && !qrScanned ? (
-              <div className="steam-qr-code">
-                <QRCodeSVG value={qrUrl} size={200} marginSize={2} />
-              </div>
-            ) : (
-              <div className="steam-qr-placeholder">{spinner}</div>
-            )}
-            <p className="steam-qr-caption">
-              {qrScanned
-                ? t(
-                    'steam.qr.scanned',
-                    'Scanned, approve the sign-in in your Steam Mobile app.'
-                  )
-                : t(
-                    'steam.qr.caption',
-                    'Use the Steam Mobile App to sign in via QR'
+              {phase === 'device' && (
+                <Alert variant="info">
+                  {t(
+                    'steam.guard.deviceConfirmation',
+                    'Approve this sign-in in your Steam Mobile app.'
                   )}
-            </p>
-            {qrError && <Alert variant="error">{qrError}</Alert>}
+                </Alert>
+              )}
+
+              {phase === 'submitting' && (
+                <p className="steam-status">
+                  {spinner}
+                  {statusMessage ?? t('steam.signingIn', 'Signing in…')}
+                </p>
+              )}
+
+              {error && <Alert variant="error">{error}</Alert>}
+
+              <Button
+                variant="primary"
+                fullWidth
+                className="steam-signin-btn"
+                onClick={onPrimary}
+                disabled={primaryDisabled}
+              >
+                {primaryLabel()}
+              </Button>
+            </div>
+
+            <div className="steam-login-divider" role="separator"></div>
+
+            <div className="steam-login-column steam-qr-column">
+              <span className="steam-section-title">
+                {t('steam.qr.title', 'Or sign in with QR')}
+              </span>
+              {qrUrl && !qrScanned ? (
+                <div className="steam-qr-code">
+                  <QRCodeSVG value={qrUrl} size={200} marginSize={2} />
+                </div>
+              ) : (
+                <div className="steam-qr-placeholder">{spinner}</div>
+              )}
+              <p className="steam-qr-caption">
+                {qrScanned
+                  ? t(
+                      'steam.qr.scanned',
+                      'Scanned, approve the sign-in in your Steam Mobile app.'
+                    )
+                  : t(
+                      'steam.qr.caption',
+                      'Use the Steam Mobile App to sign in via QR'
+                    )}
+              </p>
+              {qrError && <Alert variant="error">{qrError}</Alert>}
+            </div>
           </div>
         </div>
       </div>

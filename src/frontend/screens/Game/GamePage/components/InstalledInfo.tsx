@@ -15,7 +15,7 @@ import { GameInfo } from 'common/types'
 import { DetailList } from 'frontend/components/UI'
 import type { DetailItem } from 'frontend/components/UI/DetailList'
 import GameContext from '../../GameContext'
-import { steamCompatdataPrefix } from 'frontend/helpers/steamPrefix'
+import { steamCompatdataPrefix } from 'common/steamPrefix'
 import { useCloudSaveDetail } from './CloudSavesSync'
 
 interface Props {

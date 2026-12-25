@@ -60,6 +60,7 @@
         "signingIn": "Logowanie…",
         "submitCode": "Prześlij kod",
         "username": "Nazwa użytkownika",
-        "welcome": "Zaloguj się do Steam"
+        "welcome": "Zaloguj się do Steam",
+        "loadingLibrary": "Zalogowano. Ładowanie Twojej biblioteki…"
     }
 }

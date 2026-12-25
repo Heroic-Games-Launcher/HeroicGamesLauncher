@@ -1,10 +1,4 @@
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  rmSync,
-  statSync
-} from 'graceful-fs'
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'graceful-fs'
 import { basename, dirname, join, resolve } from 'path'
 
 import {
@@ -66,6 +60,13 @@ import {
   ItchioInstallInfo,
   ItchioUpload
 } from 'common/types/itchio'
+import {
+  pickLaunchCandidate,
+  isDebugSymbolFile,
+  type ButlerdVerdict
+} from './launchCandidate'
+import { ensureExecutablePermission } from './executable'
+import { resolveAppBundleExecutable, scanForExecutable } from './scanExecutable'
 import { getItchioScreenshots } from './screenshots'
 import { withTimeout } from 'backend/utils/with_timeout'
 
@@ -79,19 +80,6 @@ interface InstallQueueResult {
   installFolder: string
   stagingFolder: string
   caveId: string
-}
-
-interface ButlerdVerdictCandidate {
-  path: string
-  size?: number
-  // butlerd flavor: 'linux'|'macos'|'windows'|'love'|'jar'|'html'|'script'|...
-  flavor?: string
-  arch?: string
-}
-
-interface ButlerdVerdict {
-  basePath?: string
-  candidates?: ButlerdVerdictCandidate[]
 }
 
 interface ButlerdCave {
@@ -199,41 +187,6 @@ async function adoptOrClearExistingCaves(
   return false
 }
 
-// `.app` is a directory; spawn() needs the inner Mach-O at
-// Contents/MacOS/<bin>. Returns the largest executable-bit file there
-// (helpers are usually small).
-function resolveAppBundleExecutable(
-  appBundlePath: string
-): { path: string; size: number } | undefined {
-  const macOsDir = join(appBundlePath, 'Contents', 'MacOS')
-  let entries: string[]
-  try {
-    entries = readdirSync(macOsDir)
-  } catch {
-    return undefined
-  }
-  let best: { path: string; size: number } | undefined
-  for (const name of entries) {
-    if (name.startsWith('.')) continue
-    const full = join(macOsDir, name)
-    try {
-      const s = statSync(full)
-      if (!s.isFile() || (s.mode & 0o111) === 0) continue
-      if (!best || s.size > best.size) best = { path: full, size: s.size }
-    } catch {
-      /* ignore */
-    }
-  }
-  return best
-}
-
-// Non-game Windows exes commonly shipped alongside the actual binary.
-// Catches Unity (UnityCrashHandler64.exe), Unreal (CrashReportClient.exe),
-// Chromium (crashpad_handler.exe), generic *crash_report* variants, and
-// installers/uninstallers. Without this, size-sorted picks can land on
-// the crash handler instead of the game.
-const WINDOWS_AUX_EXE_RE = /uninst|crash(.?report|handler|pad)|setup/i
-
 // Matches installer-style names. Used at launch time to detect cases where
 // the chosen executable IS the installer (e.g. the itch.io upload ships
 // an installer rather than a ready-to-run game), so we can warn the user
@@ -248,56 +201,6 @@ function isLikelyWindowsInstaller(executablePath: string): boolean {
   if (!name.endsWith('.exe')) return false
   if (WINDOWS_UNINSTALLER_RE.test(name)) return false
   return WINDOWS_INSTALLER_EXE_RE.test(name)
-}
-
-// Walked only when butlerd's verdict is empty.
-function scanForExecutable(
-  folder: string,
-  platform: InstallPlatform
-): string | undefined {
-  if (!folder || !existsSync(folder)) return undefined
-  type Hit = { path: string; size: number }
-  const hits: Hit[] = []
-  const key = butlerdPlatformKey(platform)
-
-  const walk = (dir: string, depth: number): void => {
-    let entries: string[]
-    try {
-      entries = readdirSync(dir)
-    } catch {
-      return
-    }
-    for (const name of entries) {
-      const full = join(dir, name)
-      let s: ReturnType<typeof statSync>
-      try {
-        s = statSync(full)
-      } catch {
-        continue
-      }
-      if (s.isDirectory()) {
-        if (key === 'osx' && name.endsWith('.app')) {
-          const inner = resolveAppBundleExecutable(full)
-          if (inner) hits.push(inner)
-          continue
-        }
-        if (depth < 4) walk(full, depth + 1)
-        continue
-      }
-      if (key === 'windows' && name.toLowerCase().endsWith('.exe')) {
-        if (WINDOWS_AUX_EXE_RE.test(name)) continue
-        hits.push({ path: full, size: s.size })
-      } else if (key === 'linux') {
-        if (name.startsWith('.')) continue
-        if ((s.mode & 0o111) !== 0) hits.push({ path: full, size: s.size })
-      }
-    }
-  }
-
-  walk(folder, 0)
-  if (hits.length === 0) return undefined
-  hits.sort((a, b) => b.size - a.size)
-  return hits[0].path
 }
 
 // Record the platform the user actually requested whenever the upload
@@ -317,32 +220,6 @@ function uploadInstalledPlatform(
   if (upload?.platforms?.linux) return 'linux'
   if (upload?.platforms?.windows) return 'windows'
   return key
-}
-
-const FLAVOR_BY_KEY: Record<'osx' | 'linux' | 'windows', string> = {
-  osx: 'macos',
-  linux: 'linux',
-  windows: 'windows'
-}
-
-function pickLaunchCandidate(
-  verdict: ButlerdVerdict | undefined,
-  platform: InstallPlatform
-): ButlerdVerdictCandidate | undefined {
-  const candidates = verdict?.candidates ?? []
-  if (candidates.length === 0) return undefined
-  const desiredFlavor = FLAVOR_BY_KEY[butlerdPlatformKey(platform) ?? 'windows']
-  const native = candidates.filter((c) => c.flavor === desiredFlavor)
-  const pool = native.length ? native : candidates
-  // On Windows, butlerd can return e.g. UnityCrashHandler64.exe as the
-  // largest candidate. Strip those out, but fall back to the unfiltered
-  // pool if filtering would leave nothing to launch.
-  const filtered =
-    butlerdPlatformKey(platform) === 'windows'
-      ? pool.filter((c) => !WINDOWS_AUX_EXE_RE.test(basename(c.path)))
-      : pool
-  const finalPool = filtered.length ? filtered : pool
-  return finalPool.slice().sort((a, b) => (b.size ?? 0) - (a.size ?? 0))[0]
 }
 
 // Create a wrapper folder named after the game inside the user-chosen
@@ -575,7 +452,10 @@ async function importGame(
   ) {
     executable = resolveAppBundleExecutable(path)?.path
   } else {
-    executable = scanForExecutable(path, installedPlatform)
+    executable = scanForExecutable(
+      path,
+      butlerdPlatformKey(installedPlatform) ?? 'windows'
+    )
   }
   if (!executable) {
     logWarning(
@@ -584,6 +464,7 @@ async function importGame(
       LogPrefix.Itchio
     )
   }
+  ensureExecutablePermission(executable, butlerdPlatformKey(installedPlatform))
 
   const installSize = await getPathDiskSize(path).catch(() => 0)
 
@@ -714,7 +595,7 @@ async function persistInstalledCave(
   )
   const candidate = pickLaunchCandidate(
     cave?.installInfo?.verdict,
-    installedPlatform
+    butlerdPlatformKey(installedPlatform) ?? 'windows'
   )
   let executable = candidate ? join(installFolder, candidate.path) : ''
   if (
@@ -725,7 +606,10 @@ async function persistInstalledCave(
     executable = resolveAppBundleExecutable(executable)?.path ?? executable
   }
   if (!executable) {
-    const scanned = scanForExecutable(installFolder, installedPlatform)
+    const scanned = scanForExecutable(
+      installFolder,
+      butlerdPlatformKey(installedPlatform) ?? 'windows'
+    )
     if (scanned) {
       executable = scanned
       logInfo(
@@ -740,6 +624,7 @@ async function persistInstalledCave(
       )
     }
   }
+  ensureExecutablePermission(executable, butlerdPlatformKey(installedPlatform))
 
   const cachedInfo = getItchioLibraryGameInfo(appName)
   if (cachedInfo) {
@@ -882,6 +767,33 @@ function removeShortcuts(appName: string): Promise<void> {
   return removeShortcutsUtil(new ItchioGame(appName))
 }
 
+// Installs recorded before the debug-symbol filter pointed at Unity's
+// `UnityPlayer_s.debug`, which is a debug shared object, not the game.
+// Re-scan the folder once at launch so those installs heal without a
+// reinstall.
+function repairDebugSymbolExecutable(cached: GameInfo): void {
+  const executable = cached.install?.executable
+  const installPath = cached.install?.install_path
+  if (!executable || !installPath) return
+  if (!isDebugSymbolFile(executable)) return
+
+  const platformKey = cached.install.platform
+    ? butlerdPlatformKey(cached.install.platform)
+    : undefined
+  if (platformKey !== 'linux') return
+
+  const scanned = scanForExecutable(installPath, 'linux')
+  if (!scanned || isDebugSymbolFile(scanned)) return
+
+  logWarning(
+    `itch.io launch: ${cached.app_name} pointed at a debug file ` +
+      `(${basename(executable)}); using ${basename(scanned)} instead`,
+    LogPrefix.Itchio
+  )
+  cached.install.executable = scanned
+  setLibraryInstallState(cached.app_name, true)
+}
+
 // itch.io is DRM-free, so we skip butlerd's Launch RPC (which insists
 // on Windows prereq scaffolding) and run the recorded executable directly,
 // going through Heroic's wine path on non-Windows for Windows builds.
@@ -904,6 +816,13 @@ async function launch(
     )
     return false
   }
+  repairDebugSymbolExecutable(cached)
+  ensureExecutablePermission(
+    cached.install.executable,
+    cached.install.platform
+      ? butlerdPlatformKey(cached.install.platform)
+      : undefined
+  )
 
   // Some itch.io uploads ship a Windows installer rather than a ready-to-run
   // game. butlerd then exposes that installer as the only candidate, so a
