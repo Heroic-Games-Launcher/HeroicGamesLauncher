@@ -17,13 +17,13 @@
                 "keep-destination": "",
                 "keep-source": "",
                 "message": "",
-                "title": ""
+                "title": "Trò chơi đã được cài đặt"
             },
             "steam-source": "",
-            "steam-confirm": "",
+            "steam-confirm": "Di chuyển",
             "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-close": "Hãy đóng Steam nếu ứng dụng đang chạy. Steam sẽ chỉ được khởi động lại nếu trước đó ứng dụng đang chạy.",
+            "steam-no-destination": "Không có thư mục thư viện Steam nào khác để di chuyển trò chơi này. Vui lòng thêm một ổ đĩa trong Steam trước."
         },
         "no": "KHÔNG",
         "repair": {
@@ -84,8 +84,8 @@
         "ok": "OK",
         "offline_warning": {
             "message": "Trò chơi có thể không hoạt động như ý khi ngoại tuyến. Bạn có muốn chơi không?",
-            "playAnyway": "",
-            "title": ""
+            "playAnyway": "Chơi dù sao đi nữa",
+            "title": "Thông báo ngoại tuyến."
         },
         "cancel": "Hủy"
     },
@@ -272,7 +272,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Install game",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -285,7 +285,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "Tiếp Tục"
         },
         "steam-windows-library": ""
     },
@@ -327,7 +327,7 @@
         "title": "Bạn CHƯA đăng nhập",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "zoom": "Bạn chưa đăng nhập bằng tài khoản Zoom trong Heroic. Không sử dụng trang cửa hàng để đăng nhập, thay vào đó hãy nhấp vào nút sau:",
-        "humble-bundle": ""
+        "humble-bundle": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Báo cáo sự cố khi chạy game này",
     "sdl": {
