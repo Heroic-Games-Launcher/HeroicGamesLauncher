@@ -7,7 +7,7 @@
         "loading": "Es carrega",
         "error": "Error, prova amb un codi diferent",
         "close": "Tanca",
-        "itchio_error": ""
+        "itchio_error": "Error, prova una clau API diferent"
     },
     "message": {
         "part1": "Per a iniciar sessió i instal·lar jocs, cal que segueixis primer les passes de sota:",
@@ -25,42 +25,42 @@
     },
     "welcome": "Et donem la benvinguda!",
     "itchio": {
-        "paste_and_login": "",
-        "api_key_placeholder": "",
-        "instructions": ""
+        "paste_and_login": "Enganxa del porta-retalls i inicia la sessió",
+        "api_key_placeholder": "Enganxa la teva clau API",
+        "instructions": "Si l'inici de sessió normal a l'itch.io no funciona, pots connectar-hi amb una clau API personal. Visita la pàgina de claus API de l'itch.io, genera una clau i enganxa-la a sota."
     },
     "sid": {
-        "paste_and_login": "",
-        "placeholder": ""
+        "paste_and_login": "Enganxa del porta-retalls i inicia la sessió",
+        "placeholder": "Enganxa aquí el codi SID"
     },
     "steam": {
         "notice": {
-            "text": "",
-            "title": "",
-            "agree": ""
+            "text": "Cal instal·lar el client del Steam per a fer servir aquesta funcionalitat.\n\nLa compatibilitat amb Steam és nova, i per això alguns jocs podrien no iniciar, inclosos els jocs fets per Valve, com el Half-Life 2.\n\nEls jocs en línia necessiten que s'executi el client del Steam, i els jocs amb antitrampes probablement no funcionaran.\n\nNotifica qualsevol error per Discord o GitHub.",
+            "title": "Atenció",
+            "agree": "Accepto"
         },
         "qr": {
-            "denied": "",
-            "scanned": "",
-            "offline": "",
-            "expired": "",
-            "caption": "",
-            "title": "",
-            "error": ""
+            "denied": "S'ha rebutjat l'inici de sessió en l'aplicació Steam Mobile.",
+            "scanned": "S'ha escanejat. Aprova l'inici de sessió en la teva aplicació Steam Mobile.",
+            "offline": "No s'ha pogut contactar amb Steam. Comprova la connexió a internet.",
+            "expired": "El codi QR ha caducat abans que s'aprovés. Torna a provar-ho.",
+            "caption": "Fes servir l'aplicació Steam Mobile per a iniciar la sessió amb un QR",
+            "title": "O inicia la sessió amb un QR",
+            "error": "Ha fallat l'inici mitjançant QR. Torna a provar-ho."
         },
-        "error": "",
-        "username": "",
+        "error": "Ha fallat l'inici de sessió. Revisa les credencials i el codi del Steam Guard.",
+        "username": "Nom d'usuari",
         "guard": {
-            "email": "",
-            "device": "",
-            "placeholder": "",
-            "deviceConfirmation": ""
+            "email": "Introdueix el codi enviat per correu electrònic",
+            "device": "Introdueix el codi del Steam Guard",
+            "placeholder": "Codi del Steam Guard",
+            "deviceConfirmation": "Aprova aquest inici en la teva aplicació Steam Mobile."
         },
-        "submitCode": "",
-        "accountName": "",
-        "signingIn": "",
-        "password": "",
-        "welcome": "",
-        "loadingLibrary": ""
+        "submitCode": "Envia el codi",
+        "accountName": "Registra't amb el nom del compte",
+        "signingIn": "S'està iniciant la sessió…",
+        "password": "Contrasenya",
+        "welcome": "Inicia la sessió al Steam",
+        "loadingLibrary": "S'ha iniciat la sessió, s'està carregant la biblioteca…"
     }
 }

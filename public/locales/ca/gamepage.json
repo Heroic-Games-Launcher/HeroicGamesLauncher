@@ -12,18 +12,18 @@
             "path": "Tria on vols moure el joc",
             "title": "Mou la ruta d'instal·lació del joc",
             "steamMessage": "",
-            "steam-warning": "",
+            "steam-warning": "Tin en compte que això podria trigar molt de tems. Cal tancar Steam durant la migració.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "Conserva la còpia de la destinació",
+                "keep-source": "Conserva la còpia actual",
+                "message": "{{game}} ja es troba instal·lat en la biblioteca de destinació:\n{{destination}}\n\nQuina còpia hi vols mantenir? L'altra se suprimirà.",
+                "title": "El joc ja s'ha instal·lat"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Ubicació actual",
+            "steam-confirm": "Mou",
+            "steam-destination": "Destinació",
+            "steam-close": "Tanca Steam si s'està executant. Només el torna a iniciar si hi estava en marxa.",
+            "steam-no-destination": "No hi ha cap altra carpeta de biblioteca de Steam a on moure el joc. Afegeix primer una unitat a Steam."
         },
         "no": "NO",
         "repair": {
@@ -39,17 +39,17 @@
         },
         "sideload": {
             "exe": "Selecciona l'executable",
-            "launcher-exe": ""
+            "launcher-exe": "Selecciona l'executable del llançador"
         },
         "stopInstall": {
             "keepInstalling": "Continua amb la instal·lació",
-            "message": "Vols MANTENIR els fitxers baixats?",
-            "title": "Atura la instal·lació",
+            "message": "Mantén els fitxers baixats fins ara per a reprendre'ls més endavant, o suprimeix-los per a alliberar espai al disc.",
+            "title": "Voleu aturar la instal·lació?",
             "removeFromQueue": "Suprimeix de la cua",
             "titleQueued": "Suprimeix de la cua",
-            "stopKeepFiles": "",
-            "stopDeleteFiles": "",
-            "messageQueued": ""
+            "stopKeepFiles": "Atura i conserva els fitxers",
+            "stopDeleteFiles": "Atura i suprimeix els fitxers",
+            "messageQueued": "Encara no s'ha baixat res, així que treure-ho de la cua no suprimirà res."
         },
         "uninstall": {
             "checkbox": "Suprimeix el prefix: {{prefix}}{{newLine}}Avís: No es pot desfer i també suprimirà les partides desades de les quals no s'hagin fet còpies de seguretat.",
@@ -60,7 +60,8 @@
             "dlc": "Vols desinstal·lar \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "No es poden desinstal·lar jocs d'Epic Games mentre s'instal·la un altre joc d'Epic Games.",
             "gameIsRunning": "{{title}} ja s'executa. Tanca el joc per a desinstal·lar-lo.",
-            "shared_prefix_warning": ""
+            "shared_prefix_warning": "Aquest joc utilitza el prefix del llançador, que podria compartir-se amb altres jocs escanejats. Elimina el llançador per a suprimir aquest prefix.",
+            "steam_restart": "Steam es tancarà mentre s'elimina el joc i es tornarà a iniciar si hi estava en marxa."
         },
         "update": {
             "message": "Hi ha una actualització per a aquest joc, el vols actualitzar ara?",
@@ -106,7 +107,7 @@
         "remove_from_favourites": "Suprimeix dels preferits",
         "remove_from_recent": "Suprimeix dels recents",
         "run-exe-first": "Executa primer l'instal·lador",
-        "running-setup": "S'executa la configuració",
+        "running-setup": "S'està executant l'instal·lador...",
         "sideload": {
             "edit": "Edita el joc o aplicació"
         },
@@ -117,23 +118,23 @@
         "changelog": "Mostra el registre",
         "browse_files": "Explora els fitxers",
         "browse_wine_prefix": "Explora el prefix Wine",
-        "play": "JUGAR",
+        "play": "Juga",
         "edit-game": "Edita el joc",
         "favourite": "Afegeix a preferits",
         "unfavourite": "Suprimeix dels preferits",
-        "backToLibrary": "",
-        "steamStore": "",
+        "backToLibrary": "Torna a la biblioteca",
+        "steamStore": "Obre la pàgina de Steam",
         "back": "Enrere",
         "next": "Següent",
         "skip-installer": {
             "title": "Salta",
-            "subtitle": ""
+            "subtitle": "Ja tinc un executable del joc que puc executar per a jugar"
         },
         "run-installer": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "El joc inclou un instal·lador que he d'executar abans de poder-lo jugar",
+            "title": "Executa l'instal·lador"
         },
-        "skip-waiting": ""
+        "skip-waiting": "Omet l'espera"
     },
     "cloud_save_unsupported": "No compatible",
     "disabled": "Desactivat",
@@ -167,26 +168,26 @@
         },
         "changelogFor": "Registre de {{gameTitle}}",
         "modify": "Modifica la instal·lació",
-        "extra_info": "Informació addicional",
+        "extra_info": "Extra",
         "install_info": "Informació de la instal·lació",
         "achievements": "Assoliments",
         "details": "Detalls del joc",
-        "tabs": "",
+        "tabs": "Informació del joc",
         "overview": "",
-        "hoursPlayedShort": "",
+        "hoursPlayedShort": "{{hours}} hores",
         "about": "Quant a",
         "heroicLogoAlt": "Llançador de jocs Heroic",
         "info": "Info",
         "installation": "Atura la instal·lació",
-        "logoAlt": "",
-        "backgroundAlt": "",
-        "showMore": "",
-        "showLess": "",
-        "openStorePage": "",
-        "screenshotAlt": "",
-        "screenshots": "",
-        "detailsSection": "",
-        "coverAlt": ""
+        "logoAlt": "Logotip de {{title}}",
+        "backgroundAlt": "Il·lustracions del {{title}}",
+        "showMore": "Mostra'n més",
+        "showLess": "Mostra'n menys",
+        "openStorePage": "Obre la pàgina del joc",
+        "screenshotAlt": "Captura de pantalla {{index}} de {{title}}",
+        "screenshots": "Captures de pantalla",
+        "detailsSection": "Detalls",
+        "coverAlt": "Art de la portada de {{title}}"
     },
     "gamecard": {
         "moving": "S'està movent",
@@ -220,16 +221,16 @@
         "genres": "Gèneres",
         "steamdeck": {
             "unsupported": "No compatible",
-            "verified": "",
-            "unknown": "",
-            "playable": ""
+            "verified": "Verificat",
+            "unknown": "Desconegut",
+            "playable": "Jugable"
         },
-        "developer": "",
+        "developer": "Desenvolupador",
         "dlcs": "DLCs",
         "dlc": {
-            "enabled": "",
-            "notBought": "",
-            "disabled": ""
+            "enabled": "Activat: fes clic per a desactivar",
+            "notBought": "No el tens",
+            "disabled": "Desactivat: fes clic per a activar"
         },
         "scoreNotAvailable": "No hi ha DLC disponibles"
     },
@@ -252,10 +253,10 @@
             "disabled_installation": "Aquest joc fa servir programari antitrampes que no és compatible amb el teu sistema operatiu, o els desenvolupadors del joc no n'han activat la compatibilitat. Això significa que les funcions multijugador no funcionaran i no hi ha res que pugues fer per a resoldre-ho, ni tan sols l'equip de l'Heroic.<br /><br />Per a instal·lar aquest joc i provar-lo de totes maneres, ves a Configuració → Avançat i selecciona l'opció d'instal·lar jocs amb antitrampes trencat o denegat.<br /><br />Tingues en compte que no hi ha manera de resoldre-ho i t'arrisques a què t'expulsin de les partides."
         },
         "flatpak-path-not-writtable": "Error: L'accés lliure a aquest camí no està garantit. Potser es perden dades.",
-        "free": "",
+        "free": "de franc",
         "steam-no-libraries": "",
         "steam-path": "",
-        "linux-arm-native-warning": "",
+        "linux-arm-native-warning": "Els jocs natius de Linux es construeixen per a x86_64 i necessiten un emulador com FEX per funcionar en ARM. Es recomana instal·lar la versió de Windows.",
         "tabs": {
             "dlcs": "DLCs",
             "installation": "Atura la instal·lació",
@@ -264,29 +265,29 @@
             "ariaLabel": ""
         },
         "components": {
-            "required": ""
+            "required": "Obligatori"
         },
         "steam-single-library": "",
         "steam": {
-            "install-windows-steam": "",
-            "open-settings": "",
+            "install-windows-steam": "Instal·la el Steam per a Windows",
+            "open-settings": "Obre la configuració de Steam",
             "windows-sign-in-opened": "",
-            "windows-not-installed": "",
-            "windows-not-signed-in": "",
+            "windows-not-installed": "No s'ha instal·lat el Steam per a Windows. Instal·la'l per a jugar a jocs de Steam al macOS.",
+            "windows-not-signed-in": "Inicia la sessió al Steam per a Windows per a trobar les carpetes de la biblioteca.",
             "windows-signed-in": "",
             "windows-unsupported": "",
             "windows-steam-open": "",
-            "open-windows-steam": "",
-            "sign-in-windows-steam": "",
-            "checking-windows-steam": "",
-            "windows-installed": "",
+            "open-windows-steam": "Obre el Steam per a Windows",
+            "sign-in-windows-steam": "Inicia la sessió al Steam per a Windows",
+            "checking-windows-steam": "S'està comprovant el Steam de Windows…",
+            "windows-installed": "S'ha instal·lat el Steam per a Windows. Inicia la sessió abans d'instal·lar res.",
             "install-steam": "Instal·la Steam"
         },
         "humble-windows-warning": {
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": "",
+            "continue-no-again": "Continua i no ho tornis a mostrar",
+            "pick_folder": "Si l'instal·lador demana una carpeta, tria aquesta ruta exacta perquè l'Heroic pugui trobar el joc després:",
+            "title": "A punt d'instal·lar un joc de Humble Bundle",
+            "intro": "Els instal·ladors de Humble Bundle podrien mostrar el seu propi assistent de configuració o ignorar la ruta d'instal·lació triada a l'Heroic.",
             "continue": "Continua"
         },
         "steam-windows-library": ""
