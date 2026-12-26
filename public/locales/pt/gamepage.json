@@ -231,7 +231,7 @@
             "notBought": "Não tenho",
             "disabled": "Desativado — clique para ativar"
         },
-        "scoreNotAvailable": "Não existem DLCs disponíveis"
+        "scoreNotAvailable": "Não disponível"
     },
     "install": {
         "disk-space-left": "Espaço Disponível",
@@ -274,7 +274,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Instalar Steam",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -287,7 +287,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "Continuar"
         },
         "steam-windows-library": ""
     },
@@ -297,7 +297,7 @@
             "not-installable-game": "Este jogo NÃO pode ser Instalado"
         },
         "playing": {
-            "start": "JOGAR",
+            "start": "Jogar",
             "stop": "A jogar (Parar)",
             "start_with_logs": "Jogar com registos de eventos",
             "start_with_logs_hint": "Inicia o jogo e regista um registo detalhado, útil quando precisa de comunicar um problema"
@@ -349,7 +349,7 @@
         "title": "NÃO tem a sessão iniciada",
         "amazon": "Não tem a sessão iniciada com uma conta da Amazon no Heroic. Não use a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:",
         "zoom": "Não tem a sessão iniciada numa conta Zoom no Heroic. Não utilize a página da loja para iniciar a sessão, em vez disso clique no botão seguinte:",
-        "humble-bundle": ""
+        "humble-bundle": "Não tem a sessão iniciada com uma conta Amazon no Heroic. Não use a página da loja para iniciar sessão, em vez disso clique no seguinte botão:"
     },
     "report_problem": "Reportar algum problema que ocorra ao executar este jogo",
     "sdl": {
@@ -394,7 +394,7 @@
         },
         "import-hint": {
             "content": "NÃO utilize esta funcionalidade para isso.<br />Em vez disso, <3>inicie sessão</3> na loja, procure o jogo na sua biblioteca, abra a janela de instalação e clique no botão &quot;Importar Jogo&quot;",
-            "title": "Importante! Está a adicionar um jogo da Epic/GOG/Amazon? Clique aqui!"
+            "title": "Importante! Está a adicionar um jogo da Epic/GOG/Amazon?"
         },
         "images": {
             "summary": "Imagens",
@@ -556,7 +556,7 @@
         "redist": "A Instalar os Redistribuíveis ({{redist}})",
         "winetricks": "A aplicar as correções do Winetricks",
         "importing": "A importar",
-        "unavailable": "Não existem DLCs disponíveis",
+        "unavailable": "Não disponível",
         "moving-preparing": "",
         "delisted": "",
         "removed": "",

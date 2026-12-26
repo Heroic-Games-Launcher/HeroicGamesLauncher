@@ -12,7 +12,7 @@
             "path": "Selecciona hacia dónde lo quieres mover",
             "title": "Mover la instalación del juego",
             "steamMessage": "",
-            "steam-warning": "",
+            "steam-warning": "Ten en cuenta que esto puede tomar mucho tiempo. Steam debe estar cerrado durante la operación.",
             "steam-duplicate": {
                 "keep-destination": "",
                 "keep-source": "",
@@ -20,7 +20,7 @@
                 "title": ""
             },
             "steam-source": "",
-            "steam-confirm": "",
+            "steam-confirm": "Mover",
             "steam-destination": "",
             "steam-close": "",
             "steam-no-destination": ""
@@ -47,8 +47,8 @@
             "title": "Detener la instalación",
             "removeFromQueue": "Quitar de la cola",
             "titleQueued": "Quitar de la cola",
-            "stopKeepFiles": "",
-            "stopDeleteFiles": "",
+            "stopKeepFiles": "Detener y mantener los archivos",
+            "stopDeleteFiles": "Detener y eliminar archivos",
             "messageQueued": ""
         },
         "uninstall": {
@@ -121,8 +121,8 @@
         "edit-game": "Editar juego",
         "favourite": "Agregar a favoritos",
         "unfavourite": "Eliminar de favoritos",
-        "backToLibrary": "",
-        "steamStore": "",
+        "backToLibrary": "Regresar a la Biblioteca",
+        "steamStore": "Abrir página de Steam",
         "back": "Volver",
         "next": "Siguiente",
         "skip-installer": {
@@ -131,7 +131,7 @@
         },
         "run-installer": {
             "subtitle": "",
-            "title": ""
+            "title": "Ejecutar instalador"
         },
         "skip-waiting": ""
     },
@@ -171,9 +171,9 @@
         "install_info": "Información sobre la instalación",
         "achievements": "Logros",
         "details": "Detalles del juego",
-        "tabs": "",
+        "tabs": "Información del Juego",
         "overview": "",
-        "hoursPlayedShort": "",
+        "hoursPlayedShort": "{{hours}} horas",
         "about": "Acerca",
         "detailsSection": "Detalles",
         "heroicLogoAlt": "Heroic Games Launcher",
@@ -181,11 +181,11 @@
         "installation": "Detener la instalación",
         "logoAlt": "",
         "backgroundAlt": "",
-        "showMore": "",
-        "showLess": "",
-        "openStorePage": "",
-        "screenshotAlt": "",
-        "screenshots": "",
+        "showMore": "Mostrar más",
+        "showLess": "Mostrar menos",
+        "openStorePage": "Abrir página del juego",
+        "screenshotAlt": "{{title}} captura de pantalla {{index}}",
+        "screenshots": "Capturas de pantalla",
         "coverAlt": ""
     },
     "gamecard": {
@@ -220,16 +220,16 @@
         "genres": "Géneros",
         "steamdeck": {
             "unsupported": "No compatible",
-            "verified": "",
-            "unknown": "",
-            "playable": ""
+            "verified": "Verificado",
+            "unknown": "Desconocido",
+            "playable": "Jugable"
         },
-        "developer": "",
+        "developer": "Desarrollador",
         "dlcs": "DLCs",
         "dlc": {
-            "enabled": "",
-            "notBought": "",
-            "disabled": ""
+            "enabled": "Activado — haz clic para desactivar",
+            "notBought": "No adquirido",
+            "disabled": "Desactivado — haz clic para activar"
         },
         "scoreNotAvailable": "Ningún DLC disponible"
     },
@@ -252,7 +252,7 @@
             "multiplayer_message": "El soporte antitrampas está roto o ha sido denegado. El juego podría ejecutarse, pero las características multijugador no funcionarán. ¿Deseas instalarlo de todos modos?"
         },
         "flatpak-path-not-writtable": "Error: No se ha concedido acceso al Sandbox a esta ruta, se perderán los datos.",
-        "free": "",
+        "free": "gratuito",
         "steam-no-libraries": "",
         "steam-path": "",
         "linux-arm-native-warning": "",
@@ -264,29 +264,29 @@
             "ariaLabel": ""
         },
         "components": {
-            "required": ""
+            "required": "Requerido"
         },
         "steam-single-library": "",
         "steam": {
             "install-windows-steam": "",
-            "open-settings": "",
+            "open-settings": "Abrir configuración de Steam",
             "windows-sign-in-opened": "",
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
             "windows-unsupported": "",
             "windows-steam-open": "",
-            "open-windows-steam": "",
+            "open-windows-steam": "Abrir Windows Steam",
             "sign-in-windows-steam": "",
             "checking-windows-steam": "",
             "windows-installed": "",
             "install-steam": "Instalar Steam"
         },
         "humble-windows-warning": {
-            "continue-no-again": "",
+            "continue-no-again": "Continuar y no mostrar nuevamente",
             "pick_folder": "",
             "title": "",
-            "intro": "",
+            "intro": "Los instaladores de Humble Bundle pueden llegar a mostrar su propio asistente de instalación o ignorar la ruta de instalación elegida en Heroic.",
             "continue": "Continuar"
         },
         "steam-windows-library": ""
@@ -337,7 +337,7 @@
             "patience": "Si desea continuar, por favor sea paciente ya que puede tomar unos minutos para terminar dependiendo de tu conexión a internet y tu configuración del sistema."
         },
         "releaseDate": "Fecha de lanzamiento",
-        "steam-family-share": ""
+        "steam-family-share": "Préstamo Familiar de Steam"
     },
     "launch": {
         "options": "Opciones de arranque...",
@@ -350,7 +350,7 @@
         "title": "No has iniciado sesión",
         "amazon": "No has iniciado sesión con una cuenta de Amazon en Heroic. No uses la página de la tienda, haz clic en el siguiente botón:",
         "zoom": "No se ha conectado con una cuenta de Zoom en Heroic. No utilice la página de la tienda para iniciar sesión, en su lugar haga clic en el botón siguiente:",
-        "humble-bundle": ""
+        "humble-bundle": "No has iniciado sesión con una cuenta de Amazon en Heroic. No uses la página de la tienda, haz clic en el siguiente botón:"
     },
     "report_problem": "Reportar un problema al ejecutar este juego",
     "sdl": {
@@ -408,25 +408,25 @@
             "finish": "Finalizar",
             "images": "Imágenes",
             "install": "Detener la instalación",
-            "install-desc": "",
-            "finish-desc": "",
-            "meta": "",
-            "meta-desc": "",
-            "compat-desc": "",
+            "install-desc": "Ejecutar el instalador",
+            "finish-desc": "Ejecutable y opciones",
+            "meta": "Metadatos",
+            "meta-desc": "Nombre y plataforma",
+            "compat-desc": "Configuración de Wine / Proton",
             "images-desc": ""
         },
         "install": {
-            "installing": "",
+            "installing": "Instalando {{title}}…",
             "waiting-log": ""
         },
         "presets": {
             "step": {
-                "setup-desc": "",
-                "install-desc": "",
-                "install-options": "",
+                "setup-desc": "Prefijo de Wine y versión",
+                "install-desc": "Descargar y ejecutar el instalador",
+                "install-options": "Opciones de instalación",
                 "setup": "",
-                "install-options-desc": "",
-                "options-desc": "",
+                "install-options-desc": "Instalación silenciosa",
+                "options-desc": "Ejecutable y opciones de ejecución",
                 "install": "Detener la instalación",
                 "options": "Options"
             },
@@ -444,21 +444,21 @@
                 "title": "",
                 "no-prefix-message": ""
             },
-            "select-manually": "",
-            "continue": "",
+            "select-manually": "Seleccionar ejecutable manualmente",
+            "continue": "Continuar igualmente",
             "ea-app": {
                 "description": "",
                 "note": ""
             },
             "scan-platform-note": "",
             "disclaimer-short": "",
-            "retry-interactive": "",
+            "retry-interactive": "Ejecutar el instalador de manera interactiva",
             "battlenet": {
                 "description": ""
             },
-            "check-again": "",
+            "check-again": "Revisar nuevamente",
             "macos-requires-crossover": "",
-            "title": "",
+            "title": "Añadir juego o aplicación",
             "custom": {
                 "store-hint": "",
                 "action": "",
@@ -466,9 +466,9 @@
                 "description": ""
             },
             "subtitle": "",
-            "badge-web": "",
+            "badge-web": "Aplicación web",
             "done": "",
-            "preparing": "",
+            "preparing": "Preparando el instalador…",
             "ubisoft-connect": {
                 "description": "",
                 "note": ""
@@ -480,14 +480,14 @@
             "closing": {
                 "title": "",
                 "message": "",
-                "continue": "",
+                "continue": "Cerrar igualmente",
                 "cancel": "Seguir instalando"
             },
             "downloading-hint": "",
             "detecting": "",
             "or-use-presets": "",
             "silent-install": {
-                "title": "",
+                "title": "Instalación silenciosa",
                 "description": ""
             },
             "xbox-cloud": {
@@ -495,8 +495,8 @@
                 "description": ""
             },
             "macos-installer-notice": "",
-            "retry": "",
-            "add-again": "",
+            "retry": "Intentar nuevamente",
+            "add-again": "Añadir nuevamente",
             "next-steps": "",
             "not-found": {
                 "title": "",
@@ -559,11 +559,11 @@
         "redist": "Instalación de redistribuibles ({{redist}})",
         "importing": "Importando",
         "unavailable": "Ningún DLC disponible",
-        "moving-preparing": "",
+        "moving-preparing": "Preparando",
         "delisted": "",
         "removed": "",
         "moving-short": "Moviendo",
-        "paused": ""
+        "paused": "Pausado"
     },
     "submenu": {
         "addShortcut": "Añadir acceso directo",
@@ -676,7 +676,7 @@
         },
         "loggedOut": {
             "failed": "",
-            "message": "",
+            "message": "Las características en linea pueden no funcionar correctamente.",
             "title": ""
         }
     },

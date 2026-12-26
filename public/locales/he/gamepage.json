@@ -522,7 +522,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "התקן משחק",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -535,7 +535,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "המשך"
         },
         "steam-windows-library": ""
     },
@@ -546,7 +546,7 @@
         "gog": "אתה לא מחובר לחשבון GOG בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
         "login": "היכנס",
         "zoom": "אתה לא מחובר לחשבון GOG בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:",
-        "humble-bundle": ""
+        "humble-bundle": "אתה לא מחובר לחשבון אמזון בHeroic. אל תשתמש בדף החנות כדי להתחבר, לחץ על הכפתור הבא במקום:"
     },
     "report_problem": "דיווח על בעיה בהפעלת המשחק",
     "launch": {

@@ -273,7 +273,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Asenna peli",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -286,7 +286,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "Jatka"
         },
         "steam-windows-library": ""
     },
@@ -327,7 +327,7 @@
         "title": "ET ole kirjautunut sisään",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
-        "humble-bundle": ""
+        "humble-bundle": "Et ole kirjautunut sisään GOG-käyttäjällä. Älä käytä kauppaa sisäänkirjautumiseen, vaan paina seuraavaa nappia:"
     },
     "report_problem": "Ilmoita ongelmasta tässä pelissä",
     "sdl": {

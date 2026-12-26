@@ -274,7 +274,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Installer Steam",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -349,7 +349,7 @@
         "title": "Du er IKKE logget inn",
         "amazon": "Du er ikke logget inn med en Amazon-konto i Heroic. Ikke bruk butikksiden for å logge inn, klikk i stedet på følgende knapp:",
         "zoom": "Du har ikke logget inn i Zoom med Heroic. Ikke bruk butikksiden for å logge inn. Bruk heller følgende knapp istedenfor:",
-        "humble-bundle": ""
+        "humble-bundle": "Du er ikke logget inn med en Amazon-konto i Heroic. Ikke bruk butikksiden for å logge inn, klikk i stedet på følgende knapp:"
     },
     "report_problem": "Rapporter et problem med å kjøre dette spillet",
     "sdl": {

@@ -1296,7 +1296,7 @@
             "openingFailed": "Windows Steam не відкрився. Перевірте журнал і спробуйте ще раз.",
             "installDone": "Steam для Windows встановлено. Увійдіть у нього перед запуском.",
             "runnerMissing": "",
-            "wineVersionAutomatic": "",
+            "wineVersionAutomatic": "Авто (рекомендовано)",
             "wineVersionDescription": "",
             "stop": "",
             "blackWindow": "",
@@ -1316,7 +1316,7 @@
         "aurelia-idle-timeout-heroic": "",
         "aurelia-idle-timeout-minutes_one": "",
         "aurelia-idle-timeout": "",
-        "disableHumbleAffiliateDescription": ""
+        "disableHumbleAffiliateDescription": "Придбання ігор GOG через Heroic допомагає підтримувати проєкт."
     },
     "settings": {
         "battlEyeRuntime": {
@@ -2009,7 +2009,7 @@
         "humblePrompt": {
             "toggle": "",
             "description": "",
-            "title": ""
+            "title": "Підтримуйте Heroic своїми покупками в GOG"
         }
     },
     "Community": "Спільнота",
