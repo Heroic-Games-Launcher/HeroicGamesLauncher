@@ -6,34 +6,34 @@
         "error": "Kļūda, mēģiniet citu kodu",
         "itchio_error": "Kļūda, mēģiniet citu API atslēgu",
         "loading": "Ielādē",
-        "login": "Pieteikties",
+        "login": "Pierakstīties",
         "open": "Atvērt saiti"
     },
     "itchio": {
         "api_key_placeholder": "Ielīmējiet savu API atslēgu",
-        "instructions": "Ja parastā itch.io pieteikšanās nedarbojas, varat pieteikties ar personīgo API atslēgu. Atveriet savu itch.io API atslēgu lapu, izveidojiet atslēgu un ielīmējiet to zemāk.",
-        "paste_and_login": "Ielīmēt no starpliktuves un pieteikties"
+        "instructions": "Ja parastā itch.io pierakstīšanās nedarbojas, varat pierakstīties ar personīgo API atslēgu. Atveriet savu itch.io API atslēgu lapu, izveidojiet atslēgu un ielīmējiet to zemāk.",
+        "paste_and_login": "Ielīmēt no starpliktuves un pierakstīties"
     },
     "message": {
-        "part1": "Lai pieteiktos un instalētu savas spēles, vispirms izpildiet tālāk norādītās darbības:",
+        "part1": "Lai pierakstītos un instalētu savas spēles, vispirms izpildiet tālāk norādītās darbības:",
         "part2": "Atveriet",
         "part3": "Epic veikalu šeit",
-        "part4": ", piesakieties savā kontā un nokopējiet",
+        "part4": ", pierakstieties savā kontā un nokopējiet",
         "part5": "autorizācijas koda numuru",
         "part6": "Ielīmējiet",
         "part7": "autorizācijas koda numuru",
-        "part8": "zemāk esošajā ievades laukā un noklikšķiniet uz pieteikšanās pogas."
+        "part8": "zemāk esošajā ievades laukā un noklikšķiniet uz pierakstīšanās pogas."
     },
     "sid": {
-        "paste_and_login": "Ielīmēt no starpliktuves un pieteikties",
+        "paste_and_login": "Ielīmēt no starpliktuves un pierakstīties",
         "placeholder": "Ielīmējiet SID kodu šeit"
     },
     "steam": {
-        "accountName": "Pieteikties ar konta nosaukumu",
-        "error": "Pieteikšanās neizdevās. Pārbaudiet akreditācijas datus un Steam Guard kodu.",
+        "accountName": "Pierakstīties ar konta nosaukumu",
+        "error": "Pierakstīšanās neizdevās. Pārbaudiet akreditācijas datus un Steam Guard kodu.",
         "guard": {
             "device": "Ievadiet savu Steam Guard kodu",
-            "deviceConfirmation": "Apstipriniet šo pieteikšanos savā Steam Mobile lietotnē.",
+            "deviceConfirmation": "Apstipriniet šo pierakstīšanos savā Steam Mobile lietotnē.",
             "email": "Ievadiet kodu, kas nosūtīts uz jūsu e-pastu",
             "placeholder": "Steam Guard kods"
         },
@@ -44,19 +44,19 @@
         },
         "password": "Parole",
         "qr": {
-            "caption": "Izmantojiet Steam Mobile lietotni, lai pieteiktos ar QR kodu",
-            "denied": "Pieteikšanās tika noraidīta Steam Mobile lietotnē.",
-            "error": "Pieteikšanās ar QR kodu neizdevās. Lūdzu, mēģiniet vēlreiz.",
+            "caption": "Izmantojiet Steam Mobile lietotni, lai pierakstītos ar QR kodu",
+            "denied": "Pierakstīšanās tika noraidīta Steam Mobile lietotnē.",
+            "error": "Pierakstīšanās ar QR kodu neizdevās. Lūdzu, mēģiniet vēlreiz.",
             "expired": "QR koda derīgums beidzās, pirms tas tika apstiprināts. Lūdzu, mēģiniet vēlreiz.",
             "offline": "Neizdevās sazināties ar Steam. Pārbaudiet interneta savienojumu.",
-            "scanned": "Noskenēts — apstipriniet pieteikšanos savā Steam Mobile lietotnē.",
-            "title": "Vai arī piesakieties ar QR kodu"
+            "scanned": "Noskenēts — apstipriniet pierakstīšanos savā Steam Mobile lietotnē.",
+            "title": "Vai arī pierakstieties ar QR kodu"
         },
-        "signingIn": "Notiek pieteikšanās…",
+        "signingIn": "Notiek pierakstīšanās…",
         "submitCode": "Iesniegt kodu",
         "username": "Lietotājvārds",
-        "welcome": "Pieteikšanās Steam",
-        "loadingLibrary": "Pieteikšanās izdevusies, ielādē jūsu bibliotēku…"
+        "welcome": "Pierakstīšanās Steam",
+        "loadingLibrary": "Pierakstīšanās izdevusies, ielādē jūsu bibliotēku…"
     },
     "welcome": "Laipni lūdzam!"
 }
