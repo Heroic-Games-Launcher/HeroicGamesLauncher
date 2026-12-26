@@ -60,7 +60,8 @@
             "dlc": "Kas soovite desinstalleerida \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "Epicu mänge ei saa desinstalleerida samal ajal, kui teist Epicu mängu paigaldatakse.",
             "gameIsRunning": "{{title}} hetkel jookseb. Sulgege mäng, et see desinstalleerida.",
-            "shared_prefix_warning": "See mäng kasutab käivitaja prefiksi, mida võivad teised skaneeritud mängu jagada. Eemaldage käivitaja, et see prefiks kustutada."
+            "shared_prefix_warning": "See mäng kasutab käivitaja prefiksi, mida võivad teised skaneeritud mängu jagada. Eemaldage käivitaja, et see prefiks kustutada.",
+            "steam_restart": "Steam sulgub, mäng eemaldatakse, ning käivitub taas, kui see jooksis."
         },
         "update": {
             "message": "Sellele mängule on saadaval uuendus, rakenda uuendus kohe?",
@@ -276,19 +277,19 @@
             "sign-in-windows-steam": "Logi Windowsi Steami sisse",
             "checking-windows-steam": "Avan Windowsi Steami…",
             "windows-installed": "Windowsi Steam paigaldatud. Enne käivitamist logige sellesse sisse.",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
-            "windows-unsupported": ""
+            "open-settings": "Ava Steami seaded",
+            "windows-sign-in-opened": "Logige sisse Windowsi Steami aknas.",
+            "windows-not-signed-in": "Logige Windowsi Steami sisse, et leida selle varamu kaustad.",
+            "windows-signed-in": "Windowsi Steami on sisse logitud.",
+            "windows-unsupported": "See Aurelia versioon ei suuda Windowsi Steami käitada."
         },
         "steam-windows-library": "Windowsi Steam",
         "humble-windows-warning": {
             "continue": "Jätka",
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": ""
+            "continue-no-again": "Jätka ja ära enam näita",
+            "pick_folder": "Kui paigaldaja küsib kausta, valige täpselt see asukoht, et Heroic saaks mängu pärast üles leida:",
+            "title": "Hakkate paigaldama Humble Bundle'i mängu",
+            "intro": "Humble Bundle'i paigaldajad võivad näidata omaenda ülesseadmise viisardit või eirata paigaldusteed, mis Heroicus valitud."
         }
     },
     "label": {
