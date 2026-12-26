@@ -268,28 +268,28 @@
         },
         "steam-single-library": "",
         "steam": {
-            "install-windows-steam": "",
+            "install-windows-steam": "安装 Windows Steam",
             "open-settings": "",
             "windows-sign-in-opened": "",
-            "windows-not-installed": "",
+            "windows-not-installed": "Windows Steam 尚未安装。请先完成安装，从而在 macOS 上畅玩 Steam-DRM 保护的 Windows 游戏。",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "安装 Steam",
             "windows-unsupported": "",
-            "windows-steam-open": "",
-            "open-windows-steam": "",
-            "sign-in-windows-steam": "",
-            "checking-windows-steam": "",
-            "windows-installed": ""
+            "windows-steam-open": "Windows Steam 已启动。请在对应窗口中进行登录。",
+            "open-windows-steam": "正在启动 Windows Steam……",
+            "sign-in-windows-steam": "登录 Windows Steam",
+            "checking-windows-steam": "正在启动 Windows Steam……",
+            "windows-installed": "Windows Steam 已安装。启动前请先登录。"
         },
         "humble-windows-warning": {
             "continue-no-again": "",
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "继续"
         },
-        "steam-windows-library": ""
+        "steam-windows-library": "Windows Steam"
     },
     "label": {
         "game": {
@@ -350,7 +350,7 @@
         "title": "你未登录",
         "amazon": "你在 Heroic 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮：",
         "zoom": "您在 Heroic 中没有用 Zoom 账户登录。别用商店页面登录，请单击下面的按钮：",
-        "humble-bundle": ""
+        "humble-bundle": "你在 Heroic 中未登录 Amazon 账号。不要使用商店页面进行登录，请点击下面的按钮："
     },
     "report_problem": "报告运行此游戏时出现的问题",
     "sdl": {
@@ -432,7 +432,7 @@
             },
             "error": {
                 "description": "",
-                "title": ""
+                "title": "遇到了某些问题"
             },
             "running": {
                 "title": "",

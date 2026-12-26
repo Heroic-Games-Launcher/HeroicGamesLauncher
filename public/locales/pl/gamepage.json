@@ -60,7 +60,8 @@
             "dlc": "Czy chcesz odinstalować DLC \"{{title}}\"?",
             "cannotUninstallEpic": "Gry pochodzące z Epic nie mogą być odinstalowane, podczas gdy inna gra ze sklepu Epic jest instalowana.",
             "gameIsRunning": "{{title}} jest uruchomiony. Zamknij grę, aby ją odinstalować.",
-            "shared_prefix_warning": "Ta gra używa prefiksu launchera, który może być współdzielony przez inne zeskanowane gry. Aby usunąć ten prefiks, usuń ten launcher."
+            "shared_prefix_warning": "Ta gra używa prefiksu launchera, który może być współdzielony przez inne zeskanowane gry. Aby usunąć ten prefiks, usuń ten launcher.",
+            "steam_restart": "Steam zostanie wyłączony podczas usuwania gry i, jeśli był wcześniej uruchomiony, włączy się ponownie."
         },
         "update": {
             "message": "Ta gra ma dostępną aktualizację, czy chcesz ją teraz zaktualizować ?",
@@ -272,23 +273,23 @@
             "windows-not-installed": "Steam z Windowsa nie jest zainstalowany. Zainstaluj go, aby zagrać w gry z Windowsa chronione DRM od Steama na macOS.",
             "install-steam": "Zainstaluj Steam",
             "windows-steam-open": "Steam z Windowsa jest włączony. Zaloguj się w jego oknie.",
-            "open-windows-steam": "Otwieranie Steam z Windowsa…",
+            "open-windows-steam": "Otwórz Steam z Windowsa",
             "sign-in-windows-steam": "Zaloguj się do Steam z Windowsa",
-            "checking-windows-steam": "Otwieranie Steam z Windowsa…",
+            "checking-windows-steam": "Sprawdzanie Steam z Windowsa…",
             "windows-installed": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
-            "windows-unsupported": ""
+            "open-settings": "Otwórz ustawienia Steam",
+            "windows-sign-in-opened": "Zaloguj się w oknie Steam z Windowsa.",
+            "windows-not-signed-in": "Zaloguj się do Steam z Windowsa, aby znaleźć jego foldery biblioteki.",
+            "windows-signed-in": "Zalogowano się do Steam z Windowsa.",
+            "windows-unsupported": "Ta wersja Aurelia nie może uruchomić Steam z Windowsa."
         },
         "steam-windows-library": "Steam z Windowsa",
         "humble-windows-warning": {
             "continue": "Kontynuuj",
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": ""
+            "continue-no-again": "Kontynuuj i nie pokazuj ponownie",
+            "pick_folder": "Jeśli instalator zapyta o folder instalacji, wybierz dokładnie tę ścieżkę, która pozwoli później znaleźć grę Heroic:",
+            "title": "Zamierzasz zainstalować grę z Humble Bundle",
+            "intro": "Instalatory Humble Bundle mogą pokazywać swój własny przewodnik lub ignorować ścieżkę instalacji wybraną w Heroic."
         }
     },
     "label": {

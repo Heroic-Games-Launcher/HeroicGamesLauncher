@@ -12,18 +12,18 @@
             "path": "Välj vart spelet ska flyttas",
             "title": "Flytta spelinstallationen",
             "steamMessage": "Steams lagringshanterare öppnas så att du kan flytta spelet till en annan enhet. När flytten är klar uppdateras vyn i Heroic.",
-            "steam-warning": "",
+            "steam-warning": "Det kan ta lång tid. Steam måste vara stängt under flytten.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "Behåll kopian på målplatsen",
+                "keep-source": "Behåll nuvarande kopia",
+                "message": "{{game}} är redan installerat i målbiblioteket:\n{{destination}}\n\nVilken kopia vill du behålla? Den andra tas bort.",
+                "title": "Spelet är redan installerat"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Nuvarande plats",
+            "steam-confirm": "Flytta",
+            "steam-destination": "Mål",
+            "steam-close": "Stäng Steam om det körs. Det startas igen endast om det kördes.",
+            "steam-no-destination": "Det finns ingen annan Steam-biblioteksmapp att flytta spelet till. Lägg först till en enhet i Steam."
         },
         "no": "Nej",
         "repair": {
@@ -39,7 +39,7 @@
         },
         "sideload": {
             "exe": "Välj spelets körbara fil",
-            "launcher-exe": ""
+            "launcher-exe": "Välj startprogrammets körbara fil"
         },
         "stopInstall": {
             "keepInstalling": "Fortsätt installationen",
@@ -60,7 +60,8 @@
             "dlc": "Vill du avinstallera speltillägget ”{{title}}”?",
             "cannotUninstallEpic": "Epic-spel kan inte avinstalleras medan ett annat Epic-spel installeras.",
             "gameIsRunning": "{{title}} körs. Stäng spelet för att avinstallera det.",
-            "shared_prefix_warning": ""
+            "shared_prefix_warning": "Spelet använder startprogrammets prefix, som kan delas med andra hittade spel. Ta bort själva startprogrammet för att radera prefixet.",
+            "steam_restart": "Steam stängs när spelet tas bort och startas igen om det kördes."
         },
         "update": {
             "message": "Det finns en uppdatering för spelet. Vill du uppdatera nu?",
@@ -265,30 +266,30 @@
         "components": {
             "required": "Obligatorisk"
         },
-        "steam-single-library": "",
+        "steam-single-library": "Spelet installeras i ditt Steam-bibliotek",
         "steam": {
-            "install-windows-steam": "",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-installed": "",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
-            "install-steam": "",
-            "windows-unsupported": "",
-            "windows-steam-open": "",
-            "open-windows-steam": "",
-            "sign-in-windows-steam": "",
-            "checking-windows-steam": "",
-            "windows-installed": ""
+            "install-windows-steam": "Installera Steam för Windows",
+            "open-settings": "Öppna Steam-inställningar",
+            "windows-sign-in-opened": "Logga in i fönstret för Steam för Windows.",
+            "windows-not-installed": "Steam för Windows är inte installerat. Installera det för att spela Steam-spel på macOS.",
+            "windows-not-signed-in": "Logga in i Steam för Windows för att hitta dess biblioteksmappar.",
+            "windows-signed-in": "Du är inloggad i Steam för Windows.",
+            "install-steam": "Installera spel",
+            "windows-unsupported": "Den här versionen av Aurelia kan inte köra Steam för Windows.",
+            "windows-steam-open": "Steam för Windows är öppet. Logga in i det fönstret.",
+            "open-windows-steam": "Öppna Steam för Windows",
+            "sign-in-windows-steam": "Logga in i Steam för Windows",
+            "checking-windows-steam": "Kontrollerar Steam för Windows …",
+            "windows-installed": "Steam för Windows är installerat. Logga in innan du installerar."
         },
         "humble-windows-warning": {
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": "",
-            "continue": ""
+            "continue-no-again": "Fortsätt och visa inte igen",
+            "pick_folder": "Om installationsprogrammet frågar efter en mapp ska du välja exakt den här sökvägen så att Heroic hittar spelet efteråt:",
+            "title": "Ett Humble Bundle-spel ska installeras",
+            "intro": "Installationsprogram för Humble Bundle kan visa en egen guide eller ignorera installationssökvägen som valts i Heroic.",
+            "continue": "Fortsätt"
         },
-        "steam-windows-library": ""
+        "steam-windows-library": "Steam för Windows"
     },
     "label": {
         "game": {
@@ -330,7 +331,7 @@
         "title": "Du är inte inloggad",
         "amazon": "Du är inte inloggad med ett Amazon-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
         "zoom": "Du är inte inloggad med ett Zoom-konto i Heroic. Logga in med knappen nedan i stället för på butikssidan:",
-        "humble-bundle": ""
+        "humble-bundle": "Du är ej inloggad med GOG-konto i Heroic. Använd inte Butiksidan för att logga in, klicka denna knapp istället:"
     },
     "report_problem": "Rapportera ett problem med att köra spelet",
     "sdl": {
@@ -360,12 +361,12 @@
                 "title": "Inga genvägar hittades",
                 "subtitle": "Heroic hittade inga installerade program. Välj den körbara filen manuellt."
             },
-            "launcher-shortcuts-hint": "",
-            "launcher-exe": "",
-            "launcher-exe-label": "",
-            "launcher-exe-placeholder": "",
-            "game-executable": "",
-            "launcher-shortcuts-title": ""
+            "launcher-shortcuts-hint": "Heroic hittade följande körbara filer. Behåll startprogrammet ({{title}}) markerat. Körbara spelfiler läggs till senare med Sök efter spel.",
+            "launcher-exe": "Heroic hittade de körbara filerna i prefixet, men den här posten måste starta själva startprogrammet ({{title}}). Välj ingen körbar spelfil här. Installerade spel kan läggas till senare med Sök efter spel på startprogrammets sida.",
+            "launcher-exe-label": "Startprogrammets körbara fil",
+            "launcher-exe-placeholder": "Startprogrammets körbara fil",
+            "game-executable": "Spelets körbara fil",
+            "launcher-shortcuts-title": "Identifierad programvara – välj startprogrammet"
         },
         "placeholder": {
             "image": "Klistra in en bildadress eller välj en bild från datorn",
@@ -401,104 +402,104 @@
         },
         "presets": {
             "step": {
-                "setup-desc": "",
-                "install-desc": "",
-                "install-options": "",
-                "setup": "",
-                "install-options-desc": "",
+                "setup-desc": "Wine-prefix och version",
+                "install-desc": "Hämta och kör installationsprogrammet",
+                "install-options": "Installationsalternativ",
+                "setup": "Konfiguration",
+                "install-options-desc": "Tyst installation",
                 "install": "Installation",
                 "options": "Alternativ",
                 "options-desc": "Körbar fil och inställningar"
             },
             "error": {
-                "description": "",
-                "title": ""
+                "description": "Heroic kunde inte slutföra konfigurationen av {{title}}. Försök igen eller välj den körbara filen manuellt.",
+                "title": "Något gick fel"
             },
             "running": {
-                "title": "",
-                "description": "",
+                "title": "Slutför installationen av {{title}}",
+                "description": "Slutför installationen i fönstret som just öppnades. Om installationsprogrammet startar {{title}} på slutet stänger du den så att Heroic kan fortsätta. Du kan också fortsätta nu och välja den körbara filen manuellt.",
                 "waiting-log": "Väntar på meddelanden från installationsprogrammet …"
             },
             "installed-warning": {
-                "message": "",
-                "title": "",
-                "no-prefix-message": ""
+                "message": "Om du fortsätter körs förinställningen igen och kan installera om eller skriva över filer i {{prefix}}. Du kan ändra prefixet i nästa steg.",
+                "title": "{{title}} är redan installerat",
+                "no-prefix-message": "Om du fortsätter körs förinställningen igen. Du kan justera konfigurationen i nästa steg."
             },
-            "select-manually": "",
-            "continue": "",
+            "select-manually": "Välj körbar fil manuellt",
+            "continue": "Fortsätt ändå",
             "ea-app": {
-                "description": "",
-                "note": ""
+                "description": "Electronic Arts startprogram för EA-spel.",
+                "note": "EA-appen kräver en nyare Wine-version. Om installationen misslyckas kan du prova en annan Wine- eller Proton-version i konfigurationssteget."
             },
-            "scan-platform-note": "",
-            "disclaimer-short": "",
-            "retry-interactive": "",
+            "scan-platform-note": "Sökning efter installerade spel är för närvarande endast tillgänglig på Linux och macOS. På Windows kan du tills vidare lägga till spel via det anpassade flödet.",
+            "disclaimer-short": "Förinställningarna hämtar det officiella installationsprogrammet direkt från leverantören. Ingen tredjepartsprogramvara medföljer.",
+            "retry-interactive": "Kör installationsprogrammet interaktivt",
             "battlenet": {
-                "description": ""
+                "description": "Blizzards startprogram för World of Warcraft, Diablo, Overwatch med flera."
             },
-            "check-again": "",
-            "macos-requires-crossover": "",
-            "title": "",
+            "check-again": "Kontrollera igen",
+            "macos-requires-crossover": "macOS: det här startprogrammet kräver den kommersiella versionen av CrossOver. Fria Wine-byggen kan installera det, men fönstret öppnas inte.",
+            "title": "Lägg till ett spel eller en app",
             "custom": {
-                "store-hint": "",
-                "action": "",
-                "title": "",
-                "description": ""
+                "store-hint": "Spel från Epic, GOG och Amazon bör importeras från ditt bibliotek när du har loggat in.",
+                "action": "Anpassad",
+                "title": "Lägg till en egen app, ett spel eller ett skript",
+                "description": "Använd valfri körbar fil, valfritt skript eller valfri webbadress."
             },
-            "subtitle": "",
-            "badge-web": "",
-            "done": "",
-            "preparing": "",
+            "subtitle": "Börja med en förinställning eller lägg till en egen körbar fil eller webbadress.",
+            "badge-web": "Webbapp",
+            "done": "Den körbara filen hittades. Du kan slutföra konfigurationen.",
+            "preparing": "Förbereder installationsprogrammet …",
             "ubisoft-connect": {
-                "description": "",
-                "note": ""
+                "description": "Ubisofts startprogram för Assassin's Creed, Far Cry med flera.",
+                "note": "Ubisoft Connect kan vara känsligt för Wine-versionen. Om det inte startar, se Heroics wikisida för Ubisoft Connect."
             },
             "prefix-warning": {
-                "message": "",
-                "title": ""
+                "message": "Heroic hittade ett befintligt prefix på {{prefix}}. Om du fortsätter återanvänds det. Du kan ändra det i nästa steg.",
+                "title": "Ett Wine-prefix finns redan"
             },
             "closing": {
-                "title": "",
-                "message": "",
-                "continue": "",
+                "title": "Installationen pågår fortfarande",
+                "message": "Installationsprogrammet körs fortfarande. Stäng fönstret ändå? Installationsprogrammet kan fortsätta i bakgrunden.",
+                "continue": "Stäng ändå",
                 "cancel": "Fortsätt installationen"
             },
-            "downloading-hint": "",
-            "detecting": "",
-            "or-use-presets": "",
+            "downloading-hint": "Heroic hämtar {{title}} direkt från leverantörens officiella server. Ingenting medföljer i appen.",
+            "detecting": "Söker efter den installerade appen …",
+            "or-use-presets": "Eller använd en av våra förinställningar",
             "silent-install": {
-                "title": "",
-                "description": ""
+                "title": "Tyst installation",
+                "description": "Kör installationsprogrammet utan att visa dess fönster. Stäng av detta om den tysta installationen misslyckas."
             },
             "xbox-cloud": {
-                "note": "",
-                "description": ""
+                "note": "Xbox Cloud Gaming stöds officiellt i Edge och Chrome på Windows och macOS. På Linux kan Microsoft blockera strömningen och stödet för handkontroller beror på din konfiguration.",
+                "description": "Strömma Xbox-spel från molnet i ett särskilt helskärmsfönster."
             },
-            "macos-installer-notice": "",
-            "retry": "",
-            "add-again": "",
-            "next-steps": "",
+            "macos-installer-notice": "macOS: installationsprogrammet startar {{title}} på slutet. Fönstret kan förbli tomt eftersom installationsprogrammet inte använder Heroics grafikinställningar. Stäng det, slutför konfigurationen och starta {{title}} från Heroic.",
+            "retry": "Försök igen",
+            "add-again": "Lägg till igen",
+            "next-steps": "Öppna {{title}}, logga in och installera ett spel där. Återvänd sedan hit och välj ”Sök efter spel” för att lägga till det i Heroic.",
             "not-found": {
-                "title": "",
-                "description": ""
+                "title": "Vi hittade inte den installerade appen",
+                "description": "Installationen slutfördes, men Heroic hittade inte {{title}} i Wine-prefixet. Försök igen eller välj den körbara filen manuellt."
             },
             "warning": {
-                "continue": "",
+                "continue": "Fortsätt ändå",
                 "cancel": "Avbryt"
             },
-            "downloading": "",
+            "downloading": "Hämtar installationsprogrammet …",
             "cancel": "Avbryt",
             "installed": "Installerad",
             "add": "Lägg till",
             "badge-launcher": "Starta"
         },
         "advanced": {
-            "hint": "",
-            "umu-placeholder": "",
-            "umu-info": "",
-            "umu-id": "",
-            "winetricks": "",
-            "winetricks-description": "",
+            "hint": "Valfritt. Konfigurera Wine-beroenden, UMU GAMEID och miljövariabler innan du installerar.",
+            "umu-placeholder": "Lämna tomt för standardvärdet",
+            "umu-info": "UMU använder GAMEID för att tillämpa Proton-fixar och lagra metadata. Ange det om spelet eller startprogrammet saknas i UMU-databasen.",
+            "umu-id": "UMU GAMEID",
+            "winetricks": "Kör winetricks",
+            "winetricks-description": "Installera Wine-beroenden i det valda prefixet. De används av installationsprogrammet och av appen när den har lagts till.",
             "title": "Avancerat"
         }
     },
@@ -669,39 +670,39 @@
     },
     "scan-games": {
         "success": {
-            "title": "",
-            "message_other": "",
-            "none": "",
-            "message_one": ""
+            "title": "Tillagt i ditt bibliotek",
+            "message_other": "{{count}} spel lades till i ditt bibliotek.",
+            "none": "Inga nya spel lades till. De finns redan i ditt bibliotek.",
+            "message_one": "Spelet lades till i ditt bibliotek."
         },
-        "empty": "",
+        "empty": "Inga installerade spel hittades. Installera ett spel via {{launcher}} och välj sedan Sök igen.",
         "error": {
-            "title": "",
-            "generic": "",
-            "unsupported-platform": "",
-            "prefix-not-found": "",
-            "registry-not-found": "",
-            "add": ""
+            "title": "Det gick inte att lägga till spel",
+            "generic": "Det gick inte att söka igenom startprogrammets prefix: {{error}}",
+            "unsupported-platform": "Sökning efter installerade spel är bara tillgänglig för Wine-/Proton-prefix.",
+            "prefix-not-found": "Wine-prefixet som används av {{launcher}} hittades inte.",
+            "registry-not-found": "Det gick inte att läsa Wine-registret för det här prefixet.",
+            "add": "Det gick inte att lägga till de markerade spelen: {{error}}"
         },
         "missing": {
-            "removing": "",
-            "remove": "",
-            "banner": "",
-            "title": "",
-            "confirm-message": "",
-            "confirm-title": "",
-            "failed": ""
+            "removing": "Tar bort …",
+            "remove": "Ta bort från Heroic",
+            "banner": "Finns kvar i ditt Heroic-bibliotek men är inte längre installerade via {{launcher}}:",
+            "title": "Spel som inte längre är installerade",
+            "confirm-message": "De här spelen har tagits bort från {{launcher}} men finns kvar i ditt Heroic-bibliotek:",
+            "confirm-title": "Ta bort från Heroic?",
+            "failed": "Det gick inte att ta bort spelen från Heroic: {{error}}"
         },
-        "added": "",
-        "button-short": "",
-        "rescan": "",
-        "adding": "",
-        "add-selected": "",
-        "select": "",
-        "loading": "",
-        "subtitle": "",
-        "launch-via": "",
-        "launch-direct": "",
+        "added": "Tillagt",
+        "button-short": "Sök efter spel",
+        "rescan": "Sök igen",
+        "adding": "Lägger till …",
+        "add-selected": "Lägg till markerade",
+        "select": "Välj {{title}}",
+        "loading": "Söker igenom prefixet …",
+        "subtitle": "Spel installerade av {{launcher}} i det här prefixet:",
+        "launch-via": "Startar via {{launcher}}",
+        "launch-direct": "Direkt körbar fil",
         "button": "Installerade spel",
         "cancel": "Avbryt",
         "title": "Installerade spel"

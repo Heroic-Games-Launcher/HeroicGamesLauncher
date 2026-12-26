@@ -274,7 +274,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "ثبت اللعبة",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -287,7 +287,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "تابِع"
         },
         "steam-windows-library": ""
     },
@@ -328,7 +328,7 @@
         "title": "لم تُسجل الدخول",
         "amazon": "لم تقم بتسجيل الدخول بحساب أَبِك في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:",
         "zoom": "لم تقم بتسجيل الدخول بحساب جي.أو.جي في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:",
-        "humble-bundle": ""
+        "humble-bundle": "لم تقم بتسجيل الدخول بحساب جي.أو.جي في هِرُوِك. لا تستخدم صفحة المتجر لتسجيل الدخول، انقر الزر التالي بدلًا عن ذلك:"
     },
     "report_problem": "بلّغ عن مشكلة في تشغيل هذه اللعبة",
     "sdl": {

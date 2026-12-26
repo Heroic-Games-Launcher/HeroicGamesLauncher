@@ -273,7 +273,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Instal gim",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -286,7 +286,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "Lanjutkan"
         },
         "steam-windows-library": ""
     },
@@ -327,7 +327,7 @@
         "title": "Anda TIDAK masuk",
         "amazon": "Anda tidak masuk dengan akun Epic di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
         "zoom": "Anda tidak masuk dengan akun GOG di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:",
-        "humble-bundle": ""
+        "humble-bundle": "Anda tidak masuk dengan akun GOG di Heroic. Jangan gunakan halaman toko untuk masuk, klik tombol berikut sebagai gantinya:"
     },
     "report_problem": "Laporkan masalah yang terjadi saat memainkan gim ini",
     "sdl": {

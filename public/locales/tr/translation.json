@@ -509,7 +509,7 @@
         },
         "disable_logs": "Günlük dosyalarına yazma işlemlerinin çoğunu devre dışı bırakmak için bu onay kutusunu AÇIK konuma getirin (kritik bilgiler her zaman günlüğe kaydedilir). Herhangi bir sorunu bildirmeden önce bu ayarı KAPALI konuma getirdiğinizden emin olun.",
         "dxvknvapi": "DXVK-NVAPI, DXVK ve Linux yerel NVAPI üzerine kurulu bir NVAPI uygulamasıdır. Nvidia GPU'larda DLSS kullanımına izin verir.",
-        "disablePlaytimeSync": "Oynama süresinin ilgili mağazanın sunucularıyla eşitlenmesini devre dışı bırakır (şu anda yalnızca GOG destekleniyor)",
+        "disablePlaytimeSync": "Oynama süresinin ilgili mağazanın sunucularıyla eşitlenmesini devre dışı bırakır",
         "gamescope": {
             "upscaleMethod": "Gamescope'un kullanması gereken görüntü yükseltme yöntemi.",
             "gameWidth": "Oyunun kullanacağı yatay çözünürlük. Gamescope tarafından 16:9 en boy oranı varsayılır.",
@@ -640,7 +640,7 @@
         "alternative_method": "Alternatif oturum açma yöntemi",
         "epic": "Epic Games Giriş",
         "gog": "GOG Giriş",
-        "message": "Platformunuzla oturum açın. Aynı anda birden fazla platformda oturum açabilirsiniz.",
+        "message": "Oyunlarınızı Kütüphanenizde görmek için aktif hesabınız bulunan herhangi bir mağazada oturum açın . Tüm hesaplarınızdaki oturumlarınız açık tutulabilir.",
         "amazon": "Amazon Girişi",
         "old-mac": "macOS sürümünüz {{version}}. Oturum açmak için macOS 12 veya daha yeni bir sürüm gereklidir.",
         "zoom": "Zoom Girişi",
@@ -660,7 +660,7 @@
         "description_itchio": "itch.io'daki bağımsız oyunları keşfedin ve oynayın.",
         "description_steam": "Steam'den oyun satın alın ve oynayın.",
         "description_zoom": "Zoom Platform'dan DRM'siz oyunlar satın alın ve oynayın.",
-        "gog_support": "GOG ortaklık bağlantıları devre dışı. Buradan oyun satın alırken Heroic'e destek olmak için bunları etkinleştirin.",
+        "gog_support": "Heroic'e destek olmak için GOG ortaklık bağlantılarını etkinleştirin.",
         "logged_in_as": "Oturum açan hesap",
         "title_itchio": "itch.io",
         "title_steam": "Steam",
@@ -871,7 +871,7 @@
         "download-no-https": "Oyunları HTTPS olmadan indirin (LanCache gibi CDN'ler için kullanışlıdır)",
         "dxvkfpslimit": "FPS'i sınırla (DX9, 10 and 11)",
         "egs-sync": "Kurulu Epic Games ile Eşitle",
-        "enableFSRHack": "FSR Hack'i Etkinleştir (Wine sürümünün desteklemesi gerekiyor)",
+        "enableFSRHack": "Wine FSR 1 (fshack, sadece X11)",
         "eosOverlay": {
             "cancelInstall": "İptal",
             "checkForUpdates": "Güncellemeleri kontrol et",
@@ -893,10 +893,10 @@
             "updating": "Güncelleniyor...",
             "description": "Epic'in oyun içi arayüzü; bazı Epic oyunlarında arkadaşlar ve başarımlar için gereklidir"
         },
-        "esync": "Esync'i Etkinleştir",
+        "esync": "Esync'i Etkinleştir (eski)",
         "exit-to-tray": "Sistem tepsisine küçült",
         "FsrSharpnessStrenght": "FSR Keskinlik Gücü",
-        "fsync": "Fsync'i Etkinleştir",
+        "fsync": "Fsync'i yedek olarak tutma",
         "gamemode": "GameMode Kullan (Feral Game Mode kurulu olmalıdır)",
         "hideChangelogsOnStartup": "Başlangıçta değişiklik günlüklerini gösterme",
         "language": "Uygulama Dilini Seç",
@@ -1070,7 +1070,7 @@
         "analyticsOptIn": "Heroic'in geliştirilmesine yardımcı olmak için anonim veri gönder",
         "hdr": "HDR'ı Etkinleştir",
         "no-tray-icon": "Sistem Tepsi Simgesini Gizle (yeniden başlatma gerektirir)",
-        "wineWayland": "Wine-Wayland'ı Etkinleştir (Deneysel) (Wine sürümünüzün bunu desteklemesi gerekir)",
+        "wineWayland": "Wine-Wayland kullanmaya zorla (deneysel)",
         "show_valve_proton": {
             "confirmation": {
                 "dont_show": "Bunları Gösterme",
@@ -1082,20 +1082,20 @@
             "wine_selector_warning": "Valve Proton sürümleri varsayılan olarak yoksayılır; bunları Gelişmiş genel ayarlardan etkinleştirebilirsiniz.",
             "info_label": "Valve Proton sürümleri göz ardı edildi"
         },
-        "WoW64": "WoW64'ü Etkinleştir (Deneysel)",
+        "WoW64": "Yeni WoW64 modunu kullanmaya zorla",
         "enable-quick-sync-menu": "Oyun sayfasında Hızlı Kaydet-Eşitle Menüsü'nü etkinleştir",
         "scripts": "Betikler",
         "disable_gog_presence": "GOG Durum güncellemelerini devre dışı bırak",
         "start-in-console-mode": "Konsol Modunda başlat",
         "hide-window-on-protocol-launch": "heroic://bağlantılardan oyun başlatılırken Heroic penceresini gizle",
         "nvidiaprime": {
-            "description": "NVIDIA Optimus veya AMD Dynamic Switchable Graphics dGPU'nun kullanılmasını zorla. Bunu YALNIZCA OpenGL ve Vulkan oyunları için kullanın."
+            "description": "PRIME Render Offload (NVIDIA Optimus veya AMD Switchable Graphics)"
         },
         "gamepad-initial-repeat-delay": "Oyun kumandası girişi için ilk tekrar gecikmesi",
         "gamepad-repeat-frequency": "Oyun kumandası giriş tekrarlama sıklığı",
         "steamRuntime": {
-            "label": "Steam Çalışma Zamanını Kullan",
-            "noRuntimeOption": "Yok",
+            "label": "Steam çalışma zamanı (Linux özgün oyunları)",
+            "noRuntimeOption": "Yok (ana bilgisayarda çalıştır)",
             "defaultLabel": ""
         },
         "tools": {
@@ -1128,7 +1128,7 @@
         "nvidiaPrime": {
             "description": "Oyunu tümleşik GPU yerine ayrık NVIDIA GPU'da çalıştır"
         },
-        "fsync-description": "futex eşzamanlamasını kullanarak çok iş parçacıklı oyunları hızlandır",
+        "fsync-description": "Sadece NTSync mevcut değilse fsync kullan",
         "winetricks": {
             "description": "Bu prefix'e Windows kütüphaneleri ve bileşenleri kur"
         },
@@ -1163,11 +1163,11 @@
         "download-no-https-description": "Oyun dosyalarını alırken HTTPS'i atla; yerel bir CDN önbelleğiyle kullanışlıdır",
         "discordRPC-description": "Oynadığınız oyunu Discord profilinizde göster",
         "preferSystemLibs-description": "Paketle gelen kütüphaneler yerine sisteminizde kurulu kütüphaneleri kullan",
-        "esync-description": "eventfd eşzamanlamasını kullanarak çok iş parçacıklı oyunları hızlandır",
+        "esync-description": "Eski eventfd eşitlemesi: Sadece daha eski Proton/Wine sürümleri tarafından kullanılır",
         "disable-gog-presence": {
             "description": "Hangi GOG oyununu oynadığınızı arkadaşlarınızla paylaşmayı durdur"
         },
-        "enableFSRHack-description": "Kare hızını artırmak için oyunu daha düşük çözünürlükte işleyip ölçeklendir",
+        "enableFSRHack-description": "DirectX oyunları için eski tam ekran çözünürlük artırma (sadece X11)",
         "offlinemode-description": "Bu oyunu mağazaya bağlanmadan başlat",
         "checkForUpdatesOnStartup-description": "Uygulama her açıldığında yeni bir Heroic sürümü olup olmadığını denetle",
         "disableUMU-description": "Proton'u umu başlatıcısı üzerinden değil, doğrudan başlat",
@@ -1185,10 +1185,10 @@
                 "none": "Steam yok: Oyunu Steam olmadan başlatır. Çevrim içi özellikler ve DRM korumalı oyunlar çalışmayabilir.",
                 "runtime": "Wine içi Steam çalışma ortamı: Sisteminizde Steam kurulu olmadığında Wine içinde ayrı bir Steam istemcisi çalıştırır."
             },
-            "installRuntime": "Steam çalışma ortamını kur",
+            "installRuntime": "Windows Steam kurun",
             "native": "Yerel",
             "none": "Steam yok",
-            "runtime": "Wine içi Steam çalışma ortamı",
+            "runtime": "Windows Steam",
             "title": "Başlatılacak oyun sürümü",
             "installDone": "",
             "platformSwitchNoteNow": "",
@@ -1316,7 +1316,7 @@
         "battlEyeRuntime": {
             "installing": "BattlEye Çalışma Zamanı Kuruluyor...",
             "name": "BattlEye AntiCheat Çalışma Zamanı",
-            "hint": "BattlEye ile korunan oyunların gerektirdiği çalışma ortamını kur"
+            "hint": "BattlEye ile korunan oyunlar için eski çalışma ortamı"
         },
         "clear-cache": "Heroic Önbelleğini Temizle",
         "copiedToClipboard": "Panoya kopyalandı!",
@@ -1328,8 +1328,8 @@
                 "title": "GameMode gerekli"
             },
             "installing": "EAC Çalışma Zamanı Kuruluyor...",
-            "name": "EasyAntiCheat Çalışma Zamanı",
-            "hint": "EasyAntiCheat ile korunan oyunların gerektirdiği çalışma ortamını kur"
+            "name": "EasyAntiCheat çalışma zamanı (eski)",
+            "hint": "EasyAntiCheat ile korunan oyunlar için eski çalışma ortamı"
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -1432,7 +1432,7 @@
             "title": "Özel CSS Stili"
         },
         "launchOptions": "Başlatma Seçenekleri",
-        "legacy_warning": "Uyarı: Bu sayfadaki ayarların çoğu kullanımdan kaldırıldı ve hiç çalışmayabilirler.",
+        "legacy_warning": "Uyarı: Bu ayarlar kullanımdan kaldırılmış ya da sadece daha eski Proton/Wine sürümlerinde geçerlidir. Sorun gidermede kullanılmak üzere tutulur.",
         "steamgriddb": {
             "apikey": {
                 "title": "SteamGridDB API Anahtarı",
@@ -1703,23 +1703,23 @@
         "library": {
             "categories": "Her şeyi düzenli tutmak için oyunlarınızı kategoriler halinde düzenleyin.",
             "end": {
-                "intro": "İşte bu kadar! Oyunlarınızın tadını çıkarın!",
+                "intro": "İşte bu kadar! Kütüphaneniz hazır, oyunlarınızın tadını çıkarın!",
                 "title": "İyi oyunlar!"
             },
             "filters": "Bu seçenekleri kullanarak oyunlarınızı mağazaya, platforma, favorilerinize ve daha fazlasına göre filtreleyin.",
             "refresh": "Yeni oyunları veya güncellemeleri kontrol etmek için kitaplığınızı yenileyin.",
-            "search": "Oyunlarınızı aramak için Arama çubuğunu kullanın.",
+            "search": "Arama kısmına yazdıklarınız kütüphanedeki oyunları isimleriyle filtreler. Kütüphanede iken / tuşuna tıklayarak arama kısmına geçebilir, Esc tuşu ile bu kısımdan ayrılabilirsiniz.",
             "sortInstalled": "Oyunları yüklü olma durumuna göre sıralayın.",
             "sortOptions": "Oyunları alfabetik olarak sıralamak için buraya tıklayın.",
             "viewToggle": "Oyunlarınız için ızgara ve liste görünümü arasında geçiş yapın.",
             "welcome": {
-                "intro": "Heroic Kütüphanesine hoş geldiniz! Burası farklı mağazalardaki tüm oyunlarınızı görebileceğiniz yerdir.",
+                "intro": "Bağladığınız tüm mağazalar kütüphanenizde bir arada toplanır. Buyrun, en çok kullanacağınız kontroller.",
                 "intro2": "Kütüphane boşsa, kenar çubuğundaki Hesapları Yönet'i kullanarak hesaplarınızla oturum açtığınızdan veya yukarıdaki Oyun Ekle düğmesini kullanarak kendi oyunlarınızı eklediğinizden emin olun.",
                 "title": "Heroic'e hoşgeldiniz!",
                 "title2": "Kütüphaneyi yönet!"
             },
             "addGame": "Buraya tıklayarak kendi oyunlarınızı veya uygulamalarınızı kütüphaneye ekleyin. Bunlar temelde herhangi bir şey olabilir, hatta Tarayıcı URL'leri bile olabilir.",
-            "gameCard": "Oyun sayfasına gitmek, ayrıntıları görmek ve ayarları yapmak için oyun kartına sol tıklayın veya içerik menüsünü açmak için sağ tıklayın.",
+            "gameCard": "Bir karta tıklayarak; kurulum, başlatma ve ayar yapılabilen oyun sayfasına gidin. Kurulum, düzenleme, favori, gizleme gibi işlemlere hızlı erişim menüsü açmak için sağ tıklayın.",
             "steamInstall": "Bu düğmeyi kullanarak Steam Windows sürümünü kurabilir ve Windows oyunlarınızı Crossover, Wine veya GPTK kullanarak oynayabilirsiniz.",
             "sectionActionsTitle": "",
             "filterControls": "",
@@ -1744,9 +1744,9 @@
             "quit": "Güvenli bir şekilde uygulamadan çıkın.",
             "settings": "Heroic'in ayarlarını, oyun varsayılanlarını yapılandırın, günlükleri kontrol edin ve daha fazlasını yapın.",
             "stores": "Epic, GOG ve Amazon gibi farklı mağazalarda oyunlara göz atın ve alışveriş yapın.",
-            "version": "Mevcut Heroic sürümünüzü kontrol edin, en son değişiklik günlüğünü görmek için tıklayın ve yardım simgesinden bu tura erişin.",
+            "version": "Değişiklik günlüğünü okumak için versiyona tıklayın. Yanındaki soru işareti butonu bu turu yeniden oynatır.",
             "welcome": {
-                "intro": "Heroic'e Hoşgeldiniz! Bu kenar çubuğu, uygulamayı keşfetmek için tüm gezinme seçeneklerini içerir.",
+                "intro": "Heroic'e Hoşgeldiniz! Bu kenar çubuğu ile tüm ekranlarda gezinebilirsiniz.",
                 "title": "Kenar Çubuğunda Gezinme"
             },
             "wine": "Windows oyunlarını Linux veya macOS üzerinde çalıştırmak için Wine/Proton/GPTK'nın yeni sürümünü yönetin veya indirin.",

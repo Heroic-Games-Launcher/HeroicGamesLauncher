@@ -470,7 +470,7 @@
         "show_free_only": "Безплатно",
         "itchio_bundle_category": "Пакет от Itch.io",
         "itchio_software_category": "Софтуер и материали от Itch.io",
-        "show_itchio_software_only": ""
+        "show_itchio_software_only": "Софтуер и материали от Itch.io"
     },
     "help": {
         "amdfsr": "Хакът за режима на цял екран за FSR 1.0 на AMD работи само с GE-Proton/TKG под X11. Той не е наличен за Valve Proton или обикновения Wine, както и е несъвместим с Wine-Wayland.",
@@ -682,8 +682,8 @@
             "connected_as": "Свързано с потребител: {{user}}",
             "not_connected": "Не е свързано"
         },
-        "title_humble_bundle": "",
-        "description_humble_bundle": ""
+        "title_humble_bundle": "Humble Bundle",
+        "description_humble_bundle": "Играйте игри от библиотеката си в Humble Bundle."
     },
     "message": {
         "sync": "Синхронизацията е завършена",
@@ -929,7 +929,7 @@
                 "zoom": "Журнал на Zoom",
                 "itchio": "Журнал на itch.io",
                 "steam": "Журнал на Steam / Aurelia",
-                "humble": ""
+                "humble": "Журнал на Humble Bundle"
             },
             "upload": {
                 "title": "Заглавие на журнала",
@@ -963,7 +963,8 @@
             "show-uploads": "Показване на качените файлове с журнали",
             "error": "Вътрешна грешка при прочитането на журналния файл",
             "jump-to-end": "Прескачане към края на журнала",
-            "jump-to-start": "Прескачане към началото на журнала"
+            "jump-to-start": "Прескачане към началото на журнала",
+            "wrap-lines": "Пренасяне на дългите редове"
         },
         "mangohud": "Използване на Mangohud (Mangohud трябва да е инсталирано)",
         "manualsync": {
@@ -1016,7 +1017,7 @@
             "umuSupport": "Използване на umu като среда за изпълнение на Proton",
             "cometSupport": "Поддръжка на Comet",
             "zoomPlatform": "Поддръжка на Zoom (само за Линукс)",
-            "steamExperimentalSupport": ""
+            "steamExperimentalSupport": "Интеграция със Steam (експериментално)"
         },
         "disablePlaytimeSync": "Изключване на синхронизирането на игралното време",
         "frameless-window": {
@@ -1130,7 +1131,7 @@
             "cometSupport": "Включване на функционалностите на GOG Galaxy — като постижения и игра в мрежа",
             "enableHelp": "Показване на помощен панел в приложението, съдържащ информация относно настройката, която посочвате",
             "zoomPlatform": "Добавяне на магазина на Zoom в библиотеката",
-            "steamExperimentalSupport": ""
+            "steamExperimentalSupport": "Включване на интеграцията със Steam за МакОс и Flatpak. Тя е все още нестабилна и може да не работи правилно."
         },
         "framelessWindow": {
             "description": "Скриване на стандартната заглавна лента и използване на собственото оформление за прозореца на Heroic"
@@ -1295,16 +1296,16 @@
             "unsupported": "Тази версия на Aurelia не поддържа Steam за Уиндоус.",
             "openingFailed": "Steam за Уиндоус не се отвори. Проверете журнала и опитайте отново.",
             "installDone": "Steam за Уиндоус е инсталиран. Впишете се преди да пускате игри.",
-            "runnerMissing": "",
-            "wineVersionAutomatic": "",
-            "wineVersionDescription": "",
-            "stop": "",
-            "blackWindow": "",
-            "stopped": "",
-            "wineVersionInstalled": "",
-            "runnerSaved": "",
-            "wineVersion": "",
-            "prefix": ""
+            "runnerMissing": "Изберете версия на Wine за Steam за Уиндоус.",
+            "wineVersionAutomatic": "Автоматично (препоръчително)",
+            "wineVersionDescription": "Компилация на Wine, която да се ползва за инсталиране и пускане на клиента на Steam за Уиндоус.",
+            "stop": "Спиране на Steam за Уиндоус",
+            "blackWindow": "Ако прозорецът на Steam е черен, спрете Steam за Уиндоус и опитайте отново.",
+            "stopped": "Steam за Уиндоус е спрян.",
+            "wineVersionInstalled": "Промяната на това след инсталирането на Steam за Уиндоус може да Ви принуди да го преинсталирате.",
+            "runnerSaved": "Версията на Wine е запазена.",
+            "wineVersion": "Версия на Wine за Steam за Уиндоус",
+            "prefix": "Префикс: {{path}}"
         },
         "steamPlatformSwitchInstall-description": "Стартиране на свалянето при затваряне на настройките за дадена игра, след избиране на това дали да се ползва версията за Линукс или Уиндоус за игра от Steam — вместо това да става при следващото ѝ пускане",
         "windowsSteamPrefix": "Префикс на Steam за Уиндоус",
@@ -1315,8 +1316,8 @@
         "aurelia-idle-timeout-minutes_one": "{{count}} минута",
         "aurelia-idle-timeout": "Спиране на фоновата услуга на Steam след",
         "aurelia-idle-timeout-never": "Никога",
-        "disableHumbleAffiliate": "",
-        "disableHumbleAffiliateDescription": ""
+        "disableHumbleAffiliate": "Изключване на партньорската препратка към Humble",
+        "disableHumbleAffiliateDescription": "Купуването на игри от Humble Bundle през Heroic подкрепя проекта."
     },
     "settings": {
         "battlEyeRuntime": {
@@ -2007,9 +2008,9 @@
             "toggle": "Използване на партньорски препратки към GOG"
         },
         "humblePrompt": {
-            "toggle": "",
-            "description": "",
-            "title": ""
+            "toggle": "Използване на партньорски препратки към Humble Bundle",
+            "description": "Heroic може да използва партньорски препратки, когато посещавате магазина на Humble. Ако купите нещо след щракване в Heroic, Humble ни дава малка комисионна — без това да Ви струва допълнително. Ние не виждаме и не следим нито кои игри купувате. По подразбиране, това е изключено, и може да го промените по всяко време в Разширените настройки на Heroic.",
+            "title": "Подкрепете Heroic чрез покупките си в Humble"
         }
     },
     "Community": "Общност",
@@ -2327,7 +2328,7 @@
         "loading": "Зареждане на изображението"
     },
     "humble": {
-        "thirty_two_bit": "",
-        "no_executable": ""
+        "thirty_two_bit": "Тази игра е компилирана за 32-битов процесор на Интел и не може да работи под тази версия на МакОС. Може да опитате версията за Уиндоус с Wine от прозореца за инсталиране.",
+        "no_executable": "Heroic не може да намери стартираща програма за тази игра от Humble. Задайте целевия изпълним файл в настройките на играта."
     }
 }

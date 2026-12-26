@@ -271,7 +271,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "安裝遊戲",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -284,7 +284,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "繼續"
         },
         "steam-windows-library": ""
     },
@@ -324,7 +324,7 @@
         "title": "您未登入",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
-        "humble-bundle": ""
+        "humble-bundle": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "回報執行此遊戲時出現的問題",
     "sdl": {
