@@ -273,7 +273,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "ゲームをインストール",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -286,7 +286,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "続ける"
         },
         "steam-windows-library": ""
     },
@@ -328,7 +328,7 @@
         "title": "ログインしていません",
         "amazon": "HeroicのAmazonアカウントでログインしていません。 ストアページを使用してログインしないでください。代わりに次のボタンをクリックしてください:",
         "zoom": "Heroicでは、Zoomアカウントでログインしていません。ストアページからログインせず、代わりに以下のボタンをクリックしてください：",
-        "humble-bundle": ""
+        "humble-bundle": "HeroicのAmazonアカウントでログインしていません。 ストアページを使用してログインしないでください。代わりに次のボタンをクリックしてください:"
     },
     "report_problem": "このゲームの実行に関する問題を報告",
     "sdl": {
