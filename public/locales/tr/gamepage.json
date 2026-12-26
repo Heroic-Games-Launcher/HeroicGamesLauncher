@@ -12,18 +12,18 @@
             "path": "Nereye taşımak istediğinizi seçin",
             "title": "Oyun Kurulumunu Taşı",
             "steamMessage": "Bu oyunu başka bir sürücüye taşımak için Steam Depolama Yöneticisi açılacak. İşlem bitince Heroic yenilenir.",
-            "steam-warning": "",
+            "steam-warning": "Bu işlemin uzun sürebileceğini hatırlatırız. Taşıma esnasında Steam kapalı olmalıdır.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "Hedef kopyayı tut",
+                "keep-source": "Mevcut kopyayı tut",
+                "message": "{{game}} hedef kütüphanede kurulu durumda:\n{{destination}}\n\nKayıtta hangi kopya tutulsun? Diğeri silinecektir.",
+                "title": "Oyun zaten kurulu"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Mevcut konum",
+            "steam-confirm": "Taşı",
+            "steam-destination": "Hedef",
+            "steam-close": "Steam çalışıyorsa kapatın. Eğer çalışıyor durumda ise tekrar başlayacaktır.",
+            "steam-no-destination": "Bu oyunu taşımak için başka bir Steam kütüphanesi klasörü bulunamadı. İlk önce Steam'de bir sürücü ekleyin."
         },
         "no": "HAYIR",
         "repair": {
@@ -43,8 +43,8 @@
         },
         "stopInstall": {
             "keepInstalling": "Kuruluma Devam Et",
-            "message": "İndirilen dosyaları SAKLAMAK ister misiniz?",
-            "title": "Kurulumu Durdur",
+            "message": "İndirmeye kaldığı yerden devam etmek için şimdiye kadar indirilmiş dosyaları saklayın ya da disk alanı açmak için kaldırın.",
+            "title": "Kurulum durdurulsun mu?",
             "removeFromQueue": "Kuyruktan Çıkar",
             "titleQueued": "Kuyruktan Çıkar",
             "stopKeepFiles": "",
@@ -231,7 +231,7 @@
             "enabled": "Etkin, devre dışı bırakmak için tıklayın",
             "notBought": "Satın alınmadı"
         },
-        "scoreNotAvailable": "DLC yok"
+        "scoreNotAvailable": "Mevcut değil"
     },
     "install": {
         "disk-space-left": "Kullanılabilir Alan",
@@ -394,7 +394,7 @@
             "useragent": "Bu tarayıcı uygulamasında veya oyununda kullanılacak özel bir kullanıcı aracısını buraya yazın"
         },
         "import-hint": {
-            "title": "Önemli! Epic/GOG/Amazon'dan bir oyun mu ekliyorsunuz? Buraya tıklayın!",
+            "title": "Önemli! Epic/GOG/Amazon'dan bir oyun mu ekliyorsunuz?",
             "content": "Bu özelliği bu amaç için KULLANMAYIN.<br />Bunun yerine, mağazaya <3>giriş yapın</3>, kütüphanenizde oyunu bulun, yükleme penceresini açın ve &quot;Oyunu İçe Aktar&quot; butonuna tıklayın"
         },
         "images": {
@@ -559,8 +559,8 @@
         "redist": "Yeniden Dağıtılabilir ({{redist}}) Kuruluyor",
         "importing": "İçe Aktarılıyor",
         "removed": "Kaldır",
-        "unavailable": "DLC yok",
-        "moving-preparing": "Hazırlanıyor…",
+        "unavailable": "Mevcut değil",
+        "moving-preparing": "Hazırlanıyor",
         "moving-short": "Taşınıyor",
         "delisted": "",
         "paused": "Duraklatıldı"
@@ -595,7 +595,7 @@
     },
     "modifyInstall": {
         "dlcsCollapsible": "DLC",
-        "nodlcs": "DLC yok",
+        "nodlcs": "DLC bulunmuyor",
         "redMod": {
             "collapsible": "REDmod Tümleşimi",
             "enable": "Modları etkinleştir"
