@@ -627,10 +627,11 @@ export default class GOGGame implements Game {
     let commandEnv = {
       ...process.env,
       ...setupWrapperEnvVars({ appName: this.id, appRunner: 'gog' }),
+      // Known fixes provide defaults; user-configured env variables must win
+      ...getKnownFixesEnvVariables(this.id, 'gog'),
       ...(isWindows
         ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'gog')
+        : setupEnvVars(gameSettings, gameInfo.install.install_path))
     }
 
     const wrappers = setupWrappers(
