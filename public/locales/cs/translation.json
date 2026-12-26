@@ -471,7 +471,7 @@
         "show_free_only": "Zdarma",
         "itchio_bundle_category": "Balíček na Itch.io",
         "itchio_software_category": "Software a zdroje na Itch.io",
-        "show_itchio_software_only": ""
+        "show_itchio_software_only": "Software a zdroje na Itch.io"
     },
     "help": {
         "amdfsr": "Hack pro režim celé obrazovky FSR 1.0 od AMD funguje pouze s GE-Proton/TKG pod X11. Není k dispozici ve Valve Proton ani v upstreamové verzi Wine a není kompatibilní s Wine-Wayland.",
@@ -1283,7 +1283,7 @@
             "openingFailed": "Windows Steam se neotevřel. Zkontrolujte protokol a zkuste to znovu.",
             "installDone": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste.",
             "runnerMissing": "",
-            "wineVersionAutomatic": "",
+            "wineVersionAutomatic": "Auto (doporučeno)",
             "wineVersionDescription": "",
             "stop": "",
             "blackWindow": "",
@@ -1316,7 +1316,7 @@
         "aurelia-idle-timeout-heroic": "",
         "aurelia-idle-timeout-minutes_one": "",
         "aurelia-idle-timeout": "",
-        "disableHumbleAffiliateDescription": "",
+        "disableHumbleAffiliateDescription": "Nákupem her na GOGu prostřednictvím Heroic přispíváte k podpoře tohoto projektu.",
         "aurelia-idle-timeout-never": "Nikdy"
     },
     "settings": {
@@ -2011,7 +2011,7 @@
         "humblePrompt": {
             "toggle": "",
             "description": "",
-            "title": ""
+            "title": "Podpořte Heroic svými nákupy na GOGu"
         }
     },
     "itchio-store": "Obchod itch.io",
