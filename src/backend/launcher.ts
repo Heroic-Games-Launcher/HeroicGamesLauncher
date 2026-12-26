@@ -1646,6 +1646,10 @@ async function runWineCommand({
   const umuSupported = await isUmuSupported(settings)
   const runnerBin = umuSupported ? await getUmuPath() : wineBin
 
+  if (startFolder === 'workingDir') {
+    startFolder = dirname(commandParts[0] || '')
+  }
+
   if (wineVersion.type === 'proton' && !umuSupported) {
     commandParts.unshift(protonVerb)
   }
