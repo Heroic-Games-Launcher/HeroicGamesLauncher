@@ -268,28 +268,28 @@
         },
         "steam-single-library": "",
         "steam": {
-            "install-windows-steam": "",
+            "install-windows-steam": "Windowsos Steam telepítése",
             "open-settings": "",
             "windows-sign-in-opened": "",
-            "windows-not-installed": "",
+            "windows-not-installed": "A windowsos Steam nincs telepítve. Telepítsd, hogy Steam-DRM-mel védett Windows-játékokkal játszhass macOS-en.",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Steam telepítése",
             "windows-unsupported": "",
-            "windows-steam-open": "",
-            "open-windows-steam": "",
-            "sign-in-windows-steam": "",
-            "checking-windows-steam": "",
-            "windows-installed": ""
+            "windows-steam-open": "A windowsos Steam meg van nyitva. Jelentkezz be abban az ablakban.",
+            "open-windows-steam": "Windowsos Steam megnyitása…",
+            "sign-in-windows-steam": "Jelentkezz be a windowsos Steambe",
+            "checking-windows-steam": "Windowsos Steam megnyitása…",
+            "windows-installed": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád."
         },
         "humble-windows-warning": {
             "continue-no-again": "",
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "Letöltés folytatása"
         },
-        "steam-windows-library": ""
+        "steam-windows-library": "Windowsos Steam"
     },
     "label": {
         "game": {
@@ -349,7 +349,7 @@
         "title": "Nem vagy bejelentkezve",
         "amazon": "Nem vagy Amazon-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
         "zoom": "Nem vagy Zoom-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
-        "humble-bundle": ""
+        "humble-bundle": "Nincs Amazon-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezzen be, kattintson helyette erre a gombra:"
     },
     "report_problem": "Játék futtatásával kapcsolatos hiba jelentése",
     "sdl": {
