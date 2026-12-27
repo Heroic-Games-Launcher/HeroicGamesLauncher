@@ -20,6 +20,7 @@ import {
   heroicDataPath,
   heroicIconFolder,
   legacyToolsPath,
+  legacyUserDataPath,
   toolsPath,
   userHome
 } from 'backend/constants/paths'
@@ -81,11 +82,11 @@ export class XdgPathsMigration implements Migration {
         join(heroicDataPath, 'nile_config')
       ),
       moveIfDestinationMissing(
-        join(appFolder, 'gog_store', 'auth.json'),
+        join(legacyUserDataPath, 'gog_store', 'auth.json'),
         join(heroicDataPath, 'gog_store', 'auth.json')
       ),
       moveIfDestinationMissing(
-        join(appFolder, 'zoom_store', '.zoom.token'),
+        join(legacyUserDataPath, 'zoom_store', '.zoom.token'),
         join(heroicDataPath, 'zoom_store', '.zoom.token')
       )
     ])

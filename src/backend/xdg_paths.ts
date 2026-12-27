@@ -4,7 +4,7 @@ import { join } from 'path'
 
 import { isLinux } from 'backend/constants/environment'
 import {
-  appFolder,
+  legacyUserDataPath,
   heroicCachePath,
   heroicStatePath
 } from 'backend/constants/paths'
@@ -54,25 +54,28 @@ export function configureElectronXdgPaths() {
 
   for (const entry of legacyUserDataEntries) {
     moveSyncIfDestinationMissing(
-      join(appFolder, entry),
+      join(legacyUserDataPath, entry),
       join(electronUserDataPath, entry)
     )
   }
 
   for (const entry of legacySessionEntries) {
     moveSyncIfDestinationMissing(
-      join(appFolder, entry),
+      join(legacyUserDataPath, entry),
       join(electronSessionPath, entry)
     )
   }
 
-  moveSyncIfDestinationMissing(join(appFolder, 'Cache'), electronDiskCachePath)
   moveSyncIfDestinationMissing(
-    join(appFolder, 'Code Cache'),
+    join(legacyUserDataPath, 'Cache'),
+    electronDiskCachePath
+  )
+  moveSyncIfDestinationMissing(
+    join(legacyUserDataPath, 'Code Cache'),
     electronCodeCachePath
   )
   moveSyncIfDestinationMissing(
-    join(appFolder, 'Crashpad'),
+    join(legacyUserDataPath, 'Crashpad'),
     electronCrashDumpsPath
   )
   mkdirSync(electronCrashDumpsPath, { recursive: true })

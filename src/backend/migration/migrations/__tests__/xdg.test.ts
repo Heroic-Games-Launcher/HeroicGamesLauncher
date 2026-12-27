@@ -43,6 +43,7 @@ describe('XdgPathsMigration', () => {
     jest.doMock('backend/constants/environment', () => ({ isLinux: true }))
     jest.doMock('backend/constants/paths', () => ({
       appFolder,
+      legacyUserDataPath: join(root, 'legacy'),
       configPath: join(appFolder, 'config.json'),
       heroicCachePath: cachePath,
       heroicDataPath: dataPath,
@@ -62,6 +63,29 @@ describe('XdgPathsMigration', () => {
     jest.resetModules()
     jest.clearAllMocks()
     rmSync(root, { recursive: true, force: true })
+  })
+
+  test('takes store credentials from Electron userData and preserves existing destinations', async () => {
+    const legacy = join(root, 'legacy')
+    mkdirSync(join(legacy, 'gog_store'), { recursive: true })
+    mkdirSync(join(legacy, 'zoom_store'), { recursive: true })
+    writeFileSync(join(legacy, 'gog_store', 'auth.json'), 'gog')
+    writeFileSync(join(legacy, 'zoom_store', '.zoom.token'), 'zoom')
+
+    const { XdgPathsMigration } = await import('../xdg')
+    await new XdgPathsMigration().run()
+    expect(readFileSync(join(dataPath, 'gog_store', 'auth.json'), 'utf8')).toBe(
+      'gog'
+    )
+    expect(
+      readFileSync(join(dataPath, 'zoom_store', '.zoom.token'), 'utf8')
+    ).toBe('zoom')
+
+    writeFileSync(join(legacy, 'gog_store', 'auth.json'), 'older')
+    await new XdgPathsMigration().run()
+    expect(readFileSync(join(dataPath, 'gog_store', 'auth.json'), 'utf8')).toBe(
+      'gog'
+    )
   })
 
   test('moves icons, rewrites Heroic shortcuts, and keeps no icon symlink', async () => {

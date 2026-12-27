@@ -24,19 +24,19 @@ describe('Electron XDG path migration', () => {
   })
 
   test('preserves persistent webview partitions under sessionData', async () => {
-    const appFolder = join(root, 'config', 'heroic')
+    const legacyUserDataPath = join(root, 'config', 'Heroic')
     const statePath = join(root, 'state', 'Heroic')
     const cachePath = join(root, 'cache', 'heroic')
     const setPath = jest.fn()
 
-    mkdirSync(join(appFolder, 'Partitions', 'persist:epic'), {
+    mkdirSync(join(legacyUserDataPath, 'Partitions', 'persist:epic'), {
       recursive: true
     })
     writeFileSync(
-      join(appFolder, 'Partitions', 'persist:epic', 'Cookies'),
+      join(legacyUserDataPath, 'Partitions', 'persist:epic', 'Cookies'),
       'login-data'
     )
-    writeFileSync(join(appFolder, 'Local State'), 'electron-state')
+    writeFileSync(join(legacyUserDataPath, 'Local State'), 'electron-state')
 
     jest.doMock('electron', () => ({
       app: {
@@ -47,7 +47,8 @@ describe('Electron XDG path migration', () => {
     }))
     jest.doMock('backend/constants/environment', () => ({ isLinux: true }))
     jest.doMock('backend/constants/paths', () => ({
-      appFolder,
+      appFolder: join(root, 'config', 'heroic'),
+      legacyUserDataPath,
       heroicCachePath: cachePath,
       heroicStatePath: statePath
     }))
@@ -68,6 +69,6 @@ describe('Electron XDG path migration', () => {
     expect(
       readFileSync(join(statePath, 'electron', 'Local State'), 'utf8')
     ).toBe('electron-state')
-    expect(existsSync(join(appFolder, 'Partitions'))).toBe(false)
+    expect(existsSync(join(legacyUserDataPath, 'Partitions'))).toBe(false)
   })
 })
