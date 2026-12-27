@@ -1,0 +1,46 @@
+.sideloadAdvanced {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background-darker);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+
+.sideloadAdvanced[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sideloadAdvanced__summary {
+  color: var(--text-default);
+  font-weight: var(--semibold);
+  cursor: pointer;
+}
+
+.sideloadAdvanced__hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.sideloadAdvanced__winetricks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.sideloadAdvanced__winetricksText {
+  max-width: 65ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .sideloadAdvanced__winetricks {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

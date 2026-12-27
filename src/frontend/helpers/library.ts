@@ -11,6 +11,8 @@ import {
 import { TFunction } from 'i18next'
 import { getGameInfo } from './index'
 import { DialogModalOptions } from 'frontend/types'
+import { confirmStoreStatus } from 'frontend/state/StoreStatusWarning'
+import { openStopInstallationDialog } from './stopInstallation'
 
 const storage: Storage = window.localStorage
 
@@ -21,6 +23,7 @@ type InstallArgs = {
   previousProgress: InstallProgress | null
   progress: InstallProgress
   installDlcs?: Array<string>
+  skippedDlcs?: Array<string>
   t: TFunction<'gamepage'>
   showDialogModal: (options: DialogModalOptions) => void
   setInstallPath?: (path: string) => void
@@ -29,6 +32,7 @@ type InstallArgs = {
   installLanguage?: string
   build?: string
   branch?: string
+  zoomFileIds?: string[]
 }
 
 async function install({
@@ -41,10 +45,12 @@ async function install({
   setInstallPath,
   sdlList = [],
   installDlcs = [],
+  skippedDlcs,
   installLanguage = 'en-US',
   platformToInstall = 'Windows',
   build,
   branch,
+  zoomFileIds,
   showDialogModal
 }: InstallArgs) {
   if (!installPath) {
@@ -70,6 +76,8 @@ async function install({
     return
   }
 
+  if (!(await confirmStoreStatus(gameInfo))) return
+
   if (installPath !== 'default') {
     if (setInstallPath) setInstallPath(installPath)
   }
@@ -89,13 +97,15 @@ async function install({
     appName,
     path: installPath,
     installDlcs,
+    skippedDlcs,
     sdlList,
     installLanguage,
     runner,
     platformToInstall,
     gameInfo,
     build,
-    branch
+    branch,
+    zoomFileIds
   })
 }
 
@@ -105,31 +115,18 @@ function handleStopInstallation(
   t: TFunction<'gamepage'>,
   progress: InstallProgress,
   runner: Runner,
-  showDialogModal: (options: DialogModalOptions) => void
+  showDialogModal: (options: DialogModalOptions) => void,
+  queued = false
 ) {
-  showDialogModal({
-    title: t('gamepage:box.stopInstall.title'),
-    message: t('gamepage:box.stopInstall.message'),
-    buttons: [
-      { text: t('gamepage:box.stopInstall.keepInstalling') },
-      {
-        text: t('box.yes'),
-        onClick: () => {
-          storage.setItem(
-            appName,
-            JSON.stringify({ ...progress, folder: path })
-          )
-          window.api.cancelDownload(false)
-        }
-      },
-      {
-        text: t('box.no'),
-        onClick: () => {
-          window.api.cancelDownload(true)
-          storage.removeItem(appName)
-        }
-      }
-    ]
+  openStopInstallationDialog({
+    appName,
+    path,
+    t,
+    progress,
+    showDialogModal,
+    api: window.api,
+    storage,
+    queued
   })
 }
 
@@ -156,7 +153,18 @@ const launch = async ({
   showDialogModal,
   args,
   notPlayableOffline
-}: LaunchOptions): Promise<{ status: 'done' | 'error' | 'abort' }> => {
+}: LaunchOptions): Promise<{
+  status: 'done' | 'error' | 'abort'
+  error?: string
+}> => {
+  // Only Steam reports store status
+  if (
+    runner === 'steam' &&
+    !(await confirmStoreStatus(await getGameInfo(appName, runner)))
+  ) {
+    return { status: 'abort' }
+  }
+
   const proceedToLaunch = async () => {
     // First handle update dialog if needed
     if (hasUpdate) {
@@ -275,6 +283,7 @@ async function checkLaunchOptionsAndLaunch({
   skipVersionCheck = false
 }: LaunchOptions & { skipVersionCheck?: boolean }): Promise<{
   status: 'done' | 'error' | 'abort'
+  error?: string
 }> {
   // If launch arguments already provided, launch directly
   if (launchArguments) {
@@ -380,7 +389,6 @@ async function checkLaunchOptionsAndLaunch({
           { seconds: secondsRemaining }
         ),
         buttons: optionButtons,
-        className: 'launchOptionsDialog',
         onClose: () => {
           if (timeoutId) {
             clearTimeout(timeoutId)
@@ -413,6 +421,7 @@ async function checkLaunchOptionsAndLaunch({
 
       return {
         text: label,
+        variant: 'secondary' as const,
         onClick: () => {
           hasSelected = true
           if (timeoutId) {
@@ -465,14 +474,28 @@ const updateGame = (args: UpdateParams) => {
   return window.api.updateGame(args)
 }
 
+export const countGames = (list: GameInfo[] | undefined) => {
+  if (!list) {
+    return 0
+  }
+  const dlcCount = list.filter(
+    (lib) => lib.runner !== 'sideload' && lib.install.is_dlc
+  ).length
+  const total = list.length - dlcCount
+  return total > 0 ? total : 0
+}
+
 export const normalizeTitle = (title: string) => {
   return title.replace(/[^\w\s]/g, '').toLowerCase()
 }
 
 export const epicCategories = ['all', 'legendary', 'epic']
 export const gogCategories = ['all', 'gog']
+export const humbleBundleCategories = ['all', 'humble-bundle']
 export const sideloadedCategories = ['all', 'sideload']
 export const amazonCategories = ['all', 'nile', 'amazon']
 export const zoomCategories = ['all', 'zoom']
+export const itchioCategories = ['all', 'itchio']
+export const steamCategories = ['all', 'steam']
 
 export { handleStopInstallation, install, launch, repair, updateGame }

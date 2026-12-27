@@ -63,7 +63,27 @@
                 "message": "",
                 "title": ""
             },
-            "executableNotFoundMessage": ""
+            "executableNotFoundMessage": "",
+            "remove": {
+                "steam": {
+                    "body": "הוספת {{game}} לSteam נכשל בשל: {{newLine}}{{error}}",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "running": "",
+                "running-gamemode": "",
+                "exe-not-found": "",
+                "no-windows-build": "",
+                "language-change": "",
+                "language-change-unknown": "",
+                "wine-not-ready": ""
+            },
+            "steam-running": "",
+            "steam-platform-switch": {
+                "title": ""
+            },
+            "steam-move-no-library": ""
         },
         "runexe": {
             "title": "בחרו קובץ EXE להפעיל"
@@ -93,6 +113,15 @@
             "rosetta": {
                 "title": "",
                 "message": ""
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
         "wineprefix": "בחר תיקיית WinePrefix",
@@ -154,7 +183,30 @@
         },
         "update": "עדכן",
         "changelog": "",
-        "postpone": ""
+        "postpone": "",
+        "cancel": "בטל",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "",
+        "saveConflict": {
+            "title": "",
+            "keepCloud": "",
+            "keepLocal": "",
+            "message": "",
+            "detail": "",
+            "cancel": "בטל"
+        },
+        "windowsSteamPrefix": ""
     },
     "wine": {
         "size": "גודל",
@@ -169,7 +221,8 @@
             "open_folder": "",
             "update": "עדכן",
             "settings": "הגדרות",
-            "no-results": ""
+            "no-results": "",
+            "subtitle": ""
         },
         "release": "תאריך יציאה",
         "notes": ""
@@ -178,7 +231,9 @@
         "login": "היכנס",
         "cancel": "ביטול",
         "continue": "המשך",
-        "go_to_library": "ללכת לספריה"
+        "go_to_library": "ללכת לספריה",
+        "close": "לסגור",
+        "backToLibrary": ""
     },
     "controller": {
         "hints": {
@@ -198,7 +253,14 @@
             "play_game": "שחק משחק",
             "open_virtual_keyboard": "פתח מקלדת וירטואלית",
             "scroll": "גללו",
-            "exit": "יציאה"
+            "exit": "יציאה",
+            "move_focus": "",
+            "previous_page": "",
+            "search": "",
+            "url_bar": "",
+            "next_page": "",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "dlc": {
@@ -215,17 +277,47 @@
         },
         "label": {
             "disk": "דיסק",
-            "speed": "הורדה"
+            "speed": "הורדה",
+            "unit": "",
+            "disk-write": ""
         },
         "link": "הורדות",
         "queue": {
             "end-time": "הסתיים בשעה",
             "queue-time": "התווסף בשעה",
             "start-time": "התחיל בשעה",
-            "type": "סוג"
+            "type": "סוג",
+            "status": "סטטוס",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "הורדות",
-        "ETA": "זמן משוער"
+        "ETA": "זמן משוער",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "info": {
         "version": "גרסת Wine",
@@ -253,7 +345,8 @@
         "wine-path-none-found": "שום גרסת Wine לא נמצאה, מורידה אחת ממנהל גרסאות הWine",
         "wine-repfix": {
             "message": "Wine משתמש במה שמכונה WINEPRFIX כדי למסגר את יישומי Windows. בprefix הזה יש קבצי הגדרות Wine ושכפול של היררכית הקבצים בC: (הדיסק הראשי על מערכת ההפעלה Windows). בשכפול זה של קונן ה- C: , קבצי השמירה של המשחק שלכם והספריות הנדרשים שהותקנו על ידי winetricks משומרים."
-        }
+        },
+        "steam-wineprefix": ""
     },
     "label": {
         "loading": "טוען",
@@ -270,14 +363,17 @@
                 "steam": {
                     "title": "התווסף לSteam",
                     "corrupt": "לא היה ניתן להוסיף את {{game}} לכל משתמשי הSteam שנמצאו. הסתכלו בלוג למידע נוסף. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
-                    "success": "{{game}} התווסף בהצלחה לSteam. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף."
+                    "success": "{{game}} התווסף בהצלחה לSteam. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
+                    "success-no-restart": "",
+                    "already": ""
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "לא היה ניתן להסיר את {{game}} מכל משתמשי הSteam שנמצאו. הסתכלו בלוג למידע נוסף. אתחול של Steam נדרש כדי שהשינויים יכנסו לתוקף.",
                     "success": "{{game}} הוסר בהצלחה מSteam. אתחול של Sאקשצ נדרש כדי שהשינויים יכנסו לתוקף.",
-                    "title": "הוסר מSteam"
+                    "title": "הוסר מSteam",
+                    "success-no-restart": ""
                 }
             },
             "reparing": "התיקון הסתיים"
@@ -322,7 +418,8 @@
             "pause": "השהה הורדה",
             "queued": "בתור",
             "remove": "הסר מהורדות",
-            "resume": "המשך הורדה"
+            "resume": "המשך הורדה",
+            "paused": ""
         }
     },
     "setting": {
@@ -344,7 +441,8 @@
             "notInstalledTitle": "שכבת העל לא מותקנת",
             "removeConfirm": "אתם בטוחים שאתם רוצים להסיר את ההתקנה של שכבת העל EOS?",
             "removeConfirmTitle": "אשר הורדת שכבת העל",
-            "updating": "מעדכן..."
+            "updating": "מעדכן...",
+            "description": ""
         },
         "library_top_option": {
             "disabled": "מושבת",
@@ -419,9 +517,15 @@
                 "gog": "",
                 "zoom": "",
                 "game-log": "",
-                "heroic": ""
+                "heroic": "",
+                "itchio": "",
+                "steam": "",
+                "humble": ""
             },
-            "show-uploads": ""
+            "show-uploads": "",
+            "error": "",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "mangohud": "הפעל Mangohud (צריכה להיות התקנה של Mangohud)",
         "manualsync": {
@@ -440,12 +544,16 @@
         "preferSystemLibs": "העדף ספריות מערכת",
         "runexe": {
             "title": "הפעל EXE על Prefix",
-            "message": "גררו קבצים לפה"
+            "message": "גררו קבצים לפה",
+            "description": ""
         },
         "savefolder": {
             "not-found": "תיקיית שמירות לא נמצאה, נא לבחור אותה ידנית (לחצו על מנת לנסות מחדש)",
             "placeholder": "בחרו את תיקיית המשחקים המדויקת",
-            "warning": "נא לבדוק שוב אם הנתיב נכון (לחצו כדי לנסות שוב)"
+            "warning": "נא לבדוק שוב אם הנתיב נכון (לחצו כדי לנסות שוב)",
+            "retry": "",
+            "title": "",
+            "detect-failed": ""
         },
         "select_theme": "בחרו ערכת נושא",
         "showMetalOverlay": "הצג סטטיסטיקות מעל המסך",
@@ -475,7 +583,8 @@
             "cometSupport": "",
             "enableNewDesign": "",
             "enableHelp": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "msync": "הפעל Esync",
         "frameless-window": {
@@ -516,14 +625,21 @@
             "enableUpscaling": "",
             "enableForceGrabCursor": "",
             "warningFlatpak": "",
-            "missingMsg": ""
+            "missingMsg": "",
+            "additionalOptionsWarning": "",
+            "additionalOptionsDocs": "",
+            "enableLimiter-description": "",
+            "enableAdaptiveSync": "",
+            "enableHDR": "",
+            "enableUpscaling-description": ""
         },
         "enable-quick-sync-menu": "",
         "no-tray-icon": "",
         "analyticsOptIn": "",
         "disablePlaytimeSync": "",
         "verboseLogs": {
-            "description": ""
+            "description": "",
+            "hint": ""
         },
         "before-launch-script-path": "",
         "disableUMU": "",
@@ -534,15 +650,237 @@
         "start-in-console-mode": "",
         "disable_gog_presence": "",
         "steamRuntime": {
-            "label": "השתמש בSteam Runtime"
-        }
+            "label": "השתמש בSteam Runtime",
+            "noRuntimeOption": "",
+            "defaultLabel": ""
+        },
+        "tools": {
+            "open": "פתוח",
+            "selectExe": "בחרו EXE",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "gamepad-repeat-frequency": "",
+        "fsync-description": "",
+        "hide-window-on-protocol-launch": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "nvidiaprime": {
+            "description": ""
+        },
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "gamepad-initial-repeat-delay": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "alt-aurelia-bin": "בחרו Nile Binary אלטרנטיבי",
+        "steamLaunchTarget": {
+            "downloadBuild": "הורד",
+            "missingBuild": "סך הורדות",
+            "missingRuntime": "VCRuntime אינו מותקן",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
+        },
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": "",
+        "backups-restore-confirm": "",
+        "backups": "",
+        "wineWayland-description": "",
+        "useOptiScaler": "",
+        "backups-error-removed": "",
+        "disableNTSync": "",
+        "useOptiScaler-description": "",
+        "nvapiMode": {
+            "off": "",
+            "auto": "",
+            "label": "",
+            "force": ""
+        },
+        "disableProtonFixes-description": "",
+        "backups-restore-failed": "",
+        "hdrMode": {
+            "off": "",
+            "auto": "",
+            "force": "",
+            "label": ""
+        },
+        "umuGameId": "",
+        "maxSaveBackupSize": "",
+        "disableGuideButton": {
+            "description": ""
+        },
+        "backups-empty": "",
+        "wineprefix-save-warning": "",
+        "backups-current": "",
+        "disableNTSync-description": "",
+        "disableProtonFixes": "",
+        "backups-summary": "",
+        "backups-open-folder": "",
+        "backups-error-failed": "",
+        "backupSaves": "",
+        "backups-already-current-title": "",
+        "enable-controller-in-console-mode": "",
+        "backups-already-current-body": "",
+        "backups-restored-body": "",
+        "gamepad-deadzone": "",
+        "fsr4Upgrade-description": "",
+        "backupSize": "",
+        "dlssUpgrade-description": "",
+        "backups-error-incomplete": "",
+        "backups-restored-title": "",
+        "fsr4Upgrade": "",
+        "backupSaves-description": "",
+        "backups-error-location": "",
+        "disable_guide_button": "",
+        "dlssUpgrade": "",
+        "backups-restore-button": "",
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "מעולם לא"
     },
     "status": {
         "processing": "מעבד קבצים, נא לחכות",
         "installing": "מתקין",
         "logging": "נכנס...",
         "preparing_login": "מכין כניסה... ",
-        "installed": "מותקן"
+        "installed": "מותקן",
+        "preparing": ""
     },
     "accessibility": {
         "content_font_family_no_default": "משפחת גופני תוכן (ברירת מחדל: ",
@@ -556,7 +894,13 @@
         "disable_smooth_scrolling": "",
         "titles_always_visible": "",
         "disable_animations": "",
-        "disable_dialog_backdrop_close": ""
+        "disable_dialog_backdrop_close": "",
+        "section": {
+            "library": "ספריה",
+            "motion": "",
+            "appearance": ""
+        },
+        "subtitle": ""
     },
     "docs": "תיעוד",
     "epic": {
@@ -573,7 +917,20 @@
         "status": "סטטוס",
         "store": "חנות",
         "title": "כותרת משחק",
-        "modify": ""
+        "modify": "",
+        "settings": "הגדרות משחק",
+        "drm": {
+            "steam": "",
+            "none": "שום DLCים לא נמצאו",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": ""
+        }
     },
     "generic": {
         "library": {
@@ -605,7 +962,20 @@
         "show_updates_only": "",
         "show_installed_only": "",
         "no_categories": "",
-        "uncategorized": ""
+        "uncategorized": "",
+        "platforms": "פלטפורמה",
+        "stores": "חנויות",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": "",
+        "categories_selected_other": "",
+        "filters_applied_other": "",
+        "categories_selected_one": "",
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "custom_themes_path": "אל תשתמשו בקבצי CSS ממקורות שאינם מהימנים. כאשר יש ספק, בקש סקירה בערוץ הדיסקורד שלנו.",
@@ -678,10 +1048,13 @@
             "additionalOptions": "",
             "forceGrabCursor": "",
             "upscaleHeight": "",
-            "fpsLimiter": ""
+            "fpsLimiter": "",
+            "hdr": "",
+            "windowType": "",
+            "adaptiveSync": ""
         },
         "button": {
-            "open": "",
+            "open": "פתח את ה",
             "close": ""
         },
         "download_proton_steam": "",
@@ -692,8 +1065,20 @@
         "advertiseAvxForRosetta": "",
         "analytics": "",
         "nvidiaprime": {
-            "details": "השתמשו בכרטיס גרפי (מאיץ גרפי) ייעודי כדי לרנדר את המשחק במערכות עם כמה כרטיסים גרפיים. נחוץ רק במחשבים ניידים למשחקים או במחשבים שולחניים המשתמשים ב-GPU ללא ראש לעיבוד (NVIDIA Optimus, AMD CrossFire)"
-        }
+            "details": "השתמשו בכרטיס גרפי (מאיץ גרפי) ייעודי כדי לרנדר את המשחק במערכות עם כמה כרטיסים גרפיים. נחוץ רק במחשבים ניידים למשחקים או במחשבים שולחניים המשתמשים ב-GPU ללא ראש לעיבוד (NVIDIA Optimus, AMD CrossFire)",
+            "link": ""
+        },
+        "hide-window-on-protocol-launch": "",
+        "dlssUpgrade": "",
+        "disableProtonFixes": "",
+        "fsr4Upgrade": "",
+        "nvapiMode": "",
+        "backupSaves": "",
+        "useOptiScaler": "",
+        "umuGameId": "",
+        "disableNTSync": "",
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "Library": "ספריה",
     "message": {
@@ -707,16 +1092,22 @@
             "placeHolderValue": "לדוגמה: Path/To/ExtraFiles",
             "key": "שם משתנה",
             "placeHolderKey": "שם",
-            "title": "משתני הסביבה"
+            "title": "משתני הסביבה",
+            "placeHolderV": ""
         },
         "env_variables": {
             "error": {
                 "empty_key": "שמות משתנים לא יכולים להיות ריקים",
                 "equal_sign_in_key": "שמות משתנים אינם יכולים להכיל את הסימן \"=\"",
-                "space_in_key": "שמות משתנים אינם יכולים להכיל רווחים"
+                "space_in_key": "שמות משתנים אינם יכולים להכיל רווחים",
+                "duplicate_key": ""
             },
             "example": "אל תכללו את סימן ה\"=\", למשל: להגדרה כגון \"MY_FLAG=123\", שימו את MY_FLAG בתוך NAME(שם) ואת 123 בתוך VALUE(ערך).",
-            "info": "בחרו משתני סביבה להוסיף לפקודה."
+            "info": "בחרו משתני סביבה להוסיף לפקודה.",
+            "clear_all_confirm": "",
+            "add_new": "",
+            "bulk_edit": "",
+            "bulk_edit_error": ""
         },
         "gameargs": {
             "placeholder": "שימו פה ארגומנטים של הלאוונצר",
@@ -748,14 +1139,18 @@
             "upscaleHeight": "",
             "fpsLimiterNoFocus": "",
             "stretch": "",
-            "interger": ""
+            "interger": "",
+            "monitorResolution": "",
+            "upscaleMethod": "",
+            "windowType": ""
         }
     },
     "other": {
         "gogdl-version": "גרסת GOGDL: ",
         "legendary-version": "גרסת Legendary: ",
         "nile-version": "גרסת Nile: ",
-        "weblate": "עזרו לתרגם את Heroic."
+        "weblate": "עזרו לתרגם את Heroic.",
+        "aurelia-version": ""
     },
     "placeholder": {
         "alt-gogdl-bin": "משתמש בגרסה המובנה של GOGDL...",
@@ -764,7 +1159,9 @@
         "custom_themes_path": "בחרו מיקום שבו לחפש את קבצי הCSS המותאמים אישית",
         "dxvkfpsvalue": "ערך שלם חיובי (למשל 30, 60,...)",
         "egs-prefix": "הPrefix שבו מותקן EGS",
-        "prefered_language": "קוד דו-תווי (כגון: \"en\" או \"fr\")"
+        "prefered_language": "קוד דו-תווי (כגון: \"en\" או \"fr\")",
+        "alt-aurelia-bin": "משתמש בגרסה המובנית של Nile...",
+        "umuGameId": ""
     },
     "progress": "התקדמות",
     "search": "חיפוש משחקים",
@@ -778,7 +1175,8 @@
                 "title": "GameMode נדרש"
             },
             "name": "EasyAntiCheat Runtime",
-            "installing": "מתקין EAC Runtime..."
+            "installing": "מתקין EAC Runtime...",
+            "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -798,13 +1196,19 @@
             "sync": "סנכרן שמירות בענן",
             "systemInformation": "מידע מערכת",
             "gamescope": "",
-            "legacy": ""
+            "legacy": "",
+            "categories": "",
+            "tabs": "",
+            "runners": "",
+            "gamepad": "",
+            "importExport": ""
         },
         "open-config-file": "פתח את קובץ התצורה",
         "reset-heroic": "אפס את Heroic",
         "battlEyeRuntime": {
             "installing": "מתקין BattlEye Runtime...",
-            "name": "BattlEye AntiCheat Runtime"
+            "name": "BattlEye AntiCheat Runtime",
+            "hint": ""
         },
         "copiedToClipboard": "הועתק!",
         "saves": {
@@ -833,7 +1237,10 @@
             "copyToClipboard": "העתק ללוח הגזירים",
             "heroicVersion": "Heroic: {{heroicVersion}}",
             "nileVersion": "Nile: {{nileVersion}}",
-            "cometVersion": ""
+            "cometVersion": "",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
         },
         "experimental_features": {
             "title": "תכונות ניסיוניות"
@@ -841,7 +1248,8 @@
         "advanced": {
             "title": {
                 "resetHeroic": "אפס את Heroic",
-                "clearCache": ""
+                "clearCache": "",
+                "clearImagesCache": ""
             },
             "details": "פרטים",
             "clearCache": {
@@ -854,10 +1262,15 @@
                 "help5": "",
                 "help6": "",
                 "help2": "",
-                "help4": ""
+                "help4": "",
+                "description": ""
             },
             "resetHeroic": {
-                "help": "האם אתה בטוח שברצונך לאפס את Heroic? פעולה זו תסיר את כל ההגדרות והמטמון, אך לא תסיר את המשחקים המותקנים שלך או את האישורים של Epic. גרסאות ניידות (AppImage, WinPortable,...) של Heroic צריכות להיות מופעלות מחדש באופן ידני לאחר מכן."
+                "help": "האם אתה בטוח שברצונך לאפס את Heroic? פעולה זו תסיר את כל ההגדרות והמטמון, אך לא תסיר את המשחקים המותקנים שלך או את האישורים של Epic. גרסאות ניידות (AppImage, WinPortable,...) של Heroic צריכות להיות מופעלות מחדש באופן ידני לאחר מכן.",
+                "description": ""
+            },
+            "clearImagesCache": {
+                "description": ""
             }
         },
         "launchOptions": "פותח הגדרות...",
@@ -880,6 +1293,102 @@
             "help": {
                 "description": ""
             }
+        },
+        "section": {
+            "downloads": "הורדות",
+            "experimental": "תכונות ניסיוניות",
+            "launch": "פותח הגדרות...",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "binaries": "",
+            "graphics": "",
+            "wineTools": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "wineVersion": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "amazon": "Amazon Games",
+            "epic": "Epic Games",
+            "gog": "GOG",
+            "gamescopeDisplay": "",
+            "legacyGraphics": "",
+            "umu": "",
+            "anticheat": "",
+            "eosOverlay": "",
+            "gamescopeAdditionalOptions": "",
+            "gamescopeUpscaling": "",
+            "gamescopeLimiter": "",
+            "legacySync": ""
+        },
+        "open-game-settings-file-hint": "",
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": "",
+            "gamepad": "",
+            "importExport": "",
+            "runners": ""
+        },
+        "clear-images-cache": "",
+        "copySettings": {
+            "button": "העתק",
+            "description": ""
+        },
+        "gamepad": {
+            "button": {
+                "prevPage": "",
+                "reset": "",
+                "unbound": "",
+                "alt": "",
+                "main": "",
+                "enter": "",
+                "context": "",
+                "guide": "",
+                "nextPage": "",
+                "back": "חזור",
+                "nextTab": "",
+                "prevTab": ""
+            },
+            "detected": {
+                "empty": "",
+                "custom": "",
+                "charging": "",
+                "full": "",
+                "device": "",
+                "mapping": "",
+                "index": "",
+                "discharging": "",
+                "copy": "",
+                "vendor": "",
+                "description": "",
+                "title": "",
+                "layout": "",
+                "battery": "",
+                "id": "",
+                "notReported": ""
+            },
+            "description": "",
+            "buttonMapping": {
+                "title": "",
+                "description": ""
+            }
+        },
+        "search": {
+            "placeholder": "",
+            "noResults": "",
+            "results": ""
         }
     },
     "Settings": "הגדרות",
@@ -904,7 +1413,10 @@
         "quit": "יציאה"
     },
     "two_col_table": {
-        "save_hint": "שינויים בטבלה זו אינם נשמרים באופן אוטומטי. לחץ על כפתור +"
+        "save_hint": "שינויים בטבלה זו אינם נשמרים באופן אוטומטי. לחץ על כפתור +",
+        "add": "",
+        "edit": "",
+        "remove": ""
     },
     "Update Available!": "עדכון זמין!",
     "userselector": {
@@ -915,14 +1427,18 @@
         "logout_confirmation": "אתם בטוחים שאתם רוצים להתנתק?",
         "manageaccounts": "ניהול חשבונות",
         "quit": "יציאה",
-        "quitMessage": "אתה בטוח שאתה רוצה לסגור את התוכנה?"
+        "quitMessage": "אתה בטוח שאתה רוצה לסגור את התוכנה?",
+        "manage": ""
     },
     "webview": {
         "controls": {
             "back": "חזור",
             "forward": "התקדם קדימה",
             "openInBrowser": "פתח בדפדפן",
-            "reload": "טען עמוד מחדש"
+            "reload": "טען עמוד מחדש",
+            "enableGameInput": "",
+            "home": "",
+            "disableGameInput": ""
         }
     },
     "All": "הכל",
@@ -936,9 +1452,65 @@
         "reference": "רפרנס",
         "source": "מקור",
         "title": "המשחק הזה כולל תוכנת אנטיציט",
-        "multiplayer_may_not_work": "זה עלול לא לעבוד בשל חוסר תמיכה באנטיציט."
+        "multiplayer_may_not_work": "זה עלול לא לעבוד בשל חוסר תמיכה באנטיציט.",
+        "removed": "",
+        "fortnite_linux": {
+            "continue_installation": "",
+            "caveat": "",
+            "title": "",
+            "tracker_note": "",
+            "body": "",
+            "guide": ""
+        }
     },
-    "error": "שגיאה",
+    "error": {
+        "recovery": "",
+        "version-caption": "גרסת Heroic",
+        "context": {
+            "error": "שגיאה",
+            "store": "חנות",
+            "game": "",
+            "runner": ""
+        },
+        "unknown-error": "שגיאה לא ידועה",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": ""
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": ""
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "",
+        "report-issue": "",
+        "preparing-report": ""
+    },
     "globalSettings": "הגדרות גלובליות",
     "GOG": "GOG",
     "login": {
@@ -948,7 +1520,43 @@
         "epic": "כניסה עם Epic Games",
         "message": "הכנס עם הפלטפורמה שלך. אתה יכול להתחבר ליותר מפלטפורמה אחת בו זמנית.",
         "old-mac": "גרסת ה-macOS שלך היא {{version}}. macOS 12 או יותר נדרשת כדי להיכנס.",
-        "zoom": ""
+        "zoom": "",
+        "itchio": "",
+        "button": "היכנס",
+        "logout_confirm": {
+            "message": "אתם בטוחים שאתם רוצים להתנתק?",
+            "title": "התנתק"
+        },
+        "title_amazon": "Amazon Games",
+        "title_epic": "Epic Games",
+        "title_gog": "GOG",
+        "title_steam": "",
+        "gog_affiliate": {
+            "confirm": {
+                "title": "",
+                "message": ""
+            },
+            "activate": ""
+        },
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": "",
+        "logged_in": "היכנס",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "library": {
         "refresh": "רענן",
@@ -960,14 +1568,19 @@
             "list": "בחרו אם להיות בפריסת רשימה"
         },
         "hideAlphabetFilter": "",
-        "showAlphabetFilter": ""
+        "showAlphabetFilter": "",
+        "gamesCount_one": "",
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "offline-message": {
         "offline": "לא מחובר לרשת",
         "hint": "אנו בודקים את החיבור ל-:{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com {{newline}}cloudflare-dns.com",
         "ignore": "התעלם",
         "offline-retry-in": "לא מחובר לרשת. מנסה שוב בעוד {{seconds}} שניות.",
-        "retrying": "מנסה מחדש"
+        "retrying": "מנסה מחדש",
+        "hint-label": ""
     },
     "Other": "אחר",
     "platforms": {
@@ -1024,7 +1637,13 @@
             "downloads": "",
             "accounts": "",
             "stores": "",
-            "version": ""
+            "version": "",
+            "communityIntro": "",
+            "welcomeTitle": "",
+            "general": "",
+            "versionTitle": "",
+            "communitySectionTitle": "",
+            "generalTitle": "כללי"
         },
         "library": {
             "gameCard": "",
@@ -1045,7 +1664,19 @@
             "categories": "",
             "sortInstalled": "",
             "sortOptions": "",
-            "addGame": ""
+            "addGame": "",
+            "sectionActionsTitle": "",
+            "filterControls": "",
+            "welcomeTitle": "",
+            "gameCardTitle": "",
+            "endTitle": "",
+            "sectionActions": "",
+            "filterControlsTitle": "",
+            "actions": "",
+            "empty": "",
+            "actionsTitle": "",
+            "searchTitle": "",
+            "emptyTitle": ""
         },
         "next": "",
         "startTour": "",
@@ -1088,14 +1719,19 @@
     "amazon-luna": "",
     "emptyLibrary": {
         "noGames": "",
-        "noResults": ""
+        "noResults": "",
+        "description": "",
+        "noResultsTitle": "",
+        "title": "",
+        "backupHint": ""
     },
     "zoom-store": "",
     "wineExplanation": {
         "proton-ge": "",
         "gpt": "",
         "wine-crossover": "",
-        "wine-staging-macos": ""
+        "wine-staging-macos": "",
+        "proton-cachyos": ""
     },
     "discounts": {
         "region": {
@@ -1128,7 +1764,8 @@
                 "PL": "",
                 "BR": "",
                 "CH": "",
-                "TR": ""
+                "TR": "",
+                "ZA": ""
             },
             "auto": "",
             "label": ""
@@ -1152,7 +1789,11 @@
             "ageRatingAll": "הכל",
             "pageSize": "",
             "releaseYear": "",
-            "platform": "פלטפורמה"
+            "platform": "פלטפורמה",
+            "hideOwned": "",
+            "wishlistOnly": "",
+            "platformAny": "",
+            "showMature": ""
         },
         "sidebar": "פרטים",
         "sort": {
@@ -1178,9 +1819,24 @@
             "prev": ""
         },
         "tabs": {
-            "label": "חנות"
+            "label": "חנות",
+            "all": ""
         },
-        "titleMulti": "פרטים"
+        "titleMulti": "פרטים",
+        "currency": {
+            "label": ""
+        },
+        "view": {
+            "label": "",
+            "list": "",
+            "grid": ""
+        },
+        "storeBadge": {
+            "gmgDrmHint": "",
+            "gmgHint": "",
+            "humbleHint": ""
+        },
+        "affiliateBanner": ""
     },
     "steamgriddb": {
         "error": {
@@ -1202,7 +1858,12 @@
             "title": "",
             "hintSuffix": ""
         },
-        "sort": "",
+        "sort": {
+            "last_played": "נפתח לאחרונה",
+            "label": "",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
         "cancel": {
             "hintSuffix": "",
             "hintPrefix": ""
@@ -1213,7 +1874,9 @@
             "sort": "",
             "navigate": "",
             "quit": "יציאה",
-            "change_store": ""
+            "change_store": "",
+            "hold_quit": "",
+            "toggle_installed": ""
         },
         "launching": "מפעיל",
         "card": {
@@ -1232,11 +1895,391 @@
             "title": "התקן משחק",
             "wineLoading": "טוען",
             "path": "התקן",
-            "wineMissing": "לא נבחר מיקום"
+            "wineMissing": "לא נבחר מיקום",
+            "wine": ""
+        },
+        "cancelUpdate": {
+            "title": "",
+            "message": ""
+        },
+        "removeFromQueue": {
+            "message": ""
+        },
+        "cancelInstall": {
+            "title": "",
+            "message": ""
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": "",
+        "quitting": "",
+        "close": {
+            "hintSuffix": ""
+        },
+        "quitHold": {
+            "hintSuffix": ""
         }
     },
     "next": "",
     "sidebar": {
-        "console": ""
+        "console": "",
+        "storesLogin": ""
+    },
+    "common": {
+        "cancel": "בטל",
+        "warning": "אזהרה",
+        "edit": "",
+        "save": "",
+        "add": "",
+        "clear_all": "",
+        "duplicate": "",
+        "confirm": "",
+        "remove": ""
+    },
+    "General": "כללי",
+    "Community": "",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "",
+            "toggle": "",
+            "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
+        }
+    },
+    "Accounts": "",
+    "itchio-store": "",
+    "Update available!": "עדכון זמין!",
+    "support": {
+        "actions": {
+            "open": "פתוח",
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": ""
+        },
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": ""
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": ""
+        },
+        "title": "",
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "",
+            "membership": "",
+            "drmFree": "",
+            "donation": ""
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "cloudSync": {
+        "back": "חזור",
+        "button": {
+            "download": "הורד",
+            "sync": "סנכרן",
+            "upload": "העלה",
+            "view": "",
+            "keep": ""
+        },
+        "column": {
+            "size": "גודל",
+            "modified": "",
+            "file": ""
+        },
+        "never": "מעולם לא",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "",
+            "cloudEmpty": "",
+            "fileCount_other": ""
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "browse": "דפדפן",
+            "download": "מוריד",
+            "ignore": "",
+            "defaultPrefix": "",
+            "skip": ""
+        },
+        "back": "חזור",
+        "close": "לסגור",
+        "installed-games": "התקן משחק",
+        "per-game": "הגדרות משחק",
+        "platform": "פלטפורמה",
+        "stage": {
+            "globalSettings": "הגדרות גלובליות",
+            "perGameSettings": "הגדרות משחק",
+            "categories": "",
+            "playtime": "",
+            "libraryCache": "",
+            "sideloadLibrary": "",
+            "credentials": "",
+            "wineMetadata": ""
+        },
+        "step3": {
+            "title": "הגדרות גלובליות",
+            "overwrite": "",
+            "playtime_one": "",
+            "none": "",
+            "playtimeHint": "",
+            "categories_other": "",
+            "playtime_other": "",
+            "overwriteBody": "",
+            "categoriesHint": "",
+            "toggle": "",
+            "categories_one": ""
+        },
+        "step6": {
+            "prefixPath": "prefix של wine",
+            "wine-downloadable": "הורד",
+            "prefixPathsHint": "",
+            "installedOKHint": "",
+            "prefixPathsSummary_other": "",
+            "prefixPathsSummary_one": "",
+            "installPathsHint": "",
+            "installPathsSummary_other": "",
+            "wineSummary_one": "",
+            "downloadMissing": "",
+            "wineSummary_other": "",
+            "allGood": "",
+            "installedOKSummary_other": "",
+            "wine-unavailable": "",
+            "wineHint": "",
+            "installPathsSummary_one": "",
+            "installedOKSummary_one": "",
+            "title": ""
+        },
+        "steps": {
+            "global-settings": "הגדרות גלובליות",
+            "per-game": "הגדרות משחק",
+            "library-system": "",
+            "credentials": "",
+            "done": "",
+            "summary": "",
+            "pick-file": ""
+        },
+        "summaryValue": "ערך",
+        "version": "גרסת Heroic",
+        "wine-versions": "גרסת Wine",
+        "step7": {
+            "applying": "",
+            "wine-busy-hint": "",
+            "queued_one": "",
+            "rollback-hint": "",
+            "restart-body": "",
+            "restart-title": "",
+            "wine-progress-title": "",
+            "queued_other": "",
+            "success": "",
+            "failure": "",
+            "restart-btn": "",
+            "wine-progress-body": ""
+        },
+        "invalid-backup": "",
+        "step1": {
+            "hint": "",
+            "found": "",
+            "none": "",
+            "title": "",
+            "placeholder": ""
+        },
+        "export": {
+            "summary_other": "",
+            "run": "",
+            "summary_one": "",
+            "output": "",
+            "title": "",
+            "filename": "",
+            "output-placeholder": "",
+            "running": "",
+            "hint": "",
+            "done": "",
+            "failed": "",
+            "pickDir": ""
+        },
+        "categories": "",
+        "import": {
+            "hint": "",
+            "row": "",
+            "open": "",
+            "title": ""
+        },
+        "step4": {
+            "filter": "",
+            "none": "",
+            "title": "",
+            "selectAll": "",
+            "selectAllGames": "",
+            "selected": "",
+            "deselectAll": ""
+        },
+        "platform-limitations": {
+            "paths": "",
+            "works": "",
+            "settings": "",
+            "title": "",
+            "wine": ""
+        },
+        "applying": "",
+        "summaryProperty": "",
+        "rollback": {
+            "run": "",
+            "saved": "",
+            "confirm-title": "",
+            "done": "",
+            "hint": "",
+            "confirm-message": "",
+            "failed": "",
+            "running": ""
+        },
+        "apply": "",
+        "step5": {
+            "include": "",
+            "title": "",
+            "found": "",
+            "missing": "",
+            "hint": ""
+        },
+        "validating": "",
+        "wizard-title": "",
+        "created": "",
+        "step2": {
+            "title": ""
+        },
+        "sideloaded": "",
+        "next": "",
+        "pick-backup": "",
+        "unsupported-format": "",
+        "different-platform": ""
+    },
+    "zoom": {
+        "collections": {
+            "gameGroup": "כותרת משחק",
+            "close": "לסגור",
+            "extrasSummary_other": "",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "",
+            "extrasSummary_one": "",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "",
+            "description": ""
+        }
+    },
+    "install": {
+        "anticheat": {
+            "details": "פרטים",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": "",
+        "previous": "",
+        "next": "",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "uncategorized": "",
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

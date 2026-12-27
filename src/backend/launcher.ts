@@ -63,6 +63,7 @@ import { download, isInstalled } from './wine/runtimes/runtimes'
 import { getMainWindow } from './main_window'
 import { sendFrontendMessage } from './ipc'
 import { getUmuPath, isUmuSupported } from './utils/compatibility_layers'
+import { extractWinePath } from './cloud_saves/wine_path_output'
 import { copyFile } from 'fs/promises'
 import { app, powerSaveBlocker } from 'electron'
 import gogPresence from './storeManagers/gog/presence'
@@ -94,6 +95,7 @@ import { gameAnticheatInfo } from './anticheat/utils'
 import type { PartialDeep } from 'type-fest'
 import type LogWriter from './logger/log_writer'
 import { isEnabled } from './storeManagers/legendary/eos_overlay/eos_overlay'
+import { stopAureliaDaemonOnExit } from './storeManagers/steam/aurelia'
 import { Game } from 'common/types/game_manager'
 import { getKnownFixesFor } from './known_fixes/utils'
 
@@ -125,7 +127,19 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   }
 
   const gameSettings = await game.getSettings()
-  const { autoSyncSaves, savesPath, gogSaves = [] } = gameSettings
+  let { savesPath, gogSaves = [] } = gameSettings
+  // Steam syncs inside its own launch
+  const autoSyncSaves = runner !== 'steam' && gameSettings.autoSyncSaves
+
+  const refreshSavePaths = async () => {
+    const { refreshSavePathsIfConfigurationChanged } =
+      await import('./save_sync')
+    if (await refreshSavePathsIfConfigurationChanged(appName, runner)) {
+      const updated = await game.getSettings()
+      savesPath = updated.savesPath
+      gogSaves = updated.gogSaves ?? []
+    }
+  }
 
   if (!launchArguments && gameSettings.lastUsedLaunchOption) {
     launchArguments = gameSettings.lastUsedLaunchOption
@@ -144,6 +158,8 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   logInfo(`Launching ${title} (${appName})`, LogPrefix.Backend)
 
   if (autoSyncSaves && isOnline()) {
+    await refreshSavePaths()
+
     sendGameStatusUpdate({
       appName,
       runner,
@@ -151,8 +167,15 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     })
     logInfo(`Downloading saves for ${title}`, LogPrefix.Backend)
     try {
-      await game.syncSaves('--skip-upload', savesPath, gogSaves)
-      logInfo(`Saves for ${title} downloaded`, LogPrefix.Backend)
+      const result = await game.syncSaves('--skip-upload', savesPath, gogSaves)
+      if (result.state === 'ok') {
+        logInfo(`Saves for ${title} downloaded`, LogPrefix.Backend)
+      } else {
+        logWarning(
+          `Could not download saves for ${title}: ${result.state}${result.reason ? ` (${result.reason})` : ''}`,
+          LogPrefix.Backend
+        )
+      }
     } catch (error) {
       logError(
         `Error while downloading saves for ${title}. ${error}`,
@@ -168,8 +191,8 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   })
 
   const mainWindow = getMainWindow()
-  if (minimizeOnLaunch && !noTrayIcon) {
-    mainWindow?.hide()
+  if (minimizeOnLaunch && !noTrayIcon && mainWindow?.isVisible()) {
+    mainWindow.hide()
   }
 
   // Prevent display from sleep
@@ -238,6 +261,8 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     await gogPresence.setPresence()
   }
 
+  let launchErrorMsg: string | undefined = undefined
+
   const launchResult = await command
     .catch(async (exception) => {
       logError(exception, LogPrefix.Backend)
@@ -245,6 +270,8 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
         `An exception occurred when launching the game:`
       ])
       await logWriter.logError(exception)
+      launchErrorMsg =
+        exception instanceof Error ? exception.message : String(exception)
 
       return false
     })
@@ -258,9 +285,10 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
     await gogPresence.setPresence()
   }
   // Stop display sleep blocker
-  if (powerDisplayId !== null) {
+  if (powerDisplayId !== null && powerDisplayId !== undefined) {
     logInfo('Stopping Display Power Saver Blocker', LogPrefix.Backend)
     powerSaveBlocker.stop(powerDisplayId)
+    powerDisplayId = null
   }
 
   // Update playtime and last played date
@@ -274,21 +302,27 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
   tsStore.set(`${appName}.totalPlayed`, Math.floor(totalPlaytime))
 
   const { disablePlaytimeSync } = GlobalConfig.get().getSettings()
-  if (runner === 'gog') {
-    if (!disablePlaytimeSync) {
+  if (!disablePlaytimeSync) {
+    if (runner === 'gog') {
       await libraryManagerMap['gog']
         .getGame(appName)
         .updateGOGPlaytime(startPlayingDate, finishedPlayingDate)
-    } else {
-      logWarning(
-        'Posting playtime session to server skipped - playtime sync disabled',
-        { prefix: LogPrefix.Backend }
-      )
+    } else if (runner === 'legendary') {
+      await libraryManagerMap['legendary']
+        .getGame(appName)
+        .updateEpicPlaytime(startPlayingDate, finishedPlayingDate)
     }
+  } else if (runner === 'gog' || runner === 'legendary') {
+    logWarning(
+      'Posting playtime session to server skipped - playtime sync disabled',
+      { prefix: LogPrefix.Backend }
+    )
   }
   await addRecentGame(gameInfo)
 
   if (autoSyncSaves && isOnline()) {
+    await refreshSavePaths()
+
     sendGameStatusUpdate({
       appName,
       runner,
@@ -303,8 +337,19 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
     logInfo(`Uploading saves for ${title}`, LogPrefix.Backend)
     try {
-      await game.syncSaves('--skip-download', savesPath, gogSaves)
-      logInfo(`Saves uploaded for ${title}`, LogPrefix.Backend)
+      const result = await game.syncSaves(
+        '--skip-download',
+        savesPath,
+        gogSaves
+      )
+      if (result.state === 'ok') {
+        logInfo(`Saves uploaded for ${title}`, LogPrefix.Backend)
+      } else {
+        logWarning(
+          `Could not upload saves for ${title}: ${result.state}${result.reason ? ` (${result.reason})` : ''}`,
+          LogPrefix.Backend
+        )
+      }
     } catch (error) {
       logError(
         `Error uploading saves for ${title}. Error: ${error}`,
@@ -321,10 +366,11 @@ const launchEventCallback: (args: LaunchParams) => StatusPromise = async ({
 
   // Exit if we've been launched without UI
   if (isCLINoGui) {
+    await stopAureliaDaemonOnExit()
     app.exit()
   }
 
-  return { status: launchResult ? 'done' : 'error' }
+  return { status: launchResult ? 'done' : 'error', error: launchErrorMsg }
 }
 
 function filterGameSettingsForLog(
@@ -334,8 +380,6 @@ function filterGameSettingsForLog(
   const gameSettings: PartialDeep<GameSettings> =
     structuredClone(originalSettings)
 
-  // this is irrelevant for support
-  delete gameSettings.enableQuickSavesMenu
   // if this is visible, it means verboseLogs is true, no need to print it
   delete gameSettings.verboseLogs
 
@@ -592,13 +636,10 @@ async function prepareLaunch(
       if (isFlatpak) {
         reason = `${reason}. Make sure to install Mangohud's flatpak package with runtime ${flatpakRuntimeVersion} and restart Heroic.`
       }
-      return {
-        success: false,
-        failureReason: reason
-      }
+      logWarning(reason)
+    } else {
+      mangoHudCommand = [mangoHudBin, '--dlsym']
     }
-
-    mangoHudCommand = [mangoHudBin, '--dlsym']
   }
 
   if (gameSettings.useGameMode) {
@@ -612,11 +653,17 @@ async function prepareLaunch(
     }
   }
 
-  if (
-    (gameSettings.gamescope?.enableLimiter ||
-      gameSettings.gamescope?.enableUpscaling) &&
-    !isSteamDeckGameMode
-  ) {
+  const gamescopeSettings = gameSettings.gamescope
+  const wantsGamescope =
+    gamescopeSettings &&
+    (gamescopeSettings.enableLimiter ||
+      gamescopeSettings.enableUpscaling ||
+      gamescopeSettings.enableForceGrabCursor ||
+      gamescopeSettings.enableHDR ||
+      gamescopeSettings.enableAdaptiveSync ||
+      !!gamescopeSettings.additionalOptions?.trim())
+
+  if (wantsGamescope && !isSteamDeckGameMode) {
     const gameScopeBin = await searchForExecutableOnPath('gamescope')
     if (!gameScopeBin) {
       let warningMessage =
@@ -639,61 +686,69 @@ async function prepareLaunch(
 
       gameScopeCommand.push(gameScopeBin)
 
-      if (gameSettings.gamescope.enableUpscaling) {
+      if (gamescopeSettings.enableUpscaling) {
         // game res
-        if (gameSettings.gamescope.gameWidth) {
-          gameScopeCommand.push('-w', gameSettings.gamescope.gameWidth)
+        if (gamescopeSettings.gameWidth) {
+          gameScopeCommand.push('-w', gamescopeSettings.gameWidth)
         }
-        if (gameSettings.gamescope.gameHeight) {
-          gameScopeCommand.push('-h', gameSettings.gamescope.gameHeight)
+        if (gamescopeSettings.gameHeight) {
+          gameScopeCommand.push('-h', gamescopeSettings.gameHeight)
         }
 
         // gamescope res
-        if (gameSettings.gamescope.upscaleWidth) {
-          gameScopeCommand.push('-W', gameSettings.gamescope.upscaleWidth)
+        if (gamescopeSettings.upscaleWidth) {
+          gameScopeCommand.push('-W', gamescopeSettings.upscaleWidth)
         }
-        if (gameSettings.gamescope.upscaleHeight) {
-          gameScopeCommand.push('-H', gameSettings.gamescope.upscaleHeight)
+        if (gamescopeSettings.upscaleHeight) {
+          gameScopeCommand.push('-H', gamescopeSettings.upscaleHeight)
         }
 
         // upscale method
-        if (gameSettings.gamescope.upscaleMethod === 'fsr') {
+        if (gamescopeSettings.upscaleMethod === 'fsr') {
           if (oldVersion) gameScopeCommand.push('-U')
           else gameScopeCommand.push('-F', 'fsr')
         }
-        if (gameSettings.gamescope.upscaleMethod === 'nis') {
+        if (gamescopeSettings.upscaleMethod === 'nis') {
           if (oldVersion) gameScopeCommand.push('-Y')
           else gameScopeCommand.push('-F', 'nis')
         }
-        if (gameSettings.gamescope.upscaleMethod === 'integer') {
+        if (gamescopeSettings.upscaleMethod === 'integer') {
           if (oldVersion) gameScopeCommand.push('-i')
           else gameScopeCommand.push('-S', 'integer')
         }
         // didn't find stretch in old version
-        if (gameSettings.gamescope.upscaleMethod === 'stretch' && !oldVersion) {
+        if (gamescopeSettings.upscaleMethod === 'stretch' && !oldVersion) {
           gameScopeCommand.push('-S', 'stretch')
         }
 
         // window type
-        if (gameSettings.gamescope.windowType === 'fullscreen') {
+        if (gamescopeSettings.windowType === 'fullscreen') {
           gameScopeCommand.push('-f')
         }
-        if (gameSettings.gamescope.windowType === 'borderless') {
+        if (gamescopeSettings.windowType === 'borderless') {
           gameScopeCommand.push('-b')
         }
       }
 
-      if (gameSettings.gamescope.enableLimiter) {
-        if (gameSettings.gamescope.fpsLimiter) {
-          gameScopeCommand.push('-r', gameSettings.gamescope.fpsLimiter)
+      if (gamescopeSettings.enableLimiter) {
+        if (gamescopeSettings.fpsLimiter) {
+          gameScopeCommand.push('-r', gamescopeSettings.fpsLimiter)
         }
-        if (gameSettings.gamescope.fpsLimiterNoFocus) {
-          gameScopeCommand.push('-o', gameSettings.gamescope.fpsLimiterNoFocus)
+        if (gamescopeSettings.fpsLimiterNoFocus) {
+          gameScopeCommand.push('-o', gamescopeSettings.fpsLimiterNoFocus)
         }
       }
 
-      if (gameSettings.gamescope.enableForceGrabCursor) {
+      if (gamescopeSettings.enableForceGrabCursor) {
         gameScopeCommand.push('--force-grab-cursor')
+      }
+
+      if (gamescopeSettings.enableHDR && !oldVersion) {
+        gameScopeCommand.push('--hdr-enabled')
+      }
+
+      if (gamescopeSettings.enableAdaptiveSync && !oldVersion) {
+        gameScopeCommand.push('--adaptive-sync')
       }
 
       if (gameSettings.showMangohud) {
@@ -701,7 +756,7 @@ async function prepareLaunch(
       }
 
       gameScopeCommand.push(
-        ...shlex.split(gameSettings.gamescope.additionalOptions ?? '')
+        ...shlex.split(gamescopeSettings.additionalOptions ?? '')
       )
 
       // Note: needs to be the last option
@@ -713,8 +768,8 @@ async function prepareLaunch(
   const umuAvailable =
     (await isInstalled('umu')) || (await getUmuPath()) !== defaultUmuPath
   const useUmu =
-    (await isUmuSupported(gameSettings, false)) ||
-    (gameSettings.steamRuntime && isNative)
+    (!isNative && (await isUmuSupported(gameSettings, false))) ||
+    (isNative && gameSettings.steamRuntime)
 
   if (useUmu && !umuAvailable) {
     await download('umu')
@@ -1092,9 +1147,15 @@ function setupWrapperEnvVars(wrapperEnv: WrapperEnv) {
     case 'sideload':
       ret.HEROIC_APP_SOURCE = 'sideload'
       break
+    case 'itchio':
+      ret.HEROIC_APP_SOURCE = 'itchio'
+      break
     case 'zoom':
       ret.HEROIC_APP_SOURCE = 'zoom'
       ret.STORE = 'zoomplatform'
+      break
+    case 'humble-bundle':
+      ret.HEROIC_APP_SOURCE = 'humble-bundle'
       break
   }
 
@@ -1120,8 +1181,10 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
 
       // Disable Winemenubuilder to not mess with file associations
       const wmbDisableString = 'winemenubuilder.exe=d'
-      // If the user already set WINEDLLOVERRIDES, append to the end
-      const dllOverridesVar = gameSettings.enviromentOptions.find(
+      // If the user already set WINEDLLOVERRIDES, append to the end. A partial
+      // config (a preset that was just created, for example) may not carry the
+      // list at all, and that used to crash before the prefix existed.
+      const dllOverridesVar = (gameSettings.enviromentOptions ?? []).find(
         ({ key }) => key.toLowerCase() === 'winedlloverrides'
       )
       if (dllOverridesVar) {
@@ -1183,17 +1246,38 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
   if (isLinux && !gameSettings.enableFsync && wineVersion.type === 'proton') {
     ret.PROTON_NO_FSYNC = '1'
   }
+  if (isLinux && gameSettings.disableNTSync && wineVersion.type === 'proton') {
+    if (/cachyos/i.test(wineVersion.name)) {
+      ret.PROTON_USE_NTSYNC = '0'
+    } else {
+      ret.PROTON_NO_NTSYNC = '1'
+    }
+  }
   if (isLinux && gameSettings.enableWineWayland) {
     if (wineVersion.type === 'proton') {
       ret.PROTON_ENABLE_WAYLAND = '1'
-      if (gameSettings.enableHDR) {
-        ret.PROTON_ENABLE_HDR = '1'
-      }
     } else {
       ret.DISPLAY = ''
-      if (gameSettings.enableHDR) {
-        ret.DXVK_HDR = '1'
+    }
+  }
+  if (isLinux) {
+    const hdrMode =
+      gameSettings.hdrMode ??
+      (gameSettings.enableHDR === true
+        ? 'force'
+        : gameSettings.enableHDR === false
+          ? 'off'
+          : 'auto')
+    if (hdrMode === 'off') {
+      ret.DXVK_HDR = '0'
+      ret.DXVK_NO_HDR = '1'
+    } else if (hdrMode === 'force') {
+      if (wineVersion.type === 'proton') {
+        ret.PROTON_FORCE_HDR = '1'
+        // Legacy alias used by older GE-Proton/Proton-CachyOS builds.
+        ret.PROTON_ENABLE_HDR = '1'
       }
+      ret.DXVK_HDR = '1'
     }
   }
   if (isLinux && gameSettings.enableWoW64) {
@@ -1204,13 +1288,28 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     }
   }
   if (wineVersion.type === 'proton') {
-    if (gameSettings.autoInstallDxvkNvapi) {
-      ret.PROTON_ENABLE_NVAPI = '1'
-      ret.DXVK_NVAPI_ALLOW_OTHER_DRIVERS = '1'
-    }
-    // proton 9 enabled NVAPI by default
-    else {
+    const nvapiMode = gameSettings.nvapiMode ?? 'auto'
+    if (nvapiMode === 'off') {
       ret.PROTON_DISABLE_NVAPI = '1'
+    } else {
+      if (nvapiMode === 'force') {
+        ret.PROTON_FORCE_NVAPI = '1'
+      }
+      if (gameSettings.autoInstallDxvkNvapi) {
+        // Legacy aliases still needed by Proton < 9 and non-NVIDIA drivers.
+        ret.PROTON_ENABLE_NVAPI = '1'
+        ret.DXVK_NVAPI_ALLOW_OTHER_DRIVERS = '1'
+      }
+    }
+    if (gameSettings.fsr4Upgrade) {
+      ret.PROTON_FSR4_UPGRADE = '1'
+    }
+    if (gameSettings.dlssUpgrade) {
+      ret.PROTON_DLSS_UPGRADE = '1'
+      ret.PROTON_STREAMLINE_UPGRADE = '1'
+    }
+    if (gameSettings.useOptiScaler) {
+      ret.PROTON_USE_OPTISCALER = '1'
     }
   }
   if (
@@ -1234,23 +1333,17 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     // This sets the name of the log file given when setting PROTON_LOG=1
     ret.SteamGameId = process.env.SteamGameId || `heroic-${gameId}`
     ret.PROTON_LOG_DIR = flatpakHome
+    if (gameSettings.disableProtonFixes) {
+      ret.PROTONFIXES_DISABLE = '1'
+    }
     // add back default wine/dxvk debug logging
     if (gameSettings?.verboseLogs) {
-      if (
-        !gameSettings?.enviromentOptions.find((env) => env.key === 'WINEDEBUG')
-      )
+      const envOptions = gameSettings.enviromentOptions ?? []
+      if (!envOptions.find((env) => env.key === 'WINEDEBUG'))
         ret.WINEDEBUG = '+fixme'
-      if (
-        !gameSettings?.enviromentOptions.find(
-          (env) => env.key === 'DXVK_LOG_LEVEL'
-        )
-      )
+      if (!envOptions.find((env) => env.key === 'DXVK_LOG_LEVEL'))
         ret.DXVK_LOG_LEVEL = 'info'
-      if (
-        !gameSettings?.enviromentOptions.find(
-          (env) => env.key === 'VKD3D_DEBUG'
-        )
-      )
+      if (!envOptions.find((env) => env.key === 'VKD3D_DEBUG'))
         ret.VKD3D_DEBUG = 'fixme'
     }
   }
@@ -1316,6 +1409,34 @@ function setupWineEnvVars(gameSettings: GameSettings, gameId = '0') {
     )
   }
   return ret
+}
+
+// Heroic's own prefix and identity
+const PROTON_LAUNCH_KEYS = [
+  'STEAM_COMPAT_CLIENT_INSTALL_PATH',
+  'WINEPREFIX',
+  'STEAM_COMPAT_DATA_PATH',
+  'PROTONPATH',
+  'STEAM_COMPAT_APP_ID',
+  'SteamAppId',
+  'SteamGameId',
+  'PROTON_LOG_DIR',
+  'PROTON_EAC_RUNTIME',
+  'PROTON_BATTLEYE_RUNTIME'
+]
+
+/** Proton tweaks for an external launcher. */
+function setupProtonSettingsEnvVars(
+  gameSettings: GameSettings
+): Record<string, string> {
+  const { wineVersion } = gameSettings
+  const proton: WineInstallation =
+    wineVersion?.type === 'proton'
+      ? wineVersion
+      : { bin: '', name: '', type: 'proton' }
+  const env = setupWineEnvVars({ ...gameSettings, wineVersion: proton })
+  for (const key of PROTON_LAUNCH_KEYS) delete env[key]
+  return env
 }
 
 function setupWrappers(
@@ -1511,6 +1632,12 @@ async function runWineCommand({
     PROTON_VERB: protonVerb
   }
 
+  // UMU uses GAMEID to pick Proton fixes and store metadata. Sideloaded apps
+  // (and installers) have no store-provided id, so allow overriding it.
+  if (settings.umuGameId?.trim()) {
+    env_vars.GAMEID = settings.umuGameId.trim()
+  }
+
   if (ignoreLogging) {
     delete env_vars['PROTON_LOG']
   }
@@ -1556,7 +1683,7 @@ async function runWineCommand({
       options?.logWriters?.forEach((writer) => writer.writeString(data))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stdout')
       }
 
       stdout.push(data)
@@ -1566,7 +1693,7 @@ async function runWineCommand({
       options?.logWriters?.forEach((writer) => writer.writeString(data))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stderr')
       }
 
       stderr.push(data)
@@ -1655,6 +1782,38 @@ function appNameFromCommandParts(commandParts: string[], runner: Runner) {
   return appNameIndex > -1 ? commandParts[appNameIndex] : ''
 }
 
+function buildPowerShellCommand(
+  commandParts: string[],
+  fullRunnerPath: string
+): string[] {
+  if (fullRunnerPath.toLowerCase().endsWith('.lnk')) {
+    const script =
+      `$process = Start-Process cmd.exe -ArgumentList '/c ""${fullRunnerPath}""' ` +
+      '-Wait -NoNewWindow -PassThru'
+    return [
+      '-NoProfile',
+      '-Command',
+      `${script}; if ($null -eq $process) { exit 1 }; exit $process.ExitCode`
+    ]
+  }
+
+  const argsAsString = commandParts
+    .map((part) => part.replaceAll('\\', '\\\\'))
+    .map((part) => `"\`"${part}\`""`)
+    .join(',')
+  const startProcessParts = [
+    'Start-Process',
+    `"\`"${fullRunnerPath}\`""`,
+    '-Wait',
+    '-NoNewWindow',
+    '-PassThru'
+  ]
+  let script = `$process = ${startProcessParts.join(' ')}`
+  if (argsAsString) script += ` -ArgumentList ${argsAsString}`
+  script += '; if ($null -eq $process) { exit 1 }; exit $process.ExitCode'
+  return ['-NoProfile', '-Command', script]
+}
+
 async function callRunner(
   commandParts: string[],
   runner: RunnerProps,
@@ -1677,34 +1836,24 @@ async function callRunner(
   // requires a "./"
   if (!isWindows && !isAbsolute(bin) && runner.dir) bin = './' + bin
 
+  // Build the redacted command before any PowerShell rewriting: the
+  // sensitive flags are part of the original arguments, not the wrapper.
+  const safeCommand = getRunnerCallWithoutCredentials(
+    [...commandParts],
+    options?.env,
+    fullRunnerPath
+  )
+
   // On Windows: Use PowerShell's `Start-Process` to wait for the process and
   // its children to exit, provided PowerShell is available
   if (shouldUsePowerShell === null)
     shouldUsePowerShell =
       isWindows && !!(await searchForExecutableOnPath('powershell'))
 
-  if (shouldUsePowerShell) {
-    const argsAsString = commandParts
-      .map((part) => part.replaceAll('\\', '\\\\'))
-      .map((part) => `"\`"${part}\`""`)
-      .join(',')
-    commandParts = [
-      '-NoProfile',
-      'Start-Process',
-      `"\`"${fullRunnerPath}\`""`,
-      '-Wait',
-      '-NoNewWindow'
-    ]
-    if (argsAsString) commandParts.push('-ArgumentList', argsAsString)
-
+  if (shouldUsePowerShell && options?.waitForChildProcesses !== false) {
+    commandParts = buildPowerShellCommand(commandParts, fullRunnerPath)
     bin = fullRunnerPath = 'powershell'
   }
-
-  const safeCommand = getRunnerCallWithoutCredentials(
-    [...commandParts],
-    options?.env,
-    fullRunnerPath
-  )
 
   const prefix = `${options.logMessagePrefix ?? 'Running command'}:`
   logInfo([prefix, safeCommand], runner.logPrefix)
@@ -1737,7 +1886,8 @@ async function callRunner(
       signal: abortController.signal
     })
 
-    const stdout = memoryLog()
+    // JSON results must stay complete
+    const stdout = memoryLog(options?.fullOutput ? Infinity : undefined)
     const stderr = memoryLog()
 
     child.stdout.setEncoding('utf-8')
@@ -1749,10 +1899,10 @@ async function callRunner(
       options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stdout')
       }
 
-      stdout.push(data.trim())
+      stdout.push(options?.fullOutput ? data : data.trim())
     })
 
     child.stderr.setEncoding('utf-8')
@@ -1764,7 +1914,7 @@ async function callRunner(
       options?.logWriters?.forEach((writer) => writer.writeString(stringToLog))
 
       if (options?.onOutput) {
-        options.onOutput(data, child)
+        options.onOutput(data, child, 'stderr')
       }
 
       stderr.push(data.trim())
@@ -1772,7 +1922,10 @@ async function callRunner(
 
     child.on('close', (code, signal) => {
       errorHandler(
-        `${stdout.join().concat(stderr.join())}`,
+        // Full stdout is data only
+        options?.fullOutput
+          ? stderr.join()
+          : `${stdout.join().concat(stderr.join())}`,
         appName,
         runner.name
       )
@@ -1783,7 +1936,8 @@ async function callRunner(
 
       res({
         stdout: stdout.join(),
-        stderr: stderr.join('\n')
+        stderr: stderr.join('\n'),
+        exitCode: code ?? undefined
       })
     })
 
@@ -1793,8 +1947,8 @@ async function callRunner(
   })
 
   promise = promise
-    .then(({ stdout, stderr }) => {
-      return { stdout, stderr, fullCommand: safeCommand }
+    .then(({ stdout, stderr, exitCode }) => {
+      return { stdout, stderr, fullCommand: safeCommand, exitCode }
     })
     .catch((error) => {
       if (abortController.signal.aborted) {
@@ -1847,8 +2001,15 @@ function getRunnerCallWithoutCredentials(
     command = libraryManagerMap['legendary'].commandToArgsArray(command)
 
   const modifiedCommand = [...command]
-  // Redact sensitive arguments (Authorization Code for Legendary, token for GOGDL)
-  for (const sensitiveArg of ['--code', '--token']) {
+  // Redact sensitive arguments (Authorization Code for Legendary, token for
+  // GOGDL, password (`-p`)/Steam Guard code for Aurelia)
+  for (const sensitiveArg of [
+    '--code',
+    '--token',
+    '--password',
+    '-p',
+    '--guard'
+  ]) {
     // PowerShell's argument formatting is quite different, instead of having
     // arguments as members of `command`, they're all in one specific member
     // (the one after "-ArgumentList")
@@ -1922,12 +2083,14 @@ async function getWinePath({
     ignoreLogging: true
   })
 
-  const result = stdout.trim()
+  const result = extractWinePath(stdout, variant)
+
   if (!result) {
     logError(
       `Couldn't get wine path for ${path}.\n${stderr}`,
       LogPrefix.Backend
     )
+    return ''
   }
 
   return result
@@ -2042,9 +2205,12 @@ export {
   setupEnvVars,
   setupWrapperEnvVars,
   setupWineEnvVars,
+  setupProtonSettingsEnvVars,
   setupWrappers,
   runWineCommand,
   callRunner,
+  buildPowerShellCommand,
+  getRunnerCallWithoutCredentials,
   getWinePath,
   launchEventCallback,
   getKnownFixesEnvVariables

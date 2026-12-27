@@ -1,12 +1,14 @@
 import { ExecResult, GameInfo } from 'common/types'
-import { readdirSync } from 'graceful-fs'
+import { readFileSync, readdirSync } from 'graceful-fs'
 import { dirname, join } from 'path'
 import { libraryStore } from './electronStores'
-import { logWarning } from 'backend/logger'
+import { logWarning, LogPrefix } from 'backend/logger'
 import { addShortcuts } from 'backend/shortcuts/shortcuts/shortcuts'
 import { sendFrontendMessage } from 'backend/ipc'
 import { isMac } from 'backend/constants/environment'
-import { LibraryManager } from 'common/types/game_manager'
+import { LibraryManager, RunnerBackupPaths } from 'common/types/game_manager'
+import { BACKUP_PATHS } from 'backend/importExport/constants'
+import { sideloadLibraryPath } from './constants'
 import SideloadGame from './games'
 
 export default class SideloadLibraryManager implements LibraryManager {
@@ -19,14 +21,20 @@ export default class SideloadLibraryManager implements LibraryManager {
   addNewApp({
     app_name,
     title,
-    install: { executable, platform },
+    install: { executable, platform, install_path },
     art_cover,
     art_square,
     browserUrl,
     is_installed = true,
+    canRunOffline: providedCanRunOffline,
     description,
     customUserAgent,
-    launchFullScreen
+    launchFullScreen,
+    presetId,
+    sourcePresetId,
+    storeGameId,
+    launchUrl,
+    folder_name: providedFolderName
   }: GameInfo): void {
     const game: GameInfo = {
       runner: 'sideload',
@@ -35,17 +43,24 @@ export default class SideloadLibraryManager implements LibraryManager {
       install: {
         executable,
         platform,
-        is_dlc: false
+        is_dlc: false,
+        install_path
       },
-      folder_name: executable !== undefined ? dirname(executable) : undefined,
+      folder_name:
+        providedFolderName ??
+        (executable !== undefined ? dirname(executable) : undefined),
       art_cover,
       is_installed: is_installed !== undefined ? is_installed : true,
       art_square,
-      canRunOffline: !browserUrl,
+      canRunOffline: providedCanRunOffline ?? !browserUrl,
       browserUrl,
       description,
       customUserAgent,
-      launchFullScreen
+      launchFullScreen,
+      ...(presetId ? { presetId } : {}),
+      ...(sourcePresetId ? { sourcePresetId } : {}),
+      ...(storeGameId ? { storeGameId } : {}),
+      ...(launchUrl ? { launchUrl } : {})
     }
 
     if (isMac && executable?.endsWith('.app')) {
@@ -69,10 +84,17 @@ export default class SideloadLibraryManager implements LibraryManager {
       current[gameIndex] = { ...current[gameIndex], ...game }
     } else {
       current.push(game)
-      addShortcuts(new SideloadGame(app_name))
     }
 
+    // Persist before creating shortcuts: addShortcuts reads the game info back
+    // from the store, so it has to exist first.
     libraryStore.set('games', current)
+
+    if (gameIndex === -1) {
+      void addShortcuts(new SideloadGame(app_name)).catch((error) => {
+        logWarning(['Failed to add shortcuts:', error], LogPrefix.Sideload)
+      })
+    }
 
     sendFrontendMessage('refreshLibrary', 'sideload')
 
@@ -131,5 +153,26 @@ export default class SideloadLibraryManager implements LibraryManager {
     logWarning(
       'changeVersionPinnedStatus not implemented on Sideload Library Manager'
     )
+  }
+
+  getBackupPaths(): RunnerBackupPaths {
+    return {
+      credentials: [],
+      libraryCache: [],
+      sideloadLibrary: {
+        source: () => sideloadLibraryPath,
+        destInZip: BACKUP_PATHS.sideloadLibrary.library,
+        countGames: () => {
+          try {
+            const data = JSON.parse(
+              readFileSync(sideloadLibraryPath, 'utf-8')
+            ) as { games?: unknown[] }
+            return Array.isArray(data.games) ? data.games.length : 0
+          } catch {
+            return 0
+          }
+        }
+      }
+    }
   }
 }

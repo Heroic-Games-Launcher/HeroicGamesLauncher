@@ -1,8 +1,28 @@
-import React, { useContext, useEffect, useMemo, useRef, useState } from 'react'
+import React, {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState
+} from 'react'
 import { useTranslation } from 'react-i18next'
-import { faFolderOpen } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { UpdateComponent } from 'frontend/components/UI'
+import {
+  Button,
+  Icon,
+  SettingsCard,
+  UpdateComponent
+} from 'frontend/components/UI'
+import {
+  ArrowDownToLine,
+  ArrowUpToLine,
+  Cloud,
+  FolderOpen,
+  LifeBuoy,
+  Upload,
+  WrapText
+} from 'lucide-react'
 import SettingsContext from '../../SettingsContext'
 import './index.css'
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -10,18 +30,29 @@ import { GameInfo } from 'common/types'
 import { openDiscordLink } from 'frontend/helpers'
 import { faDiscord } from '@fortawesome/free-brands-svg-icons'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import Upload from '@mui/icons-material/Upload'
-import Cloud from '@mui/icons-material/Cloud'
 import classNames from 'classnames'
 
 import type { GetLogFileArgs } from 'backend/logger/paths'
 
 interface LogBoxProps {
   logFileContent: string
+  wrapLines: boolean
+  showWrapToggle: boolean
+  onToggleWrap: () => void
 }
 
-const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
+const LogBox: React.FC<LogBoxProps> = ({
+  logFileContent,
+  wrapLines,
+  showWrapToggle,
+  onToggleWrap
+}) => {
   const { t } = useTranslation()
+  const boxRef = useRef<HTMLSpanElement>(null)
+  const [atEnd, setAtEnd] = useState(false)
+  const [scrollable, setScrollable] = useState(false)
+  const atEndRef = useRef(atEnd)
+  const prevWrapLines = useRef(wrapLines)
   const maxLines = 1000
   let sliced = false
   let lines = logFileContent.split('\n')
@@ -29,6 +60,44 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
     lines = ['...', ...lines.slice(-maxLines)]
     sliced = true
   }
+
+  const syncScrollState = useCallback(() => {
+    const box = boxRef.current
+    if (!box) return
+    const overflow = box.scrollHeight - box.clientHeight
+    setScrollable(overflow > 8)
+    const nextAtEnd = box.scrollTop >= overflow - 8
+    atEndRef.current = nextAtEnd
+    setAtEnd(nextAtEnd)
+  }, [])
+
+  useEffect(() => {
+    const box = boxRef.current
+    if (prevWrapLines.current !== wrapLines) {
+      prevWrapLines.current = wrapLines
+      // wrapping reflows the content: keep the view pinned to the end when
+      // the user was already there, otherwise preserve the scroll position
+      if (box && atEndRef.current) {
+        box.scrollTop = box.scrollHeight
+      }
+    }
+    syncScrollState()
+  }, [logFileContent, wrapLines, syncScrollState])
+
+  const jump = () => {
+    const box = boxRef.current
+    if (!box) return
+    box.scrollTo({
+      top: atEnd ? 0 : box.scrollHeight,
+      behavior: 'smooth'
+    })
+  }
+
+  const jumpLabel = atEnd
+    ? t('setting.log.jump-to-start', 'Jump to the start of the log')
+    : t('setting.log.jump-to-end', 'Jump to the end of the log')
+
+  const wrapLabel = t('setting.log.wrap-lines', 'Wrap long lines')
 
   return (
     <>
@@ -40,29 +109,66 @@ const LogBox: React.FC<LogBoxProps> = ({ logFileContent }) => {
           )}
         </span>
       )}
-      <span className="setting log-box">
-        {lines.map((line, key) => {
-          if (line.toLowerCase().includes(' err')) {
-            return (
-              <p key={key} className="log-error">
-                {line}
-              </p>
-            )
-          } else if (line.toLowerCase().includes(' warn')) {
-            return (
-              <p key={key} className="log-warning">
-                {line}
-              </p>
-            )
-          } else {
-            return (
-              <p key={key} className="log-info">
-                {line}
-              </p>
-            )
-          }
-        })}
-      </span>
+      <div className="log-box-wrapper">
+        {showWrapToggle && (
+          <Button
+            className="log-wrap"
+            variant="secondary"
+            size="sm"
+            icon={<Icon glyph={WrapText} size="md" strokeWidth={2} />}
+            onClick={onToggleWrap}
+            aria-pressed={wrapLines}
+            title={wrapLabel}
+            aria-label={wrapLabel}
+          />
+        )}
+        {scrollable && (
+          <Button
+            className="log-jump"
+            variant="secondary"
+            size="sm"
+            icon={
+              <Icon
+                glyph={atEnd ? ArrowUpToLine : ArrowDownToLine}
+                size="md"
+                strokeWidth={2}
+              />
+            }
+            onClick={jump}
+            title={jumpLabel}
+            aria-label={jumpLabel}
+          />
+        )}
+        <span
+          className={classNames('setting log-box', {
+            'is-wrapped': wrapLines
+          })}
+          ref={boxRef}
+          onScroll={syncScrollState}
+        >
+          {lines.map((line, key) => {
+            if (line.toLowerCase().includes(' err')) {
+              return (
+                <p key={key} className="log-error">
+                  {line}
+                </p>
+              )
+            } else if (line.toLowerCase().includes(' warn')) {
+              return (
+                <p key={key} className="log-warning">
+                  {line}
+                </p>
+              )
+            } else {
+              return (
+                <p key={key} className="log-info">
+                  {line}
+                </p>
+              )
+            }
+          })}
+        </span>
+      </div>
     </>
   )
 }
@@ -79,28 +185,42 @@ export default function LogSettings() {
     !runner ? {} : { appName, runner }
   )
   const [refreshing, setRefreshing] = useState<boolean>(true)
+  const [wrapLines, setWrapLines] = useState<boolean>(false)
 
-  const { epic, gog, amazon, zoom, sideloadedLibrary } =
-    useContext(ContextProvider)
-  const [installedGames, setInstalledGames] = useState<GameInfo[]>([])
+  const {
+    epic,
+    gog,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle,
+    sideloadedLibrary
+  } = useContext(ContextProvider)
 
-  useEffect(() => {
-    let games: GameInfo[] = []
-    games = games.concat(epic.library.filter((game) => game.is_installed))
-    games = games.concat(gog.library.filter((game) => game.is_installed))
-    games = games.concat(amazon.library.filter((game) => game.is_installed))
-    games = games.concat(zoom.library.filter((game) => game.is_installed))
-    games = games.concat(sideloadedLibrary.filter((game) => game.is_installed))
-    games = games.sort((game1, game2) => game1.title.localeCompare(game2.title))
-
-    setInstalledGames(games)
-  }, [
-    epic.library,
-    gog.library,
-    amazon.library,
-    sideloadedLibrary,
-    zoom.library
-  ])
+  const installedGames = useMemo<GameInfo[]>(
+    () =>
+      [
+        ...epic.library,
+        ...gog.library,
+        ...amazon.library,
+        ...zoom.library,
+        ...itchio.library,
+        ...humbleBundle.library,
+        ...sideloadedLibrary
+      ]
+        .filter((game) => game.is_installed)
+        .sort((a, b) => a.title.localeCompare(b.title)),
+    [
+      epic.library,
+      gog.library,
+      amazon.library,
+      sideloadedLibrary,
+      zoom.library,
+      itchio.library,
+      humbleBundle.library
+    ]
+  )
 
   const isFetching = useRef<boolean>(false)
 
@@ -111,11 +231,12 @@ export default function LogSettings() {
       .getLogContent(showLogOf)
       .then((content: string) => {
         if (!content) {
-          setLogFileContent(t('setting.log.no-file', 'No log file found'))
+          const fallback = t('setting.log.no-file', 'No log file found.')
+          setLogFileContent((prev) => (prev === fallback ? prev : fallback))
           setLogFileExist(false)
           return
         }
-        setLogFileContent(content)
+        setLogFileContent((prev) => (prev === content ? prev : content))
         setLogFileExist(true)
       })
       .catch(() => {
@@ -166,6 +287,12 @@ export default function LogSettings() {
       return t('setting.log.descriptiveNames.nile', 'Amazon / Nile log')
     if (showLogOf.runner === 'zoom')
       return t('setting.log.descriptiveNames.zoom', 'Zoom log')
+    if (showLogOf.runner === 'itchio')
+      return t('setting.log.descriptiveNames.itchio', 'itch.io log')
+    if (showLogOf.runner === 'steam')
+      return t('setting.log.descriptiveNames.steam', 'Steam / Aurelia log')
+    if (showLogOf.runner === 'humble-bundle')
+      return t('setting.log.descriptiveNames.humble', 'Humble Bundle log')
     return ''
   }, [showLogOf, installedGames, t])
 
@@ -174,10 +301,17 @@ export default function LogSettings() {
       { title: 'Heroic', args: {} },
       { title: 'Epic/Legendary', args: { runner: 'legendary' } },
       { title: 'GOG', args: { runner: 'gog' } },
-      { title: 'Amazon/Nile', args: { runner: 'nile' } }
+      { title: 'Amazon/Nile', args: { runner: 'nile' } },
+      { title: 'Humble Bundle', args: { runner: 'humble-bundle' } }
     ]
-    if (zoom.enabled) {
+    if (zoom.username) {
       baseFiles.push({ title: 'Zoom', args: { runner: 'zoom' } })
+    }
+    if (itchio.username) {
+      baseFiles.push({ title: 'itch.io', args: { runner: 'itchio' } })
+    }
+    if (steam.enabled) {
+      baseFiles.push({ title: 'Steam/Aurelia', args: { runner: 'steam' } })
     }
     const logsForInstalledGames = installedGames.map((game) => ({
       title: game.overrides?.title || game.title,
@@ -187,17 +321,18 @@ export default function LogSettings() {
       }
     }))
     return baseFiles.concat(logsForInstalledGames)
-  }, [installedGames, zoom.enabled])
+  }, [installedGames, zoom.username, itchio.username, steam.enabled])
 
   return (
-    <>
-      <h3>{t('setting.log.instructions_title', 'How to report a problem?')}</h3>
-      <p className="report-problem-instructions">
-        {t(
-          'setting.log.instructions',
-          'Join our Discord and look for the "#-support" section. Read the pinned "Read Me First | Frequently Asked Questions" thread and follow the instructions to share these logs and any relevant information about your problem.'
-        )}
-      </p>
+    <SettingsCard
+      glyph={LifeBuoy}
+      title={t('setting.log.instructions_title', 'How to report a problem?')}
+      description={t(
+        'setting.log.instructions',
+        'Join our Discord and look for the "#-support" section. Read the pinned "Read Me First | Frequently Asked Questions" thread and follow the instructions to share these logs and any relevant information about your problem.'
+      )}
+      className="logSettingsCard"
+    >
       <div
         className={classNames('logs-wrapper', {
           'game-log': !isInSettingsMenu
@@ -210,7 +345,8 @@ export default function LogSettings() {
                 args.appName === showLogOf.appName &&
                 args.runner === showLogOf.runner
               return (
-                <a
+                <button
+                  type="button"
                   key={i}
                   className={`log-buttons ${isSelected ? 'log-choosen' : ''}`}
                   onClick={() => {
@@ -220,7 +356,7 @@ export default function LogSettings() {
                   title={title}
                 >
                   {title}
-                </a>
+                </button>
               )
             })}
           </span>
@@ -231,27 +367,28 @@ export default function LogSettings() {
             <UpdateComponent />
           </span>
         ) : (
-          <LogBox logFileContent={logFileContent} />
+          <LogBox
+            logFileContent={logFileContent}
+            wrapLines={wrapLines}
+            showWrapToggle={logFileExist}
+            onToggleWrap={() => setWrapLines((prev) => !prev)}
+          />
         )}
       </div>
       <span className="footerFlex">
         {logFileExist && (
           <>
-            <a
+            <Button
+              variant="ghost"
+              icon={<Icon glyph={FolderOpen} size="md" />}
               onClick={showLogFileInFolder}
               title={t('setting.log.show-in-folder', 'Show log file in folder')}
-              className="button is-footer"
             >
-              <div className="button-icontext-flex">
-                <div className="button-icon-flex">
-                  <FontAwesomeIcon icon={faFolderOpen} />
-                </div>
-                <span className="button-icon-text">
-                  {t('setting.log.show-in-folder', 'Show log file in folder')}
-                </span>
-              </div>
-            </a>
-            <a
+              {t('setting.log.show-in-folder', 'Show log file in folder')}
+            </Button>
+            <Button
+              variant="ghost"
+              icon={<Icon glyph={Upload} size="md" />}
               onClick={() => {
                 setUploadLogFileProps({
                   logFileArgs: showLogOf,
@@ -259,54 +396,34 @@ export default function LogSettings() {
                 })
               }}
               title={t('setting.log.upload.button', 'Upload log file')}
-              className="button is-footer"
             >
-              <div className="button-icontext-flex">
-                <div className="button-icon-flex">
-                  <Upload />
-                </div>
-                <span className="button-icon-text">
-                  {t('setting.log.upload.button', 'Upload log file')}
-                </span>
-              </div>
-            </a>
-            <a
+              {t('setting.log.upload.button', 'Upload log file')}
+            </Button>
+            <Button
+              variant="ghost"
+              icon={<FontAwesomeIcon icon={faDiscord} />}
               onClick={openDiscordLink}
               title={t('setting.log.join-heroic-discord', 'Join our Discord')}
-              className="button is-footer"
             >
-              <div className="button-icontext-flex">
-                <div className="button-icon-flex">
-                  <FontAwesomeIcon icon={faDiscord} />
-                </div>
-                <span className="button-icon-text">
-                  {t('setting.log.join-heroic-discord', 'Join our Discord')}
-                </span>
-              </div>
-            </a>
+              {t('setting.log.join-heroic-discord', 'Join our Discord')}
+            </Button>
           </>
         )}
         {isInSettingsMenu && (
           <>
-            <a
+            <Button
+              variant="ghost"
+              icon={<Icon glyph={Cloud} size="md" />}
               onClick={() =>
                 useGlobalState.setState({ showUploadedLogFileList: true })
               }
               title={t('setting.log.show-uploads', 'Show uploaded log files')}
-              className="button is-footer"
             >
-              <div className="button-icontext-flex">
-                <div className="button-icon-flex">
-                  <Cloud />
-                </div>
-                <span className="button-icon-text">
-                  {t('setting.log.show-uploads', 'Show uploaded log files')}
-                </span>
-              </div>
-            </a>
+              {t('setting.log.show-uploads', 'Show uploaded log files')}
+            </Button>
           </>
         )}
       </span>
-    </>
+    </SettingsCard>
   )
 }

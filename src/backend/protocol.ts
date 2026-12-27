@@ -12,7 +12,16 @@ import { Path } from './schemas'
 import { isCLINoGui } from './constants/environment'
 import { GlobalConfig } from './config'
 
-const RUNNERS = z.enum(['legendary', 'gog', 'nile', 'sideload'])
+// Every runner that gets heroic:// shortcuts, which excludes steam
+const RUNNERS = z.enum([
+  'legendary',
+  'gog',
+  'sideload',
+  'nile',
+  'zoom',
+  'itchio',
+  'humble-bundle'
+])
 
 function parseHeroicUrl(args: string[]): URL | undefined {
   const urlStr = args.find((arg) => arg.startsWith('heroic://'))
@@ -41,6 +50,16 @@ export function shouldHideWindowForProtocolArgs(args: string[]): boolean {
   } catch {
     return false
   }
+}
+
+// Returns true when `args` represent a `heroic://launch/...` request, i.e.
+// starting a game rather than just reopening the app. Used so that starting
+// a game never forces the main window to show: whatever state the window
+// was already in (open, minimized, or hidden) is left untouched, unless the
+// user explicitly opted into hiding it (see `shouldHideWindowForProtocolArgs`).
+export function isGameLaunchArgs(args: string[]): boolean {
+  const url = parseHeroicUrl(args)
+  return url?.hostname === 'launch'
 }
 
 export function handleProtocol(args: string[]) {

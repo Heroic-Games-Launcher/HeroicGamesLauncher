@@ -15,16 +15,155 @@
             "title": "O'yin/ilova nomi",
             "broser": "BrowserURL",
             "useragent": "",
-            "fullscreen": ""
+            "fullscreen": "",
+            "image-hint": "",
+            "cover-hint": "",
+            "proton-shortcuts": "",
+            "no-proton-shortcuts": {
+                "title": "",
+                "subtitle": ""
+            },
+            "launcher-shortcuts-hint": "",
+            "launcher-exe": "",
+            "launcher-exe-label": "",
+            "launcher-exe-placeholder": "",
+            "game-executable": "",
+            "launcher-shortcuts-title": ""
         },
         "import-hint": {
             "content": "",
             "title": ""
+        },
+        "images": {
+            "summary": "",
+            "preview": "",
+            "heading": "",
+            "subheading": ""
+        },
+        "step": {
+            "install-desc": "",
+            "finish": "",
+            "finish-desc": "",
+            "meta": "",
+            "meta-desc": "",
+            "images": "",
+            "install": "",
+            "compat-desc": "",
+            "images-desc": "",
+            "compat": ""
+        },
+        "install": {
+            "installing": "",
+            "waiting-log": ""
+        },
+        "presets": {
+            "step": {
+                "setup-desc": "",
+                "install-desc": "",
+                "install": "",
+                "options": "",
+                "install-options": "",
+                "setup": "",
+                "install-options-desc": "",
+                "options-desc": ""
+            },
+            "error": {
+                "description": "",
+                "title": ""
+            },
+            "running": {
+                "title": "",
+                "waiting-log": "",
+                "description": ""
+            },
+            "installed-warning": {
+                "message": "",
+                "title": "",
+                "no-prefix-message": ""
+            },
+            "select-manually": "",
+            "continue": "",
+            "ea-app": {
+                "description": "",
+                "note": ""
+            },
+            "closing": {
+                "cancel": "",
+                "title": "",
+                "message": "",
+                "continue": ""
+            },
+            "scan-platform-note": "",
+            "disclaimer-short": "",
+            "retry-interactive": "",
+            "battlenet": {
+                "description": ""
+            },
+            "cancel": "",
+            "check-again": "",
+            "macos-requires-crossover": "",
+            "title": "",
+            "custom": {
+                "store-hint": "",
+                "action": "",
+                "title": "",
+                "description": ""
+            },
+            "subtitle": "",
+            "badge-web": "",
+            "done": "",
+            "preparing": "",
+            "ubisoft-connect": {
+                "description": "",
+                "note": ""
+            },
+            "prefix-warning": {
+                "message": "",
+                "title": ""
+            },
+            "downloading-hint": "",
+            "detecting": "",
+            "or-use-presets": "",
+            "silent-install": {
+                "title": "",
+                "description": ""
+            },
+            "installed": "",
+            "xbox-cloud": {
+                "note": "",
+                "description": ""
+            },
+            "macos-installer-notice": "",
+            "retry": "",
+            "add-again": "",
+            "add": "",
+            "warning": {
+                "cancel": "",
+                "continue": ""
+            },
+            "next-steps": "",
+            "badge-launcher": "",
+            "not-found": {
+                "title": "",
+                "description": ""
+            },
+            "downloading": ""
+        },
+        "advanced": {
+            "hint": "",
+            "umu-placeholder": "",
+            "umu-info": "",
+            "title": "",
+            "umu-id": "",
+            "winetricks": "",
+            "winetricks-description": ""
         }
     },
     "specs": {
         "minimum": "Eng kam",
-        "recommended": "Tavsiya etilgan"
+        "recommended": "Tavsiya etilgan",
+        "notes": "",
+        "other": ""
     },
     "status": {
         "clickToUpdate": "Yangilash uchun bosing",
@@ -54,7 +193,13 @@
         "goodie": "Oʻrnatish mumkin emas",
         "redist": "",
         "winetricks": "",
-        "importing": ""
+        "importing": "",
+        "moving-preparing": "",
+        "moving-short": "",
+        "delisted": "",
+        "unavailable": "",
+        "removed": "",
+        "paused": ""
     },
     "box": {
         "change": {
@@ -67,7 +212,20 @@
         "move": {
             "message": "Bu uzoq vaqt talab qilishi mumkin, ishonchingiz komilmi?",
             "path": "Qayerga ko'chmoqchi bo'lganingizni tanlang",
-            "title": "O'yinni ko'chirish"
+            "title": "O'yinni ko'chirish",
+            "steamMessage": "",
+            "steam-warning": "",
+            "steam-duplicate": {
+                "keep-destination": "",
+                "keep-source": "",
+                "message": "",
+                "title": ""
+            },
+            "steam-source": "",
+            "steam-confirm": "",
+            "steam-destination": "",
+            "steam-close": "",
+            "steam-no-destination": ""
         },
         "no": "YO'Q",
         "repair": {
@@ -82,12 +240,18 @@
             "image": ""
         },
         "sideload": {
-            "exe": "Bajariladigan ni tanlang"
+            "exe": "Bajariladigan ni tanlang",
+            "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Oʻrnatishda davom eting",
             "message": "Yuklab olingan fayllarni SAQLASHNI hohlaysizmi?",
-            "title": "O'rnatishni to'xtatish"
+            "title": "O'rnatishni to'xtatish",
+            "titleQueued": "",
+            "removeFromQueue": "",
+            "stopKeepFiles": "",
+            "stopDeleteFiles": "",
+            "messageQueued": ""
         },
         "uninstall": {
             "checkbox": "Prefiksni olib tashlash: {{prefix}}{{newLine}}Izoh: Buni ortga qaytarib boʻlmaydi va zaxiralanmagan saqlangan fayllar ham olib tashlanadi.",
@@ -97,7 +261,8 @@
             "title": "Oʻchirish",
             "dlc": "Ushbu DLCni o'chirib tashlamoqchimisiz?",
             "cannotUninstallEpic": "",
-            "gameIsRunning": ""
+            "gameIsRunning": "",
+            "shared_prefix_warning": ""
         },
         "update": {
             "message": "Bu oʻyinda yangilanish bor, yangilanish hozir qoʻllanilsinmi?",
@@ -122,7 +287,8 @@
             "force_download_warning": "",
             "force_upload_warning": ""
         },
-        "ok": ""
+        "ok": "",
+        "cancel": ""
     },
     "button": {
         "add_to_favourites": "Sevimlilarga qo'shish",
@@ -152,7 +318,23 @@
         "changelog": "",
         "browse_wine_prefix": "",
         "play": "",
-        "browse_files": ""
+        "browse_files": "",
+        "edit-game": "",
+        "backToLibrary": "",
+        "favourite": "",
+        "unfavourite": "",
+        "steamStore": "",
+        "skip-installer": {
+            "title": "",
+            "subtitle": ""
+        },
+        "run-installer": {
+            "subtitle": "",
+            "title": ""
+        },
+        "next": "",
+        "back": "",
+        "skip-waiting": ""
     },
     "cloud_save_unsupported": "Qo'llab-quvvatlanmaydi",
     "disabled": "O'chirilgan",
@@ -188,7 +370,24 @@
         },
         "install_info": "",
         "extra_info": "",
-        "achievements": ""
+        "achievements": "",
+        "tabs": "",
+        "overview": "",
+        "details": "",
+        "hoursPlayedShort": "",
+        "about": "",
+        "logoAlt": "",
+        "info": "",
+        "backgroundAlt": "",
+        "heroicLogoAlt": "",
+        "installation": "",
+        "showMore": "",
+        "showLess": "",
+        "openStorePage": "",
+        "screenshotAlt": "",
+        "screenshots": "",
+        "detailsSection": "",
+        "coverAlt": ""
     },
     "gamecard": {
         "moving": "Harakatlanuvchi",
@@ -227,7 +426,22 @@
         "installedInfo": "O'rnatilgan ma'lumotlar",
         "protondb-compatibility-info": "Proton muvofiqlik darajasi",
         "steamdeck-compatibility-info": "SteamDeck mosligi",
-        "third-party-app": ""
+        "third-party-app": "",
+        "steamdeck": {
+            "verified": "",
+            "unknown": "",
+            "playable": "",
+            "unsupported": ""
+        },
+        "developer": "",
+        "genres": "",
+        "dlc": {
+            "enabled": "",
+            "notBought": "",
+            "disabled": ""
+        },
+        "dlcs": "",
+        "scoreNotAvailable": ""
     },
     "install": {
         "disk-space-left": "Bo'sh joy mavjud",
@@ -245,7 +459,45 @@
             "multiplayer_message": "",
             "title": ""
         },
-        "flatpak-path-not-writtable": ""
+        "flatpak-path-not-writtable": "",
+        "free": "",
+        "steam-no-libraries": "",
+        "steam-path": "",
+        "linux-arm-native-warning": "",
+        "tabs": {
+            "dlcs": "DLClar",
+            "installation": "",
+            "wine": "",
+            "components": "",
+            "ariaLabel": ""
+        },
+        "components": {
+            "required": ""
+        },
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": ""
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -256,14 +508,17 @@
         "playing": {
             "start": "Hozir O'yna",
             "stop": "Oʻynamoqda (Toʻxtatish)",
-            "start_with_logs": ""
+            "start_with_logs": "",
+            "start_with_logs_hint": ""
         },
         "saves": {
             "syncing": "Saqlashlarni sinxronlash"
         },
         "ubisoft": "Ubisoft Connect o'rnatilmoqda",
         "winetricks": "",
-        "redist": ""
+        "redist": "",
+        "releaseDate": "",
+        "steam-family-share": ""
     },
     "launch": {
         "options": "Ishga tushirish parametrlari...",
@@ -275,7 +530,8 @@
         "login": "Tizimga kirish",
         "title": "Siz tizimga kirmadingiz",
         "amazon": "Siz Heroic-da Amazon hisob qaydnomasi bilan tizimga kirmagansiz. Kirish uchun doʻkon sahifasidan foydalanmang, uning oʻrniga quyidagi tugmani bosing:",
-        "zoom": ""
+        "zoom": "",
+        "humble-bundle": ""
     },
     "report_problem": "Ushbu o'yinni ishga tushirishda muammo haqida xabar bering",
     "sdl": {
@@ -302,7 +558,9 @@
         "settings": "Sozlamalar",
         "store": "Do'kon sahifasi",
         "verify": "Tasdiqlash va ta'mirlash",
-        "categories": ""
+        "categories": "",
+        "more": "",
+        "options": ""
     },
     "third-party-managed": {
         "header": "",
@@ -324,9 +582,117 @@
         },
         "nodlcs": "",
         "dlcsCollapsible": "",
-        "versionCollapsable": ""
+        "versionCollapsable": "",
+        "steam": {
+            "noLanguages": "",
+            "oneLanguage": "",
+            "noInfo": ""
+        }
     },
     "open-saves-folder": "",
     "Open": "",
-    "wikiLink": ""
+    "wikiLink": "",
+    "edit-game": {
+        "sgdb": {
+            "no-key-prefix": "",
+            "no-key-link": ""
+        },
+        "placeholder": {
+            "image": ""
+        },
+        "square": "",
+        "title": "",
+        "info": {
+            "cover": "",
+            "square": ""
+        },
+        "advanced": "",
+        "reset": "",
+        "cover": ""
+    },
+    "itchio": {
+        "import": {
+            "warning": ""
+        },
+        "catalog": {
+            "failed": {
+                "title": ""
+            },
+            "added": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "locked": {
+            "open": "",
+            "title": "",
+            "message": "",
+            "add": ""
+        },
+        "status": {
+            "free": "",
+            "bundle": "",
+            "unowned": ""
+        }
+    },
+    "steam": {
+        "data": {
+            "achievements": "",
+            "dlc": "",
+            "launchOptions": "",
+            "installInfo": "",
+            "storeInfo": ""
+        },
+        "loggedOut": {
+            "failed": "",
+            "message": "",
+            "title": ""
+        }
+    },
+    "scan-games": {
+        "success": {
+            "title": "",
+            "message_other": "",
+            "none": "",
+            "message_one": ""
+        },
+        "empty": "",
+        "error": {
+            "title": "",
+            "generic": "",
+            "unsupported-platform": "",
+            "prefix-not-found": "",
+            "registry-not-found": "",
+            "add": ""
+        },
+        "button": "",
+        "missing": {
+            "removing": "",
+            "remove": "",
+            "banner": "",
+            "title": "",
+            "confirm-message": "",
+            "confirm-title": "",
+            "failed": ""
+        },
+        "cancel": "",
+        "added": "",
+        "button-short": "",
+        "rescan": "",
+        "adding": "",
+        "add-selected": "",
+        "select": "",
+        "loading": "",
+        "subtitle": "",
+        "launch-via": "",
+        "launch-direct": "",
+        "title": ""
+    },
+    "store_status_warning": {
+        "removed": "",
+        "agree": "",
+        "title": "",
+        "cancel": "",
+        "delisted": ""
+    }
 }

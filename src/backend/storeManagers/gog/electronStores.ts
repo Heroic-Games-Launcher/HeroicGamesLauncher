@@ -21,10 +21,10 @@ const configStore = new TypeCheckedStoreBackend('gogConfigStore', {
 
 const apiInfoCache = new CacheStore<GamesDBData>('gog_api_info')
 const libraryStore = new CacheStore<GameInfo[], 'games'>('gog_library', null)
-const achievementStore = new CacheStore<GOGAchievement[]>(
-  'gog_achievements',
-  null
-)
+const achievementStore = new CacheStore<{
+  locale: string
+  achievements: GOGAchievement[]
+}>('gog_achievements', null)
 const syncStore = new TypeCheckedStoreBackend('gogSyncStore', {
   cwd: 'gog_store',
   name: 'saveTimestamps',

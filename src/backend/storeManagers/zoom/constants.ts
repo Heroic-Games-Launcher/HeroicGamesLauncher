@@ -1,8 +1,9 @@
 import { join } from 'path'
 
-import { heroicDataPath } from 'backend/constants/paths'
+import { storeDirectory } from 'backend/storePaths'
 
-const zoomSupportPath = join(heroicDataPath, 'zoom_store')
+const zoomStorePath = storeDirectory('zoomConfigStore', 'zoom_store')
+export const zoomConfigPath = join(zoomStorePath, 'config.json')
 export const embedUrl = 'https://www.zoom-platform.com'
 export const apiUrl = 'https://www.zoom-platform.com'
-export const tokenPath = join(zoomSupportPath, '.zoom.token')
+export const tokenPath = join(zoomStorePath, '.zoom.token')

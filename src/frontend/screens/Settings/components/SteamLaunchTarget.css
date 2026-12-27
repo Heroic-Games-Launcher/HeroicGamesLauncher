@@ -1,0 +1,37 @@
+.steamLaunchTarget__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.steamLaunchTarget__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.steamLaunchTarget__row .SettingRow__control {
+  flex-wrap: wrap;
+}
+
+.SettingsCard .selectFieldWrapper.steamLaunchTarget__select {
+  grid-template-areas: 'select';
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 340px;
+}
+
+.steamLaunchTarget__action {
+  flex-shrink: 0;
+}
+
+.steamLaunchTarget__hints {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2xs);
+  margin-block-start: var(--space-xs);
+}

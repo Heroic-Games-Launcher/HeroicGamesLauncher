@@ -7,7 +7,8 @@ import { getStatusLabel, handleNonAvailableGames } from './constants'
 
 export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
   const appName = gameInfo.app_name
-  const { libraryStatus, epic, gog } = React.useContext(ContextProvider)
+  const { libraryStatus, epic, gog, humbleBundle } =
+    React.useContext(ContextProvider)
   const [progress] = hasProgress(gameInfo.app_name, gameInfo.runner)
   const [newGameInfo, setNewGameInfo] = React.useState<GameInfo | undefined>(
     gameInfo
@@ -30,10 +31,14 @@ export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
   } = { ...newGameInfo }
 
   React.useEffect(() => {
-    if (newGameInfo) {
+    // Sync with the prop whenever it changes — otherwise an uninstall that
+    // flips `is_installed` to false in the parent's library state is never
+    // observed here, leaving the card stuck on the previous status.
+    if (gameInfo) {
+      setNewGameInfo(gameInfo)
       return
     }
-    const getGameInfo = async () => {
+    const fetchGameInfo = async () => {
       const updatedInfo = await window.api.getGameInfo(
         appName,
         runner || 'sideload'
@@ -42,7 +47,7 @@ export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
         setNewGameInfo(updatedInfo)
       }
     }
-    getGameInfo()
+    fetchGameInfo()
   }, [appName, gameInfo])
 
   React.useEffect(() => {
@@ -105,12 +110,15 @@ export function hasStatus(gameInfo: GameInfo, gameSize?: string) {
       })
       return setGameStatus({ status: 'notInstalled', label, statusContext })
     }
-    checkGameStatus()
+    checkGameStatus().catch((error) => {
+      console.error('Failed to update the game status', error)
+    })
   }, [
     libraryStatus,
     appName,
     epic.library,
     gog.library,
+    humbleBundle.library,
     is_installed,
     progress.percent
   ])

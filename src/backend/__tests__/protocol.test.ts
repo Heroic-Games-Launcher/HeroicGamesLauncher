@@ -25,7 +25,11 @@ jest.mock('../config', () => ({
   }
 }))
 
-import { handleProtocol, shouldHideWindowForProtocolArgs } from '../protocol'
+import {
+  handleProtocol,
+  isGameLaunchArgs,
+  shouldHideWindowForProtocolArgs
+} from '../protocol'
 import { app, dialog } from 'electron'
 import { libraryManagerMap } from '../storeManagers'
 import { getMainWindow } from '../main_window'
@@ -61,7 +65,19 @@ jest.mock('../storeManagers', () => ({
     nile: {
       getGame: jest.fn()
     },
+    zoom: {
+      getGame: jest.fn()
+    },
     sideload: {
+      getGame: jest.fn()
+    },
+    steam: {
+      getGame: jest.fn()
+    },
+    itchio: {
+      getGame: jest.fn()
+    },
+    'humble-bundle': {
       getGame: jest.fn()
     }
   }
@@ -139,7 +155,19 @@ describe('protocol.ts --no-gui behavior', () => {
     ;(libraryManagerMap.nile.getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
+    ;(libraryManagerMap.zoom.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
     ;(libraryManagerMap.sideload.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap.steam.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap.itchio.getGame as jest.Mock).mockReturnValue(
+      emptyGameInfoMock
+    )
+    ;(libraryManagerMap['humble-bundle'].getGame as jest.Mock).mockReturnValue(
       emptyGameInfoMock
     )
   })
@@ -226,6 +254,32 @@ describe('protocol.ts --no-gui behavior', () => {
       // Should not show dialog for installed games
       expect(dialog.showMessageBox).not.toHaveBeenCalled()
       expect(app.quit).not.toHaveBeenCalled()
+    })
+
+    test('should launch a Humble game from a heroic:// shortcut', async () => {
+      const humbleGameInfo = {
+        app_name: 'humble-game',
+        title: 'Humble Game',
+        runner: 'humble-bundle' as const,
+        is_installed: true
+      }
+
+      ;(
+        libraryManagerMap['humble-bundle'].getGame as jest.Mock
+      ).mockReturnValue({
+        getGameInfo: () => humbleGameInfo,
+        getSettings: () => mockGameSettings
+      })
+      mockIsCLINoGui.mockReturnValue(true)
+
+      await handleProtocol([
+        'heroic://launch?appName=humble-game&runner=humble-bundle&gui=false'
+      ])
+
+      expect(libraryManagerMap['humble-bundle'].getGame).toHaveBeenCalledWith(
+        'humble-game'
+      )
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
     })
   })
 
@@ -361,6 +415,26 @@ describe('protocol.ts --no-gui behavior', () => {
       expect(
         shouldHideWindowForProtocolArgs(['/path/to/heroic', '--some-flag'])
       ).toBe(false)
+    })
+  })
+
+  describe('isGameLaunchArgs', () => {
+    test('returns true for old-style launch URLs', () => {
+      expect(isGameLaunchArgs(['heroic://launch/test-game'])).toBe(true)
+    })
+
+    test('returns true for new-style launch URLs', () => {
+      expect(
+        isGameLaunchArgs(['heroic://launch?appName=test-game&runner=legendary'])
+      ).toBe(true)
+    })
+
+    test('returns false for non-launch protocol URLs', () => {
+      expect(isGameLaunchArgs(['heroic://ping'])).toBe(false)
+    })
+
+    test('returns false when no heroic URL is present', () => {
+      expect(isGameLaunchArgs(['/path/to/heroic', '--some-flag'])).toBe(false)
     })
   })
 })

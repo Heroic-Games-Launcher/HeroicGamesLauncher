@@ -18,7 +18,19 @@ import {
 } from 'common/types'
 import { UserData } from 'common/types/gog'
 import { NileUserData } from './nile'
+import { ItchioUserData } from './itchio'
 import { ZoomCredentials } from './zoom'
+import { HeroicRollbackSnapshot } from './importExport'
+import {
+  SteamAccount,
+  SteamCloudSyncStatus,
+  SteamPendingDlcChange
+} from './steam'
+import {
+  HumbleActionIds,
+  HumbleBundleUserInfo,
+  HumbleInstalledInfo
+} from './humble_bundle'
 
 export interface StoreStructure {
   configStore: {
@@ -27,6 +39,8 @@ export interface StoreStructure {
     games: {
       recent: RecentGame[]
       hidden: HiddenGame[]
+      // Unhidden games hidden by default
+      shown?: HiddenGame[]
       favourites: FavouriteGame[]
       customCategories: Record<string, string[]>
     }
@@ -59,6 +73,9 @@ export interface StoreStructure {
   zoomInstalledGamesStore: {
     installed: InstalledInfo[]
   }
+  steamInstalledGamesStore: {
+    installed: InstalledInfo[]
+  }
   timestampStore: {
     [K: string]: {
       firstPlayed: string
@@ -78,9 +95,42 @@ export interface StoreStructure {
     credentials?: ZoomCredentials
     isLoggedIn: boolean
     username?: string
+    // Selected Zoom download files per app, then per install platform
+    installedFileIds?: Record<string, Record<string, string[]>>
+  }
+  humbleConfigStore: {
+    userData: HumbleBundleUserInfo
+    isLoggedIn: boolean
+    actionIds?: HumbleActionIds
+    // Legacy: installed games briefly shared this store's file
+    installed?: HumbleInstalledInfo[]
+  }
+  humbleBundleInstalledStore: {
+    installed: HumbleInstalledInfo[]
+  }
+  steamConfigStore: {
+    isLoggedIn: boolean
+    // Heroic's idle default written once
+    aureliaIdleTimeoutSeeded?: boolean
+    // Daemon exits with Heroic
+    aureliaExitWithHeroic?: boolean
+    steamId?: string
+    username?: string
+    accounts?: SteamAccount[]
+    pendingDlc?: SteamPendingDlcChange[]
+    // Per-game chosen `aurelia launch-targets` id
+    steamLaunchTarget?: Record<string, string>
+    // Last Cloud sync outcome per app id, so the library can show sync state
+    cloudSync?: Record<string, SteamCloudSyncStatus>
+    // Offline mode hid presence
+    presenceRestore?: boolean
   }
   nileConfigStore: {
     userData?: NileUserData
+  }
+  itchioConfigStore: {
+    userData?: ItchioUserData
+    profileId?: number
   }
   sideloadedStore: {
     games: GameInfo[]
@@ -110,6 +160,9 @@ export interface StoreStructure {
   uploadedLogs: Record<string, UploadedLogData>
   migrationsStore: {
     appliedMigrations: string[]
+  }
+  importExportRollbackStore: {
+    lastSnapshot?: HeroicRollbackSnapshot
   }
   gameOverridesStore: {
     overrides: Record<

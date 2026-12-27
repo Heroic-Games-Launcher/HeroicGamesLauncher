@@ -17,12 +17,14 @@ async function installQueueElement(params: InstallParams): Promise<{
     appName,
     path,
     installDlcs,
+    skippedDlcs,
     sdlList = [],
     runner,
     installLanguage,
     platformToInstall,
     build,
-    branch
+    branch,
+    zoomFileIds
   } = params
   const { title } = libraryManagerMap[runner].getGame(appName).getGameInfo()
 
@@ -41,7 +43,7 @@ async function installQueueElement(params: InstallParams): Promise<{
         title: i18next.t('box.warning.title', 'Warning'),
         message: i18next.t(
           'box.warning.epic.install',
-          'Epic Servers are having major outage right now, the game cannot be installed!'
+          'Epic servers are having major outage right now, the game cannot be installed!'
         ),
         type: 'ERROR'
       })
@@ -65,7 +67,7 @@ async function installQueueElement(params: InstallParams): Promise<{
 
   notify({
     title,
-    body: i18next.t('notify.install.startInstall', 'Installation Started')
+    body: i18next.t('notify.install.startInstall', 'Installation started')
   })
 
   const errorMessage = (error: string) => {
@@ -75,19 +77,23 @@ async function installQueueElement(params: InstallParams): Promise<{
     )
   }
 
+  let aborted = false
   try {
     const { status, error } = await libraryManagerMap[runner]
       .getGame(appName)
       .install({
         path: path.replaceAll("'", ''),
         installDlcs,
+        skippedDlcs,
         sdlList: sdlList.filter((el) => el !== ''),
         platformToInstall,
         installLanguage,
         build,
-        branch
+        branch,
+        zoomFileIds
       })
 
+    aborted = status === 'abort'
     if (status === 'error') {
       errorMessage(error ?? '')
     }
@@ -97,11 +103,15 @@ async function installQueueElement(params: InstallParams): Promise<{
     errorMessage(`${error}`)
     return { status: 'error' }
   } finally {
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    // An abort is not a finish: pause keeps the element in the queue and
+    // cancel reports through removeFromQueue.
+    if (!aborted) {
+      sendGameStatusUpdate({
+        appName,
+        runner,
+        status: 'done'
+      })
+    }
   }
 }
 
@@ -127,7 +137,7 @@ async function updateQueueElement(params: InstallParams): Promise<{
         title: i18next.t('box.warning.title', 'Warning'),
         message: i18next.t(
           'box.warning.epic.update',
-          'Epic Servers are having major outage right now, the game cannot be updated!'
+          'Epic servers are having major outage right now, the game cannot be updated!'
         ),
         type: 'ERROR'
       })
@@ -143,7 +153,7 @@ async function updateQueueElement(params: InstallParams): Promise<{
 
   notify({
     title,
-    body: i18next.t('notify.update.started', 'Update Started')
+    body: i18next.t('notify.update.started', 'Update started')
   })
 
   const errorMessage = (error: string) => {
@@ -153,6 +163,7 @@ async function updateQueueElement(params: InstallParams): Promise<{
     )
   }
 
+  let aborted = false
   try {
     const { status } = await libraryManagerMap[runner].getGame(appName).update({
       build: params.build,
@@ -162,6 +173,7 @@ async function updateQueueElement(params: InstallParams): Promise<{
       dependencies: params.dependencies
     })
 
+    aborted = status === 'abort'
     if (status === 'error') {
       errorMessage('')
     }
@@ -171,11 +183,15 @@ async function updateQueueElement(params: InstallParams): Promise<{
     errorMessage(`${error}`)
     return { status: 'error' }
   } finally {
-    sendGameStatusUpdate({
-      appName,
-      runner,
-      status: 'done'
-    })
+    // An abort is not a finish: pause keeps the element in the queue and
+    // cancel reports through removeFromQueue.
+    if (!aborted) {
+      sendGameStatusUpdate({
+        appName,
+        runner,
+        status: 'done'
+      })
+    }
   }
 }
 

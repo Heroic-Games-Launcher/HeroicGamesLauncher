@@ -1,6 +1,20 @@
-import { initImagesCache } from './images_cache'
+import './cli_version'
+import {
+  initImagesCache,
+  clearImagesCache,
+  removeImageFromCache
+} from './images_cache'
 import { fetchLastestReleases } from './utils/releases'
-import { DiskSpaceData, StatusPromise, WineInstallation } from 'common/types'
+import { getControllerBatteries } from './utils/controller_battery'
+import {
+  DiskSpaceData,
+  MoveGameOutcome,
+  StatusPromise,
+  WineInstallation
+} from 'common/types'
+import { isDuplicateInstallError } from 'backend/storeManagers/steam/utils'
+import type { InstallResult } from 'common/types/game_manager'
+import { runnerCapabilities } from 'common/runnerCapabilities'
 import * as path from 'path'
 import {
   BrowserWindow,
@@ -21,6 +35,7 @@ import {
 } from 'backend/ipc'
 import 'backend/updater'
 import 'backend/discounts'
+import 'backend/importExport'
 import { autoUpdater } from 'electron-updater'
 import { cpus } from 'os'
 import { existsSync, readdirSync, readFileSync } from 'graceful-fs'
@@ -36,7 +51,13 @@ import { LegendaryUser } from 'backend/storeManagers/legendary/user'
 import { GOGUser } from './storeManagers/gog/user'
 import gogPresence from './storeManagers/gog/presence'
 import { NileUser } from './storeManagers/nile/user'
+import { addGameToCatalog } from './storeManagers/itchio/library'
+import { ItchioUser } from './storeManagers/itchio/user'
+import { ITCHIO_OAUTH_REDIRECT_URI } from 'common/types/itchio'
+import { serializeInstallInfoError } from 'common/utils'
 import { ZoomUser } from './storeManagers/zoom/user'
+import { HumbleBundleUser } from './storeManagers/humble_bundle/user'
+import { SteamUser } from './storeManagers/steam/user'
 import {
   clearCache,
   isEpicServiceOffline,
@@ -57,9 +78,11 @@ import {
   writeConfig,
   createNecessaryFolders,
   clearAchievementCache,
+  focusGameWindow,
   getGame
 } from './utils'
 import { startPlausible } from './utils/plausible'
+import { kwinActivateWindow } from './utils/kwin_activate'
 
 import {
   getDiskInfo,
@@ -70,16 +93,24 @@ import {
 import { Path } from './schemas'
 
 import { uninstallGameCallback } from './utils/uninstaller'
-import { handleProtocol, shouldHideWindowForProtocolArgs } from './protocol'
+import {
+  handleProtocol,
+  isGameLaunchArgs,
+  shouldHideWindowForProtocolArgs
+} from './protocol'
 import {
   init as initLogger,
   logDebug,
   logError,
   logInfo,
   LogPrefix,
-  logWarning
+  logWarning,
+  createGameLogWriter
 } from './logger'
-import { gameInfoStore } from 'backend/storeManagers/legendary/electronStores'
+import {
+  epicPlaytimeSyncQueue,
+  gameInfoStore
+} from 'backend/storeManagers/legendary/electronStores'
 import { launchEventCallback, runWineCommand, validWine } from './launcher'
 import { initQueue } from './downloadmanager/downloadqueue'
 import {
@@ -89,7 +120,17 @@ import {
 } from './online_monitor'
 import { notify, showDialogBoxModalAuto } from './dialog/dialog'
 import { callAbortController } from './utils/aborthandler/aborthandler'
-import { getDefaultSavePath } from './save_sync'
+import {
+  cancelSavePathsDetection,
+  detectAndPersistSavePaths,
+  getDefaultSavePath,
+  refreshSavePathsIfConfigurationChanged
+} from './save_sync'
+import {
+  getSaveBackupFolder,
+  getSaveBackups,
+  restoreSaveBackupById
+} from './cloud_saves/backup'
 import { initTrayIcon } from './tray_icon/tray_icon'
 import { createMainWindow, getMainWindow, isFrameless } from './main_window'
 
@@ -99,6 +140,14 @@ import {
   initStoreManagers,
   libraryManagerMap
 } from './storeManagers'
+import {
+  detectPresetExecutable,
+  downloadPresetInstaller,
+  getPresetArtwork,
+  getPresetStatuses,
+  runPresetInstaller
+} from './storeManagers/sideload/presets'
+import { addScannedGames, scanPresetGames } from './storeManagers/sideload/scan'
 import {
   setGameOverrides,
   getGameOverrides,
@@ -143,6 +192,7 @@ import {
 import { supportedLanguages } from 'common/languages'
 import MigrationSystem from './migration'
 import { configureElectronXdgPaths, electronCodeCachePath } from './xdg_paths'
+import { shouldUpdateDxvkTools } from './utils/config_helper'
 
 if (isLinux) app.commandLine?.appendSwitch('--gtk-version', '3')
 
@@ -179,7 +229,11 @@ async function initializeWindow(): Promise<BrowserWindow> {
       }
     }
 
-    void DXVK.getLatest()
+    const settings = GlobalConfig.get().getSettings()
+
+    if (shouldUpdateDxvkTools(settings)) {
+      void DXVK.getLatest()
+    }
 
     Winetricks.download()
     if (shouldDownloadWine) {
@@ -316,13 +370,31 @@ if (!gotTheLock) {
   configureElectronXdgPaths()
 
   app.on('second-instance', (event, argv) => {
-    // Someone tried to run a second instance, we should focus our window.
+    // Someone tried to run a second instance, we should focus our window,
+    // unless this is a game launch: starting a game should never change the
+    // main window's current visibility state (open, minimized, or hidden),
+    // it should just be left as it is.
     const mainWindow = getMainWindow()
-    if (!shouldHideWindowForProtocolArgs(argv)) {
+    if (!isGameLaunchArgs(argv)) {
       mainWindow?.show()
     }
 
     handleProtocol(argv)
+  })
+
+  app.on('web-contents-created', (_event, contents) => {
+    if (contents.getType() !== 'webview') return
+
+    const interceptItchioOAuth = (event: Electron.Event, url: string) => {
+      if (!url.startsWith(ITCHIO_OAUTH_REDIRECT_URI)) return
+
+      event.preventDefault()
+      logInfo('Intercepted itch.io OAuth callback', LogPrefix.Itchio)
+      sendFrontendMessage('itchioOAuthCallback', url)
+    }
+
+    contents.on('will-navigate', interceptItchioOAuth)
+    contents.on('will-redirect', interceptItchioOAuth)
   })
   app.whenReady().then(async () => {
     initLogger()
@@ -381,8 +453,12 @@ if (!gotTheLock) {
 
     // Make sure lock is not present when starting up
     playtimeSyncQueue.delete('lock')
+    epicPlaytimeSyncQueue.delete('lock')
     if (!settings.disablePlaytimeSync) {
       runOnceWhenOnline(() => libraryManagerMap['gog'].syncQueuedPlaytime())
+      runOnceWhenOnline(() =>
+        libraryManagerMap['legendary'].syncQueuedEpicPlaytime()
+      )
     } else {
       logDebug('Skipping playtime sync queue upload - playtime sync disabled', {
         prefix: LogPrefix.Backend
@@ -500,7 +576,7 @@ process.on('uncaughtException', async (err) => {
   showDialogBoxModalAuto({
     title: i18next.t(
       'box.error.uncaught-exception.title',
-      'Uncaught Exception occured!'
+      'Uncaught exception occured!'
     ),
     message: i18next.t('box.error.uncaught-exception.message', {
       defaultValue:
@@ -564,7 +640,11 @@ addHandler('checkDiskSpace', async (_e, folder): Promise<DiskSpaceData> => {
 addHandler('isFrameless', () => isFrameless())
 addHandler('isMinimized', () => !!getMainWindow()?.isMinimized())
 addHandler('isMaximized', () => !!getMainWindow()?.isMaximized())
+addHandler('focusGameWindow', () => {
+  focusGameWindow()
+})
 addListener('minimizeWindow', () => getMainWindow()?.minimize())
+addListener('showWindow', () => getMainWindow()?.show())
 addListener('maximizeWindow', () => getMainWindow()?.maximize())
 addListener('unmaximizeWindow', () => getMainWindow()?.unmaximize())
 addListener('closeWindow', () => getMainWindow()?.close())
@@ -599,6 +679,21 @@ addListener('openSupportPage', async () => openUrlOrFile(supportURL))
 addListener('openReleases', async () => openUrlOrFile(heroicGithubURL))
 addListener('openWeblate', async () => openUrlOrFile(weblateUrl))
 addListener('showAboutWindow', () => showAboutWindow())
+addListener('focusMainWindow', async () => {
+  const mainWindow = getMainWindow()
+  if (!mainWindow) return
+  if (mainWindow.isMinimized()) mainWindow.restore()
+  mainWindow.show()
+  mainWindow.focus()
+  if (mainWindow.isFocused()) return
+  // Wayland compositors reject plain focus()
+  await kwinActivateWindow(mainWindow.getTitle()).catch((error) =>
+    logWarning(
+      ['Failed to activate window via KWin:', error],
+      LogPrefix.Backend
+    )
+  )
+})
 addListener('openLoginPage', async () => openUrlOrFile(epicLoginUrl))
 addListener('openDiscordLink', async () => openUrlOrFile(discordLink))
 addListener('openPatreonPage', async () => openUrlOrFile(patreonPage))
@@ -628,7 +723,24 @@ addListener('removeFolder', async (e, [path, folderName]) => {
   removeFolder(path, folderName)
 })
 
-addHandler('runWineCommand', async (e, args) => runWineCommand(args))
+addHandler('runWineCommand', async (e, args) => {
+  const { logToApp, ...rest } = args
+  if (logToApp) {
+    const logWriter = await createGameLogWriter(
+      logToApp.appName,
+      logToApp.runner,
+      'install'
+    )
+    return runWineCommand({
+      ...rest,
+      options: {
+        ...rest.options,
+        logWriters: [...(rest.options?.logWriters ?? []), logWriter]
+      }
+    })
+  }
+  return runWineCommand(rest)
+})
 
 /// IPC handlers begin here.
 
@@ -638,6 +750,9 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
   for (const runner of Object.keys(
     libraryManagerMap
   ) as (keyof typeof libraryManagerMap)[]) {
+    // Stores without an update flow never contribute to the update badges
+    if (!runnerCapabilities[runner].update) continue
+
     let gamesToUpdate = await libraryManagerMap[runner].listUpdateableGames()
     if (autoUpdateGames) {
       gamesToUpdate = autoUpdate(runner, gamesToUpdate)
@@ -651,8 +766,17 @@ addHandler('checkGameUpdates', async (): Promise<string[]> => {
 addHandler('getEpicGamesStatus', async () => isEpicServiceOffline())
 
 addHandler('getMaxCpus', () => cpus().length)
+addHandler('getPrimaryDisplay', () => {
+  const display = screen.getPrimaryDisplay()
+  return {
+    width: Math.round(display.size.width * display.scaleFactor),
+    height: Math.round(display.size.height * display.scaleFactor),
+    scaleFactor: display.scaleFactor
+  }
+})
 
 addHandler('getHeroicVersion', () => app.getVersion())
+addHandler('getControllerBatteries', () => getControllerBatteries())
 addHandler('isFullscreen', () => isSteamDeckGameMode || isCLIFullscreen)
 addHandler('getGameOverride', async () =>
   libraryManagerMap['legendary'].getGameOverride()
@@ -702,6 +826,15 @@ addListener('clearAchievementCache', (event, appName: string) => {
   )
 })
 
+addHandler('clearImagesCache', () => {
+  clearImagesCache()
+  logInfo('Image cache was cleared', LogPrefix.Backend)
+})
+
+addHandler('removeImageFromCache', (event, url: string) => {
+  removeImageFromCache(url)
+})
+
 addListener('resetHeroic', () => resetHeroic())
 
 addListener('createNewWindow', (e, url) => {
@@ -738,7 +871,7 @@ addHandler(
   }
 )
 
-addHandler('getExtraInfo', async (event, appName, runner) => {
+addHandler('getExtraInfo', async (event, appName, runner, lang) => {
   // Fastpath since we sometimes have to request info for a GOG game as Legendary because we don't know it's a GOG game yet
   if (
     runner === 'legendary' &&
@@ -746,7 +879,7 @@ addHandler('getExtraInfo', async (event, appName, runner) => {
   ) {
     return null
   }
-  return libraryManagerMap[runner].getGame(appName).getExtraInfo()
+  return libraryManagerMap[runner].getGame(appName).getExtraInfo(lang)
 })
 
 addHandler('getGameSettings', async (event, appName, runner) => {
@@ -786,9 +919,36 @@ addHandler(
   }
 )
 
+addHandler(
+  'getInstallInfoResult',
+  async (event, appName, runner, installPlatform, build, branch) => {
+    try {
+      const info = await libraryManagerMap[runner].getInstallInfo(
+        appName,
+        installPlatform,
+        {
+          branch,
+          build
+        }
+      )
+      return { info: info ?? null }
+    } catch (error) {
+      logError(
+        error,
+        runner === 'legendary' ? LogPrefix.Legendary : LogPrefix.Gog
+      )
+      return { info: null, error: serializeInstallInfoError(error) }
+    }
+  }
+)
+
 addHandler('getUserInfo', async () => {
   return LegendaryUser.getUserInfo()
 })
+
+addHandler('getHumbleBundleUserInfo', async () =>
+  HumbleBundleUser.getUserInfo()
+)
 
 addHandler('getAmazonUserInfo', async () => NileUser.getUserData())
 
@@ -797,12 +957,29 @@ addHandler('isLoggedIn', () => LegendaryUser.isLoggedIn())
 
 addHandler('login', async (event, sid) => LegendaryUser.login(sid))
 addHandler('authGOG', async (event, code) => GOGUser.login(code))
+addHandler('authHumbleBundle', () => HumbleBundleUser.login())
 addHandler('logoutLegendary', () => LegendaryUser.logout())
+addHandler('logoutHumble', () => HumbleBundleUser.logout())
 addListener('logoutGOG', () => GOGUser.logout())
 
 addHandler('getAmazonLoginData', () => NileUser.getLoginData())
 addHandler('authAmazon', async (event, data) => NileUser.login(data))
 addHandler('logoutAmazon', () => NileUser.logout())
+
+addHandler('getItchioUserInfo', async () => ItchioUser.getUserData())
+addHandler('getItchioLoginData', async () => ItchioUser.getLoginData())
+addHandler('authItchio', async (_event, data) => ItchioUser.login(data))
+addHandler('getItchioOAuthUrl', async () => ItchioUser.getOAuthUrl())
+addHandler('authItchioOAuth', async (_event, data) =>
+  ItchioUser.loginWithOAuthCode(data)
+)
+addHandler('logoutItchio', async () => ItchioUser.logout())
+addHandler('itchioAddGameToCatalog', async (_event, appName) => {
+  const result = await addGameToCatalog(appName)
+  return result.error
+    ? { status: 'failed' as const, error: result.error }
+    : { status: 'done' as const }
+})
 
 addHandler('authZoom', async (event, url) => {
   const login = await ZoomUser.login(url)
@@ -814,6 +991,39 @@ addHandler('authZoom', async (event, url) => {
 
 addListener('logoutZoom', () => ZoomUser.logout())
 addHandler('getZoomUserInfo', async () => ZoomUser.getUserDetails())
+
+addHandler('loginSteam', async (event, credentials) => {
+  const login = await SteamUser.login(credentials)
+  if (login.status === 'done') {
+    await SteamUser.getUserDetails()
+  }
+  return login
+})
+
+addHandler('loginSteamQr', async () => {
+  const login = await SteamUser.loginQr()
+  if (login.status === 'done') {
+    await SteamUser.getUserDetails()
+  }
+  return login
+})
+
+addListener('cancelSteamQrLogin', () => {
+  SteamUser.cancelQrLogin()
+})
+
+addListener('cancelSteamLogin', () => {
+  SteamUser.cancelLogin()
+})
+
+addListener('submitSteamGuardCode', (_e, code) => {
+  SteamUser.submitGuardCode(code)
+})
+
+addListener('logoutSteam', () => {
+  void SteamUser.logout()
+})
+addHandler('getSteamUserInfo', async () => SteamUser.getUserDetails())
 
 addHandler('getAlternativeWine', async () =>
   GlobalConfig.get().getAlternativeWine()
@@ -926,7 +1136,7 @@ addHandler('repair', async (event, appName, runner) => {
   } catch (error) {
     notify({
       title,
-      body: i18next.t('notify.error.reparing', 'Error Repairing')
+      body: i18next.t('notify.error.reparing', 'Error repairing')
     })
     logError(error, LogPrefix.Backend)
   }
@@ -942,7 +1152,10 @@ addHandler('repair', async (event, appName, runner) => {
 
 addHandler(
   'moveInstall',
-  async (event, { appName, path, runner }): Promise<void> => {
+  async (
+    event,
+    { appName, path, runner, restartSteam, unify }
+  ): Promise<MoveGameOutcome> => {
     sendGameStatusUpdate({
       appName,
       runner,
@@ -952,9 +1165,10 @@ addHandler(
     const { title, install } = libraryManagerMap[runner]
       .getGame(appName)
       .getGameInfo()
-    notify({ title, body: i18next.t('notify.moving', 'Moving Game') })
+    notify({ title, body: i18next.t('notify.moving', 'Moving game') })
 
     let validNewPath = true
+    const outcome: MoveGameOutcome = {}
 
     const onMoveError = (error: string) => {
       notify({
@@ -970,7 +1184,7 @@ addHandler(
       showDialogBoxModalAuto({
         event,
         title: i18next.t('box.error.title', 'Error'),
-        message: i18next.t('box.error.moving', 'Error Moving Game {{error}}', {
+        message: i18next.t('box.error.moving', 'Error moving game {{error}}', {
           error
         }),
         type: 'ERROR'
@@ -988,14 +1202,24 @@ addHandler(
     }
 
     if (validNewPath) {
-      const moveRes = await libraryManagerMap[runner]
+      const moveRes: InstallResult = await libraryManagerMap[runner]
         .getGame(appName)
-        .moveInstall(path)
-      if (moveRes.status === 'error') {
+        .moveInstall(path, { restartSteam, unify })
+      if (
+        moveRes.status === 'error' &&
+        runner === 'steam' &&
+        // A retry already chose; fail then.
+        !unify &&
+        isDuplicateInstallError(moveRes.error, moveRes.kind)
+      ) {
+        // Not a failure: the frontend asks which copy to keep.
+        outcome.duplicate = true
+      } else if (moveRes.status === 'error') {
         onMoveError(moveRes.error!)
       }
 
       if (moveRes.status === 'done') {
+        outcome.warnings = moveRes.warnings
         notify({ title, body: i18next.t('notify.moved') })
         logInfo(`Finished moving ${appName} to ${path}.`, LogPrefix.Backend)
       }
@@ -1006,6 +1230,7 @@ addHandler(
       runner,
       status: 'done'
     })
+    return outcome
   }
 )
 
@@ -1031,7 +1256,7 @@ addHandler(
           title: i18next.t('box.warning.title', 'Warning'),
           message: i18next.t(
             'box.warning.epic.import',
-            'Epic Servers are having major outage right now, the game cannot be imported!'
+            'Epic servers are having major outage right now, the game cannot be imported!'
           ),
           type: 'ERROR'
         })
@@ -1049,7 +1274,7 @@ addHandler(
     const abortMessage = () => {
       notify({
         title,
-        body: i18next.t('notify.import.failed', 'Importing Failed')
+        body: i18next.t('notify.import.failed', 'Importing failed')
       })
       sendGameStatusUpdate({
         appName,
@@ -1084,7 +1309,7 @@ addHandler(
 
     notify({
       title,
-      body: i18next.t('notify.install.imported', 'Game Imported')
+      body: i18next.t('notify.install.imported', 'Game imported')
     })
     sendGameStatusUpdate({
       appName,
@@ -1113,9 +1338,15 @@ addHandler('egsSync', async (event, args) => {
   return libraryManagerMap['legendary'].toggleGamesSync(args)
 })
 
-addHandler('syncGOGSaves', async (event, gogSaves, appName, arg) =>
-  libraryManagerMap['gog'].getGame(appName).syncSaves(arg, '', gogSaves)
-)
+addHandler('syncGOGSaves', async (event, gogSaves, appName, arg) => {
+  const game = libraryManagerMap['gog'].getGame(appName)
+  const changed = await refreshSavePathsIfConfigurationChanged(appName, 'gog')
+  if (!changed) {
+    return game.syncSaves(arg, '', gogSaves)
+  }
+  const { gogSaves: refreshed } = await game.getSettings()
+  return game.syncSaves(arg, '', refreshed?.length ? refreshed : gogSaves)
+})
 
 addHandler('getLaunchOptions', async (event, appName, runner) => {
   const availableLaunchOptions =
@@ -1123,6 +1354,7 @@ addHandler('getLaunchOptions', async (event, appName, runner) => {
 
   // add a default option if there are other options but no default
   if (
+    runner !== 'steam' &&
     availableLaunchOptions.length > 0 &&
     !availableLaunchOptions.some(
       (option) =>
@@ -1151,19 +1383,60 @@ addHandler('syncSaves', async (event, { arg = '', path, appName, runner }) => {
         'Epic is offline right now, cannot sync saves!',
         LogPrefix.Backend
       )
-      return 'Epic is offline right now, cannot sync saves!'
+      return {
+        appName,
+        runner,
+        state: 'failed',
+        reason: 'offline',
+        output: 'Epic is offline right now, cannot sync saves!'
+      }
     }
   }
   if (!isOnline()) {
     logWarning('App is offline, cannot sync saves!', LogPrefix.Backend)
-    return 'App is offline, cannot sync saves!'
+    return {
+      appName,
+      runner,
+      state: 'failed',
+      reason: 'offline',
+      output: 'App is offline, cannot sync saves!'
+    }
   }
 
-  const output = await libraryManagerMap[runner]
+  await refreshSavePathsIfConfigurationChanged(appName, runner)
+  if (runner === 'legendary') {
+    path =
+      (await libraryManagerMap[runner].getGame(appName).getSettings())
+        .savesPath || path
+  }
+
+  const result = await libraryManagerMap[runner]
     .getGame(appName)
     .syncSaves(arg, path)
-  logInfo(output, LogPrefix.Backend)
-  return output
+  logInfo(result.output, LogPrefix.Backend)
+  return result
+})
+
+addHandler('getSaveBackups', async (event, appName) => getSaveBackups(appName))
+
+addHandler('getSaveBackupPath', async (event, appName) =>
+  getSaveBackupFolder(appName)
+)
+
+addHandler('restoreSaveBackup', async (event, appName, runner, backupId) => {
+  const game = libraryManagerMap[runner].getGame(appName)
+  const { title } = game.getGameInfo()
+  const settings = await game.getSettings()
+  const currentLocations =
+    runner === 'gog'
+      ? (settings.gogSaves ?? [])
+          .map((location) => location.location)
+          .filter((location) => location.length > 0)
+      : settings.savesPath
+        ? [settings.savesPath]
+        : []
+
+  return restoreSaveBackupById({ appName, title, backupId, currentLocations })
 })
 
 addHandler(
@@ -1172,12 +1445,28 @@ addHandler(
     getDefaultSavePath(appName, runner, alreadyDefinedGogSaves)
 )
 
+addHandler('detectSavePaths', async (event, appName, runner) =>
+  detectAndPersistSavePaths(appName, runner)
+)
+
+addListener('cancelSavePathsDetection', (event, appName, runner) =>
+  cancelSavePathsDetection(appName, runner)
+)
+
 // Simulate keyboard and mouse actions as if the real input device is used
 addHandler('gamepadAction', async (event, args) => {
   // we can only receive gamepad events if the main window exists
   const mainWindow = getMainWindow()!
 
   const { action, metadata } = args
+
+  // `metadata` comes from getBoundingClientRect() (CSS pixels) while
+  // sendInputEvent expects window coordinates, so a zoomed UI would click
+  // somewhere else entirely.
+  const zoomFactor = mainWindow.webContents.zoomFactor || 1
+  const clickX = metadata ? Math.round(metadata.x * zoomFactor) : 0
+  const clickY = metadata ? Math.round(metadata.y * zoomFactor) : 0
+
   const inputEvents: (
     | Electron.MouseInputEvent
     | Electron.MouseWheelInputEvent
@@ -1209,6 +1498,26 @@ addHandler('gamepadAction', async (event, args) => {
         y: mainWindow.getBounds().height / 2
       })
       break
+    case 'prevPage':
+      inputEvents.push({
+        type: 'keyDown',
+        keyCode: 'PageUp'
+      })
+      inputEvents.push({
+        type: 'keyUp',
+        keyCode: 'PageUp'
+      })
+      break
+    case 'nextPage':
+      inputEvents.push({
+        type: 'keyDown',
+        keyCode: 'PageDown'
+      })
+      inputEvents.push({
+        type: 'keyUp',
+        keyCode: 'PageDown'
+      })
+      break
     case 'leftStickUp':
     case 'leftStickDown':
     case 'leftStickLeft':
@@ -1227,32 +1536,18 @@ addHandler('gamepadAction', async (event, args) => {
         keyCode: action.replace(/pad|leftStick/, '')
       })
       break
-    case 'leftClick':
-      inputEvents.push({
-        type: 'mouseDown',
-        button: 'left',
-        x: metadata.x,
-        y: metadata.y
-      })
-      inputEvents.push({
-        type: 'mouseUp',
-        button: 'left',
-        x: metadata.x,
-        y: metadata.y
-      })
-      break
     case 'rightClick':
       inputEvents.push({
         type: 'mouseDown',
         button: 'right',
-        x: metadata.x,
-        y: metadata.y
+        x: clickX,
+        y: clickY
       })
       inputEvents.push({
         type: 'mouseUp',
         button: 'right',
-        x: metadata.x,
-        y: metadata.y
+        x: clickX,
+        y: clickY
       })
       break
     case 'back':
@@ -1294,6 +1589,16 @@ addHandler('gamepadAction', async (event, args) => {
         }
       )
       break
+    case 'enter':
+      inputEvents.push({
+        type: 'keyDown',
+        keyCode: 'Return'
+      })
+      inputEvents.push({
+        type: 'keyUp',
+        keyCode: 'Return'
+      })
+      break
   }
 
   if (inputEvents.length) {
@@ -1307,7 +1612,9 @@ addHandler('getWebviewPreloadPath', () => webviewPreloadPath)
 
 addHandler('clipboardReadText', () => clipboard.readText())
 
-addListener('clipboardWriteText', (e, text) => clipboard.writeText(text))
+addListener('clipboardWriteText', async (e, text) => {
+  await clipboard.writeText(text)
+})
 
 addHandler('getCustomThemes', async () => {
   const { customThemesPath } = GlobalConfig.get().getSettings()
@@ -1347,6 +1654,32 @@ addListener('setTitleBarOverlay', (e, args) => {
 
 addListener('addNewApp', (e, args) =>
   libraryManagerMap['sideload'].addNewApp(args)
+)
+
+addHandler('getSideloadPresetArtwork', async (e, presetId) =>
+  getPresetArtwork(presetId)
+)
+
+addHandler('downloadSideloadPresetInstaller', async (e, presetId) =>
+  downloadPresetInstaller(presetId)
+)
+
+addHandler('runSideloadPresetInstaller', async (e, presetId, silent) =>
+  runPresetInstaller(presetId, silent)
+)
+
+addHandler('detectSideloadPresetExecutable', async (e, presetId) =>
+  detectPresetExecutable(presetId)
+)
+
+addHandler('getSideloadPresetStatuses', async () => getPresetStatuses())
+
+addHandler('scanSideloadPresetGames', async (e, presetId) =>
+  scanPresetGames(presetId)
+)
+
+addHandler('addScannedSideloadGames', async (e, presetId, gameIds) =>
+  addScannedGames(presetId, gameIds)
 )
 
 addListener('setGameMetadataOverride', (e, args) => {
@@ -1411,6 +1744,13 @@ addHandler(
     if (runner === 'gog') {
       return libraryManagerMap[runner].getGame(appName).getGOGPlaytime()
     }
+    if (runner === 'itchio') {
+      return libraryManagerMap['itchio'].getItchioPlaytime(appName)
+    }
+
+    if (runner === 'legendary') {
+      return libraryManagerMap[runner].getEpicPlaytime(appName)
+    }
 
     return
   }
@@ -1461,3 +1801,4 @@ import './recent_games/ipc_handler'
 import './tools/ipc_handler'
 import './progress_bar'
 import './steamgrid/ipc_handler'
+import './storeManagers/steam/ipc_handler'

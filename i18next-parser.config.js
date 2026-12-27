@@ -41,12 +41,18 @@ module.exports = {
 
   // see below for more details
   lexers: {
-    ts: ['JavascriptLexer'],
+    ts: [
+      {
+        lexer: 'JavascriptLexer',
+        functions: ['t', 'tGlobal']
+      }
+    ],
     tsx: [
       {
         attr: 'i18nKey', // Attribute for the keys
         lexer: 'JsxLexer',
-        transSupportBasicHtmlNodes: true
+        transSupportBasicHtmlNodes: true,
+        functions: ['t', 'tGlobal']
       }
     ]
   },

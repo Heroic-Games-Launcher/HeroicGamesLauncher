@@ -32,6 +32,12 @@ function electronTest(
 
     const page = await electronApp.firstWindow()
 
+    // Wait until the renderer has mounted and navigated to the app shell.
+    // `firstWindow` can resolve while the initial navigation is still in
+    // flight, which destroys the execution context and makes `page.evaluate`
+    // fail with "Execution context was destroyed".
+    await page.locator('.Sidebar').waitFor({ state: 'visible' })
+
     await func(electronApp, page)
 
     await resetAllStubs(electronApp)
@@ -44,6 +50,7 @@ async function resetAllStubs(app: ElectronApplication) {
   await resetLegendaryCommandStub(app)
   await resetGogdlCommandStub(app)
   await resetNileCommandStub(app)
+  await resetDMQueueStub(app)
 }
 
 async function resetLegendaryCommandStub(app: ElectronApplication) {
@@ -64,9 +71,16 @@ async function resetNileCommandStub(app: ElectronApplication) {
   })
 }
 
+async function resetDMQueueStub(app: ElectronApplication) {
+  await app.evaluate(({ ipcMain }) => {
+    ipcMain.emit('resetDMQueueStub')
+  })
+}
+
 export {
   electronTest,
   resetLegendaryCommandStub,
   resetGogdlCommandStub,
-  resetNileCommandStub
+  resetNileCommandStub,
+  resetDMQueueStub
 }

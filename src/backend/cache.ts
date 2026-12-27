@@ -23,7 +23,7 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
   ) {
     const legacyCwd = 'store_cache'
     const cwd = resolveStoreCwd(filename, legacyCwd)
-    migrateStoreFile(filename, legacyCwd, cwd, filename)
+    migrateStoreFile(legacyCwd, cwd, filename)
 
     this.store = new Store({
       cwd,
@@ -39,6 +39,10 @@ export default class CacheStore<ValueType, KeyType extends string = string> {
     } else {
       this.invalidateCheck = () => true
     }
+  }
+
+  public get path(): string {
+    return this.store.path
   }
 
   /**

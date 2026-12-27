@@ -31,6 +31,28 @@ const initialContext: ContextType = {
     logout: async () => Promise.resolve(),
     enabled: false
   },
+  itchio: {
+    library: [],
+    getLoginData: async () => Promise.resolve({ apiKeysUrl: '' }),
+    getOAuthUrl: async () => Promise.resolve({ url: '' }),
+    login: async () => Promise.resolve(''),
+    loginWithOAuthCode: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve()
+  },
+  steam: {
+    library: [],
+    login: async () => Promise.resolve({ status: 'error' as const }),
+    loginQr: async () => Promise.resolve({ status: 'error' as const }),
+    logout: async () => Promise.resolve(),
+    enabled: false,
+    users: [],
+    logoutUser: () => null
+  },
+  humbleBundle: {
+    library: [],
+    login: async () => Promise.resolve(''),
+    logout: async () => Promise.resolve()
+  },
   installingEpicGame: false,
   sideloadedLibrary: [],
   error: false,
@@ -40,6 +62,7 @@ const initialContext: ContextType = {
   handleLibraryTopSection: () => null,
   platform: 'unknown',
   isIntelMac: false,
+  isLinuxArm: false,
   refresh: async () => Promise.resolve(),
   refreshLibrary: async () => Promise.resolve(),
   refreshing: false,
@@ -51,6 +74,7 @@ const initialContext: ContextType = {
   setLanguage: () => null,
   hiddenGames: {
     list: [],
+    shown: [],
     add: () => null,
     remove: () => null
   },
@@ -91,6 +115,12 @@ const initialContext: ContextType = {
   handleExternalLinkDialog: () => null,
   hideChangelogsOnStartup: false,
   setHideChangelogsOnStartup: () => null,
+  disableDiscounts: false,
+  setDisableDiscounts: () => null,
+  disableGOGAffiliate: true,
+  setDisableGOGAffiliate: () => null,
+  disableHumbleAffiliate: true,
+  setDisableHumbleAffiliate: () => null,
   lastChangelogShown: null,
   setLastChangelogShown: () => null,
   help: {
@@ -100,8 +130,7 @@ const initialContext: ContextType = {
   },
   experimentalFeatures: {
     enableHelp: false,
-    cometSupport: true,
-    zoomPlatform: false
+    cometSupport: true
   },
   handleExperimentalFeatures: () => null,
   disableDialogBackdropClose: false,

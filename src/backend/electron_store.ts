@@ -7,29 +7,10 @@ import {
   UnknownGuard,
   ValidStoreName
 } from 'common/types/electron_store'
-import { getXdgStoreDirectory } from 'common/xdg_store'
-import {
-  appFolder,
-  heroicCachePath,
-  heroicDataPath,
-  heroicStatePath,
-  legacyUserDataPath
-} from 'backend/constants/paths'
+import { legacyUserDataPath } from 'backend/constants/paths'
+import { storeDirectory } from './storePaths'
 import { Get } from 'type-fest'
 import { moveSyncIfDestinationMissing } from './migration/migrations/xdg_helpers'
-
-function getXdgRoot(directory: ReturnType<typeof getXdgStoreDirectory>) {
-  switch (directory) {
-    case 'data':
-      return heroicDataPath
-    case 'state':
-      return heroicStatePath
-    case 'cache':
-      return heroicCachePath
-    default:
-      return null
-  }
-}
 
 export function resolveStoreCwd(
   storeName: string,
@@ -44,12 +25,10 @@ export function resolveStoreCwd(
     return cwd
   }
 
-  const root = getXdgRoot(getXdgStoreDirectory(storeName, cwd))
-  return join(root ?? appFolder, cwd)
+  return storeDirectory(storeName, cwd)
 }
 
 export function migrateStoreFile(
-  storeName: string,
   legacyCwd: string | undefined,
   resolvedCwd: string | undefined,
   fileName: string
@@ -81,7 +60,7 @@ export class TypeCheckedStoreBackend<
   constructor(name: Name, options: Store.Options<StoreStructure[Name]>) {
     const legacyCwd = options.cwd
     const resolvedCwd = resolveStoreCwd(name, legacyCwd)
-    migrateStoreFile(name, legacyCwd, resolvedCwd, options.name ?? name)
+    migrateStoreFile(legacyCwd, resolvedCwd, options.name ?? 'config')
 
     // @ts-expect-error This looks like a bug in electron-store's type definitions
     this.store = new Store({ ...options, cwd: resolvedCwd })
@@ -123,5 +102,9 @@ export class TypeCheckedStoreBackend<
 
   public get raw_store() {
     return this.store.store as StoreStructure[Name]
+  }
+
+  public replace(data: StoreStructure[Name]) {
+    this.store.store = data
   }
 }

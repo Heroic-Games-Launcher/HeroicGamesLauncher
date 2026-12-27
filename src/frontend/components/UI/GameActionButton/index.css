@@ -1,0 +1,12 @@
+.GameActionButton {
+  border-radius: var(--radius-sm);
+}
+
+.Button.GameActionButton svg,
+.Button.GameActionButton svg * {
+  fill: none;
+}
+
+.GameActionButton.updateIcon svg {
+  color: var(--success, var(--status-success));
+}

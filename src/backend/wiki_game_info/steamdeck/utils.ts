@@ -29,8 +29,12 @@ export async function getSteamDeckComp(
     logDebug('No response when getting Steam Deck info')
     return null
   }
-  const resp_str = JSON.stringify(response.data)
-  logDebug(`SteamDeck data for ${steamID} ${resp_str}`)
+  logDebug(
+    `Steam Deck category for ${steamID}: ${
+      response.data?.results?.resolved_category ?? 'unknown'
+    }`,
+    LogPrefix.ExtraGameInfo
+  )
 
   if (!Number.isFinite(response.data?.results?.resolved_category)) {
     logError('No resolved_category in response, API changed?')

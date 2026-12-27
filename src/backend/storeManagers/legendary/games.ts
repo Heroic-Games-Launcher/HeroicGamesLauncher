@@ -8,7 +8,8 @@ import {
   InstallArgs,
   InstallPlatform,
   InstallProgress,
-  LaunchOption
+  LaunchOption,
+  CloudSyncResult
 } from 'common/types'
 import { GameConfig } from '../../game_config'
 import { GlobalConfig } from '../../config'
@@ -24,11 +25,14 @@ import {
   spawnAsync
 } from '../../utils'
 import {
+  logDebug,
   logError,
   logInfo,
+  logWarning,
   LogPrefix,
   createGameLogWriter
 } from 'backend/logger'
+import { httpStatus, summarizeError } from 'backend/utils/error_summary'
 import {
   prepareLaunch,
   prepareWineLaunch,
@@ -44,15 +48,18 @@ import {
   removeShortcuts as removeShortcutsUtil
 } from '../../shortcuts/shortcuts/shortcuts'
 import { join } from 'path'
-import { gameInfoStore } from './electronStores'
+import { epicPlaytimeSyncQueue, gameInfoStore } from './electronStores'
 import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { t } from 'i18next'
-import { isOnline } from '../../online_monitor'
+import { isOnline, runOnceWhenOnline } from '../../online_monitor'
 import { showDialogBoxModalAuto } from '../../dialog/dialog'
 import { Catalog, Product } from 'common/types/epic-graphql'
+import { EpicPlaytimeSession } from 'common/types/legendary'
 import { sendFrontendMessage } from '../../ipc'
 import { Game } from 'common/types/game_manager'
+import { parseLegendaryOutput } from 'backend/cloud_saves/parse'
+import { backupSaves } from 'backend/cloud_saves/backup'
 import {
   AllowedWineFlags,
   getWineFlags,
@@ -65,16 +72,29 @@ import {
   PositiveInteger
 } from './commands/base'
 import { LegendaryCommand } from './commands'
+import { isRetryableStatus } from './playtime'
+import { LegendaryUser } from './user'
 import { getUmuId } from 'backend/wiki_game_info/umu/utils'
 import thirdParty from './thirdParty'
 import { Path } from 'backend/schemas'
 import { mkdirSync } from 'fs'
 import { configStore } from 'backend/constants/key_value_stores'
 import { epicRedistPath, legendaryInstalled } from './constants'
+import { formatEpicTags } from './tags'
+import { getEpicScreenshots } from '../storeManagerCommon/screenshots'
 import { isCLINoGui, isMac, isWindows } from 'backend/constants/environment'
 import { fakeEpicExePath } from 'backend/constants/paths'
 
 import type LogWriter from 'backend/logger/log_writer'
+
+function queuePlaytimeSession(
+  session: EpicPlaytimeSession,
+  accountId?: string
+) {
+  const queue = epicPlaytimeSyncQueue.get('queue', [])
+  queue.push({ session, accountId })
+  epicPlaytimeSyncQueue.set('queue', queue)
+}
 
 export default class LegendaryGame implements Game {
   private readonly appName: LegendaryAppName
@@ -145,7 +165,10 @@ export default class LegendaryGame implements Game {
       )
 
       const res = result.data.data.Catalog as Catalog
-      const slugMapping = res.catalogNs.mappings.find(
+      // Epic returns `null` for namespaces it does not know (DLCs, delisted
+      // games, bundles), so this cannot assume the mapping list exists.
+      const mappings = res.catalogNs?.mappings ?? []
+      const slugMapping = mappings.find(
         (mapping) => mapping.pageType === 'productHome'
       )
 
@@ -155,7 +178,10 @@ export default class LegendaryGame implements Game {
         return this.slugFromTitle(title)
       }
     } catch (error) {
-      logError(error, LogPrefix.Legendary)
+      logWarning(
+        `Could not resolve the Epic product slug for ${title}: ${summarizeError(error)}`,
+        LogPrefix.Legendary
+      )
       return this.slugFromTitle(title)
     }
   }
@@ -187,16 +213,26 @@ export default class LegendaryGame implements Game {
           about: about.data.about,
           reqs: about.data.requirements.systems[0].details,
           releaseDate: about.data.meta.releaseDate?.substring(0, 19),
-          storeUrl: `https://www.epicgames.com/store/product/${slug}`
+          genres: formatEpicTags(about.data.meta?.tags),
+          storeUrl: `https://www.epicgames.com/store/product/${slug}`,
+          screenshots: getEpicScreenshots(about.data.carousel)
         }
       } else {
         return null
       }
     } catch (error) {
-      logError(
-        ['Failed to get info from Epic API:', error],
-        LogPrefix.Legendary
-      )
+      if (httpStatus(error) === 404) {
+        // Normal for DLCs and games Epic no longer lists on the store page.
+        logDebug(
+          `Epic API has no content page for ${slug} (HTTP 404)`,
+          LogPrefix.Legendary
+        )
+      } else {
+        logWarning(
+          `Failed to get info from Epic API for ${slug}: ${summarizeError(error)}`,
+          LogPrefix.Legendary
+        )
+      }
       return null
     }
   }
@@ -321,7 +357,10 @@ export default class LegendaryGame implements Game {
       gameInfoStore.set(namespace, extraData)
       return extraData
     } else {
-      logError('Error Getting Info from Epic API', LogPrefix.Legendary)
+      logDebug(
+        `No extra info available for ${title} from the Epic API`,
+        LogPrefix.Legendary
+      )
       return {
         about: {
           description: '',
@@ -388,7 +427,7 @@ export default class LegendaryGame implements Game {
   }
 
   private defaultTmpProgres = () => ({
-    bytes: '',
+    bytes: undefined,
     eta: '',
     percent: undefined,
     diskSpeed: undefined,
@@ -422,10 +461,10 @@ export default class LegendaryGame implements Game {
     }
 
     // parse log for game download progress
-    if (progress.bytes === '') {
+    if (progress.bytes === undefined) {
       const bytesMatch = data.match(/Downloaded: (\S+.) MiB/m)
-      progress.bytes =
-        bytesMatch && bytesMatch?.length >= 2 ? `${bytesMatch[1]}MB` : ''
+      const bytes = Number(bytesMatch?.at(1))
+      progress.bytes = bytesMatch && !Number.isNaN(bytes) ? bytes : undefined
     }
 
     // parse log for download speed
@@ -449,8 +488,8 @@ export default class LegendaryGame implements Game {
       Math.round((totalDownloadSize / 1024 / 1024) * 100) / 100
 
     // calculate percentage
-    if (progress.bytes !== '') {
-      const downloaded = parseFloat(progress.bytes)
+    if (progress.bytes !== undefined) {
+      const downloaded = progress.bytes
       const downloadCache = totalDownloadSize - (this.currentDownloadSize ?? 0)
       const totalDownloaded = downloaded + downloadCache
       const newPercent =
@@ -609,12 +648,25 @@ export default class LegendaryGame implements Game {
       command.sdlList = sdlList.map((tag) => NonEmptyString.parse(tag))
     else command['--skip-sdl'] = true
 
+    let downloadSize = info.manifest.download_size
+    if (
+      'tag_download_size' in info.manifest &&
+      info.manifest.tag_download_size?.length &&
+      sdlList?.length
+    ) {
+      let taggedSize = 0
+      for (const tag of sdlList) {
+        taggedSize +=
+          info.manifest.tag_download_size.find((tds) => tds.tag === tag)
+            ?.size ?? 0
+      }
+      if (taggedSize) {
+        downloadSize = taggedSize
+      }
+    }
+
     const onOutput = (data: string) => {
-      this.onInstallOrUpdateOutput(
-        'installing',
-        data,
-        info.manifest?.download_size
-      )
+      this.onInstallOrUpdateOutput('installing', data, downloadSize)
     }
 
     const installLogWriter = await createGameLogWriter(
@@ -845,13 +897,38 @@ export default class LegendaryGame implements Game {
    * Sync saves.
    * Does NOT check for online connectivity.
    */
-  async syncSaves(arg: string, path: string): Promise<string> {
+  async syncSaves(arg: string, path: string): Promise<CloudSyncResult> {
+    const result: CloudSyncResult = {
+      appName: this.appName,
+      runner: 'legendary',
+      state: 'failed',
+      output: ''
+    }
+
     if (!path) {
       logError(
         'No path provided for SavesSync, check your settings!',
         LogPrefix.Legendary
       )
-      return 'No path provided.'
+      return { ...result, reason: 'no-path', output: 'No path provided.' }
+    }
+
+    if (arg === '--skip-upload' || arg === '--force-download') {
+      const backedUp = backupSaves({
+        appName: this.appName,
+        runner: 'legendary',
+        title: this.getGameInfo().title,
+        locations: [path],
+        force: true
+      })
+      if (!backedUp) {
+        return {
+          ...result,
+          reason: 'provider-error',
+          output:
+            'Could not back up the current saves, aborting the download to protect them'
+        }
+      }
     }
 
     const command: LegendaryCommand = {
@@ -866,7 +943,8 @@ export default class LegendaryGame implements Game {
     const res = await libraryManagerMap['legendary'].runRunnerCommand(command, {
       abortId: this.appName,
       logMessagePrefix: `Syncing saves for ${this.getGameInfo().title}`,
-      onOutput: (output) => (fullOutput += output)
+      onOutput: (output) => (fullOutput += output),
+      waitForChildProcesses: false
     })
 
     if (res.error) {
@@ -875,7 +953,31 @@ export default class LegendaryGame implements Game {
         LogPrefix.Legendary
       )
     }
-    return fullOutput
+
+    const parsed = parseLegendaryOutput(res.stdout, res.stderr)
+    if (res.error || res.abort) {
+      parsed.state = 'failed'
+      parsed.reason = 'provider-error'
+    }
+
+    if (parsed.state !== 'failed') {
+      backupSaves({
+        appName: this.appName,
+        runner: 'legendary',
+        title: this.getGameInfo().title,
+        locations: [path]
+      })
+    }
+
+    return {
+      ...result,
+      state: parsed.state,
+      action: parsed.action,
+      reason: parsed.reason,
+      remoteDate: parsed.remoteDate,
+      localDate: parsed.localDate,
+      output: fullOutput
+    }
   }
 
   async launch(
@@ -978,9 +1080,11 @@ export default class LegendaryGame implements Game {
       }
 
       if (await isUmuSupported(gameSettings)) {
-        const umuId = await getUmuId(gameInfo.app_name, gameInfo.runner)
-        if (umuId) {
-          commandEnv['GAMEID'] = umuId
+        const gameId =
+          gameSettings.umuGameId?.trim() ||
+          (await getUmuId(gameInfo.app_name, gameInfo.runner))
+        if (gameId) {
+          commandEnv['GAMEID'] = gameId
         }
       }
 
@@ -1006,7 +1110,8 @@ export default class LegendaryGame implements Game {
         .join(' '),
       ...wineFlags
     }
-    if (skipVersionCheck) command['--skip-version-check'] = true
+    if (skipVersionCheck || gameSettings.ignoreGameUpdates)
+      command['--skip-version-check'] = true
     if (languageCode) command['--language'] = NonEmptyString.parse(languageCode)
     if (launchArguments?.type === 'altExe')
       command['--override-exe'] = launchArguments.executable
@@ -1102,5 +1207,66 @@ export default class LegendaryGame implements Game {
     if (info.install.install_path && existsSync(info.install.install_path))
       return true
     return false
+  }
+
+  async updateEpicPlaytime(startPlayingDate: Date, finishedPlayingDate: Date) {
+    const sessionMinutes =
+      (finishedPlayingDate.getTime() - startPlayingDate.getTime()) / 1000 / 60
+
+    if (sessionMinutes < 1) {
+      return
+    }
+
+    const session: EpicPlaytimeSession = {
+      appName: this.appName,
+      startTime: startPlayingDate.toISOString(),
+      endTime: finishedPlayingDate.toISOString()
+    }
+
+    if (!isOnline()) {
+      logWarning('App offline, unable to post new session at this time', {
+        prefix: LogPrefix.Legendary
+      })
+      queuePlaytimeSession(session)
+      runOnceWhenOnline(() =>
+        libraryManagerMap['legendary'].syncQueuedEpicPlaytime()
+      )
+      return
+    }
+
+    const auth = await LegendaryUser.getAuthToken()
+    if (!auth) {
+      logWarning('Unable to post session, credentials not present', {
+        prefix: LogPrefix.Legendary
+      })
+      queuePlaytimeSession(session)
+      return
+    }
+
+    const response = await libraryManagerMap['legendary']
+      .postEpicPlaytimeSession(session)
+      .catch(() => null)
+
+    if (!response) {
+      logError('Failed to post session', { prefix: LogPrefix.Legendary })
+      queuePlaytimeSession(session, auth.accountId)
+      return
+    }
+
+    if (response.status < 200 || response.status >= 300) {
+      if (!isRetryableStatus(response.status)) {
+        logWarning(
+          ['Discarding playtime session rejected with HTTP', response.status],
+          LogPrefix.Legendary
+        )
+        return
+      }
+
+      logError('Failed to post session', { prefix: LogPrefix.Legendary })
+      queuePlaytimeSession(session, auth.accountId)
+      return
+    }
+
+    logInfo('Posted session to Epic', { prefix: LogPrefix.Legendary })
   }
 }
