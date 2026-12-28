@@ -28,6 +28,11 @@
   text-align: center;
 }
 
+/* Wrap to the column instead of widening it and squeezing the credentials */
+.steam-qr-column .Alert {
+  contain: inline-size;
+}
+
 .steam-section-title {
   font-size: var(--eyebrow);
   font-weight: var(--semibold);
