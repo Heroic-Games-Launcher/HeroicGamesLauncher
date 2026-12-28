@@ -180,6 +180,22 @@ describe('SteamLibraryManager.getGameInfo', () => {
     const manager = new SteamLibraryManager()
     expect(manager.getGameInfo('312200')?.is_installed).toBe(false)
   })
+
+  it.each([
+    ['null stores', null, null, undefined],
+    [
+      'broken entries',
+      [null, 5, { title: 'No app name' }, { app_name: '312200' }],
+      [null, 'x', { appName: '312200' }],
+      true
+    ]
+  ])('tolerates %s', async (_, games, installed, isInstalled) => {
+    await clearLibrary()
+    mockLibraryGames.mockReturnValue(games as never)
+    mockInstalled.mockReturnValue(installed as never)
+    const game = new SteamLibraryManager().getGameInfo('312200')
+    expect(game?.is_installed).toBe(isInstalled)
+  })
 })
 
 describe('SteamLibraryManager.markInstalled', () => {
@@ -240,7 +256,7 @@ describe('SteamLibraryManager.refresh', () => {
     jest
       .mocked(runAurelia)
       .mockResolvedValue([
-        { app_id: 312200, name: 'Chasm', platform: 'windows' }
+        { app_id: 312200, is_owned: false, is_family_shared: true }
       ])
     await new SteamLibraryManager().refresh()
     expect(runAurelia).toHaveBeenCalledWith(['list'])
@@ -305,7 +321,7 @@ describe('SteamLibraryManager.refresh', () => {
               { app_id: 640, name: 'SDK', type: 'Removed', pics_type: 'Tool' },
               { app_id: 5, name: 'App 5', type: 'Removed', pics_type: null }
             ]
-          : [{ app_id: 312200, name: 'Chasm', type: 'Game' }]
+          : [{ app_id: 312200, name: 'Chasm', is_owned: false }]
       )
     )
     await new SteamLibraryManager().refresh()
@@ -338,15 +354,34 @@ describe('SteamLibraryManager.refresh', () => {
     expect(games.map((g) => g.app_name)).toEqual(['312200'])
   })
 
-  it('reports an error when the list is not an array', async () => {
+  it.each([
+    ['not an array', { name: 'Chasm', platform: 'windows' }],
+    ['empty', []],
+    ['unowned (no session)', [{ app_id: 312200, is_owned: false }]]
+  ])('keeps the stores when the list is %s', async (_, list) => {
     mockLoggedIn.mockReturnValue(true)
     mockOnline.mockReturnValue(true)
-    jest
-      .mocked(runAurelia)
-      .mockResolvedValue({ name: 'Chasm', platform: 'windows' })
+    jest.mocked(runAurelia).mockResolvedValue(list)
     const res = await new SteamLibraryManager().refresh()
     expect(res?.stderr).toBe('Unable to list Steam games')
     expect(mockLibrarySet).not.toHaveBeenCalled()
+    expect(mockInstalledSet).not.toHaveBeenCalled()
+  })
+
+  it('does not recycle stale installs mid-refresh', async () => {
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
+    storeGame(true)
+    const manager = new SteamLibraryManager()
+    jest.mocked(runAurelia).mockImplementation((args: string[]) => {
+      // Lookup lands mid-refresh
+      if (args.includes('--license')) manager.getGameInfo('312200')
+      return Promise.resolve([
+        { app_id: 570, is_owned: true, type: 'Soundtrack' }
+      ])
+    })
+    await manager.refresh()
+    expect(mockInstalledSet).toHaveBeenLastCalledWith('installed', [])
   })
 
   it('skips entries without a numeric app id', async () => {
