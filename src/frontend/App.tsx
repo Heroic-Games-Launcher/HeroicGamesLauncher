@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import React, { useContext, useMemo } from 'react'
 
 import './App.css'
 import {
@@ -43,34 +43,38 @@ function Root() {
 
   const isConsoleMode = useLocation().pathname.startsWith('/console')
 
-  const theme = createTheme({
-    direction: isRTL ? 'rtl' : 'ltr',
-    typography: {
-      fontFamily: 'var(--primary-font-family)'
-    },
-    components: {
-      MuiPaper: {
-        styleOverrides: {
-          root: {
-            color: 'var(--text-default)',
-            backgroundColor: 'var(--background)'
+  const theme = useMemo(
+    () =>
+      createTheme({
+        direction: isRTL ? 'rtl' : 'ltr',
+        typography: {
+          fontFamily: 'var(--primary-font-family)'
+        },
+        components: {
+          MuiPaper: {
+            styleOverrides: {
+              root: {
+                color: 'var(--text-default)',
+                backgroundColor: 'var(--background)'
+              }
+            }
+          },
+          MuiTooltip: {
+            styleOverrides: {
+              tooltip: {
+                fontSize: 'var(--body-md)',
+                backgroundColor: 'var(--background-darker)',
+                color: 'var(--text-default)',
+                padding: 'var(--space-md)',
+                borderRadius: 'var(--radius-sm)',
+                maxWidth: '350px'
+              }
+            }
           }
         }
-      },
-      MuiTooltip: {
-        styleOverrides: {
-          tooltip: {
-            fontSize: 'var(--body-md)',
-            backgroundColor: 'var(--background-darker)',
-            color: 'var(--text-default)',
-            padding: 'var(--space-md)',
-            borderRadius: 'var(--radius-sm)',
-            maxWidth: '350px'
-          }
-        }
-      }
-    }
-  })
+      }),
+    [isRTL]
+  )
 
   return (
     <div

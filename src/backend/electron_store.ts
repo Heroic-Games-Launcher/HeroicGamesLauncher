@@ -11,11 +11,21 @@ import { Get } from 'type-fest'
 export class TypeCheckedStoreBackend<
   Name extends ValidStoreName
 > implements TypeCheckedStore<Name> {
-  private store: Store
+  private readonly options: Store.Options<StoreStructure[Name]>
+  private _store?: Store
 
+  // Lazy constructor
   constructor(name: Name, options: Store.Options<StoreStructure[Name]>) {
-    // @ts-expect-error This looks like a bug in electron-store's type definitions
-    this.store = new Store(options)
+    this.options = options
+    this._store = undefined
+  }
+
+  private get store(): Store {
+    if (!this._store) {
+      // @ts-expect-error This looks like a bug in electron-store's type definitions
+      this._store = new Store(this.options)
+    }
+    return this._store!
   }
 
   public has(key: string) {

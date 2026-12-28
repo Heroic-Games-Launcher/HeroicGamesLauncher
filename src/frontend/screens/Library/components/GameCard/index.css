@@ -1,7 +1,11 @@
 .gameList > .gameCardWrapper,
 .gameList > .gameCardWrapper > .gameCardMenu,
+.gameList .rowLane > .gameCardWrapper,
+.gameList .rowLane > .gameCardWrapper > .gameCardMenu,
 .gameListLayout > .gameCardWrapper,
 .gameListLayout > .gameCardWrapper > .gameCardMenu,
+.gameListLayout .rowLane > .gameCardWrapper,
+.gameListLayout .rowLane > .gameCardWrapper > .gameCardMenu,
 .gameListLayout .gameCardMenu > .gameListItem {
   height: 100%;
 }
@@ -26,7 +30,8 @@
 }
 
 .gameCardWrapper:hover .gameCard,
-.gameCard:has(:focus-visible) {
+.gameCard:has(:focus-visible),
+body.gamepad-active .gameCard:focus-within {
   transform: translateY(-4px);
 }
 
@@ -36,12 +41,14 @@
   }
 
   .gameCardWrapper:hover .gameCard,
-  .gameCard:has(:focus-visible) {
+  .gameCard:has(:focus-visible),
+  body.gamepad-active .gameCard:focus-within {
     transform: none;
   }
 }
 
 .gameCard > a {
+  outline: none;
   display: block;
   position: relative;
   width: 100%;
@@ -71,7 +78,8 @@
   aspect-ratio: 16/10;
 }
 
-.gameCard:has(:focus-visible) > a {
+.gameCard:has(:focus-visible),
+body.gamepad-active .gameCard:focus-within {
   outline: 2px solid var(--navbar-accent, var(--accent));
   outline-offset: 2px;
 }

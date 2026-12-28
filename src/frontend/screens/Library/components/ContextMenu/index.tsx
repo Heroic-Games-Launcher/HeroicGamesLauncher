@@ -13,7 +13,7 @@ export interface Item {
 }
 
 interface Props {
-  children: React.ReactNode
+  children?: React.ReactNode
   items: Item[]
   className?: string
 }
@@ -54,34 +54,36 @@ function ContextMenu({ children, items, className }: Props) {
       onContextMenu={handleContextMenu}
       style={{ cursor: hasVisibleItems ? 'context-menu' : undefined }}
     >
-      {children}
-      <Menu
-        open={contextMenu !== null}
-        onClose={handleClose}
-        anchorReference="anchorPosition"
-        className="contextMenu"
-        anchorPosition={
-          contextMenu !== null
-            ? { top: contextMenu.mouseY, left: contextMenu.mouseX }
-            : { top: 0, left: 0 }
-        }
-      >
-        {items.map(
-          ({ label, onclick, show, icon, tone = 'default' }, i) =>
-            show && (
-              <MenuItem
-                key={i}
-                className={
-                  tone === 'danger' ? 'contextMenu__item--danger' : undefined
-                }
-                onClick={() => handleClick(onclick)}
-              >
-                <ListItemIcon>{icon}</ListItemIcon>
-                {label}
-              </MenuItem>
-            )
-        )}
-      </Menu>
+      {!!children && children}
+      {contextMenu !== null && (
+        <Menu
+          open
+          onClose={handleClose}
+          anchorReference="anchorPosition"
+          className="contextMenu"
+          anchorPosition={
+            contextMenu !== null
+              ? { top: contextMenu.mouseY, left: contextMenu.mouseX }
+              : { top: 0, left: 0 }
+          }
+        >
+          {items.map(
+            ({ label, onclick, show, icon, tone = 'default' }, i) =>
+              show && (
+                <MenuItem
+                  key={i}
+                  className={
+                    tone === 'danger' ? 'contextMenu__item--danger' : undefined
+                  }
+                  onClick={() => handleClick(onclick)}
+                >
+                  <ListItemIcon>{icon}</ListItemIcon>
+                  {label}
+                </MenuItem>
+              )
+          )}
+        </Menu>
+      )}
     </div>
   )
 }

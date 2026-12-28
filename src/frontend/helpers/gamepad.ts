@@ -23,6 +23,7 @@ import {
   moveSettingsFocusHorizontal,
   MODAL_SELECTOR
 } from './settingsFocus'
+import { moveLibraryGridFocus } from './libraryFocus'
 import { DEFAULT_GAMEPAD_BUTTONS, getMappedButtonFrom } from './gamepadMapping'
 
 const SCROLL_REPEAT_DELAY = 50
@@ -42,6 +43,40 @@ let lastGamepadActionAt = 0
 const clearGamepadActive = () => {
   document.body.classList.remove('gamepad-active')
   clearGamepadRowFocus()
+}
+
+export type ConsoleGamepadHandler = (action: ValidGamepadAction) => boolean
+
+const consoleGamepadHandlers: ConsoleGamepadHandler[] = []
+
+export const pushConsoleGamepadHandler = (
+  handler: ConsoleGamepadHandler
+): (() => void) => {
+  consoleGamepadHandlers.push(handler)
+  return () => {
+    const idx = consoleGamepadHandlers.lastIndexOf(handler)
+    if (idx !== -1) consoleGamepadHandlers.splice(idx, 1)
+  }
+}
+
+function isValveGamepad(gamepad: Gamepad | null) {
+  return !!gamepad && /28de/i.test(gamepad.id)
+}
+
+function filterValveGamepads(gamepads: (Gamepad | null)[]) {
+  return gamepads.filter(isValveGamepad)
+}
+
+function isMaskedGamepad(valveGamepads: (Gamepad | null)[], gamepad: Gamepad) {
+  return valveGamepads.find(
+    (valveGamepad) =>
+      valveGamepad && Math.abs(valveGamepad.timestamp - gamepad.timestamp) <= 10
+  )
+}
+
+export function isValidGamepad(gamepads: (Gamepad | null)[], gamepad: Gamepad) {
+  const valveGamepads = filterValveGamepads(gamepads)
+  return isValveGamepad(gamepad) || !isMaskedGamepad(valveGamepads, gamepad)
 }
 
 export const toggleWebviewFocus = (focused: boolean) => {
@@ -420,6 +455,12 @@ export const initGamepad = () => {
         return
       }
 
+      if (consoleGamepadHandlers.length > 0) {
+        const topHandler =
+          consoleGamepadHandlers[consoleGamepadHandlers.length - 1]
+        if (topHandler(action)) return
+      }
+
       // Back must not leave Console Mode
       if (
         action === 'back' &&
@@ -533,14 +574,17 @@ export const initGamepad = () => {
             switch (action) {
               case 'padLeft':
               case 'leftStickLeft':
+                if (moveLibraryGridFocus('left')) return
                 if (isSettingsRow() && moveSettingsFocusHorizontal(-1)) return
                 break
               case 'padRight':
               case 'leftStickRight':
+                if (moveLibraryGridFocus('right')) return
                 if (isSettingsRow() && moveSettingsFocusHorizontal(1)) return
                 break
               case 'padDown':
               case 'leftStickDown':
+                if (moveLibraryGridFocus('down')) return
                 if (moveVerticalFocus(1)) return
                 // MUI Selects open on arrow down, which is usually not your intention
                 // when navigating down with the stick, so we change the action to tab
@@ -553,6 +597,7 @@ export const initGamepad = () => {
                 break
               case 'padUp':
               case 'leftStickUp':
+                if (moveLibraryGridFocus('up')) return
                 if (moveVerticalFocus(-1)) return
                 if (isMuiSelect()) {
                   action = 'shiftTab'
@@ -866,54 +911,6 @@ export const initGamepad = () => {
     } else {
       return undefined
     }
-  }
-
-  /**
-   * Returns true, if the vendor ID is from valve, else false.
-   *
-   * @param gamepad
-   */
-  function isValveGamepad(gamepad: Gamepad | null) {
-    // Chromium formats ids differently per platform
-    // ("... Vendor: 28de ..." on Windows, "28de-11ff-name" on macOS)
-    return !!gamepad && /28de/i.test(gamepad.id)
-  }
-
-  /**
-   * Returns gamepads that are from valve
-   * - virtual gamepads through Steam Input
-   * - real gamepads like Steam Deck or Steam Controller
-   *
-   * @param gamepads
-   */
-  function filterValveGamepads(gamepads: (Gamepad | null)[]) {
-    return gamepads.filter(isValveGamepad)
-  }
-
-  /**
-   * Returns true, if the gamepad is masked through Steam Input.
-   * Checks if the timestamp of the gamepad is nearly identical of one of the valve gamepads.
-   * There is a threshold of 10, because the timestamps differ from time to time.
-   *
-   * Attention: Without filtering masked gamepads, you have 2 button presses at the same time.
-   *
-   * @param valveGamepads
-   * @param gamepad
-   */
-  function isMaskedGamepad(
-    valveGamepads: (Gamepad | null)[],
-    gamepad: Gamepad
-  ) {
-    return valveGamepads.find(
-      (valveGamepad) =>
-        valveGamepad &&
-        Math.abs(valveGamepad.timestamp - gamepad.timestamp) <= 10
-    )
-  }
-
-  function isValidGamepad(gamepads: (Gamepad | null)[], gamepad: Gamepad) {
-    const valveGamepads = filterValveGamepads(gamepads)
-    return isValveGamepad(gamepad) || !isMaskedGamepad(valveGamepads, gamepad)
   }
 
   // Per axis/controller latch so sticks engage and release with different

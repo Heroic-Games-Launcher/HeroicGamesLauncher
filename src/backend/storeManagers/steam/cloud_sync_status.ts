@@ -15,17 +15,25 @@ import type { AureliaCloudSyncResponse } from './aurelia_types'
  * are pushed to the renderer so open views update without polling.
  */
 
+let cloudCache: Record<string, SteamCloudSyncStatus> | null = null
+
 function readAll(): Record<string, SteamCloudSyncStatus> {
   return configStore.get('cloudSync', {})
 }
 
 export function getCloudSyncStatus(appId: string): SteamCloudSyncStatus {
-  return readAll()[appId] ?? { appId, state: 'unknown' }
+  if (cloudCache) {
+    return cloudCache[appId] ?? { appId, state: 'unknown' }
+  }
+  const all = readAll()
+  cloudCache = all
+  return all[appId] ?? { appId, state: 'unknown' }
 }
 
 function writeStatus(status: SteamCloudSyncStatus): SteamCloudSyncStatus {
   const all = readAll()
   all[status.appId] = status
+  cloudCache = all
   configStore.set('cloudSync', all)
   sendFrontendMessage('steamCloudSyncStatusChanged', status)
   return status

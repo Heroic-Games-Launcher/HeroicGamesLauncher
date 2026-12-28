@@ -36,7 +36,6 @@ export default class MigrationSystem {
       const wasApplied = await this.applyMigration(migration)
       if (wasApplied) appliedMigrations.push(migration.identifier)
     }
-
     this.migrationsStore.set('appliedMigrations', appliedMigrations)
   }
 

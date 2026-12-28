@@ -179,6 +179,20 @@ export interface StoreStructure {
 export type StoreOptions<T extends Record<string, unknown>> = Store.Options<T>
 export type ValidStoreName = keyof StoreStructure
 
+export type NestedRecord<T> = {
+  [key: string]: T | NestedRecord<T> | undefined
+}
+
+// Reflects the raw shape returned by electron-store's `.store`:
+// dynamic string-indexed records may be nested objects when keys contain dots (e.g. Amazon IDs)
+export type StoreData<T> = T extends readonly unknown[]
+  ? T
+  : T extends object
+    ? string extends keyof T
+      ? NestedRecord<T[string & keyof T]>
+      : { [K in keyof T]: StoreData<T[K]> }
+    : T
+
 // This is `T`, *except* for when `T` is `unknown`; it then is `never`
 // Credits for this goes to michael#7468 on the TS Community Discord server
 export type UnknownGuard<T> = unknown extends T

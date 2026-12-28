@@ -13,6 +13,7 @@ import Button, { ButtonVariant } from '../Button'
 import Icon from '../Icon'
 import Tooltip from '../Tooltip'
 import './index.css'
+import { useState } from 'react'
 
 type GameAction =
   | 'play'
@@ -66,12 +67,14 @@ export default function GameActionButton({
   className,
   onClick
 }: GameActionButtonProps) {
+  const [renderTooltip, setRenderTooltip] = useState(false)
   const { glyph, variant: defaultVariant, legacyClass } = ACTIONS[action]
   const isDisabled = disabled || !onClick
   const showTooltip = iconOnly && !isDisabled
 
   const button = (
     <Button
+      onMouseOver={() => setRenderTooltip(true)}
       variant={variant ?? defaultVariant}
       title={showTooltip ? undefined : (title ?? label)}
       disabled={isDisabled}
@@ -89,7 +92,7 @@ export default function GameActionButton({
   }
 
   return (
-    <Tooltip content={label} asChild>
+    <Tooltip content={label} asChild skipTooltip={!renderTooltip}>
       {button}
     </Tooltip>
   )

@@ -17,12 +17,12 @@ interface Props {
  * Steam Cloud sync indicator
  */
 export default function CloudSyncStatus({ gameInfo, className }: Props) {
-  const labels = useCloudSyncStateLabels()
-  const [status, setStatus] = useState<SteamCloudSyncStatus | null>(null)
-  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
-
   const { app_name: appName, runner } = gameInfo
   const supported = runner === 'steam' && gameInfo.is_installed
+  const labels = useCloudSyncStateLabels()
+  const [renderTooltip, setRenderTooltip] = useState(false)
+  const [status, setStatus] = useState<SteamCloudSyncStatus | null>(null)
+  const { openGameSettingsModal } = useGlobalState.keys('openGameSettingsModal')
 
   useEffect(() => {
     if (!supported) return
@@ -62,7 +62,11 @@ export default function CloudSyncStatus({ gameInfo, className }: Props) {
   const level = issueLevel(status.state)
 
   return (
-    <Tooltip content={labels[status.state]} asChild>
+    <Tooltip
+      content={labels[status.state]}
+      asChild
+      skipTooltip={!renderTooltip}
+    >
       <button
         type="button"
         className={`cloudSyncStatusButton state-${status.state}${
@@ -70,6 +74,7 @@ export default function CloudSyncStatus({ gameInfo, className }: Props) {
         }`}
         aria-label={labels[status.state]}
         onClick={openSettings}
+        onMouseOver={() => setRenderTooltip(true)}
       >
         <Icon />
         {level !== 'none' && (

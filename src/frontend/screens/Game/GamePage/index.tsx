@@ -48,7 +48,7 @@ import AppErrorPanel, {
 } from 'frontend/components/UI/AppErrorPanel'
 import { ArrowLeft, Brush, RefreshCw, Trash2 } from 'lucide-react'
 
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useStatus } from 'frontend/hooks/useStatus'
 import {
   getMissingInstallInfoAction,
   isGoodieInstallInfo,
@@ -137,7 +137,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const [gameInfo, setGameInfo] = useState(locationGameInfo)
   const [gameSettings, setGameSettings] = useState<GameSettings | null>(null)
 
-  const { status, folder, statusContext } = hasStatus(gameInfo)
+  const { status, folder, statusContext } = useStatus(gameInfo)
   const gameAvailable = gameInfo.is_installed && status !== 'notAvailable'
 
   const [progress, previousProgress] = hasProgress(appName, runner)

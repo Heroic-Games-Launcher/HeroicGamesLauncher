@@ -113,6 +113,8 @@ export const storeHas = (storeName: string, key: string) => stores[storeName].ha
 export const storeGet = (storeName: string, key: string, defaultValue?: unknown) =>
   stores[storeName].get(key, defaultValue)
 
+export const storeGetAll = (storeName: string) => stores[storeName].store
+
 export const storeDelete = (storeName: string, key: string) => stores[storeName].delete(key)
 
 export const getWikiGameInfo = makeHandlerInvoker('getWikiGameInfo')

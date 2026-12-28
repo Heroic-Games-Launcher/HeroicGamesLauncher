@@ -3,7 +3,7 @@ import classNames from 'classnames'
 
 import './index.scss'
 
-import { hasStatus } from 'frontend/hooks/hasStatus'
+import { useStatus } from 'frontend/hooks/useStatus'
 
 import BackHint from '../BackHint'
 
@@ -11,6 +11,7 @@ import type { GameInfo } from 'common/types'
 import { useCallback, useContext, useEffect, useState } from 'react'
 import {
   useCancelOnHold,
+  useConsoleGamepadHandler,
   useGamepadButtonHold,
   useGamepadComboHold,
   useGamepadInfo
@@ -35,7 +36,7 @@ interface Props {
 
 export default function LaunchOverlay({ game, onDismiss }: Props) {
   const { t } = useTranslation()
-  const { status, statusContext } = hasStatus(game)
+  const { status, statusContext } = useStatus(game)
   const isPlaying = status === 'playing'
   let label: string | null = null
 
@@ -130,6 +131,7 @@ export default function LaunchOverlay({ game, onDismiss }: Props) {
   }, [])
 
   const { layout } = useGamepadInfo()
+  useConsoleGamepadHandler(() => true)
   // Back hold only while launching (#5520)
   useGamepadButtonHold(
     getBackButtonIndex(layout),
