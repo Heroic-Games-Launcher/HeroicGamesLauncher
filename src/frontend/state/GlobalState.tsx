@@ -248,10 +248,8 @@ class GlobalState extends PureComponent<Props> {
       const igame = installedGames.find(
         (igame) => igame.appName === game.app_name
       )
-      if (igame) {
-        game.install = igame
-        game.is_installed = true
-      }
+      game.install = igame ?? {}
+      game.is_installed = !!igame
     }
     return applyGameOverrides(games, overrides)
   }
