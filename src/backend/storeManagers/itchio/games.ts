@@ -11,7 +11,7 @@ import {
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
-import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
+import { BaseGame, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import type LogWriter from 'backend/logger/log_writer'
 import { dialog } from 'electron'
 import i18next from 'i18next'
@@ -1233,7 +1233,9 @@ async function isGameAvailable(appName: string): Promise<boolean> {
 // Per-game manager. The functions above hold the implementation and take
 // `appName` explicitly; this class binds an app to satisfy the `Game`
 // contract used by the class-based store-manager architecture.
-export default class ItchioGame implements Game {
+export default class ItchioGame implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   constructor(public appName: string) {}
 
   getSettings(): Promise<GameSettings> {

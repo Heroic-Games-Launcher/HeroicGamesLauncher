@@ -69,6 +69,7 @@ import type {
   ItchioUserData
 } from './itchio'
 import type { GameOverride, SelectiveDownload } from './legendary'
+import type { LibraryInfo } from 'backend/libraries/types'
 import type { GetLogFileArgs } from 'backend/logger/paths'
 import type {
   HeroicApplyOptions,
@@ -534,6 +535,11 @@ interface AsyncIPCFunctions {
   getUploadedLogFiles: () => Promise<Record<string, UploadedLogData>>
   getCustomCSS: () => Promise<string>
   isIntelMac: () => boolean
+  libraries__getAll: () => Promise<Record<string, LibraryInfo | false>>
+  libraries__add: (path: string) => Promise<boolean>
+  libraries__rename: (path: string, newName: string) => Promise<boolean>
+  libraries__delete: (path: string) => Promise<boolean>
+  libraries__readInfoForPath: (path: string) => Promise<LibraryInfo | false>
   isLinuxArm: () => boolean
   getSteamUsers: () => Promise<SteamAccount[]>
   getGogDealsRegion: () => Promise<GogDealsRegion | null>
@@ -648,6 +654,8 @@ interface FrontendMessages {
   logFileUploaded: (url: string, data: UploadedLogData) => void
   logFileUploadDeleted: (url: string) => void
   progressUpdate: (progress: GameStatus) => void
+  pushLibrary: (library: [path: string, info: LibraryInfo | false]) => void
+  removeLibrary: (path: string) => void
   steamQrChallenge: (url: string) => void
   steamQrScanned: () => void
   steamGuardRequired: (type: string) => void

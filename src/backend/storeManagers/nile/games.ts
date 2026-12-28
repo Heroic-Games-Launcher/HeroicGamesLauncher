@@ -8,7 +8,7 @@ import {
   LaunchOption,
   CloudSyncResult
 } from 'common/types'
-import { Game, InstallResult } from 'common/types/game_manager'
+import { BaseGame, InstallResult } from 'common/types/game_manager'
 import { libraryManagerMap } from '..'
 import {
   LogPrefix,
@@ -56,7 +56,9 @@ import { isLinux, isWindows } from 'backend/constants/environment'
 
 import type LogWriter from 'backend/logger/log_writer'
 
-export default class NileGameManager implements Game {
+export default class NileGameManager implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   private readonly id: string
 
   constructor(id: string) {

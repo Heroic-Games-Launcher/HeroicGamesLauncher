@@ -61,9 +61,7 @@ function SteamRuntime() {
     <>
       <Stack
         direction="row"
-        alignItems="center"
-        justifyContent="space-between"
-        gap={2}
+        sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 2 }}
       >
         <Typography>
           {isDefault
@@ -77,12 +75,12 @@ function SteamRuntime() {
               )}
         </Typography>
         <Box
-          display="flex"
-          flexDirection="row"
-          alignItems="center"
-          gap={2}
-          width="60%"
           sx={{
+            display: 'flex',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 2,
+            width: '60%',
             [`& .selectFieldWrapper`]: {
               paddingTop: 0,
               paddingBottom: 0

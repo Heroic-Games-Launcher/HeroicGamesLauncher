@@ -1,0 +1,35 @@
+.LibrarySelectorItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.LibrarySelectorItem__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.LibrarySelectorItem__name,
+.LibrarySelectorItem__path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.LibrarySelectorItem__path {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.LibraryCreationDialog__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.SettingsCard .selectFieldWrapper.LibrarySelector {
+  grid-template-areas: 'select';
+  grid-template-columns: minmax(0, 1fr);
+}

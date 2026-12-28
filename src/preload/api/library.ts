@@ -21,3 +21,12 @@ export const getAllGameOverrides = makeHandlerInvoker('getAllGameOverrides')
 export const changeGameVersionPinnedStatus = makeListenerCaller('changeGameVersionPinnedStatus')
 export const getGameOverride = makeHandlerInvoker('getGameOverride')
 export const getGameSdl = makeHandlerInvoker('getGameSdl')
+export const libraries = {
+  getAll: makeHandlerInvoker('libraries__getAll'),
+  add: makeHandlerInvoker('libraries__add'),
+  rename: makeHandlerInvoker('libraries__rename'),
+  delete: makeHandlerInvoker('libraries__delete'),
+  readInfoForPath: makeHandlerInvoker('libraries__readInfoForPath'),
+  onLibraryPush: frontendListenerSlot('pushLibrary'),
+  onLibraryDelete: frontendListenerSlot('removeLibrary')
+}

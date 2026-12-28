@@ -1,0 +1,13 @@
+.LibraryGames__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.LibraryGames__art {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}

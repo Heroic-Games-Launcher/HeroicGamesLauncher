@@ -21,6 +21,7 @@ import { NileUserData } from './nile'
 import { ItchioUserData } from './itchio'
 import { ZoomCredentials } from './zoom'
 import { HeroicRollbackSnapshot } from './importExport'
+import type { Path } from 'backend/schemas'
 import {
   SteamAccount,
   SteamCloudSyncStatus,
@@ -160,6 +161,10 @@ export interface StoreStructure {
   uploadedLogs: Record<string, UploadedLogData>
   migrationsStore: {
     appliedMigrations: string[]
+  }
+  librariesStore: {
+    libraryPaths: Path[]
+    preferredLibraryIndex: number
   }
   importExportRollbackStore: {
     lastSnapshot?: HeroicRollbackSnapshot

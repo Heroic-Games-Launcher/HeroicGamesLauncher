@@ -175,7 +175,7 @@ export default function ImportExportSettings() {
             htmlFor={`ie-export-${stage}`}
           >
             <Checkbox
-              inputProps={{ id: `ie-export-${stage}` }}
+              slotProps={{ input: { id: `ie-export-${stage}` } }}
               checked={selectedStages.has(stage)}
               onChange={() => toggleStage(stage)}
             />

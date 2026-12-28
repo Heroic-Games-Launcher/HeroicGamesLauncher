@@ -9,7 +9,7 @@ import {
   InstallPlatform,
   LaunchOption
 } from 'common/types'
-import { Game, InstallResult, RemoveArgs } from 'common/types/game_manager'
+import { BaseGame, InstallResult, RemoveArgs } from 'common/types/game_manager'
 import { HumbleInstallPlatform } from 'common/types/humble_bundle'
 import { existsSync, mkdirSync, rmSync } from 'graceful-fs'
 import { basename, dirname, join } from 'path'
@@ -228,7 +228,9 @@ async function runDownloadAndInstall(
   }
 }
 
-export default class HumbleBundleGame implements Game {
+export default class HumbleBundleGame implements BaseGame {
+  readonly supportsStorageLibraries = false
+
   private readonly appName: string
 
   constructor(appName: string) {

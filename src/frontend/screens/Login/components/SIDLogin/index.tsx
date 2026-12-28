@@ -125,7 +125,7 @@ export default function SIDLogin({ backdropClick }: Props) {
                 />
               </span>
               <Paper variant="outlined" className="login-link">
-                <Typography variant="subtitle1" paddingLeft={2}>
+                <Typography variant="subtitle1" sx={{ paddingLeft: 2 }}>
                   {epicLoginUrl}
                 </Typography>
                 <Stack direction="row" spacing={1}>
