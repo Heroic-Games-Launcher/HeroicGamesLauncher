@@ -27,6 +27,7 @@ import {
   GMG_CURRENCIES,
   isMatureProduct,
   loadStoredFilters,
+  mergeGogSearchResults,
   normalizeRating,
   OS_OPTIONS,
   parseDiscountPercent,
@@ -116,6 +117,7 @@ export default function Discounts() {
   }
 
   const [products, setProducts] = useState<CatalogProduct[]>([])
+  const [gogSearchResults, setGogSearchResults] = useState<CatalogProduct[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -301,14 +303,55 @@ export default function Discounts() {
     }
   }, [isGogLoggedIn])
 
-  // Filter options and bounds derive from the active tab's products.
-  const tabProducts = useMemo(
-    () =>
+  // Only GOG has an on-demand catalog search. Other stores (GMG/Humble) are
+  // fetched in full by their feeds and keep filtering locally.
+  const includeGog = storeTab === 'all' || storeTab === 'gog'
+
+  // When the user types a search term, ask GOG's catalog for discounted games
+  // matching it instead of only filtering the preloaded top trending batch.
+  // On any failure we simply keep the local filter results.
+  useEffect(() => {
+    const query = searchQuery.trim()
+    if (!query || !includeGog || gogRegion === undefined) {
+      setGogSearchResults([])
+      return
+    }
+
+    let cancelled = false
+    setGogSearchResults([])
+
+    const timer = setTimeout(() => {
+      window.api
+        .searchGogDiscounts(query, localeSettings, effectiveHideOwned)
+        .then((results) => {
+          if (!cancelled) setGogSearchResults(results)
+        })
+        .catch((err: unknown) => {
+          if (!cancelled) {
+            window.api.logError(
+              `Failed to search GOG discounts: ${String(err)}`
+            )
+            setGogSearchResults([])
+          }
+        })
+    }, 300)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [searchQuery, includeGog, gogRegion, localeSettings, effectiveHideOwned])
+
+  // Filter options and bounds derive from the active tab's products, merging
+  // on-demand GOG search results when a search is active on a GOG tab.
+  const tabProducts = useMemo(() => {
+    const base =
       storeTab === 'all'
         ? products
-        : products.filter((p) => (p.store ?? 'gog') === storeTab),
-    [products, storeTab]
-  )
+        : products.filter((p) => (p.store ?? 'gog') === storeTab)
+    if (!includeGog) return base
+    return mergeGogSearchResults(base, gogSearchResults, searchQuery)
+  }, [products, storeTab, includeGog, gogSearchResults, searchQuery])
 
   const priceMax = useMemo(() => {
     const max = tabProducts.reduce((acc, p) => {
@@ -434,6 +477,38 @@ export default function Discounts() {
       setReleaseYearRange(releaseYearBounds)
     }
   }, [products.length, releaseYearBounds, releaseYearRange])
+
+  // Search results may expand the price/year bounds. Keep an untouched
+  // "full range" selection in sync so a newly-added match isn't hidden by the
+  // old bounds or leaves the filter marked active after the query is cleared.
+  const prevPriceMaxRef = useRef(priceMax)
+  useEffect(() => {
+    const previousMax = prevPriceMaxRef.current
+    prevPriceMaxRef.current = priceMax
+    if (priceMax === previousMax) return
+    setPriceRange((range) => {
+      if (!range) return range
+      return range[1] === previousMax ? [range[0], priceMax] : range
+    })
+  }, [priceMax])
+
+  const prevReleaseYearBoundsRef = useRef(releaseYearBounds)
+  useEffect(() => {
+    const previous = prevReleaseYearBoundsRef.current
+    prevReleaseYearBoundsRef.current = releaseYearBounds
+    if (
+      previous[0] === releaseYearBounds[0] &&
+      previous[1] === releaseYearBounds[1]
+    ) {
+      return
+    }
+    setReleaseYearRange((range) => {
+      if (!range) return range
+      return range[0] === previous[0] && range[1] === previous[1]
+        ? releaseYearBounds
+        : range
+    })
+  }, [releaseYearBounds])
 
   const filteredSorted = useMemo(() => {
     const [minPrice, maxPrice] = priceRange ?? [0, priceMax]

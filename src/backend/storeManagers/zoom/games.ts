@@ -738,10 +738,11 @@ export default class ZoomGame implements Game {
     const commandEnv = {
       ...process.env,
       ...setupWrapperEnvVars({ appName: this.id, appRunner: 'zoom' }),
+      // Known fixes provide defaults; user-configured env variables must win
+      ...getKnownFixesEnvVariables(this.id, 'zoom'),
       ...(isWindows
         ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'zoom')
+        : setupEnvVars(gameSettings, gameInfo.install.install_path))
     }
 
     const wrappers = setupWrappers(
