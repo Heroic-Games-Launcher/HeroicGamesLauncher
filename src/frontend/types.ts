@@ -17,6 +17,13 @@ import {
   InstallInfo
 } from 'common/types'
 import { NileLoginData, NileRegisterData } from 'common/types/nile'
+import {
+  ItchioLoginData,
+  ItchioOAuthCodeData,
+  ItchioOAuthLoginData,
+  ItchioRegisterData
+} from 'common/types/itchio'
+import { SteamAccount, SteamLoginData } from 'common/types/steam'
 
 export type Category =
   | 'all'
@@ -25,6 +32,9 @@ export type Category =
   | 'sideload'
   | 'nile'
   | 'zoom'
+  | 'itchio'
+  | 'steam'
+  | 'humble-bundle'
 
 export interface ContextType {
   error: boolean
@@ -39,14 +49,17 @@ export interface ContextType {
   handleLibraryTopSection: (value: LibraryTopSectionOptions) => void
   platform: NodeJS.Platform | 'unknown'
   isIntelMac: boolean
+  isLinuxArm: boolean
   refresh: (library: Runner, checkUpdates?: boolean) => Promise<void>
   refreshLibrary: (options: RefreshOptions) => Promise<void>
   refreshing: boolean
   refreshingInTheBackground: boolean
   hiddenGames: {
     list: HiddenGame[]
+    // Unhidden games hidden by default
+    shown: HiddenGame[]
     add: (appNameToHide: string, appTitle: string) => void
-    remove: (appNameToUnhide: string) => void
+    remove: (appNameToUnhide: string, appTitle?: string) => void
   }
   favouriteGames: {
     list: HiddenGame[]
@@ -95,6 +108,36 @@ export interface ContextType {
     logout: () => Promise<void>
     enabled: boolean
   }
+  itchio: {
+    library: GameInfo[]
+    username?: string
+    getLoginData: () => Promise<ItchioLoginData>
+    getOAuthUrl: () => Promise<ItchioOAuthLoginData>
+    login: (data: ItchioRegisterData) => Promise<string>
+    loginWithOAuthCode: (data: ItchioOAuthCodeData) => Promise<string>
+    logout: () => Promise<void>
+  }
+  steam: {
+    library: GameInfo[]
+    username?: string
+    login: (
+      credentials: SteamLoginData,
+      onAuthenticated?: () => void
+    ) => Promise<{ status: 'done' | 'error'; error?: string }>
+    loginQr: (
+      onAuthenticated?: () => void
+    ) => Promise<{ status: 'done' | 'error'; error?: string }>
+    logout: () => Promise<void>
+    enabled: boolean
+    users: SteamAccount[]
+    logoutUser: (steamId: string) => void
+  }
+  humbleBundle: {
+    library: GameInfo[]
+    email?: string
+    login: () => Promise<string>
+    logout: () => Promise<void>
+  }
   installingEpicGame: boolean
   allTilesInColor: boolean
   setAllTilesInColor: (value: boolean) => void
@@ -114,6 +157,12 @@ export interface ContextType {
   sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
   setHideChangelogsOnStartup: (value: boolean) => void
+  disableDiscounts: boolean
+  setDisableDiscounts: (value: boolean) => void
+  disableGOGAffiliate: boolean
+  setDisableGOGAffiliate: (value: boolean) => void
+  disableHumbleAffiliate: boolean
+  setDisableHumbleAffiliate: (value: boolean) => void
   lastChangelogShown: string | null
   setLastChangelogShown: (value: string) => void
   help: {
@@ -134,9 +183,11 @@ export type DialogModalOptions = {
   title?: string
   message?: string | React.ReactElement
   buttons?: Array<ButtonOptions>
+  buttonLayout?: 'inline' | 'stacked'
   type?: DialogType
   className?: string
   onClose?: () => void
+  stopInstallAppName?: string
 }
 
 export interface ExternalLinkDialogOptions {
@@ -150,7 +201,7 @@ interface HiddenGame {
 }
 
 export interface InstallProgress {
-  bytes: string
+  bytes?: number
   eta: string
   folder?: string
   percent: number
@@ -172,7 +223,7 @@ declare global {
       canvas_width: number,
       canvas_height: number
     ) => Promise<string>
-    setTheme: (themeClass: string) => void
+    setTheme: (themeClass: string) => Promise<string>
     isSteamDeck: boolean
     isSteamDeckGameMode: boolean
     isFlatpak: boolean
@@ -185,6 +236,7 @@ declare global {
   interface WindowEventMap {
     'visible-cards': CustomEvent<{ appNames: string[] }>
     'controller-changed': CustomEvent<{ controllerId: string }>
+    'steam-launch-target-changed': CustomEvent<{ appName: string }>
   }
 }
 
@@ -212,6 +264,9 @@ export interface StoresFilters {
   nile: boolean
   sideload: boolean
   zoom: boolean
+  itchio: boolean
+  steam: boolean
+  'humble-bundle': boolean
 }
 
 export interface PlatformsFilters {
@@ -246,9 +301,17 @@ export interface LibraryContextType {
   setShowSupportOfflineOnly: (value: boolean) => void
   showThirdPartyManagedOnly: boolean
   setShowThirdPartyManagedOnly: (value: boolean) => void
+  showFreeOnly: boolean
+  setShowFreeOnly: (value: boolean) => void
+  showBundlesOnly: boolean
+  setShowBundlesOnly: (value: boolean) => void
+  showItchioSoftwareOnly: boolean
+  setShowItchioSoftwareOnly: (value: boolean) => void
   showUpdatesOnly: boolean
   setShowUpdatesOnly: (value: boolean) => void
   handleAddGameButtonClick: () => void
+  showSteamOwnedOnly: boolean
+  setShowSteamOwnedOnly: (value: boolean) => void
   setShowCategories: (value: boolean) => void
   showAlphabetFilter: boolean
   onToggleAlphabetFilter: () => void

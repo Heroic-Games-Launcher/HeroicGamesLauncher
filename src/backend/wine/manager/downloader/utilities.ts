@@ -19,6 +19,41 @@ function getVersionName(type: string, tag_name: string): string {
   }
 }
 
+interface ReleasesData {
+  data: {
+    tag_name: string
+    published_at: string
+    html_url: string
+    assets: {
+      name: string
+      browser_download_url: string
+      size: number
+    }[]
+  }[]
+}
+
+function isCompatibleDownload(
+  type: Type,
+  download: string | undefined
+): boolean {
+  if (type !== 'GE-Proton' && type !== 'Proton-CachyOS') return true
+  if (!download) return false
+
+  if (type === 'Proton-CachyOS') {
+    const arch =
+      process.arch === 'arm64'
+        ? 'arm64'
+        : process.arch === 'x64'
+          ? 'x86_64'
+          : null
+    return arch !== null && download.endsWith(`-${arch}.tar.xz`)
+  }
+
+  if (!/\.tar\.(gz|xz)$/.test(download)) return false
+  const isArm64 = /-(aarch64|arm64)\.tar\.(gz|xz)$/.test(download)
+  return process.arch === 'arm64' ? isArm64 : process.arch === 'x64' && !isArm64
+}
+
 /**
  * Helper to fetch releases from given url.
  *
@@ -37,7 +72,7 @@ async function fetchReleases({
   return new Promise((resolve, reject) => {
     axiosClient
       .get(url + '?per_page=' + count)
-      .then((data) => {
+      .then((data: ReleasesData) => {
         for (const release of data.data) {
           const release_data = {} as VersionInfo
           release_data.version = getVersionName(type, release.tag_name)
@@ -46,19 +81,52 @@ async function fetchReleases({
           release_data.disksize = 0
           release_data.release_notes_link = release.html_url
 
-          for (const asset of release.assets) {
-            if (asset.name.endsWith('sha512sum')) {
-              release_data.checksum = asset.browser_download_url
-            } else if (
-              asset.name.endsWith('tar.gz') ||
-              asset.name.endsWith('tar.xz')
-            ) {
-              release_data.download = asset.browser_download_url
-              release_data.downsize = asset.size
+          if (type === 'Wine-Staging-macOS') {
+            // Sometimes, the wine-devel package is first in the list, we want to download Wine-Staging always
+            const stagingAsset = release.assets.find((asset) =>
+              asset.name.includes('staging')
+            )
+            if (stagingAsset) {
+              release_data.download = stagingAsset.browser_download_url
+              release_data.downsize = stagingAsset.size
+            }
+          } else if (type === 'GE-Proton' || type === 'Proton-CachyOS') {
+            const tarAsset = release.assets.find((asset) =>
+              isCompatibleDownload(type, asset.browser_download_url)
+            )
+            if (tarAsset) {
+              release_data.download = tarAsset.browser_download_url
+              release_data.downsize = tarAsset.size
+              const checksumName = tarAsset.name.replace(
+                /\.tar\.(gz|xz)$/,
+                '.sha512sum'
+              )
+              const shaAsset = release.assets.find(
+                (asset) => asset.name === checksumName
+              )
+              if (shaAsset)
+                release_data.checksum = shaAsset.browser_download_url
+            }
+          } else {
+            for (const asset of release.assets) {
+              if (asset.name.endsWith('sha512sum')) {
+                release_data.checksum = asset.browser_download_url
+              } else if (
+                asset.name.endsWith('tar.gz') ||
+                asset.name.endsWith('tar.xz')
+              ) {
+                release_data.download = asset.browser_download_url
+                release_data.downsize = asset.size
+              }
             }
           }
 
-          releases.push(release_data)
+          if (release_data.download) releases.push(release_data)
+        }
+
+        if (!releases.length) {
+          resolve(releases)
+          return
         }
 
         // sort out specific versions like LoL or diablo wine
@@ -169,4 +237,10 @@ async function unzipFile({
   })
 }
 
-export { fetchReleases, unlinkFile, getFolderSize, unzipFile }
+export {
+  fetchReleases,
+  isCompatibleDownload,
+  unlinkFile,
+  getFolderSize,
+  unzipFile
+}

@@ -102,4 +102,9 @@ interface GameManifest {
 export interface ZoomInstallInfo {
   game: GameInstallInfo
   manifest: GameManifest
+  files?: {
+    game: ZoomDownloadFile[]
+    extras: ZoomDownloadFile[]
+  }
+  installedFileIds?: string[]
 }

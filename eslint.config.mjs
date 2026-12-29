@@ -17,10 +17,12 @@ export default tseslint.config(
   reactHooks.configs['recommended-latest'],
   prettier,
   {
-    files: ['**/*.ts', '**/*.tsx'],
+    files: ['**/*.ts', '**/*.tsx', '**/*.mts'],
     rules: {
       // React hooks rules
       'react-hooks/rules-of-hooks': 'warn',
+
+      'import-x/no-duplicates': 'error',
 
       // FIXME: All of these rules should be errors instead
       '@typescript-eslint/no-base-to-string': 'warn',
@@ -33,7 +35,6 @@ export default tseslint.config(
       '@typescript-eslint/no-unsafe-return': 'warn',
       '@typescript-eslint/require-await': 'warn',
       '@typescript-eslint/restrict-template-expressions': 'warn',
-      '@typescript-eslint/unbound-method': 'warn',
 
       'react/no-unknown-property': [
         'error',
@@ -43,6 +44,7 @@ export default tseslint.config(
         'error',
         { checksVoidReturn: false }
       ],
+      '@typescript-eslint/unbound-method': 'error',
       'no-restricted-imports': [
         'error',
         {
@@ -60,7 +62,7 @@ export default tseslint.config(
 
     languageOptions: {
       parserOptions: {
-        project: './tsconfig.eslint.json',
+        project: ['./tsconfig.eslint.json', './tsconfig.storybook.json'],
         tsconfigRootDir: import.meta.dirname
       }
     },
@@ -73,10 +75,17 @@ export default tseslint.config(
   {
     files: ['**/__tests__/**/*.ts', '**/__mocks__/**/*.ts'],
     rules: {
-      '@typescript-eslint/no-explicit-any': 'off'
+      '@typescript-eslint/no-explicit-any': 'off',
+      '@typescript-eslint/unbound-method': 'warn'
     }
   },
   {
-    ignores: ['build/', '**/*.js', 'eslint.config.mjs']
+    ignores: [
+      'build/',
+      '**/*.js',
+      'eslint.config.mjs',
+      '.github/scripts/',
+      '.agents/'
+    ]
   }
 )

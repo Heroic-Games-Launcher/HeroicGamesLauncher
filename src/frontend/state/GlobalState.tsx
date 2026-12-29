@@ -16,35 +16,57 @@ import {
 import {
   DialogModalOptions,
   ExternalLinkDialogOptions,
-  HelpItem
+  HelpItem,
+  StoresFilters
 } from 'frontend/types'
 import { withTranslation } from 'react-i18next'
 import { getGameInfo, getLegendaryConfig } from '../helpers'
+import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
 
 import ContextProvider from './ContextProvider'
+import { clearInstallProgress } from './InstallProgress'
 
 import {
   configStore,
   gogConfigStore,
   gogInstalledGamesStore,
   gogLibraryStore,
+  humbleBundleLibraryStore,
+  humbleBundleConfigStore,
   libraryStore,
   nileConfigStore,
   nileLibraryStore,
+  itchioConfigStore,
+  itchioLibraryStore,
   wineDownloaderInfoStore,
   sideloadLibrary,
   zoomConfigStore,
   zoomInstalledGamesStore,
-  zoomLibraryStore
+  zoomLibraryStore,
+  steamConfigStore,
+  steamInstalledGamesStore,
+  steamLibraryStore
 } from '../helpers/electronStores'
-import { IpcRendererEvent } from 'electron'
+import { DEFAULT_THEME, isBuiltinTheme, migrateTheme } from '../helpers/themes'
+import { withStoreEnabled } from '../helpers/storesFilters'
 import { NileRegisterData } from 'common/types/nile'
+import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
+import { SteamAccount, SteamLoginData } from 'common/types/steam'
+import useGlobalState from './GlobalStateV2'
+import { openInstallGameModal } from './InstallGameModal'
 
 const storage: Storage = window.localStorage
 const globalSettings = configStore.get_nodefault('settings')
 
 const RTL_LANGUAGES = ['fa', 'ar']
+
+function isSteamEnabled(features?: ExperimentalFeatures) {
+  return (
+    (window.platform !== 'darwin' && !window.isFlatpak) ||
+    features?.steamExperimentalSupport === true
+  )
+}
 
 type T = TFunction<'gamepage'> & TFunction<'translations'>
 
@@ -73,6 +95,21 @@ interface StateProps {
     username?: string
     enabled: boolean
   }
+  itchio: {
+    library: GameInfo[]
+    username?: string
+  }
+  steam: {
+    library: GameInfo[]
+    username?: string
+    enabled: boolean
+    users: SteamAccount[]
+  }
+  humbleBundle: {
+    library: GameInfo[]
+    user_id?: string
+    email?: string
+  }
   wineVersions: WineVersionInfo[]
   error: boolean
   gameUpdates: string[]
@@ -81,9 +118,11 @@ interface StateProps {
   libraryTopSection: string
   platform: NodeJS.Platform
   isIntelMac: boolean
+  isLinuxArm: boolean
   refreshing: boolean
   refreshingInTheBackground: boolean
   hiddenGames: HiddenGame[]
+  shownGames: HiddenGame[]
   favouriteGames: FavouriteGame[]
   customCategories: Record<string, string[]>
   currentCustomCategories: string[]
@@ -102,13 +141,10 @@ interface StateProps {
   externalLinkDialogOptions: ExternalLinkDialogOptions
   sideloadedLibrary: GameInfo[]
   hideChangelogsOnStartup: boolean
+  disableDiscounts: boolean
+  disableGOGAffiliate: boolean
+  disableHumbleAffiliate: boolean
   lastChangelogShown: string | null
-  showInstallModal: {
-    show: boolean
-    gameInfo: GameInfo | null
-    appName: string
-    runner: Runner
-  }
   helpItems: { [key: string]: HelpItem }
   experimentalFeatures: ExperimentalFeatures
   disableDialogBackdropClose: boolean
@@ -130,29 +166,60 @@ const loadCurrentCategories = () => {
   }
 }
 
+import { attachGameOverrides } from '../helpers/gameOverrides'
+
+type GameOverride = NonNullable<GameInfo['overrides']>
+
+const currentOverrides = () => useGlobalState.getState().gameOverrides
+
+const applyGameOverrides = (
+  lib: GameInfo[],
+  overrides: Record<string, GameOverride> = currentOverrides()
+) => attachGameOverrides(lib, overrides)
+
 class GlobalState extends PureComponent<Props> {
-  loadGOGLibrary = (): Array<GameInfo> => {
+  loadLegendaryLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
+    const games = libraryStore.get('library', [])
+    return applyGameOverrides(games, overrides)
+  }
+
+  loadGOGLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
     const games = gogLibraryStore.get('games', [])
 
     const installedGames = gogInstalledGamesStore.get('installed', [])
-    for (const igame in games) {
+    for (const game of games) {
       for (const installedGame of installedGames) {
-        if (installedGame.appName === games[igame].app_name) {
-          games[igame].install = installedGame
-          games[igame].is_installed = true
+        if (installedGame.appName === game.app_name) {
+          game.install = installedGame
+          game.is_installed = true
         }
       }
     }
 
-    return games
+    return applyGameOverrides(games, overrides)
   }
-  loadAmazonLibrary = (): Array<GameInfo> => {
+  loadAmazonLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
     const games = nileLibraryStore.get('library', [])
 
-    return games
+    return applyGameOverrides(games, overrides)
   }
 
-  loadZoomLibrary = (): Array<GameInfo> => {
+  loadItchioLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
+    const games = itchioLibraryStore.get('library', [])
+    return applyGameOverrides(games, overrides)
+  }
+
+  loadZoomLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
     const games = zoomLibraryStore.get('games', [])
     const installedGames = zoomInstalledGamesStore.get('installed', [])
     for (const game of games) {
@@ -164,12 +231,36 @@ class GlobalState extends PureComponent<Props> {
         game.is_installed = true
       }
     }
-    return games
+    return applyGameOverrides(games, overrides)
+  }
+
+  loadSteamLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
+    const games = steamLibraryStore.get('games', [])
+    const installedGames = steamInstalledGamesStore.get('installed', [])
+    for (const game of games) {
+      const igame = installedGames.find(
+        (igame) => igame.appName === game.app_name
+      )
+      game.install = igame ?? {}
+      game.is_installed = !!igame
+    }
+    return applyGameOverrides(games, overrides)
+  }
+
+  loadHumbleBundleLibrary = (
+    overrides: Record<string, GameOverride> = currentOverrides()
+  ): Array<GameInfo> => {
+    return applyGameOverrides(
+      humbleBundleLibraryStore.get('games', []),
+      overrides
+    )
   }
 
   state: StateProps = {
     epic: {
-      library: libraryStore.get('library', []),
+      library: this.loadLegendaryLibrary(),
       username: configStore.get_nodefault('userInfo.displayName')
     },
     gog: {
@@ -184,7 +275,26 @@ class GlobalState extends PureComponent<Props> {
     zoom: {
       library: this.loadZoomLibrary(),
       username: zoomConfigStore.get_nodefault('username'),
-      enabled: !!globalSettings?.experimentalFeatures?.zoomPlatform
+      // Zoom is a regular store now; the login card and filters key on username
+      enabled: true
+    },
+    itchio: {
+      library: this.loadItchioLibrary(),
+      username: itchioConfigStore.get_nodefault('userData.username')
+    },
+    steam: {
+      // Logged out: no list or search
+      library: steamConfigStore.get_nodefault('username')
+        ? this.loadSteamLibrary()
+        : [],
+      username: steamConfigStore.get_nodefault('username'),
+      // On macOS the backend confirms that the Aurelia helper exists.
+      enabled: isSteamEnabled(globalSettings?.experimentalFeatures),
+      users: []
+    },
+    humbleBundle: {
+      library: this.loadHumbleBundleLibrary(),
+      email: humbleBundleConfigStore.get_nodefault('userData.email')
     },
     wineVersions: wineDownloaderInfoStore.get('wine-releases', []),
     error: false,
@@ -194,16 +304,18 @@ class GlobalState extends PureComponent<Props> {
     libraryTopSection: globalSettings?.libraryTopSection || 'disabled',
     platform: window.platform,
     isIntelMac: false,
+    isLinuxArm: false,
     refreshing: false,
     refreshingInTheBackground: true,
     hiddenGames: configStore.get('games.hidden', []),
+    shownGames: configStore.get('games.shown', []),
     currentCustomCategories: loadCurrentCategories(),
     sidebarCollapsed: JSON.parse(
       storage.getItem('sidebar_collapsed') || 'false'
     ),
     favouriteGames: configStore.get('games.favourites', []),
     customCategories: configStore.get('games.customCategories', {}),
-    theme: configStore.get('theme', 'midnightMirage'),
+    theme: migrateTheme(configStore.get('theme', DEFAULT_THEME)),
     isFullscreen: false,
     isFrameless: false,
     zoomPercent: configStore.get('zoomPercent', 100),
@@ -221,22 +333,18 @@ class GlobalState extends PureComponent<Props> {
     titlesAlwaysVisible: configStore.get('titlesAlwaysVisible', false),
     activeController: '',
     connectivity: { status: 'offline', retryIn: 0 },
-    showInstallModal: {
-      show: false,
-      appName: '',
-      runner: 'legendary',
-      gameInfo: null
-    },
-    sideloadedLibrary: sideloadLibrary.get('games', []),
+    sideloadedLibrary: applyGameOverrides(sideloadLibrary.get('games', [])),
     dialogModalOptions: { showDialog: false },
     externalLinkDialogOptions: { showDialog: false },
     hideChangelogsOnStartup: globalSettings?.hideChangelogsOnStartup || false,
+    disableDiscounts: globalSettings?.disableDiscounts || false,
+    disableGOGAffiliate: globalSettings?.enableGOGAffiliate !== true,
+    disableHumbleAffiliate: globalSettings?.enableHumbleAffiliate !== true,
     lastChangelogShown: JSON.parse(storage.getItem('last_changelog') || 'null'),
     helpItems: {},
     experimentalFeatures: {
       enableHelp: false,
       cometSupport: true,
-      zoomPlatform: false,
       ...(globalSettings?.experimentalFeatures || {})
     },
     disableDialogBackdropClose: configStore.get(
@@ -262,7 +370,12 @@ class GlobalState extends PureComponent<Props> {
   setTheme = (newThemeName: string) => {
     configStore.set('theme', newThemeName)
     this.setState({ theme: newThemeName })
-    window.setTheme(newThemeName)
+    void window.setTheme(newThemeName).then((theme) => {
+      if (theme !== newThemeName) {
+        configStore.set('theme', theme)
+        this.setState({ theme })
+      }
+    })
   }
 
   zoomTimer: NodeJS.Timeout | undefined = undefined
@@ -321,6 +434,20 @@ class GlobalState extends PureComponent<Props> {
     this.setState({ hideChangelogsOnStartup: value })
   }
 
+  setDisableDiscounts = (value: boolean) => {
+    this.setState({ disableDiscounts: value })
+  }
+
+  setDisableGOGAffiliate = (value: boolean) => {
+    sessionStorage.removeItem('last-url-gog')
+    this.setState({ disableGOGAffiliate: value })
+  }
+
+  setDisableHumbleAffiliate = (value: boolean) => {
+    sessionStorage.removeItem('last-url-humble-bundle')
+    this.setState({ disableHumbleAffiliate: value })
+  }
+
   setLastChangelogShown = (value: string) => {
     this.setState({ lastChangelogShown: value })
   }
@@ -330,6 +457,9 @@ class GlobalState extends PureComponent<Props> {
       ...this.state.hiddenGames,
       { appName: appNameToHide, title: appTitle }
     ]
+    this.setShownGames(
+      this.state.shownGames.filter(({ appName }) => appName !== appNameToHide)
+    )
 
     this.setState({
       hiddenGames: newHiddenGames
@@ -337,15 +467,29 @@ class GlobalState extends PureComponent<Props> {
     configStore.set('games.hidden', newHiddenGames)
   }
 
-  unhideGame = (appNameToUnhide: string) => {
+  // Title keeps a default-hidden game shown
+  unhideGame = (appNameToUnhide: string, appTitle?: string) => {
     const newHiddenGames = this.state.hiddenGames.filter(
       ({ appName }) => appName !== appNameToUnhide
     )
+    if (appTitle !== undefined) {
+      this.setShownGames([
+        ...this.state.shownGames.filter(
+          ({ appName }) => appName !== appNameToUnhide
+        ),
+        { appName: appNameToUnhide, title: appTitle }
+      ])
+    }
 
     this.setState({
       hiddenGames: newHiddenGames
     })
     configStore.set('games.hidden', newHiddenGames)
+  }
+
+  setShownGames = (shownGames: HiddenGame[]) => {
+    this.setState({ shownGames })
+    configStore.set('games.shown', shownGames)
   }
 
   addGameToFavourites = (appNameToAdd: string, appTitle: string) => {
@@ -477,10 +621,14 @@ class GlobalState extends PureComponent<Props> {
       title: t('box.reset-heroic.question.title', 'Reset Heroic'),
       message: t(
         'box.reset-heroic.question.message',
-        "Are you sure you want to reset Heroic? This will remove all Settings and Caching but won't remove your Installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Heroic needs to be restarted manually afterwards."
+        "Are you sure you want to reset Heroic? This will remove all settings and caching but won't remove your installed games or your Epic credentials. Portable versions (AppImage, WinPortable, ...) of Heroic needs to be restarted manually afterwards."
       ),
       buttons: [
-        { text: t('box.yes'), onClick: window.api.resetHeroic },
+        {
+          text: t('box.yes'),
+          variant: 'dangerSubtle',
+          onClick: window.api.resetHeroic
+        },
         { text: t('box.no') }
       ]
     })
@@ -494,15 +642,76 @@ class GlobalState extends PureComponent<Props> {
     this.setState({ libraryTopSection: value })
   }
 
+  /**
+   * The experimental Steam integration can be turned on after the app started,
+   * so an existing session was never refreshed while it was disabled. Refresh
+   * it now, otherwise already logged in users see an empty library.
+   */
+  private refreshSteamAfterEnable = async () => {
+    // The backend also confirms the macOS helper is available.
+    const supported = await window.api.isSteamSupported().catch(() => false)
+    if (!supported) {
+      this.setState((prev) => ({
+        steam: { ...(prev as StateProps).steam, enabled: false }
+      }))
+      return
+    }
+
+    await this.loadSteamUsers()
+
+    if (!steamConfigStore.get('isLoggedIn', false)) return
+
+    // Refresh directly: a startup refresh may still be running and would make
+    // refreshLibrary bail out.
+    try {
+      await window.api.refreshLibrary('steam')
+    } catch (error) {
+      window.api.logError(`Steam library refresh failed: ${String(error)}`)
+      return
+    }
+
+    this.setState((prev) => ({
+      steam: {
+        ...(prev as StateProps).steam,
+        username: steamConfigStore.get_nodefault('username'),
+        library: this.loadSteamLibrary()
+      }
+    }))
+  }
+
   handleExperimentalFeatures = (value: ExperimentalFeatures) => {
+    const steamEnabled = isSteamEnabled(value)
+    const steamWasEnabled = this.state.steam.enabled
     this.setState({
       experimentalFeatures: value,
-      zoom: { ...this.state.zoom, enabled: value }
+      zoom: { ...this.state.zoom, enabled: value },
+      steam: { ...this.state.steam, enabled: steamEnabled }
     })
+
+    if (steamEnabled && !steamWasEnabled) {
+      void this.refreshSteamAfterEnable()
+    }
+  }
+
+  enableStoreFilter = (runner: Runner) => {
+    storage.setItem('category', 'all')
+    let storedFilters: Partial<StoresFilters> | null = null
+    try {
+      const stored = storage.getItem('storesFilters')
+      storedFilters = stored
+        ? (JSON.parse(stored) as Partial<StoresFilters>)
+        : null
+    } catch {
+      storedFilters = null
+    }
+    storage.setItem(
+      'storesFilters',
+      JSON.stringify(withStoreEnabled(storedFilters, runner))
+    )
   }
 
   handleSuccessfulLogin = (runner: Runner) => {
-    storage.setItem('category', 'all')
+    this.enableStoreFilter(runner)
     this.refreshLibrary({
       runInBackground: false,
       library: runner
@@ -542,8 +751,36 @@ class GlobalState extends PureComponent<Props> {
     window.location.reload()
   }
 
+  humbleLogin = async () => {
+    const response = await window.api.authHumbleBundle()
+    if (response.status === 'done') {
+      this.setState({
+        humbleBundle: {
+          library: [],
+          ...response.data
+        }
+      })
+      this.handleSuccessfulLogin('humble-bundle')
+    }
+    return response.status
+  }
+
+  humbleLogout = async () => {
+    this.setState({ refreshing: true })
+    await window.api.logoutHumble().finally(() => {
+      this.setState({
+        humbleBundle: {
+          library: [],
+          email: undefined
+        }
+      })
+    })
+    console.log('Logging out from Humble')
+    this.setState({ refreshing: false })
+    window.location.reload()
+  }
+
   gogLogin = async (token: string) => {
-    console.log('logging gog')
     const response = await window.api.authGOG(token)
 
     if (response.status === 'done') {
@@ -606,6 +843,58 @@ class GlobalState extends PureComponent<Props> {
 
   getAmazonLoginData = async () => window.api.getAmazonLoginData()
 
+  itchioLogin = async (data: ItchioRegisterData) => {
+    console.log('logging itch.io')
+    const response = await window.api.authItchio(data)
+
+    if (response.status === 'done') {
+      this.setState({
+        itchio: {
+          library: [],
+          username: response.user?.username
+        }
+      })
+
+      this.handleSuccessfulLogin('itchio')
+    }
+
+    return response.status
+  }
+
+  itchioLogout = async () => {
+    await window.api.logoutItchio()
+    this.setState({
+      itchio: {
+        library: [],
+        username: null
+      }
+    })
+    console.log('Logging out from itch.io')
+    window.location.reload()
+  }
+
+  getItchioLoginData = async () => window.api.getItchioLoginData()
+
+  getItchioOAuthUrl = async () => window.api.getItchioOAuthUrl()
+
+  itchioOAuthLogin = async (data: ItchioOAuthCodeData) => {
+    console.log('logging itch.io with OAuth')
+    const response = await window.api.authItchioOAuth(data)
+
+    if (response.status === 'done') {
+      this.setState({
+        itchio: {
+          library: [],
+          username: response.user?.username
+        }
+      })
+
+      this.handleSuccessfulLogin('itchio')
+    }
+
+    return response.status
+  }
+
   zoomLogin = async (url: string) => {
     console.log('logging zoom')
     const response = await window.api.authZoom(url)
@@ -639,20 +928,145 @@ class GlobalState extends PureComponent<Props> {
     window.location.reload()
   }
 
+  // Shared post-login handling for both the credentials and QR Steam flows.
+  private finishSteamLogin = async (
+    response: {
+      status: 'done' | 'error'
+      error?: string
+    },
+    onAuthenticated?: () => void
+  ) => {
+    if (response.status === 'done') {
+      onAuthenticated?.()
+      const userInfo = await window.api.getSteamUserInfo()
+      this.setState({
+        steam: {
+          ...this.state.steam,
+          library: [],
+          username: userInfo?.username,
+          enabled: true
+        }
+      })
+
+      await this.loadSteamUsers()
+      this.enableStoreFilter('steam')
+      // The startup refresh may still be running; refresh Steam directly so the
+      // new session's library is not dropped by refreshLibrary's guard.
+      try {
+        await window.api.refreshLibrary('steam')
+      } catch (error) {
+        window.api.logError(`Steam library refresh failed: ${String(error)}`)
+      }
+      this.setState((prev) => ({
+        steam: {
+          ...(prev as StateProps).steam,
+          library: this.loadSteamLibrary()
+        }
+      }))
+    }
+
+    return response
+  }
+
+  steamLogin = async (
+    credentials: SteamLoginData,
+    onAuthenticated?: () => void
+  ) => {
+    console.log('logging steam')
+    const response = await window.api.loginSteam(credentials)
+    return this.finishSteamLogin(response, onAuthenticated)
+  }
+
+  steamLoginQr = async (onAuthenticated?: () => void) => {
+    console.log('logging steam (QR)')
+    const response = await window.api.loginSteamQr()
+    return this.finishSteamLogin(response, onAuthenticated)
+  }
+
+  steamLogout = async () => {
+    window.api.logoutSteam()
+    this.setState({
+      steam: {
+        ...this.state.steam,
+        library: [],
+        username: null,
+        enabled: true
+      }
+    })
+    console.log('Logging out from steam')
+    window.location.reload()
+  }
+
+  loadSteamUsers = async () => {
+    const users = await window.api.getSteamUsers()
+    // Updater: batched with username refresh
+    this.setState((prev) => ({
+      steam: { ...(prev as StateProps).steam, users }
+    }))
+  }
+
+  logoutSteamUser = (steamId: string) => {
+    window.api.logoutSteamAccount(steamId)
+    this.setState((prev) => {
+      const { steam } = prev as StateProps
+      const users = steam.users.filter((user) => user.steamId !== steamId)
+      return { steam: { ...steam, users } }
+    })
+    void this.refreshLibrary({ runInBackground: true })
+  }
+
+  updateGameOverrides = (overrides: Record<string, GameOverride>) => {
+    useGlobalState.getState().setGameOverrides(overrides)
+    this.setState({
+      epic: {
+        ...this.state.epic,
+        library: this.loadLegendaryLibrary(overrides)
+      },
+      gog: {
+        ...this.state.gog,
+        library: this.loadGOGLibrary(overrides)
+      },
+      zoom: {
+        ...this.state.zoom,
+        library: this.loadZoomLibrary(overrides)
+      },
+      amazon: {
+        ...this.state.amazon,
+        library: this.loadAmazonLibrary(overrides)
+      },
+      sideloadedLibrary: applyGameOverrides(
+        sideloadLibrary.get('games', []),
+        overrides
+      )
+    })
+  }
+
   refresh = async (
     library?: Runner | 'all',
-    checkUpdates = false
+    checkUpdates = false,
+    overridesArg?: Record<string, GameOverride>
   ): Promise<void> => {
     console.log('refreshing')
 
-    const { epic, gog, amazon, zoom, gameUpdates } = this.state
+    const {
+      epic,
+      gog,
+      amazon,
+      zoom,
+      itchio,
+      steam,
+      humbleBundle,
+      gameUpdates
+    } = this.state
+
+    const overrides = overridesArg || currentOverrides()
 
     let updates = gameUpdates
     if (checkUpdates) {
       try {
         updates = await window.api.checkGameUpdates()
       } catch (error) {
-        window.api.logError(`${error}`)
+        window.api.logError(`Game update check failed: ${String(error)}`)
       }
     }
 
@@ -665,20 +1079,31 @@ class GlobalState extends PureComponent<Props> {
       epicLibrary = legendaryLibrary
     }
 
-    let gogLibrary = this.loadGOGLibrary()
+    let gogLibrary = this.loadGOGLibrary(overrides)
     if (gog.username && (!gogLibrary.length || !gog.library.length)) {
       window.api.logInfo('No cache found, getting data from gog...')
       await window.api.refreshLibrary('gog')
-      gogLibrary = this.loadGOGLibrary()
+      gogLibrary = this.loadGOGLibrary(overrides)
     }
 
     let zoomLibrary: GameInfo[] = []
     if (zoom.enabled) {
-      zoomLibrary = this.loadZoomLibrary()
+      zoomLibrary = this.loadZoomLibrary(overrides)
       if (zoom.username && (!zoomLibrary.length || !zoom.library.length)) {
         window.api.logInfo('No cache found, getting data from zoom...')
         await window.api.refreshLibrary('zoom')
-        zoomLibrary = this.loadZoomLibrary()
+        zoomLibrary = this.loadZoomLibrary(overrides)
+      }
+    }
+
+    let steamLibrary: GameInfo[] = []
+    const steamUsername = steam.username ?? this.state.steam.username
+    if (steam.enabled && steamUsername) {
+      steamLibrary = this.loadSteamLibrary(overrides)
+      if (!steamLibrary.length || !steam.library.length) {
+        window.api.logInfo('No cache found, getting data from steam...')
+        await window.api.refreshLibrary('steam')
+        steamLibrary = this.loadSteamLibrary(overrides)
       }
     }
 
@@ -686,14 +1111,31 @@ class GlobalState extends PureComponent<Props> {
     if (amazon.user_id && (!amazonLibrary.length || !amazon.library.length)) {
       window.api.logInfo('No cache found, getting data from nile...')
       await window.api.refreshLibrary('nile')
-      amazonLibrary = this.loadAmazonLibrary()
+      amazonLibrary = this.loadAmazonLibrary(overrides)
+    }
+
+    let itchioLibrary = this.loadItchioLibrary(overrides)
+    if (itchio.username && (!itchioLibrary.length || !itchio.library.length)) {
+      window.api.logInfo('No cache found, getting data from itch.io...')
+      await window.api.refreshLibrary('itchio')
+      itchioLibrary = this.loadItchioLibrary(overrides)
+    }
+
+    let humbleBundleLibrary = this.loadHumbleBundleLibrary(overrides)
+    if (
+      humbleBundle.email &&
+      (!humbleBundleLibrary.length || !humbleBundle.library.length)
+    ) {
+      window.api.logInfo('No cache found, getting data from humble bundle...')
+      await window.api.refreshLibrary('humble-bundle')
+      humbleBundleLibrary = this.loadHumbleBundleLibrary(overrides)
     }
 
     const updatedSideload = sideloadLibrary.get('games', [])
 
-    this.setState({
+    this.setState((prev) => ({
       epic: {
-        library: epicLibrary,
+        library: applyGameOverrides(epicLibrary, overrides),
         username: epic.username
       },
       gog: {
@@ -705,16 +1147,34 @@ class GlobalState extends PureComponent<Props> {
         username: zoom.username,
         enabled: zoom.enabled
       },
+      steam: {
+        // A Steam login can arrive while this refresh is running
+        library: this.state.steam.username
+          ? this.loadSteamLibrary(overrides)
+          : [],
+        // Live values; loaded during refresh
+        username: (prev as StateProps).steam.username,
+        enabled: steam.enabled,
+        users: (prev as StateProps).steam.users
+      },
       amazon: {
         library: amazonLibrary,
         user_id: amazon.user_id,
         username: amazon.username
       },
+      itchio: {
+        library: itchioLibrary,
+        username: itchio.username
+      },
+      humbleBundle: {
+        library: humbleBundleLibrary,
+        email: humbleBundle.email
+      },
       gameUpdates: updates,
       refreshing: false,
       refreshingInTheBackground: true,
-      sideloadedLibrary: updatedSideload
-    })
+      sideloadedLibrary: applyGameOverrides(updatedSideload, overrides)
+    }))
 
     if (currentLibraryLength !== epicLibrary.length) {
       window.api.logInfo('Force Update')
@@ -738,7 +1198,7 @@ class GlobalState extends PureComponent<Props> {
       await window.api.refreshLibrary(library)
       return await this.refresh(library, checkForUpdates)
     } catch (error) {
-      window.api.logError(`${error}`)
+      window.api.logError(`Library refresh failed: ${String(error)}`)
     }
   }
 
@@ -755,6 +1215,9 @@ class GlobalState extends PureComponent<Props> {
 
     // add app to libraryStatus if it was not present
     if (!currentApp) {
+      if (['error', 'done'].includes(status)) {
+        clearInstallProgress(appName, runner)
+      }
       return this.setState({
         libraryStatus: [
           ...libraryStatus,
@@ -799,8 +1262,18 @@ class GlobalState extends PureComponent<Props> {
 
     // when error or done we remove it from the status info
     if (['error', 'done'].includes(status)) {
-      // also remove from updates if it was updating
-      if (currentApp.status === 'updating') {
+      clearInstallProgress(appName, currentApp.runner ?? runner)
+      const shouldCloseDialog = shouldCloseStopInstallationDialog(
+        this.state.dialogModalOptions,
+        appName,
+        status
+      )
+      const closedDialogState = shouldCloseDialog
+        ? { dialogModalOptions: { showDialog: false } }
+        : {}
+
+      // also remove from updates if it was updating; GOG updates end with a redist setup step
+      if (['updating', 'redist'].includes(currentApp.status)) {
         const updatedGamesUpdates = gameUpdates.filter(
           (game) => game !== appName
         )
@@ -814,13 +1287,14 @@ class GlobalState extends PureComponent<Props> {
         storage.setItem('updates', JSON.stringify(updatedGamesUpdates))
         return this.setState({
           gameUpdates: updatedGamesUpdates,
-          libraryStatus: newLibraryStatus
+          libraryStatus: newLibraryStatus,
+          ...closedDialogState
         })
       }
 
       this.refreshLibrary({ runInBackground: true, library: runner })
 
-      this.setState({ libraryStatus: newLibraryStatus })
+      this.setState({ libraryStatus: newLibraryStatus, ...closedDialogState })
     }
   }
 
@@ -830,13 +1304,39 @@ class GlobalState extends PureComponent<Props> {
       gog,
       amazon,
       zoom,
+      steam,
+      humbleBundle,
       gameUpdates = [],
-      libraryStatus,
       platform
     } = this.state
 
+    // Re-apply the theme with the same fallback used on startup, so a stale
+    // theme value ends up as the default theme in the selector as well.
+    if (!isBuiltinTheme(this.state.theme)) {
+      const appliedTheme = await window.setTheme(this.state.theme)
+      if (appliedTheme !== this.state.theme) {
+        configStore.set('theme', appliedTheme)
+        this.setState({ theme: appliedTheme })
+      }
+    }
+
+    // A failing support check must not abort the rest of this refresh.
+    const steamSupported = await window.api
+      .isSteamSupported()
+      .catch(() => false)
+    if (steamSupported !== this.state.steam.enabled) {
+      this.setState((prev) => {
+        const state = prev as StateProps
+        return { steam: { ...state.steam, enabled: steamSupported } }
+      })
+    }
+
+    if (steamSupported) {
+      void this.loadSteamUsers()
+    }
+
     window.api.handleInstallGame(async (e, appName, runner) => {
-      const currentApp = libraryStatus.filter(
+      const currentApp = this.state.libraryStatus.filter(
         (game) => game.appName === appName
       )[0]
       if (!currentApp || (currentApp && currentApp.status !== 'installing')) {
@@ -844,13 +1344,10 @@ class GlobalState extends PureComponent<Props> {
         if (!gameInfo || gameInfo.runner === 'sideload') {
           return
         }
-        return this.setState({
-          showInstallModal: {
-            show: true,
-            appName,
-            runner,
-            gameInfo
-          }
+        openInstallGameModal({
+          appName,
+          runner,
+          gameInfo
         })
       }
     })
@@ -867,27 +1364,59 @@ class GlobalState extends PureComponent<Props> {
       })
     })
 
-    window.api.handleGamePush((e: IpcRendererEvent, args: GameInfo) => {
+    window.api.handleMetadataChanged((e, overrides) => {
+      this.updateGameOverrides(overrides)
+    })
+
+    window.api.handleGamePush((e, args) => {
       if (!args.app_name) return
-      if (args.runner === 'gog') {
-        const library = [...this.state.gog.library]
-        const index = library.findIndex(
-          (game) => game.app_name === args.app_name
-        )
+      // Use the functional setState form so a burst of pushes (e.g. hundreds of
+      // games streamed in during a library refresh) can't lose updates: each
+      // push must read the latest library, not a stale `this.state` snapshot
+      // from before the previous setState was applied.
+      const upsert = (library: GameInfo[]): GameInfo[] => {
+        const next = [...library]
+        const index = next.findIndex((game) => game.app_name === args.app_name)
         if (index !== -1) {
-          library[index] = args
+          next[index] = args
         } else {
-          library.push(args)
+          next.push(args)
         }
-        this.setState({
-          gog: {
-            library: [...library],
-            username: this.state.gog.username
+        return next
+      }
+      // `prevState` is typed via the component's (empty) State generic, while
+      // the real state shape is declared as `state: StateProps`; cast to read it.
+      if (args.runner === 'gog') {
+        this.setState((prev) => {
+          const prevState = prev as StateProps
+          return {
+            gog: { ...prevState.gog, library: upsert(prevState.gog.library) }
           }
         })
       } else if (args.runner === 'zoom') {
-        // Handle Zoom game push
-        const library = [...this.state.zoom.library]
+        this.setState((prev) => {
+          const prevState = prev as StateProps
+          return {
+            zoom: {
+              ...prevState.zoom,
+              library: upsert(prevState.zoom.library),
+              enabled: true
+            }
+          }
+        })
+      } else if (args.runner === 'steam') {
+        this.setState((prev) => {
+          const prevState = prev as StateProps
+          return {
+            steam: {
+              ...prevState.steam,
+              library: upsert(prevState.steam.library),
+              enabled: true
+            }
+          }
+        })
+      } else if (args.runner === 'itchio') {
+        const library = [...this.state.itchio.library]
         const index = library.findIndex(
           (game) => game.app_name === args.app_name
         )
@@ -897,10 +1426,9 @@ class GlobalState extends PureComponent<Props> {
           library.push(args)
         }
         this.setState({
-          zoom: {
-            library: [...library],
-            username: this.state.zoom.username,
-            enabled: true
+          itchio: {
+            ...this.state.itchio,
+            library
           }
         })
       }
@@ -910,20 +1438,29 @@ class GlobalState extends PureComponent<Props> {
       this.setState({ isIntelMac: await window.api.isIntelMac() })
     }
 
+    if (platform === 'linux') {
+      this.setState({ isLinuxArm: await window.api.isLinuxArm() })
+    }
+
     this.setState({
       isFullscreen: await window.api.isFullscreen(),
       isFrameless: await window.api.isFrameless()
     })
-    window.api.handleFullscreen(
-      (e: IpcRendererEvent, isFullscreen: boolean) => {
-        this.setState({ isFullscreen })
-      }
-    )
+    window.api.handleFullscreen((e, isFullscreen) => {
+      this.setState({ isFullscreen })
+    })
 
     const legendaryUser = configStore.has('userInfo')
     const gogUser = gogConfigStore.has('userData')
     const amazonUser = nileConfigStore.has('userData')
     const zoomUser = zoomConfigStore.has('isLoggedIn')
+    const itchioUser = itchioConfigStore.has('userData')
+    const steamUser = steamConfigStore.has('isLoggedIn')
+    const humbleBundleUser = humbleBundleConfigStore.has('userData')
+
+    if (humbleBundleUser) {
+      await window.api.getHumbleBundleUserInfo()
+    }
 
     if (legendaryUser) {
       await window.api.getUserInfo()
@@ -937,19 +1474,45 @@ class GlobalState extends PureComponent<Props> {
       await window.api.getZoomUserInfo()
     }
 
+    if (itchioUser) {
+      // Re-establish butlerd session and refresh cached profile data
+      await window.api.getItchioUserInfo()
+    }
+
+    if (steam.enabled && steamUser) {
+      // Refresh name from live session
+      const steamInfo = await window.api.getSteamUserInfo()
+      this.setState((prev) => ({
+        steam: {
+          ...(prev as StateProps).steam,
+          username: steamInfo?.username
+        }
+      }))
+    }
+
     if (!gameUpdates.length) {
       const storedGameUpdates = JSON.parse(storage.getItem('updates') || '[]')
       this.setState({ gameUpdates: storedGameUpdates })
     }
 
-    if (legendaryUser || gogUser || amazonUser || (zoom.enabled && zoomUser)) {
+    if (
+      legendaryUser ||
+      gogUser ||
+      amazonUser ||
+      (zoom.enabled && zoomUser) ||
+      itchioUser ||
+      (steam.enabled && steamUser) ||
+      humbleBundleUser
+    ) {
       this.refreshLibrary({
         checkForUpdates: true,
         runInBackground:
           epic.library.length !== 0 ||
           gog.library.length !== 0 ||
           amazon.library.length !== 0 ||
-          ((this.state.zoom.enabled && zoom.library) || []).length !== 0
+          ((this.state.zoom.enabled && zoom.library) || []).length !== 0 ||
+          ((this.state.steam.enabled && steam.library) || []).length !== 0 ||
+          humbleBundle.library.length !== 0
       })
     }
 
@@ -1047,9 +1610,13 @@ class GlobalState extends PureComponent<Props> {
       gog,
       amazon,
       zoom,
+      itchio,
+      steam,
+      humbleBundle,
       favouriteGames,
       customCategories,
       hiddenGames,
+      shownGames,
       hideChangelogsOnStartup,
       lastChangelogShown,
       libraryStatus
@@ -1091,6 +1658,31 @@ class GlobalState extends PureComponent<Props> {
             logout: this.zoomLogout,
             enabled: this.state.zoom.enabled
           },
+          itchio: {
+            library: itchio.library,
+            username: itchio.username,
+            getLoginData: this.getItchioLoginData,
+            getOAuthUrl: this.getItchioOAuthUrl,
+            login: this.itchioLogin,
+            loginWithOAuthCode: this.itchioOAuthLogin,
+            logout: this.itchioLogout
+          },
+          steam: {
+            library: this.state.steam.enabled ? steam.library : [],
+            username: this.state.steam.enabled ? steam.username : undefined,
+            login: this.steamLogin,
+            loginQr: this.steamLoginQr,
+            logout: this.steamLogout,
+            enabled: this.state.steam.enabled,
+            users: this.state.steam.users,
+            logoutUser: this.logoutSteamUser
+          },
+          humbleBundle: {
+            library: humbleBundle.library,
+            email: humbleBundle.email,
+            login: this.humbleLogin,
+            logout: this.humbleLogout
+          },
           installingEpicGame,
           setLanguage: this.setLanguage,
           isRTL,
@@ -1098,6 +1690,7 @@ class GlobalState extends PureComponent<Props> {
           refreshLibrary: this.refreshLibrary,
           hiddenGames: {
             list: hiddenGames,
+            shown: shownGames,
             add: this.hideGame,
             remove: this.unhideGame
           },
@@ -1129,6 +1722,9 @@ class GlobalState extends PureComponent<Props> {
           handleExternalLinkDialog: this.handleExternalLinkDialog,
           hideChangelogsOnStartup: hideChangelogsOnStartup,
           setHideChangelogsOnStartup: this.setHideChangelogsOnStartup,
+          setDisableDiscounts: this.setDisableDiscounts,
+          setDisableGOGAffiliate: this.setDisableGOGAffiliate,
+          setDisableHumbleAffiliate: this.setDisableHumbleAffiliate,
           lastChangelogShown: lastChangelogShown,
           setLastChangelogShown: this.setLastChangelogShown,
           setCurrentCustomCategories: this.setCurrentCustomCategories,

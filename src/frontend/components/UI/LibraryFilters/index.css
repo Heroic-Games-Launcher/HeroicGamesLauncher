@@ -1,0 +1,13 @@
+.libraryFilters .dropdown {
+  min-width: 380px;
+  max-width: 440px;
+}
+
+.libraryFilters .FilterSection + .FilterSection {
+  padding-top: var(--space-md-fixed);
+}
+
+.FilterActions .Button {
+  width: 100%;
+  justify-content: center;
+}

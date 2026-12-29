@@ -16,12 +16,23 @@ const RUNNER_TO_STORE: Partial<Record<Runner, string>> = {
   legendary: 'Epic',
   gog: 'GOG',
   nile: 'Amazon',
-  zoom: 'Zoom'
+  zoom: 'Zoom',
+  itchio: 'itch.io',
+  steam: 'Steam',
+  'humble-bundle': 'Humble Bundle'
 }
 
 export default function LibrarySearchBar() {
-  const { epic, gog, sideloadedLibrary, amazon, zoom } =
-    useContext(ContextProvider)
+  const {
+    epic,
+    gog,
+    sideloadedLibrary,
+    amazon,
+    zoom,
+    itchio,
+    steam,
+    humbleBundle
+  } = useContext(ContextProvider)
   const { handleSearch, filterText } = useContext(LibraryContext)
   const navigate = useNavigate()
   const { t } = useTranslation()
@@ -37,7 +48,10 @@ export default function LibrarySearchBar() {
       ...(gog.library ?? []),
       ...(sideloadedLibrary ?? []),
       ...(amazon.library ?? []),
-      ...(zoom.library ?? [])
+      ...(zoom.library ?? []),
+      ...(itchio.library ?? []),
+      ...(steam.library ?? []),
+      ...(humbleBundle.library ?? [])
     ]
       .filter(Boolean)
       .filter((el) => {
@@ -53,6 +67,9 @@ export default function LibrarySearchBar() {
     gog.library,
     sideloadedLibrary,
     zoom.library,
+    itchio.library,
+    steam.library,
+    humbleBundle.library,
     normalizedFilterText
   ])
 
@@ -63,11 +80,27 @@ export default function LibrarySearchBar() {
     })
   }
 
-  const suggestions = list.map((game) => (
-    <li onClick={() => handleClick(game)} key={game.app_name}>
-      {game.title} <span>({RUNNER_TO_STORE[game.runner] || game.runner})</span>
-    </li>
-  ))
+  const suggestions = list.slice(0, 8).map((game) => {
+    const select = () => handleClick(game)
+    return (
+      <li
+        role="option"
+        aria-selected={false}
+        tabIndex={0}
+        onClick={select}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            select()
+          }
+        }}
+        key={game.app_name}
+      >
+        {game.overrides?.title || game.title}{' '}
+        <span>({RUNNER_TO_STORE[game.runner] || game.runner})</span>
+      </li>
+    )
+  })
 
   const onInputChanged = (text: string) => {
     handleSearch(text)
@@ -79,7 +112,7 @@ export default function LibrarySearchBar() {
         suggestionsListItems={suggestions}
         onInputChanged={onInputChanged}
         value={filterText}
-        placeholder={t('search', 'Search for Games')}
+        placeholder={t('search', 'Search for games')}
       />
     </div>
   )

@@ -2,19 +2,15 @@ import React from 'react'
 
 import { GameInfo } from 'common/types'
 import { LibraryContextType } from 'frontend/types'
+import { defaultStoresFilters } from 'frontend/helpers/storesFilters'
 
 const initialContext: LibraryContextType = {
-  storesFilters: {
-    legendary: true,
-    gog: true,
-    nile: true,
-    sideload: true,
-    zoom: true
-  },
+  storesFilters: { ...defaultStoresFilters },
   platformsFilters: { win: true, linux: true, mac: true, browser: true },
   filterText: '',
   setStoresFilters: () => null,
   handleLayout: () => null,
+  handleAddGameButtonClick: () => null,
   setPlatformsFilters: () => null,
   handleSearch: () => null,
   layout: 'grid',
@@ -22,7 +18,7 @@ const initialContext: LibraryContextType = {
   setShowHidden: () => null,
   showFavourites: false,
   setShowFavourites: () => null,
-  showNonAvailable: false,
+  showNonAvailable: true,
   setShowNonAvailable: () => null,
   showInstalledOnly: false,
   setShowInstalledOnly: () => null,
@@ -34,9 +30,16 @@ const initialContext: LibraryContextType = {
   setShowSupportOfflineOnly: () => null,
   showThirdPartyManagedOnly: false,
   setShowThirdPartyManagedOnly: () => null,
+  showFreeOnly: false,
+  setShowFreeOnly: () => null,
+  showBundlesOnly: false,
+  setShowBundlesOnly: () => null,
+  showItchioSoftwareOnly: false,
+  setShowItchioSoftwareOnly: () => null,
   showUpdatesOnly: false,
   setShowUpdatesOnly: () => null,
-  handleAddGameButtonClick: () => null,
+  showSteamOwnedOnly: false,
+  setShowSteamOwnedOnly: () => null,
   setShowCategories: () => null,
   showAlphabetFilter: false,
   onToggleAlphabetFilter: () => null,

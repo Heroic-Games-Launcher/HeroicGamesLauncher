@@ -2,11 +2,14 @@ import { addHandler, addListener } from '../ipc'
 import {
   addToQueue,
   cancelCurrentDownload,
+  cancelQueuedDownload,
   getQueueInformation,
+  moveQueueItem,
   pauseCurrentDownload,
   removeFromQueue,
   resumeCurrentDownload
 } from './downloadqueue'
+import './e2eMock'
 
 import type { DMQueueElement } from 'common/types'
 
@@ -19,7 +22,7 @@ addHandler('install', async (_e, args) => {
     startTime: 0
   }
 
-  await addToQueue(dmQueueElement)
+  await addToQueue(dmQueueElement, { userStarted: true })
 
   // Add Dlcs to the queue
   if (
@@ -58,13 +61,19 @@ addHandler('updateGame', async (_e, args) => {
     startTime: 0
   }
 
-  await addToQueue(dmQueueElement)
+  await addToQueue(dmQueueElement, { userStarted: true })
 })
 
 addListener('removeFromDMQueue', (e, appName) => removeFromQueue(appName))
-addListener('resumeCurrentDownload', () => resumeCurrentDownload())
+addListener('reorderDMQueueItem', (e, appName, targetAppName, place) =>
+  moveQueueItem(appName, targetAppName, place)
+)
+addListener('resumeCurrentDownload', () => void resumeCurrentDownload())
 addListener('pauseCurrentDownload', () => pauseCurrentDownload())
 addListener('cancelDownload', (e, removeDownloaded) =>
   cancelCurrentDownload({ removeDownloaded })
+)
+addListener('cancelQueuedDownload', (e, appName, removeDownloaded) =>
+  cancelQueuedDownload(appName, removeDownloaded)
 )
 addHandler('getDMQueueInformation', getQueueInformation)

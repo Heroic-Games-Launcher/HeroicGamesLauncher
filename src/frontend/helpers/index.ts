@@ -1,14 +1,16 @@
-import {
+import { getIntlLocale } from './intlLocale'
+import type {
   GameInfo,
   InstallProgress,
   Runner,
   GameSettings,
   InstallPlatform,
-  InstallInfo
+  InstallInfo,
+  CloudSyncResult
 } from 'common/types'
 
-import { install, launch, repair, updateGame } from './library'
 import * as fileSize from 'filesize'
+
 const readFile = window.api.readConfig
 
 const writeConfig = window.api.writeConfig
@@ -24,7 +26,13 @@ const handleQuit = window.api.quit
 
 const openDiscordLink = window.api.openDiscordLink
 
-export const size = fileSize.partial({ base: 2 }) as (arg: unknown) => string
+const formatSize = fileSize.partial({ base: 2 }) as (arg: unknown) => string
+// filesize throws on NaN/undefined, which would crash the whole page, so
+// render nothing for missing or invalid sizes instead
+export const size = (arg: unknown) =>
+  arg != null && arg !== '' && Number.isFinite(Number(arg))
+    ? formatSize(arg)
+    : ''
 
 const sendKill = window.api.kill
 
@@ -33,14 +41,13 @@ const syncSaves = async (
   appName: string,
   runner: Runner,
   arg?: string
-): Promise<string> => {
-  const response: string = await window.api.syncSaves({
+): Promise<CloudSyncResult> => {
+  return window.api.syncSaves({
     arg,
     path: savesPath,
     appName,
     runner
   })
-  return response
 }
 
 const getLegendaryConfig = async (): Promise<{
@@ -77,6 +84,21 @@ const getInstallInfo = async (
   branch?: string
 ): Promise<InstallInfo | null> => {
   return window.api.getInstallInfo(
+    appName,
+    runner,
+    handleRunnersPlatforms(installPlatform, runner),
+    build,
+    branch
+  )
+}
+const getInstallInfoResult = async (
+  appName: string,
+  runner: Runner,
+  installPlatform: InstallPlatform,
+  build?: string,
+  branch?: string
+): Promise<{ info: InstallInfo | null; error?: string }> => {
+  return window.api.getInstallInfoResult(
     appName,
     runner,
     handleRunnersPlatforms(installPlatform, runner),
@@ -129,6 +151,16 @@ const getStoreName = (runner: Runner, other: string) => {
       return 'GOG'
     case 'nile':
       return 'Amazon Games'
+    case 'itchio':
+      return 'itch.io'
+    case 'steam':
+      return 'Steam'
+    case 'zoom':
+      return 'Zoom Platform'
+    case 'sideload':
+      return 'Sideloaded'
+    case 'humble-bundle':
+      return 'Humble Bundle'
     default:
       return other
   }
@@ -157,21 +189,19 @@ export {
   getGameInfo,
   getGameSettings,
   getInstallInfo,
+  getInstallInfoResult,
   getLegendaryConfig,
   getProgress,
   handleQuit,
-  install,
-  launch,
   loginPage,
   notify,
   openDiscordLink,
-  repair,
   sendKill,
   sidInfoPage,
   syncSaves,
-  updateGame,
   writeConfig,
   removeSpecialcharacters,
   getStoreName,
-  getPreferredInstallLanguage
+  getPreferredInstallLanguage,
+  getIntlLocale
 }

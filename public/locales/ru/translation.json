@@ -11,7 +11,13 @@
         "actions_font_family_default": "Шрифт для действий (По умолчанию: {{fontFamily}})",
         "content_font_family_default": "Шрифт для содержимого (По умолчанию: {{fontFamily}})",
         "disable_smooth_scrolling": "Отключить плавную прокрутку (требуется перезапуск)",
-        "disable_animations": "Отключить анимации пользовательского интерфейса"
+        "disable_animations": "Отключить анимации пользовательского интерфейса",
+        "section": {
+            "library": "Библиотека",
+            "motion": "Движения и взаимодействия",
+            "appearance": "Внешний вид"
+        },
+        "subtitle": "Настройте внешний вид и поведение Heroic"
     },
     "add_game": "Добавить игру",
     "All": "Все",
@@ -22,7 +28,16 @@
         "source": "Источник",
         "status": "Состояние",
         "title": "Эта игра включает в себя античит",
-        "multiplayer_may_not_work": "Многопользовательские функции могут не работать из-за сбоя в работе античит-защиты."
+        "multiplayer_may_not_work": "Многопользовательские функции могут не работать из-за сбоя в работе античит-защиты.",
+        "removed": "Античит удалён",
+        "fortnite_linux": {
+            "continue_installation": "Продолжение установки",
+            "caveat": "Steam Deck и SteamOS пока ещё не поддерживают Fortnite.",
+            "title": "Fortnite на Linux (beta)",
+            "tracker_note": "AreWeAntiCheatYet всё ещё помечает Fortnite как неподдерживаемый.",
+            "body": "Компания Epic добавила поддержку Easy Anti-Cheat для Linux в Fortnite. В Fortnite можно играть через лаунчер Heroic с использованием Proton, если система соответствует требованиям Epic: включены функции Secure Boot (с использованием ключей вашего дистрибутива) и IOMMU, а также имеется поддержка TPM 2.0.",
+            "guide": "Прочитайте гайд по настройке Linux от Epic"
+        }
     },
     "box": {
         "cache-cleared": {
@@ -96,14 +111,32 @@
             "steam": {
                 "error": "Исполняемый файл Steam не был найден. Вероятно установка либо была отменена пользователем, или провалилась со стороны Steam.",
                 "message": "Установка Steam провалилась! Пожалуйста внимательно прочитайте инструкции по установке и попробуйте еще раз! {{paragraph}} {{error}}",
-                "title": "Ошибка Steam"
+                "title": "Ошибка Steam",
+                "running": "Steam запущен. Закройте Steam и попробуйте ещё раз или же единожды перезапустите Steam, для того чтобы Heroic мог управлять ярлыками, пока Steam работает.",
+                "running-gamemode": "Единоразовый перезапуск Steam необходим прежде чем Heroic сможет управлять ярлыками Steam на данном устройстве. Перезапустите Steam и попробуйте заново.",
+                "exe-not-found": "Испольняемый файл игры не найден в {{path}}",
+                "no-windows-build": "У этой игры в Steam нет записи запуска для Windows.",
+                "language-change": "Невозможно изменить язык для {{game}}",
+                "language-change-unknown": "Aurelia не указала причину. Подробности есть в журнале Steam.",
+                "wine-not-ready": "Wine неправильно настроен для этой игры."
             },
             "executableNotFound": "Исполняемый файл не найден",
             "executableNotFoundMessage": "Не удалось найти исполняемый файл для этой игры. Пожалуйста, установите его вручную в настройках игры.",
             "dxmt": {
                 "message": "Ошибка загрузки DXMT! Проверьте свое соединение!",
                 "title": "Ошибка загрузки DXMT"
-            }
+            },
+            "remove": {
+                "steam": {
+                    "body": "Удаление {{game}} из Steam не удалось:{{newLine}}{{error}}",
+                    "title": "При попытке убрать игру из Steam произошла ошибка"
+                }
+            },
+            "steam-running": "Steam запущен. Закройте Steam и попытайтесь снова.",
+            "steam-platform-switch": {
+                "title": "Невозможно переключиться на другую версию игры"
+            },
+            "steam-move-no-library": "Выберите папку библиотеки Steam, куда переместить игру."
         },
         "info": {
             "update": {
@@ -179,23 +212,50 @@
                     "message": "Любой несохранённый прогресс может быть потерян"
                 }
             },
-            "snap": {
-                "checkbox": "Больше не показывать это сообщение",
-                "title": "Heroic работает как Snap пакет",
-                "message": "Некоторые функции на данный момент недоступны в версии приложения Snap, и мы пытаемся это исправить.{{newLine}}Текущие ограничения: {{newLine}}Heroic не сможет найти Proton в Steam или Wine в Lutris. .{{newLine}}{{newLine}}Gamescope, GameMode и MangoHud также не будут работать, поскольку у Heroic нет доступа к ним.{{newLine}}{{newLine}}Чтобы получить доступ к этой функции, установите Heroic как Flatpak, DEB или из AppImage."
-            },
             "rosetta": {
                 "message": "Heroic нужен Rosetta что бы корректно функционировать на macOS с чипами Apple Silicon. Пожалуйста установите Rosetta через терминал macOS используя данную команду: \"softwareupdate --install-rosetta\" и перезапустите Heroic. ",
                 "title": "Rosetta не был найден"
+            },
+            "itchio": {
+                "installer": {
+                    "message": "",
+                    "title": ""
+                }
+            },
+            "steam": {
+                "dlcChangeFailed": ""
             }
         },
-        "wineprefix": "Выбрать папку префикса Wine",
+        "wineprefix": "Выбрать папку WinePrefix",
         "yes": "ДА",
         "dontShowAgain": "Больше не показывать",
         "choose-nile-binary": "Выберите двоичный файл Нила",
         "update": "Обновление",
         "changelog": "Список изменений",
-        "postpone": "Отложить"
+        "postpone": "Отложить",
+        "cancel": "Отмена",
+        "steam": {
+            "cloudIncomplete": {
+                "message": "",
+                "title": ""
+            },
+            "cloudConflict": {
+                "title": "",
+                "keepCloud": "",
+                "keepLocal": "",
+                "message": ""
+            }
+        },
+        "choose-aurelia-binary": "Выберите исполняемый файл Aurelia",
+        "saveConflict": {
+            "cancel": "Отмена",
+            "title": "",
+            "keepCloud": "",
+            "keepLocal": "",
+            "message": "",
+            "detail": "Использование сохранений этого ПК навсегда заменит облачную копию. Облачные сохранения не входят в локальные резервные копии."
+        },
+        "windowsSteamPrefix": ""
     },
     "button": {
         "cancel": "Отмена",
@@ -204,7 +264,9 @@
         "sync": "Синхронизировать",
         "syncing": "Синхронизация",
         "unsync": "Рассинхронизировать",
-        "continue": "Продолжить"
+        "continue": "Продолжить",
+        "close": "Закрыть",
+        "backToLibrary": "Вернуться в библиотеку"
     },
     "controller": {
         "hints": {
@@ -223,7 +285,15 @@
             "scroll": "Прокрутка",
             "select": "Выбрать",
             "space": "Пробел",
-            "update_game": "Обновить игру"
+            "update_game": "Обновить игру",
+            "exit": "Выход",
+            "move_focus": "Переместить фокус",
+            "next_page": "Следующая страница",
+            "previous_page": "Предыдущая страница",
+            "search": "Поиск",
+            "url_bar": "Строка адреса",
+            "switch_tab": "",
+            "toggle": ""
         }
     },
     "docs": "Документация",
@@ -234,38 +304,131 @@
         },
         "label": {
             "disk": "Диск",
-            "speed": "Загрузка"
+            "speed": "Загрузка",
+            "unit": "",
+            "disk-write": ""
         },
         "link": "Загрузки",
         "queue": {
             "end-time": "Завершено в",
             "queue-time": "Добавлено в",
             "start-time": "Начало в",
-            "type": "Тип"
+            "type": "Тип",
+            "status": "Состояние",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Загрузки",
-        "ETA": "Расчетное время"
+        "ETA": "Расчетное время",
+        "empty": {
+            "queue": {
+                "description": "",
+                "title": ""
+            },
+            "current": ""
+        },
+        "pageSubtitle": "",
+        "limit": {
+            "label": "",
+            "unlimited": "",
+            "tooltip": "",
+            "short": ""
+        },
+        "screen-off-error": {
+            "message": "",
+            "title": ""
+        },
+        "post-action": {
+            "shutdown": "",
+            "suspend": "",
+            "none": "",
+            "enable": ""
+        },
+        "screen-off": ""
     },
     "epic": {
         "offline-notification-body": "Онлайн-сервисы могут не работать полноценно, так как серверы Epic Games отключены!",
         "offline-notification-title": "Не в сети"
     },
     "Epic Games": "Epic Games",
-    "error": "Ошибка",
+    "error": {
+        "recovery": "",
+        "version-caption": "Версия Heroic",
+        "context": {
+            "error": "Ошибка",
+            "game": "Игры",
+            "store": "Store",
+            "runner": ""
+        },
+        "unknown-error": "Неизвестная ошибка",
+        "download-report": "",
+        "install-info": {
+            "trying-again": "",
+            "still-unavailable": "",
+            "description": "",
+            "title": "",
+            "try-again": "Попробуйте снова"
+        },
+        "reload": "",
+        "more-actions": "",
+        "unknown-runner": "",
+        "report-downloaded": "",
+        "retry-page": "",
+        "report-copied": "",
+        "copy-failed": "",
+        "reset-heroic": {
+            "message": ""
+        },
+        "copy-report": "",
+        "unknown-game": "",
+        "boundary": {
+            "subtitle": "",
+            "title": "Что то пошло не так"
+        },
+        "page": {
+            "subtitle": "",
+            "title": ""
+        },
+        "report-download-failed": "",
+        "open-log-folder": "",
+        "report-copied-no-log": "",
+        "technical-details": "",
+        "unknown-store": "",
+        "show-full-message": "",
+        "back-to-library": "Вернуться в библиотеку",
+        "report-issue": "",
+        "preparing-report": ""
+    },
     "favourites": "Избранное",
     "game": {
         "status": "Состояние",
         "store": "Магазин",
         "title": "Название игры",
-        "modify": "Модифицировать установку"
+        "modify": "Модифицировать установку",
+        "settings": "Настройки игры",
+        "drm": {
+            "steam": "",
+            "denuvo": "",
+            "noSteamHint": "",
+            "thirdParty": "",
+            "steamworksHint": "",
+            "steamworks": "",
+            "steamHint": "",
+            "noSteam": "",
+            "noneHint": "",
+            "none": "DLC не найдены"
+        }
     },
     "generic": {
         "error": {
             "component": "Игры не найдены. Попробуйте выйти из системы и войти снова или один из вариантов ниже"
         },
         "library": {
-            "refresh": "Обновить библиотеку"
-        }
+            "refresh": "Refresh Library"
+        },
+        "abort": "Прервать",
+        "install": "Установка",
+        "uninstall": "Удалить"
     },
     "globalSettings": "Глобальные настройки",
     "GOG": "GOG",
@@ -290,7 +453,20 @@
         "no_categories": "Нет добавленных категорий. Их можно добавлять через контекстное меню игр.",
         "show_support_offline_only": "Показывать только поддерживающие работу без сети",
         "show_third_party_managed_only": "Показывать только управляемые третьей стороной",
-        "show_updates_only": "Показывать только игры с обновлениями"
+        "show_updates_only": "Показывать только игры с обновлениями",
+        "platforms": "Platform",
+        "stores": "Магазины",
+        "display": "",
+        "hidden": "",
+        "non_available": "",
+        "show_steam_owned_only": "",
+        "categories_selected_other": "",
+        "filters_applied_other": "",
+        "categories_selected_one": "",
+        "filters_applied_one": "",
+        "show_bundles_only": "",
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR помогает увеличить частоту кадров за счет увеличения масштаба разрешения в полноэкранном режиме. Качество изображения увеличивается с 5 до 1 за счет небольшого снижения производительности. Включение может повысить производительность.",
@@ -343,7 +519,10 @@
             "upscaleHeight": "Разрешение по высоте, используемое gamescope. Предполагается соотношение сторон 16:9.",
             "fpsLimiter": "Количество кадров в gamescope должно быть ограничено. Например: 60",
             "additionalOptions": "Дополнительные параметры командной строки для передачи в Gamescope.",
-            "forceGrabCursor": "Всегда использовать относительный режим мыши вместо перелистывания в зависимости от видимости курсора. (Полезно когда приложения продолжают теряют фокус)"
+            "forceGrabCursor": "Всегда использовать относительный режим мыши вместо перелистывания в зависимости от видимости курсора. (Полезно когда приложения продолжают теряют фокус)",
+            "hdr": "",
+            "windowType": "",
+            "adaptiveSync": ""
         },
         "title": {
             "accessibility": "Универсальный доступ",
@@ -369,13 +548,28 @@
             "close": "Закрыть Справку"
         },
         "msync": "Msync стремится снизить нагрузку на wineserver в играх с интенсивным использованием процессора. Включение может улучшить производительность поддерживаемых ядер Linux.",
-        "dxfpslimit": "Устанавливает ограничение частоты кадров для игр DXVK",
+        "dxfpslimit": "Устанавливает ограничение частоты кадров для игр DirectX (9-12)",
         "advertiseAvxForRosetta": "Включает поддержку набора инструкций AVX при запуске игр на Windows через транслятор Rosetta на компьютерах Mac с чипом Apple Silicon. Это может потребоваться для неких игр как Death Stranding которые требуют поддержку AVX.",
         "analytics": "Позволяет Heroic собирать 100% анонимные данные о использовании что-бы помочь улучшить приложение. Требует перезагрузки что-бы изменение вошло в силу.",
         "download_proton_steam": "При включении GE-Proton будет загружен непосредственно в папку с инструментами совместимости Steam, а не в папку Heroic по умолчанию. Будет использоваться папка Steam, заданная в параметре «Путь Steam по умолчанию» выше.",
         "wine-hdr": "HDR улучшает цвета, предоставляя более яркие блики и более глубокий контраст. Для работы HDR, дисплей и игра должны его поддерживать.",
         "wine-wayland": "Экспериментальный драйвер Wine-Wayland позволяет запускать игры по протоколу отображения Wayland. Включение драйвера может привести к сбоям в работе некоторых игр.",
-        "WoW64": "Режим Wine WoW64 позволяет запускать 32-битные игры Windows в 64-битной версии Wine. Включение режима может повысить производительность, но также может привести к сбоям в работе старых 32-битных игр."
+        "WoW64": "Режим Wine WoW64 позволяет запускать 32-битные игры Windows в 64-битной версии Wine. Включение режима может повысить производительность, но также может привести к сбоям в работе старых 32-битных игр.",
+        "nvidiaprime": {
+            "details": "Использовать выделенную видеокарту для рендеринга игры в системах с несколькими GPU. Необходимо только для игровых ноутбуков или настольных компьютеров, использующих для рендеринга headless GPU (NVIDIA Optimus, AMD CrossFire)",
+            "link": "Посмотреть более подробно в нашей вики"
+        },
+        "hide-window-on-protocol-launch": "Скрыть окно Heroic при запуске игры с внешнего ярлыка, например, используя функцию «Добавить в Steam».",
+        "dlssUpgrade": "",
+        "disableProtonFixes": "",
+        "fsr4Upgrade": "",
+        "nvapiMode": "",
+        "backupSaves": "",
+        "useOptiScaler": "",
+        "umuGameId": "",
+        "disableNTSync": "",
+        "hdrMode": "",
+        "aureliaLinuxRuntime": ""
     },
     "info": {
         "heroic": {
@@ -403,10 +597,19 @@
             "message": "Wine использует так называемый WINEPREFIX для инкапсуляции приложений Windows. Этот префикс содержит файлы конфигурации Wine и воспроизведение файловой иерархии диска C: (основной диск в ОС Windows). В этом воспроизведении диска C: хранятся файлы сохранения игр и зависимости, установленные с помощью winetricks."
         },
         "wine-path-invalid": "Wine Path недействителен, пожалуйста выберите другой.",
-        "wine-path-none-found": "Версия Wine не найдена, загрузите ее из Wine Manager"
+        "wine-path-none-found": "Версия Wine не найдена, загрузите ее из Wine Manager",
+        "steam-wineprefix": ""
     },
     "install": {
-        "path": "Выберите путь установки"
+        "path": "Выберите путь установки",
+        "anticheat": {
+            "details": "Подробности",
+            "hideDetails": ""
+        },
+        "dlc": {
+            "selectAllDescription": "",
+            "title": ""
+        }
     },
     "label": {
         "loading": "Загрузка",
@@ -422,7 +625,11 @@
             "list": "Переключить на список"
         },
         "hideAlphabetFilter": "Скрыть фильтр по алфавиту",
-        "showAlphabetFilter": "Показать алфавитный фильтр"
+        "showAlphabetFilter": "Показать алфавитный фильтр",
+        "gamesCount_one": "",
+        "gamesCount_other": "",
+        "alphabetFilter": "",
+        "backToTop": ""
     },
     "Library": "Библиотека",
     "loading": {
@@ -436,7 +643,43 @@
         "message": "Войдите с помощью своей платформы. Вы можете войти одновременно в несколько платформ.",
         "amazon": "Войти через Амазон",
         "old-mac": "Ваша версия macOS: {{version}}. Для входа требуется macOS 12 или новее.",
-        "zoom": "Вход в Zoom"
+        "zoom": "Вход в Zoom",
+        "itchio": "",
+        "button": "Войти",
+        "logout_confirm": {
+            "message": "Вы уверены, что хотите выйти?",
+            "title": "Выйти из аккаунта"
+        },
+        "title_amazon": "Amazon Games",
+        "title_epic": "Epic Games",
+        "title_gog": "GOG",
+        "gog_affiliate": {
+            "activate": "Активировать",
+            "confirm": {
+                "title": "",
+                "message": ""
+            }
+        },
+        "logged_in": "Войти",
+        "title_steam": "",
+        "description_amazon": "",
+        "description_steam": "",
+        "gog_support": "",
+        "title_itchio": "",
+        "browse_store": "",
+        "description_gog": "",
+        "description_zoom": "",
+        "description_itchio": "",
+        "title_zoom": "",
+        "description_epic": "",
+        "logged_in_as": "",
+        "status": {
+            "connected": "",
+            "connected_as": "",
+            "not_connected": ""
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Синхронизация завершена",
@@ -452,26 +695,29 @@
                 "steam": {
                     "corrupt": "{{game}} не удалось добавить для всех найденных пользователей Steam. Дополнительную информацию см. в журналах. Для вступления изменений в силу требуется перезапуск Steam.",
                     "success": "{{game}} был успешно добавлен в Steam. Для вступления изменений в силу требуется перезапуск Steam.",
-                    "title": "Добавлено в Steam"
+                    "title": "Добавлено в Steam",
+                    "success-no-restart": "{{game}} было успешно добавлено в Steam.",
+                    "already": ""
                 }
             },
             "remove": {
                 "steam": {
                     "corrupt": "{{game}} не удалось удалить у всех найденных пользователей Steam. Дополнительные сведения см. в журналах. Для вступления изменений в силу требуется перезапуск Steam.",
                     "success": "{{game}} был успешно удален из Steam. Для вступления изменений в силу требуется перезапуск Steam.",
-                    "title": "Удалено из Steam"
+                    "title": "Удалено из Steam",
+                    "success-no-restart": "{{game}} было успешно удалено из Steam."
                 }
             },
             "reparing": "Восстановление завершено"
         },
         "install": {
-            "canceled": "Установка прервана",
-            "error": "Установка не удалась",
+            "canceled": "Установка не выполнена",
+            "error": "Установка не выполнена",
             "finished": "Установка завершена",
             "imported": "Игра импортирована",
             "startInstall": "Установка начата",
             "failed": "Установка не выполнена",
-            "paused": "Установка приостановлена"
+            "paused": "Установка не выполнена"
         },
         "moved": "Перемещение завершено",
         "moving": "Перемещение игры",
@@ -496,7 +742,8 @@
         "ignore": "Ignore",
         "offline": "Не в сети",
         "offline-retry-in": "Не в сети. Повторная попытка через {{seconds}} секунд.",
-        "retrying": "Повтор"
+        "retrying": "Повтор",
+        "hint-label": ""
     },
     "Open": "Открыть",
     "options": {
@@ -505,20 +752,26 @@
             "placeHolderKey": "ИМЯ",
             "placeHolderValue": "Например: Путь/К/Дополнительным файлам",
             "title": "Переменные среды",
-            "value": "Значение"
+            "value": "Значение",
+            "placeHolderV": "ЗНАЧЕНИЕ"
         },
         "env_variables": {
             "error": {
                 "empty_key": "Имена переменных не могут быть пустыми",
                 "equal_sign_in_key": "Имена переменных не могут содержать знак \"=\"",
-                "space_in_key": "Имена переменных не могут содержать пробелы"
+                "space_in_key": "Имена переменных не могут содержать пробелы",
+                "duplicate_key": "Переменная с данным именем уже существует"
             },
             "example": "НЕ включайте знак \"=\", например: для такого параметра, как \"MY_FLAG=123\", установите MY_FLAG в ИМЯ и 123 в ЗНАЧЕНИЕ.",
-            "info": "Задать переменные среды для добавления к команде."
+            "info": "Задать переменные среды для добавления к команде.",
+            "add_new": "Добавить новую переменную",
+            "bulk_edit": "Массово редактировать",
+            "bulk_edit_error": "Некоторые переменные неверны. Пожалуйста, перепроверьте то что все строки соответствуют формату «КЛЮЧ=ЗНАЧЕНИЕ».",
+            "clear_all_confirm": "Вы уверены то что хотите очистить все переменные окружения?"
         },
         "gameargs": {
             "placeholder": "Вставьте сюда аргументы запуска",
-            "title": "Аргументы игры (Для запуска после команды):",
+            "title": "Аргументы игры (добавляются в команду запуска игры)",
             "error": {
                 "command": "Синтаксис %command% из Steam недопустим в качестве аргументов игры.",
                 "env": "Переменные окружения должны быть настроены в таблице ниже."
@@ -546,14 +799,18 @@
             "fpsLimiterNoFocus": "Ограничитель FPS (Вне фокуса)",
             "stretch": "Растягивание изображения",
             "additionalOptions": "Дополнительные опции",
-            "windowed": "Оконный"
+            "windowed": "Оконный",
+            "monitorResolution": "",
+            "upscaleMethod": "",
+            "windowType": ""
         }
     },
     "other": {
         "gogdl-version": "Версия GOGDL : ",
         "legendary-version": "Версия Legendary: ",
         "weblate": "Помогите перевести Heroic.",
-        "nile-version": "Версия Nile: "
+        "nile-version": "Версия Nile: ",
+        "aurelia-version": ""
     },
     "Other": "Другое",
     "placeholder": {
@@ -562,8 +819,10 @@
         "custom_themes_path": "Выберите путь для поиска пользовательских файлов CSS",
         "dxvkfpsvalue": "Целое положительное число (напр. 30, 60, ...)",
         "egs-prefix": "Префикс куда установлен EGS",
-        "prefered_language": "2-значный код (например: \"en\" или \"fr\")",
-        "alt-nile-bin": "Использование встроенного двоичного файла Nile..."
+        "prefered_language": "2-значный или 4-значный код (например: «fr» или «pt-BR»)",
+        "alt-nile-bin": "Использование встроенного двоичного файла Nile...",
+        "alt-aurelia-bin": "Используется встроенный Legendary...",
+        "umuGameId": ""
     },
     "platforms": {
         "linux": "Linux",
@@ -583,7 +842,8 @@
             "queued": "Очередь",
             "remove": "Удалить из загрузок",
             "pause": "Приостановить загрузку",
-            "resume": "Возобновить загрузку"
+            "resume": "Возобновить загрузку",
+            "paused": ""
         }
     },
     "Recent": "Запускались недавно",
@@ -630,7 +890,8 @@
             "removeConfirm": "Вы точно хотите удалить оверлей EOS?",
             "removeConfirmTitle": "Подтверждение удаления оверлея",
             "updateNow": "Обновить",
-            "updating": "Обновление..."
+            "updating": "Обновление...",
+            "description": ""
         },
         "esync": "Включить Esync",
         "exit-to-tray": "Сворачивать в системный трей",
@@ -690,9 +951,15 @@
                 "heroic": "Общий журнал Heroic",
                 "legendary": "Журнал Epic Games и Legendary",
                 "nile": "Журнал Amazon и Nile",
-                "zoom": "Логи Zoom"
+                "zoom": "Логи Zoom",
+                "itchio": "",
+                "steam": "",
+                "humble": ""
             },
-            "show-uploads": "Показать отправленные журналы"
+            "show-uploads": "Показать отправленные журналы",
+            "error": "Внутренняя ошибка чтения файла журнала",
+            "jump-to-start": "",
+            "jump-to-end": ""
         },
         "mangohud": "Включить Mangohud (требуется установленный Mangohud)",
         "manualsync": {
@@ -710,25 +977,22 @@
         "offlinemode": "Запускать игру в офлайн-режиме",
         "prefered_language": "Предпочтительный язык (код языка)",
         "preferSystemLibs": "Предпочитать системные библиотеки",
-        "primerun": {
-            "confirmation": {
-                "message": "В этой системе обнаружена только одна видеокарта. Обратите внимание, что эта опция предназначена для multi-GPU систем с безголовыми GPU (например, ноутбуков). В системах с одним GPU графический процессор используется автоматически, и включение этой опции может вызвать проблемы. Вы действительно хотите включить эту опцию?",
-                "title": "Обнаружен только 1 графический процессор"
-            },
-            "description": "Использовать выделенную видеокарту"
-        },
         "runexe": {
             "message": "Перетащите файлы сюда",
-            "title": "Запустить EXE в префиксе"
+            "title": "Запустить EXE в префиксе",
+            "description": ""
         },
         "savefolder": {
             "not-found": "Папка для сохранений не найдена, пожалуйста выберите ее вручную (нажмите, чтобы повторить)",
             "placeholder": "Выберите точную папку для сохранений игр",
-            "warning": "Пожалуйста, проверьте дважды, правильно ли указан путь (нажмите, чтобы повторить попытку)"
+            "warning": "Пожалуйста, проверьте дважды, правильно ли указан путь (нажмите, чтобы повторить попытку)",
+            "retry": "",
+            "title": "",
+            "detect-failed": ""
         },
         "select_theme": "Выбор темы",
         "showfps": "Показывать FPS (DX9, 10 и 11)",
-        "start-in-tray": "Запускать свернутым в трей",
+        "start-in-tray": "Запустить свернутым в трей",
         "steamruntime": "Использовать среду выполнения Steam",
         "winecrossoverbottle": "Бутылка CrossOver",
         "wineprefix": "Папка префикса Wine",
@@ -747,7 +1011,8 @@
             "automaticWinetricksFixes": "Автоматическое применение известных исправлений",
             "cometSupport": "Поддержка Comet",
             "umuSupport": "Использовать umu как среду Proton",
-            "zoomPlatform": "Поддержка платформы Zoom (только Linux)"
+            "zoomPlatform": "Поддержка платформы Zoom (только Linux)",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Отключить синхронизацию времени воспроизведения",
         "frameless-window": {
@@ -762,7 +1027,13 @@
             "enableUpscaling": "Включить масштабирование",
             "missingMsg": "GameScope не найден в PATH. Установите его или добавьте в PATH.",
             "enableForceGrabCursor": "Включить курсор принудительного захвата",
-            "warningFlatpak": "Не удалось найти совместимую версию Gamescope. Установите пакет Flatpak от Gamescope с версией выполнения {{runtimeVersion}} и перезапустите Heroic."
+            "warningFlatpak": "Не удалось найти совместимую версию Gamescope. Установите пакет Flatpak от Gamescope с версией выполнения {{runtimeVersion}} и перезапустите Heroic.",
+            "enableHDR": "Включить HDR",
+            "additionalOptionsWarning": "",
+            "additionalOptionsDocs": "",
+            "enableLimiter-description": "",
+            "enableAdaptiveSync": "",
+            "enableUpscaling-description": ""
         },
         "after-launch-script-path": "Выберите скрипт, который будет запускаться после выхода из игры",
         "msync": "Включить Msync",
@@ -802,17 +1073,245 @@
         "hdr": "Включить HDR",
         "no-tray-icon": "Скрыть значок в системном трее (требуется перезагрузка)",
         "verboseLogs": {
-            "description": "Включить подробные журналы"
+            "description": "Включить подробные журналы",
+            "hint": ""
         },
         "wineWayland": "Включить Wine-Wayland (экспериментальная функция) (версия Wine должна поддерживать эту функцию)",
         "WoW64": "Включить WoW64 (экспериментально)",
         "scripts": "Скрипты:",
-        "enable-quick-sync-menu": "Включить быструю синхронизацию сохранений на странице игры"
+        "enable-quick-sync-menu": "Включить быструю синхронизацию сохранений на странице игры",
+        "disable_gog_presence": "Отключить обновление статуса в GOG",
+        "start-in-console-mode": "Запустить в консольном режиме",
+        "hide-window-on-protocol-launch": "Скрыть окно Heroic при запуске игр с ссылки heroic:// links",
+        "nvidiaprime": {
+            "description": "Принудительно использовать дискретную видеокарту с NVIDIA Optimus или AMD Dynamic Switchable Graphics. Используйте только с играми на OpenGL или Vulkan."
+        },
+        "steamRuntime": {
+            "label": "Использовать среду выполнения Steam",
+            "noRuntimeOption": "None",
+            "defaultLabel": ""
+        },
+        "gamepad-repeat-frequency": "Частота повторений ввода с геймпада",
+        "gamepad-initial-repeat-delay": "Начальная задержка повтора ввода с геймпада",
+        "tools": {
+            "open": "Открыть",
+            "selectExe": "Выбрать EXE",
+            "running": ""
+        },
+        "minimizeOnLaunch": {
+            "description": ""
+        },
+        "autodxvk-description": "",
+        "framelessWindow": {
+            "description": ""
+        },
+        "start-in-console-mode-description": "",
+        "msync-description": "",
+        "winecfg": {
+            "description": ""
+        },
+        "experimental_features_description": {
+            "enableHelp": "",
+            "cometSupport": "",
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
+        },
+        "autoUpdateGames-description": "",
+        "analytics": {
+            "description": ""
+        },
+        "nvidiaPrime": {
+            "description": ""
+        },
+        "fsync-description": "",
+        "winetricks": {
+            "description": ""
+        },
+        "wow64": {
+            "description": ""
+        },
+        "hdr-description": "",
+        "showfps-description": "",
+        "hideChangelogsOnStartup-description": "",
+        "disableGOGAffiliate": "",
+        "allow-broken-anticheat": {
+            "description": ""
+        },
+        "autovkd3d-description": "",
+        "disableController": {
+            "description": ""
+        },
+        "addgamestosteam-description": "",
+        "mangohud-description": "",
+        "advertiseAvxForRosetta-description": "",
+        "ignoreGameUpdates-description": "",
+        "autodxvknvapi-description": "",
+        "disableDiscounts": "",
+        "exit-to-tray-description": "",
+        "playtimeSync": {
+            "description": ""
+        },
+        "dxfpslimit-description": "",
+        "darktrayicon": {
+            "description": ""
+        },
+        "download-no-https-description": "",
+        "discordRPC-description": "",
+        "preferSystemLibs-description": "",
+        "esync-description": "",
+        "disable-gog-presence": {
+            "description": ""
+        },
+        "enableFSRHack-description": "",
+        "offlinemode-description": "",
+        "checkForUpdatesOnStartup-description": "",
+        "disableUMU-description": "",
+        "gamemode-description": "",
+        "alt-aurelia-bin": "Выбрать другой исполняемый файл Legendary",
+        "steamLaunchTarget": {
+            "downloadBuild": "Загрузка",
+            "missingBuild": "Total Downloaded",
+            "missingRuntime": "VCRuntime не установлен",
+            "info": {
+                "none": "",
+                "runtime": "",
+                "host": ""
+            },
+            "native": "",
+            "runtime": "",
+            "installRuntime": "",
+            "none": "",
+            "automatic": "",
+            "fallback": "",
+            "title": "",
+            "host": "",
+            "installDone": "",
+            "platformSwitchNoteNow": "",
+            "steamRunning": "",
+            "platformSwitchNote": "",
+            "signInOpened": "",
+            "openingFailed": "",
+            "signIn": "",
+            "opening": ""
+        },
+        "disableGOGAffiliateDescription": "",
+        "addgamestosteam-real-description": "",
+        "maxworkers-description": "",
+        "addgamestoapplications-description": "",
+        "backups-restore-confirm": "",
+        "backups": "",
+        "wineWayland-description": "",
+        "useOptiScaler": "",
+        "backups-error-removed": "",
+        "disableNTSync": "",
+        "useOptiScaler-description": "",
+        "nvapiMode": {
+            "off": "",
+            "auto": "",
+            "label": "",
+            "force": ""
+        },
+        "disableProtonFixes-description": "",
+        "backups-restore-failed": "",
+        "hdrMode": {
+            "off": "",
+            "auto": "",
+            "force": "",
+            "label": ""
+        },
+        "umuGameId": "",
+        "maxSaveBackupSize": "",
+        "disableGuideButton": {
+            "description": ""
+        },
+        "backups-empty": "",
+        "wineprefix-save-warning": "",
+        "backups-current": "",
+        "disableNTSync-description": "",
+        "disableProtonFixes": "",
+        "backups-summary": "",
+        "backups-open-folder": "",
+        "backups-error-failed": "",
+        "backupSaves": "",
+        "backups-already-current-title": "",
+        "enable-controller-in-console-mode": "",
+        "backups-already-current-body": "",
+        "backups-restored-body": "",
+        "gamepad-deadzone": "",
+        "fsr4Upgrade-description": "",
+        "backupSize": "",
+        "dlssUpgrade-description": "",
+        "backups-error-incomplete": "",
+        "backups-restored-title": "",
+        "fsr4Upgrade": "",
+        "backupSaves-description": "",
+        "backups-error-location": "",
+        "disable_guide_button": "",
+        "dlssUpgrade": "",
+        "backups-restore-button": "",
+        "backups-restore": "",
+        "steam_linux_runtime": {
+            "enabled-description": "",
+            "enabled": "",
+            "auto-install-description": "",
+            "auto-install": ""
+        },
+        "windowsSteamRuntime": {
+            "openFailed": "",
+            "checking": "",
+            "loginOpened": "",
+            "notInstalled": "",
+            "running": "",
+            "notSignedIn": "",
+            "install": "",
+            "opening": "",
+            "signIn": "",
+            "ready": "",
+            "unsupported": "",
+            "openingFailed": "",
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
+        },
+        "units": "",
+        "steamPlatformSwitchInstall-description": "",
+        "units-description": "",
+        "windowsSteamPrefix": "",
+        "aureliaLinuxRuntime": {
+            "none": "",
+            "host": "",
+            "label": "",
+            "auto": "",
+            "autoNative": ""
+        },
+        "legendary-api-timeout": "",
+        "units-option-mb": "",
+        "legendary-api-timeout-description": "",
+        "units-option-mib": "",
+        "units-info": "",
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Никогда"
     },
     "settings": {
         "battlEyeRuntime": {
             "installing": "Установка среды выполнения BattlEye...",
-            "name": "Среда выполнения BattlEye AntiCheat"
+            "name": "Среда выполнения BattlEye AntiCheat",
+            "hint": ""
         },
         "clear-cache": "Очистить кэш Heroic",
         "copiedToClipboard": "Скопировано в буфер обмена!",
@@ -824,7 +1323,8 @@
                 "title": "Требуется GameMode"
             },
             "installing": "Установка среды выполнения EAC...",
-            "name": "Среда выполнения EasyAntiCheat"
+            "name": "Среда выполнения EasyAntiCheat",
+            "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
@@ -845,7 +1345,12 @@
             "wineExt": "Расширения Wine",
             "systemInformation": "Информация о системе",
             "gamescope": "Gamescope",
-            "legacy": "Старые"
+            "legacy": "Старые",
+            "categories": "Категории",
+            "tabs": "",
+            "runners": "",
+            "gamepad": "",
+            "importExport": ""
         },
         "open-config-file": "Открыть файл конфигурации",
         "reset-heroic": "Сброс Heroic",
@@ -868,7 +1373,7 @@
             "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "osVersion": "Версия {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (внутри Flatpak)",
-            "software": "ПО:",
+            "software": "Программное обеспечение:",
             "memoryStats": "Использовано {{percentUsed}}% ({{usedGib}} / {{totalGib}}",
             "systemModel": "Модель системы:",
             "showDetailed": "Показать подробные характеристики системы",
@@ -876,7 +1381,10 @@
             "copyToClipboard": "Копировать в буфер обмена",
             "heroicVersion": "Heroic: {{heroicVersion}}",
             "nileVersion": "Nile: {{nileVersion}}",
-            "cometVersion": "Версия Comet: {{cometVersion}}"
+            "cometVersion": "Версия Comet: {{cometVersion}}",
+            "memoryUsage": "",
+            "cpuCores": "",
+            "memoryPercent": ""
         },
         "experimental_features": {
             "title": "Экспериментальные возможности"
@@ -898,33 +1406,149 @@
                 "help2": "Информация о сторонних играх (оценки, совместимость со steam, howlongtobeat, pcgamingwiki, applegamingwiki)",
                 "help4": "Информация о библиотеке GOG (список игр, информация о диалоге установки, информация об API - т.е. требования)",
                 "help3": "Информация о библиотеке Legendary (список игр, информация о диалоге установки, информация об игре)",
-                "help5": "Информация о библиотеке Amazon (список игр, информация о диалоге установки)"
+                "help5": "Информация о библиотеке Amazon (список игр, информация о диалоге установки)",
+                "description": ""
             },
             "title": {
                 "resetHeroic": "Сброс Heroic",
-                "clearCache": "Очистить кэш"
+                "clearCache": "Очистить кэш",
+                "clearImagesCache": ""
             },
             "details": "Подробности",
             "resetHeroic": {
-                "help": "Это удалит все настройки и кэширование, но не удалит установленные игры или учетные данные Epic. Портативные версии (AppImage, WinPortable, ...) Heroic после этого необходимо перезапустить вручную."
+                "help": "Это удалит все настройки и кэширование, но не удалит установленные игры или учетные данные Epic. Портативные версии (AppImage, WinPortable, ...) Heroic после этого необходимо перезапустить вручную.",
+                "description": ""
+            },
+            "clearImagesCache": {
+                "description": ""
             }
         },
         "custom_css": {
             "title": "Пользовательские стили CSS"
         },
         "launchOptions": "Параметры запуска",
-        "legacy_warning": "Предупреждение: настройки на этой вкладке в основном устарели и могут не работать."
+        "legacy_warning": "Предупреждение: настройки на этой вкладке в основном устарели и могут не работать.",
+        "steamgriddb": {
+            "apikey": {
+                "title": "Ключ API для SteamGridDB",
+                "placeholder": "Введите ваш API ключ для SteamGridDB здесь",
+                "placeholder_saved": "Ключ сохранён. Нажмите, чтобы заменить, очистите чтобы, удалить"
+            },
+            "help": {
+                "description": "Для включения поиска обложек игр укажите собственный API-ключ SteamGridDB. Ключ хранится в зашифрованном виде, если ваша система это поддерживает. Получить его можно по адресу {{url}}"
+            }
+        },
+        "open-game-settings-file-hint": "Нажмите, чтобы открыть файл настроек игры",
+        "section": {
+            "downloads": "Загрузки",
+            "experimental": "Экспериментальные возможности",
+            "launch": "Параметры запуска",
+            "wineTools": "Инструменты",
+            "wineVersion": "Wine",
+            "environment": "",
+            "system": "",
+            "maintenance": "",
+            "behaviour": "",
+            "binaries": "",
+            "graphics": "",
+            "runtimes": "",
+            "gameplay": "",
+            "appearance": "",
+            "performance": "",
+            "locations": "",
+            "winePerformance": "",
+            "integrations": "",
+            "controller": "",
+            "language": "",
+            "privacy": "",
+            "steam": "",
+            "amazon": "Amazon Games",
+            "epic": "Epic Games",
+            "gog": "GOG",
+            "gamescopeAdditionalOptions": "Дополнительные опции",
+            "gamescopeDisplay": "",
+            "legacyGraphics": "",
+            "umu": "",
+            "anticheat": "",
+            "eosOverlay": "",
+            "gamescopeUpscaling": "",
+            "gamescopeLimiter": "",
+            "legacySync": ""
+        },
+        "pageSubtitle": {
+            "log": "",
+            "games_settings_defaults": "",
+            "general": "",
+            "systeminfo": "",
+            "advanced": "",
+            "gamepad": "",
+            "importExport": "",
+            "runners": ""
+        },
+        "clear-images-cache": "",
+        "gamepad": {
+            "button": {
+                "back": "Назад",
+                "guide": "Консольный режим",
+                "reset": "Сбросить к умолчанию",
+                "prevPage": "",
+                "unbound": "",
+                "alt": "",
+                "main": "",
+                "enter": "",
+                "context": "",
+                "nextPage": "",
+                "nextTab": "",
+                "prevTab": ""
+            },
+            "detected": {
+                "empty": "",
+                "custom": "",
+                "charging": "",
+                "full": "",
+                "device": "",
+                "mapping": "",
+                "index": "",
+                "discharging": "",
+                "copy": "",
+                "vendor": "",
+                "description": "",
+                "title": "",
+                "layout": "",
+                "battery": "",
+                "id": "",
+                "notReported": ""
+            },
+            "description": "",
+            "buttonMapping": {
+                "title": "",
+                "description": ""
+            }
+        },
+        "search": {
+            "placeholder": "",
+            "noResults": "",
+            "results": ""
+        },
+        "copySettings": {
+            "description": "",
+            "button": ""
+        }
     },
     "Settings": "Настройки",
     "sidebar": {
         "collapse": "Свернуть боковую панель",
-        "uncollapse": "Развернуть боковую панель"
+        "uncollapse": "Развернуть боковую панель",
+        "console": "Консольный режим",
+        "storesLogin": "Вход в магазин"
     },
     "status": {
         "installing": "Установка",
         "logging": "Вход…",
         "processing": "Обработка файлов, подождите",
-        "preparing_login": "Подготовка входа... "
+        "preparing_login": "Подготовка входа... ",
+        "installed": "Установлено",
+        "preparing": ""
     },
     "store": "Магазин Epic",
     "stores": "Магазины",
@@ -948,7 +1572,10 @@
         "show": "Показать"
     },
     "two_col_table": {
-        "save_hint": "Изменения в этой таблице не сохраняются автоматически. Нажмите кнопку +"
+        "save_hint": "Изменения в этой таблице не сохраняются автоматически. Нажмите кнопку +",
+        "add": "Добавить",
+        "edit": "Редактировать",
+        "remove": "Удалить"
     },
     "Update Available!": "Доступно обновление!",
     "userselector": {
@@ -959,14 +1586,18 @@
         "manageaccounts": "Аккаунты",
         "quit": "Выйти",
         "cancel": "Отмена",
-        "quitMessage": "Вы уверены, что хотите выйти?"
+        "quitMessage": "Вы уверены, что хотите выйти?",
+        "manage": ""
     },
     "webview": {
         "controls": {
             "back": "Назад",
             "forward": "Вперёд",
             "openInBrowser": "Открыть в браузере",
-            "reload": "Перезагрузить страницу"
+            "reload": "Перезагрузить страницу",
+            "home": "Перейти на домашнюю страницу магазина",
+            "enableGameInput": "",
+            "disableGameInput": ""
         }
     },
     "wine": {
@@ -975,7 +1606,14 @@
             "link": "Менеджер Wine",
             "not-found": "Версии Wine не найдены. Пожалуйста, нажмите на значок обновления, чтобы повторить попытку.",
             "title": "Менеджер Wine",
-            "unzipping": "Распаковка"
+            "unzipping": "Распаковка",
+            "search": "Поиск версий...",
+            "loading": "Загрузка версий Wine...",
+            "open_folder": "Открыть папку",
+            "update": "Обновление",
+            "settings": "Настройки",
+            "no-results": "По вашему запросу не найдено ни одной версии Wine.",
+            "subtitle": ""
         },
         "release": "Дата выхода",
         "size": "Размер",
@@ -1025,7 +1663,11 @@
     },
     "emptyLibrary": {
         "noResults": "Текущие фильтры не дали результатов.",
-        "noGames": "Ваша библиотека пуста.<br /><br />Нажмите <4>здесь</4> чтобы войти в ваши аккаунты Epic, GOG.com, или Amazon. После этого ваши игры будут показаны в Библиотеке.<br /><br />Чтобы использовать игры или приложения из других источников, нажмите <br /> чтобы добавить их вручную."
+        "noGames": "Ваша библиотека пуста.<br /><br />Нажмите <4>здесь</4> чтобы войти в ваши аккаунты Epic, GOG.com, или Amazon. После этого ваши игры будут показаны в Библиотеке.<br /><br />Чтобы использовать игры или приложения из других источников, нажмите <br /> чтобы добавить их вручную.",
+        "noResultsTitle": "Игры не найдены.",
+        "description": "",
+        "title": "",
+        "backupHint": ""
     },
     "adtraction-locked": {
         "dont-show-again": "Не показывать это предупреждение снова",
@@ -1046,7 +1688,10 @@
     },
     "wineExplanation": {
         "proton-ge": "GE-Proton - это вариант Proton, созданный Glorious Eggroll. Он предназначен для использования в Steam, но некоторые игры за пределами Steam могут работать лучше с этим вариантом. Он предоставляет в основном бесполезные для устранения неполадок логи.",
-        "wine-ge": "Wine-GE-Proton - это вариант Wine, созданный Glorious Eggroll. Он был объявлен устаревшим в пользу GE-Proton с лаунчером umu."
+        "gpt": "Game Porting Toolkit разработан компанией Apple и рекомендуется для компьютеров Mac на базе процессоров Apple Silicon M1+, лучше всего подходит для новых игр, использующих DX12.",
+        "wine-crossover": "Wine-Crossover основан на проекте Crossover OpenSource Wine и рекомендуется для компьютеров Mac с процессорами Intel, а также для игр с поддержкой DX11 и более старых версий.",
+        "wine-staging-macos": "Wine-Staging-macOS основан на основном проекте Wine и рекомендуется для компьютеров Mac с процессорами Intel, а также для игр с поддержкой DX11 и более старых версий, особенно в сочетании с инструментом DXMT.",
+        "proton-cachyos": "Proton-CachyOS — это вариант Proton, поддерживаемый командой CachyOS. Он включает в себя дополнительные инструменты, такие как DXVK-Sarek и D7VK."
     },
     "tour": {
         "back": "Назад",
@@ -1070,7 +1715,19 @@
                 "intro2": "Если библиотека пуста, обязательно войдите в систему, используя функцию «Управление учетными записями» на боковой панели, или добавьте свои собственные игры с помощью кнопки «Добавить игру» выше.",
                 "title": "Добро пожаловать в Heroic!",
                 "title2": "Управление библиотекой!"
-            }
+            },
+            "sectionActionsTitle": "",
+            "filterControls": "",
+            "welcomeTitle": "Ваша библиотека",
+            "gameCardTitle": "",
+            "endTitle": "",
+            "sectionActions": "",
+            "filterControlsTitle": "Категории и фильтры",
+            "actions": "",
+            "empty": "",
+            "actionsTitle": "",
+            "emptyTitle": "",
+            "searchTitle": "Поиск"
         },
         "next": "Следующий",
         "sidebar": {
@@ -1089,7 +1746,13 @@
                 "intro": "Добро пожаловать в Heroic! Эта боковая панель содержит все возможности навигации для изучения приложения.",
                 "title": "Боковая панель навигации"
             },
-            "wine": "Управляйте или загружайте новую версию Wine/Proton/GPTK для запуска игр Windows на Linux или macOS."
+            "wine": "Управляйте или загружайте новую версию Wine/Proton/GPTK для запуска игр Windows на Linux или macOS.",
+            "communityIntro": "",
+            "general": "",
+            "versionTitle": "Версия и помощь",
+            "communitySectionTitle": "Сообщество",
+            "welcomeTitle": "Добро пожаловать в Heroic!",
+            "generalTitle": "Основные"
         },
         "skip": "Пропустить",
         "startTour": "Начать тур"
@@ -1099,7 +1762,7 @@
         "enable": "Включить",
         "info": {
             "pt1": "Ради того что бы улучшить приложение, Heroic собирает анонимные на 100% данные.",
-            "pt2": "Heroic использует платформу с октрытым исходным кодом Plausible Analytics для сбора базовых данных: версия приложения, операционная система, подключенные магазины и страна.",
+            "pt2": "Heroic использует платформу аналитики с открытым исходным кодом Plausible Analytics, размещённую на серверах Heroic Team, для сбора базовых данных: версия приложения, операционная система, системная архитектура, дистрибутив Linux, подключенные магазины и страна.",
             "pt3": "Она никогда не будет собирать никаких личных данных, учитывая ваше имя пользователя, IP адрес, или эл. почту.",
             "pt4": "Эти данные используются для того, что бы дать нам понимание того на чем мы должны сосредоточиться далее, из-за наших ограниченных ресурсов и обратной связи от пользователей.",
             "pt5": "Plausible Analytics полностью соответствует GDPR, CCPA и PECR.",
@@ -1117,5 +1780,541 @@
     "zoom-store": "Магазин Zoom",
     "launch": {
         "options": "Параметры запуска..."
+    },
+    "discounts": {
+        "region": {
+            "countries": {
+                "IT": "Италия",
+                "ES": "Испания",
+                "FI": "Финляндия",
+                "GR": "Греция",
+                "RO": "Румыния",
+                "NO": "Норвегия",
+                "KR": "Южная Корея",
+                "US": "США",
+                "HU": "Венгрия",
+                "PT": "Португалия",
+                "NL": "Нидерланды",
+                "AU": "Австралия",
+                "TW": "Китайская Республика",
+                "IL": "Израиль",
+                "JP": "Япония",
+                "DK": "Дания",
+                "DE": "Германия",
+                "CZ": "Чехия",
+                "FR": "Франция",
+                "UA": "Украина",
+                "GB": "Великобритания",
+                "SE": "Швеция",
+                "CN": "Китайская Народная Республика",
+                "RU": "Россия",
+                "CA": "Канада",
+                "PL": "Польша",
+                "BR": "Бразилия",
+                "CH": "Швейцария",
+                "TR": "Турция",
+                "ZA": "ЮАР"
+            },
+            "auto": "Автоматически {{code}}",
+            "label": "Страна магазина"
+        },
+        "filters": {
+            "moreFilters": "Больше фильтров",
+            "ageRating": "Подходит по возрастным ограничениям",
+            "os": "Операционная система:",
+            "price": "Цена",
+            "activeCount_other": "{{count}} активных",
+            "hideDlcs": "Скрыть DLC",
+            "ageRatingOption": "Показать игры с рейтингом PEGI {{age}} или ниже",
+            "genres": "Жанры",
+            "activeCount_one": "{{count}} активна",
+            "lessFilters": "Меньше фильтров",
+            "rating": "Рейтинг",
+            "sort": "Сортировать по",
+            "genresPlaceholder": "Любой жанр",
+            "features": "Возможности",
+            "featuresPlaceholder": "Любые возможности",
+            "ageRatingAll": "Все",
+            "pageSize": "На каждой странице",
+            "releaseYear": "Год выпуска",
+            "platform": "Platform",
+            "hideOwned": "Скрыть игры из вашей библиотеки",
+            "wishlistOnly": "Только из вашего списка желаемого",
+            "platformAny": "",
+            "showMature": ""
+        },
+        "sidebar": "Скидки",
+        "sort": {
+            "priceDesc": "Цена: от максимальной до минимальной",
+            "trending": "Популярное",
+            "priceAsc": "Цена: от минимальной до максимальной",
+            "releaseDesc": "Дата релиза: от новых к старым",
+            "ratingAsc": "Рейтинг: с минимального до максимального",
+            "releaseAsc": "Дата релиза: от старых к новым",
+            "ratingDesc": "Рейтинг: с максимального до минимального",
+            "discount": "Большая скидкая"
+        },
+        "noMatches": "Нет ни одной игры, которая соответствует фильтрам.",
+        "aria": {
+            "pagination": "Нумерация страниц",
+            "rating": "Рейтинг {{rating}} из 10"
+        },
+        "error": "Невозможно загрузить скидки. Пожалуйста, попробуйте позже.",
+        "empty": "Пока игры со скидками не доступны.",
+        "loading": "Загрузка игр со скидками...",
+        "title": "",
+        "pagination": {
+            "prev": "Предыдущая"
+        },
+        "tabs": {
+            "label": "Store",
+            "all": "Все магазины"
+        },
+        "titleMulti": "Подробности",
+        "currency": {
+            "label": "Валюта"
+        },
+        "storeBadge": {
+            "gmgDrmHint": "Green Man Gaming — {{drm}} ключ, активированный вне Heroic",
+            "gmgHint": "Green Man Gaming — ключ для стороннего магазина, не устанавливается через Heroic",
+            "humbleHint": "Humble Bundle — ключ для стороннего магазина, не устанавливается через Heroic"
+        },
+        "view": {
+            "grid": "Сетка",
+            "label": "Режим просмотра",
+            "list": "Список"
+        },
+        "affiliateBanner": ""
+    },
+    "steamgriddb": {
+        "error": {
+            "no-games": "Игры не найдены.",
+            "no-grids": "Ни одной обложки не найдено для этой игры.",
+            "search": "Невозможно найти игру, пожалуйста проверьте ваш ключ API для SteamGridDB и попытайтесь снова",
+            "grids": "Невозможно отобразить обложки"
+        },
+        "picker": {
+            "search": "Поиск игр",
+            "title": "Обложки SteamGridDB",
+            "select-game": "Выберите игру:"
+        }
+    },
+    "console": {
+        "update": {
+            "hintPrefix": "",
+            "body": "",
+            "title": "",
+            "hintSuffix": ""
+        },
+        "sort": {
+            "label": "Сортировка",
+            "last_played": "Последний запуск",
+            "alpha_asc": "",
+            "alpha_desc": ""
+        },
+        "cancel": {
+            "hintSuffix": "3с для отмены",
+            "hintPrefix": "Удерживайте"
+        },
+        "quit": "Выйти из режима консоли",
+        "hints": {
+            "launch": "Запустить",
+            "sort": "Сортировка",
+            "navigate": "Навигация",
+            "quit": "Закрыть Heroic",
+            "change_store": "Сменить магазин",
+            "hold_quit": "",
+            "toggle_installed": ""
+        },
+        "launching": "Запускается",
+        "card": {
+            "needsUpdate": "Требуется обновление"
+        },
+        "filter": {
+            "sideload": "Другое",
+            "all": "Все"
+        },
+        "empty": "Установленных игр нет. Сначала установите что-нибудь.",
+        "games": "Установленные игры",
+        "quitApp": "Закрыть приложение",
+        "loading": "Загрузка вашей библиотеки…",
+        "cancelInstall": {
+            "title": "Отменить установку?",
+            "message": "Игра сейчас устанавливается. Отменить установку?"
+        },
+        "cancelUpdate": {
+            "title": "Отменить обновление?",
+            "message": "Игра сейчас загружается. Отменить текущее обновление?"
+        },
+        "install": {
+            "platform": "Platform",
+            "title": "Установить игру",
+            "wineLoading": "Загрузка…",
+            "path": "Установить в",
+            "wineMissing": "Не выбрано",
+            "wine": "Wine"
+        },
+        "removeFromQueue": {
+            "message": "Эта игра стоит в очереди на загрузку. Удалить её из очереди?"
+        },
+        "confirm": {
+            "enter": "",
+            "message": "",
+            "title": ""
+        },
+        "launchErrorNotLoggedIn": "",
+        "launchError": "",
+        "launchErrorPrefix": "",
+        "quitting": "",
+        "close": {
+            "hintSuffix": ""
+        },
+        "quitHold": {
+            "hintSuffix": ""
+        }
+    },
+    "next": "Следующий",
+    "common": {
+        "add": "Добавить",
+        "cancel": "Отмена",
+        "warning": "Предупреждение",
+        "clear_all": "Очистить всё",
+        "confirm": "Подтвердить",
+        "duplicate": "Дублировать",
+        "edit": "Редактировать",
+        "remove": "Удалить",
+        "save": "Сохранить"
+    },
+    "General": "Основные",
+    "Community": "Сообщество",
+    "affiliate": {
+        "gogPrompt": {
+            "title": "Поддержите Heroic при помощи покупок через GOG",
+            "toggle": "Использование партнёрских ссылок GOG",
+            "description": "Heroic может использовать партнерские ссылки GOG при посещении вами магазина GOG. Если вы совершите покупку, перейдя в магазин через Heroic, GOG выплатит нам небольшую комиссию — для вас это не повлечет никаких дополнительных расходов. Мы не видим и не отслеживаем, какие именно игры вы покупаете, а также любую другую информацию о ваших покупках: GOG получает лишь сведения о том, что пользователь перешел из Heroic. По умолчанию эта функция отключена; вы можете изменить настройки в любой момент в разделе дополнительных параметров Heroic."
+        },
+        "humblePrompt": {
+            "toggle": "Использование партнёрских ссылок Humble Bundle",
+            "description": "При посещении магазина Humble Store через Heroic могут использоваться партнерские ссылки Humble Bundle. Если вы совершите покупку, перейдя по такой ссылке из Heroic, Humble выплатит нам небольшую комиссию — для вас это не повлечет никаких дополнительных расходов. Мы не видим и не отслеживаем, какие именно игры вы приобретаете. По умолчанию эта функция отключена; вы можете изменить настройки в любой момент в разделе дополнительных параметров Heroic.",
+            "title": "Поддержите Heroic при помощи покупок через Humble Bundle"
+        }
+    },
+    "Accounts": "",
+    "itchio-store": "",
+    "Update available!": "Доступно обновление!",
+    "support": {
+        "actions": {
+            "open": "Открыть",
+            "sendEmail": "",
+            "shop": "",
+            "copyEmail": ""
+        },
+        "title": "Поддержать нас",
+        "donations": {
+            "github": {
+                "description": ""
+            },
+            "kofi": {
+                "description": ""
+            },
+            "description": "",
+            "paypal": {
+                "description": ""
+            },
+            "patreon": {
+                "description": ""
+            },
+            "title": "Пожертвования"
+        },
+        "affiliates": {
+            "title": "",
+            "gmg": {
+                "description": ""
+            },
+            "humble": {
+                "description": ""
+            },
+            "description": "",
+            "gog": {
+                "description": ""
+            }
+        },
+        "email": {
+            "label": "Электронная почта"
+        },
+        "tags": {
+            "gameKeys": "",
+            "tip": "",
+            "bundles": "",
+            "sponsor": "Спонсор",
+            "membership": "Членство",
+            "drmFree": "",
+            "donation": "Пожертвование"
+        },
+        "description": "",
+        "partnerships": {
+            "title": "",
+            "description": ""
+        },
+        "headline": ""
+    },
+    "cloudSync": {
+        "back": "Назад",
+        "button": {
+            "download": "Загрузка",
+            "sync": "Синхронизировать",
+            "upload": "Загрузить",
+            "view": "",
+            "keep": ""
+        },
+        "column": {
+            "file": "Фильтр",
+            "size": "Размер",
+            "modified": ""
+        },
+        "never": "Никогда",
+        "count": {
+            "failed_other": "",
+            "failed_one": "",
+            "skipped_one": "",
+            "conflicts_other": "",
+            "conflicts_one": "",
+            "skipped_other": ""
+        },
+        "hint": {
+            "checking": "",
+            "cloudCopy": "",
+            "firstUpload": "",
+            "replaceCloud": "",
+            "lastSync": "",
+            "neverSynced": "",
+            "discardCloud": "",
+            "fileCount_one": "{{count}} файлов · {{size}}",
+            "cloudEmpty": "",
+            "fileCount_other": "{{count}} файлов · {{size}}"
+        },
+        "state": {
+            "ok": "",
+            "failed": "",
+            "syncing": "",
+            "unknown": "",
+            "conflicts": "",
+            "incomplete": ""
+        },
+        "syncing": "",
+        "genericIssue": "",
+        "noFiles": "",
+        "section": {
+            "files": "",
+            "actions": ""
+        },
+        "pull": "",
+        "keepLocal": "",
+        "sync": "",
+        "keepCloud": "",
+        "viewFiles": "",
+        "push": "",
+        "lastSync": ""
+    },
+    "changelog": {
+        "view_full": ""
+    },
+    "import-export": {
+        "action": {
+            "download": "Загрузка",
+            "browse": "",
+            "ignore": "",
+            "defaultPrefix": "",
+            "skip": ""
+        },
+        "back": "Назад",
+        "close": "Закрыть",
+        "installed-games": "Установленные игры",
+        "next": "Следующий",
+        "per-game": "Настройки игры",
+        "platform": "Platform",
+        "rollback": {
+            "saved": "Сохранить",
+            "run": "",
+            "confirm-title": "",
+            "done": "",
+            "hint": "",
+            "confirm-message": "",
+            "failed": "",
+            "running": ""
+        },
+        "stage": {
+            "credentials": "Вход в магазин",
+            "globalSettings": "Глобальные настройки",
+            "perGameSettings": "Настройки игры",
+            "categories": "",
+            "playtime": "",
+            "libraryCache": "",
+            "sideloadLibrary": "",
+            "wineMetadata": ""
+        },
+        "step3": {
+            "title": "Глобальные настройки",
+            "overwrite": "",
+            "playtime_one": "",
+            "none": "",
+            "playtimeHint": "",
+            "categories_other": "",
+            "playtime_other": "",
+            "overwriteBody": "",
+            "categoriesHint": "",
+            "toggle": "",
+            "categories_one": ""
+        },
+        "step4": {
+            "none": "Нет ни одной игры, которая соответствует фильтрам.",
+            "selectAll": "Выбрать все",
+            "filter": "",
+            "title": "",
+            "selectAllGames": "",
+            "selected": "",
+            "deselectAll": ""
+        },
+        "step5": {
+            "title": "Вход в магазин",
+            "include": "",
+            "found": "",
+            "missing": "",
+            "hint": ""
+        },
+        "step6": {
+            "prefixPath": "Префикс Wine",
+            "wine-downloadable": "Загрузка",
+            "wine-unavailable": "Нет доступных DLC",
+            "prefixPathsHint": "",
+            "installedOKHint": "",
+            "prefixPathsSummary_other": "",
+            "prefixPathsSummary_one": "",
+            "installPathsHint": "",
+            "installPathsSummary_other": "",
+            "wineSummary_one": "",
+            "downloadMissing": "",
+            "wineSummary_other": "",
+            "allGood": "",
+            "installedOKSummary_other": "",
+            "wineHint": "",
+            "installPathsSummary_one": "",
+            "installedOKSummary_one": "",
+            "title": ""
+        },
+        "steps": {
+            "credentials": "Вход в магазин",
+            "done": "Готово",
+            "global-settings": "Глобальные настройки",
+            "per-game": "Настройки игры",
+            "library-system": "",
+            "summary": "",
+            "pick-file": ""
+        },
+        "summaryValue": "Значение",
+        "version": "Версия Heroic",
+        "wine-versions": "Версия Wine",
+        "step7": {
+            "applying": "",
+            "wine-busy-hint": "",
+            "queued_one": "",
+            "rollback-hint": "",
+            "restart-body": "",
+            "restart-title": "",
+            "wine-progress-title": "",
+            "queued_other": "",
+            "success": "",
+            "failure": "",
+            "restart-btn": "",
+            "wine-progress-body": ""
+        },
+        "invalid-backup": "",
+        "step1": {
+            "hint": "",
+            "found": "",
+            "none": "",
+            "title": "",
+            "placeholder": ""
+        },
+        "export": {
+            "summary_other": "",
+            "run": "",
+            "summary_one": "",
+            "output": "",
+            "title": "",
+            "filename": "",
+            "output-placeholder": "",
+            "running": "",
+            "hint": "",
+            "done": "",
+            "failed": "",
+            "pickDir": ""
+        },
+        "categories": "",
+        "import": {
+            "hint": "",
+            "row": "",
+            "open": "",
+            "title": ""
+        },
+        "platform-limitations": {
+            "paths": "",
+            "works": "",
+            "settings": "",
+            "title": "",
+            "wine": ""
+        },
+        "applying": "",
+        "summaryProperty": "",
+        "apply": "",
+        "validating": "",
+        "wizard-title": "",
+        "created": "",
+        "step2": {
+            "title": ""
+        },
+        "sideloaded": "",
+        "pick-backup": "",
+        "unsupported-format": "",
+        "different-platform": ""
+    },
+    "uncategorized": "Без категории",
+    "zoom": {
+        "collections": {
+            "back": "Назад",
+            "gameGroup": "Название игры",
+            "close": "Закрыть",
+            "extrasSummary_other": "{{count}} файлов · {{size}}",
+            "noBuild": "",
+            "noBuildHint": "",
+            "title": "",
+            "extrasGroup": "",
+            "loading": "Загрузка файлов…",
+            "extrasSummary_one": "{{count}} файлов· {{size}}",
+            "selectedTotal": "",
+            "selectOne": "",
+            "changePlatform": "",
+            "loadError": "",
+            "noFiles": "",
+            "retry": "Попробуйте снова",
+            "description": ""
+        }
+    },
+    "carousel": {
+        "slide": "",
+        "show": "",
+        "roleDescription": "",
+        "pause": "",
+        "position": "",
+        "play": "",
+        "next": "Следующая страница",
+        "previous": "Предыдущая страница",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

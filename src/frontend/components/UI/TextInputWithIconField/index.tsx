@@ -10,10 +10,12 @@ interface TextInputWithIconFieldProps {
   onIconClick: () => void
   afterInput?: ReactNode
   label?: string
+  info?: ReactNode
   placeholder?: string
   disabled?: boolean
   extraClass?: string
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void
+  onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void
 }
 
 const TextInputWithIconField = ({

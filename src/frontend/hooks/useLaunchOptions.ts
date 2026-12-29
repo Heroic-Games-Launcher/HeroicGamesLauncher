@@ -7,17 +7,32 @@ interface UseLaunchOptionsProps {
   runner: Runner | undefined
   lastUsedOption?: LaunchOption
   onSelectionChange?: (option: LaunchOption | undefined, index: number) => void
+  // Refetches once a game gets installed
+  isInstalled?: boolean
 }
 
 export const useLaunchOptions = ({
   appName,
   runner,
   lastUsedOption,
-  onSelectionChange
+  onSelectionChange,
+  isInstalled
 }: UseLaunchOptionsProps) => {
   const { t } = useTranslation('gamepage')
   const [launchOptions, setLaunchOptions] = useState<LaunchOption[]>([])
   const [selectedIndex, setSelectedIndex] = useState(-1)
+  const [reloads, setReloads] = useState(0)
+
+  // A Steam game's options depend on the version picked to launch
+  useEffect(() => {
+    const onTargetChanged = (event: CustomEvent<{ appName: string }>) => {
+      if (event.detail.appName === appName) setReloads((count) => count + 1)
+    }
+    window.addEventListener('steam-launch-target-changed', onTargetChanged)
+    return () => {
+      window.removeEventListener('steam-launch-target-changed', onTargetChanged)
+    }
+  }, [appName])
 
   // Fetch launch options
   useEffect(() => {
@@ -37,7 +52,7 @@ export const useLaunchOptions = ({
     if (appName && runner) {
       void fetchOptions()
     }
-  }, [appName, runner])
+  }, [appName, runner, isInstalled, reloads])
 
   // Find and set the previously used option
   useMemo(() => {

@@ -106,6 +106,10 @@ type CustomAttributeType =
   | 'extraLaunchOption_001_Name'
   | 'ThirdPartyManagedApp'
   | 'AdditionalCommandLine'
+  | 'ThirdPartyManagedProvider'
+  | 'GameID'
+  | 'RegistryKey'
+  | 'RegistryPath'
 
 interface CustomAttributeValue {
   type: 'STRING'
@@ -242,4 +246,15 @@ export interface SelectiveDownload {
   name: string
   description: string
   required?: boolean
+}
+
+export interface EpicPlaytimeSession {
+  appName: string
+  startTime: string
+  endTime: string
+}
+
+export interface EpicPlaytimeQueueItem {
+  session: EpicPlaytimeSession
+  accountId?: string
 }
