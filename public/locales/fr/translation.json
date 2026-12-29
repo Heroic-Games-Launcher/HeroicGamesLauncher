@@ -14,10 +14,10 @@
         "disable_animations": "Désactiver les animations de l'interface",
         "section": {
             "library": "Bibliothèque",
-            "motion": "",
-            "appearance": ""
+            "motion": "Mouvement & interactions",
+            "appearance": "Apparence"
         },
-        "subtitle": ""
+        "subtitle": "Ajuster l'aspect et le comportement d'Heroic"
     },
     "add_game": "Ajouter un jeu",
     "All": "Tout",
@@ -29,14 +29,14 @@
         "status": "État",
         "title": "Ce jeu inclut un logiciel anti-triche",
         "multiplayer_may_not_work": "Les éléments multijoueur pourraient ne pas fonctionner en raison d'une incompatibilité (volontaire ou accidentelle) causée par un dispositif anti-triche.",
-        "removed": "",
+        "removed": "Anticheat retiré",
         "fortnite_linux": {
-            "continue_installation": "",
-            "caveat": "",
-            "title": "",
-            "tracker_note": "",
-            "body": "",
-            "guide": ""
+            "continue_installation": "Continer l'installation",
+            "caveat": "Le Steam Deck et SteamOS ne sont pas compatibles avec Fortnite pour l'instant.",
+            "title": "Fortnite sur Linux (bêta)",
+            "tracker_note": "AreWeAntiCheatYet pourrait encore indiquer Fortnite comme non-compatible.",
+            "body": "Epic a activé Easy Anti-Cheat pour Fortnite sur Linux. Fortnite fonctionne dans Heroic via Proton sur les systèmes qui correspondent aux critères d'Epic: Secure Boot (en utilisant les clés signés de votre distro), TPM 2.0, et IOMMU activé.",
+            "guide": "Lire le guide de configuration Linux d'Epic"
         }
     },
     "box": {
@@ -114,11 +114,11 @@
                 "title": "Erreur Steam",
                 "running": "Steam est en fonctionnement. Fermer Steam et réessayer, ou relancer Steam pour permettre à Heroic de gérer les raccourcis lorsque Steam fonctionne.",
                 "running-gamemode": "Un unique redémarrage de Steam est nécessaire pour que Heroic puisse gérer les raccourcis Steam sur cet appareil. Redémarrer Steam et réessayez.",
-                "exe-not-found": "",
-                "no-windows-build": "",
-                "language-change": "",
-                "language-change-unknown": "",
-                "wine-not-ready": ""
+                "exe-not-found": "L’exécutable du jeu n'a pas été trouvé à {{path}}",
+                "no-windows-build": "Ce jeu Steam n'a pas de lanceur Windows à démarrer.",
+                "language-change": "Impossible de changer la langue de {{game}}",
+                "language-change-unknown": "Aurelia n'as pas donné de raisons. Les détails sont dans le journal Steam.",
+                "wine-not-ready": "Wine n'est pas configuré correctement pour ce jeu."
             },
             "executableNotFound": "Exécutable non trouvé",
             "executableNotFoundMessage": "Heroic n'est pas parvenu à localiser l'exécutable de ce jeu. Veuillez le définir manuellement dans les paramètres du jeu.",
@@ -132,11 +132,11 @@
                     "title": "Erreur lors du retrait du jeu de Steam"
                 }
             },
-            "steam-running": "",
+            "steam-running": "Steam est en cours d’exécution. Fermer Steam, puis réessayez.",
             "steam-platform-switch": {
-                "title": ""
+                "title": "Impossible de changer la version du jeu"
             },
-            "steam-move-no-library": ""
+            "steam-move-no-library": "Choisissez une collection Steam où déplacer le jeu."
         },
         "info": {
             "update": {
@@ -218,12 +218,12 @@
             },
             "itchio": {
                 "installer": {
-                    "message": "",
-                    "title": ""
+                    "message": "Heroic a détecté que l'exécutable pour \"{{title}}\" est un installateur ({{exe}}).\n\nHeroic va essayer de le lancer en arrière-plan et d'installer le jeu dans:\n{{path}}\n\nSi le jeu ne se lance pas après l'installation, ouvrer les paramètres du jeu > avancé > exe alternatif et choisissez le bon exécutable du jeu.\n\nContinuer le lancement ?",
+                    "title": "Installateur détecté"
                 }
             },
             "steam": {
-                "dlcChangeFailed": ""
+                "dlcChangeFailed": "Steam n'a pas réussi à appliquer les changements de DLC pour {{ids}} après {{attempts}} essais. Réactivez les DLC pour réessayer."
             }
         },
         "wineprefix": "Sélectionner le répertoire du préfixe Wine",
@@ -239,26 +239,26 @@
         "cancel": "Annuler",
         "steam": {
             "cloudIncomplete": {
-                "message": "",
-                "title": ""
+                "message": "Tout les sauvegardes cloud de {{game}} n'ont pas pu être téléchargées, les sauvegardes de ce PC sont donc incomplètes. Jouer maintenant pourrait écraser la progression manquante dans le Cloud.\n\n{{details}}",
+                "title": "Sauvegardes Steam Cloud incomplètes"
             },
             "cloudConflict": {
-                "title": "",
-                "keepCloud": "",
-                "keepLocal": "",
-                "message": ""
+                "title": "Conflit de sauvegarde Steam Cloud",
+                "keepCloud": "Garder la sauvegarde cloud",
+                "keepLocal": "Garder la sauvegarde locale",
+                "message": "Les sauvegardes cloud et locales de {{game}} sont différentes, choisissez laquelle garder:\n\n{{files}}"
             }
         },
-        "choose-aurelia-binary": "",
+        "choose-aurelia-binary": "Sélectionner le binaire Aurelia",
         "saveConflict": {
-            "title": "",
-            "keepCloud": "",
-            "keepLocal": "",
-            "message": "",
-            "detail": "",
+            "title": "Conflit de sauvegarde",
+            "keepCloud": "Utiliser les sauvegardes cloud",
+            "keepLocal": "Utiliser les sauvegardes locales",
+            "message": "Les copies cloud et locales de {{game}} sont différentes. Choisissez lesquelles garder.",
+            "detail": "Utiliser les sauvegardes locales de ce PC va remplacer définitivement la sauvegarde cloud. Les sauvegardes cloud ne sont pas incluses dans les archives locales.",
             "cancel": "Annuler"
         },
-        "windowsSteamPrefix": ""
+        "windowsSteamPrefix": "Sélectionner le dossier du préfixe Windows pour Steam"
     },
     "button": {
         "cancel": "Annuler",
@@ -269,12 +269,12 @@
         "unsync": "Désynchroniser",
         "continue": "Continuer",
         "close": "Fermer",
-        "backToLibrary": ""
+        "backToLibrary": "Retour à la bibliothèque"
     },
     "controller": {
         "hints": {
             "back": "Retour",
-            "backspace": "Backspace",
+            "backspace": "Effacer",
             "close_dialog": "Fermer la fenêtre",
             "close_keyboard": "Faire disparaître le clavier",
             "close_options": "Fermer « Options »",
@@ -295,8 +295,8 @@
             "search": "Rechercher",
             "url_bar": "Barre d'adresse",
             "move_focus": "Changer le focus",
-            "switch_tab": "",
-            "toggle": ""
+            "switch_tab": "Changer d'onglet",
+            "toggle": "Activer/Désactiver"
         }
     },
     "docs": "Documentation",
@@ -309,7 +309,7 @@
             "disk": "Disque",
             "speed": "Téléchargement",
             "unit": "",
-            "disk-write": ""
+            "disk-write": "Écriture sur le disque"
         },
         "link": "Téléchargements",
         "queue": {
@@ -318,24 +318,24 @@
             "start-time": "Commencé le",
             "type": "Type",
             "status": "État",
-            "move-up": "",
-            "move-down": ""
+            "move-up": "Monter",
+            "move-down": "Descendre"
         },
         "title": "Téléchargements",
         "ETA": "Temps estimé",
         "empty": {
             "queue": {
-                "description": "",
-                "title": ""
+                "description": "Les téléchargements que vous lancez pendant qu'un autre est en cours attendent ici.",
+                "title": "La liste est vide"
             },
-            "current": ""
+            "current": "La progression des jeux que vous installez ou mettez à jour s'affichera ici."
         },
-        "pageSubtitle": "",
+        "pageSubtitle": "Ce qui s'installe actuellement, ce qui arrivera après et ce qui a déjà été fait",
         "limit": {
-            "label": "",
-            "unlimited": "",
-            "tooltip": "",
-            "short": ""
+            "label": "Limite de débit",
+            "unlimited": "Illimité",
+            "tooltip": "Limite de téléchargement : {{limit}} (≈{{speed}})",
+            "short": "Limite {{value}}"
         },
         "screen-off-error": {
             "message": "",
@@ -356,7 +356,7 @@
     "Epic Games": "Epic Games",
     "error": {
         "recovery": "",
-        "version-caption": "Version d'Heroic",
+        "version-caption": "Heroic {{version}}",
         "context": {
             "error": "Erreur",
             "game": "Jeux",
@@ -1094,7 +1094,7 @@
             "wine_selector_warning": "Les versions de Proton distribuées par Valve sont ignorées par défaut ; activez-les dans le menu des options globales avancées"
         },
         "WoW64": "Forcer le nouveau mode WoW64",
-        "scripts": "Scripts :",
+        "scripts": "Scripts",
         "enable-quick-sync-menu": "Inclure le menu des sauvegardes rapides sur la page de description des jeux",
         "disable_gog_presence": "Désactiver la mise à jour de GOG Présence",
         "start-in-console-mode": "Démarrer en mode Console",
@@ -1377,26 +1377,26 @@
             "not_supported": "Ce jeu n'est pas compatible avec la synchronisation des sauvegardes."
         },
         "systemInformation": {
-            "cpu": "Processeurs :",
-            "gpuWithNumber": "Processeur graphique {{number}} :",
+            "cpu": "Processeurs",
+            "gpuWithNumber": "GPU {{number}}",
             "cpuDescription": "{{numOfCores}}x {{modelName}}",
             "legendaryVersion": "Legendary : {{legendaryVersion}}",
             "systemSpecifications": "Configuration matérielle :",
             "steamDeck": "Steam Deck {{model}}",
             "gpuDriver": "Pilote : {{driverVersion}}",
-            "os": "Système d'exploitation :",
-            "gpu": "Processeur graphique :",
+            "os": "Système d'exploitation",
+            "gpu": "Processeur graphique",
             "gogdlVersion": "Gogdl : {{gogdlVersion}}",
             "osVersion": "Version {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (à l'intérieur de Flatpak)",
-            "software": "Logiciel :",
+            "software": "Logiciel",
             "memoryStats": "{{percentUsed}}% utilisés ({{usedGib}} / {{totalGib}}",
             "showDetailed": "Afficher les caractéristiques détaillées du système",
-            "memory": "Mémoire vive :",
+            "memory": "Mémoire vive",
             "copyToClipboard": "Copier dans le presse-papier",
             "heroicVersion": "Heroic : {{heroicVersion}}",
             "nileVersion": "Nile : {{nileVersion}}",
-            "systemModel": "Modèle du système :",
+            "systemModel": "Modèle du système",
             "cometVersion": "Comet : {{cometVersion}}",
             "memoryUsage": "",
             "cpuCores": "",
@@ -1858,8 +1858,8 @@
             "platform": "Système",
             "hideOwned": "Cacher les articles possédés",
             "wishlistOnly": "Liste de souhaits uniquement",
-            "platformAny": "",
-            "showMature": ""
+            "platformAny": "Tous les systèmes",
+            "showMature": "Montrer le contenu inapproprié"
         },
         "sidebar": "Détails",
         "sort": {
@@ -1902,7 +1902,7 @@
             "label": "Mode d'affichage",
             "list": "Liste"
         },
-        "affiliateBanner": ""
+        "affiliateBanner": "Les liens sur cette page sont des liens affiliés. Acheter des jeux via ces liens aide à financer le développement d'Heroic."
     },
     "steamgriddb": {
         "error": {
@@ -1927,8 +1927,8 @@
         "sort": {
             "label": "Trier",
             "last_played": "Dernière session le",
-            "alpha_asc": "",
-            "alpha_desc": ""
+            "alpha_asc": "A → Z",
+            "alpha_desc": "Z → A"
         },
         "cancel": {
             "hintSuffix": "3s pour annuler",
@@ -1941,8 +1941,8 @@
             "navigate": "Navigation",
             "quit": "Quitter",
             "change_store": "Changer de boutique",
-            "hold_quit": "",
-            "toggle_installed": ""
+            "hold_quit": "Maintenir pour quitter",
+            "toggle_installed": "Afficher/Cacher Installés"
         },
         "launching": "Lancement",
         "card": {
@@ -1976,19 +1976,19 @@
             "message": "Ce jeu est dans la file d'attente des téléchargements. Le retirer de la file d'attente ?"
         },
         "confirm": {
-            "enter": "",
-            "message": "",
-            "title": ""
+            "enter": "Entrer en Mode Console",
+            "message": "Le Mode Console est une interface plein écran, compatible avec les manettes. La barre latérale et les contrôles de la fenêtre seront cachés.",
+            "title": "Entrer en Mode Console ?"
         },
-        "launchErrorNotLoggedIn": "",
-        "launchError": "",
-        "launchErrorPrefix": "",
-        "quitting": "",
+        "launchErrorNotLoggedIn": "Échec du lancement du jeu. Vous devez vous connecter sur Steam avant.",
+        "launchError": "Échec du lancement du jeu. Vérifier le journal pour plus de détails.",
+        "launchErrorPrefix": "Échec du lancement du jeu :",
+        "quitting": "Quitter console",
         "close": {
-            "hintSuffix": ""
+            "hintSuffix": "pendant 3s pour fermer le jeu"
         },
         "quitHold": {
-            "hintSuffix": ""
+            "hintSuffix": "pendant 3s pour quitter"
         }
     },
     "next": "Suivant",
@@ -2004,17 +2004,17 @@
         "clear_all": "Tout effacer"
     },
     "General": "Général",
-    "Community": "",
+    "Community": "Communauté",
     "affiliate": {
         "gogPrompt": {
-            "title": "",
-            "toggle": "",
-            "description": ""
+            "title": "Soutenir Heroic via vos achats GOG",
+            "toggle": "Utiliser les liens affiliés GOG",
+            "description": "Heroic peut utiliser des liens affiliés quand vous visitez la boutique GOG. Si vous faites un achat après avoir accédé à la boutique via Heroic, GOG nous partage une petite commission - qui ne vous coûte rien. Nous ne voyons et n'enregistrons pas quels jeux vous achetez, ou aucune autre information à propos de vos achats; GOG sait seulement que quelqu'un est venu grâce à Heroic. Cela est désactivé par défaut, et vous pouvez le changer quand vous voulez dans les paramètres avancés d'Heroic."
         },
         "humblePrompt": {
-            "toggle": "",
-            "description": "",
-            "title": ""
+            "toggle": "Utiliser les liens affiliés Humble Bundle",
+            "description": "Heroic peut utiliser des liens affiliés quand vous visitez la boutique Humble. Si vous faites un achat après avoir accédé à la boutique via Heroic, Humble nous partage une petite commission - qui ne vous coûte rien. Nous ne voyons et n'enregistrons pas quels jeux vous achetez. Cela est désactivé par défaut, et vous pouvez le changer quand vous voulez dans les paramètres avancés d'Heroic.",
+            "title": "Soutenir Heroic via vos achats Humble"
         }
     },
     "Accounts": "",
@@ -2112,26 +2112,26 @@
             "fileCount_other": "{{count}} fichiers · {{size}}"
         },
         "state": {
-            "ok": "",
-            "failed": "",
-            "syncing": "",
-            "unknown": "",
-            "conflicts": "",
-            "incomplete": ""
+            "ok": "Les sauvegardes Steam Cloud sont à jour",
+            "failed": "Échec de la synchronisation Steam Cloud",
+            "syncing": "Synchronisation des sauvegardes Steam Cloud…",
+            "unknown": "Sauvegardes Steam Cloud pas encore synchronisées",
+            "conflicts": "Conflit entre les sauvegardes Steam Cloud et ce PC",
+            "incomplete": "Synchronisation Steam Cloud incomplète"
         },
-        "syncing": "",
+        "syncing": "Synchronisation... Veuillez patienter.",
         "genericIssue": "La dernière synchronisation a rencontré un problème.",
-        "noFiles": "",
+        "noFiles": "Pas de fichiers dans le Steam Cloud pour ce jeu.",
         "section": {
-            "files": "",
-            "actions": ""
+            "files": "Fichiers Cloud",
+            "actions": "Actions de synchronisation"
         },
-        "pull": "",
+        "pull": "Télécharger les sauvegardes Steam Cloud",
         "keepLocal": "Résoudre: garder les sauvegardes locales",
-        "sync": "",
+        "sync": "Synchroniser maintenant (dans les deux sens)",
         "keepCloud": "Résoudre: garder les sauvegardes Steam Cloud",
-        "viewFiles": "",
-        "push": "",
+        "viewFiles": "Voir les fichiers de sauvegarde Cloud",
+        "push": "Envoyer les sauvegardes locales sur le Cloud",
         "lastSync": "Dernière synchronisation: {{when}}"
     },
     "changelog": {
@@ -2318,17 +2318,17 @@
         }
     },
     "carousel": {
-        "slide": "",
-        "show": "",
-        "roleDescription": "",
-        "pause": "",
-        "position": "",
-        "play": "",
+        "slide": "Diapositive",
+        "show": "Montrer l'image {{index}}",
+        "roleDescription": "Carousel",
+        "pause": "Mettre le défilement en pause",
+        "position": "{{index}} sur {{total}}",
+        "play": "Démarrer le défilement",
         "next": "Page suivante",
         "previous": "Page précédente",
-        "close": "",
-        "loading": "",
-        "expand": ""
+        "close": "Fermer la vue plein écran",
+        "loading": "Chargement de l'image",
+        "expand": "Voir l'image en plein écran"
     },
     "humble": {
         "thirty_two_bit": "",

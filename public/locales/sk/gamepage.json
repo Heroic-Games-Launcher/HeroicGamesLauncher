@@ -271,7 +271,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Install game",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -325,7 +325,7 @@
         "title": "NIE STE PRIHLÁSENÝ",
         "amazon": "Nie ste prihlásený s účtom Amazon v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
         "zoom": "Nie ste prihlásený s účtom GOG v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:",
-        "humble-bundle": ""
+        "humble-bundle": "Nie ste prihlásený s účtom Amazon v Heroic. Na prihlásenie nepoužívajte stránku obchodu, namiesto toho kliknite na nasledujúce tlačidlo:"
     },
     "report_problem": "Nahlásiť problém so spustením tejto hry",
     "sdl": {

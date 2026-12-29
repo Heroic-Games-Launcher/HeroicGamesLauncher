@@ -14,10 +14,10 @@
         "disable_animations": "Desativar animações da interface do utilizador",
         "section": {
             "library": "Biblioteca",
-            "motion": "",
-            "appearance": ""
+            "motion": "Movimento e interação",
+            "appearance": "Aparência"
         },
-        "subtitle": ""
+        "subtitle": "Ajustar o aspeto e o comportamento de Heroic"
     },
     "add_game": "Adicionar Jogo",
     "All": "Tudo",
@@ -29,14 +29,14 @@
         "status": "Estado",
         "title": "Este jogo inclui software anti-batota",
         "multiplayer_may_not_work": "As funcionalidades de multi-jogador podem não funcionar devido ao suporte anti-batota estar recusado ou danificado.",
-        "removed": "",
+        "removed": "Sistema anti-batota removido",
         "fortnite_linux": {
-            "continue_installation": "",
-            "caveat": "",
-            "title": "",
-            "tracker_note": "",
-            "body": "",
-            "guide": ""
+            "continue_installation": "Continuar a instalação",
+            "caveat": "O Steam Deck e o SteamOS ainda não são compatíveis com o Fortnite.",
+            "title": "Fortnite no Linux (beta)",
+            "tracker_note": "AreWeAntiCheatYet pode ainda indicar o Fortnite como não suportado.",
+            "body": "Epic ativou o Easy Anti-Cheat para Linux no Fortnite. O Fortnite funciona na Heroic através do Proton em sistemas que cumpram os requisitos da Epic: Secure Boot (utilizando as chaves da sua distribuição), TPM 2.0 e IOMMU ativado.",
+            "guide": "Leia o guia de configuração do Linux da Epic"
         }
     },
     "box": {
@@ -112,13 +112,13 @@
                 "error": "Executável da Steam não encontrado. A instalação foi provavelmente cancelada pelo utilizador ou falhada no lado da Steam.",
                 "message": "Instalação da Steam falhou! Por favor leia as instruções cuidadosamente e tente novamente! {{paragraph}} {{error}}",
                 "title": "Erro Steam",
-                "running": "",
-                "running-gamemode": "",
-                "exe-not-found": "",
-                "no-windows-build": "",
-                "language-change": "",
-                "language-change-unknown": "",
-                "wine-not-ready": ""
+                "running": "Steam está a ser executada. Feche a Steam e tente novamente, ou reinicie a Steam uma vez para permitir que o Heroic gere os atalhos enquanto a Steam estiver a ser executada.",
+                "running-gamemode": "É necessário reiniciar a Steam uma vez para que o Heroic possa gerir os atalhos do Steam neste dispositivo. Reinicie a Steam e tente novamente.",
+                "exe-not-found": "O ficheiro executável do jogo não foi encontrado em {{path}}",
+                "no-windows-build": "Este jogo da Steam não tem uma entrada de arranque no Windows para ser iniciado.",
+                "language-change": "Não foi possível alterar o idioma do {{game}}",
+                "language-change-unknown": "Aurelia não deu justificação. O registo da Steam contém mais detalhes.",
+                "wine-not-ready": "Wine não está configurado corretamente para este jogo."
             },
             "executableNotFound": "O ficheiro executável não foi encontrado",
             "executableNotFoundMessage": "O Heroic não conseguiu encontrar o ficheiro executável deste jogo. Defina manualmente o executável nas definições do jogo.",
@@ -129,14 +129,14 @@
             "remove": {
                 "steam": {
                     "body": "Removing {{game}} from Steam failed with:{{newLine}} {{error}}",
-                    "title": ""
+                    "title": "Erro ao remover o jogo da Steam"
                 }
             },
-            "steam-running": "",
+            "steam-running": "Steam está a funcionar. Feche a Steam e tente novamente.",
             "steam-platform-switch": {
-                "title": ""
+                "title": "Não foi possível alterar a versão do jogo"
             },
-            "steam-move-no-library": ""
+            "steam-move-no-library": "Escolha uma pasta da biblioteca da Steam para onde quer mover o jogo."
         },
         "info": {
             "update": {
@@ -163,7 +163,7 @@
         "reset-heroic": {
             "question": {
                 "message": "Tem a certeza de que pretende restaurar o Heroic? Isto irá remover todas as definições e o cache, mas não irá remover os jogos instalados nem as suas credenciais da Epic. As versões portáteis do Heroic (AppImage, WinPortable, ...) terão que ser reiniciadas posteriormente de forma manual.",
-                "title": "Restaurar Heroic"
+                "title": "Reinicie o Heroic"
             }
         },
         "runexe": {
@@ -243,19 +243,19 @@
                 "title": ""
             },
             "cloudConflict": {
-                "title": "",
-                "keepCloud": "",
-                "keepLocal": "",
-                "message": ""
+                "title": "Conflito de gravações na Steam Cloud",
+                "keepCloud": "Usar o armazenamento na nuvem",
+                "keepLocal": "Utilizar o armazenamento local",
+                "message": "Os ficheiros guardados na nuvem e localmente para o {{game}} estão em conflito; escolha qual das cópias deseja manter.\n\n{{files}}"
             }
         },
-        "choose-aurelia-binary": "",
+        "choose-aurelia-binary": "Selecionar o binário Aurelia",
         "saveConflict": {
-            "title": "",
-            "keepCloud": "",
-            "keepLocal": "",
-            "message": "",
-            "detail": "",
+            "title": "Guardar conflito",
+            "keepCloud": "Utilizar o armazenamento na nuvem",
+            "keepLocal": "Utilizar os ficheiros guardados deste computador",
+            "message": "O armazenamento na nuvem e local do {{game}} estão em conflito. Escolha qual das cópias pretende manter.",
+            "detail": "A utilização dos ficheiros guardados neste computador substituirá definitivamente a cópia na nuvem. Ficheiros guardados na nuvem não estão incluídos nas cópias de segurança locais.",
             "cancel": "Cancelar"
         },
         "windowsSteamPrefix": ""
@@ -461,14 +461,14 @@
         "display": "",
         "hidden": "",
         "non_available": "",
-        "show_steam_owned_only": "",
+        "show_steam_owned_only": "Mostrar só jogos possuídos na Steam",
         "categories_selected_other": "",
         "filters_applied_other": "",
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
         "show_free_only": "",
-        "show_itchio_software_only": ""
+        "show_itchio_software_only": "Itch.io Software & Recursos"
     },
     "help": {
         "amdfsr": "O FSR da AMD ajuda a impulsionar os fotogramas por segundo (FPS) ao aumentar a escala de resoluções mais baixas (upscaling) no modo de Ecrã Inteiro. A qualidade da imagem aumenta de 5 a 1 com um pequeno custo a nível do desempenho. O desempenho pode aumentar se ativar esta opção.",
@@ -1995,14 +1995,14 @@
     "Community": "",
     "affiliate": {
         "gogPrompt": {
-            "title": "",
-            "toggle": "",
-            "description": ""
+            "title": "Apoie a Heroic com as suas compras na GOG",
+            "toggle": "Utilize os links de afiliados da GOG",
+            "description": "Heroic pode utilizar links de afiliados da GOG quando visita a loja da GOG. Se comprar algo depois de clicar num link a partir do Heroic, a GOG partilha connosco uma pequena comissão — sem qualquer custo adicional para si. Não vemos nem monitorizamos quais os jogos que compra, nem qualquer outra informação sobre as suas compras: a GOG sabe apenas que alguém veio do Heroic. Esta opção está desativada por predefinição, e pode alterá-la sempre que quiser nas definições avançadas do Heroic."
         },
         "humblePrompt": {
-            "toggle": "",
-            "description": "",
-            "title": ""
+            "toggle": "Utilize os links de afiliados do Humble Bundle",
+            "description": "Heroic pode utilizar links de afiliados da Humble Bundle quando visita a loja da Humble. Se comprar algo depois de clicar num link a partir da Heroic, a Humble partilha connosco uma pequena comissão — sem qualquer custo adicional para si. Não vemos nem monitorizamos quais os jogos que compra. Esta opção está desativada por predefinição, e pode alterá-la sempre que quiser nas definições avançadas da Heroic.",
+            "title": "Apoie a Heroic com as suas compras na Humble"
         }
     },
     "Accounts": "",

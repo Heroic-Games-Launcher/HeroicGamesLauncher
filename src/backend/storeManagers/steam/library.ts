@@ -129,8 +129,6 @@ export default class SteamLibraryManager implements LibraryManager {
     }
 
     logInfo('Refreshing Steam library', LogPrefix.Steam)
-    library.clear()
-    installedGames.clear()
 
     let games: unknown
     try {
@@ -149,6 +147,25 @@ export default class SteamLibraryManager implements LibraryManager {
       )
       return { stdout: '', stderr: 'Unable to list Steam games' }
     }
+    // Hidden unless "Hidden" filter ticked
+    const licenseOnly = await this.listLicenseOnlyGames()
+    // No session: `list` has no owned entries and `--license` fails
+    if (
+      !licenseOnly.length &&
+      (games as Partial<AureliaLibraryGame>[]).every(
+        (game) => game?.is_owned === false && !game.is_family_shared
+      )
+    ) {
+      logError(
+        'Unable to list Steam games: aurelia list returned no owned games',
+        LogPrefix.Steam
+      )
+      return { stdout: '', stderr: 'Unable to list Steam games' }
+    }
+
+    // No await until the stores are written: getGameInfo reloads while empty
+    library.clear()
+    installedGames.clear()
 
     let skipped = 0
     for (const game of games as Partial<AureliaLibraryGame>[]) {
@@ -159,9 +176,7 @@ export default class SteamLibraryManager implements LibraryManager {
       if (!isLibraryApp(game)) continue
       this.addGame(game)
     }
-
-    // Hidden unless "Hidden" filter ticked
-    for (const game of await this.listLicenseOnlyGames()) {
+    for (const game of licenseOnly) {
       if (!library.has(String(game.app_id))) this.addGame(game, true)
     }
 
@@ -293,26 +308,21 @@ export default class SteamLibraryManager implements LibraryManager {
   }
 
   getGameInfo(appName: string): GameInfo | undefined {
-    const cached = library.get(appName)
-    if (cached) {
-      return cached
+    if (!library.size) {
+      const installed = installedGamesStore.get('installed', [])
+      const games = libraryStore.get('games', [])
+      for (const info of Array.isArray(installed) ? installed : []) {
+        if (info?.appName) installedGames.set(info.appName, info)
+      }
+      for (const game of Array.isArray(games) ? games : []) {
+        if (!game?.app_name) continue
+        const installedInfo = installedGames.get(game.app_name)
+        game.is_installed = !!installedInfo
+        game.install = installedInfo ?? {}
+        library.set(game.app_name, game)
+      }
     }
-
-    const games = libraryStore.get('games', [])
-    const game = games.find((value) => value.app_name === appName)
-    if (!game) {
-      return
-    }
-    const installedInfo =
-      installedGames.get(appName) ??
-      installedGamesStore
-        .get('installed', [])
-        .find((value) => value.appName === appName)
-    if (installedInfo) {
-      game.is_installed = true
-      game.install = installedInfo
-    }
-    return game
+    return library.get(appName)
   }
 
   /**
@@ -493,7 +503,6 @@ export default class SteamLibraryManager implements LibraryManager {
     if (cached) {
       cached.is_installed = false
       cached.install = {}
-      library.set(appName, cached)
       sendFrontendMessage('pushGameToLibrary', cached)
     }
   }
@@ -541,14 +550,14 @@ export default class SteamLibraryManager implements LibraryManager {
       platform: marked.platform,
       appName
     }
+    // Loads installedGames first, else the write drops other installs
+    const cached = this.getGameInfo(appName)
     installedGames.set(appName, installed)
     installedGamesStore.set('installed', Array.from(installedGames.values()))
 
-    const cached = this.getGameInfo(appName)
     if (cached) {
       cached.is_installed = true
       cached.install = installed
-      library.set(appName, cached)
       sendFrontendMessage('pushGameToLibrary', cached)
     }
   }

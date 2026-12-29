@@ -290,7 +290,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "Инсталирај игру",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -303,7 +303,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "Настави"
         },
         "steam-windows-library": ""
     },
@@ -339,7 +339,7 @@
         "title": "Нисте пријављени",
         "amazon": "Нисте пријављени са Epic налогом у Heroic-у. Немојте користити страницу продавнице за пријављивање, уместо тога кликните на следеће дугме:",
         "zoom": "Нисте пријављени са GOG налогом у Heroic-у. Немојте користити страницу продавнице за пријављивање, уместо тога кликните на следеће дугме:",
-        "humble-bundle": ""
+        "humble-bundle": "Нисте пријављени са GOG налогом у Heroic-у. Немојте користити страницу продавнице за пријављивање, уместо тога кликните на следеће дугме:"
     },
     "report_problem": "Пријавите проблем при покретању ове игре",
     "sdl": {

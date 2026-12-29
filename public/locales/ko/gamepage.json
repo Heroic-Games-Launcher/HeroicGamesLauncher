@@ -272,7 +272,7 @@
             "windows-not-installed": "",
             "windows-not-signed-in": "",
             "windows-signed-in": "",
-            "install-steam": "",
+            "install-steam": "게임 설치",
             "windows-unsupported": "",
             "windows-steam-open": "",
             "open-windows-steam": "",
@@ -285,7 +285,7 @@
             "pick_folder": "",
             "title": "",
             "intro": "",
-            "continue": ""
+            "continue": "계속"
         },
         "steam-windows-library": ""
     },
@@ -326,7 +326,7 @@
         "title": "로그인하지 않았음",
         "amazon": "Heroic에서 아마존 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
         "zoom": "Heroic에서 GOG 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:",
-        "humble-bundle": ""
+        "humble-bundle": "Heroic에서 아마존 계정으로 로그인하지 않았습니다. 스토어 페이지를 사용하여 로그인하지 말고 대신 다음 버튼을 클릭하세요:"
     },
     "report_problem": "이 게임을 실행 중 문제 있음을 보고하기",
     "sdl": {

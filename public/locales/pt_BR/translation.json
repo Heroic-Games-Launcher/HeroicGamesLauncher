@@ -357,11 +357,11 @@
     "error": {
         "recovery": "",
         "back-to-library": "Voltar à biblioteca",
-        "version-caption": "Versão do Heroic",
+        "version-caption": "{{version}} do Heroic",
         "context": {
             "error": "Error",
             "game": "Jogos",
-            "store": "Store",
+            "store": "Loja",
             "runner": ""
         },
         "unknown-error": "Erro desconhecido",
@@ -408,7 +408,7 @@
         "store": "Loja",
         "title": "Título do jogo",
         "modify": "Modificar instalação",
-        "settings": "Game settings",
+        "settings": "Configurações de Jogo",
         "drm": {
             "steam": "",
             "denuvo": "",
@@ -472,13 +472,13 @@
         "show_itchio_software_only": ""
     },
     "help": {
-        "amdfsr": "O FSR da AMD ajuda a aumentar a taxa de quadros aumentando as resoluções mais baixas no modo de tela cheia. A qualidade da imagem aumenta de 5 para 1 ao custo de um pequeno impacto no desempenho. A ativação pode melhorar o desempenho.",
+        "amdfsr": "O hack de tela cheia do FSR 1.0 da AMD funciona apenas com o GE-Proton/TKG no ambiente X11. Ele não está disponível no Proton da Valve nem na versão original (upstream) do Wine, sendo incompatível com o Wine-Wayland.",
         "custom_themes_path": "Não use arquivos CSS de fontes não confiáveis. Na dúvida, solicite uma revisão no nosso canal do DIscord.",
         "custom_themes_wiki": "Cheque a Wiki para mais detalhes sobre adicionar temas personalizados. Clique aqui.",
         "dxvk": "DXVK é uma camada de tradução baseada em Vulkan para jogos DirectX 9, 10 e 11. A ativação pode melhorar a compatibilidade. Pode causar problemas especialmente para jogos DirectX mais antigos.",
         "dxvkfpslimit": "Aplicar um limite de Quadros por Segundo para jogos em DXVK",
-        "esync": "O Esync visa reduzir a sobrecarga do wineserver em jogos com uso intensivo de CPU. A ativação pode melhorar o desempenho.",
-        "fsync": "Fsync aims to reduce wineserver overhead in CPU-intensive games. Enabling may improve performance on supported Linux kernels.",
+        "esync": "O Esync só é relevante para o Proton 10 e versões anteriores do Wine que contenham patches específicos. Ele foi removido no Proton 11 e é ignorado pela versão principal (upstream) do Wine.",
+        "fsync": "O Fsync é utilizado apenas como uma alternativa (fallback) quando o NTSync não está disponível — por exemplo, em kernels anteriores à versão 6.14 ou quando o /dev/ntsync não se encontra disponível.",
         "game_language": {
             "fallback": "Deixe em branco para usar a linguagem do Heroic.",
             "in_game_config": "Nem todos os jogos suportam essa configuração, alguns têm configuração interna de idioma.",
@@ -498,7 +498,7 @@
         "steam_path": {
             "info": "Este caminho permite que o Heroic determine qual versão do Proton Steam usar para adicionar jogos não-Steam a Steam."
         },
-        "steamruntime": "Bibliotecas personalizadas fornecidas pelo Steam para executar jogos Linux e Windows (Proton). Ativar pode melhorar a compatibilidade.",
+        "steamruntime": "Execute jogos nativos para Linux dentro de um contêiner Steam Linux Runtime. A configuração padrão global aplica-se a jogos que não possuem uma escolha específica definida individualmente; jogos via Proton são iniciados automaticamente por meio do umu.",
         "sync": {
             "part1": "Heroic tenta adivinhar a pasta de saves correta, isso geralmente funciona. No caso da pasta estar errada, você pode selecioná-la manualmente.",
             "part2": "Caso você mude sua pasta de prefixo Wine ou Proton, você precisará conferir o diretório novamente, já que o Proton usa um prefixo (/pfx) e usuário (steamuser) diferentes. Você pode apagar o diretório atual, sair e abrir novamente a página de configuração das sincronizações para que o Heroic tente adivinhar novamente a pasta com o prefixo correto.",
@@ -512,7 +512,7 @@
         },
         "disable_logs": "Ative esta caixa de seleção para desativar a maioria das gravações em arquivos de log (informações críticas sempre são registradas). Certifique-se de desativar essa configuração antes de relatar qualquer problema.",
         "dxvknvapi": "DXVK-NVAPI é uma implementação de NVAPI construído sobre DXVK e o NVAPI nativo linux, ele permite o uso de DLSS em GPUs Nvidia.",
-        "disablePlaytimeSync": "Desativa a sincronização do tempo de jogo com determinados servidores da loja (atualmente somente GOG é suportada)",
+        "disablePlaytimeSync": "Desativa a sincronização do tempo de jogo com os servidores da loja em questão",
         "gamescope": {
             "fpsLimiterNoFocus": "O limite de frame rate que o gamescope deve aplicar por segundo se o jogo não estiver em foco.",
             "upscaleMethod": "O método de upscaling que o gamescope deve usar.",
@@ -555,9 +555,9 @@
         "advertiseAvxForRosetta": "Ativa o suporte a instruções AVX enquanto executa jogos de Windows através do Rosetta no Apple Silicon Macs. Isso pode ser necessário em alguns jogos como Death Stranding, que precisa de suporte a AVX.",
         "download_proton_steam": "Quando ativado, o Proton-GE será baixado diretamente no diretório de camadas de compatibilidade da Steam, ao invés do diretório padrão do Heroic. Isso irá usar o diretório definido em 'Caminho padrão da Steam' acima.",
         "wine-hdr": "O HDR melhora as cores, fornecendo uma imagem mais brilhante e contrastes profundos. Para que o HDR funcione, a tela e o jogo precisam de suporte.",
-        "wine-wayland": "O driver experimental Wine-Wayland permite que os jogos sejam executados nativamente com o protocolo de exibição Wayland. Ativar o mesmo pode quebrar alguns jogos.",
+        "wine-wayland": "O driver Wine-Wayland permite que jogos rodem nativamente utilizando o protocolo de exibição Wayland. Ele ainda é experimental e pode causar problemas em alguns jogos. No GE-Proton e no Proton-CachyOS, utiliza-se a variável `PROTON_ENABLE_WAYLAND`; o Proton da Valve pode ignorá-la.",
         "analytics": "Habilitar coleta 100% anônima de dados para ajudar a melhorar o app. Precisa reiniciar o app para ter efeito.",
-        "WoW64": "O modo Wine WoW64 permite que jogos Windows de 32 bits sejam executados em Wine de 64 bits. Ativar esta opção pode melhorar o desempenho, mas também poderá causar problemas em jogos de 32 bits mais antigos.",
+        "WoW64": "O novo modo WoW64 executa jogos do Windows de 32 bits em um prefixo do Wine de 64 bits, sem a necessidade de bibliotecas de 32 bits do sistema hospedeiro. Ele conta com suporte total no Wine 11, mas, no Proton, seu uso ainda é opcional (requer ativação).",
         "nvidiaprime": {
             "details": "Usar placa de vídeo dedicada para renderizar o jogo em sistemas multi-GPU. Só necessário em notebooks gamers ou computadores com GPUs avulsas para renderização (NVIDIA Optimus, AMD CrossFire)",
             "link": "Confira mais detalhes na nossa wiki"
@@ -640,18 +640,18 @@
         "website": "Carregando site"
     },
     "login": {
-        "alternative_method": "Método de Login Alternativo",
+        "alternative_method": "Login Alternativo",
         "epic": "Login da Epic Games",
         "gog": "Login da GOG",
-        "message": "Faça login com sua plataforma. Você pode acessar mais de uma plataforma ao mesmo tempo.",
+        "message": "Faça login em qualquer loja na qual você tenha uma conta ativa para ver todos os seus jogos na sua Biblioteca. Você pode estar conectado a todas elas ao mesmo tempo.",
         "amazon": "Login da Amazon",
         "old-mac": "Sua versão do macOS é {{version}}. O macOS 12 ou mais recente é necessário para fazer login.",
         "zoom": "Login no Zoom",
         "itchio": "",
         "button": "Entrar",
         "logout_confirm": {
-            "message": "Tem certeza que deseja desconectar da sua conta?",
-            "title": "Desconectar"
+            "message": "Tem certeza de que deseja sair do(a) {{store}}?",
+            "title": "Desconectar?"
         },
         "title_epic": "Epic Games",
         "title_gog": "GOG",
@@ -829,9 +829,9 @@
     },
     "platforms": {
         "linux": "Linux",
-        "mac": "Mac",
+        "mac": "mac",
         "win": "Windows",
-        "browser": "Navegador"
+        "browser": "navegador"
     },
     "please-wait": "Aguarde...",
     "progress": "Progress",
@@ -874,7 +874,7 @@
         "download-no-https": "Baixar jogos sem HTTPS (útil para CDNs, por exemplo, LanCache)",
         "dxvkfpslimit": "Limitar FPS (DX9, 10 e 11)",
         "egs-sync": "Sincronizar com a Epic Games",
-        "enableFSRHack": "Habilitar Hack FSR (a versão do Wine precisa suportar o recurso)",
+        "enableFSRHack": "Wine FSR 1 (fshack, apenas X11)",
         "eosOverlay": {
             "cancelInstall": "Cancelar",
             "checkForUpdates": "Verifique se há atualizações",
@@ -896,10 +896,10 @@
             "updating": "Atualizando...",
             "description": ""
         },
-        "esync": "Habilitar Esync",
+        "esync": "Habilitar Esync (legado)",
         "exit-to-tray": "Fechar para o indicador de aplicativo",
         "FsrSharpnessStrenght": "FSR Força de nitidez",
-        "fsync": "Habilitar Fsync",
+        "fsync": "Alternativa ao Fsync",
         "gamemode": "Usar o GameMode (precisa estar instalado)",
         "hideChangelogsOnStartup": "Não mostrar listas de mudanças ao inicializar",
         "language": "Selecione o idioma do app",
@@ -1004,7 +1004,7 @@
         "ignoreGameUpdates": "Ignorar atualizações do jogo",
         "disable_logs": "Desativar registros",
         "addgamestoapplications": "Adicione jogos aos aplicativos automaticamente",
-        "showMetalOverlay": "Mostrar sobreposição de estatísticas",
+        "showMetalOverlay": "Exibir sobreposição de estatísticas",
         "alt-nile-bin": "Escolha um Binário Alternativo do Nile",
         "autodxvknvapi": "Auto Instalar/atualizar o DXVK-NVAPI automaticamente no prefixo",
         "experimental_features": {
@@ -1061,7 +1061,7 @@
         "download-proton-steam": "Baixar Proton-GE no diretório da Steam",
         "dxfpslimit": "Limitar o FPS em jogos DirectX",
         "hdr": "Habilitar o HDR",
-        "wineWayland": "Ativar o Wine-Wayland (Experimental) (A versão do Wine precisa o suportar)",
+        "wineWayland": "Forçar Wine-Wayland (experimental)",
         "advertiseAvxForRosetta": "Advertise AVX para Rosetta",
         "allow_non_ge_proton": {
             "confirmation": {
@@ -1087,20 +1087,20 @@
             "wine_selector_warning": "Versões do Proton são ignoradas por padrão, ative-as nas Configurações globais avançadas",
             "info_label": "Versões do Proton da Valve ignoradas"
         },
-        "WoW64": "Ativar WoW64 (Experimental)",
-        "scripts": "Scripts:",
+        "WoW64": "Forçar novo modo WoW64",
+        "scripts": "Scripts",
         "enable-quick-sync-menu": "Ativar o Menu de Sincronização Rápida de Saves na página do jogo",
         "disable_gog_presence": "Desativar atualizações do GOG Presence",
         "start-in-console-mode": "Iniciar em modo console",
         "hide-window-on-protocol-launch": "Ocultar a janela do Heroic ao iniciar jogos por links heroic://",
         "nvidiaprime": {
-            "description": "Força o uso da GPU dedicada do NVIDIA Optimus ou do AMD Dynamic Switchable Graphics. SOMENTE use isto para jogos OpenGL e Vulkan."
+            "description": "Descarregamento de otimização PRIME (NVIDIA Optimus / gráficos comutáveis AMD)"
         },
         "gamepad-initial-repeat-delay": "Atraso inicial de repetição da entrada do controle",
         "gamepad-repeat-frequency": "Frequência de repetição da entrada do controle",
         "steamRuntime": {
-            "label": "Utilizar Steam Runtime",
-            "noRuntimeOption": "None",
+            "label": "Runtime do Steam (jogos nativos para Linux)",
+            "noRuntimeOption": "Nenhum (executado no host)",
             "defaultLabel": ""
         },
         "tools": {
@@ -1333,7 +1333,7 @@
                 "title": "GameMode necessário"
             },
             "installing": "Installing EAC Runtime...",
-            "name": "Execução do EasyAntiCheat",
+            "name": "tempo de execução do EasyAntiCheat (legado)",
             "hint": ""
         },
         "gameMode": {
@@ -1371,23 +1371,23 @@
             "not_supported": "Este jogo não suporta salvamentos na nuvem."
         },
         "systemInformation": {
-            "cpu": "CPU:",
-            "gpuWithNumber": "GPU {{number}}:",
+            "cpu": "CPU",
+            "gpuWithNumber": "GPU {{number}}",
             "cpuDescription": "{{numOfCores}}x {{modelName}}",
             "legendaryVersion": "Legendary: {{legendaryVersion}}",
             "systemSpecifications": "Especificações do sistema:",
             "steamDeck": "Steam Deck {{model}}",
             "gpuDriver": "Driver: {{driverVersion}}",
             "os": "Sistema operacional",
-            "gpu": "GPU:",
+            "gpu": "GPU",
             "gogdlVersion": "Gogdl: {{gogdlVersion}}",
             "osVersion": "Versão {{versionNumber}}",
             "osNameFlatpak": "{{osName}} (dentro do Flatpak)",
-            "software": "Software:",
+            "software": "Software",
             "memoryStats": "{{percentUsed}}% usada ({{usedGib}} / {{totalGib}}",
-            "systemModel": "Modelo do sistema:",
+            "systemModel": "Modelo do sistema",
             "showDetailed": "Mostrar especificações detalhadas do sistema",
-            "memory": "Memória:",
+            "memory": "Memória",
             "copyToClipboard": "Copiar para área de transferência",
             "heroicVersion": "Heroic: {{heroicVersion}}",
             "nileVersion": "Nile: {{nileVersion}}",
@@ -1437,7 +1437,7 @@
             "title": "Estilo CSS Customizado"
         },
         "launchOptions": "Opções de inicialização",
-        "legacy_warning": "Aviso: A maioria das configurações nesta aba estão obsoletas e podem não funcionar.",
+        "legacy_warning": "Aviso: estas configurações estão obsoletas ou aplicam-se apenas a versões mais antigas do Proton/Wine. Elas são mantidas para fins de solução de problemas.",
         "steamgriddb": {
             "apikey": {
                 "title": "Chave de API do SteamGridDB",
@@ -1556,7 +1556,7 @@
         "installing": "Instalando",
         "logging": "Logando...",
         "processing": "Processando arquivos, aguarde",
-        "preparing_login": "Preparando login... ",
+        "preparing_login": "Preparando o login... ",
         "installed": "Instalado",
         "preparing": ""
     },
@@ -1674,7 +1674,7 @@
     "emptyLibrary": {
         "noResults": "Os filtros atuais não geraram resultados.",
         "noGames": "A sua biblioteca está vazia.<br /><br />Clique <4>aqui</4> para fazer login com a sua conta Epic, GOG.com ou Amazon. Após isso, seus jogos serão exibidos.<br /><br />Para usar jogos ou aplicativos de outras fontes, clique <br/> para adicioná-los manualmente.",
-        "noResultsTitle": "Nenhum Jogo Encontrado.",
+        "noResultsTitle": "Nenhum Jogo Encontrado",
         "description": "",
         "title": "",
         "backupHint": ""
@@ -1710,18 +1710,18 @@
                 "title": "Bem-vindo ao Heroic!",
                 "title2": "Gerenciando a biblioteca!",
                 "intro2": "Se a biblioteca estiver vazia, tenha certeza de fazer o login com as suas contas usando a função de gerenciar contas na barra lateral ou adicione os seus próprios jogos usando o botão \"adicionar jogo\" acima.",
-                "intro": "Bem-vindo a biblioteca do Heroic! Aqui você verá todos os seus jogos em diferentes lojas."
+                "intro": "Sua biblioteca reúne todas as lojas conectadas. Aqui estão os controles que você mais utilizará."
             },
             "addGame": "Adicione os seus próprios jogos ou aplicativos à biblioteca ao clicar aqui. Eles podem ser qualquer coisa, inclusive URLS de navegador.",
             "categories": "Organize os seus jogos em categorias para manter as coisas organizadas.",
             "end": {
-                "intro": "É isso! Aproveite os seus jogos e se divirta!",
+                "intro": "É isso! Sua biblioteca está pronta — aproveite seus jogos!",
                 "title": "Aproveite os seus jogos!"
             },
             "filters": "Filtre os seus jogos por loja, plataforma, favoritos e mais usando estas opções.",
-            "gameCard": "Clique com o botão esquerdo do mouse no cartão do jogo para navegar até a página do jogo para ver detalhes e ajustar configurações, ou clique com o botão direito do mouse para abrir o menu de contexto.",
+            "gameCard": "Clique em um card para abrir a página do jogo, onde você pode instalar, jogar e ajustar as configurações. Clique com o botão direito para acessar um menu rápido com opções como instalar, editar, adicionar aos favoritos, ocultar e muito mais.",
             "refresh": "Atualize sua biblioteca para verificar se há novos jogos ou atualizações.",
-            "search": "Use a barra de pesquisa para procurar seus jogos.",
+            "search": "A busca filtra a biblioteca conforme você digita e sugere jogos pelo nome. Pressione / em qualquer lugar da biblioteca para focar o campo de busca, e Esc para sair dele.",
             "sortInstalled": "Classificar jogos por status de instalação.",
             "sortOptions": "Clique aqui para classificar os jogos de maneira alfabética.",
             "viewToggle": "Alternar entre a visualização em grade e em lista para seus jogos.",
@@ -1750,9 +1750,9 @@
             "library": "Acesse a sua biblioteca de jogos de diferentes lojas em um único lugar.",
             "login": "Faça o login em suas contas de lojas de jogos para acessar a sua biblioteca.",
             "settings": "Ajuste as configurações do Heroic, padrões dos jogos, verifique logs e mais.",
-            "version": "Verifique a sua versão atual do Heroic, clique nela para ver o último registro de alterações, e acesse este tour através do ícone de ajuda.",
+            "version": "Clique na versão para ler o registro de alterações; o botão com um ponto de interrogação ao lado dele reinicia este tour.",
             "welcome": {
-                "intro": "Bem-vindo ao Heroic! Esta barra lateral contém todas as opções de navegação para explorar o aplicativo.",
+                "intro": "Bem-vindo ao Heroic! Esta barra lateral é a sua principal forma de navegação em todas as telas.",
                 "title": "Navegação da barra lateral"
             },
             "wine": "Gerencie ou baixe novas versões do Wine/Proton/GPTK para rodar jogos do Windows no Linux ou macOS.",
@@ -1760,7 +1760,7 @@
             "general": "",
             "versionTitle": "",
             "communitySectionTitle": "",
-            "welcomeTitle": "Bem-vindo ao Heroic!",
+            "welcomeTitle": "Bem-vindo ao Heroic",
             "generalTitle": "Config. Gerais"
         },
         "next": "Próximo",
@@ -1837,7 +1837,7 @@
             "price": "Preço",
             "activeCount_other": "{{count}} ativos",
             "hideDlcs": "Esconder DLCs",
-            "ageRatingOption": "Mostrar jogos com classificação {{age}} ou menor",
+            "ageRatingOption": "Classificação {{age}} ou menor",
             "genres": "Gêneros",
             "activeCount_one": "{{count}} ativos",
             "lessFilters": "Menos filtros",
@@ -2187,7 +2187,7 @@
         "step6": {
             "prefixPath": "Prefixo Wine",
             "wine-downloadable": "Download",
-            "wine-unavailable": "Nenhuma DLC disponível",
+            "wine-unavailable": "indisponível",
             "prefixPathsHint": "",
             "installedOKHint": "",
             "prefixPathsSummary_other": "",
@@ -2213,7 +2213,7 @@
             "summary": "",
             "pick-file": ""
         },
-        "summaryValue": "Value",
+        "summaryValue": "Valor",
         "version": "Versão do Heroic",
         "wine-versions": "Versão do Wine",
         "step7": {
