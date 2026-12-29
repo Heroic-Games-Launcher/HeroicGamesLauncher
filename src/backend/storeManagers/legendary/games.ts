@@ -172,17 +172,13 @@ export default class LegendaryGame implements Game {
         (mapping) => mapping.pageType === 'productHome'
       )
 
-      if (slugMapping) {
-        return slugMapping.pageSlug
-      } else {
-        return this.slugFromTitle(title)
-      }
+      return slugMapping?.pageSlug
     } catch (error) {
       logWarning(
         `Could not resolve the Epic product slug for ${title}: ${summarizeError(error)}`,
         LogPrefix.Legendary
       )
-      return this.slugFromTitle(title)
+      return undefined
     }
   }
 
@@ -214,7 +210,7 @@ export default class LegendaryGame implements Game {
           reqs: about.data.requirements.systems[0].details,
           releaseDate: about.data.meta.releaseDate?.substring(0, 19),
           genres: formatEpicTags(about.data.meta?.tags),
-          storeUrl: `https://www.epicgames.com/store/product/${slug}`,
+          storeUrl: `https://store.epicgames.com/p/${slug}`,
           screenshots: getEpicScreenshots(about.data.carousel)
         }
       } else {
@@ -239,7 +235,7 @@ export default class LegendaryGame implements Game {
 
   private async getExtraFromGraphql(
     namespace: string,
-    slug: string
+    storeUrl: string
   ): Promise<ExtraInfo | null> {
     const graphql = {
       query: `{
@@ -300,7 +296,7 @@ export default class LegendaryGame implements Game {
             shortDescription: ''
           },
           reqs: requirements,
-          storeUrl: `https://www.epicgames.com/store/product/${slug}`
+          storeUrl
         }
       } else {
         return null
@@ -334,42 +330,34 @@ export default class LegendaryGame implements Game {
     const { namespace, title } = this.getGameInfo()
     if (namespace === undefined) return this.emptyExtraInfo
 
-    const cachedExtraInfo = gameInfoStore.get(namespace)
-    if (cachedExtraInfo) {
-      return cachedExtraInfo
-    }
-    if (!isOnline()) {
-      return this.emptyExtraInfo
-    }
+    const cached = gameInfoStore.get(namespace)
+    const titleSlug = this.slugFromTitle(title)
+    // Older versions cached guessed URLs even when the catalog lookup failed.
+    const guessedUrl = `https://www.epicgames.com/store/product/${titleSlug}`
+    if (cached?.storeUrl && cached.storeUrl !== guessedUrl) return cached
+    if (!isOnline()) return cached ?? this.emptyExtraInfo
 
     const slug = await this.getProductSlug(namespace, title)
-
-    // try the API first, it works for most games
-    let extraData = await this.getExtraFromAPI(slug)
-
-    // if the API doesn't work, try graphql
-    if (!extraData) {
-      extraData = await this.getExtraFromGraphql(namespace, slug)
+    const storeUrl = slug ? `https://store.epicgames.com/p/${slug}` : ''
+    if (cached) {
+      if (storeUrl) gameInfoStore.set(namespace, { ...cached, storeUrl })
+      return { ...cached, storeUrl }
     }
 
-    // if we have data, store it and return
+    // Only trust a title-based slug if Epic returns a product page for it.
+    const extraData =
+      (await this.getExtraFromAPI(slug || titleSlug)) ??
+      (await this.getExtraFromGraphql(namespace, storeUrl))
     if (extraData) {
       gameInfoStore.set(namespace, extraData)
       return extraData
-    } else {
-      logDebug(
-        `No extra info available for ${title} from the Epic API`,
-        LogPrefix.Legendary
-      )
-      return {
-        about: {
-          description: '',
-          shortDescription: ''
-        },
-        reqs: [],
-        storeUrl: ''
-      }
     }
+
+    logDebug(
+      `No extra info available for ${title} from the Epic API`,
+      LogPrefix.Legendary
+    )
+    return { ...this.emptyExtraInfo, storeUrl }
   }
 
   /**

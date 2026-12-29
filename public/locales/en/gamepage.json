@@ -667,6 +667,7 @@
         "removeShortcut": "Remove shortcuts",
         "settings": "Settings",
         "store": "Store page",
+        "store-unavailable": "The store page is unavailable for this game. Please try again later.",
         "verify": "Verify and repair"
     },
     "third-party-managed": {
