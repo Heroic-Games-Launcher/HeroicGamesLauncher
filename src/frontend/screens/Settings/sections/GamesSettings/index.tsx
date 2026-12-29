@@ -202,6 +202,12 @@ export default function GamesSettings({ initialTab }: Props = {}) {
   const showOtherTab = shouldShowSettings('other')
   const showWineTab = shouldShowSettings('wine')
 
+  const steamCard = showSteamCard && (
+    <SettingsCard glyph={Gamepad2} title={t('settings.section.steam', 'Steam')}>
+      <SteamLaunchTarget state={steamTargets} />
+    </SettingsCard>
+  )
+
   const settingsTabs: TabItem<string>[] = []
   if (showWineTab)
     settingsTabs.push({
@@ -325,17 +331,12 @@ export default function GamesSettings({ initialTab }: Props = {}) {
           <SteamRuntime />
           <AureliaLinuxRuntime />
         </SettingsCard>
-        {showSteamCard && (
-          <SettingsCard
-            glyph={Gamepad2}
-            title={t('settings.section.steam', 'Steam')}
-          >
-            <SteamLaunchTarget state={steamTargets} />
-          </SettingsCard>
-        )}
+        {showOtherTab && steamCard}
       </TabPanel>
 
       <TabPanel value={activeTab} idPrefix="settings-games" index={'advanced'}>
+        {/* Native macOS: no Other tab */}
+        {!showOtherTab && steamCard}
         <SettingsCard
           glyph={SlidersHorizontal}
           title={t('settings.section.launch', 'Launch options')}
