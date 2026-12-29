@@ -26,6 +26,7 @@ import {
   Pencil,
   Play,
   Settings,
+  Store,
   Trash2,
   Users,
   X
@@ -56,6 +57,7 @@ import classNames from 'classnames'
 import CloudSyncStatus from 'frontend/components/UI/CloudSyncStatus'
 import UninstallModal from 'frontend/components/UI/UninstallModal'
 import { getCardStatus, getImageFormatting } from './constants'
+import { useStorePage } from './useStorePage'
 import { hasStatus } from 'frontend/hooks/hasStatus'
 import fallBackImage from 'frontend/assets/heroic_card.jpg'
 import LibraryContext from '../../LibraryContext'
@@ -221,6 +223,17 @@ const GameCard = ({
       : itchioStatus === 'unowned'
         ? t('itchio.status.unowned', 'Not owned')
         : ''
+
+  const storePage = useStorePage(gameInfo, () => {
+    showDialogModal({
+      title: t('submenu.store', 'Store Page'),
+      message: t(
+        'submenu.store-unavailable',
+        'The store page is unavailable for this game. Please try again later.'
+      ),
+      buttons: [{ text: t2('box.ok', 'OK') }]
+    })
+  })
 
   function openGameDetails() {
     if (itchioLocked) {
@@ -484,11 +497,9 @@ const GameCard = ({
       icon: <Icon glyph={ExternalLink} size="md" />
     },
     {
-      // store page
       label: t('submenu.store', 'Store Page'),
-      onclick: () => navigate(`/store-page?store-url=${gameInfo.store_url}`),
-      show: gameInfo.runner !== 'sideload' && !!gameInfo.store_url,
-      icon: <OpenInNew />
+      ...storePage,
+      icon: <Icon glyph={Store} size="md" />
     },
     {
       // settings
