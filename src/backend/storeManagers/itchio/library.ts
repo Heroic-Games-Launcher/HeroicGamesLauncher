@@ -6,6 +6,7 @@ import {
   LaunchOption
 } from 'common/types'
 import {
+  ItchioCheckUpdateResult,
   ItchioGame,
   ItchioGameInteraction,
   ItchioGameInteractionResult,
@@ -638,16 +639,6 @@ export function getStrictInstallInfo(
   return fetchInstallInfo(appName, installPlatform, true)
 }
 
-interface CheckUpdateGameUpdate {
-  caveId: string
-  game?: { id?: number }
-}
-
-interface CheckUpdateResult {
-  updates: CheckUpdateGameUpdate[]
-  warnings?: string[]
-}
-
 async function listUpdateableGames(): Promise<string[]> {
   if (!ItchioUser.isLoggedIn()) return []
   const appByCave = new Map<string, string>()
@@ -659,7 +650,7 @@ async function listUpdateableGames(): Promise<string[]> {
 
   try {
     const client = await getClient()
-    const result = await client.call<CheckUpdateResult>('CheckUpdate', {
+    const result = await client.call<ItchioCheckUpdateResult>('CheckUpdate', {
       caveIds: Array.from(appByCave.keys()),
       verbose: false
     })

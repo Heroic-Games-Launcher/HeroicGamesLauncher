@@ -107,6 +107,23 @@ export interface ItchioUpload {
   platforms: Partial<Record<ItchioInstallPlatform, boolean>>
 }
 
+// Only the fields Heroic reads; butlerd gets the object back unchanged.
+interface ItchioBuild {
+  id: number
+}
+
+export interface ItchioUpdateChoice {
+  upload: ItchioUpload
+  // Missing for uploads that weren't pushed with butler
+  build?: ItchioBuild
+  confidence: number
+}
+
+export interface ItchioCheckUpdateResult {
+  updates?: { caveId: string; choices?: ItchioUpdateChoice[] }[]
+  warnings?: string[]
+}
+
 export interface ItchioGameInteraction {
   userId: number
   gameId: number
