@@ -91,6 +91,18 @@ describe('linuxRuntimeOutputHandler', () => {
       'Could not install SLR 3.0: offline'
     )
   })
+
+  it('logs a host launch', () => {
+    const log = writer()
+    const handle = linuxRuntimeOutputHandler('70', log as unknown as LogWriter)
+    handle(
+      '{"event":"linux_runtime","state":"host","reason":"disabled","message":"the container is turned off in config"}\n'
+    )
+    expect(log.logInfo).toHaveBeenCalledWith(
+      'Running on the host, not in a Steam Linux Runtime container: the container is turned off in config'
+    )
+    expect(sendGameStatusUpdate).not.toHaveBeenCalled()
+  })
 })
 
 describe('withLinuxRuntimeEvents', () => {

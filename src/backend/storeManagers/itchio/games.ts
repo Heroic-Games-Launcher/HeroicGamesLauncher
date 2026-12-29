@@ -57,6 +57,8 @@ import {
 } from './library'
 import {
   ItchioGame as ItchioGameData,
+  ItchioCheckUpdateResult,
+  ItchioUpdateChoice,
   ItchioInstallInfo,
   ItchioUpload
 } from 'common/types/itchio'
@@ -970,11 +972,12 @@ async function moveInstall(
   return { status: 'done' }
 }
 
-// Queue a butlerd operation against the EXISTING cave only — passing a
-// game/upload here would let butlerd switch the install to whatever upload
-// the lenient install-info picked (possibly a different variant or even
-// platform); with just the caveId butlerd sticks to the upload the cave
-// was installed from, and reinstalls/updates into the same folder.
+// Queue a butlerd operation against the EXISTING cave only — passing the
+// upload from the lenient install-info could switch the install to a
+// different variant or even platform. With just the caveId butlerd sticks
+// to the upload AND the build the cave was installed from. That is right
+// for a repair, but an update has to name the new build, or butlerd
+// reinstalls the old one and the update is offered forever.
 async function performCaveOperation(
   appName: string,
   caveId: string,
@@ -1012,6 +1015,34 @@ async function performCaveOperation(
         error: `could not resolve the installed upload for ${appName}`
       }
     }
+
+    let target: Pick<ItchioUpdateChoice, 'upload' | 'build'> | undefined
+    if (reason === 'update') {
+      const { updates, warnings } = await client.call<ItchioCheckUpdateResult>(
+        'CheckUpdate',
+        { caveIds: [caveId], verbose: false }
+      )
+      const found = updates?.find((entry) => entry.caveId === caveId)
+      if (!found) {
+        if (warnings?.length) {
+          return { status: 'error', error: warnings.join('\n') }
+        }
+        logInfo(`${appName} is already up to date`, LogPrefix.Itchio)
+        return { status: 'done' }
+      }
+      const choice = found.choices?.find(
+        (entry) => entry.upload.id === upload.id
+      )
+      if (!choice) {
+        const error =
+          `The update of ${appName} is a different upload than the ` +
+          'installed one; reinstall the game to switch to it'
+        logError(error, LogPrefix.Itchio)
+        return { status: 'error', error }
+      }
+      target = { upload: choice.upload, build: choice.build }
+    }
+
     const installedSize = cave.installInfo?.installedSize ?? upload.size ?? 0
     const installInfo: ItchioInstallInfo = {
       game: { ...info, id: gameId, owned_dlc: [] } as unknown as ItchioGameData,
@@ -1031,7 +1062,8 @@ async function performCaveOperation(
     try {
       queued = await client.call<InstallQueueResult>('Install.Queue', {
         caveId,
-        reason
+        reason,
+        ...target
       })
       await client.call('Install.Perform', {
         id: queued.id,

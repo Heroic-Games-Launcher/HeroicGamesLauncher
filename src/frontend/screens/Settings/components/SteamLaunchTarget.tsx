@@ -82,8 +82,6 @@ const SteamLaunchTarget = ({ state }: Props) => {
         return t('setting.steamLaunchTarget.host', 'Host Steam')
       case 'none':
         return t('setting.steamLaunchTarget.none', 'No Steam')
-      default:
-        return t('setting.steamLaunchTarget.native', 'Native')
     }
   }
 

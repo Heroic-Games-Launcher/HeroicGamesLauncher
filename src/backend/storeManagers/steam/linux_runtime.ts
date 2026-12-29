@@ -21,10 +21,15 @@ export function parseLinuxRuntimeEvent(
 ): AureliaLinuxRuntimeEvent | undefined {
   if (!line.includes('"linux_runtime"')) return undefined
   try {
-    const value = JSON.parse(line.trim()) as Partial<AureliaLinuxRuntimeEvent>
-    if (value?.event !== 'linux_runtime' || typeof value.name !== 'string') {
-      return undefined
-    }
+    const value = JSON.parse(line.trim()) as Partial<{
+      event: string
+      state: string
+      name: unknown
+      message: unknown
+    }>
+    if (value?.event !== 'linux_runtime') return undefined
+    const text = value.state === 'host' ? value.message : value.name
+    if (typeof text !== 'string') return undefined
     return value as AureliaLinuxRuntimeEvent
   } catch {
     return undefined
@@ -50,6 +55,12 @@ export function linuxRuntimeOutputHandler(
     })
 
   const handle = (event: AureliaLinuxRuntimeEvent) => {
+    if (event.state === 'host') {
+      void logWriter.logInfo(
+        `Running on the host, not in a Steam Linux Runtime container: ${event.message}`
+      )
+      return
+    }
     switch (event.state) {
       case 'applied':
         void logWriter.logInfo(`Running in ${event.name}`)

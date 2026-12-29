@@ -8,7 +8,7 @@ import type { InstallPlatform } from 'common/types'
 import type { SteamDataKind } from 'common/types/steam'
 import type { AureliaLibraryGame } from './aurelia_types'
 import { sendFrontendMessage } from 'backend/ipc'
-import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
+import { notify, showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import { t } from 'i18next'
 import { AureliaError } from './aurelia'
 
@@ -68,6 +68,27 @@ export function reportSteamRunning(error: unknown): void {
     message: steamRunningMessage(),
     type: 'ERROR'
   })
+}
+
+/** Notify when Steam blocks a download. */
+export function notifySteamBlocked(
+  title: string,
+  result: { error?: string; kind?: string }
+): void {
+  if (result.kind === 'steam_downloading') {
+    notify({
+      title,
+      body: t(
+        'notify.steam.downloading',
+        'Steam is downloading this game itself. Let it finish, or close Steam and try again.'
+      )
+    })
+  } else if (
+    result.kind === 'steam_running' ||
+    isSteamRunningError(result.error ?? '')
+  ) {
+    notify({ title, body: steamRunningMessage() })
+  }
 }
 
 /** Aurelia failed for lack of login. */

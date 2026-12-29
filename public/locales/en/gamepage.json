@@ -126,6 +126,7 @@
             "subtitle": "I already have a game executable I can run to play the game",
             "title": "Skip"
         },
+        "skip-shaders": "Skip",
         "skip-waiting": "Skip waiting",
         "steamStore": "Open Steam Page",
         "unfavourite": "Remove from Favourites",
@@ -623,6 +624,7 @@
         "redist": "Installing Redistributables ({{redist}})",
         "removed": "Removed",
         "reparing": "Repairing Game, please wait",
+        "shaders": "Processing Vulkan shaders",
         "syncingSaves": "Syncing Saves",
         "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
         "totalDownloaded": "Total Downloaded",

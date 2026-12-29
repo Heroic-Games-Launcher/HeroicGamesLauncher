@@ -1,4 +1,5 @@
 import type { ChildProcess } from 'child_process'
+import { hostname } from 'os'
 import { logError, logInfo, LogPrefix, logWarning } from 'backend/logger'
 import { clearCache } from 'backend/utils'
 import { sendFrontendMessage } from 'backend/ipc'
@@ -19,6 +20,9 @@ import { notifyRecentGamesChanged } from 'backend/recent_games/recent_games'
 
 const QR_LOGIN_ABORT_ID = 'steam-qr-login'
 const LOGIN_ABORT_ID = 'steam-login'
+
+// Steam's device list shows this
+const deviceNameArgs = () => ['--device-name', `Heroic on ${hostname()}`]
 
 function isCancellationError(message: string): boolean {
   return /\b(cancelled|canceled|FileNotFound|Expired)\b/i.test(message)
@@ -85,7 +89,15 @@ export class SteamUser {
     this.loginProcess = null
     try {
       const res = await runAureliaCommand(
-        ['login', '-u', username, '-p', password, '--json'],
+        [
+          'login',
+          '-u',
+          username,
+          '-p',
+          password,
+          ...deviceNameArgs(),
+          '--json'
+        ],
         {
           abortId: LOGIN_ABORT_ID,
           onOutput: (data, child) => {
@@ -154,13 +166,16 @@ export class SteamUser {
     )
     this.qrProcess = null
     try {
-      const res = await runAureliaCommand(['login', '--qr', '--json'], {
-        abortId: QR_LOGIN_ABORT_ID,
-        onOutput: (data, child) => {
-          this.qrProcess = child
-          onQr(data)
+      const res = await runAureliaCommand(
+        ['login', '--qr', ...deviceNameArgs(), '--json'],
+        {
+          abortId: QR_LOGIN_ABORT_ID,
+          onOutput: (data, child) => {
+            this.qrProcess = child
+            onQr(data)
+          }
         }
-      })
+      )
       // Last line: `result` (v0.1.41+) or `logged_in`.
       const result = parseAureliaJson<{
         logged_in?: boolean

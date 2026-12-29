@@ -9,6 +9,8 @@ import { dirname } from 'path'
 import type { SteamDrmInfo } from 'common/types/steam'
 
 const PE_HEADER_SIZE = 16 * 1024
+const ELF_MAGIC = Buffer.from([0x7f, 0x45, 0x4c, 0x46])
+const STEAM_API_FILES = ['steam_api.dll', 'steam_api64.dll', 'libsteam_api.so']
 
 /** Section names of a Windows PE file, or undefined when it is not one. */
 export function readPeSections(path: string): string[] | undefined {
@@ -44,6 +46,20 @@ export function readPeSections(path: string): string[] | undefined {
   }
 }
 
+/** Native Linux executable. */
+function isElf(path: string): boolean {
+  let fd: number | undefined
+  try {
+    fd = openSync(path, 'r')
+    const magic = Buffer.alloc(4)
+    return readSync(fd, magic, 0, 4, 0) === 4 && magic.equals(ELF_MAGIC)
+  } catch {
+    return false
+  } finally {
+    if (fd !== undefined) closeSync(fd)
+  }
+}
+
 function hasFile(directory: string, name: string): boolean {
   try {
     return readdirSync(directory).some(
@@ -56,15 +72,9 @@ function hasFile(directory: string, name: string): boolean {
 
 function hasSteamApi(installPath: string, executable: string): boolean {
   const directories = new Set([installPath, dirname(executable)])
-  for (const directory of directories) {
-    if (
-      hasFile(directory, 'steam_api.dll') ||
-      hasFile(directory, 'steam_api64.dll')
-    ) {
-      return true
-    }
-  }
-  return false
+  return [...directories].some((directory) =>
+    STEAM_API_FILES.some((name) => hasFile(directory, name))
+  )
 }
 
 /** Steam DRM and Steamworks markers on an installed game's launch executable. */
@@ -77,6 +87,10 @@ export function detectSteamDrm(
     return { steamDrm: false, steamworks, scanned: false, storeChecked: false }
   }
   const sections = readPeSections(executable)
+  if (!sections && isElf(executable)) {
+    // SteamStub only wraps Windows executables
+    return { steamDrm: false, steamworks, scanned: true, storeChecked: false }
+  }
   if (!sections) {
     return { steamDrm: false, steamworks, scanned: false, storeChecked: false }
   }

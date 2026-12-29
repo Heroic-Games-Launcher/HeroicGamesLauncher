@@ -63,7 +63,22 @@ describe('Steam DRM detection', () => {
     })
   })
 
-  it('does not scan non-PE files', () => {
+  it('detects Steamworks in native Linux builds', () => {
+    const executable = join(directory, 'bg3')
+    writeFileSync(executable, Buffer.from('\x7fELF\x02\x01', 'latin1'))
+    expect(detectSteamDrm(directory, executable)).toMatchObject({
+      steamDrm: false,
+      steamworks: false,
+      scanned: true
+    })
+    writeFileSync(join(directory, 'libsteam_api.so'), '')
+    expect(detectSteamDrm(directory, executable)).toMatchObject({
+      steamworks: true,
+      scanned: true
+    })
+  })
+
+  it('does not scan other files', () => {
     const executable = join(directory, 'game.exe')
     writeFileSync(executable, 'not a PE')
     expect(detectSteamDrm(directory, executable)).toMatchObject({
