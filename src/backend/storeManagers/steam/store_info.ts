@@ -22,18 +22,6 @@ export function toInstallPlatforms(platforms?: string[]): InstallPlatform[] {
 }
 
 /**
- * Strips Steam's store-description markup
- */
-export function stripSteamMarkup(input?: string): string {
-  if (!input) return ''
-  return input
-    .replace(/\[\/?p[^\]]*\]/gi, '\n')
-    .replace(/\[\/?[a-z][^\]]*\]/gi, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim()
-}
-
-/**
  * `label -> value` pair
  */
 function splitRequirement(line: string): [string, string] {

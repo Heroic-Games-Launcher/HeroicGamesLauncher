@@ -96,7 +96,7 @@ import {
   pickLaunchTarget,
   withoutPlatformFlag
 } from './utils'
-import { buildReqs, stripSteamMarkup, toInstallPlatforms } from './store_info'
+import { buildReqs, toInstallPlatforms } from './store_info'
 import { fetchSteamScreenshots } from './store_screenshots'
 import {
   installLanguageArgs,
@@ -900,10 +900,7 @@ export default class SteamGame implements Game {
 
         const extraInfo: ExtraInfo = {
           about: {
-            description:
-              stripSteamMarkup(details.full_description) ||
-              details.description ||
-              '',
+            description: details.full_description || details.description || '',
             shortDescription: details.description ?? ''
           },
           reqs: buildReqs(
