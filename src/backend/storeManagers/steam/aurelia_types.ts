@@ -1,4 +1,8 @@
-import type { SteamLinuxRuntimeChoice } from 'common/types/steam'
+import type {
+  AureliaworksMode,
+  AureliaworksSteamInstall,
+  SteamLinuxRuntimeChoice
+} from 'common/types/steam'
 
 // Data shapes
 
@@ -218,6 +222,20 @@ export interface AureliaGameLinuxRuntimeResponse {
   linux_runtime_effective?: string
 }
 
+/** Result of `aurelia config aureliaworks --json`. */
+export interface AureliaAureliaworksResponse {
+  aureliaworks_mode: AureliaworksMode
+  // Null for custom builds
+  installed_release: string | null
+  // Null if the lookup failed
+  latest_release: string | null
+  // Null without a release install
+  update_available: boolean | null
+  update_check_error: string | null
+  aureliaworks_steam_install: AureliaworksSteamInstall
+  aureliaworks_allowed_protected?: number[]
+}
+
 /** `linux_runtime` line from `aurelia play --json`. */
 export interface AureliaLinuxRuntimeEvent {
   event: 'linux_runtime'
@@ -239,7 +257,7 @@ export interface AureliaCapabilitiesResponse {
 export interface AureliaLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
-  steam_mode: 'wine' | 'host' | 'none' | null
+  steam_mode: 'wine' | 'host' | 'none' | 'aureliaworks' | null
   // `aurelia play` flags selecting it
   flags: string[]
   available: boolean

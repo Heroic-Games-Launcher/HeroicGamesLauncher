@@ -33,7 +33,7 @@ export interface SteamLaunchTarget {
   id: string
   platform: 'linux' | 'macos' | 'windows'
   // Only set for Windows builds
-  steamMode: 'wine' | 'host' | 'none' | null
+  steamMode: 'wine' | 'host' | 'none' | 'aureliaworks' | null
   available: boolean
   // What must be installed or signed in first
   missing: 'build' | 'steam-wine' | 'steam-sign-in' | 'host-steam' | null
@@ -198,4 +198,43 @@ export interface SteamLinuxRuntimeSettings {
   supported: boolean
   enabled: boolean
   autoInstall: boolean
+}
+
+/** When games use the stand-in. */
+export type AureliaworksMode = 'on' | 'auto' | 'off'
+
+/** Steam install paired with it. */
+export type AureliaworksSteamInstall = 'auto' | 'host' | 'in-wine'
+
+/** Aurelia's stand-in steamclient settings. */
+export interface AureliaworksSettings {
+  mode: AureliaworksMode
+  steamInstall: AureliaworksSteamInstall
+  // Anti-cheat games, by app id
+  allowedGames: string[]
+  update: AureliaworksUpdate
+}
+
+export interface AureliaworksChange extends Partial<
+  Omit<AureliaworksSettings, 'allowedGames' | 'update'>
+> {
+  // Download the latest release
+  install?: boolean
+  allow?: string
+  disallow?: string
+}
+
+/** Installed release against the latest. */
+export interface AureliaworksUpdate {
+  // Unset for custom builds
+  installed?: string
+  // Unset if the lookup failed
+  latest?: string
+  // Unset without a release install
+  available?: boolean
+}
+
+export interface AureliaworksResult {
+  settings?: AureliaworksSettings
+  error?: string
 }

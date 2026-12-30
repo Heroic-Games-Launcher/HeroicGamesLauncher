@@ -11,6 +11,7 @@ import {
   DisableGOGAffiliate,
   DisableHumbleAffiliate,
   DownloadNoHTTPS,
+  AureliaworksSettings,
   ExperimentalFeatures,
   HideWindowOnProtocolLaunch,
   ResetHeroic,
@@ -295,6 +296,7 @@ export default function AdvancedSetting({
         title={t('settings.section.experimental', 'Experimental features')}
       >
         <ExperimentalFeatures />
+        <AureliaworksSettings />
       </SettingsCard>
 
       <SettingsCard

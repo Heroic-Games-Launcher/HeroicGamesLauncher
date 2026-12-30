@@ -13,6 +13,10 @@ import {
   setSteamDownloadLimit,
   setSteamPlatformSwitchInstall
 } from './aurelia'
+import {
+  getAureliaworksSettings,
+  setAureliaworksSettings
+} from './aureliaworks'
 import { describeError, isSteamSupported } from './utils'
 import {
   getSteamLinuxRuntimeSettings,
@@ -96,6 +100,12 @@ addHandler('listSteamCloudFiles', async (_e, appName) =>
 addHandler('setSteamDlcEnabled', async (_e, dlcAppId, enabled) =>
   // setDlcEnabled operates on the DLC's app id, not a specific game instance.
   libraryManagerMap['steam'].getGame(dlcAppId).setDlcEnabled(dlcAppId, enabled)
+)
+
+addHandler('getAureliaworksSettings', async () => getAureliaworksSettings())
+
+addHandler('setAureliaworksSettings', async (_e, change) =>
+  setAureliaworksSettings(change)
 )
 
 addHandler('getSteamLinuxRuntimeSettings', async () =>

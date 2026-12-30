@@ -62,6 +62,13 @@ export const advancedSearchEntries: SettingsSearchEntry[] = [
     titleKey: 'setting.experimental_features.cometSupport'
   },
   {
+    id: 'aureliaworksMode',
+    tab: 'advanced',
+    sectionKey: 'settings.section.experimental',
+    titleKey: 'setting.aureliaworks.mode',
+    platforms: ['linux', 'darwin']
+  },
+  {
     titleKey: 'settings.section.eosOverlay',
     tab: 'advanced',
     sectionKey: 'settings.section.eosOverlay'
