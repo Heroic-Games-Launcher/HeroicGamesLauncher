@@ -670,6 +670,16 @@
         "unknown-store": "Unknown store",
         "version-caption": "Heroic {{version}}"
     },
+    "exeFilePicker": {
+        "description": "You have opened an executable file with Heroic. Please select the game you wish to run this EXE file on.",
+        "file": "File: {{file}}",
+        "flatpakWarning": "The selected executable is not accessible to Heroic. If you run this executable, it will not see any other files in its containing folder. To fix this, move the executable into an accessible location (e.g. ~/Games/Heroic).",
+        "loading": "Loading game list...",
+        "noGames": "No games found",
+        "noGamesDescription": "No non-native installed games match your search.",
+        "search": "Search games...",
+        "title": "Select Game Prefix"
+    },
     "externalLink": {
         "dontAskAgain": "Don't ask again",
         "warning": "You are about to open an external link."

@@ -611,6 +611,13 @@ interface AsyncIPCFunctions {
     presetId: string,
     gameIds: string[]
   ) => Promise<{ added: string[]; error?: string }>
+  launchWithExeFile: (exePath: string, appName: string) => Promise<void>
+  checkPendingExeFile: () => Promise<string | null>
+  'exe_handler.launchWithExeFile': (
+    exePath: string,
+    appName: string,
+    runner: Runner
+  ) => Promise<void>
 }
 
 interface FrontendMessages {
@@ -670,6 +677,11 @@ interface FrontendMessages {
     presetId: string
     progress: number
   }) => void
+
+  'exe_handler.showExeFilePicker': (
+    exePath: string,
+    flatpakInaccessible: boolean
+  ) => void
 
   // Used inside tests, so we can be a bit lenient with the type checking here
   message: (...params: unknown[]) => void

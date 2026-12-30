@@ -12,5 +12,5 @@ Comment[pl]=Otwartoźródłowy launcher dla GOG, Epic Games i Amazon Games
 Comment[tr]=Açık Kaynaklı GOG ve Epic Games başlatıcısı
 Comment[ru]=Открытый игровой лаунчер для GOG, Epic Games и Amazon Games
 Comment[hu]=Nyílt forráskódú játékindító GOG-, Epic Games- és Amazon Games-játékokhoz
-MimeType=x-scheme-handler/heroic;
+MimeType=x-scheme-handler/heroic;application/x-msdownload;application/vnd.microsoft.portable-executable;application/x-msi;application/x-bat;
 Categories=Game;

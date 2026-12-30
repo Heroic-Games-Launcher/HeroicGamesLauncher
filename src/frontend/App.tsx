@@ -27,6 +27,7 @@ import ConsoleComboListener from './screens/ConsoleMode/components/ConsoleComboL
 import AppErrorBoundary, {
   PageErrorBoundary
 } from './components/UI/AppErrorBoundary'
+import ExeFilePicker from './components/UI/ExeFilePicker'
 
 function Root() {
   const {
@@ -117,6 +118,7 @@ function Root() {
               <SettingsModalWrapper />
               <ExternalLinkDialog />
               <LogFileUploadDialog />
+              <ExeFilePicker />
               <UploadedLogFilesList />
               <Outlet />
               <AnalyticsDialog />

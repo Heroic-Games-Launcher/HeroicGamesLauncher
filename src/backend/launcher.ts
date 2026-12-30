@@ -2238,5 +2238,7 @@ export {
   getRunnerCallWithoutCredentials,
   getWinePath,
   launchEventCallback,
-  getKnownFixesEnvVariables
+  getKnownFixesEnvVariables,
+  runBeforeLaunchScript,
+  runAfterLaunchScript
 }
