@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "Усталяваць Steam"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Працягнуць"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Увайсці",
         "title": "Вы НЕ ўвайшлі ў сістэму",
         "amazon": "Вы не ўвайшлі ва ўліковы запіс Amazon праз Heroic. Не выкарыстоўвайце старонку крамы для ўваходу, націсніце замест гэтага наступную кнопку:",
-        "zoom": "Вы не ўвайшлі ва ўліковы запіс GOG праз Heroic. Не выкарыстоўвайце старонку крамы для ўваходу, націсніце замест гэтага наступную кнопку:"
+        "zoom": "Вы не ўвайшлі ва ўліковы запіс GOG праз Heroic. Не выкарыстоўвайце старонку крамы для ўваходу, націсніце замест гэтага наступную кнопку:",
+        "humble-bundle": "Вы не ўвайшлі ва ўліковы запіс Amazon праз Heroic. Не выкарыстоўвайце старонку крамы для ўваходу, націсніце замест гэтага наступную кнопку:"
     },
     "report_problem": "Паведаміць аб праблеме запуску гэтай гульні",
     "sdl": {
@@ -538,7 +562,8 @@
         "moving-preparing": "",
         "delisted": "",
         "removed": "",
-        "moving-short": "Перамяшчэнне"
+        "moving-short": "Перамяшчэнне",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Дадаць ярлык",

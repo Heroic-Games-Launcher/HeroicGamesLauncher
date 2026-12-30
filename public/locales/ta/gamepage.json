@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "நீராவியை நிறுவவும்"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "தொடர்"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -325,7 +348,8 @@
         "login": "உள்நுழைய",
         "title": "நீங்கள் உள்நுழையவில்லை",
         "amazon": "கிரோயிக் இல் அமேசன் கணக்கில் நீங்கள் உள்நுழையவில்லை. உள்நுழைய ஸ்டோர் பக்கத்தைப் பயன்படுத்த வேண்டாம், அதற்குப் பதிலாக பின்வரும் பொத்தானைக் கிளிக் செய்யவும்:",
-        "zoom": "நீங்கள் கிரோயிக் இல் கோக் கணக்கில் உள்நுழையவில்லை. உள்நுழைய ஸ்டோர் பக்கத்தைப் பயன்படுத்த வேண்டாம், அதற்குப் பதிலாக பின்வரும் பொத்தானைக் கிளிக் செய்யவும்:"
+        "zoom": "நீங்கள் கிரோயிக் இல் கோக் கணக்கில் உள்நுழையவில்லை. உள்நுழைய ஸ்டோர் பக்கத்தைப் பயன்படுத்த வேண்டாம், அதற்குப் பதிலாக பின்வரும் பொத்தானைக் கிளிக் செய்யவும்:",
+        "humble-bundle": "கிரோயிக் இல் அமேசன் கணக்கில் நீங்கள் உள்நுழையவில்லை. உள்நுழைய ஸ்டோர் பக்கத்தைப் பயன்படுத்த வேண்டாம், அதற்குப் பதிலாக பின்வரும் பொத்தானைக் கிளிக் செய்யவும்:"
     },
     "report_problem": "இந்த விளையாட்டை இயக்குவதில் உள்ள சிக்கலைப் புகாரளிக்கவும்",
     "sdl": {
@@ -536,7 +560,8 @@
         "moving-short": "நகரும்",
         "moving-preparing": "",
         "delisted": "",
-        "removed": ""
+        "removed": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "குறுக்குவழியை சேர்",

@@ -266,7 +266,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Продовжити"
+        },
+        "steam": {
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "install-windows-steam": "Встановити Steam для Windows",
+            "windows-not-installed": "Steam для Windows не встановлено. Установіть його, щоб грати в ігри для Windows із DRM-захистом Steam на macOS.",
+            "install-steam": "Встановити Steam",
+            "windows-steam-open": "Відкрито вікно Steam для Windows. Увійдіть в обліковий запис у цьому вікні.",
+            "open-windows-steam": "Відкриваємо Steam для Windows…",
+            "sign-in-windows-steam": "Увійти в Steam для Windows",
+            "checking-windows-steam": "Відкриваємо Steam для Windows…",
+            "windows-installed": "Steam для Windows встановлено. Увійдіть у нього перед запуском."
+        },
+        "steam-windows-library": "Steam для Windows"
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Увійти",
         "title": "Ви НЕ авторизовані",
         "amazon": "Ви не увійшли в обліковий запис Amazon у застосунку Heroic. Не використовуйте сторінку магазину для входу, натомість натисніть цю кнопку:",
-        "zoom": "Ви не ввійшли в обліковий запис Zoom у Heroic. Не використовуйте сторінку крамниці для входу, натисніть наступну кнопку:"
+        "zoom": "Ви не ввійшли в обліковий запис Zoom у Heroic. Не використовуйте сторінку крамниці для входу, натисніть наступну кнопку:",
+        "humble-bundle": "Ви не увійшли в обліковий запис Amazon у застосунку Heroic. Не використовуйте сторінку магазину для входу, натомість натисніть цю кнопку:"
     },
     "report_problem": "Повідомити про проблему із запуском цієї гри",
     "sdl": {

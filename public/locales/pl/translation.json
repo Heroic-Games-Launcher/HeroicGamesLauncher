@@ -469,7 +469,8 @@
         "show_bundles_only": "Z zestawów",
         "show_free_only": "Darmowe",
         "itchio_bundle_category": "Zestaw itch.io",
-        "itchio_software_category": "Programy i assety itch.io"
+        "itchio_software_category": "Programy i assety itch.io",
+        "show_itchio_software_only": "Programy i assety itch.io"
     },
     "help": {
         "amdfsr": "Pełnoekranowy hack AMD FSR 1.0 działa tylko z GE-Proton/TKG na X11. Nie jest on dostępny w Protonie od Valve lub głównej gałęzi Wine i jest niekompatybilny z Wine-Wayland.",
@@ -681,7 +682,9 @@
             "connected": "Połączono",
             "connected_as": "Połączono jako {{user}}",
             "not_connected": "Nie połączono"
-        }
+        },
+        "title_humble_bundle": "Humble Bundle",
+        "description_humble_bundle": "Graj w gry z swojej biblioteki Humble Bundle."
     },
     "message": {
         "sync": "Synchronizacja zakończona",
@@ -955,12 +958,14 @@
                 "nile": "Log Amazon / Nile",
                 "zoom": "Log Zoom",
                 "itchio": "Log itch.io",
-                "steam": "Log Steam / Aurelia"
+                "steam": "Log Steam / Aurelia",
+                "humble": "Log Humble Bundle"
             },
             "show-uploads": "Pokaż przesłane pliki logu",
             "error": "Błąd wewnętrzny przy odczytywaniu pliku logu",
             "jump-to-end": "Przeskocz na koniec logu",
-            "jump-to-start": "Przeskocz na początek logu"
+            "jump-to-start": "Przeskocz na początek logu",
+            "wrap-lines": "Zawijaj wiersze"
         },
         "mangohud": "Włącz Mangohud (wymagany zainstalowany Mangohud)",
         "manualsync": {
@@ -1012,7 +1017,8 @@
             "enableHelp": "Element pomocy",
             "cometSupport": "Wsparcie Comet",
             "umuSupport": "Używanie umu jako środowiska uruchomieniowego Proton",
-            "zoomPlatform": "Wsparcie platformy Zoom (tylko Linux)"
+            "zoomPlatform": "Wsparcie platformy Zoom (tylko Linux)",
+            "steamExperimentalSupport": "Integracja ze Steam (eksperymentalna)"
         },
         "frameless-window": {
             "confirmation": {
@@ -1124,7 +1130,8 @@
         "experimental_features_description": {
             "cometSupport": "Włącz funkcje GOG Galaxy, takie jak osiągnięcia i gra wieloosobowa",
             "enableHelp": "Pokaż panel pomocy wewnątrz aplikacji, wyjaśniający ustawienie, nad którym się znajdujesz",
-            "zoomPlatform": "Dodaj sklep platformy Zoom do swojej biblioteki"
+            "zoomPlatform": "Dodaj sklep platformy Zoom do swojej biblioteki",
+            "steamExperimentalSupport": "Włącz integrację ze Steam w systemie macOS oraz w Flatpaku. Wciąż nie jest ona stabilna i może nie działać poprawnie."
         },
         "framelessWindow": {
             "description": "Ukryj natywny pasek tytułu i użyj kontroli okna od Heroic"
@@ -1288,11 +1295,29 @@
             "ready": "Steam z Windowsa jest gotowy.",
             "unsupported": "Ta wersja Aurelia nie wspiera Steam z Windowsa.",
             "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
-            "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego."
+            "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
+            "wineVersionAutomatic": "Automatycznie (zalecane)",
+            "runnerMissing": "Wybierz wersję Wine dla Steam z Windowsa.",
+            "wineVersionDescription": "Kompilacja Wine używana do instalacji i uruchomienia klienta Steam z Windowsa.",
+            "stop": "Zatrzymaj Steam z Windowsa",
+            "blackWindow": "Jeśli okno Steam pozostanie ciemne, zatrzymaj Steam z Windowsa i spróbuj ponownie.",
+            "stopped": "Zatrzymano Steam z Windowsa.",
+            "wineVersionInstalled": "Zmiana wersji po instalacji Steam z Windowsa może wymagać jego reinstalacji.",
+            "runnerSaved": "Zapisano wersję Wine.",
+            "wineVersion": "Wersja Wine dla Steam z Windowsa",
+            "prefix": "Prefiks: {{path}}"
         },
         "steamPlatformSwitchInstall-description": "Rozpocznij pobieranie po wybraniu wersji gry ze Steam (pod Linuksa bądź pod Windowsa), gdy zamkniesz ustawienia gry, a nie przy jej następnym uruchomieniu",
         "windowsSteamPrefix": "Prefiks Steam z Windowsa",
-        "steamPlatformSwitchInstall": "Pobierz wersje gry ze Steam po przełączeniu"
+        "steamPlatformSwitchInstall": "Pobierz wersje gry ze Steam po przełączeniu",
+        "disableHumbleAffiliateDescription": "Kupowanie gier Humble Bundle przez Heroic wspiera rozwój projektu.",
+        "aurelia-idle-timeout-never": "Nigdy",
+        "aurelia-idle-timeout-description": "Usługa drugoplanowa Aurelia utrzymuje gotowość sesji Steam i zamknie się po tym czasie bezczynności. Nie zostanie ona zatrzymana podczas pobierania czy przenoszenia. Zmiany w uruchomionej usłudze są stosowane w ciągu minuty. Gdy wybierzesz opcję \"Przy zamknięciu Heroic\", zatrzyma się ona po wyjściu z Heroic.",
+        "disableHumbleAffiliate": "Wyłącz link afiliacyjny Humble",
+        "aurelia-idle-timeout-minutes_other": "{{count}} min",
+        "aurelia-idle-timeout-heroic": "Przy zamknięciu Heroic",
+        "aurelia-idle-timeout-minutes_one": "{{count}} min",
+        "aurelia-idle-timeout": "Zatrzymaj usługę Steam w tle po"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1981,6 +2006,11 @@
             "description": "Heroic może używać linków afiliacyjnych GOG-a, gdy odwiedzasz ten sklep. Jeśli kupisz coś po kliknięciu w to przez Heroic, GOG podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier ani innych rzeczy związanych z Twoimi zakupami: GOG wie tylko o tym, że ktoś trafił do nich przez Heroic. Ta opcja jest domyślnie wyłączona; możesz to zmienić, jeśli chcesz, w Zaawansowanych ustawieniach Heroic.",
             "title": "Wspieraj Heroic zakupami na GOG-u",
             "toggle": "Użyj linków afiliacyjnych GOG-a"
+        },
+        "humblePrompt": {
+            "title": "Wspieraj Heroic zakupami na GOG-u",
+            "toggle": "Użyj linków afiliacyjnych Humble Bundle",
+            "description": "Heroic może używać linków afiliacyjnych Humble Bundle, gdy odwiedzasz sklep Humble. Po dokonaniu zakupu przez Heroic Humble podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier. Ta opcja domyślnie jest wyłączona; możesz to w każdej chwili zmienić w zaawansowanych ustawieniach Heroic."
         }
     },
     "Community": "Społeczność",
@@ -2297,5 +2327,9 @@
             "loading": "Ładowanie plików…",
             "retry": "Spróbuj ponownie"
         }
+    },
+    "humble": {
+        "thirty_two_bit": "Ta gra to 32-bitowa kompilacja dla procesorów Intela, której nie można uruchomić na tej wersji macOS. Możesz spróbować uruchomić wersję pod Windowsa z Wine w menu instalacji.",
+        "no_executable": "Heroic nie znalazł launchera dla tej gry Humble. Wybierz docelowy plik wykonywalny w ustawieniach gry."
     }
 }

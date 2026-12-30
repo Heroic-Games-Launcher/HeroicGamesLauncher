@@ -278,6 +278,31 @@ export const getAffiliateLink = (
     : product.storeLink
 }
 
+// The Deals page only preloads the top trending GOG discounts, so a search
+// term can match discounted games that were never in that first batch. Append
+// on-demand catalog search results for GOG, keeping existing items first and
+// deduping by id. Local title filtering still runs afterwards, so fuzzy
+// catalog matches that don't actually contain the query stay hidden.
+export const mergeGogSearchResults = (
+  products: CatalogProduct[],
+  searchResults: CatalogProduct[],
+  searchQuery: string
+): CatalogProduct[] => {
+  const query = searchQuery.trim().toLowerCase()
+  if (!query || searchResults.length === 0) return products
+
+  const seen = new Set(products.map((p) => p.id))
+  const additions: CatalogProduct[] = []
+  for (const product of searchResults) {
+    if (seen.has(product.id)) continue
+    if (!product.title.toLowerCase().includes(query)) continue
+    seen.add(product.id)
+    additions.push(product)
+  }
+
+  return additions.length > 0 ? [...products, ...additions] : products
+}
+
 export const parseDiscountPercent = (discount: string): number => {
   const match = /(\d+)/.exec(discount)
   return match ? parseInt(match[1], 10) : 0

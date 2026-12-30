@@ -91,7 +91,12 @@ jest.mock('../steps/ImagesStep', () => ({
 
 jest.mock('../steps/InstallationStep', () => ({
   __esModule: true,
-  default: () => null
+  default: ({ handleRunExe }: { handleRunExe: () => void }) =>
+    mockReact.createElement(
+      'button',
+      { type: 'button', onClick: handleRunExe },
+      'Run installer'
+    )
 }))
 
 jest.mock('../steps/PresetInstallStep', () => ({
@@ -189,6 +194,10 @@ describe('SideloadDialog Finish', () => {
         runSideloadPresetInstaller: jest.fn(() =>
           Promise.resolve({ status: 'success' })
         ),
+        openDialog: jest.fn(() => Promise.resolve('/tmp/installer.exe')),
+        runWineCommand: jest.fn(() =>
+          Promise.resolve({ stdout: '', stderr: '', code: 0 })
+        ),
         detectSideloadPresetExecutable: jest.fn(() =>
           Promise.resolve('/tmp/launcher.exe')
         ),
@@ -228,6 +237,33 @@ describe('SideloadDialog Finish', () => {
     )
     expect(refreshLibrary).not.toHaveBeenCalled()
     expect(checkGameUpdates).not.toHaveBeenCalled()
+  })
+
+  it('runs a selected installer with waitforexitandrun', async () => {
+    const backdropClick = jest.fn()
+    const refreshLibrary = jest.fn(() => new Promise<void>(() => undefined))
+
+    renderDialog(refreshLibrary, backdropClick, {
+      platformToInstall: 'Windows',
+      availablePlatforms: [
+        { name: 'Windows', available: true, value: 'Windows', icon: faApple }
+      ]
+    })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Run installer' }))
+
+    await waitFor(() =>
+      expect(window.api.runWineCommand).toHaveBeenCalledWith(
+        expect.objectContaining({
+          commandParts: ['/tmp/installer.exe'],
+          wait: true,
+          protonVerb: 'waitforexitandrun'
+        })
+      )
+    )
   })
 
   it('navigates a launcher preset with autoScanGames when the scan finds games', async () => {

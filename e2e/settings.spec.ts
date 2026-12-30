@@ -153,6 +153,24 @@ electronTest(
         .poll(() => page.evaluate(() => document.body.scrollTop))
         .toBeGreaterThan(0)
 
+      // Sticky offsets are measured by a ResizeObserver in the app, which runs
+      // asynchronously after the window resize. Wait for it to catch up before
+      // reading the rects instead of racing the next rendering frame.
+      await expect
+        .poll(async () => {
+          const currentHeader = await rect('.Settings .headerTitle')
+          const currentSidebar = await rect('.settingsSidebar')
+          const currentTabs = await rect('.Settings .settingsTabs')
+          if (!currentHeader || !currentSidebar || !currentTabs) {
+            return Number.POSITIVE_INFINITY
+          }
+          return Math.max(
+            Math.abs(currentSidebar.top - currentHeader.bottom),
+            Math.abs(currentTabs.top - currentSidebar.bottom)
+          )
+        })
+        .toBeLessThan(0.5)
+
       const header = await rect('.Settings .headerTitle')
       const sidebar = await rect('.settingsSidebar')
       const tabs = await rect('.Settings .settingsTabs')

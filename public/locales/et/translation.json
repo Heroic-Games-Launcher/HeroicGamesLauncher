@@ -469,7 +469,8 @@
         "show_bundles_only": "Komplektidest",
         "show_free_only": "Tasuta",
         "itchio_bundle_category": "Itch.io komplekt",
-        "itchio_software_category": "Itch.io tarkvara ja materjalid"
+        "itchio_software_category": "Itch.io tarkvara ja materjalid",
+        "show_itchio_software_only": "Itch.io tarkvara ja materjalid"
     },
     "help": {
         "amdfsr": "AMD FSR 1.0 täisekraani häkk töötab ainult GE-Proton/TKG-ga X11 aknaserveri all. See pole saadaval Valve Protoni või upstream Wine'i puhul ja ei tööta Wine-Waylandiga.",
@@ -680,7 +681,9 @@
             "connected": "Ühendatud",
             "connected_as": "Ühendatud kui {{user}}",
             "not_connected": "Ei ole ühendatud"
-        }
+        },
+        "title_humble_bundle": "Humble Bundle",
+        "description_humble_bundle": "Mängi mänge teie Humble Bundle varamust."
     },
     "message": {
         "sync": "Sünkroonimine lõpetatud",
@@ -954,12 +957,14 @@
                 "nile": "Amazon / Nile logi",
                 "zoom": "Zoomi logi",
                 "itchio": "itch.io logi",
-                "steam": "Steam / Aurelia logi"
+                "steam": "Steam / Aurelia logi",
+                "humble": "Humble Bundle logi"
             },
             "show-uploads": "Näita üles laetud logifaile",
             "error": "Sisemine viga logifaili lugemisel",
             "jump-to-end": "Hüppa logi lõppu",
-            "jump-to-start": "Hüppa logi algusesse"
+            "jump-to-start": "Hüppa logi algusesse",
+            "wrap-lines": "Mähi pikad read"
         },
         "mangohud": "Luba Mangohud (Mangohud peab olema paigaldatud)",
         "manualsync": {
@@ -1027,7 +1032,8 @@
             "automaticWinetricksFixes": "Rakenda teadaolevad parandused automaatselt",
             "umuSupport": "Kasuta umu-d Protoni platvormina",
             "cometSupport": "Comet tugi",
-            "zoomPlatform": "Zoomi platvormi tugi (ainult Linux)"
+            "zoomPlatform": "Zoomi platvormi tugi (ainult Linux)",
+            "steamExperimentalSupport": "Steami integratsioon (eksperimentaalne)"
         },
         "before-launch-script-path": "Vali skript, mida käitada enne mängu käivitamist",
         "frameless-window": {
@@ -1123,7 +1129,8 @@
         "experimental_features_description": {
             "cometSupport": "Luba GOG Galaxy funktsioonid, näiteks saavutused ja mitmikmäng",
             "enableHelp": "Näita äpisisest abipaneeli, mis seletab seadet, mille kohal kursorit hoiate",
-            "zoomPlatform": "Lisa Zoom Platformi pood varamusse"
+            "zoomPlatform": "Lisa Zoom Platformi pood varamusse",
+            "steamExperimentalSupport": "Luba Steami integratsioon macOS-il ja Flatpakil. See on ebastabiilne ja ei pruugi õigesti toimida."
         },
         "framelessWindow": {
             "description": "Peida süsteemi tiitliriba ja kasuta Heroicu enda aknaliidest"
@@ -1287,11 +1294,29 @@
             "ready": "Windowsi Steam on valmis.",
             "unsupported": "See Aurelia versioon ei toeta Windowsi Steami.",
             "openingFailed": "Windowsi Steam ei avanenud. Kontrollige logi ja proovige uuesti.",
-            "installDone": "Windowsi Steam paigaldatud. Enne käivitamist logige sellesse sisse."
+            "installDone": "Windowsi Steam paigaldatud. Enne käivitamist logige sellesse sisse.",
+            "runnerMissing": "Vali Wine'i versioon Windowsi Steami jaoks.",
+            "wineVersionAutomatic": "Auto (soovitatav)",
+            "wineVersionDescription": "Wine'i versioon, mida kasutatakse Windowsi Steami kliendi paigaldamiseks ja jooksutamiseks.",
+            "stop": "Peata Windowsi Steam",
+            "blackWindow": "Kui Steami aken jääb mustaks, peatage Windowsi Steam ja proovige uuesti.",
+            "stopped": "Windowsi Steam peatatud.",
+            "wineVersionInstalled": "Kui muudate seda pärast Windowsi Steami paigaldamist, võib tekkida vajadus see uuesti paigaldada.",
+            "runnerSaved": "Wine'i versioon salvestatud.",
+            "wineVersion": "Wine'i versioon Windowsi Steami jaoks",
+            "prefix": "Prefiks: {{path}}"
         },
         "steamPlatformSwitchInstall-description": "Alusta allalaadimine, kui sulgete mängu seaded pärast Steami mängu Linuxi või Windowsi versiooni valimist, mitte selle järgmisel käivitamisel",
         "windowsSteamPrefix": "Windowsi Steami prefiks",
-        "steamPlatformSwitchInstall": "Lae vahetamisel Steami mängu versioone alla"
+        "steamPlatformSwitchInstall": "Lae vahetamisel Steami mängu versioone alla",
+        "aurelia-idle-timeout-description": "Aurelia taustateenus hoiab teie Steami sessiooni valmis ning väljub pärast nii pikka ooteaega. See ei peatu kunagi keset allalaadimist või kolimist. Jooksev teenus järgneb muutusele järgneva minuti jooksul. \"Heroicu sulgumisel\" peatub see siis, kui Heroic väljub.",
+        "aurelia-idle-timeout-minutes_other": "{{count}} minutit",
+        "aurelia-idle-timeout-heroic": "Heroicu sulgumisel",
+        "aurelia-idle-timeout-minutes_one": "{{count}} minut",
+        "aurelia-idle-timeout": "Pärast peata Steami taustateenus",
+        "aurelia-idle-timeout-never": "Mitte kunagi",
+        "disableHumbleAffiliate": "Keela Humble partnerlink",
+        "disableHumbleAffiliateDescription": "GOG mängude ostmine läbi Heroicu aitab projekti toetada."
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1980,6 +2005,11 @@
             "description": "Heroic võib kasutada GOG partnerlinke, kui külastate GOG poodi. Kui ostate midagi läbi Heroicu lingi, jagab GOG meiega väikest komisjonitasu — te ei pea seetõttu lisatasu maksma. Me ei näe ega jälgi, milliseid mänge te ostate, ega ka midagi muud teie ostude kohta: GOG teab vaid seda, et keegi tuli läbi Heroicu. See on vaikimisi välja lülitatud, ning võite seda muuta millal iganes tahate läbi Heroicu täpsemate seadete.",
             "title": "Toetage Heroicut oma GOG ostudega",
             "toggle": "Kasuta GOG partnerlinke"
+        },
+        "humblePrompt": {
+            "toggle": "Kasuta Humble Bundle partnerlinke",
+            "description": "Heroic võib kasutada Humble Bundle'i partnerlinke, kui külastad Humble'i poodi. Kui ostate midagi klikkides läbi Heroicu, jagab Humble meiega väikest partneritasu — teie ei pea peale maksma. Me ei näe ega jälgi, milliseid mänge te ostate. See on vaikimisi välja lülitatud, ja te võite seda muuta millal iganes soovite Heroicu täpsemates seadetes.",
+            "title": "Toetage Heroicut oma GOG ostudega"
         }
     },
     "Community": "Kogukond",
@@ -2295,5 +2325,9 @@
         "close": "Sulge täisekraanvaade",
         "expand": "Näita pilti täisekraanis",
         "loading": "Laen pilti"
+    },
+    "humble": {
+        "thirty_two_bit": "See mäng on 32-bitine Inteli versioon ja seda ei saa sellel macOS-i versioonil käivitada. Võite proovida Windowsi versiooni Wine'iga paigaldusdialoogist.",
+        "no_executable": "Heroic ei suutnud leida selle Humble'i mängu jaoks käivitajat. Valige sihiks olev programmifail mängu seadetes."
     }
 }

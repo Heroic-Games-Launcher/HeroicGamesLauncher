@@ -266,7 +266,30 @@
         "components": {
             "required": "Povinné"
         },
-        "steam-single-library": "Tato hra bude nainstalována do vaší knihovny Steam"
+        "steam-single-library": "Tato hra bude nainstalována do vaší knihovny Steam",
+        "steam": {
+            "install-windows-steam": "Nainstalovat Windows Steam",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "Windows Steam není nainstalován. Nainstalujte ho, abyste mohli na systému macOS hrát hry pro Windows chráněné technologií Steam-DRM.",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "install-steam": "Nainstalovat Steam",
+            "windows-unsupported": "",
+            "windows-steam-open": "Je spuštěn Windows Steam. Přihlaste se v tomto okně.",
+            "open-windows-steam": "Spouštím Windows Steam…",
+            "sign-in-windows-steam": "Přihlásit se do Windows Steam",
+            "checking-windows-steam": "Spouštím Windows Steam…",
+            "windows-installed": "Je nainstalován Windows Steam. Před spuštěním se do něj přihlaste."
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Pokračovat"
+        },
+        "steam-windows-library": "Windows Steam"
     },
     "label": {
         "game": {
@@ -326,7 +349,8 @@
         "login": "Log in",
         "title": "Nejste přihlášeni",
         "amazon": "V Heroic nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:",
-        "zoom": "Nejste přihlášeni k účtu Zoom v Heroic. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:"
+        "zoom": "Nejste přihlášeni k účtu Zoom v Heroic. Nepoužívejte stránku obchodu k přihlášení, místo toho klikněte na následující tlačítko:",
+        "humble-bundle": "V Heroic nejste přihlášeni pomocí účtu Amazon. K přihlášení nepoužívejte stránku obchodu, ale klikněte na následující tlačítko:"
     },
     "report_problem": "Nahlásit problém se spouštěním této hry",
     "sdl": {

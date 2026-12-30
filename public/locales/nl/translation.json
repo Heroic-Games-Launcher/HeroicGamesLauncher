@@ -8,7 +8,7 @@
         "zoom": "Zoom",
         "disable_dialog_backdrop_close": "Zet vensters sluiten bij het klikken buiten deze vensters uit",
         "titles_always_visible": "Laat altijd titels in mijn bibliotheek zien",
-        "actions_font_family_default": "Acties Lettertypefamilie (Standaard: {{fontFamily}})",
+        "actions_font_family_default": "Acties lettertype (standaard: {{fontFamily}})",
         "content_font_family_default": "Acties Lettertypefamilie (Standaard: {{fontFamily}})",
         "disable_animations": "UI animaties uitschakelen",
         "disable_smooth_scrolling": "Glad scrollen uitschakelen (vereist herstart)",
@@ -19,7 +19,7 @@
         },
         "subtitle": ""
     },
-    "add_game": "Voeg game toe",
+    "add_game": "Game toevoegen",
     "All": "Allemaal",
     "anticheat": {
         "anticheats": "Anticheats",
@@ -164,7 +164,7 @@
             }
         },
         "runexe": {
-            "title": "Selecteer EXE om uit te voeren"
+            "title": "Selecteer EXE om te starten"
         },
         "select": {
             "button": "Selecteer",
@@ -195,7 +195,7 @@
         "warning": {
             "epic": {
                 "import": "Epic Servers are having major outage right now, the game cannot be imported!",
-                "install": "Epic Servers are having major outage right now, the game cannot be installed!",
+                "install": "Epic Servers hebben momenteel een grote storing, de game kan niet worden geïnstalleerd!",
                 "update": "Epic Servers are having major outage right now, the game cannot be updated!"
             },
             "title": "Warning",
@@ -261,7 +261,7 @@
         "sync": "Synchroniseer",
         "syncing": "Synchroniseren",
         "unsync": "De-synchroniseren",
-        "continue": "Continue",
+        "continue": "Ga verder",
         "close": "sluit",
         "backToLibrary": "Terug naar Bibliotheek"
     },
@@ -311,7 +311,9 @@
             "queue-time": "Added at",
             "start-time": "Started at",
             "type": "Type",
-            "status": "Status"
+            "status": "Status",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Downloads",
         "ETA": "Geschatte tijd",
@@ -459,7 +461,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD's FSR helps boost framerate by upscaling lower resolutions in Fullscreen Mode. Image quality increases from 5 to 1 at the cost of a slight performance hit. Enabling may improve performance.",
@@ -670,7 +673,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synchronisatie compleet",
@@ -818,7 +823,7 @@
     "platforms": {
         "linux": "Linux",
         "mac": "Mac",
-        "win": "Window",
+        "win": "Windows",
         "browser": "Browser"
     },
     "please-wait": "Een ogenblik geduld aub....",
@@ -944,7 +949,8 @@
                 "nile": "Amazon / Nile logboek",
                 "zoom": "Zoom logboek",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Laat geüploade logboek-bestanden zien",
             "error": "",
@@ -1030,7 +1036,8 @@
             "enableNewDesign": "Nieuw uiterlijk",
             "cometSupport": "Ondersteunt door Comet",
             "enableHelp": "Hulpcomponent",
-            "zoomPlatform": "Zoom Platform ondersteuning (alleen Linux)"
+            "zoomPlatform": "Zoom Platform ondersteuning (alleen Linux)",
+            "steamExperimentalSupport": ""
         },
         "allow_non_ge_proton": {
             "confirmation": {
@@ -1093,7 +1100,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1254,7 +1262,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1272,7 +1290,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Nooit"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1357,9 +1383,9 @@
         },
         "systemInformation": {
             "systemModel": "Systeemmodel:",
-            "copyToClipboard": "Kopieer naar klembord",
+            "copyToClipboard": "Kopiëren naar klembord",
             "gpuDriver": "Stuurprogramma: {{driverVersion}}",
-            "os": "Besturingssysteem:",
+            "os": "Besturingssysteem",
             "memoryStats": "{{percentUsed}}% gebruikt {{usedGib}} / {{totalGib}}",
             "cpuDescription": "{{numOfCores}}x{{modelName}}",
             "memory": "Geheugen:",
@@ -1954,6 +1980,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2262,6 +2293,15 @@
         "roleDescription": "",
         "pause": "",
         "position": "",
-        "play": ""
+        "play": "",
+        "previous": "",
+        "next": "",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

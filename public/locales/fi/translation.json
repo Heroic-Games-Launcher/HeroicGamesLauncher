@@ -311,7 +311,9 @@
             "queue-time": "Lisätty",
             "start-time": "Aloitettu",
             "type": "Laji",
-            "status": "Tila"
+            "status": "Tila",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Lataukset",
         "ETA": "Arvioitu aika",
@@ -459,7 +461,8 @@
         "categories_selected_one": "",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": ""
+        "show_free_only": "",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "AMD FSR auttaa parantamaan ruudunpäivitysnopeutta ylösskaalaamalla alemman resoluution kuvaa koko näytön tilassa. Kuvanlaatu paranee asteikolla 5–1 pienen suorituskykyvaikutuksen kustannuksella. Käyttöönotto saattaa parantaa suorituskykyä.",
@@ -670,7 +673,9 @@
             "connected": "",
             "connected_as": "",
             "not_connected": ""
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Synkronointi valmis",
@@ -944,7 +949,8 @@
                 "game-log": "Pelin {{gameTitle}} lokitiedot",
                 "heroic": "Yleiset Heroic lokitiedot",
                 "itchio": "",
-                "steam": ""
+                "steam": "",
+                "humble": ""
             },
             "show-uploads": "Näytä lähetetyt lokitiedot",
             "error": "",
@@ -999,7 +1005,8 @@
             "enableNewDesign": "Uusi malli",
             "cometSupport": "Comet-tuki",
             "enableHelp": "Apukomponentti",
-            "zoomPlatform": "Zoom-alustan tuki (ainoastaan Linux)"
+            "zoomPlatform": "Zoom-alustan tuki (ainoastaan Linux)",
+            "steamExperimentalSupport": ""
         },
         "disablePlaytimeSync": "Kytke peliaikojen synkronointi pois päältä",
         "msync": "Ota Msync käyttöön",
@@ -1100,7 +1107,8 @@
         "experimental_features_description": {
             "enableHelp": "",
             "cometSupport": "",
-            "zoomPlatform": ""
+            "zoomPlatform": "",
+            "steamExperimentalSupport": ""
         },
         "autoUpdateGames-description": "",
         "analytics": {
@@ -1255,7 +1263,17 @@
             "ready": "",
             "unsupported": "",
             "openingFailed": "",
-            "installDone": ""
+            "installDone": "",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "units": "",
         "steamPlatformSwitchInstall-description": "",
@@ -1273,7 +1291,15 @@
         "legendary-api-timeout-description": "",
         "units-option-mib": "",
         "units-info": "",
-        "steamPlatformSwitchInstall": ""
+        "steamPlatformSwitchInstall": "",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": "",
+        "aurelia-idle-timeout-never": "Ei koskaan"
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1955,6 +1981,11 @@
             "title": "",
             "toggle": "",
             "description": ""
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Accounts": "",
@@ -2265,6 +2296,13 @@
         "position": "",
         "play": "",
         "next": "Seuraava sivu",
-        "previous": "Edellinen sivu"
+        "previous": "Edellinen sivu",
+        "close": "",
+        "loading": "",
+        "expand": ""
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

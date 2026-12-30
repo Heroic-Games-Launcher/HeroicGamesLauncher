@@ -18,8 +18,9 @@ async function _get(): Promise<Runtime[]> {
   const allRuntimes = await axiosClient.get('https://lutris.net/api/runtimes')
   if (!allRuntimes.data) {
     logError('Failed to fetch runtime list', LogPrefix.Runtime)
+    throw new Error('Failed to fetch runtime list')
   }
-  return allRuntimes.data || []
+  return allRuntimes.data
 }
 
 async function download(name: RuntimeName): Promise<boolean> {
@@ -71,7 +72,21 @@ async function download(name: RuntimeName): Promise<boolean> {
 async function isInstalled(name: RuntimeName) {
   if (!existsSync(join(runtimePath, name))) return false
 
-  const runtimes = await _get().catch(() => [])
+  const version_path = join(runtimePath, name, 'current_version')
+
+  if (!existsSync(version_path)) return false
+
+  let runtimes: Runtime[]
+  try {
+    runtimes = await _get()
+  } catch (error) {
+    logError(
+      ['Failed to fetch runtime list while checking', `${name}:`, error],
+      LogPrefix.Runtime
+    )
+    return false
+  }
+
   const runtime = runtimes.find((inst) => inst.name === name)
 
   // this should be impossible, so prevent redownload by faking it's installed
@@ -79,10 +94,6 @@ async function isInstalled(name: RuntimeName) {
     logError('Runtime not found in runtime list', LogPrefix.Runtime)
     return true
   }
-
-  const version_path = join(runtimePath, name, 'current_version')
-
-  if (!existsSync(version_path)) return false
 
   const current_version = readFileSync(version_path)
 

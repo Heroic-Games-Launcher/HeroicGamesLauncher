@@ -263,7 +263,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "Εγκατάσταση παιχνιδιού"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": "Συνέχεια"
+        },
+        "steam-windows-library": ""
     },
     "label": {
         "game": {
@@ -300,7 +323,8 @@
         "login": "Log in",
         "title": "ΔΕΝ είστε συνδεδεμένοι",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
-        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
+        "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
+        "humble-bundle": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
     },
     "report_problem": "Αναφορά προβλήματος κατά την εκτέλεση του παιχνιδιού",
     "sdl": {
@@ -511,7 +535,8 @@
         "moving-preparing": "",
         "moving-short": "",
         "delisted": "",
-        "removed": ""
+        "removed": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "Προσθήκη συντόμευσης",

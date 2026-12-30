@@ -146,8 +146,11 @@ async function updateWineVersionInfos(
   count = 50
 ): Promise<WineVersionInfo[]> {
   let releases: WineVersionInfo[] = []
+  // A release without a download URL can't be installed and has no size, so
+  // only keep it if it's already installed
   const keepCachedRelease = (release: WineVersionInfo) =>
-    isCompatibleDownload(release.type, release.download) ||
+    (!!release.download &&
+      isCompatibleDownload(release.type, release.download)) ||
     (!!release.installDir && existsSync(release.installDir))
 
   logInfo('Updating wine versions info', LogPrefix.WineDownloader)

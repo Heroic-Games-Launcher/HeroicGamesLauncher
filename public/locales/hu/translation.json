@@ -317,7 +317,9 @@
             "queue-time": "Hozzáadva",
             "start-time": "Elkezdve",
             "type": "Típus",
-            "status": "Állapot"
+            "status": "Állapot",
+            "move-up": "",
+            "move-down": ""
         },
         "title": "Letöltések",
         "ETA": "Becsült idő",
@@ -465,7 +467,8 @@
         "categories_selected_one": "{{count}} kategória kiválasztva",
         "filters_applied_one": "{{count}} szűrő alkalmazva",
         "show_bundles_only": "Csomagokból",
-        "show_free_only": "Ingyenes"
+        "show_free_only": "Ingyenes",
+        "show_itchio_software_only": ""
     },
     "help": {
         "amdfsr": "Az AMD FSR 1.0 teljes képernyős módosítása csak GE-Proton és TKG verziókkal működik X11 alatt. Nem érhető el a Valve Protonban vagy a hivatalos Wine-ban, és nem kompatibilis a Wine-Waylanddel.",
@@ -676,7 +679,9 @@
             "connected": "Csatlakozva",
             "connected_as": "Csatlakozva mint {{user}}",
             "not_connected": "Nincs csatlakozva"
-        }
+        },
+        "title_humble_bundle": "",
+        "description_humble_bundle": ""
     },
     "message": {
         "sync": "Szinkronizálás befejezve",
@@ -950,7 +955,8 @@
                 "nile": "Amazon- / Nile-napló",
                 "zoom": "Zoom-napló",
                 "itchio": "itch.io-napló",
-                "steam": "Steam- / Aurelia-napló"
+                "steam": "Steam- / Aurelia-napló",
+                "humble": ""
             },
             "show-uploads": "Feltöltött naplófájlok megjelenítése",
             "error": "Belső hiba a naplófájl olvasása közben",
@@ -1028,7 +1034,8 @@
             "enableHelp": "Súgó összetevő",
             "cometSupport": "Comet támogatás",
             "umuSupport": "Az umu használata Proton futtatókörnyezetként",
-            "zoomPlatform": "Zoom Platform támogatása (csak Linux)"
+            "zoomPlatform": "Zoom Platform támogatása (csak Linux)",
+            "steamExperimentalSupport": ""
         },
         "msync": "Az Msync engedélyezése",
         "allow_installation_broken_anticheat": {
@@ -1116,7 +1123,8 @@
         "experimental_features_description": {
             "cometSupport": "GOG Galaxy-funkciók, például az eredmények és a többjátékos mód engedélyezése",
             "enableHelp": "Az éppen fölé vitt beállítást ismertető súgópanel megjelenítése az alkalmazásban",
-            "zoomPlatform": "A Zoom Platform áruház hozzáadása a könyvtárhoz"
+            "zoomPlatform": "A Zoom Platform áruház hozzáadása a könyvtárhoz",
+            "steamExperimentalSupport": ""
         },
         "framelessWindow": {
             "description": "A natív címsor elrejtése és a Heroic saját ablakvezérlőinek használata"
@@ -1283,11 +1291,29 @@
             "ready": "A windowsos Steam készen áll.",
             "unsupported": "Ez az Aurelia-verzió nem támogatja a windowsos Steamet.",
             "openingFailed": "A windowsos Steam nem nyílt meg. Ellenőrizd a naplót, és próbáld újra.",
-            "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád."
+            "installDone": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád.",
+            "runnerMissing": "",
+            "wineVersionAutomatic": "",
+            "wineVersionDescription": "",
+            "stop": "",
+            "blackWindow": "",
+            "stopped": "",
+            "wineVersionInstalled": "",
+            "runnerSaved": "",
+            "wineVersion": "",
+            "prefix": ""
         },
         "steamPlatformSwitchInstall-description": "A letöltés elindítása a játékbeállítások bezárásakor, miután kiválasztottad egy steames játék linuxos vagy windowsos verzióját, a következő indítás helyett",
         "windowsSteamPrefix": "Windowsos Steam-környezet",
-        "steamPlatformSwitchInstall": "Steames játékverziók letöltése váltáskor"
+        "steamPlatformSwitchInstall": "Steames játékverziók letöltése váltáskor",
+        "aurelia-idle-timeout-never": "Soha",
+        "aurelia-idle-timeout-description": "",
+        "disableHumbleAffiliate": "",
+        "aurelia-idle-timeout-minutes_other": "",
+        "aurelia-idle-timeout-heroic": "",
+        "aurelia-idle-timeout-minutes_one": "",
+        "aurelia-idle-timeout": "",
+        "disableHumbleAffiliateDescription": ""
     },
     "settings": {
         "battlEyeRuntime": {
@@ -1976,6 +2002,11 @@
             "description": "A Heroic GOG-partnerhivatkozásokat használhat, amikor felkeresed a GOG áruházát. Ha a Heroicból továbblépve vásárolsz valamit, a GOG kis összegű jutalékot fizet nekünk, neked pedig ez semmilyen többletköltséggel nem jár. Nem látjuk és nem követjük nyomon, hogy milyen játékokat vásárolsz, vagy bármi mást a vásárlásaiddal kapcsolatban: a GOG csak azt tudja, hogy valaki a Heroicból érkezett. Ez a lehetőség alapértelmezés szerint ki van kapcsolva, és bármikor módosíthatod a Heroic speciális beállításaiban.",
             "title": "Támogasd a Heroic fejlesztését GOG-vásárlásaiddal",
             "toggle": "GOG-partnerhivatkozások használata"
+        },
+        "humblePrompt": {
+            "toggle": "",
+            "description": "",
+            "title": ""
         }
     },
     "Community": "Közösség",
@@ -2265,7 +2296,10 @@
         "show": "{{index}}. kép megjelenítése",
         "slide": "dia",
         "next": "Következő oldal",
-        "previous": "Előző oldal"
+        "previous": "Előző oldal",
+        "close": "",
+        "loading": "",
+        "expand": ""
     },
     "uncategorized": "Kategorizálatlan",
     "zoom": {
@@ -2287,5 +2321,9 @@
             "retry": "Újrapróbálkozás",
             "description": "Ez a termék több fájlt is tartalmaz. Válaszd ki, mit szeretnél telepíteni."
         }
+    },
+    "humble": {
+        "thirty_two_bit": "",
+        "no_executable": ""
     }
 }

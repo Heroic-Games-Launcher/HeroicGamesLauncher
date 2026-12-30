@@ -5,7 +5,9 @@ import {
   spawnAsync,
   sendGameStatusUpdate,
   sendProgressUpdate,
-  shutdownWine
+  shutdownWine,
+  moveOnUnix,
+  moveOnWindows
 } from '../../utils'
 import { join, relative, dirname, basename, isAbsolute } from 'node:path'
 import * as fs from 'fs'
@@ -44,7 +46,6 @@ import {
   prepareWineLaunch,
   runWineCommand
 } from '../../launcher'
-import { moveOnUnix, moveOnWindows } from '../../utils'
 import {
   addShortcuts as addShortcutsUtil,
   removeShortcuts as removeShortcutsUtil
@@ -53,9 +54,13 @@ import { removeNonSteamGame } from '../../shortcuts/nonesteamgame/nonesteamgame'
 import shlex from 'shlex'
 import { ZoomInstallPlatform } from 'common/types/zoom'
 import { steamRuntimeForWrappers } from './launch'
-import { linuxInstallerPath, resolveCaseInsensitivePath } from './install'
+import {
+  linuxInstallerPath,
+  resolveCaseInsensitivePath,
+  findBatchLauncher,
+  parseBatchLauncher
+} from './install'
 import { applyLinuxGameFiles } from './linuxInstall'
-import { findBatchLauncher, parseBatchLauncher } from './install'
 import { missingInstallersError } from './errors'
 import { resolveZoomInstallSelection } from './selection'
 import { ZoomFileGroups, zoomFilesBytes } from 'common/zoomFiles'
@@ -733,10 +738,11 @@ export default class ZoomGame implements Game {
     const commandEnv = {
       ...process.env,
       ...setupWrapperEnvVars({ appName: this.id, appRunner: 'zoom' }),
+      // Known fixes provide defaults; user-configured env variables must win
+      ...getKnownFixesEnvVariables(this.id, 'zoom'),
       ...(isWindows
         ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'zoom')
+        : setupEnvVars(gameSettings, gameInfo.install.install_path))
     }
 
     const wrappers = setupWrappers(

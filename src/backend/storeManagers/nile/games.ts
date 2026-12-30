@@ -337,10 +337,11 @@ export default class NileGameManager implements Game {
     let commandEnv = {
       ...process.env,
       ...setupWrapperEnvVars({ appName: this.id, appRunner: 'nile' }),
+      // Known fixes provide defaults; user-configured env variables must win
+      ...getKnownFixesEnvVariables(this.id, 'nile'),
       ...(isWindows
         ? {}
-        : setupEnvVars(gameSettings, gameInfo.install.install_path)),
-      ...getKnownFixesEnvVariables(this.id, 'nile')
+        : setupEnvVars(gameSettings, gameInfo.install.install_path))
     }
 
     const wrappers = setupWrappers(

@@ -273,7 +273,8 @@
         "amazon": "",
         "title": "",
         "zoom": "",
-        "epic": ""
+        "epic": "",
+        "humble-bundle": ""
     },
     "sideload": {
         "info": {
@@ -473,7 +474,8 @@
         "moving-preparing": "",
         "delisted": "",
         "unavailable": "",
-        "removed": ""
+        "removed": "",
+        "paused": ""
     },
     "submenu": {
         "addShortcut": "เพิ่มชอร์ตคัท",
@@ -544,7 +546,30 @@
         "components": {
             "required": ""
         },
-        "steam-single-library": ""
+        "steam-single-library": "",
+        "steam": {
+            "install-windows-steam": "",
+            "open-settings": "",
+            "windows-sign-in-opened": "",
+            "windows-not-installed": "",
+            "windows-not-signed-in": "",
+            "windows-signed-in": "",
+            "windows-unsupported": "",
+            "windows-steam-open": "",
+            "open-windows-steam": "",
+            "sign-in-windows-steam": "",
+            "checking-windows-steam": "",
+            "windows-installed": "",
+            "install-steam": "ขนาดการติดตั้ง"
+        },
+        "humble-windows-warning": {
+            "continue-no-again": "",
+            "pick_folder": "",
+            "title": "",
+            "intro": "",
+            "continue": ""
+        },
+        "steam-windows-library": ""
     },
     "sdl": {
         "title": ""

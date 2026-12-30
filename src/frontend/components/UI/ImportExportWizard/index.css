@@ -113,9 +113,13 @@
 }
 
 .ImportExportWizard__body {
-  min-height: 32em;
   width: 100%;
   padding: var(--space-md);
+}
+
+.ImportExportWizard__stepContent {
+  min-height: 32em;
+  width: 100%;
 }
 
 .ImportExportWizard__stepContent.fadeIn {

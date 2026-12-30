@@ -1065,7 +1065,7 @@ export interface KnownFixesInfo {
   notes?: Record<string, string>
   winetricks?: string[]
   runInPrefix?: string[]
-  envVariables?: Record<string, string>
+  envVariables?: Record<string, string | boolean | number>
   wikiLink?: string
 }
 
