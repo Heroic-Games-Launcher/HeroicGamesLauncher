@@ -16,6 +16,8 @@ interface TextInputWithIconFieldProps {
   extraClass?: string
   onBlur?: (event: FocusEvent<HTMLInputElement>) => void
   onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void
+  'aria-invalid'?: boolean | 'true' | 'false'
+  'aria-describedby'?: string
 }
 
 const TextInputWithIconField = ({

@@ -16,9 +16,7 @@ import UninstallModal from 'frontend/components/UI/UninstallModal'
 import SteamMoveModal from './SteamMoveModal'
 import { steamCompatdataPrefix } from 'common/steamPrefix'
 import GameContext from '../GameContext'
-import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import useGlobalState from 'frontend/state/GlobalStateV2'
-import EditGameDialog from 'frontend/components/UI/EditGameDialog'
 
 import {
   ArrowUpCircle,
@@ -71,9 +69,8 @@ export default function GamesSubmenu({
 }: Props) {
   const { refresh, platform, libraryStatus, showDialogModal } =
     useContext(ContextProvider)
-  const { openGameCategoriesModal } = useGlobalState.keys(
-    'openGameCategoriesModal'
-  )
+  const { openGameCategoriesModal, openGameSettingsModal } =
+    useGlobalState.keys('openGameCategoriesModal', 'openGameSettingsModal')
   const { is, gameSettings } = useContext(GameContext)
   const isWin = platform === 'win32'
   const isLinux = platform === 'linux'
@@ -232,21 +229,7 @@ export default function GamesSubmenu({
   }
 
   function handleEdit() {
-    if (isSideloaded) {
-      openInstallGameModal({ appName, runner, gameInfo })
-      return
-    }
-
-    showDialogModal({
-      showDialog: true,
-      title: t('edit-game.title', 'Edit Game'),
-      message: (
-        <EditGameDialog
-          gameInfo={gameInfo}
-          backdropClick={() => showDialogModal({ showDialog: false })}
-        />
-      )
-    })
+    openGameSettingsModal(gameInfo, 'edit')
   }
 
   async function handleEosOverlay() {

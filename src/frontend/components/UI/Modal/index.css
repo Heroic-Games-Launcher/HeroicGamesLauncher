@@ -56,6 +56,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-sm) var(--space-md);
+  min-width: 0;
   padding: var(--modal-padding-block) calc(var(--modal-padding-inline) + 24px) 0
     var(--modal-padding-inline);
 }
@@ -74,11 +75,15 @@
   font-weight: var(--bold);
   line-height: 1.25;
   text-align: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .Modal__content {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
+  max-width: 100%;
   overflow: auto;
   padding: var(--modal-gap) var(--modal-padding-inline);
 }
@@ -105,4 +110,65 @@
   flex-direction: column;
   align-items: stretch;
   gap: var(--space-sm);
+}
+
+@media (max-width: 480px) {
+  .MuiDialog-paper.Modal {
+    --modal-padding-inline: 12px;
+    --modal-padding-block: 12px;
+    --modal-gap: 12px;
+    margin: 8px;
+    max-width: calc(100vw - 16px);
+  }
+}
+
+@media (max-width: 360px) {
+  .MuiDialog-paper.Modal {
+    --modal-padding-inline: 8px;
+    --modal-padding-block: 8px;
+    --modal-gap: 8px;
+    margin: 4px;
+    max-width: calc(100vw - 8px);
+  }
+
+  .MuiDialog-paper.Modal .Modal__header {
+    gap: var(--space-2xs-fixed) var(--space-sm-fixed);
+    padding: var(--modal-padding-block) calc(var(--modal-padding-inline) + 20px)
+      0 var(--modal-padding-inline);
+  }
+
+  .MuiDialog-paper.Modal .Modal__closeButton.MuiIconButton-root {
+    top: 4px;
+    right: auto;
+    inset-inline-end: 4px;
+  }
+}
+
+@media (max-width: 260px) {
+  .MuiDialog-paper.Modal {
+    --modal-padding-inline: 4px;
+    --modal-padding-block: 4px;
+    --modal-gap: 4px;
+    margin: 2px;
+    max-width: calc(100vw - 4px);
+  }
+
+  .MuiDialog-paper.Modal .Modal__header {
+    padding: var(--modal-padding-block) calc(var(--modal-padding-inline) + 16px)
+      0 var(--modal-padding-inline);
+  }
+
+  .MuiDialog-paper.Modal .Modal__closeButton.MuiIconButton-root {
+    top: 0;
+    right: auto;
+    inset-inline-end: 0;
+    padding: 4px;
+  }
+}
+
+@media (max-height: 300px) {
+  .MuiDialog-paper.Modal--fullHeight {
+    height: calc(100vh - 8px);
+    max-height: calc(100vh - 8px);
+  }
 }

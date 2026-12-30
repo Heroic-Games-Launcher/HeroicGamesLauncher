@@ -113,10 +113,15 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const {
     epic,
     gog,
+    amazon,
+    zoom,
+    steam,
+    itchio,
     gameUpdates,
     platform,
     refreshLibrary,
     humbleBundle,
+    sideloadedLibrary,
     showDialogModal,
     connectivity
   } = useContext(ContextProvider)
@@ -291,6 +296,11 @@ export default React.memo(function GamePage(): JSX.Element | null {
     gog.library,
     epic.library,
     humbleBundle.library,
+    steam.library,
+    itchio.library,
+    amazon.library,
+    zoom.library,
+    sideloadedLibrary,
     isMoving,
     i18n.language
   ])

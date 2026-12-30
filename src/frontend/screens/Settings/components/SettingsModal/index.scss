@@ -23,6 +23,8 @@
 .Modal__content.settingsDialogContent {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
 
   .log-box {
     width: 100%;
@@ -31,6 +33,11 @@
   > .Alert,
   > .settingsTabs {
     flex: 0 0 auto;
+  }
+
+  > * {
+    min-width: 0;
+    max-width: 100%;
   }
 
   .settingsTabs {
@@ -45,6 +52,8 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-md);
+    min-width: 0;
+    max-width: 100%;
   }
 
   .saveFolderGroup {
@@ -76,5 +85,25 @@
 
   .logs-wrapper .setting.log-box {
     border-radius: var(--radius-sm);
+  }
+}
+
+@media (max-width: 360px), (max-height: 300px) {
+  .settingsModal__title {
+    font-size: var(--body-lg);
+  }
+
+  .settingsModal__subtitle {
+    font-size: var(--text-xs);
+  }
+
+  .Modal__title:has(.settingsModal__title) {
+    gap: 0;
+  }
+}
+
+@media (max-width: 260px) {
+  .settingsModal__title {
+    font-size: var(--body-md);
   }
 }

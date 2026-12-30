@@ -1,0 +1,174 @@
+@keyframes sideloadArtworkSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sideloadArtworkFields {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--space-lg);
+  padding: var(--space-md);
+
+  .spinner {
+    animation: sideloadArtworkSpin 1s linear infinite;
+  }
+}
+
+.sideloadArtworkPicker {
+  width: 100%;
+  min-width: 0;
+}
+
+.sideloadImagesMain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.sideloadImagesForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sideloadImagesPreview {
+  flex: 0 0 auto;
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border: 2px dashed var(--panel-border);
+  border-radius: var(--radius-sm);
+}
+
+.sideloadImagesPreview__caption {
+  font-size: var(--text-sm);
+  font-weight: var(--medium);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.sideloadImages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  align-items: center;
+
+  .appImageContainer {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+    color: var(--ink-on-overlay, var(--text-on-brand));
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 3px solid var(--neutral-02);
+    transition: 200ms;
+    padding: 0;
+    margin: 0;
+    background: none;
+    font: inherit;
+    display: block;
+
+    &:not(button) {
+      cursor: default;
+    }
+
+    &.hasSgdbKey:hover,
+    &.hasSgdbKey:focus-visible {
+      border-color: var(--primary);
+      transform: scale(1.02);
+
+      .imageHoverOverlay {
+        opacity: 1;
+      }
+
+      .appImage {
+        filter: blur(2px) brightness(0.7);
+      }
+    }
+
+    &.hasSgdbKey:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    &.searching,
+    &.loading {
+      cursor: default;
+
+      .appImage {
+        filter: blur(2px) brightness(0.5) grayscale(100%);
+      }
+    }
+  }
+
+  .appImage {
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    width: 100%;
+    transition: 200ms;
+
+    &.heroImage {
+      aspect-ratio: 1600 / 650;
+    }
+  }
+
+  .heroImageContainer {
+    width: 100%;
+  }
+
+  .imageLoadingOverlay,
+  .imageHoverOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: color-mix(in oklab, var(--background-darker) 60%, transparent);
+    transition: 200ms;
+    color: var(--ink-on-overlay, var(--text-on-brand));
+    pointer-events: none;
+
+    svg {
+      width: 48px;
+      height: 48px;
+    }
+  }
+
+  .imageLoadingOverlay {
+    opacity: 1;
+  }
+
+  .imageHoverOverlay {
+    opacity: 0;
+  }
+}
+
+.sgdbWarningLink {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--text-brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--on-panel-link, var(--accent));
+  }
+}
