@@ -7,6 +7,7 @@ interface SidebarItemProps {
   label: string
   url?: string
   icon?: ReactNode
+  indicator?: ReactNode
   badge?: ReactNode
   isActiveFallback?: boolean
   onClick?: MouseEventHandler
@@ -18,6 +19,7 @@ interface SidebarItemProps {
 export default function SidebarItem({
   icon,
   label,
+  indicator,
   badge,
   url = '',
   isActiveFallback = false,
@@ -30,6 +32,7 @@ export default function SidebarItem({
     <>
       {icon && <div className="Sidebar__itemIcon">{icon}</div>}
       <span>{label}</span>
+      {indicator !== undefined && indicator !== null && indicator}
       {badge !== undefined && badge !== null && (
         <span className="Sidebar__itemBadge">{badge}</span>
       )}

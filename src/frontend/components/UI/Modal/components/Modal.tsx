@@ -25,6 +25,7 @@ interface ModalProps {
   showCloseButton?: boolean
   className?: string
   disableBackdropClose?: boolean
+  ariaLabelledBy?: string
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -35,7 +36,8 @@ export const Modal: React.FC<ModalProps> = ({
   fullHeight = false,
   showCloseButton = false,
   className,
-  disableBackdropClose = false
+  disableBackdropClose = false,
+  ariaLabelledBy
 }) => {
   const [open, setOpen] = useState(true)
   const { disableDialogBackdropClose } = useContext(ContextProvider)
@@ -70,6 +72,7 @@ export const Modal: React.FC<ModalProps> = ({
       }}
       scroll="paper"
       maxWidth={false}
+      {...(ariaLabelledBy ? { 'aria-labelledby': ariaLabelledBy } : {})}
       PaperProps={{
         className: classNames(
           'Modal',

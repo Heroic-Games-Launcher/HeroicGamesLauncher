@@ -1,0 +1,189 @@
+.MuiDialog-paper.UpdatesModal {
+  max-height: min(680px, calc(100% - 64px));
+}
+
+.UpdatesModal__content {
+  container-type: inline-size;
+}
+
+.UpdatesModal__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-fixed);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.Modal__footer.UpdatesModal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.UpdatesModal__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.UpdateRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-areas: 'cover text trailing';
+  gap: var(--space-sm-fixed);
+  align-items: center;
+  padding: var(--space-sm-fixed) var(--space-xs-fixed);
+  margin-inline: calc(var(--space-xs-fixed) * -1);
+  border-radius: var(--radius-sm);
+  text-align: start;
+  transition: background-color 150ms ease;
+}
+
+.UpdateRow:hover,
+.UpdateRow:focus-within {
+  background: var(--input-background);
+}
+
+.UpdateRow__cover {
+  grid-area: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--input-background);
+  color: var(--on-panel-faint, var(--text-secondary));
+}
+
+.UpdateRow__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.UpdateRow__text {
+  grid-area: text;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-fixed);
+  min-width: 0;
+}
+
+.UpdateRow__title {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--primary-font-family);
+  font-size: var(--body-lg);
+  font-weight: var(--medium);
+  line-height: var(--leading-snug, 1.3);
+  color: var(--on-panel, var(--text-default));
+}
+
+.UpdateRow__store {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--primary-font-family);
+  font-size: var(--body-sm);
+  color: var(--on-panel-muted, var(--text-secondary));
+}
+
+.UpdateRow__sizeButton {
+  appearance: none;
+  display: inline;
+  padding: 6px 4px;
+  margin: -6px -4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.UpdateRow__sizeButton:hover {
+  color: var(--on-panel, var(--text-default));
+}
+
+.UpdateRow__sizeButton[aria-disabled='true'] {
+  cursor: default;
+  text-decoration: none;
+}
+
+.UpdateRow__sizeButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.UpdateRow__trailing {
+  grid-area: trailing;
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2xs-fixed);
+  min-width: 0;
+}
+
+.UpdateRow__progress {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3xs-fixed);
+  width: 140px;
+  text-align: end;
+}
+
+.UpdateRow__progressLabel {
+  font-family: var(--primary-font-family);
+  font-size: var(--body-sm);
+  color: var(--on-panel-muted, var(--text-secondary));
+}
+
+@container (max-width: 440px) {
+  .UpdateRow {
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-areas:
+      'cover text'
+      'trailing trailing';
+    align-items: start;
+  }
+
+  .UpdateRow__cover {
+    width: 56px;
+  }
+
+  .UpdateRow__trailing {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    justify-self: stretch;
+    gap: var(--space-sm-fixed);
+    padding-inline-start: calc(56px + var(--space-sm-fixed));
+  }
+
+  .UpdateRow__progress {
+    width: 100%;
+    text-align: start;
+  }
+}

@@ -1,6 +1,12 @@
 import './index.css'
 
-import React, { DragEvent, useEffect, useRef, useState } from 'react'
+import React, {
+  DragEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
 import { CircleCheck, Download, Inbox, ListOrdered, Trash2 } from 'lucide-react'
@@ -21,6 +27,8 @@ import { downloadManagerStore } from 'frontend/helpers/electronStores'
 import { DMQueue } from 'frontend/types'
 import DownloadManagerItem from './components/DownloadManagerItem'
 import DownloadLimit from './components/DownloadLimit'
+import UpdatesBanner from './components/UpdatesBanner'
+import UpdatesModal from './components/UpdatesModal'
 
 import { hasHelp } from 'frontend/hooks/hasHelp'
 
@@ -36,6 +44,9 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
   const [plannendElements, setPlannendElements] = useState<DMQueueElement[]>([])
   const [currentElement, setCurrentElement] = useState<DMQueueElement>()
   const [finishedElem, setFinishedElem] = useState<DMQueueElement[]>()
+  const [showUpdatesModal, setShowUpdatesModal] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const hadUpdatesModalRef = useRef(false)
   const [draggedAppName, setDraggedAppName] = useState<string>()
   const [dropTarget, setDropTarget] = useState<{
     appName: string
@@ -84,6 +95,28 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
       setFinishedElem(finished)
     })
   }, [plannendElements.length, currentElement?.params.appName])
+
+  useEffect(() => {
+    if (showUpdatesModal) {
+      hadUpdatesModalRef.current = true
+      return
+    }
+    if (!hadUpdatesModalRef.current) return
+    hadUpdatesModalRef.current = false
+    if (document.activeElement && document.activeElement !== document.body) {
+      return
+    }
+    const heading =
+      rootRef.current?.querySelector<HTMLElement>('.PageHeader__title')
+    if (heading) {
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+    }
+  }, [showUpdatesModal])
+
+  const closeUpdatesModal = useCallback(() => {
+    setShowUpdatesModal(false)
+  }, [])
 
   if (refreshing) {
     return <UpdateComponent />
@@ -179,8 +212,12 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
     }
   }
 
+  const queueElements = currentElement
+    ? [currentElement, ...plannendElements]
+    : plannendElements
+
   return (
-    <div className="DownloadManager">
+    <div className="DownloadManager" ref={rootRef}>
       <div className="DownloadManager__wrapper">
         <PageHeader
           title={t('download-manager.title', 'Downloads')}
@@ -188,6 +225,10 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
             'download-manager.pageSubtitle',
             'What is installing now, what comes next and what is already done'
           )}
+        />
+        <UpdatesBanner
+          queueElements={queueElements}
+          onViewUpdates={() => setShowUpdatesModal(true)}
         />
         <Panel
           tone="glass"
@@ -308,6 +349,14 @@ export default React.memo(function DownloadManager(): JSX.Element | null {
           </SettingsCard>
         )}
       </div>
+      {showUpdatesModal && (
+        <UpdatesModal
+          queueElements={queueElements}
+          queueState={state}
+          finished={finishedElem ?? []}
+          onClose={closeUpdatesModal}
+        />
+      )}
     </div>
   )
 })

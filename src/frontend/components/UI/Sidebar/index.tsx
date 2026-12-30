@@ -25,6 +25,7 @@ export default React.memo(function Sidebar() {
   const sidebarSize = useRef(defaultWidth)
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [currentDMElement, setCurrentDMElement] = useState<DMQueueElement>()
+  const [queueElements, setQueueElements] = useState<DMQueueElement[]>([])
   const [dmState, setDmState] = useState<DownloadManagerState>('idle')
 
   const navigate = useNavigate()
@@ -41,6 +42,7 @@ export default React.memo(function Sidebar() {
       .getDMQueueInformation()
       .then(({ elements, state }) => {
         setCurrentDMElement(elements[0])
+        setQueueElements(elements)
         setDmState(state)
       })
       .catch((error) => {
@@ -50,6 +52,7 @@ export default React.memo(function Sidebar() {
     const removeHandleDMQueueInformation = window.api.handleDMQueueInformation(
       (e, elements, state) => {
         setCurrentDMElement(elements[0])
+        setQueueElements(elements)
         setDmState(state)
       }
     )
@@ -158,7 +161,7 @@ export default React.memo(function Sidebar() {
       <div className="Sidebar__brand" data-tour="sidebar-brand">
         <HeroicIcon className="heroicIcon" />
       </div>
-      <SidebarLinks />
+      <SidebarLinks queueElements={queueElements} />
       <div className="currentDownloads" data-tour="sidebar-current-download">
         {currentDMElement && (
           <CurrentDownload

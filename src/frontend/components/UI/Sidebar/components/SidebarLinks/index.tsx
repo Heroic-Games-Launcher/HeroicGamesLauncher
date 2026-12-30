@@ -7,6 +7,7 @@ import {
   Heart,
   Wine,
   Download,
+  RefreshCw,
   Tag
 } from 'lucide-react'
 import { faDiscord } from '@fortawesome/free-brands-svg-icons'
@@ -15,13 +16,19 @@ import { useLocation } from 'react-router-dom'
 import { useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { openDiscordLink } from 'frontend/helpers'
+import { getPendingUpdates } from 'frontend/helpers/pendingUpdates'
+import type { DMQueueElement } from 'common/types'
 import ContextProvider from 'frontend/state/ContextProvider'
 import QuitButton from '../QuitButton'
 import { SHOW_EXTERNAL_LINK_DIALOG_STORAGE_KEY } from 'frontend/components/UI/ExternalLinkDialog'
 import SidebarItem from '../SidebarItem'
 import { Icon } from 'frontend/components/UI'
 
-export default function SidebarLinks() {
+interface Props {
+  queueElements: DMQueueElement[]
+}
+
+export default function SidebarLinks({ queueElements }: Props) {
   const { t } = useTranslation()
   const location = useLocation() as { pathname: string }
 
@@ -32,6 +39,8 @@ export default function SidebarLinks() {
     zoom,
     itchio,
     humbleBundle,
+    steam,
+    gameUpdates,
     platform,
     disableDiscounts,
     refreshLibrary,
@@ -42,6 +51,28 @@ export default function SidebarLinks() {
   const activeDownloads = libraryStatus.filter(
     (st) => st.status === 'installing' || st.status === 'queued'
   ).length
+  const pendingUpdates = getPendingUpdates({
+    gameUpdates,
+    libraryStatus,
+    queueElements,
+    libraries: [
+      epic.library,
+      gog.library,
+      amazon.library,
+      itchio.library,
+      zoom.library,
+      steam.library,
+      humbleBundle.library
+    ]
+  })
+  const pendingUpdatesLabel =
+    pendingUpdates.length > 0
+      ? t('download-manager.updates.banner.title', {
+          count: pendingUpdates.length,
+          defaultValue_one: '{{count}} game update available',
+          defaultValue_other: '{{count}} game updates available'
+        })
+      : ''
 
   const isSettings = location.pathname.includes('settings')
   const isWin = platform === 'win32'
@@ -138,6 +169,21 @@ export default function SidebarLinks() {
         url="/download-manager"
         icon={<Icon glyph={Download} />}
         label={t('download-manager.link', 'Downloads')}
+        indicator={
+          pendingUpdates.length > 0 ? (
+            <span
+              className="Sidebar__itemIndicator"
+              role="img"
+              aria-label={pendingUpdatesLabel}
+              title={pendingUpdatesLabel}
+            >
+              <Icon glyph={RefreshCw} size="sm" />
+              <span className="Sidebar__itemIndicatorCount" aria-hidden="true">
+                {pendingUpdates.length}
+              </span>
+            </span>
+          ) : undefined
+        }
         badge={activeDownloads > 0 ? activeDownloads : undefined}
         dataTour="sidebar-downloads"
       />
