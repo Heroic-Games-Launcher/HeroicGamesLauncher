@@ -388,6 +388,7 @@ class GlobalConfigV0 extends GlobalConfig {
       addSteamShortcuts: false,
       preferSystemLibs: false,
       checkForUpdatesOnStartup: !isFlatpak,
+      showBetaReleases: false,
       autoUpdateGames: false,
       backupSaves: true,
       maxSaveBackupSize: 1,

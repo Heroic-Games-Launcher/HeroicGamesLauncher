@@ -1,6 +1,7 @@
 import './index.css'
 
 import React, {
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -12,6 +13,7 @@ import React, {
 import ArrowDropUp from '@mui/icons-material/ArrowDropUpOutlined'
 import { SectionHeader, Tooltip, UpdateComponent } from 'frontend/components/UI'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
 import Fuse from 'fuse.js'
 
 import ContextProvider from 'frontend/state/ContextProvider'
@@ -35,7 +37,12 @@ import {
 import { isGameHidden } from 'frontend/helpers/hiddenGames'
 import RecentlyPlayed from './components/RecentlyPlayed'
 import LibraryContext from './LibraryContext'
-import { matchesItchioFilters } from './itchioFilters'
+import {
+  hasItchioBundleGames,
+  hasItchioFreeGames,
+  hasItchioSoftwareGames,
+  isItchioGameIncluded
+} from './itchioFilters'
 import { Category, PlatformsFilters, StoresFilters } from 'frontend/types'
 import { hasHelp } from 'frontend/hooks/hasHelp'
 import EmptyLibraryMessage from './components/EmptyLibrary'
@@ -44,6 +51,11 @@ import LibraryTour from './components/LibraryTour'
 import AlphabetFilter from './components/AlphabetFilter'
 import { openInstallGameModal } from 'frontend/state/InstallGameModal'
 import { normalizeStoresFilters } from 'frontend/helpers/storesFilters'
+import {
+  getRememberedLibraryNavigationState,
+  rememberLibraryNavigationState,
+  type LibraryLocationState
+} from './navigationState'
 
 const storage = window.localStorage
 
@@ -82,6 +94,13 @@ export default React.memo(function Library(): JSX.Element {
     hiddenGames,
     gameUpdates
   } = useContext(ContextProvider)
+
+  const location = useLocation() as { state?: LibraryLocationState | null }
+  const [restoredLibraryState] = useState(() =>
+    location.state?.restoreLibraryState
+      ? getRememberedLibraryNavigationState()
+      : null
+  )
 
   hasHelp(
     'library',
@@ -221,33 +240,67 @@ export default React.memo(function Library(): JSX.Element {
     setShowSteamOwnedOnly(value)
   }
 
-  // Provenance of itch.io games: free, bundle and software games are owned
-  // like any other, so these narrow the list instead of adding a store.
-  // Bundle and software games are hidden unless their filter is on, so
-  // libraries with large bundles are not flooded by them.
-  const [showFreeOnly, setShowFreeOnly] = useState(
+  // Visibility toggles for itch.io category games (free, bundles, software).
+  // Each toggle adds its category on top of the selected stores instead of
+  // narrowing the list; category games stay hidden unless their toggle is on.
+  const [showFreeGames, setShowFreeGames] = useState(
     JSON.parse(storage.getItem('show_free_only') || 'false')
   )
-  const handleShowFreeOnly = (value: boolean) => {
+  const handleShowFreeGames = useCallback((value: boolean) => {
     storage.setItem('show_free_only', JSON.stringify(value))
-    setShowFreeOnly(value)
-  }
+    setShowFreeGames(value)
+  }, [])
 
-  const [showBundlesOnly, setShowBundlesOnly] = useState(
+  const [showItchioBundles, setShowItchioBundles] = useState(
     JSON.parse(storage.getItem('show_bundles_only') || 'false')
   )
-  const handleShowBundlesOnly = (value: boolean) => {
+  const handleShowItchioBundles = useCallback((value: boolean) => {
     storage.setItem('show_bundles_only', JSON.stringify(value))
-    setShowBundlesOnly(value)
-  }
+    setShowItchioBundles(value)
+  }, [])
 
-  const [showItchioSoftwareOnly, setShowItchioSoftwareOnly] = useState(
+  const [showItchioSoftware, setShowItchioSoftware] = useState(
     JSON.parse(storage.getItem('show_itchio_software_only') || 'false')
   )
-  const handleShowItchioSoftwareOnly = (value: boolean) => {
+  const handleShowItchioSoftware = useCallback((value: boolean) => {
     storage.setItem('show_itchio_software_only', JSON.stringify(value))
-    setShowItchioSoftwareOnly(value)
-  }
+    setShowItchioSoftware(value)
+  }, [])
+
+  const itchioHasBundleGames = hasItchioBundleGames(itchio.library)
+  const itchioHasFreeGames = hasItchioFreeGames(itchio.library)
+  const itchioHasSoftwareGames = hasItchioSoftwareGames(itchio.library)
+
+  useEffect(() => {
+    // refreshingInTheBackground stays true when idle (it only tells whether
+    // the last refresh ran in the background), so only block while a refresh
+    // is actually in progress.
+    if (!itchio.username || refreshing) {
+      return
+    }
+
+    if (showFreeGames && !itchioHasFreeGames) {
+      handleShowFreeGames(false)
+    }
+    if (showItchioBundles && !itchioHasBundleGames) {
+      handleShowItchioBundles(false)
+    }
+    if (showItchioSoftware && !itchioHasSoftwareGames) {
+      handleShowItchioSoftware(false)
+    }
+  }, [
+    itchio.username,
+    itchioHasFreeGames,
+    itchioHasBundleGames,
+    itchioHasSoftwareGames,
+    refreshing,
+    showFreeGames,
+    showItchioBundles,
+    showItchioSoftware,
+    handleShowFreeGames,
+    handleShowItchioBundles,
+    handleShowItchioSoftware
+  ])
 
   const [showCategories, setShowCategories] = useState(false)
 
@@ -261,7 +314,9 @@ export default React.memo(function Library(): JSX.Element {
   }
   const [alphabetFilterLetter, setAlphabetFilterLetter] = useState<
     string | null
-  >(null)
+  >(restoredLibraryState?.alphabetFilterLetter ?? null)
+  const alphabetFilterLetterRef = useRef(alphabetFilterLetter)
+  alphabetFilterLetterRef.current = alphabetFilterLetter
 
   const [sortDescending, setSortDescending] = useState(
     JSON.parse(storage?.getItem('sortDescending') || 'false')
@@ -283,13 +338,30 @@ export default React.memo(function Library(): JSX.Element {
 
   //Remember scroll position
   useLayoutEffect(() => {
-    const scrollPosition = parseInt(storage?.getItem('scrollPosition') || '0')
+    const storedScrollPosition = parseInt(
+      storage?.getItem('scrollPosition') || '0'
+    )
+    const scrollPosition =
+      restoredLibraryState?.scrollPosition ?? storedScrollPosition
 
     const storeScrollPosition = () => {
+      // The hash router updates the URL before React unmounts this screen.
+      // Ignore scroll events fired while leaving the Library (e.g. body being
+      // clamped to the top) so they cannot overwrite the remembered position.
+      const hashPath = window.location.hash.slice(1).split('?')[0]
+      if (hashPath && hashPath !== '/') {
+        return
+      }
+
+      const currentScrollPosition = document.body.scrollTop
       storage?.setItem(
         'scrollPosition',
-        document.body.scrollTop.toString() || '0'
+        currentScrollPosition.toString() || '0'
       )
+      rememberLibraryNavigationState({
+        alphabetFilterLetter: alphabetFilterLetterRef.current,
+        scrollPosition: currentScrollPosition
+      })
     }
 
     document.body.addEventListener('scroll', storeScrollPosition)
@@ -298,7 +370,14 @@ export default React.memo(function Library(): JSX.Element {
     return () => {
       document.body.removeEventListener('scroll', storeScrollPosition)
     }
-  }, [])
+  }, [restoredLibraryState?.scrollPosition])
+
+  useEffect(() => {
+    rememberLibraryNavigationState({
+      alphabetFilterLetter,
+      scrollPosition: document.body.scrollTop
+    })
+  }, [alphabetFilterLetter])
 
   // bind back to top button
   useEffect(() => {
@@ -504,7 +583,8 @@ export default React.memo(function Library(): JSX.Element {
       humbleBundle.email && displayedStores.includes('humble-bundle')
     const showSideloaded = displayedStores.includes('sideload')
     const showZoom = zoom.username && displayedStores.includes('zoom')
-    const showItchio = itchio.username && displayedStores.includes('itchio')
+    const showItchioStore =
+      !!itchio.username && displayedStores.includes('itchio')
     const showSteam = steam.enabled && displayedStores.includes('steam')
 
     const epicLibrary = showEpic ? epic.library : []
@@ -512,7 +592,15 @@ export default React.memo(function Library(): JSX.Element {
     const sideloadedApps = showSideloaded ? sideloadedLibrary : []
     const amazonLibrary = showAmazon ? amazon.library : []
     const zoomLibrary = showZoom ? zoom.library : []
-    const itchioLibrary = showItchio ? itchio.library : []
+    const itchioLibrary = itchio.username
+      ? itchio.library.filter((game) =>
+          isItchioGameIncluded(game, showItchioStore, {
+            showBundles: showItchioBundles,
+            showFree: showFreeGames,
+            showSoftware: showItchioSoftware
+          })
+        )
+      : []
     const steamLibrary = showSteam ? steam.library : []
     const humbleBundleLibrary = showHumbleBundle ? humbleBundle.library : []
 
@@ -587,16 +675,6 @@ export default React.memo(function Library(): JSX.Element {
         // Only hides Steam family-shared games; games from other stores (and
         // owned Steam games) are left untouched.
         library = library.filter((game) => !game.isFamilyShare)
-      }
-
-      if (showFreeOnly && itchio.username) {
-        library = library.filter((game) => game.itchio_status === 'free')
-      }
-
-      if (itchio.username) {
-        library = library.filter((game) =>
-          matchesItchioFilters(game, showBundlesOnly, showItchioSoftwareOnly)
-        )
       }
 
       if (!showNonAvailable) {
@@ -689,9 +767,9 @@ export default React.memo(function Library(): JSX.Element {
     showThirdPartyManagedOnly,
     showUpdatesOnly,
     showSteamOwnedOnly,
-    showFreeOnly,
-    showBundlesOnly,
-    showItchioSoftwareOnly,
+    showFreeGames,
+    showItchioBundles,
+    showItchioSoftware,
     gameUpdates
   ])
 
@@ -787,12 +865,12 @@ export default React.memo(function Library(): JSX.Element {
         setShowUpdatesOnly: handleShowUpdatesOnly,
         showSteamOwnedOnly,
         setShowSteamOwnedOnly: handleShowSteamOwnedOnly,
-        showFreeOnly,
-        setShowFreeOnly: handleShowFreeOnly,
-        showBundlesOnly,
-        setShowBundlesOnly: handleShowBundlesOnly,
-        showItchioSoftwareOnly,
-        setShowItchioSoftwareOnly: handleShowItchioSoftwareOnly,
+        showFreeGames,
+        setShowFreeGames: handleShowFreeGames,
+        showItchioBundles,
+        setShowItchioBundles: handleShowItchioBundles,
+        showItchioSoftware,
+        setShowItchioSoftware: handleShowItchioSoftware,
         sortDescending,
         sortInstalled,
         handleAddGameButtonClick: () => handleModal('', 'sideload', null),

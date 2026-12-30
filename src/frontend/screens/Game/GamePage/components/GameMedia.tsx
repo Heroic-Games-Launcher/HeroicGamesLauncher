@@ -1,10 +1,10 @@
 import { useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import { GameInfo } from 'common/types'
 import { Carousel, StoreBadge } from 'frontend/components/UI'
 import type { CarouselImage } from 'frontend/components/UI/Carousel'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
-import { createNewWindow } from 'frontend/helpers'
 import GameContext from '../../GameContext'
 
 interface Props {
@@ -23,6 +23,7 @@ const STORE_NAMES: Record<string, string> = {
 
 const GameMedia = ({ gameInfo }: Props) => {
   const { t } = useTranslation('gamepage')
+  const navigate = useNavigate()
   const { gameExtraInfo, runner } = useContext(GameContext)
 
   const title = gameInfo.overrides?.title || gameInfo.title
@@ -81,7 +82,9 @@ const GameMedia = ({ gameInfo }: Props) => {
       className="gamePage__storeLink"
       title={openStorePage}
       aria-label={openStorePage}
-      onClick={() => createNewWindow(storeUrl)}
+      onClick={() =>
+        navigate(`/store-page?store-url=${encodeURIComponent(storeUrl)}`)
+      }
     >
       <StoreBadge runner={runner} />
     </button>

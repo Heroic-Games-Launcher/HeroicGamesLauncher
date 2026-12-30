@@ -137,14 +137,17 @@ export default class ZoomGame implements Game {
   async getExtraInfo(): Promise<ExtraInfo> {
     // Zoom.py doesn't have direct equivalents for reqs, changelog, etc.
     // This part would need to be implemented if the Zoom API provides such data.
-    const title = this.getGameInfo().title
+    const gameInfo = this.getGameInfo()
+    const title = gameInfo.title
     const screenshots = await getZoomScreenshots(this.id, title)
+    const libraryExtra = gameInfo.extra
     const extra: ExtraInfo = {
-      about: { description: '', shortDescription: '' },
-      reqs: [],
+      about: libraryExtra?.about ?? { description: '', shortDescription: '' },
+      reqs: libraryExtra?.reqs ?? [],
       releaseDate: undefined,
       storeUrl: undefined,
       changelog: undefined,
+      genres: libraryExtra?.genres,
       screenshots
     }
     return extra

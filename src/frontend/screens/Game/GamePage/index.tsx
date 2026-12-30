@@ -85,6 +85,7 @@ import useSettingsContext from 'frontend/hooks/useSettingsContext'
 import SettingsContext from 'frontend/screens/Settings/SettingsContext'
 import useGlobalState from 'frontend/state/GlobalStateV2'
 import { LaunchOptionSelector } from 'frontend/screens/Settings/components'
+import { getGamePageBackNavigation } from './backNavigation'
 
 type GameTab =
   | 'overview'
@@ -218,7 +219,7 @@ export default React.memo(function GamePage(): JSX.Element | null {
   const isOffline = connectivity.status !== 'online'
   const notPlayableOffline = isOffline && !gameInfo.canRunOffline
 
-  const backRoute = location.state?.fromDM ? '/download-manager' : '/library'
+  const backNavigation = getGamePageBackNavigation(location.state)
 
   const storage: Storage = window.localStorage
 
@@ -543,7 +544,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
         label: tGlobal('translation:error.back-to-library', 'Back to library'),
         icon: ArrowLeft,
         mirror: true,
-        onSelect: () => navigate(backRoute)
+        onSelect: () =>
+          navigate(backNavigation.to, { state: backNavigation.state })
       },
       {
         id: 'reset-heroic',
@@ -687,7 +689,8 @@ export default React.memo(function GamePage(): JSX.Element | null {
             <div className="gamePage__scroller">
               <BackButton
                 className="gamePage__back"
-                to={backRoute}
+                to={backNavigation.to}
+                state={backNavigation.state}
                 label={t('button.backToLibrary', 'Back to library')}
                 iconOnly
               />

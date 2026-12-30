@@ -811,7 +811,7 @@ function detectVCRedist(mainWindow: BrowserWindow) {
   })
 }
 
-const getLatestReleases = async (): Promise<Release[]> => {
+const getLatestReleases = async (includeBeta = false): Promise<Release[]> => {
   if (process.env.CI === 'e2e') return []
 
   const newReleases: Release[] = []
@@ -822,13 +822,16 @@ const getLatestReleases = async (): Promise<Release[]> => {
     const latestStable = releases
       .filter((rel) => rel.prerelease === false)
       .at(0)
-    const latestBeta = releases.filter((rel) => rel.prerelease === true).at(0)
+    const latestBeta = includeBeta
+      ? releases.filter((rel) => rel.prerelease === true).at(0)
+      : undefined
 
     const current = app.getVersion()
 
     const thereIsNewStable =
       latestStable && semverGt(latestStable.tag_name, current)
-    const thereIsNewBeta = latestBeta && semverGt(latestBeta.tag_name, current)
+    const thereIsNewBeta =
+      includeBeta && latestBeta && semverGt(latestBeta.tag_name, current)
 
     if (thereIsNewStable) {
       newReleases.push({ ...latestStable, type: 'stable' })

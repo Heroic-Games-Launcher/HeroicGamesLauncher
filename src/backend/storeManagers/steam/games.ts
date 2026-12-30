@@ -52,7 +52,8 @@ import { showDialogBoxModalAuto } from 'backend/dialog/dialog'
 import {
   aureliaPrefixArgs,
   buildAureliaLaunchOptions,
-  parseSteamLaunchLine
+  parseSteamLaunchLine,
+  hasSteamLaunchConfig
 } from './launch_options'
 import { userHome } from 'backend/constants/paths'
 import { syncDirectionFromArg } from './sync_args'
@@ -1683,7 +1684,8 @@ export default class SteamGame implements Game {
     }
 
     const gameInfo = this.getGameInfo()
-    if (!gameInfo.is_installed) {
+    const gameSettings = await this.getSettings()
+    if (!gameInfo.is_installed && !hasSteamLaunchConfig(gameSettings)) {
       logError(
         `Cannot launch ${this.id}, game is not installed`,
         LogPrefix.Steam
@@ -1706,7 +1708,6 @@ export default class SteamGame implements Game {
 
     await this.applyPendingDlcChanges()
 
-    const gameSettings = await this.getSettings()
     // Aurelia runs Proton itself: no umu
     const prep = await prepareLaunch(
       { ...gameSettings, steamRuntime: false },

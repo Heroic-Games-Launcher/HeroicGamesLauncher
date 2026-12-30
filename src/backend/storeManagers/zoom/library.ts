@@ -45,6 +45,13 @@ const libraryCache = new CacheStore<ZoomGameInfo[]>('zoom-library')
 const library: Map<string, GameInfo> = new Map()
 const installedGames: Map<string, InstalledInfo> = new Map()
 
+// Zoom only ships installers the app can apply on Windows, Linux or through
+// Wine (Windows). Older cached game info could ask for osx/mac; resolve that
+// to the Windows installer instead of an empty file list.
+function normalizeInstallPlatform(platform: string): 'windows' | 'linux' {
+  return platform.toLowerCase() === 'linux' ? 'linux' : 'windows'
+}
+
 export default class ZoomLibraryManager implements LibraryManager {
   async init() {
     await this.refresh()
@@ -163,6 +170,7 @@ export default class ZoomLibraryManager implements LibraryManager {
       art_square: zoomGame.poster_url, // Assuming poster_url can be used for square as well, or find a better equivalent
       art_background: zoomGame.poster_url, // Assuming poster_url can be used for background as well
       cloud_save_enabled: false, // Zoom.py example doesn't show cloud saves
+      description: zoomGame.description,
       extra: {
         about: { description: zoomGame.description, shortDescription: '' }, // No direct equivalent in zoom.py for detailed description
         reqs: [],
@@ -209,19 +217,38 @@ export default class ZoomLibraryManager implements LibraryManager {
     appName: string,
     installPlatform = 'windows'
   ): Promise<ZoomInstallInfo | undefined> {
+    const platform = normalizeInstallPlatform(installPlatform)
+
     logInfo(
       `Getting install info for ${appName} on ${installPlatform}`,
       LogPrefix.Zoom
     )
 
+    const cacheKey = `${appName}_${platform}`
+    const cachedInfo =
+      installInfoStore.get(cacheKey) ??
+      (platform === 'windows' ? installInfoStore.get(appName) : undefined)
+    if (cachedInfo?.game && cachedInfo.manifest) {
+      logDebug(
+        `Using cached Zoom install info for ${appName} on ${platform}`,
+        LogPrefix.Zoom
+      )
+      if (!installInfoStore.has(cacheKey)) {
+        installInfoStore.set(cacheKey, cachedInfo)
+      }
+      return cachedInfo
+    }
+
     const gameData = this.getGameInfo(appName)
     if (!gameData) {
-      logError('Game data not found for install info', LogPrefix.Zoom)
-      return
+      logWarning(
+        `Game data not found for install info, loading files for ${appName} anyway`,
+        LogPrefix.Zoom
+      )
     }
 
     try {
-      const files = await this.getFiles(appName, installPlatform)
+      const files = await this.getFiles(appName, platform)
 
       if (!files.game.length) {
         logWarning(
@@ -239,12 +266,12 @@ export default class ZoomLibraryManager implements LibraryManager {
       const knownIds = new Set(
         [...files.game, ...files.extras].map((file) => file.id)
       )
-      const storedIds = this.getInstalledFileIds(appName, installPlatform)
+      const storedIds = this.getInstalledFileIds(appName, platform)
 
       const info: ZoomInstallInfo = {
         game: {
           app_name: appName,
-          title: gameData.title,
+          title: gameData?.title ?? appName,
           owned_dlc: [],
           version: 'N/A',
           launch_options: [],
@@ -265,7 +292,7 @@ export default class ZoomLibraryManager implements LibraryManager {
         files,
         installedFileIds: storedIds?.filter((id) => knownIds.has(id))
       }
-      installInfoStore.set(appName, info)
+      installInfoStore.set(cacheKey, info)
       return info
     } catch (error) {
       logError(['Error fetching Zoom install info:', error], LogPrefix.Zoom)
@@ -274,15 +301,41 @@ export default class ZoomLibraryManager implements LibraryManager {
   }
 
   getInstalledFileIds(appName: string, platform: string): string[] | undefined {
-    return configStore.get('installedFileIds', {})[appName]?.[platform]
+    const stored = configStore.get('installedFileIds', {}) as
+      | Record<string, Record<string, string[]>>
+      | null
+      | undefined
+    const entry = stored?.[appName]
+    if (!entry) {
+      return undefined
+    }
+    const normalizedPlatform = normalizeInstallPlatform(platform)
+    if (entry[normalizedPlatform] !== undefined) {
+      return entry[normalizedPlatform]
+    }
+    // Legacy cache entries could be stored under the raw platform key
+    // (e.g. osx/mac/darwin) before platforms were normalized.
+    if (normalizedPlatform === 'windows') {
+      for (const legacyPlatform of ['mac', 'Mac', 'osx', 'darwin']) {
+        if (entry[legacyPlatform] !== undefined) {
+          return entry[legacyPlatform]
+        }
+      }
+    }
+    return entry[platform]
   }
 
   saveInstalledFileIds(appName: string, platform: string, ids: string[]) {
-    const stored = configStore.get('installedFileIds', {})
+    const normalizedPlatform = normalizeInstallPlatform(platform)
+    const stored =
+      (configStore.get('installedFileIds', {}) as
+        | Record<string, Record<string, string[]>>
+        | null
+        | undefined) ?? {}
 
     configStore.set('installedFileIds', {
       ...stored,
-      [appName]: { ...stored[appName], [platform]: ids }
+      [appName]: { ...stored[appName], [normalizedPlatform]: ids }
     })
   }
 
@@ -355,7 +408,7 @@ export default class ZoomLibraryManager implements LibraryManager {
         size: file.size
       })
 
-      const platformKey = platform.toLowerCase() as 'windows' | 'linux'
+      const platformKey = normalizeInstallPlatform(platform)
 
       return {
         game: (filesRequest[platformKey] || [])

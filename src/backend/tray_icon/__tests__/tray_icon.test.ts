@@ -5,9 +5,11 @@ import { GlobalConfig } from '../../config'
 import { RecentGame } from 'common/types'
 import i18next from 'i18next'
 import { configStore } from 'backend/constants/key_value_stores'
+import { handleProtocol } from '../../protocol'
 
 jest.mock('../../logger')
 jest.mock('../../config')
+jest.mock('../../protocol', () => ({ handleProtocol: jest.fn() }))
 
 const wait = async (ms: number) =>
   new Promise((resolve) => setTimeout(resolve, ms))
@@ -50,6 +52,32 @@ describe('TrayIcon', () => {
           click: expect.any(Function),
           label: 'game 1'
         })
+      })
+
+      it('includes the runner in the launch URL for every recent game', () => {
+        const recentGames: RecentGame[] = [
+          { title: 'Steam Game', appName: '244210', runner: 'steam' },
+          { title: 'Epic Game', appName: 'Quail', runner: 'legendary' },
+          { title: 'GOG Game', appName: '123', runner: 'gog' }
+        ]
+        const menu = testingExportsTrayIcon.contextMenu(
+          mainWindow,
+          recentGames
+        ) as unknown as Electron.MenuItemConstructorOptions[]
+
+        for (const item of menu.slice(0, recentGames.length)) {
+          ;(item.click as () => void)()
+        }
+
+        expect(handleProtocol).toHaveBeenNthCalledWith(1, [
+          'heroic://launch?appName=244210&runner=steam'
+        ])
+        expect(handleProtocol).toHaveBeenNthCalledWith(2, [
+          'heroic://launch?appName=Quail&runner=legendary'
+        ])
+        expect(handleProtocol).toHaveBeenNthCalledWith(3, [
+          'heroic://launch?appName=123&runner=gog'
+        ])
       })
 
       it('sets accelerators per platform', () => {

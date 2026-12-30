@@ -144,6 +144,7 @@ export interface AppSettings extends GameSettings {
   backupSaves: boolean
   maxSaveBackupSize: number
   checkForUpdatesOnStartup: boolean
+  showBetaReleases: boolean
   checkUpdatesInterval: number
   customCSS: string
   customThemesPath: string

@@ -34,6 +34,7 @@ import { app, dialog } from 'electron'
 import { libraryManagerMap } from '../storeManagers'
 import { getMainWindow } from '../main_window'
 import { sendFrontendMessage } from '../ipc'
+import { launchEventCallback } from '../launcher'
 
 // Mock electron modules
 jest.mock('electron', () => ({
@@ -435,6 +436,146 @@ describe('protocol.ts --no-gui behavior', () => {
 
     test('returns false when no heroic URL is present', () => {
       expect(isGameLaunchArgs(['/path/to/heroic', '--some-flag'])).toBe(false)
+    })
+  })
+
+  describe('explicit runner from tray and Steam launch', () => {
+    const setupSteamGame = (
+      info: Record<string, unknown>,
+      settings: Record<string, unknown> = { ignoreGameUpdates: false }
+    ) => {
+      const steamGameMock = {
+        getGameInfo: jest.fn(() => info),
+        getSettings: jest.fn(() => settings)
+      }
+      ;(libraryManagerMap.steam.getGame as jest.Mock).mockReturnValue(
+        steamGameMock
+      )
+      return steamGameMock
+    }
+
+    test('launches an installed Steam game when runner=steam is explicit', async () => {
+      setupSteamGame({
+        app_name: '244210',
+        title: 'Assetto Corsa',
+        runner: 'steam',
+        is_installed: true
+      })
+
+      await handleProtocol(['heroic://launch?appName=244210&runner=steam'])
+
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
+      expect(launchEventCallback).toHaveBeenCalledWith(
+        expect.objectContaining({ appName: '244210', runner: 'steam' })
+      )
+    })
+
+    test('launches an uninstalled Steam game with a configured prefix', async () => {
+      setupSteamGame(
+        {
+          app_name: '244210',
+          title: 'Assetto Corsa',
+          runner: 'steam',
+          is_installed: false
+        },
+        {
+          ignoreGameUpdates: false,
+          steamPrefix: '/steam/steamapps/compatdata/244210'
+        }
+      )
+
+      await handleProtocol(['heroic://launch?appName=244210&runner=steam'])
+
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
+      expect(launchEventCallback).toHaveBeenCalledWith(
+        expect.objectContaining({ appName: '244210', runner: 'steam' })
+      )
+    })
+
+    test('launches an uninstalled Steam game with a configured executable', async () => {
+      setupSteamGame(
+        {
+          app_name: '244210',
+          title: 'Assetto Corsa',
+          runner: 'steam',
+          is_installed: false
+        },
+        {
+          ignoreGameUpdates: false,
+          targetExe: '/games/Assetto/AssettoCorsa.exe'
+        }
+      )
+
+      await handleProtocol(['heroic://launch?appName=244210&runner=steam'])
+
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
+      expect(launchEventCallback).toHaveBeenCalledWith(
+        expect.objectContaining({ appName: '244210', runner: 'steam' })
+      )
+    })
+
+    test('keeps the install dialog for an uninstalled Steam game without config', async () => {
+      setupSteamGame({
+        app_name: '244210',
+        title: 'Assetto Corsa',
+        runner: 'steam',
+        is_installed: false
+      })
+      ;(dialog.showMessageBox as jest.Mock).mockResolvedValue({ response: 1 })
+
+      await handleProtocol(['heroic://launch?appName=244210&runner=steam'])
+
+      expect(dialog.showMessageBox).toHaveBeenCalled()
+      expect(launchEventCallback).not.toHaveBeenCalled()
+    })
+
+    test('does not search Steam when the launch URL has no runner', async () => {
+      const steamGameMock = setupSteamGame({
+        app_name: '244210',
+        title: 'Assetto Corsa',
+        runner: 'steam',
+        is_installed: true
+      })
+      ;(libraryManagerMap.legendary.getGame as jest.Mock).mockReturnValue(
+        emptyGameInfoMock
+      )
+
+      await handleProtocol(['heroic://launch?appName=244210'])
+
+      expect(steamGameMock.getGameInfo).not.toHaveBeenCalled()
+      expect(launchEventCallback).not.toHaveBeenCalled()
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
+    })
+
+    test('keeps the install dialog for an unknown appName with runner=steam', async () => {
+      setupSteamGame({
+        app_name: '',
+        title: '',
+        runner: 'steam',
+        is_installed: false,
+        install: {}
+      })
+      ;(dialog.showMessageBox as jest.Mock).mockResolvedValue({ response: 1 })
+
+      await handleProtocol([
+        'heroic://launch?appName=unknown-game&runner=steam'
+      ])
+
+      expect(dialog.showMessageBox).toHaveBeenCalled()
+      expect(launchEventCallback).not.toHaveBeenCalled()
+    })
+
+    test('keeps other runners working with an explicit runner', async () => {
+      mockGameInfo.is_installed = true
+
+      await handleProtocol([
+        'heroic://launch?appName=test-game&runner=legendary'
+      ])
+
+      expect(dialog.showMessageBox).not.toHaveBeenCalled()
+      expect(launchEventCallback).toHaveBeenCalledWith(
+        expect.objectContaining({ appName: 'test-game', runner: 'legendary' })
+      )
     })
   })
 })

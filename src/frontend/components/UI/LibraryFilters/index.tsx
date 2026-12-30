@@ -7,8 +7,9 @@ import Dropdown from '../Dropdown'
 import FilterOption, { FilterOptionList } from '../FilterOption'
 import { Button, CountBadge, FilterSection, Icon } from 'frontend/components/UI'
 import {
-  isItchioBundleGame,
-  isItchioSoftwareGame
+  hasItchioBundleGames,
+  hasItchioFreeGames,
+  hasItchioSoftwareGames
 } from 'frontend/screens/Library/itchioFilters'
 import { ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { defaultStoresFilters } from 'frontend/helpers/storesFilters'
@@ -43,12 +44,12 @@ export default function LibraryFilters() {
     setPlatformsFilters,
     showSupportOfflineOnly,
     setShowSupportOfflineOnly,
-    showFreeOnly,
-    setShowFreeOnly,
-    showBundlesOnly,
-    setShowBundlesOnly,
-    showItchioSoftwareOnly,
-    setShowItchioSoftwareOnly,
+    showItchioBundles,
+    setShowItchioBundles,
+    showFreeGames,
+    setShowFreeGames,
+    showItchioSoftware,
+    setShowItchioSoftware,
     showThirdPartyManagedOnly,
     setShowThirdPartyManagedOnly,
     showUpdatesOnly,
@@ -184,36 +185,27 @@ export default function LibraryFilters() {
     },
     {
       key: 'bundles',
-      label: t('header.show_bundles_only', 'From bundles'),
-      checked: showBundlesOnly,
-      set: setShowBundlesOnly,
+      label: t('header.show_itchio_bundles', 'Show itch.io bundles'),
+      checked: showItchioBundles,
+      set: setShowItchioBundles,
       defaultChecked: false,
-      show:
-        !!itchio.username &&
-        (showBundlesOnly ||
-          itchio.library.some((game) => isItchioBundleGame(game)))
+      show: !!itchio.username && hasItchioBundleGames(itchio.library)
     },
     {
       key: 'free',
-      label: t('header.show_free_only', 'Free'),
-      checked: showFreeOnly,
-      set: setShowFreeOnly,
+      label: t('header.show_free_games', 'Show Free Games'),
+      checked: showFreeGames,
+      set: setShowFreeGames,
       defaultChecked: false,
-      show:
-        !!itchio.username &&
-        (showFreeOnly ||
-          itchio.library.some((game) => game.itchio_status === 'free'))
+      show: !!itchio.username && hasItchioFreeGames(itchio.library)
     },
     {
       key: 'itchioSoftware',
       label: t('header.show_itchio_software_only', 'Itch.io Software & Assets'),
-      checked: showItchioSoftwareOnly,
-      set: setShowItchioSoftwareOnly,
+      checked: showItchioSoftware,
+      set: setShowItchioSoftware,
       defaultChecked: false,
-      show:
-        !!itchio.username &&
-        (showItchioSoftwareOnly ||
-          itchio.library.some((game) => isItchioSoftwareGame(game)))
+      show: !!itchio.username && hasItchioSoftwareGames(itchio.library)
     },
     {
       key: 'steamOwned',

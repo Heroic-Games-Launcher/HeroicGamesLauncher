@@ -7,7 +7,7 @@ export interface ZoomCredentials {
 }
 
 export interface ZoomGameInfo {
-  id: number
+  id: string
   slug: string
   name: string
   poster_url: string

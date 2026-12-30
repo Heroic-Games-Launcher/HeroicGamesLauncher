@@ -17,6 +17,9 @@ const configStore = new TypeCheckedStoreBackend('zoomConfigStore', {
 
 const libraryStore = new CacheStore<GameInfo[], 'games'>('zoom_library', null)
 
-const installInfoStore = new CacheStore<ZoomInstallInfo>('zoom_install_info')
+const installInfoStore = new CacheStore<ZoomInstallInfo>(
+  'zoom_install_info',
+  null
+)
 
 export { configStore, installedGamesStore, libraryStore, installInfoStore }
