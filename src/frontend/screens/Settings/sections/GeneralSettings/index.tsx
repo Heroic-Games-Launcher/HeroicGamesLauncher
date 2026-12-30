@@ -14,6 +14,7 @@ import { SettingsCard } from 'frontend/components/UI'
 import {
   AutoUpdateGames,
   CheckUpdatesOnStartup,
+  ConsoleModeSounds,
   DefaultInstallPath,
   DiscordRPC,
   HideChangelogOnStartup,
@@ -89,6 +90,7 @@ export default function GeneralSettings() {
         <TraySettings />
         <UseDarkTrayIcon />
         <StartInConsoleMode />
+        <ConsoleModeSounds />
         <HideChangelogOnStartup />
       </SettingsCard>
 

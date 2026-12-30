@@ -11,6 +11,7 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import classNames from 'classnames'
+import { useSound } from 'use-sound'
 
 import ContextProvider from 'frontend/state/ContextProvider'
 import { sendKill } from 'frontend/helpers'
@@ -24,6 +25,9 @@ import {
   BatteryMedium
 } from 'lucide-react'
 import HeroicIcon from 'frontend/assets/heroic-icon.svg?react'
+import focusSound from 'frontend/assets/console-mode-game-focus.mp3'
+import sortSound from 'frontend/assets/console-mode-sort.mp3'
+import tabChangeSound from 'frontend/assets/console-mode-tab-change.mp3'
 
 import BackHint from './components/BackHint'
 import ConfirmDialog from './components/ConfirmDialog'
@@ -105,7 +109,8 @@ export default function ConsoleMode() {
     gameUpdates,
     hiddenGames,
     isFullscreen,
-    disableAnimations
+    disableAnimations,
+    consoleModeSounds
   } = useContext(ContextProvider)
 
   // Remembered so leaving console mode restores the previous window state
@@ -135,6 +140,32 @@ export default function ConsoleMode() {
     !updateNoticeGame &&
     !cancelDownloadGame &&
     !queuedNoticeGame
+
+  const [playFocusSound] = useSound(focusSound, {
+    soundEnabled: consoleModeSounds
+  })
+  const [playSortSound] = useSound(sortSound, {
+    soundEnabled: consoleModeSounds
+  })
+  const [playTabChangeSound] = useSound(tabChangeSound, {
+    soundEnabled: consoleModeSounds
+  })
+
+  const setFocusedIndexWithSound = (newIndex: number) => {
+    // prevents playing sound twice
+    if (newIndex !== focusedIndex) {
+      playFocusSound()
+    }
+    setFocusedIndex(newIndex)
+  }
+
+  const setActiveStoreWithSound = useCallback(
+    (key: StoreKey) => {
+      playTabChangeSound()
+      setActiveStore(key)
+    },
+    [playTabChangeSound]
+  )
 
   const { connected: gamepadConnected, layout: controllerLayout } =
     useGamepadInfo()
@@ -313,9 +344,9 @@ export default function ConsoleMode() {
       const idx = enabledStoreKeys.indexOf(activeStore)
       const next =
         (idx + direction + enabledStoreKeys.length) % enabledStoreKeys.length
-      setActiveStore(enabledStoreKeys[next])
+      setActiveStoreWithSound(enabledStoreKeys[next])
     },
-    [enabledStoreKeys, activeStore]
+    [enabledStoreKeys, activeStore, setActiveStoreWithSound]
   )
 
   const quit = useCallback(() => navigate('/'), [navigate])
@@ -439,15 +470,15 @@ export default function ConsoleMode() {
     if (e.key === 'ArrowRight') {
       e.preventDefault()
       e.stopPropagation()
-      setFocusedIndex((i) => Math.min(i + 1, last))
+      setFocusedIndexWithSound(Math.min(focusedIndex + 1, last))
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault()
       e.stopPropagation()
-      setFocusedIndex((i) => Math.max(i - 1, 0))
+      setFocusedIndexWithSound(Math.max(focusedIndex - 1, 0))
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
       e.stopPropagation()
-      setFocusedIndex((i) => Math.min(i + columns, last))
+      setFocusedIndexWithSound(Math.min(focusedIndex + columns, last))
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
       e.stopPropagation()
@@ -459,7 +490,7 @@ export default function ConsoleMode() {
         setFocusedIndex((i) => i - columns)
         first?.focus()
       } else {
-        setFocusedIndex((i) => Math.max(i - columns, 0))
+        setFocusedIndexWithSound(Math.max(focusedIndex - columns, 0))
       }
     } else if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
@@ -514,12 +545,13 @@ export default function ConsoleMode() {
   }, [launchingGame])
 
   const cycleSort = useCallback(() => {
+    playSortSound()
     setSortMode((current) => {
       const idx = SORT_MODE_ORDER.indexOf(current)
       const next = (idx + 1) % SORT_MODE_ORDER.length
       return SORT_MODE_ORDER[next]
     })
-  }, [])
+  }, [playSortSound])
 
   const toggleInstalledGames = useCallback(
     () => setFilteringByInstalled((v) => !v),
@@ -565,7 +597,7 @@ export default function ConsoleMode() {
                 className={classNames('consoleChip', {
                   active: activeStore === f.key
                 })}
-                onClick={() => setActiveStore(f.key)}
+                onClick={() => setActiveStoreWithSound(f.key)}
                 disabled={!!launchingGame}
               >
                 {f.label}
@@ -650,9 +682,9 @@ export default function ConsoleMode() {
                     needsUpdate={gameUpdates.includes(game.app_name)}
                     onClick={() => {
                       if (isFocused) activateGame(game)
-                      else setFocusedIndex(i)
+                      else setFocusedIndexWithSound(i)
                     }}
-                    onMouseEnter={() => setFocusedIndex(i)}
+                    onMouseEnter={() => setFocusedIndexWithSound(i)}
                     onFocus={() => setFocusedIndex(i)}
                   />
                 )

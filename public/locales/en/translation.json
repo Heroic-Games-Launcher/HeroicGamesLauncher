@@ -1331,6 +1331,7 @@
         "change-target-exe": "Select an alternative EXE to run",
         "checkForUpdatesOnStartup": "Check for Heroic updates on startup",
         "checkForUpdatesOnStartup-description": "Look for a new Heroic version every time the app opens",
+        "console-mode-sounds": "Console Mode sounds",
         "crossover-version": "Crossover/Wine version",
         "custom_css": {
             "warning": "Warning: this applies to the whole frontend. That means the wrong style can render Heroic unusable. If needed, the setting can be changed manually in `~/.config/heroic/config.json`. Do NOT copy styles from sources you don't trust."

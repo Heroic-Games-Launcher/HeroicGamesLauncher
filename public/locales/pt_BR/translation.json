@@ -1092,6 +1092,7 @@
         "enable-quick-sync-menu": "Ativar o Menu de Sincronização Rápida de Saves na página do jogo",
         "disable_gog_presence": "Desativar atualizações do GOG Presence",
         "start-in-console-mode": "Iniciar em modo console",
+        "console-mode-sounds": "Sons no modo console",
         "hide-window-on-protocol-launch": "Ocultar a janela do Heroic ao iniciar jogos por links heroic://",
         "nvidiaprime": {
             "description": "Descarregamento de otimização PRIME (NVIDIA Optimus / gráficos comutáveis AMD)"
