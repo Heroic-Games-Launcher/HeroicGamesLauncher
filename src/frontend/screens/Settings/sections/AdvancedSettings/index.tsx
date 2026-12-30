@@ -14,7 +14,8 @@ import {
   ExperimentalFeatures,
   HideWindowOnProtocolLaunch,
   ResetHeroic,
-  SteamGridDbApiKey
+  SteamGridDbApiKey,
+  SteamGridDbContentFilters
 } from '../../components'
 import { Button, Icon, SettingRow, SettingsCard } from 'frontend/components/UI'
 import {
@@ -169,6 +170,7 @@ export default function AdvancedSetting({
         title={t('settings.section.integrations', 'Integrations')}
       >
         <SteamGridDbApiKey />
+        <SteamGridDbContentFilters />
       </SettingsCard>
 
       <SettingsCard
