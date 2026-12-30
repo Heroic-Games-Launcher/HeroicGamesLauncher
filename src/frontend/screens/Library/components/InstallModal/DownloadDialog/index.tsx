@@ -72,7 +72,7 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { AvailablePlatforms } from '../index'
 import { configStore } from 'frontend/helpers/electronStores'
-import DLCDownloadListing from './DLCDownloadListing'
+import GameDlcList, { useDlcCatalog } from 'frontend/components/GameDlcList'
 import BuildSelector from './BuildSelector'
 import GameLanguageSelector from './GameLanguageSelector'
 import SteamLibrarySelector from './SteamLibrarySelector'
@@ -923,6 +923,7 @@ export default function DownloadDialog({
       'game' in gameInstallInfo &&
       gameInstallInfo?.game?.owned_dlc) ||
     []
+  const dlcCatalog = useDlcCatalog(gameInfo.runner, gameInfo.app_name)
 
   // Steam: base plus picked DLCs
   const steamBase =
@@ -944,15 +945,6 @@ export default function DownloadDialog({
   useEffect(() => {
     if (steamSize) setDiskSize(steamSize.disk_size)
   }, [steamSize])
-
-  const dlcSizes = useMemo(() => {
-    if (!isSteam) return undefined
-    const sizes: Record<string, string> = {}
-    for (const dlc of DLCList as SteamInstallDlcInfo[]) {
-      if (dlc.download_size) sizes[dlc.app_name] = size(dlc.download_size)
-    }
-    return sizes
-  }, [gameInstallInfo])
 
   const downloadSize = useMemo(() => {
     if (isZoom) {
@@ -1173,7 +1165,7 @@ export default function DownloadDialog({
       wineSelectionValid &&
       steamLibrariesReady
 
-  const hasDlcs = DLCList.length > 0
+  const hasDlcs = DLCList.length > 0 || dlcCatalog.length > 0
   const hasWine = Boolean(wineSelector)
 
   const installTabs = getVisibleInstallTabs({
@@ -1488,11 +1480,17 @@ export default function DownloadDialog({
           )}
           {hasDlcs && (
             <TabPanel value={activeTab} idPrefix="install-tab" index="dlcs">
-              <DLCDownloadListing
-                DLCList={DLCList}
-                dlcsToInstall={dlcsToInstall}
-                setDlcsToInstall={setDlcsToInstall}
-                dlcSizes={dlcSizes}
+              <GameDlcList
+                gameInfo={gameInfo}
+                dlcs={DLCList}
+                catalog={dlcCatalog}
+                selection={{
+                  selected: dlcsToInstall,
+                  onChange: setDlcsToInstall
+                }}
+                platform={platformToInstall}
+                language={installLanguage}
+                onClose={backdropClick}
               />
             </TabPanel>
           )}
