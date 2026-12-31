@@ -1,10 +1,11 @@
 import {
-  existsSync,
   lstatSync,
   mkdtempSync,
   mkdirSync,
   readFileSync,
+  readlinkSync,
   rmSync,
+  symlinkSync,
   writeFileSync
 } from 'fs'
 import { tmpdir } from 'os'
@@ -15,12 +16,9 @@ describe('XdgPathsMigration', () => {
   let appFolder: string
   let dataPath: string
   let cachePath: string
-  let statePath: string
   let iconsPath: string
   let legacyToolsPath: string
   let toolsPath: string
-  let userHome: string
-  let desktopPath: string
 
   beforeEach(() => {
     jest.resetModules()
@@ -28,33 +26,25 @@ describe('XdgPathsMigration', () => {
     appFolder = join(root, 'config', 'heroic')
     dataPath = join(root, 'data', 'heroic')
     cachePath = join(root, 'cache', 'heroic')
-    statePath = join(root, 'state', 'Heroic')
     iconsPath = join(cachePath, 'icons')
     legacyToolsPath = join(appFolder, 'tools')
     toolsPath = join(dataPath, 'tools')
-    userHome = join(root, 'home')
-    desktopPath = join(root, 'desktop')
 
     jest.doMock('electron', () => ({
-      app: {
-        getPath: (name: string) => (name === 'desktop' ? desktopPath : root)
-      }
+      app: { getPath: () => root }
     }))
     jest.doMock('backend/constants/environment', () => ({ isLinux: true }))
     jest.doMock('backend/constants/paths', () => ({
       appFolder,
       legacyUserDataPath: join(root, 'legacy'),
-      configPath: join(appFolder, 'config.json'),
       heroicCachePath: cachePath,
       heroicDataPath: dataPath,
       heroicIconFolder: iconsPath,
-      heroicStatePath: statePath,
       legacyToolsPath,
       toolsPath,
-      userHome
+      userHome: join(root, 'home')
     }))
     jest.doMock('backend/logger', () => ({
-      logInfo: jest.fn(),
       logWarning: jest.fn()
     }))
   })
@@ -88,44 +78,33 @@ describe('XdgPathsMigration', () => {
     )
   })
 
-  test('moves icons, rewrites Heroic shortcuts, and keeps no icon symlink', async () => {
+  test('keeps old shortcut paths working after moving icons to cache', async () => {
     const legacyIcons = join(appFolder, 'icons')
-    const menuPath = join(userHome, '.local', 'share', 'applications')
-    const wrapperPath = join(menuPath, 'heroic-steam-shortcuts')
+    const icon = join(legacyIcons, 'foo.jpg')
     mkdirSync(legacyIcons, { recursive: true })
-    mkdirSync(desktopPath, { recursive: true })
-    mkdirSync(menuPath, { recursive: true })
-    mkdirSync(wrapperPath, { recursive: true })
-    writeFileSync(join(legacyIcons, 'foo.jpg'), 'image')
+    writeFileSync(icon, 'image')
 
-    for (const shortcutPath of [
-      join(desktopPath, 'Foo.desktop'),
-      join(menuPath, 'Foo.desktop'),
-      join(wrapperPath, 'legendary-foo.desktop')
-    ]) {
-      writeFileSync(
-        shortcutPath,
-        `[Desktop Entry]\nExec=/usr/bin/heroic --no-gui "heroic://launch?appName=foo&runner=legendary"\nIcon=${legacyIcons}/foo.jpg\n`
-      )
-    }
+    const { XdgPathsMigration } = await import('../xdg')
+    const migration = new XdgPathsMigration()
+    expect(await migration.run()).toBe(true)
+    expect(lstatSync(legacyIcons).isSymbolicLink()).toBe(true)
+    expect(readFileSync(join(iconsPath, 'foo.jpg'), 'utf8')).toBe('image')
+
+    writeFileSync(join(iconsPath, 'foo.jpg'), 'updated')
+    await migration.run()
+    expect(readFileSync(icon, 'utf8')).toBe('updated')
+  })
+
+  test('preserves a user-managed icon symlink', async () => {
+    const custom = join(root, 'custom')
+    mkdirSync(custom)
+    mkdirSync(appFolder, { recursive: true })
+    symlinkSync(custom, join(appFolder, 'icons'), 'dir')
 
     const { XdgPathsMigration } = await import('../xdg')
     await new XdgPathsMigration().run()
 
-    expect(existsSync(legacyIcons)).toBe(false)
-    expect(readFileSync(join(iconsPath, 'foo.jpg'), 'utf8')).toBe('image')
-    expect(existsSync(join(iconsPath, '.heroic-xdg-icons-migration'))).toBe(
-      false
-    )
-    expect(readFileSync(join(desktopPath, 'Foo.desktop'), 'utf8')).toContain(
-      `Icon=${iconsPath}/foo.jpg`
-    )
-    expect(readFileSync(join(menuPath, 'Foo.desktop'), 'utf8')).toContain(
-      `Icon=${iconsPath}/foo.jpg`
-    )
-    expect(
-      readFileSync(join(wrapperPath, 'legendary-foo.desktop'), 'utf8')
-    ).toContain(`Icon=${iconsPath}/foo.jpg`)
+    expect(readlinkSync(join(appFolder, 'icons'))).toBe(custom)
   })
 
   test('keeps the tools compatibility symlink for stored absolute paths', async () => {
