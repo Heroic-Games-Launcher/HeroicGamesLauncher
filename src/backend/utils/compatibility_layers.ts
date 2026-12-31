@@ -11,7 +11,7 @@ import {
   realpathSync
 } from 'graceful-fs'
 import { homedir } from 'os'
-import { dirname, join } from 'path'
+import { dirname, join, resolve } from 'path'
 import { PlistObject, parse as plistParse } from 'plist'
 import LaunchCommand from '../storeManagers/legendary/commands/launch'
 import { NonEmptyString } from '../storeManagers/legendary/commands/base'
@@ -135,6 +135,41 @@ function getHeroicToolsPaths(): string[] {
   return paths
 }
 
+/**
+ * Resolves a Wine binary path to a canonical path so the same installation
+ * reached through different roots (e.g. symlinked Steam folders) is detected.
+ * Falls back to a normalized path when the binary does not exist.
+ */
+function canonicalWineBin(bin: string): string {
+  try {
+    return realpathSync(bin)
+  } catch {
+    return resolve(bin)
+  }
+}
+
+/**
+ * Drops installations that point to the same resolved binary, keeping the
+ * first one encountered (so distinct installations sharing a name survive).
+ */
+function dedupeWineInstallations(
+  installations: Iterable<WineInstallation>
+): Set<WineInstallation> {
+  const seenBins = new Set<string>()
+  const deduped = new Set<WineInstallation>()
+
+  for (const installation of installations) {
+    const key = canonicalWineBin(installation.bin)
+    if (seenBins.has(key)) {
+      continue
+    }
+    seenBins.add(key)
+    deduped.add(installation)
+  }
+
+  return deduped
+}
+
 export async function getLinuxWineSet(
   scanCustom?: boolean
 ): Promise<Set<WineInstallation>> {
@@ -185,8 +220,9 @@ export async function getLinuxWineSet(
     })
   }
 
-  const protonPaths = heroicToolsPaths.map((path) => join(path, 'proton'))
-  const seenProtonVersions = new Set<string>()
+  const heroicProtonPaths = heroicToolsPaths.map((path) => join(path, 'proton'))
+  const protonPaths = [...heroicProtonPaths]
+  const seenHeroicVersions = new Set<string>()
 
   const { showValveProton } = GlobalConfig.get().getSettings()
 
@@ -213,8 +249,12 @@ export async function getLinuxWineSet(
         }
         const protonBin = join(path, version, 'proton')
         // check if bin exists to avoid false positives
-        if (existsSync(protonBin) && !seenProtonVersions.has(version)) {
-          seenProtonVersions.add(version)
+        if (existsSync(protonBin)) {
+          // Only Heroic's XDG and legacy roots share a version namespace.
+          if (heroicProtonPaths.includes(path)) {
+            if (seenHeroicVersions.has(version)) return
+            seenHeroicVersions.add(version)
+          }
           proton.add({
             bin: protonBin,
             name: version,
@@ -237,7 +277,12 @@ export async function getLinuxWineSet(
     customWineSet = getCustomWinePaths()
   }
 
-  return new Set([...proton, ...altWine, ...defaultWineSet, ...customWineSet])
+  return dedupeWineInstallations([
+    ...proton,
+    ...altWine,
+    ...defaultWineSet,
+    ...customWineSet
+  ])
 }
 
 /// --------------- MACOS ------------------

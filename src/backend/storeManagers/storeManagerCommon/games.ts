@@ -276,8 +276,9 @@ export async function launchGame(
 
     const env = {
       ...setupWrapperEnvVars({ appName, appRunner: runner }),
-      ...setupEnvVars(gameSettings, gameInfo.install.install_path),
-      ...getKnownFixesEnvVariables(appName, runner)
+      // Known fixes provide defaults; user-configured env variables must win
+      ...getKnownFixesEnvVariables(appName, runner),
+      ...setupEnvVars(gameSettings, gameInfo.install.install_path)
     }
 
     if (!launchPrepSuccess) {

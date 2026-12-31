@@ -25,6 +25,10 @@ import { shouldCloseStopInstallationDialog } from '../helpers/stopInstallation'
 import { i18n, t, TFunction } from 'i18next'
 
 import ContextProvider from './ContextProvider'
+import {
+  addHelpItem as addHelpItemToState,
+  removeHelpItem as removeHelpItemFromState
+} from './helpItems'
 import { clearInstallProgress } from './InstallProgress'
 
 import {
@@ -54,6 +58,7 @@ import { NileRegisterData } from 'common/types/nile'
 import { ItchioOAuthCodeData, ItchioRegisterData } from 'common/types/itchio'
 import { SteamAccount, SteamLoginData } from 'common/types/steam'
 import useGlobalState from './GlobalStateV2'
+import { openInstallGameModal } from './InstallGameModal'
 
 const storage: Storage = window.localStorage
 const globalSettings = configStore.get_nodefault('settings')
@@ -144,12 +149,6 @@ interface StateProps {
   disableGOGAffiliate: boolean
   disableHumbleAffiliate: boolean
   lastChangelogShown: string | null
-  showInstallModal: {
-    show: boolean
-    gameInfo: GameInfo | null
-    appName: string
-    runner: Runner
-  }
   helpItems: { [key: string]: HelpItem }
   experimentalFeatures: ExperimentalFeatures
   disableDialogBackdropClose: boolean
@@ -248,10 +247,8 @@ class GlobalState extends PureComponent<Props> {
       const igame = installedGames.find(
         (igame) => igame.appName === game.app_name
       )
-      if (igame) {
-        game.install = igame
-        game.is_installed = true
-      }
+      game.install = igame ?? {}
+      game.is_installed = !!igame
     }
     return applyGameOverrides(games, overrides)
   }
@@ -340,12 +337,6 @@ class GlobalState extends PureComponent<Props> {
     titlesAlwaysVisible: configStore.get('titlesAlwaysVisible', false),
     activeController: '',
     connectivity: { status: 'offline', retryIn: 0 },
-    showInstallModal: {
-      show: false,
-      appName: '',
-      runner: 'legendary',
-      gameInfo: null
-    },
     sideloadedLibrary: applyGameOverrides(sideloadLibrary.get('games', [])),
     dialogModalOptions: { showDialog: false },
     externalLinkDialogOptions: { showDialog: false },
@@ -1320,7 +1311,6 @@ class GlobalState extends PureComponent<Props> {
       steam,
       humbleBundle,
       gameUpdates = [],
-      libraryStatus,
       platform
     } = this.state
 
@@ -1350,7 +1340,7 @@ class GlobalState extends PureComponent<Props> {
     }
 
     window.api.handleInstallGame(async (e, appName, runner) => {
-      const currentApp = libraryStatus.filter(
+      const currentApp = this.state.libraryStatus.filter(
         (game) => game.appName === appName
       )[0]
       if (!currentApp || (currentApp && currentApp.status !== 'installing')) {
@@ -1358,13 +1348,10 @@ class GlobalState extends PureComponent<Props> {
         if (!gameInfo || gameInfo.runner === 'sideload') {
           return
         }
-        return this.setState({
-          showInstallModal: {
-            show: true,
-            appName,
-            runner,
-            gameInfo
-          }
+        openInstallGameModal({
+          appName,
+          runner,
+          gameInfo
         })
       }
     })
@@ -1607,16 +1594,19 @@ class GlobalState extends PureComponent<Props> {
 
   addHelpItem = (helpItemId: string, helpItem: HelpItem) => {
     this.setState((previous: StateProps) => {
-      const newItems = { ...previous.helpItems }
-      newItems[helpItemId] = helpItem
-      return { helpItems: newItems }
+      const helpItems = addHelpItemToState(
+        previous.helpItems,
+        helpItemId,
+        helpItem
+      )
+      return helpItems === previous.helpItems ? null : { helpItems }
     })
   }
 
   removeHelpItem = (helpItemId: string) => {
     this.setState((previous: StateProps) => {
-      delete previous.helpItems[helpItemId]
-      return { helpItems: { ...previous.helpItems } }
+      const helpItems = removeHelpItemFromState(previous.helpItems, helpItemId)
+      return helpItems === previous.helpItems ? null : { helpItems }
     })
   }
 

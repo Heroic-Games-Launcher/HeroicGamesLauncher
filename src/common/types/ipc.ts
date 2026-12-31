@@ -541,6 +541,11 @@ interface AsyncIPCFunctions {
     locale: CatalogLocaleSettings,
     hideOwned?: boolean
   ) => Promise<CatalogProduct[]>
+  searchGogDiscounts: (
+    query: string,
+    locale: CatalogLocaleSettings,
+    hideOwned?: boolean
+  ) => Promise<CatalogProduct[]>
   getGogWishlist: () => Promise<string[]>
   getGmgDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>
   getHumbleDiscounts: (currencyCode?: string) => Promise<CatalogProduct[]>

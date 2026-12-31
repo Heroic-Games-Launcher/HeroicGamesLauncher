@@ -5,6 +5,8 @@ import type { GameInfo } from 'common/types'
 
 const mockGetLaunchPlatform = jest.fn()
 const mockLibraryGames = jest.fn<GameInfo[], []>()
+const mockInstalled = jest.fn<{ appName: string }[], []>()
+const mockInstalledSet = jest.fn<void, unknown[]>()
 const mockLoggedIn = jest.fn<boolean, []>()
 const mockOnline = jest.fn<boolean, []>()
 const mockLibrarySet = jest.fn<void, unknown[]>()
@@ -33,7 +35,10 @@ jest.mock('../electronStores', () => ({
     get: () => mockLibraryGames(),
     set: (...args: unknown[]) => mockLibrarySet(...args)
   },
-  installedGamesStore: { get: () => [], set: jest.fn() },
+  installedGamesStore: {
+    get: () => mockInstalled(),
+    set: (...args: unknown[]) => mockInstalledSet(...args)
+  },
   installInfoStore: {
     get: (key: string) => mockInstallInfoGet(key),
     set: (key: string, value: unknown) => mockInstallInfoSet(key, value),
@@ -94,15 +99,25 @@ const chasmOptions = {
   ]
 }
 
+// Logged out refresh empties in-memory library
+async function clearLibrary() {
+  mockLoggedIn.mockReturnValue(false)
+  mockLibraryGames.mockReturnValue([])
+  mockInstalled.mockReturnValue([])
+  await new SteamLibraryManager().refresh()
+}
+
 function storeGame(is_installed: boolean) {
   mockLibraryGames.mockReturnValue([
     { app_name: '312200', is_installed, install: {} } as GameInfo
   ])
+  mockInstalled.mockReturnValue(is_installed ? [{ appName: '312200' }] : [])
 }
 
 describe('SteamLibraryManager.getLaunchOptions', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks()
+    await clearLibrary()
     jest.mocked(runAurelia).mockResolvedValue(chasmOptions)
   })
 
@@ -139,6 +154,66 @@ describe('SteamLibraryManager.getLaunchOptions', () => {
     const options = await new SteamLibraryManager().getLaunchOptions('312200')
     expect(options).toEqual([
       { type: 'basic', name: 'Launch', parameters: '', steamLaunchId: '2' }
+    ])
+  })
+})
+
+describe('SteamLibraryManager.getGameInfo', () => {
+  it('reads the cached library once', async () => {
+    await clearLibrary()
+    mockLibraryGames.mockClear()
+    mockLibraryGames.mockReturnValue([
+      { app_name: '312200', title: 'Chasm' } as GameInfo,
+      { app_name: '1501750', title: 'Lords of the Fallen' } as GameInfo
+    ])
+    const manager = new SteamLibraryManager()
+    expect(manager.getGameInfo('312200')?.title).toBe('Chasm')
+    expect(manager.getGameInfo('1501750')?.title).toBe('Lords of the Fallen')
+    expect(mockLibraryGames).toHaveBeenCalledTimes(1)
+  })
+
+  it('trusts the installed store over a stale library flag', async () => {
+    await clearLibrary()
+    mockLibraryGames.mockReturnValue([
+      { app_name: '312200', is_installed: true } as GameInfo
+    ])
+    const manager = new SteamLibraryManager()
+    expect(manager.getGameInfo('312200')?.is_installed).toBe(false)
+  })
+
+  it.each([
+    ['null stores', null, null, undefined],
+    [
+      'broken entries',
+      [null, 5, { title: 'No app name' }, { app_name: '312200' }],
+      [null, 'x', { appName: '312200' }],
+      true
+    ]
+  ])('tolerates %s', async (_, games, installed, isInstalled) => {
+    await clearLibrary()
+    mockLibraryGames.mockReturnValue(games as never)
+    mockInstalled.mockReturnValue(installed as never)
+    const game = new SteamLibraryManager().getGameInfo('312200')
+    expect(game?.is_installed).toBe(isInstalled)
+  })
+})
+
+describe('SteamLibraryManager.markInstalled', () => {
+  it('keeps other installs when library not loaded', async () => {
+    await clearLibrary()
+    storeGame(true)
+    jest.mocked(runAurelia).mockResolvedValue([
+      {
+        app_id: 1501750,
+        name: 'Lords of the Fallen',
+        is_installed: true,
+        install_path: '/lib/steamapps/common/Lords of the Fallen'
+      }
+    ])
+    await new SteamLibraryManager().markInstalled('1501750')
+    expect(mockInstalledSet).toHaveBeenLastCalledWith('installed', [
+      { appName: '312200' },
+      expect.objectContaining({ appName: '1501750' })
     ])
   })
 })
@@ -181,7 +256,7 @@ describe('SteamLibraryManager.refresh', () => {
     jest
       .mocked(runAurelia)
       .mockResolvedValue([
-        { app_id: 312200, name: 'Chasm', platform: 'windows' }
+        { app_id: 312200, is_owned: false, is_family_shared: true }
       ])
     await new SteamLibraryManager().refresh()
     expect(runAurelia).toHaveBeenCalledWith(['list'])
@@ -246,7 +321,7 @@ describe('SteamLibraryManager.refresh', () => {
               { app_id: 640, name: 'SDK', type: 'Removed', pics_type: 'Tool' },
               { app_id: 5, name: 'App 5', type: 'Removed', pics_type: null }
             ]
-          : [{ app_id: 312200, name: 'Chasm', type: 'Game' }]
+          : [{ app_id: 312200, name: 'Chasm', is_owned: false }]
       )
     )
     await new SteamLibraryManager().refresh()
@@ -279,15 +354,34 @@ describe('SteamLibraryManager.refresh', () => {
     expect(games.map((g) => g.app_name)).toEqual(['312200'])
   })
 
-  it('reports an error when the list is not an array', async () => {
+  it.each([
+    ['not an array', { name: 'Chasm', platform: 'windows' }],
+    ['empty', []],
+    ['unowned (no session)', [{ app_id: 312200, is_owned: false }]]
+  ])('keeps the stores when the list is %s', async (_, list) => {
     mockLoggedIn.mockReturnValue(true)
     mockOnline.mockReturnValue(true)
-    jest
-      .mocked(runAurelia)
-      .mockResolvedValue({ name: 'Chasm', platform: 'windows' })
+    jest.mocked(runAurelia).mockResolvedValue(list)
     const res = await new SteamLibraryManager().refresh()
     expect(res?.stderr).toBe('Unable to list Steam games')
     expect(mockLibrarySet).not.toHaveBeenCalled()
+    expect(mockInstalledSet).not.toHaveBeenCalled()
+  })
+
+  it('does not recycle stale installs mid-refresh', async () => {
+    mockLoggedIn.mockReturnValue(true)
+    mockOnline.mockReturnValue(true)
+    storeGame(true)
+    const manager = new SteamLibraryManager()
+    jest.mocked(runAurelia).mockImplementation((args: string[]) => {
+      // Lookup lands mid-refresh
+      if (args.includes('--license')) manager.getGameInfo('312200')
+      return Promise.resolve([
+        { app_id: 570, is_owned: true, type: 'Soundtrack' }
+      ])
+    })
+    await manager.refresh()
+    expect(mockInstalledSet).toHaveBeenLastCalledWith('installed', [])
   })
 
   it('skips entries without a numeric app id', async () => {
