@@ -12,12 +12,16 @@ import { getSteamLibraries } from 'backend/utils'
 
 let mockHome = ''
 let mockToolsPath = ''
+let mockLegacyToolsPath = ''
 let mockConfigPath = ''
 let mockShowValveProton = false
 
 jest.mock('backend/constants/paths', () => ({
   get toolsPath() {
     return mockToolsPath || '/nonexistent/tools'
+  },
+  get legacyToolsPath() {
+    return mockLegacyToolsPath || '/nonexistent/legacy-tools'
   },
   get userHome() {
     return mockHome || '/nonexistent/home'
@@ -78,6 +82,7 @@ describe('getLinuxWineSet', () => {
     mockHome = join(root, 'home')
     jest.mocked(homedir).mockReturnValue(mockHome)
     mockToolsPath = join(root, 'heroic', 'tools')
+    mockLegacyToolsPath = join(root, 'legacy', 'tools')
     mockConfigPath = join(root, 'heroic', 'config.json')
     mockShowValveProton = false
     mkdirSync(join(mockHome, '.local', 'share'), { recursive: true })
@@ -162,6 +167,21 @@ describe('getLinuxWineSet', () => {
 
     expect(wines).toHaveLength(2)
     expect(new Set(wines.map((wine) => wine.bin)).size).toBe(2)
+  })
+
+  it('prefers XDG Proton over legacy copies but keeps legacy-only versions', async () => {
+    const current = createProton(join(mockToolsPath, 'proton'), 'GE')
+    const legacy = join(mockLegacyToolsPath, 'proton')
+    createProton(legacy, 'GE')
+    const older = createProton(legacy, 'GE-Old')
+    jest.mocked(getSteamLibraries).mockResolvedValue([])
+
+    const wines = [...(await getLinuxWineSet())]
+
+    expect(wines.map((wine) => wine.bin)).toEqual([
+      join(current, 'proton'),
+      join(older, 'proton')
+    ])
   })
 
   it('handles Wine entries whose binary does not exist yet', async () => {

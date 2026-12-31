@@ -28,7 +28,10 @@ jest.mock('backend/ipc', () => ({
 }))
 jest.mock('backend/constants/paths', () => ({
   appFolder,
-  userDataPath: userData,
+  legacyUserDataPath: userData,
+  heroicDataPath: userData,
+  heroicStatePath: join(tmpRoot, 'state'),
+  heroicCachePath: userData,
   configPath: join(appFolder, 'config.json'),
   gamesConfigPath: join(appFolder, 'GamesConfig'),
   fixesPath: join(appFolder, 'fixes'),
@@ -79,14 +82,14 @@ const mockLegendaryLibrary = {
   getBackupPaths: () => ({
     credentials: [
       backupFile(
-        join(appFolder, 'legendaryConfig', 'legendary', 'user.json'),
+        join(userData, 'legendaryConfig', 'legendary', 'user.json'),
         'credentials/legendary/user.json'
       )
     ],
     libraryCache: [],
     installedGames: {
       ...backupFile(
-        join(appFolder, 'legendaryConfig', 'legendary', 'installed.json'),
+        join(userData, 'legendaryConfig', 'legendary', 'installed.json'),
         'libraryCache/legendary/installed.json'
       ),
       countGames: () => 0
@@ -233,6 +236,41 @@ describe('applyHeroicBackup patch semantics', () => {
     expect(written.version).toBe('v0.1')
   })
 
+  it('restores GOG installations to the live store without overwriting credentials', async () => {
+    const src = join(tmpRoot, 'gog.zip')
+    const zip = new AdmZip()
+    addJson(zip, BACKUP_PATHS.manifest, manifest)
+    const games = {
+      installed: [{ appName: 'one', install_path: '/games/one' }]
+    }
+    addJson(zip, BACKUP_PATHS.libraryCache.gogInstalled, games)
+    zip.writeZip(src)
+    const dataDir = join(userData, 'gog_store')
+    mkdirSync(dataDir, { recursive: true })
+    const config = join(dataDir, 'config.json')
+    writeFileSync(config, '{"profile":1}')
+
+    const result = await applyHeroicBackup({
+      sourcePath: src,
+      stages: ['libraryCache'],
+      overwriteGlobalSettings: false,
+      includedAppNames: [],
+      includedCredentials: {},
+      perGameOverrides: [],
+      includedWineVersions: []
+    })
+
+    expect(result.ok).toBe(true)
+    const state =
+      process.platform === 'linux' ? join(tmpRoot, 'state') : userData
+    const installed = join(state, 'gog_store', 'installed.json')
+    expect(JSON.parse(readFileSync(installed, 'utf8'))).toEqual(games)
+    expect(readFileSync(config, 'utf8')).toBe('{"profile":1}')
+    if (state !== userData) {
+      expect(existsSync(join(dataDir, 'installed.json'))).toBe(false)
+    }
+  })
+
   it('legendary installed: skipInstallPath removes the game; installAfterImport queues it', async () => {
     const src = join(tmpRoot, 'installed.zip')
     const zip = new AdmZip()
@@ -262,7 +300,7 @@ describe('applyHeroicBackup patch semantics', () => {
     expect(result.ok).toBe(true)
     expect(result.gamesQueuedForDownload).toContain('queueMe')
     const installedJsonPath = join(
-      appFolder,
+      userData,
       'legendaryConfig',
       'legendary',
       'installed.json'

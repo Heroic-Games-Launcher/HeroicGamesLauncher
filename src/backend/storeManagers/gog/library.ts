@@ -68,7 +68,6 @@ import {
   gogdlConfigPath
 } from './constants'
 import { BACKUP_PATHS } from 'backend/importExport/constants'
-import { userDataPath } from 'backend/constants/paths'
 import GOGGame from './games'
 import { productToGameInfo } from './unified_info'
 import type {
@@ -1520,7 +1519,7 @@ export default class GOGLibraryManager implements LibraryManager {
     }
 
     const { dir, bin } = getGOGdlBin()
-    const authConfig = join(userDataPath, 'gog_store', 'auth.json')
+    const authConfig = gogdlAuthConfig
 
     if (!options) {
       options = {}

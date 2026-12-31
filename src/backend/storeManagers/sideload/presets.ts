@@ -36,7 +36,7 @@ import {
   gamesConfigPath,
   publicDir,
   toolsPath,
-  userDataPath
+  legacyUserDataPath
 } from 'backend/constants/paths'
 
 import { libraryStore } from './electronStores'
@@ -44,7 +44,7 @@ import { libraryStore } from './electronStores'
 import type { GameSettings } from 'common/types'
 
 const presetRedistFolder = join(toolsPath, 'redist', 'presets')
-const presetArtworkFolder = join(userDataPath, 'sideload_presets', 'art')
+const presetArtworkFolder = join(legacyUserDataPath, 'sideload_presets', 'art')
 
 // Vendor installers change over time. Re-download after a month so that a very
 // old cached installer does not break the preset.

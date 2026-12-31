@@ -1,4 +1,5 @@
 import Store from 'electron-store'
+import { isAbsolute, join } from 'path'
 
 import {
   StoreStructure,
@@ -6,7 +7,50 @@ import {
   UnknownGuard,
   ValidStoreName
 } from 'common/types/electron_store'
+import { legacyUserDataPath } from 'backend/constants/paths'
+import { storeDirectory } from './storePaths'
 import { Get } from 'type-fest'
+import { moveSyncIfDestinationMissing } from './migration/migrations/xdg_helpers'
+
+export function resolveStoreCwd(
+  storeName: string,
+  cwd: string | undefined
+): string | undefined {
+  if (
+    process.platform !== 'linux' ||
+    process.env.CI === 'e2e' ||
+    !cwd ||
+    isAbsolute(cwd)
+  ) {
+    return cwd
+  }
+
+  return storeDirectory(storeName, cwd)
+}
+
+export function migrateStoreFile(
+  legacyCwd: string | undefined,
+  resolvedCwd: string | undefined,
+  fileName: string
+) {
+  if (
+    process.platform !== 'linux' ||
+    process.env.CI === 'e2e' ||
+    !legacyCwd ||
+    !resolvedCwd ||
+    legacyCwd === resolvedCwd
+  ) {
+    return
+  }
+
+  const sourceCwd = isAbsolute(legacyCwd)
+    ? legacyCwd
+    : join(legacyUserDataPath, legacyCwd)
+  const source = join(sourceCwd, `${fileName}.json`)
+  const destination = join(resolvedCwd, `${fileName}.json`)
+
+  moveSyncIfDestinationMissing(source, destination)
+}
 
 export class TypeCheckedStoreBackend<
   Name extends ValidStoreName
@@ -14,8 +58,12 @@ export class TypeCheckedStoreBackend<
   private store: Store
 
   constructor(name: Name, options: Store.Options<StoreStructure[Name]>) {
+    const legacyCwd = options.cwd
+    const resolvedCwd = resolveStoreCwd(name, legacyCwd)
+    migrateStoreFile(legacyCwd, resolvedCwd, options.name ?? 'config')
+
     // @ts-expect-error This looks like a bug in electron-store's type definitions
-    this.store = new Store(options)
+    this.store = new Store({ ...options, cwd: resolvedCwd })
   }
 
   public has(key: string) {

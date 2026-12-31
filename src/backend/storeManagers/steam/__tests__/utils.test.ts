@@ -19,7 +19,10 @@ jest.mock('backend/logger', () => ({
   logWarning: jest.fn(),
   LogPrefix: { Steam: 'Steam' }
 }))
-jest.mock('backend/constants/paths', () => ({ appFolder: '/tmp/heroic' }))
+jest.mock('backend/constants/paths', () => ({
+  appFolder: '/tmp/heroic',
+  legacyUserDataPath: '/tmp/heroic'
+}))
 jest.mock('backend/ipc', () => ({ sendFrontendMessage: jest.fn() }))
 jest.mock('backend/dialog/dialog', () => ({
   showDialogBoxModalAuto: jest.fn()
@@ -131,6 +134,7 @@ describe('isSteamSupported', () => {
         ...env
       }))
       jest.doMock('graceful-fs', () => ({
+        ...jest.requireActual<typeof import('graceful-fs')>('graceful-fs'),
         existsSync: () => aureliaExists
       }))
       const { GlobalConfig: IsolatedGlobalConfig } =

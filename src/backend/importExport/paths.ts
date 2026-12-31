@@ -1,13 +1,11 @@
 import { join } from 'path'
 import { existsSync } from 'graceful-fs'
-import { app } from 'electron'
+import { storeDirectory } from 'backend/storePaths'
 
 import { appFolder, configPath, gamesConfigPath } from 'backend/constants/paths'
 import { GlobalConfig } from 'backend/config'
 
-const userData = () => app.getPath('userData')
-
-const storeDir = () => join(userData(), 'store')
+const storeDir = () => storeDirectory('wineDownloaderInfoStore', 'store')
 
 export const sourcePaths = {
   appFolder: () => appFolder,

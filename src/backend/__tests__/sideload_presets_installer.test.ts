@@ -30,7 +30,8 @@ jest.mock('backend/constants/paths', () => ({
   gamesConfigPath: '/tmp/heroic/gamesConfig',
   publicDir: '/tmp/heroic/public',
   toolsPath: '/tmp/heroic/tools',
-  userDataPath: '/tmp/heroic/userData'
+  heroicDataPath: '/tmp/heroic/data',
+  legacyUserDataPath: '/tmp/heroic/userData'
 }))
 
 const runWineCommandMock = jest.mocked(runWineCommand)

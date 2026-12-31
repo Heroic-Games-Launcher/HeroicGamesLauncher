@@ -20,6 +20,7 @@ import { searchForExecutableOnPath } from './os/path'
 import {
   configPath,
   defaultUmuPath,
+  legacyToolsPath,
   toolsPath,
   userHome
 } from 'backend/constants/paths'
@@ -115,6 +116,25 @@ export function getWineLibs(wineBin: string): {
   return ret
 }
 
+function getHeroicToolsPaths(): string[] {
+  const paths = [toolsPath]
+
+  if (legacyToolsPath === toolsPath || !existsSync(legacyToolsPath))
+    return paths
+
+  // Successful migrations leave a compatibility symlink behind. Don't scan
+  // the same directory twice in that case.
+  if (
+    existsSync(toolsPath) &&
+    realpathSync(legacyToolsPath) === realpathSync(toolsPath)
+  ) {
+    return paths
+  }
+
+  paths.push(legacyToolsPath)
+  return paths
+}
+
 /**
  * Resolves a Wine binary path to a canonical path so the same installation
  * reached through different roots (e.g. symlinked Steam folders) is detected.
@@ -161,16 +181,26 @@ export async function getLinuxWineSet(
     mkdirSync(`${toolsPath}/proton`, { recursive: true })
   }
 
+  const heroicToolsPaths = getHeroicToolsPaths()
   const altWine = new Set<WineInstallation>()
+  const seenWineVersions = new Set<string>()
 
-  readdirSync(`${toolsPath}/wine/`).forEach((version) => {
-    const wineBin = join(toolsPath, 'wine', version, 'bin', 'wine')
-    altWine.add({
-      bin: wineBin,
-      name: version,
-      type: 'wine',
-      ...getWineLibs(wineBin),
-      ...getWineExecs(wineBin)
+  heroicToolsPaths.forEach((heroicToolsPath) => {
+    const winePath = join(heroicToolsPath, 'wine')
+    if (!existsSync(winePath)) return
+
+    readdirSync(winePath).forEach((version) => {
+      if (seenWineVersions.has(version)) return
+      seenWineVersions.add(version)
+
+      const wineBin = join(winePath, version, 'bin', 'wine')
+      altWine.add({
+        bin: wineBin,
+        name: version,
+        type: 'wine',
+        ...getWineLibs(wineBin),
+        ...getWineExecs(wineBin)
+      })
     })
   })
 
@@ -190,7 +220,9 @@ export async function getLinuxWineSet(
     })
   }
 
-  const protonPaths = [`${toolsPath}/proton/`]
+  const heroicProtonPaths = heroicToolsPaths.map((path) => join(path, 'proton'))
+  const protonPaths = [...heroicProtonPaths]
+  const seenHeroicVersions = new Set<string>()
 
   const { showValveProton } = GlobalConfig.get().getSettings()
 
@@ -218,6 +250,11 @@ export async function getLinuxWineSet(
         const protonBin = join(path, version, 'proton')
         // check if bin exists to avoid false positives
         if (existsSync(protonBin)) {
+          // Only Heroic's XDG and legacy roots share a version namespace.
+          if (heroicProtonPaths.includes(path)) {
+            if (seenHeroicVersions.has(version)) return
+            seenHeroicVersions.add(version)
+          }
           proton.add({
             bin: protonBin,
             name: version,

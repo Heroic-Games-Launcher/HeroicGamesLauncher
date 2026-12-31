@@ -12,9 +12,9 @@ import { extname, join } from 'path'
 import { fileURLToPath } from 'url'
 import axios from 'axios'
 import { protocol } from 'electron'
-import { appFolder } from './constants/paths'
+import { heroicCachePath } from './constants/paths'
 
-const imagesCachePath = join(appFolder, 'images-cache')
+const imagesCachePath = join(heroicCachePath, 'images-cache')
 
 const localImageMimeTypes: Record<string, string> = {
   '.avif': 'image/avif',
@@ -84,7 +84,7 @@ const DOWNLOAD_SPACING_MS = 150
 export const initImagesCache = () => {
   // make sure we have a folder to store the cache
   if (!existsSync(imagesCachePath)) {
-    mkdirSync(imagesCachePath)
+    mkdirSync(imagesCachePath, { recursive: true })
   }
 
   // use a fake protocol for images we want to cache
