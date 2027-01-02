@@ -471,12 +471,12 @@
         "show_itchio_software_only": ""
     },
     "help": {
-        "amdfsr": "FSR di AMD aiuta a incrementare il framerate grazie all'upscaling delle risoluzioni più basse in modalità schermo intero. La qualità dell'immagine aumenta da 5 a 1 al costo di un leggero calo delle prestazioni. L'attivazione può migliorare le prestazioni.",
+        "amdfsr": "FSR 1.0 di AMD aiuta a incrementare il framerate grazie all'upscaling delle risoluzioni più basse in modalità schermo intero, funziona solo con GE-Proton/TKG su X11. Non è disponibile con Valve Proton o Wine ufficiale ed è incompatibile con Wine-Wayland.",
         "custom_themes_path": "Non usare CSS file provenienti da fonti sconosciute. Se in dubbio chiedi una recensione nel nostro Canale Discord.",
         "custom_themes_wiki": "Controlla la Wiki per ulteriori dettagli su come aggiungere temi personalizzati. Clicca qui.",
         "dxvk": "DXVK è uno strato di traduzione basato su Vulkan per giochi DirectX 9, 10 e 11. L'attivazione può migliorare la compatibilità. Potrebbe causare problemi soprattutto per i vecchi giochi DirectX.",
         "dxvkfpslimit": "Imposta un limite per gli la frequenza di aggiornamento (FPS) per i giochi che supportano DXVK",
-        "esync": "Esync mira a ridurre il sovraccarico del wineserver nei giochi ad alta intensità di CPU. L'abilitazione può migliorare le prestazioni.",
+        "esync": "Esync è disponibile solo con Proton 10 e versioni modificate di Wine. Il supporto è stato rimosso da Proton 11 e non viene utilizzato dalle versioni ufficiali di Wine.",
         "fsync": "Fsync mira a ridurre l'overhead del wineserver nei giochi ad alta intensità di CPU. L'abilitazione può migliorare le prestazioni sui kernel Linux supportati.",
         "game_language": {
             "fallback": "Lascia vuoto per usare la lingua di Heroic.",
@@ -519,7 +519,7 @@
             "wineManager": "Gestore di Wine",
             "library": "Libreria"
         },
-        "disablePlaytimeSync": "Disabilita la sincronizzazione della riproduzione con i server di un determinato negozio (attualmente è supportato solo GOG)",
+        "disablePlaytimeSync": "Disattiva la sincronizzazione del tempo di gioco con i server dello store selezionato.",
         "button": {
             "close": "Chiudi Aiuto",
             "open": "Apri Aiuto"
@@ -1777,7 +1777,7 @@
             "pt6": "Per trasparenza, puoi vedere i dati che raccogliamo nei log di Heroic.",
             "pt1": "Per migliorare l'applicazione, Heroic raccoglie dati totalmente anonimi.",
             "pt7": "Puoi modificare questa impostazione in qualsiasi momento nelle Impostazioni dell'app.",
-            "pt2": "Heroic utilizza la piattaforma open-source Plausible Analytics per raccogliere dati di base: versione dell’app, sistema operativo, store collegati e Paese.",
+            "pt2": "Heroic utilizza la piattaforma open source Plausible Analytics, ospitata sui server del team Heroic, per raccogliere alcuni dati di base: versione dell'app, sistema operativo, architettura del sistema, distribuzione Linux, store collegati e Paese.",
             "pt3": "Non raccoglierà mai alcuna informazione personale, inclusi il tuo nome utente, indirizzo IP o email.",
             "pt4": "Questi dati vengono utilizzati per fornirci indicazioni su cosa concentrarci in seguito, dato alle nostre risorse limitate e al feedback degli utenti.",
             "pt5": "Plausible Analytics è pienamente conforme al GDPR, al CCPA e al PECR."
@@ -1833,7 +1833,7 @@
             "price": "Prezzo",
             "activeCount_other": "{{count}} Attivi",
             "hideDlcs": "Nascondi DLC",
-            "ageRatingOption": "Mostra giochi classifificati PEGI {{age}} o inferiore",
+            "ageRatingOption": "PEGI {{age}} o inferiore",
             "genres": "Generi",
             "activeCount_one": "{{count}} attivi",
             "lessFilters": "Meno filtri",

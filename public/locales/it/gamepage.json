@@ -12,18 +12,18 @@
             "path": "Seleziona dove vuoi spostarla",
             "title": "Sposta l'installazione del gioco",
             "steamMessage": "",
-            "steam-warning": "",
+            "steam-warning": "L'operazione potrebbe richiedere molto tempo. Steam deve rimanere chiuso durante lo spostamento.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "Conserva la copia nella destinazione",
+                "keep-source": "Mantieni la copia attuale",
+                "message": "{{game}} è già installato nella libreria di destinazione: \n{{destination}}\n\nQuale copia vuoi mantenere? L'altra verrà eliminata.",
+                "title": "Gioco già installato"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Posizione attuale",
+            "steam-confirm": "Trasferisci",
+            "steam-destination": "Destinazione",
+            "steam-close": "Chiudi Steam se è in esecuzione. Verrà riavviato solo se era già in esecuzione",
+            "steam-no-destination": "Non sono disponibili altre cartelle della libreria di Steam per spostare il gioco. Aggiungi prima un'altra unità."
         },
         "no": "NO",
         "repair": {
@@ -39,17 +39,17 @@
         },
         "sideload": {
             "exe": "Seleziona Eseguibile",
-            "launcher-exe": ""
+            "launcher-exe": "Seleziona il file eseguibile del launcher"
         },
         "stopInstall": {
             "keepInstalling": "Continua l'installazione",
-            "message": "Desideri CONSERVARE i file scaricati?",
-            "title": "Ferma l'installazione",
+            "message": "Conserva i file scaricati per riprendere il download più tardi oppure eliminali per liberare spazio.",
+            "title": "Ferma l'installazione?",
             "removeFromQueue": "Rimuovi dalla coda",
             "titleQueued": "Rimuovi dalla coda",
-            "stopKeepFiles": "",
-            "stopDeleteFiles": "",
-            "messageQueued": ""
+            "stopKeepFiles": "Interrompi e mantieni i file",
+            "stopDeleteFiles": "Interrompi ed elimina i file",
+            "messageQueued": "Non è stato scaricato nulla. Rimuoverlo dalla coda non eliminerà nessun file."
         },
         "uninstall": {
             "checkbox": "Rimuovi prefisso: {{prefix}}{{newLine}}Nota: Questa operazione è irreversibile e verranno rimossi anche i salvataggi di cui non si è effettuato il backup.",
@@ -60,7 +60,8 @@
             "dlc": "Vuoi disinstallare \"{{title}}\" (DLC)?",
             "cannotUninstallEpic": "I giochi Epic non possono essere disinstallati mentre è in corso l'installazione di un altro gioco Epic.",
             "gameIsRunning": "{{title}} è in esecuzione. Chiudi il gioco per disinstallarlo.",
-            "shared_prefix_warning": ""
+            "shared_prefix_warning": "Questo gioco utilizza il prefisso del launcher, che potrebbe essere condiviso con altri giochi. Per eliminare il prefisso, rimuovi il launcher stesso.",
+            "steam_restart": "Steam verrà chiuso durante la rimozione del gioco e riavviato al termine, se era in esecuzione."
         },
         "update": {
             "message": "Questo gioco ha un aggiornamento, desideri aggiornarlo ora?",
@@ -106,7 +107,7 @@
         "remove_from_favourites": "Rimuovi Dai Preferiti",
         "remove_from_recent": "Rimuovi da Recenti",
         "run-exe-first": "Esegui prima il file di installazione",
-        "running-setup": "Sto eseguendo il Setup",
+        "running-setup": "Installazione in corso...",
         "sideload": {
             "edit": "Modifica App/Gioco"
         },
@@ -115,25 +116,25 @@
         "update": "Aggiorna",
         "details": "Dettagli",
         "changelog": "Mostra Changelog",
-        "browse_files": "Sfoglia file",
+        "browse_files": "Sfoglia i file",
         "browse_wine_prefix": "Sfoglia prefisso Wine",
-        "play": "GIOCA",
+        "play": "Gioca",
         "edit-game": "Modifica gioco",
         "favourite": "Aggiungi Ai Preferiti",
         "unfavourite": "Rimuovi Dai Preferiti",
-        "backToLibrary": "",
-        "steamStore": "",
+        "backToLibrary": "Torna alla Libreria",
+        "steamStore": "Apri la pagina Steam",
         "back": "Indietro",
         "next": "Prossimo",
         "skip-installer": {
             "title": "Salta",
-            "subtitle": ""
+            "subtitle": "Ho già un file eseguibile del gioco che posso avviare per giocare"
         },
         "run-installer": {
-            "subtitle": "",
-            "title": ""
+            "subtitle": "Il gioco include un programma di installazione da eseguire prima di poterci giocare",
+            "title": "Esegui installazione"
         },
-        "skip-waiting": ""
+        "skip-waiting": "Salta l'attesa"
     },
     "cloud_save_unsupported": "Non supportato",
     "disabled": "Disattivato",
@@ -171,22 +172,22 @@
         "install_info": "Informazioni d'installazione",
         "achievements": "Trofei",
         "details": "Dettagli del gioco",
-        "tabs": "",
+        "tabs": "Informazioni sul gioco",
         "overview": "",
-        "hoursPlayedShort": "",
+        "hoursPlayedShort": "{{hours}} Ore",
         "about": "Informazioni su",
         "detailsSection": "Dettagli",
         "heroicLogoAlt": "Heroic Games Launcher",
         "info": "Info",
         "installation": "Ferma l'installazione",
-        "logoAlt": "",
-        "backgroundAlt": "",
-        "showMore": "",
-        "showLess": "",
-        "openStorePage": "",
-        "screenshotAlt": "",
-        "screenshots": "",
-        "coverAlt": ""
+        "logoAlt": "{{title}} logo",
+        "backgroundAlt": "{{title}} artwork",
+        "showMore": "Mostra altro",
+        "showLess": "Mostra meno",
+        "openStorePage": "Apri la pagina del gioco",
+        "screenshotAlt": "{{title}} screenshot {{index}}",
+        "screenshots": "Screenshots",
+        "coverAlt": "{{title}} Copertina"
     },
     "gamecard": {
         "moving": "Spostamento in corso",
@@ -220,16 +221,16 @@
         "genres": "Generi",
         "steamdeck": {
             "unsupported": "Non supportato",
-            "verified": "",
-            "unknown": "",
-            "playable": ""
+            "verified": "Verificato",
+            "unknown": "Sconosciuto",
+            "playable": "Giocabile"
         },
-        "developer": "",
+        "developer": "Sviluppatore",
         "dlcs": "DLC",
         "dlc": {
-            "enabled": "",
-            "notBought": "",
-            "disabled": ""
+            "enabled": "Attivato — fai clic per disattivare",
+            "notBought": "Non posseduto",
+            "disabled": "Disattivato — fai clic per attivare"
         },
         "scoreNotAvailable": "Nessun DLC disponibile"
     },
@@ -252,44 +253,44 @@
             "multiplayer_message": "Il supporto dell'anticheat è bloccato o non funzionante. Il gioco potrebbe aprirsi ma le funzionalità multiplayer non funzioneranno. Vuoi installarlo comunque?"
         },
         "flatpak-path-not-writtable": "Errore: accesso a Sandbox non garantito su questa posizione, i dati andranno persi.",
-        "free": "",
-        "steam-no-libraries": "",
-        "steam-path": "",
-        "linux-arm-native-warning": "",
+        "free": "libero",
+        "steam-no-libraries": "Nessuna cartella della libreria di Steam trovata: aggiungi prima un'unità nelle impostazioni di Steam.",
+        "steam-path": "Percorso di installazione (libreria di Steam)",
+        "linux-arm-native-warning": "I giochi nativi per Linux sono compilati per l'architettura x86_64 e richiedono un emulatore come FEX per funzionare su ARM. Si consiglia di installare la versione per Windows.",
         "tabs": {
             "dlcs": "DLC",
             "installation": "Ferma l'installazione",
             "wine": "Wine",
-            "components": "",
-            "ariaLabel": ""
+            "components": "Componenti",
+            "ariaLabel": "Componenti da installare"
         },
         "components": {
-            "required": ""
+            "required": "Obbligatorio"
         },
-        "steam-single-library": "",
+        "steam-single-library": "Questo gioco verrà installato nella tua libreria di Steam.",
         "steam": {
-            "install-windows-steam": "",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-installed": "",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
+            "install-windows-steam": "Installa Steam per Windows",
+            "open-settings": "Apri le impostazioni di Steam",
+            "windows-sign-in-opened": "Accedi dalla finestra di Steam per Windows.",
+            "windows-not-installed": "Steam per Windows non è installato. Installalo per giocare ai giochi di Steam su macOS.",
+            "windows-not-signed-in": "Accedi a Steam per Windows per individuare le cartelle della libreria dei giochi.",
+            "windows-signed-in": "Accesso a Steam per Windows effettuato.",
             "install-steam": "Installa Steam",
-            "windows-unsupported": "",
-            "windows-steam-open": "",
-            "open-windows-steam": "",
-            "sign-in-windows-steam": "",
-            "checking-windows-steam": "",
-            "windows-installed": ""
+            "windows-unsupported": "Questa versione di Aurelia non è compatibile con Steam per Windows.",
+            "windows-steam-open": "Steam per Windows è aperto. Accedi dalla finestra di Steam.",
+            "open-windows-steam": "Apri Steam su Windows",
+            "sign-in-windows-steam": "Accedi a Steam su Windows",
+            "checking-windows-steam": "Controllo di Steam per Windows in corso…",
+            "windows-installed": "Windows Steam installato. Accedi a Steam prima di procedere con l'installazione."
         },
         "humble-windows-warning": {
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": "",
+            "continue-no-again": "Continua e non mostrare più",
+            "pick_folder": "Seleziona questo percorso quando richiesto, affinché Heroic possa individuare il gioco dopo l'installazione:",
+            "title": "Preparazione all'installazione di un gioco Humble Bundle",
+            "intro": "L'nstallazione di Humble Bundle potrebbe avviare una procedura guidata di installazione propria oppure ignorare il percorso di installazione scelto in Heroic.",
             "continue": "Continua"
         },
-        "steam-windows-library": ""
+        "steam-windows-library": "Windows Steam"
     },
     "label": {
         "game": {
@@ -297,10 +298,10 @@
             "not-installable-game": "Il gioco NON è installabile"
         },
         "playing": {
-            "start": "Esegui ora",
+            "start": "Esegui",
             "stop": "In esecuzione (Stop)",
             "start_with_logs": "Esegui (con log)",
-            "start_with_logs_hint": ""
+            "start_with_logs_hint": "Avvia il gioco registrando un log dettagliato, utile quando è necessario segnalare un problema"
         },
         "saves": {
             "syncing": "Sincronizzando i salvataggi"
@@ -336,7 +337,7 @@
             "specificVersion-pt3": "è stato reso compatibile con Heroic poiché le nuove versioni di Steam non funzionano su macOS."
         },
         "releaseDate": "Data Rilascio",
-        "steam-family-share": ""
+        "steam-family-share": "Condivisioni familiari di Steam"
     },
     "launch": {
         "options": "Opzioni di avvio...",
@@ -602,7 +603,7 @@
         "steam": {
             "noLanguages": "",
             "oneLanguage": "",
-            "noInfo": ""
+            "noInfo": "Aurelia non è riuscita a recuperare l'elenco delle lingue disponibili per questo gioco. Verifica di aver effettuato l'accesso a Steam."
         }
     },
     "third-party-managed": {
@@ -641,27 +642,27 @@
     },
     "itchio": {
         "import": {
-            "warning": ""
+            "warning": "Le cartelle installate tramite l'app itch.io vengono importate completamente, inclusi gli aggiornamenti. Per tutte le altre cartelle, Heroic non può verificare la disponibilità di aggiornamenti e la disinstallazione non eliminerà i file del gioco."
         },
         "catalog": {
             "failed": {
-                "title": ""
+                "title": "Impossibile aggiungere al tuo catalogo"
             },
             "added": {
-                "title": "",
-                "message": ""
+                "title": "Aggiunto al tuo catalogo",
+                "message": "Il gioco è stato aggiunto alla tua raccolta \"heroic\" su itch.io."
             }
         },
         "locked": {
-            "open": "",
-            "title": "",
-            "message": "",
-            "add": ""
+            "open": "Apri su itch.io",
+            "title": "Non disponibile su Heroic",
+            "message": "Heroic non può installare questo gioco perché non lo possiedi e non è gratuito su itch.io. Puoi aggiungerlo al tuo catalogo itch.io per conservarlo in questa libreria.",
+            "add": "Aggiungi al catalogo"
         },
         "status": {
             "free": "",
             "bundle": "",
-            "unowned": ""
+            "unowned": "Non posseduto"
         }
     },
     "steam": {
