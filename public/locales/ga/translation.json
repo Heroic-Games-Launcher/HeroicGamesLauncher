@@ -453,7 +453,7 @@
             "enableHelp": "Comhpháirt chabhrach",
             "enableNewDesign": "Dearadh nua",
             "zoomPlatform": "Tacaíocht Ardán Zoom (Linux amháin)",
-            "steamExperimentalSupport": ""
+            "steamExperimentalSupport": "Comhtháthú le Steam (turgnamhach)"
         },
         "frameless-window": {
             "confirmation": {
@@ -493,7 +493,7 @@
                 "zoom": "Log súmáil",
                 "itchio": "loga itch.io",
                 "steam": "Loga Steam / Aurelia",
-                "humble": ""
+                "humble": "Loga Humble Bundle"
             },
             "instructions": "Bí linn inár Discord agus féach ar an rannóg \"#-support\". Léigh an snáithe bioráilte \"Léigh Mé Ar dtús | Ceisteanna Coitianta\" agus lean na treoracha chun na logaí seo agus aon fhaisnéis ábhartha faoi do fhadhb a roinnt.",
             "instructions_title": "Conas fadhb a thuairisciú?",
@@ -532,7 +532,8 @@
             },
             "error": "Earráid inmheánach agus an comhad logála á léamh",
             "jump-to-end": "Léim go deireadh an loga",
-            "jump-to-start": "Léim go dtí tús an loga"
+            "jump-to-start": "Léim go dtí tús an loga",
+            "wrap-lines": "Fill línte fada"
         },
         "mangohud": "Cumasaigh Mangohud (Ní mór Mangohud a shuiteáil)",
         "manualsync": {
@@ -627,7 +628,7 @@
             "cometSupport": "Cumasaigh gnéithe GOG Galaxy, ar nós éachtaí agus ilimreora",
             "enableHelp": "Taispeáin painéal cabhrach laistigh den aip a mhíníonn an socrú a bhfuil an cúrsóir os a chionn",
             "zoomPlatform": "Cuir siopa an Ardáin Zoom le do leabharlann",
-            "steamExperimentalSupport": ""
+            "steamExperimentalSupport": "Cumasaigh comhtháthú Steam ar macOS agus Flatpak. Tá sé éagobhsaí fós agus b’fhéidir nach n-oibreoidh sé i gceart."
         },
         "framelessWindow": {
             "description": "Folaigh an barra teidil dúchais agus bain úsáid as rialuithe fuinneoige Heroic féin"
@@ -704,7 +705,7 @@
             "signIn": "Logáil isteach i Windows Steam",
             "opening": "Ag oscailt Steam do Windows…"
         },
-        "addgamestoapplications-description": "Cruthaigh aicearra Steam gach uair a shuiteáiltear cluiche",
+        "addgamestoapplications-description": "Cruthaigh aicearra aipe gach uair a shuiteáiltear cluiche.",
         "disableGOGAffiliateDescription": "Cuidíonn ceannach cluichí GOG trí Heroic leis an tionscadal a thacú.",
         "addgamestosteam-real-description": "Cuir gach cluiche atá suiteáilte le do leabharlann Steam mar aicearra.",
         "maxworkers-description": "Íoslódálann níos mó oibrithe níos tapúla, ach caitheann siad níos mó acmhainní LAP agus bandaleithead. Úsáideann Max gach croí.",
@@ -781,15 +782,15 @@
             "openingFailed": "Níor oscail Steam ar Windows. Seiceáil an loga agus bain triail as arís.",
             "installDone": "Tá Steam do Windows suiteáilte. Logáil isteach ann sula seolann tú é.",
             "wineVersionAutomatic": "Uath (molta)",
-            "runnerMissing": "",
-            "wineVersionDescription": "",
-            "stop": "",
-            "blackWindow": "",
-            "stopped": "",
-            "wineVersionInstalled": "",
-            "runnerSaved": "",
-            "wineVersion": "",
-            "prefix": ""
+            "runnerMissing": "Roghnaigh leagan Wine do Windows Steam.",
+            "wineVersionDescription": "Leagan de Wine a úsáidtear chun cliant Windows Steam a shuiteáil agus a rith.",
+            "stop": "Stad Windows Steam",
+            "blackWindow": "Má fhanann fuinneog Steam dubh, dún Steam ar Windows agus bain triail as arís.",
+            "stopped": "Stopadh Windows Steam.",
+            "wineVersionInstalled": "Má athraíonn tú é seo tar éis Windows Steam a shuiteáil, d’fhéadfadh sé go mbeadh ort é a athshuiteáil.",
+            "runnerSaved": "Leagan Wine sábháilte.",
+            "wineVersion": "Leagan Wine do Steam ar Windows",
+            "prefix": "Réimír: {{path}}"
         },
         "units": "Aonaid mhéide agus luais",
         "steamPlatformSwitchInstall-description": "Cuir tús leis an íoslódáil nuair a dhúnann tú socruithe an chluiche tar éis duit leagan Linux nó Windows de chluiche Steam a roghnú, seachas nuair a sheoltar an cluiche an chéad uair eile",
@@ -813,9 +814,9 @@
         "aurelia-idle-timeout-heroic": "Dúnann Heroic",
         "aurelia-idle-timeout-minutes_one": "{{count}} nóiméad",
         "aurelia-idle-timeout": "Stop an tseirbhís chúlra Steam ina dhiaidh sin",
-        "disableHumbleAffiliateDescription": "Cuidíonn ceannach cluichí GOG trí Heroic leis an tionscadal a thacú.",
+        "disableHumbleAffiliateDescription": "Cuidíonn ceannach cluichí Humble Bundle trí Heroic leis an tionscadal a thacú.",
         "aurelia-idle-timeout-never": "Choíche",
-        "disableHumbleAffiliate": ""
+        "disableHumbleAffiliate": "Díchumasaigh nasc cleamhnaithe Humble"
     },
     "button": {
         "login": "Logáil isteach",
@@ -1054,7 +1055,7 @@
         "filters_applied_other": "{{count}} scagaire curtha i bhfeidhm",
         "categories_selected_one": "Catagóir {{count}} roghnaithe",
         "filters_applied_one": "Scagaire {{count}} curtha i bhfeidhm",
-        "show_bundles_only": "",
+        "show_bundles_only": "Ó bhabhtaí",
         "show_free_only": "Saor in aisce",
         "show_itchio_software_only": "Bogearraí & Sócmhainní Itch.io"
     },
@@ -1130,7 +1131,7 @@
         "itchio": "Logáil isteach ar itch.io",
         "button": "Logáil isteach",
         "logout_confirm": {
-            "title": "Logáil amach",
+            "title": "Logáil amach?",
             "message": "An bhfuil tú cinnte gur mian leat logáil amach as {{store}}?"
         },
         "title_amazon": "Cluichí Amazon",
@@ -1138,7 +1139,7 @@
         "title_gog": "GOG",
         "gog_affiliate": {
             "confirm": {
-                "title": "Díchumasaigh nasc cleamhnaithe GOG",
+                "title": "Cumasaigh naisc chleamhnaithe GOG?",
                 "message": "Úsáidfidh Heroic naisc chleamhnaithe nuair a cheannaíonn tú cluichí ó GOG; cabhraíonn sé seo le maoiniú a chur ar fáil don fhorbairt, gan aon chostas breise ort féin. Is féidir leat an ghné seo a mhúchadh am ar bith sna socruithe ardleibhéil."
             },
             "activate": "Gníomhachtaigh anois"
@@ -1161,8 +1162,8 @@
             "connected_as": "Ceangailte mar {{user}}",
             "not_connected": "Gan nasc"
         },
-        "title_humble_bundle": "",
-        "description_humble_bundle": ""
+        "title_humble_bundle": "Humble Bundle",
+        "description_humble_bundle": "Imir cluichí ó do leabharlann Humble Bundle."
     },
     "message": {
         "sync": "Sioncrónú Críochnaithe",
@@ -1621,7 +1622,7 @@
             "communityIntro": "Osclaíonn Community an doiciméadúchán do Heroic, an freastalaí Discord agus an leathanach 'Tacaigh linn'.",
             "general": "Is é Ginearálta an áit a bhfaigheann tú rochtain ar do Leabharlann, Siopaí Cluichí (lena n-áirítear logáil isteach), Margaí, Íoslódálacha, Inrochtaineacht agus Socruithe Laochra, agus Scoir ag an mbun.",
             "versionTitle": "Leagan agus cabhair",
-            "welcomeTitle": "Fáilte go dtí Heroic!",
+            "welcomeTitle": "Fáilte go Heroic",
             "communitySectionTitle": "Pobal",
             "generalTitle": "Ginearálta"
         },
@@ -1929,9 +1930,9 @@
             "toggle": "Úsáid naisc chleamhnaithe GOG"
         },
         "humblePrompt": {
-            "title": "Tacaigh le Heroic trí do cheannacháin ar GOG",
-            "toggle": "",
-            "description": ""
+            "title": "Tacaigh le Heroic trí do cheannacháin ar Humble",
+            "toggle": "Úsáid naisc chleamhnaithe Humble Bundle",
+            "description": "Is féidir le Heroic naisc chleamhnaithe Humble Bundle a úsáid nuair a thugann tú cuairt ar an siopa Humble. Má cheannaíonn tú rud éigin tar éis duit cliceáil air trí Heroic, roinneann Humble coimisiún beag linn — gan aon chostas breise ort féin. Ní fheicimid ná ní rianaímid na cluichí a cheannaíonn tú. Tá an ghné seo díchumasaithe de réir réamhshocraithe, ach is féidir leat é a athrú am ar bith i socruithe ardleibhéil Heroic."
         }
     },
     "itchio-store": "Siopa itch.io",
@@ -2258,7 +2259,7 @@
         "expand": "Féach ar an íomhá ar an scáileán iomlán"
     },
     "humble": {
-        "thirty_two_bit": "",
-        "no_executable": ""
+        "thirty_two_bit": "Is tógáil Intel 32-giotán é an cluiche seo agus ní féidir é a rith ar an leagan seo de macOS. Is féidir leat triail a bhaint as an leagan Windows, trí úsáid a bhaint as Wine, ón dialóg suiteála.",
+        "no_executable": "Níorbh fhéidir le Heroic seolaitheoir a aimsiú don chluiche Humble seo. Socraigh an comhad inrite sprice i socruithe an chluiche."
     }
 }
