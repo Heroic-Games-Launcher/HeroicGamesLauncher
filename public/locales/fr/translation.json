@@ -1690,7 +1690,7 @@
         "noResultsTitle": "Aucun jeu trouvé",
         "description": "",
         "title": "",
-        "backupHint": ""
+        "backupHint": "Vous avez une archive Heroic ? <2>Restaurez-la pour reprendre là où vous vous étiez arrêté</2>."
     },
     "adtraction-locked": {
         "description": "Il semble que le domaine « track.adtraction.com » soit bloqué ou n'ait pas pu être atteint. Avec « adtraction », tous les achats que vous faites dans la boutique GOG contribuent au financement de Heroic. Si vous souhaitez nous soutenir ainsi, songez à autoriser ce domaine.",
