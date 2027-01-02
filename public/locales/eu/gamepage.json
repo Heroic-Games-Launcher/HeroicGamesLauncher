@@ -1,12 +1,12 @@
 {
     "box": {
         "change": {
-            "message": "Honek jokoaren instalazioaren kokalekua aldatuko du, ziur zaude?",
-            "path": "Aukeratu instalazio bide-izen berri bat",
-            "title": "Aldatu jokoen instalazio bide-izena"
+            "message": "Honek jokoaren instalazioa lekuz aldatuko du, ziur zaude?",
+            "path": "Aukeratu instalazio-bide berri bat",
+            "title": "Aldatu jokoen instalazio-bidea"
         },
         "choose": "Aukeratu",
-        "importpath": "Aukeratu inportatzeko joko karpeta",
+        "importpath": "Aukeratu inportatu beharreko jokoaren karpeta",
         "move": {
             "message": "Honek denbora luzea eraman dezake, ziur zaude?",
             "path": "Aukeratu nora mugitu nahi duzun",
@@ -34,19 +34,19 @@
             "title": "Hautatu exekutatzeko EXEa"
         },
         "select": {
-            "button": "Select",
+            "button": "Hautatu",
             "image": ""
         },
         "sideload": {
-            "exe": "Select Executable",
+            "exe": "Hautatu exekutagarria",
             "launcher-exe": ""
         },
         "stopInstall": {
             "keepInstalling": "Instalatzen jarraitu",
             "message": "Fitxategiak deskargatuta MANTENDU nahi dituzu?",
             "title": "Instalazioa gelditu",
-            "removeFromQueue": "Remove from Queue",
-            "titleQueued": "Remove from Queue",
+            "removeFromQueue": "Kendu ilaratik",
+            "titleQueued": "Kendu ilaratik",
             "stopKeepFiles": "",
             "stopDeleteFiles": "",
             "messageQueued": ""
@@ -56,7 +56,7 @@
             "checkbox_prefix": "Aurrizkia",
             "message": "Joko hau desinstatu nahi duzu?",
             "settingcheckbox": "Erase settings and remove log{{newLine}}Note: This can't be undone. Any modified settings will be forgotten and log will be deleted.",
-            "title": "Desinslalatu",
+            "title": "Desinstalatu",
             "prefix_warning": "Joko honen Wine aurrizkia lehenetsitako aurrizkia da. Benetan ezabatu nahi baduzu, eskuz egin behar duzu.",
             "dlc": "DLC hau desinstalatu nahi duzu?",
             "cannotUninstallEpic": "Epic games ezin da desinstalatu beste Epic joku bat instalatzen ari den bitartean.",
@@ -71,9 +71,9 @@
         "yes": "BAI",
         "close": "Itxi",
         "warning": {
-            "title": "Warning"
+            "title": "Abisua"
         },
-        "ok": "Adoz",
+        "ok": "Ados",
         "offline_warning": {
             "message": "",
             "playAnyway": "",
@@ -87,40 +87,40 @@
             "force_download_warning": "",
             "force_upload_warning": ""
         },
-        "cancel": "Ezeztatu"
+        "cancel": "Utzi"
     },
     "button": {
         "add_to_favourites": "Gehitu gogokoetara",
-        "cancel": "Gelditu/Utzi",
-        "continue": "Jarraitu deskarga",
-        "finish": "Finish",
-        "force_update": "Eguneratu eguneraketarik badago",
-        "force-innstall": "Force Install",
+        "cancel": "Pausatu/Utzi",
+        "continue": "Jarraitu deskargatzen",
+        "finish": "Amaitu",
+        "force_update": "Behartu eguneratzea, eguneratzerik badago",
+        "force-innstall": "Behartu instalazioa",
         "hide_game": "Ezkutatu jokoa",
         "import": "Inportatu jokoa",
         "install": "Instalatu",
         "no-path-selected": "No path selected",
         "queue": {
-            "remove": "Remove from Queue"
+            "remove": "Kendu ilaratik"
         },
-        "remove_from_favourites": "Kendu gogokoenetik",
+        "remove_from_favourites": "Kendu gogokoetatik",
         "remove_from_recent": "Remove From Recent",
         "run-exe-first": "Run Installer First",
         "running-setup": "Running Setup",
         "sideload": {
-            "edit": "Edit App/Game"
+            "edit": "Editatu aplikazioa/jokoa"
         },
         "unhide_game": "Erakutsi jokoa",
-        "uninstall": "Desinslalatu",
+        "uninstall": "Desinstalatu",
         "update": "Eguneratu",
         "details": "Xehetasunak",
-        "changelog": "Aldaketak erakutsi",
-        "browse_wine_prefix": "",
+        "changelog": "Erakutsi aldaketak",
+        "browse_wine_prefix": "Arakatu Wine aurrizkia",
         "play": "",
         "browse_files": "",
         "edit-game": "Edit App/Game",
         "favourite": "Gehitu gogokoetara",
-        "unfavourite": "Kendu gogokoenetik",
+        "unfavourite": "Kendu gogokoetatik",
         "backToLibrary": "",
         "steamStore": "",
         "skip-installer": {
@@ -135,12 +135,12 @@
         "back": "",
         "skip-waiting": ""
     },
-    "cloud_save_unsupported": "Onartu gabe",
-    "disabled": "Desgaituta",
+    "cloud_save_unsupported": "Ez onartua",
+    "disabled": "Ezgaitua",
     "dlc": {
         "installDlcs": "Instalatu DLC guztiak"
     },
-    "enabled": "Gaituta",
+    "enabled": "Gaitua",
     "game": {
         "downloadSize": "Deskarga-tamaina",
         "firstPlayed": "Lehen aldiz jokatua",
@@ -151,7 +151,7 @@
         "lastPlayed": "Azken jokaldia",
         "neverPlayed": "Inoiz ez",
         "platform": "Instalatzeko plataformaren bertsioa hautatu",
-        "requirements": "Sistemaren betekizunak",
+        "requirements": "Sistemaren beharrak",
         "totalPlayed": "Denbora jokatua",
         "dlcs": "DLCak",
         "builds": {
@@ -160,7 +160,7 @@
             "toggle": "Mantendu jokoa bertsio zehatz batean"
         },
         "branch": {
-            "disabled": "Desgaituta",
+            "disabled": "Ezgaitua",
             "select": "Hautatu beta kanala",
             "setPrivateBranchPassword": "Ezarri kanal pribatuaren pasahitza",
             "password": "Ezarri kanal pribatuaren pasahitza"
@@ -169,14 +169,14 @@
         "changelogFor": "{{gameTitle}}-(r)en aldaketak",
         "install_info": "",
         "extra_info": "",
-        "achievements": "",
+        "achievements": "Lorpenak",
         "details": "Game Defaults",
         "tabs": "",
         "overview": "",
         "hoursPlayedShort": "",
         "about": "",
         "detailsSection": "Xehetasunak",
-        "heroicLogoAlt": "Heroic Games Launcher",
+        "heroicLogoAlt": "Heroic Games Launcherren logoa",
         "logoAlt": "",
         "info": "",
         "backgroundAlt": "",
@@ -194,29 +194,29 @@
     },
     "generic": {
         "error": "Errore ezezaguna",
-        "noDescription": "Ez dago deskribapenik eskuragarri"
+        "noDescription": "Ez dago deskribapenik erabilgarri"
     },
-    "hours": "Hours",
+    "hours": "Orduak",
     "how-long-to-beat": {
         "completionist": "Completionist",
-        "main-plus-extras": "Main + Extras",
-        "main-story": "Main Story"
+        "main-plus-extras": "Nagusia + Estrak",
+        "main-story": "Istorio nagusia"
     },
     "howLongToBeat": "How Long To Beat",
     "info": {
-        "canRunOffline": "Linean egon behar da",
+        "canRunOffline": "Internetera konexioa behar du",
         "installedPlatform": "Instalatutako plataforma",
-        "path": "Instalazio-ibilbidea",
+        "path": "Instalazio-bidea",
         "size": "Tamaina",
         "syncsaves": "Sinkronizatu gordetakoak",
         "version": "Bertsioa",
         "apple-gaming-wiki": "AppleGamingWiki balorazioa",
         "clickToOpen": "Egin klik irekitzeko",
-        "game-scores": "Joko puntuazioak",
+        "game-scores": "Jokoko puntuazioak",
         "installedInfo": "Instalatutako informazioa",
-        "protondb-compatibility-info": "Protoien bateragarritasun maila",
-        "steamdeck-compatibility-info": "SteamDeck bateragarritasuna",
-        "third-party-app": "",
+        "protondb-compatibility-info": "Protonekin bateragarritasun maila",
+        "steamdeck-compatibility-info": "SteamDeck-ekin bateragarritasuna",
+        "third-party-app": "Hirugarrenen kudeatzailea",
         "steamdeck": {
             "verified": "",
             "unknown": "",
@@ -234,13 +234,13 @@
         "scoreNotAvailable": ""
     },
     "install": {
-        "disk-space-left": "Espazio erabilgarria",
-        "not-enough-disk-space": "Ez nahikoa leku diskoan",
-        "path": "Aukeratu instalazio-ibilbidea",
-        "path-not-writtable": "Ohartarazpena: sarbide-ibilbidea ezin da idatzi.",
+        "disk-space-left": "Leku erabilgarria",
+        "not-enough-disk-space": "Ez dago nahikoa leku diskoan",
+        "path": "Hautatu instalazio-bidea",
+        "path-not-writtable": "Abisua: baliteke bidea ez izatea idazgarria.",
         "space-after-install": "Instalazioaren ondoren",
         "wineprefix": "WinePrefix",
-        "wineversion": "Ardoaren bertsioa",
+        "wineversion": "Wine bertsioa",
         "anticheat-warning": {
             "message": "Anticheat-a hautsita edo ukatu egiten da. Jokoak ez du funtzionatuko. Instalatu nahi duzu hala ere?",
             "cancel": "Ez",
@@ -259,7 +259,7 @@
         "tabs": {
             "dlcs": "DLCak",
             "installation": "",
-            "wine": "",
+            "wine": "Wine",
             "components": "",
             "ariaLabel": ""
         },
@@ -294,23 +294,23 @@
     "label": {
         "game": {
             "third-party-game": "Third-Party Game NOT Supported",
-            "not-installable-game": "Jokoa EZ DA Instalagarria"
+            "not-installable-game": "Jokoa EZ da instalagarria"
         },
         "playing": {
             "start": "Jokatu orain",
-            "stop": "Ugalketa (Detener)",
+            "stop": "Exekutatzen (Gelditu)",
             "start_with_logs": "",
             "start_with_logs_hint": ""
         },
         "saves": {
-            "syncing": "Zaintza-zaindegien sinkronizazioa"
+            "syncing": "Gordetakoak sinkronizatzen"
         },
-        "launching": "Abian jartzea",
+        "launching": "Abiarazten",
         "ubisoft": "Ubisoft Connect instalatzen",
         "steam": {
             "pleaseWait": "Please wait..."
         },
-        "winetricks": "",
+        "winetricks": "Winetricks paketeak instalatzen",
         "redist": "",
         "releaseDate": "",
         "steam-family-share": ""
@@ -322,31 +322,31 @@
     "not_logged_in": {
         "epic": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "gog": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
-        "login": "Log in",
-        "title": "You are NOT logged in",
+        "login": "Hasi saioa",
+        "title": "EZ duzu saioa hasi",
         "amazon": "You are not logged in with an Epic account in Heroic. Don't use the store page to login, click the following button instead:",
         "zoom": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:",
         "humble-bundle": "You are not logged in with a GOG account in Heroic. Don't use the store page to login, click the following button instead:"
     },
-    "report_problem": "Joko hau gauzatzean arazo baten berri ematea",
+    "report_problem": "Eman jokoa exekutatzean gertatutako arazo baten berri",
     "sdl": {
-        "title": "Instalatzeko osagaiak hautatzea"
+        "title": "Hautatu instalatu beharreko osagaiak"
     },
     "setting": {
         "winecrossoverbottle": "CrossOver botila",
         "warn-use-shared-wine-config": "",
-        "show-wine-settings": "",
-        "use-shared-wine-config": ""
+        "show-wine-settings": "Erakutsi Wine-eko ezarpenak",
+        "use-shared-wine-config": "Erabili Wine aurrizki partekatua"
     },
     "sideload": {
         "field": {
-            "title": "Title"
+            "title": "Izenburua"
         },
         "info": {
-            "exe": "Select Executable",
+            "exe": "Hautatu exekutagarria",
             "image": "App Image",
-            "title": "Game/App Title",
-            "broser": "ArakatzailearenURLa",
+            "title": "Joko/Aplikazioaren izena",
+            "broser": "NabigatzailearenURLa",
             "useragent": "",
             "fullscreen": "",
             "image-hint": "",
@@ -365,7 +365,7 @@
         },
         "placeholder": {
             "image": "Paste an Image URL here",
-            "title": "Add a title to your Game/App",
+            "title": "Gehitu izena joko/aplikazioari",
             "url": "Itsatsi jokoaren URLa hemen",
             "useragent": ""
         },
@@ -380,14 +380,14 @@
             "subheading": ""
         },
         "step": {
-            "finish": "Finish",
+            "finish": "Amaitu",
             "install-desc": "",
             "finish-desc": "",
             "meta": "",
             "meta-desc": "",
             "images": "",
             "install": "",
-            "compat-desc": "",
+            "compat-desc": "Wine / Proton konfigurazioa",
             "images-desc": "",
             "compat": ""
         },
@@ -404,7 +404,7 @@
                 "setup": "",
                 "install-options-desc": "",
                 "options-desc": "",
-                "options": "Options"
+                "options": "Aukerak"
             },
             "error": {
                 "description": "",
@@ -482,11 +482,11 @@
             },
             "warning": {
                 "continue": "",
-                "cancel": "Ezeztatu"
+                "cancel": "Utzi"
             },
             "downloading": "",
-            "cancel": "Ezeztatu",
-            "installed": "Install"
+            "cancel": "Utzi",
+            "installed": "Instalatua"
         },
         "advanced": {
             "hint": "",
@@ -501,33 +501,33 @@
     "specs": {
         "minimum": "Gutxienekoa",
         "recommended": "Gomendatua",
-        "other": "Other",
+        "other": "Besteak",
         "notes": ""
     },
     "status": {
         "clickToUpdate": "Egin klik eguneratu ahal izateko",
-        "gameNotAvailable": "Game not available",
-        "hasUpdates": "Bertsio berria!",
-        "installed": "Instalatuta",
-        "installing": "Instalatu",
-        "moving": "Instalazio mugikorra, itxaron",
-        "notinstalled": "Joko hau ez instalatuta",
-        "notSupported": "Not supported",
-        "notSupportedGame": "Not Supported",
-        "processing": "Artxiboak prozesatzen, mesedez itxaron",
-        "queued": "Queued",
-        "reparing": "Jokoaren konponketa, mesedez",
-        "this-game-uses-third-party": "This game uses third party launcher and it is not supported yet",
-        "totalDownloaded": "Deskargatutakoa, guztira",
-        "uninstalling": "Uninstalling",
-        "updating": "Jokoa eguneratzea",
-        "playing": "Jolasean",
+        "gameNotAvailable": "Jokoa ez dago erabilgarri",
+        "hasUpdates": "Bertsio berria erabilgarri!",
+        "installed": "Instalatua",
+        "installing": "Instalatzen",
+        "moving": "Instalazioa mugitzen, itxaron",
+        "notinstalled": "Jokoa ez dago instalatuta",
+        "notSupported": "Ez onartua",
+        "notSupportedGame": "Ez onartua",
+        "processing": "Fitxategiak prozesatzen, itxaron",
+        "queued": "Ilaran",
+        "reparing": "Jokoa konpontzen, itxaron",
+        "this-game-uses-third-party": "Joko honen hirugarrenen abiarazle bat darabil, eta oraindik ez dago onartuta",
+        "totalDownloaded": "Deskargatutakoa guztira",
+        "uninstalling": "Desinstalatzen",
+        "updating": "Jokoa eguneratzen",
+        "playing": "Exekutatzen",
         "moving-files": "'{{file}}' fitxategia mugitzen: {{percent}} ",
-        "syncingSaves": "Gordeak sinkronizatzea",
-        "launching": "Abian jartzea",
+        "syncingSaves": "Gordetakoak sinkronizatzen",
+        "launching": "Abiarazten",
         "ubisoft": "Ubisoft instalatzen",
-        "downloading": "Downloading",
-        "extracting": "Erauzketa",
+        "downloading": "Deskargatzen",
+        "extracting": "Erauzten",
         "gog-goodie": "Joko hau ez dirudi instalagarria denik. Egiaztatu deskarga daitekeen edukia https://gog.com/account helbidean",
         "goodie": "Ez da instalagarria",
         "redist": "",
@@ -541,23 +541,23 @@
         "paused": ""
     },
     "submenu": {
-        "addShortcut": "Sarbide zuzena gehitu",
-        "addToSteam": "Gehitu Steam-i",
-        "change": "Instalazio-ibilbidea aldatu",
+        "addShortcut": "Gehitu lasterbidea",
+        "addToSteam": "Gehitu Steam-era",
+        "change": "Aldatu instalazio-bidea",
         "disableEosOverlay": "OS-en gainjartzea desgaitzea",
         "enableEosOverlay": "OS-en gainjartzea gaitzea",
         "move": "Mugimendu jokoa",
         "protondb": "Bateragarritasuna egiaztatu",
-        "removeFromSteam": "Steam-en ezabatzea",
-        "removeShortcut": "Sarbide zuzenak kendu",
-        "settings": "Konfigurazioa",
-        "store": "Dendaren orrialdea",
+        "removeFromSteam": "Kendu Steam-etik",
+        "removeShortcut": "Kendu lasterbideak",
+        "settings": "Ezarpenak",
+        "store": "Dendako orria",
         "verify": "Egiaztatu eta konpondu",
         "extraInfo": "Informazio gehigarria",
         "logs": "Erregistroak",
         "categories": "",
         "more": "",
-        "options": "Options"
+        "options": "Aukerak"
     },
     "help": {
         "cloud_save_unsupported": "Joko honek ez du onartzen hodeian gordetzea. Informazio hau jokoen garatzaileek ematen dute. Zenbait jokok hodeian gordetzeko sistema propioa ezartzen dute",
@@ -570,8 +570,8 @@
     },
     "queue": {
         "label": {
-            "canceled": "Canceled",
-            "remove": "Remove from Downloads",
+            "canceled": "Utzita",
+            "remove": "Kendu deskargetatik",
             "resume": "",
             "pause": ""
         }
@@ -602,7 +602,7 @@
         "placeholder": {
             "image": "Paste an Image URL here"
         },
-        "title": "Edit App/Game",
+        "title": "Editatu jokoa",
         "sgdb": {
             "no-key-prefix": "",
             "no-key-link": ""
@@ -643,7 +643,7 @@
     },
     "steam": {
         "data": {
-            "achievements": "",
+            "achievements": "lorpenak",
             "dlc": "",
             "launchOptions": "",
             "installInfo": "",
@@ -656,7 +656,7 @@
         }
     },
     "store_status_warning": {
-        "cancel": "Ezeztatu",
+        "cancel": "Utzi",
         "removed": "",
         "agree": "",
         "title": "",
@@ -673,9 +673,9 @@
         "error": {
             "title": "",
             "generic": "",
-            "unsupported-platform": "",
-            "prefix-not-found": "",
-            "registry-not-found": "",
+            "unsupported-platform": "Instalatutako jokoen eskaneatzea Wine/Proton aurrizkientzako soilik dago erabilgarri.",
+            "prefix-not-found": "Ez da {{launcher}} jokoak darabilen Wine aurrizkia aurkitu.",
+            "registry-not-found": "Ezin izan da aurrizki honentzako Wine erregistroa irakurri.",
             "add": ""
         },
         "button": "",
@@ -699,6 +699,6 @@
         "launch-via": "",
         "launch-direct": "",
         "title": "",
-        "cancel": "Ezeztatu"
+        "cancel": "Utzi"
     }
 }

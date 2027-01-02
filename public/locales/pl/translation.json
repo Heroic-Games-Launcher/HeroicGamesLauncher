@@ -470,7 +470,7 @@
         "show_free_only": "Darmowe",
         "itchio_bundle_category": "Zestaw itch.io",
         "itchio_software_category": "Programy i assety itch.io",
-        "show_itchio_software_only": "Programy i assety itch.io"
+        "show_itchio_software_only": "Oprogramowanie i zasoby Itch.io"
     },
     "help": {
         "amdfsr": "Pełnoekranowy hack AMD FSR 1.0 działa tylko z GE-Proton/TKG na X11. Nie jest on dostępny w Protonie od Valve lub głównej gałęzi Wine i jest niekompatybilny z Wine-Wayland.",
@@ -1296,7 +1296,7 @@
             "unsupported": "Ta wersja Aurelia nie wspiera Steam z Windowsa.",
             "openingFailed": "Steam z Windowsa się nie włączył. Sprawdź log i spróbuj ponownie.",
             "installDone": "Zainstalowano Steam z Windowsa. Przed uruchomieniem zaloguj się do niego.",
-            "wineVersionAutomatic": "Automatycznie (zalecane)",
+            "wineVersionAutomatic": "Automatyczna (zalecane)",
             "runnerMissing": "Wybierz wersję Wine dla Steam z Windowsa.",
             "wineVersionDescription": "Kompilacja Wine używana do instalacji i uruchomienia klienta Steam z Windowsa.",
             "stop": "Zatrzymaj Steam z Windowsa",
@@ -2008,9 +2008,9 @@
             "toggle": "Użyj linków afiliacyjnych GOG-a"
         },
         "humblePrompt": {
-            "title": "Wspieraj Heroic zakupami na GOG-u",
+            "title": "Wesprzyj Heroic, kupując na Humble",
             "toggle": "Użyj linków afiliacyjnych Humble Bundle",
-            "description": "Heroic może używać linków afiliacyjnych Humble Bundle, gdy odwiedzasz sklep Humble. Po dokonaniu zakupu przez Heroic Humble podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier. Ta opcja domyślnie jest wyłączona; możesz to w każdej chwili zmienić w zaawansowanych ustawieniach Heroic."
+            "description": "Heroic może użyć linków afiliacyjnych Humble Bundle, gdy odwiedzasz sklep Humble. Po dokonaniu zakupu przez Heroic Humble podzieli się z nami małą prowizją — bez żadnych dodatkowych kosztów dla Ciebie. Nie widzimy i nie śledzimy kupowanych przez Ciebie gier. Ta opcja domyślnie jest wyłączona; możesz to w każdej chwili zmienić w zaawansowanych ustawieniach Heroic."
         }
     },
     "Community": "Społeczność",

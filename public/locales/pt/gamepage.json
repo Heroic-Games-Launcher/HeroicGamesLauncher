@@ -12,11 +12,11 @@
             "path": "Escolher para onde quer mover",
             "title": "Mover Instalação do Jogo",
             "steamMessage": "O 'Gestor de Armazenamento' do Steam será aberto para mover este jogo para outra unidade. O Heroic é atualizado quando terminar.",
-            "steam-warning": "",
+            "steam-warning": "Atenção que isto poderá demorar algum tempo. A Steam têm que estar fechada durante o movimento.",
             "steam-duplicate": {
                 "keep-destination": "Manter cópia de destino",
                 "keep-source": "Manter cópia atual",
-                "message": "",
+                "message": "{{game}} já está instalado na biblioteca de destino:\n{{destination}}\n\nQual cópia queres manter? A outra será eliminada.",
                 "title": "O jogo já está instalado"
             },
             "steam-source": "Localização atual",

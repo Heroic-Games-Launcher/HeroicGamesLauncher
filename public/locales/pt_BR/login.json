@@ -7,7 +7,7 @@
         "error": "Erro, tente um código diferente",
         "loading": "Carregando",
         "close": "Fechar",
-        "itchio_error": ""
+        "itchio_error": "Erro, tente uma chave de API diferente"
     },
     "message": {
         "part1": "Para fazer login e instalar seus jogos, primeiro precisa seguir as etapas abaixo:",
@@ -25,42 +25,42 @@
     },
     "welcome": "Bem-vindo!",
     "itchio": {
-        "paste_and_login": "",
-        "api_key_placeholder": "",
-        "instructions": ""
+        "paste_and_login": "Colar da área de transferência e fazer login",
+        "api_key_placeholder": "Cole sua chave de API",
+        "instructions": "Se o login da itch.io não funcionar, você pode conectar com sua chave pessoal de API. Visite sua página de chaves API da itch.io, gere uma chave e cole ela abaixo."
     },
     "sid": {
-        "paste_and_login": "",
-        "placeholder": ""
+        "paste_and_login": "Colar da área de transferência e fazer login",
+        "placeholder": "Cole o código SID aqui"
     },
     "steam": {
         "notice": {
-            "text": "",
-            "title": "",
-            "agree": ""
+            "text": "O cliente Steam deve estar instalado para usar essa funcionalidade.\n\nSuporte à Steam é novo, então alguns jogos podem não iniciar, incluindo jogos feitos pela Valve, como Half-Life 2.\n\nJogos online podem precisar de um cliente Steam rodando, e jogos com anti-trapaça provavelmente não vão funcionar.\n\nPor favor, reporte problemas no Discord ou GitHub.",
+            "title": "Atenção",
+            "agree": "Eu concordo"
         },
         "qr": {
-            "denied": "",
-            "scanned": "",
-            "offline": "",
-            "expired": "",
-            "caption": "",
-            "title": "",
-            "error": ""
+            "denied": "O cadastro foi recusado no aplicativo Steam Mobile.",
+            "scanned": "Escaneado — Aprove o cadastro no seu aplicativo Steam Mobile.",
+            "offline": "Não foi possível alcançar a Steam. Verifique sua conexão com a internet.",
+            "expired": "O QR code expirou antes de ser aprovado. Por favor, tente novamente.",
+            "caption": "Use o aplicativo do Steam Mobile para fazer login via QR code",
+            "title": "Ou cadastre-se com QR code",
+            "error": "O cadastro pelo QR code falhou. Tente novamente por favor."
         },
-        "error": "",
-        "username": "",
+        "error": "Login falhou. Verifique suas credenciais e o código do Steam Guard.",
+        "username": "Nome de usuário",
         "guard": {
-            "email": "",
-            "device": "",
-            "placeholder": "",
-            "deviceConfirmation": ""
+            "email": "Coloque o código enviado ao seu email",
+            "device": "Coloque seu código do Steam Guard",
+            "placeholder": "Código do Steam Guard",
+            "deviceConfirmation": "Aprove esse cadastro no seu aplicativo Steam Mobile."
         },
-        "submitCode": "",
-        "accountName": "",
-        "signingIn": "",
-        "password": "",
-        "welcome": "",
-        "loadingLibrary": ""
+        "submitCode": "Enviar código",
+        "accountName": "Cadastrar com nome de uma conta",
+        "signingIn": "Cadastrando…",
+        "password": "Senha",
+        "welcome": "Cadastrar na Steam",
+        "loadingLibrary": "Logado, carregando sua biblioteca…"
     }
 }

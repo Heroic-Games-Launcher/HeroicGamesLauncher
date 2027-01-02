@@ -8,16 +8,16 @@
         "zoom": "Zoom",
         "content_font_family_default": "Content Font Family (Default:",
         "actions_font_family_default": "Actions Font Family (Default:",
-        "disable_smooth_scrolling": "",
-        "titles_always_visible": "",
-        "disable_animations": "",
-        "disable_dialog_backdrop_close": "",
+        "disable_smooth_scrolling": "Desgaitu korritze leuna (berrabiarazi aplikatzeko)",
+        "titles_always_visible": "Erakutsi beti izenburuak liburutegian",
+        "disable_animations": "Desgaitu erabiltzaile-interfazeko animazioak",
+        "disable_dialog_backdrop_close": "Desgaitu elkarrizketa-koadroak ixtea kanpoan klik eginez gero",
         "section": {
-            "motion": "",
-            "library": "",
-            "appearance": ""
+            "motion": "Mugimendua eta interakzioa",
+            "library": "Liburutegia",
+            "appearance": "Itxura"
         },
-        "subtitle": ""
+        "subtitle": "Doitu Heroic-en itxura eta portaera"
     },
     "add_game": "Gehitu jokoa",
     "All": "Dena",
@@ -49,7 +49,7 @@
         "choose-gogdl-binary": "Hautatu GOGDL binarioa (berrabiarazi behar da)",
         "choose-legendary-binary": "Aukeratu Legendary-ren binarioa",
         "customWine": "Aukeratu Wine edo Proton binarioa",
-        "default-install-path": "Aukeratu lehenetsitako instalazio-ibilbidea",
+        "default-install-path": "Aukeratu instalazio-bide lehenetsia",
         "default-steam-path": "Steam bide-izena.",
         "downloadNow": "Deskargatu orain",
         "error": {
@@ -108,7 +108,7 @@
             "legendary": {
                 "generic": "Akats bat gertatu da! Saiatu saioa amaitzen eta saioa hasten zure Epic kontuan. {{newline}} {{error}}"
             },
-            "executableNotFound": "",
+            "executableNotFound": "Ez da exekutagarria aurkitu",
             "dxmt": {
                 "message": "",
                 "title": ""
@@ -147,7 +147,7 @@
             }
         },
         "no": "EZ",
-        "ok": "Adoz",
+        "ok": "Ados",
         "protocol": {
             "install": {
                 "not_installed": "Ez dago instalatuta. Instalatu?"
@@ -169,7 +169,7 @@
         "select": {
             "button": "Hautatu",
             "exe": "Hautatu EXE",
-            "script": ""
+            "script": "Hautatu scripta..."
         },
         "shortcuts": {
             "message": "Lasterbideak sortu dira Mahaigainean eta Hasierako Menuan",
@@ -180,7 +180,7 @@
         },
         "sync": {
             "button": "Aukeratu",
-            "error": "Ibilbideak ez du balio",
+            "error": "Bide baliogabea",
             "title": "Aukeratu gordetzeko direktorioa"
         },
         "vcruntime": {
@@ -198,25 +198,25 @@
                 "install": "Epic zerbitzariak ebaki garrantzitsu bat izaten ari dira une honetan, jokoa ezin da instalatu!",
                 "update": "Epic zerbitzariak etenaldi handia izaten ari dira une honetan, jokoa ezin da eguneratu!"
             },
-            "title": "Oharra",
+            "title": "Abisua",
             "wine-change": {
-                "message": "Ezin izan dugu hautatutako ardoaren bertsioa aurkitu izenburu hau abiarazteko ({{selectedWine}}). {{newline}} Beste bat aurkitu dugu, {{foundWine}} erabiliz abiarazten jarraitu nahi duzu?",
-                "title": "Ez da ardorik aurkitu!"
+                "message": "Ezin izan dugu hautatutako Wine bertsioa aurkitu titulu hau abiarazteko ({{selectedWine}}). {{newline}} Beste bat aurkitu dugu, {{foundWine}} erabiliz abiarazten jarraitu nahi duzu?",
+                "title": "Ez da Wine aurkitu!"
             },
             "rosetta": {
-                "title": "",
+                "title": "Ez da Rosetta aurkitu",
                 "message": ""
             },
             "sideload": {
                 "confirmExit": {
-                    "title": "",
-                    "message": ""
+                    "title": "Ziur irten nahi duzula?",
+                    "message": "Baliteke gorde gabeko aurrerapena galtzea"
                 }
             },
             "itchio": {
                 "installer": {
                     "message": "",
-                    "title": ""
+                    "title": "Instalatzailea antzeman da"
                 }
             },
             "steam": {
@@ -228,9 +228,9 @@
         "dontShowAgain": "Ez erakutsi berriro",
         "choose-nile-binary": "Hautatu Nile bitarra",
         "update": "Update",
-        "changelog": "",
-        "postpone": "",
-        "cancel": "Ezeztatu",
+        "changelog": "Aldaketen erregistroa",
+        "postpone": "Atzeratu",
+        "cancel": "Utzi",
         "steam": {
             "cloudIncomplete": {
                 "message": "",
@@ -238,8 +238,8 @@
             },
             "cloudConflict": {
                 "title": "",
-                "keepCloud": "",
-                "keepLocal": "",
+                "keepCloud": "Erabili hodeian gordetakoa",
+                "keepLocal": "Erabili lokalki gordetakoa",
                 "message": ""
             }
         },
@@ -247,8 +247,8 @@
         "saveConflict": {
             "cancel": "Ezeztatu",
             "title": "",
-            "keepCloud": "",
-            "keepLocal": "",
+            "keepCloud": "Erabili hodeian gordetako partidak",
+            "keepLocal": "Erabili ordenagailuan gordetako partidak",
             "message": "",
             "detail": ""
         },
@@ -263,34 +263,34 @@
         "unsync": "Desinkronizatu",
         "continue": "Jarraitu",
         "close": "Itxi",
-        "backToLibrary": ""
+        "backToLibrary": "Itzuli liburutegira"
     },
     "controller": {
         "hints": {
             "back": "Itzuli",
-            "backspace": "Atzera atzera",
+            "backspace": "Atzera tekla",
             "close_dialog": "Itxi elkarrizketa-koadroa",
             "close_keyboard": "Itxi teklatua",
-            "close_options": "Itxi ezarpenak",
+            "close_options": "Itxi aukerak",
             "game_details": "Jokoaren xehetasunak",
             "game_settings": "Jokoaren ezarpenak",
             "install_game": "Instalatu jokoa",
             "move_cursor": "Mugitu kurtsorea",
             "open_virtual_keyboard": "Ireki teklatu birtuala",
-            "options": "Options",
+            "options": "Aukerak",
             "play_game": "Jolastu",
             "scroll": "Korritu",
             "select": "Hautatu",
-            "space": "Espazioa",
+            "space": "Zuriunea",
             "update_game": "Eguneratu jokoa",
             "exit": "Irten",
-            "move_focus": "",
-            "previous_page": "",
-            "search": "",
-            "url_bar": "",
-            "next_page": "",
-            "switch_tab": "",
-            "toggle": ""
+            "move_focus": "Mugitu fokua",
+            "previous_page": "Aurreko orria",
+            "search": "Bilatu",
+            "url_bar": "URL barra",
+            "next_page": "Hurrengo orria",
+            "switch_tab": "Aldatu fitxaz",
+            "toggle": "Txandakatu"
         }
     },
     "docs": "Dokumentazioa",
@@ -305,7 +305,7 @@
             "unit": "",
             "disk-write": ""
         },
-        "link": "Downloads",
+        "link": "Deskargak",
         "queue": {
             "end-time": "Finished at",
             "queue-time": "Added at",
@@ -315,7 +315,7 @@
             "move-up": "",
             "move-down": ""
         },
-        "title": "Downloads",
+        "title": "Deskargak",
         "ETA": "Aurreikusitako denbora",
         "empty": {
             "queue": {
@@ -360,11 +360,11 @@
         "unknown-error": "Errore ezezaguna",
         "download-report": "",
         "install-info": {
-            "trying-again": "",
+            "trying-again": "Berriro saiatzen…",
             "still-unavailable": "",
             "description": "",
             "title": "",
-            "try-again": ""
+            "try-again": "Saiatu berriro"
         },
         "reload": "",
         "more-actions": "",
@@ -436,18 +436,18 @@
         "platform": "Plataforma",
         "show_all_games": "Erakutsi joko guztiak",
         "show_available_games": "Show non-Available games",
-        "show_favourites_only": "Erakutsi gogokoenak soilik",
+        "show_favourites_only": "Erakutsi gogokoak soilik",
         "show_hidden": "Erakutsi ezkutatutakoak",
         "store": "Iragazi denda",
-        "filters": "Iragazkiarekin",
-        "show_support_offline_only": "",
-        "select_all": "",
-        "categories": "",
-        "show_third_party_managed_only": "",
+        "filters": "Iragazkiak",
+        "show_support_offline_only": "Erakutsi offline erabil daitezkeenak soilik",
+        "select_all": "Hautatu dena",
+        "categories": "Kategoriak",
+        "show_third_party_managed_only": "Erakutsi hirugarrenek kudeatutakoak soilik",
         "only": "",
-        "show_updates_only": "",
-        "reset": "",
-        "show_installed_only": "",
+        "show_updates_only": "Erakutsi eguneratzedun jokoak soilik",
+        "reset": "Berrezarri",
+        "show_installed_only": "Erakutsi instalatuak soilik",
         "no_categories": "",
         "uncategorized": "",
         "platforms": "Platform",
@@ -455,14 +455,14 @@
         "display": "",
         "hidden": "",
         "non_available": "",
-        "show_steam_owned_only": "",
-        "categories_selected_other": "",
+        "show_steam_owned_only": "Erakutsi Steamen eskuratutako jokoak soilik",
+        "categories_selected_other": "{{count}} kategoria hautatuta",
         "filters_applied_other": "",
-        "categories_selected_one": "",
+        "categories_selected_one": "Kategoria {{count}} hautatuta",
         "filters_applied_one": "",
         "show_bundles_only": "",
-        "show_free_only": "",
-        "show_itchio_software_only": ""
+        "show_free_only": "Doakoak",
+        "show_itchio_software_only": "Itch.io-ko softwarea eta baliabideak"
     },
     "help": {
         "amdfsr": "AMD-ren FSR-k fotograma-tasa areagotzen laguntzen du pantaila osoko moduan bereizmen baxuagoak igoz. Irudiaren kalitatea 5etik 1era igotzen da errendimendu txiki baten truke. Gaitzeak errendimendua hobetu dezake.",
@@ -470,8 +470,8 @@
         "custom_themes_wiki": "Check the Wiki for more details on adding custom themes. Click here.",
         "dxvk": "DXVK DirectX 9, 10 eta 11 jokoetarako Vulkan-en oinarritutako translazio-geruza da. Gaitzeak bateragarritasuna hobetu dezake. Arazoak sor ditzake bereziki DirectX joko zaharretan.",
         "dxvkfpslimit": "Sets a frame rate cap for DXVK games",
-        "esync": "Esync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobe dezake.",
-        "fsync": "Fsync-ek ardo-zerbitzariaren gainkostua murriztea du helburu PUZa duten jokoetan. Gaitzeak errendimendua hobetu dezake onartzen diren Linux nukleoetan.",
+        "esync": "Esync Proton 10 eta adabakidun Wine bertsio zaharragoetan soilik da erabilgarria. Proton 11n kendu zen, eta jatorrizko Winek ez ikusi egiten du.",
+        "fsync": "Fsync ordezko gisa soilik erabiltzen da, NTSync erabilgarri ez dagoenerako. Adibidez, 6.14 baino bertsio zaharragoko kerneletan edo /dev/ntsync erabilgarri ez dagoenean.",
         "game_language": {
             "fallback": "Utzi hutsik Heroic-en hizkuntza erabiltzeko.",
             "in_game_config": "Joko guztiek ez dute konfigurazio hau onartzen, batzuek jokoaren hizkuntza ezarpena dute.",
@@ -579,20 +579,20 @@
             "searching": "Trying to detect the correct save folder (click to cancel)"
         },
         "settings": "Ezarpenak automatikoki gordetzen dira",
-        "version": "Ardoaren Bertsioa"
+        "version": "Wine bertsioa"
     },
     "infobox": {
         "help": "Laguntza",
         "requirements": "Sistemaren betekizunak",
         "warning": "Oharra",
-        "wine-path": "Ardoaren Bidea",
+        "wine-path": "Wineren bidea",
         "wine-prefix": {
             "title": "Ardoaren aurrizkia"
         },
         "wine-repfix": {
             "message": "Wine-k WINEPREFIX deritzona erabiltzen du Windows aplikazioak kapsulatzeko. Aurrizki honek Wine konfigurazio-fitxategiak eta C:-ren fitxategi-hierarkiaren erreprodukzioa ditu (Windows OS bateko disko nagusia). C: diskoaren erreprodukzio honetan, zure jokoa gordetzeko fitxategiak eta winetricks bidez instalatutako mendekotasunak gordetzen dira."
         },
-        "wine-path-invalid": "Ardoaren bidea baliogabea da, hautatu beste bat.",
+        "wine-path-invalid": "Wineren bidea ez da baliozkoa, hautatu beste bat.",
         "wine-path-none-found": "Ez da Wine bertsiorik aurkitu, deskargatu bat Wine Manager-etik",
         "steam-wineprefix": ""
     },
@@ -604,7 +604,7 @@
         },
         "dlc": {
             "selectAllDescription": "",
-            "title": ""
+            "title": "Hautatu instalatzeko"
         }
     },
     "label": {
@@ -644,7 +644,7 @@
         "button": "Log in",
         "title_epic": "Epic Games",
         "title_gog": "GOG",
-        "title_steam": "",
+        "title_steam": "Steam",
         "logout_confirm": {
             "title": "",
             "message": ""
@@ -659,10 +659,10 @@
         "description_amazon": "",
         "description_steam": "",
         "gog_support": "",
-        "title_itchio": "",
+        "title_itchio": "itch.io",
         "browse_store": "",
         "description_gog": "",
-        "title_amazon": "",
+        "title_amazon": "Amazon Games",
         "description_zoom": "",
         "description_itchio": "",
         "title_zoom": "",
@@ -670,11 +670,11 @@
         "logged_in_as": "",
         "logged_in": "Log in",
         "status": {
-            "connected": "",
-            "connected_as": "",
-            "not_connected": ""
+            "connected": "Konektatua",
+            "connected_as": "{{user}} gisa konektatua",
+            "not_connected": "Konektatu gabe"
         },
-        "title_humble_bundle": "",
+        "title_humble_bundle": "Humble Bundle",
         "description_humble_bundle": ""
     },
     "message": {
@@ -823,8 +823,8 @@
     "platforms": {
         "linux": "Linux",
         "mac": "Mac",
-        "win": "Leihoak",
-        "browser": "Arakatzailea"
+        "win": "Windows",
+        "browser": "Nabigatzailea"
     },
     "please-wait": "Please wait...",
     "progress": "Aurrerapena",
@@ -842,7 +842,7 @@
             "paused": ""
         }
     },
-    "Recent": "Duela gutxi jokatuta",
+    "Recent": "Duela gutxi jolastua",
     "search": "Bilatu jokoak",
     "setting": {
         "adddesktopshortcuts": "Gehitu mahaigaineko lasterbideak automatikoki",
@@ -857,11 +857,11 @@
         "checkForUpdatesOnStartup": "Hasieran eguneraketak bilatu",
         "crossover-version": "Crossover/Wine bertsioa",
         "custom_themes_path": "Custom Themes Path",
-        "customWineProton": "Ardo/Protoien bideak pertsonalizatuak",
+        "customWineProton": "Wine/Proton bide pertsonalizatuak",
         "darktray": "Erabili erretilu iluna ikonoa",
         "default-install-path": "Instalazio-bide lehenetsia",
         "default-steam-path": "Steam bide lehenetsia",
-        "defaultWinePrefix": "Ezarri Karpeta Ardo-aurrizki berrietarako",
+        "defaultWinePrefix": "Ezarri Wine aurrizki berrientzako karpeta",
         "disable_controller": "Desgaitu nabigazio heroikoa kontrolagailua erabiliz",
         "discordRPC": "Gaitu Discord presentzia aberatsa",
         "download-no-https": "Deskargatu jokoak HTTPS gabe (CDNetarako erabilgarria, adibidez, LanCache)",
@@ -899,8 +899,8 @@
         "library_top_option": {
             "disabled": "Desgaituta",
             "favourites": "Gogokoenak",
-            "recently_played": "Duela gutxi jokatutako jokoak",
-            "recently_played_installed": "Duela gutxi jokatutako jokoak (bakarrik instalatuta)"
+            "recently_played": "Duela gutxi jolastutako jokoak",
+            "recently_played_installed": "Duela gutxi jolastutako jokoak (instalatuak soilik)"
         },
         "library_top_section": "Liburutegiaren Goiko Atala",
         "log": {
@@ -992,7 +992,7 @@
         "steamruntime": "Erabili Steam Runtime",
         "winecrossoverbottle": "CrossOver botila",
         "wineprefix": "WinePrefix karpeta",
-        "wineversion": "Ardoaren Bertsioa",
+        "wineversion": "Wine bertsioa",
         "autoUpdateGames": "Eguneratu jokoak automatikoki",
         "ignoreGameUpdates": "Ez ikusi jokoaren eguneraketak",
         "disable_logs": "Desgaitu erregistroak",
@@ -1379,15 +1379,15 @@
         "launchOptions": "Jaurtiketa-aukerak...",
         "legacy_warning": "",
         "systemInformation": {
-            "cpu": "",
-            "gpuWithNumber": "",
+            "cpu": "PUZ",
+            "gpuWithNumber": "PUG {{number}}",
             "cpuDescription": "",
             "legendaryVersion": "",
             "systemSpecifications": "",
             "steamDeck": "",
-            "gpuDriver": "",
+            "gpuDriver": "Kontrolatzailea: {{driverVersion}}",
             "os": "",
-            "gpu": "",
+            "gpu": "PUG",
             "gogdlVersion": "",
             "osVersion": "",
             "osNameFlatpak": "",
@@ -1396,13 +1396,13 @@
             "memoryStats": "",
             "systemModel": "",
             "showDetailed": "",
-            "memory": "",
+            "memory": "Memoria",
             "copyToClipboard": "",
             "heroicVersion": "",
             "nileVersion": "",
             "memoryUsage": "",
-            "cpuCores": "",
-            "memoryPercent": ""
+            "cpuCores": "{{numOfCores}} nukleo",
+            "memoryPercent": "%{{percentUsed}} erabilia"
         },
         "experimental_features": {
             "title": ""
@@ -1427,40 +1427,40 @@
             }
         },
         "section": {
-            "downloads": "Downloads",
-            "launch": "Jaurtiketa-aukerak...",
+            "downloads": "Deskargak",
+            "launch": "Abiarazte-aukerak",
             "wineTools": "Tresnak",
             "environment": "",
-            "system": "",
-            "maintenance": "",
+            "system": "Sistema",
+            "maintenance": "Pertsonalizazioa eta mantentzea",
             "behaviour": "",
             "experimental": "",
             "binaries": "",
-            "graphics": "",
-            "runtimes": "",
+            "graphics": "Grafikoak eta itzulpenak",
+            "runtimes": "Exekutagarriak",
             "gameplay": "",
             "appearance": "",
-            "wineVersion": "",
-            "performance": "",
-            "locations": "",
-            "winePerformance": "",
-            "integrations": "",
+            "wineVersion": "Wine",
+            "performance": "Errendimendua eta gainjartzeak",
+            "locations": "Kokalekuak",
+            "winePerformance": "Errendimendua",
+            "integrations": "Integrazioak",
             "controller": "",
-            "language": "",
-            "privacy": "",
-            "steam": "",
+            "language": "Hizkuntza eta eskualdea",
+            "privacy": "Pribatutasuna",
+            "steam": "Steam",
             "epic": "Epic Games",
             "gog": "GOG",
-            "gamescopeDisplay": "",
-            "legacyGraphics": "",
-            "umu": "",
+            "gamescopeDisplay": "Pantaila",
+            "legacyGraphics": "Grafikoak",
+            "umu": "UMU (Proton)",
             "anticheat": "",
             "eosOverlay": "",
             "gamescopeAdditionalOptions": "",
             "amazon": "",
             "gamescopeUpscaling": "",
             "gamescopeLimiter": "",
-            "legacySync": ""
+            "legacySync": "Sinkronizazioa"
         },
         "open-game-settings-file-hint": "",
         "pageSubtitle": {
@@ -1477,7 +1477,7 @@
         "gamepad": {
             "button": {
                 "prevPage": "",
-                "reset": "",
+                "reset": "Berrezarri lehenetsiak",
                 "unbound": "",
                 "alt": "",
                 "main": "",
@@ -1533,10 +1533,10 @@
     "status": {
         "installing": "Instalatzen",
         "logging": "Saioa hasi...",
-        "processing": "Fitxategiak prozesatzen, itxaron mesedez",
+        "processing": "Fitxategiak prozesatzen, itxaron",
         "preparing_login": "Saioa hasteko prestatzen... ",
-        "installed": "Install",
-        "preparing": ""
+        "installed": "Instalatua",
+        "preparing": "Prestatzen…"
     },
     "store": "Denda epikoa",
     "stores": "Dendak",
@@ -1546,7 +1546,7 @@
     "toolbox": {
         "settings": {
             "default-wineprefix": "Hautatu aurrizkiaren karpeta lehenetsia konfigurazio berrietarako",
-            "wineprefix": "Hautatu Karpeta bat Ardo-aurrizki berrietarako"
+            "wineprefix": "Hautatu Wine aurrizki berrientzako karpeta bat"
         }
     },
     "tooltip": {
@@ -1591,9 +1591,9 @@
     "wine": {
         "actions": "Ekintza",
         "manager": {
-            "link": "Ardo kudeatzailea",
+            "link": "Wine kudeatzailea",
             "not-found": "No Wine versions found. Please click the refresh icon to try again.",
-            "title": "Ardo kudeatzailea",
+            "title": "Wine kudeatzailea",
             "unzipping": "Deskonprimitzea",
             "search": "",
             "loading": "",
@@ -1619,7 +1619,7 @@
         "installDlcs": "Instalatu DLC guztiak",
         "noDlcFound": "Ez da DLCrik aurkitu",
         "size": "Tamaina",
-        "title": "Title"
+        "title": "Izenburua"
     },
     "amazon": "Amazon",
     "Amazon Games": "Amazon Jokoak",
@@ -1636,12 +1636,12 @@
         "installed": ""
     },
     "category-settings": {
-        "cancel": "Ezeztatu",
+        "cancel": "Utzi",
         "warning": "Warning",
-        "remove-category": "",
+        "remove-category": "Kendu kategoria",
         "delete-question": "",
-        "new-category": "",
-        "add-new-category": ""
+        "new-category": "Kategoria berria",
+        "add-new-category": "Gehitu kategoria berria"
     },
     "window": {
         "close": "Itxi",
@@ -1660,7 +1660,7 @@
             "pt4": "",
             "pt2": ""
         },
-        "enable": "",
+        "enable": "Gaitu",
         "title": ""
     },
     "launch": {
@@ -1732,20 +1732,20 @@
     },
     "adtraction-locked": {
         "description": "",
-        "dont-show-again": "",
-        "title": ""
+        "dont-show-again": "Ez erakutsi abisu hau berriz",
+        "title": "Adtraction blokeatua dago"
     },
     "categories-manager": {
         "confirm-rename": "",
         "cancel-remove": "",
-        "no-categories": "",
+        "no-categories": "Kategoriarik ez oraindik.",
         "confirm-remove": "",
-        "add-placeholder": "",
-        "remove": "",
-        "title": "",
+        "add-placeholder": "Gehitu kategoria berria",
+        "remove": "Kendu \"{{name}}\"",
+        "title": "Kudeatu kategoriak",
         "cancel-rename": "",
-        "add": "",
-        "rename": ""
+        "add": "Gehitu",
+        "rename": "Berrizendatu \"{{name}}\""
     },
     "amazon-luna": "",
     "emptyLibrary": {
@@ -1767,95 +1767,95 @@
     "discounts": {
         "region": {
             "countries": {
-                "IT": "",
-                "ES": "",
-                "FI": "",
-                "GR": "",
-                "RO": "",
-                "NO": "",
-                "KR": "",
-                "US": "",
-                "HU": "",
-                "PT": "",
-                "NL": "",
-                "AU": "",
-                "TW": "",
+                "IT": "Italia",
+                "ES": "Espainia",
+                "FI": "Finlandia",
+                "GR": "Grezia",
+                "RO": "Errumania",
+                "NO": "Norvegia",
+                "KR": "Hego Korea",
+                "US": "Ameriketako Estatu Batuak",
+                "HU": "Hungaria",
+                "PT": "Portugal",
+                "NL": "Herbehereak",
+                "AU": "Australia",
+                "TW": "Taiwan",
                 "IL": "",
-                "JP": "",
-                "DK": "",
-                "DE": "",
-                "CZ": "",
-                "FR": "",
-                "UA": "",
-                "GB": "",
-                "SE": "",
-                "CN": "",
-                "RU": "",
-                "CA": "",
-                "PL": "",
-                "BR": "",
-                "CH": "",
-                "TR": "",
-                "ZA": ""
+                "JP": "Japonia",
+                "DK": "Danimarka",
+                "DE": "Alemania",
+                "CZ": "Txekia",
+                "FR": "Frantzia",
+                "UA": "Ukraina",
+                "GB": "Erresuma Batua",
+                "SE": "Suedia",
+                "CN": "Txina",
+                "RU": "Errusia",
+                "CA": "Kanada",
+                "PL": "Polonia",
+                "BR": "Brasil",
+                "CH": "Suitza",
+                "TR": "Turkia",
+                "ZA": "Hegoafrika"
             },
-            "auto": "",
-            "label": ""
+            "auto": "Auto {{code}}",
+            "label": "Dendaren eskualdea"
         },
         "filters": {
             "moreFilters": "",
-            "ageRating": "",
+            "ageRating": "Adin egokia",
             "os": "",
-            "price": "",
+            "price": "Prezioa",
             "activeCount_other": "",
-            "hideDlcs": "",
-            "ageRatingOption": "",
-            "genres": "",
+            "hideDlcs": "Ezkutatu DLCak",
+            "ageRatingOption": "PEGI {{age}} edo gutxiago",
+            "genres": "Generoak",
             "activeCount_one": "",
             "lessFilters": "",
-            "rating": "",
-            "sort": "",
-            "genresPlaceholder": "",
-            "features": "",
-            "featuresPlaceholder": "",
-            "ageRatingAll": "Dena",
-            "pageSize": "",
-            "releaseYear": "",
-            "platform": "Platform",
-            "hideOwned": "",
-            "wishlistOnly": "",
-            "platformAny": "",
-            "showMature": ""
+            "rating": "Balorazioa",
+            "sort": "Ordenatu honen arabera",
+            "genresPlaceholder": "Edozein genero",
+            "features": "Eginbideak",
+            "featuresPlaceholder": "Edozein eginbide",
+            "ageRatingAll": "Denentzat",
+            "pageSize": "Orriko",
+            "releaseYear": "Argitaratze urtea",
+            "platform": "Plataforma",
+            "hideOwned": "Ezkutatu eskuratutakoak",
+            "wishlistOnly": "Desioen zerrendakoak soilik",
+            "platformAny": "Edozein plataforma",
+            "showMature": "Erakutsi helduentzako edukia"
         },
-        "sidebar": "Xehetasunak",
+        "sidebar": "Eskaintzak",
         "sort": {
-            "priceDesc": "",
-            "trending": "",
-            "priceAsc": "",
-            "releaseDesc": "",
-            "ratingAsc": "",
-            "releaseAsc": "",
-            "ratingDesc": "",
-            "discount": ""
+            "priceDesc": "Prezioa: altutik baxura",
+            "trending": "Pil-pilean",
+            "priceAsc": "Prezioa: baxutik altura",
+            "releaseDesc": "Argitaratze data: berritik zaharrera",
+            "ratingAsc": "Balorazioa: baxutik altura",
+            "releaseAsc": "Argitaratze data: zaharretik berrira",
+            "ratingDesc": "Balorazioa: altutik baxura",
+            "discount": "Deskonturik handiena"
         },
-        "noMatches": "",
+        "noMatches": "Ez dago uneko iragazkiekin bat datorren jokorik.",
         "aria": {
-            "pagination": "",
-            "rating": ""
+            "pagination": "Paginazioa",
+            "rating": "Balorazioa: {{rating}} / 10"
         },
         "error": "",
         "empty": "",
-        "loading": "",
+        "loading": "Deskontudun jokoak kargatzen…",
         "title": "",
         "pagination": {
-            "prev": ""
+            "prev": "Aurrekoa"
         },
         "tabs": {
-            "label": "Store",
-            "all": ""
+            "label": "Denda",
+            "all": "Denda guztiak"
         },
-        "titleMulti": "Xehetasunak",
+        "titleMulti": "Eskaintzak",
         "currency": {
-            "label": ""
+            "label": "Moneta"
         },
         "view": {
             "label": "",
@@ -1890,95 +1890,95 @@
             "hintSuffix": ""
         },
         "sort": {
-            "label": "",
-            "last_played": "",
-            "alpha_asc": "",
-            "alpha_desc": ""
+            "label": "Ordenatu",
+            "last_played": "Azkenekoz jolastua",
+            "alpha_asc": "A → Z",
+            "alpha_desc": "Z → A"
         },
         "cancel": {
-            "hintSuffix": "",
-            "hintPrefix": ""
+            "hintSuffix": "3s uzteko",
+            "hintPrefix": "Mantendu"
         },
-        "quit": "",
+        "quit": "Irten kontsolatik",
         "hints": {
-            "launch": "",
-            "sort": "",
-            "navigate": "",
+            "launch": "Abiarazi",
+            "sort": "Ordenatu",
+            "navigate": "Nabigatu",
             "quit": "",
-            "change_store": "",
-            "hold_quit": "",
+            "change_store": "Aldatu denda",
+            "hold_quit": "Mantendu irteteko",
             "toggle_installed": ""
         },
-        "launching": "",
+        "launching": "Abiarazten",
         "card": {
-            "needsUpdate": ""
+            "needsUpdate": "Eguneratu beharra dago"
         },
         "filter": {
-            "sideload": "Other",
+            "sideload": "Besteak",
             "all": "Dena"
         },
-        "empty": "",
-        "games": "",
-        "quitApp": "",
-        "loading": "",
+        "empty": "Ez dago instalatutako jokorik erakusteko. Aurrena zerbait instalatu beharra duzu.",
+        "games": "Instalatutako jokoak",
+        "quitApp": "Irten aplikaziotik",
+        "loading": "Liburutegia kargatzen…",
         "install": {
-            "platform": "Platform",
-            "wineLoading": "Kargatzen",
-            "path": "Install",
-            "wineMissing": "No path selected",
-            "title": "",
-            "wine": ""
+            "platform": "Plataforma",
+            "wineLoading": "Kargatzen…",
+            "path": "Instalatu hemen",
+            "wineMissing": "Hautatu gabe",
+            "title": "Instalatu jokoa",
+            "wine": "Wine"
         },
         "cancelUpdate": {
-            "title": "",
-            "message": ""
+            "title": "Eguneratzea eten?",
+            "message": "Jokoa une honetan deskargatzen ari da. Abian dagoen eguneratzea bertan behera utzi?"
         },
         "removeFromQueue": {
             "message": ""
         },
         "cancelInstall": {
-            "title": "",
-            "message": ""
+            "title": "Instalazioa eten?",
+            "message": "Jokoa une honetan instalatzen ari da. Instalazioa bertan behera utzi?"
         },
         "confirm": {
-            "enter": "",
-            "message": "",
-            "title": ""
+            "enter": "Sartu kontsola moduan",
+            "message": "Kontsola modua agintea erabiltzeko pantaila osoko interfaze bat da. Alboko barra eta leihoko kontrolak ezkutatuko dira.",
+            "title": "Kontsola moduan sartu?"
         },
-        "launchErrorNotLoggedIn": "",
-        "launchError": "",
-        "launchErrorPrefix": "",
-        "quitting": "",
+        "launchErrorNotLoggedIn": "Huts egin du jokoa abiarazteak. Aurrena Steamen saioa hasi behar duzu.",
+        "launchError": "Huts egin du jokoa abiarazteak. Ikusi erregistroak xehetasunetarako.",
+        "launchErrorPrefix": "Huts egin du jokoa abiarazteak:",
+        "quitting": "Kontsolatik irteten",
         "close": {
-            "hintSuffix": ""
+            "hintSuffix": "3s jokoa ixteko"
         },
         "quitHold": {
-            "hintSuffix": ""
+            "hintSuffix": "3s irteteko"
         }
     },
     "next": "",
     "common": {
-        "cancel": "Ezeztatu",
-        "warning": "Warning",
-        "edit": "",
-        "save": "",
-        "add": "",
-        "clear_all": "",
-        "duplicate": "",
-        "confirm": "",
-        "remove": ""
+        "cancel": "Utzi",
+        "warning": "Abisua",
+        "edit": "Editatu",
+        "save": "Gorde",
+        "add": "Gehitu",
+        "clear_all": "Garbitu dena",
+        "duplicate": "Bikoiztu",
+        "confirm": "Berretsi",
+        "remove": "Kendu"
     },
-    "Community": "",
+    "Community": "Komunitatea",
     "affiliate": {
         "gogPrompt": {
-            "title": "",
+            "title": "Babestu Heroic zure GOGeko erosketekin",
             "toggle": "",
             "description": ""
         },
         "humblePrompt": {
             "toggle": "",
             "description": "",
-            "title": ""
+            "title": "Babestu Heroic zure Humbleko erosketekin"
         }
     },
     "Accounts": "",
@@ -1989,34 +1989,34 @@
         "button": {
             "download": "Download",
             "sync": "Sinkronizatu",
-            "view": "",
-            "keep": "",
-            "upload": ""
+            "view": "Ikusi",
+            "keep": "Mantendu",
+            "upload": "Igo"
         },
         "column": {
-            "file": "Iragazkiarekin",
-            "modified": "",
-            "size": ""
+            "file": "Fitxategia",
+            "modified": "Aldatua",
+            "size": "Tamaina"
         },
         "count": {
-            "failed_other": "",
-            "failed_one": "",
-            "skipped_one": "",
-            "conflicts_other": "",
-            "conflicts_one": "",
-            "skipped_other": ""
+            "failed_other": "{{count}} huts eginda",
+            "failed_one": "{{count}} huts eginda",
+            "skipped_one": "{{count}} saltatuta",
+            "conflicts_other": "{{count}} gatazkan",
+            "conflicts_one": "{{count}} gatazkan",
+            "skipped_other": "{{count}} saltatuta"
         },
         "hint": {
             "checking": "",
             "cloudCopy": "",
             "firstUpload": "",
             "replaceCloud": "",
-            "lastSync": "",
-            "neverSynced": "",
+            "lastSync": "Azkenekoz {{when}}(e)an sinkronizatua",
+            "neverSynced": "Oraindik Heroic-etik sinkronizatu gabe",
             "discardCloud": "",
-            "fileCount_one": "",
+            "fileCount_one": "fitxategi {{count}} · {{size}}",
             "cloudEmpty": "",
-            "fileCount_other": ""
+            "fileCount_other": "{{count}} fitxategi · {{size}}"
         },
         "state": {
             "ok": "",
@@ -2026,22 +2026,22 @@
             "conflicts": "",
             "incomplete": ""
         },
-        "syncing": "",
+        "syncing": "Sinkronizatzen... itxaron.",
         "genericIssue": "",
         "noFiles": "",
         "section": {
-            "files": "",
+            "files": "Hodeiko fitxategiak",
             "actions": ""
         },
-        "pull": "",
+        "pull": "Deskargatu gordetakoak hodeitik",
         "keepLocal": "",
-        "back": "",
+        "back": "Itzuli",
         "sync": "",
         "keepCloud": "",
         "viewFiles": "",
-        "push": "",
-        "never": "",
-        "lastSync": ""
+        "push": "Igo lokalki gordetakoak hodeira",
+        "never": "Inoiz ez",
+        "lastSync": "Azken sinkronizatzea: {{when}}"
     },
     "support": {
         "donations": {
@@ -2115,7 +2115,7 @@
         "stage": {
             "globalSettings": "Ezarpen globalak",
             "perGameSettings": "",
-            "categories": "",
+            "categories": "Kategoria pertsonalizatuak",
             "playtime": "",
             "libraryCache": "",
             "sideloadLibrary": "",
@@ -2136,7 +2136,7 @@
             "categories_one": ""
         },
         "step6": {
-            "prefixPath": "Ardoaren aurrizkia",
+            "prefixPath": "Wine aurrizkia",
             "wine-downloadable": "Download",
             "prefixPathsHint": "",
             "installedOKHint": "",
@@ -2201,7 +2201,7 @@
             "failed": "",
             "pickDir": ""
         },
-        "categories": "",
+        "categories": "Kategoria pertsonalizatuak",
         "import": {
             "hint": "",
             "row": "",
@@ -2212,10 +2212,10 @@
             "filter": "",
             "none": "",
             "title": "",
-            "selectAll": "",
-            "selectAllGames": "",
+            "selectAll": "Hautatu dena",
+            "selectAllGames": "Hautatu joko guztiak",
             "selected": "",
-            "deselectAll": ""
+            "deselectAll": "Desautatu dena"
         },
         "platform-limitations": {
             "paths": "",
@@ -2268,7 +2268,7 @@
             "extrasSummary_other": "",
             "noBuild": "",
             "noBuildHint": "",
-            "title": "",
+            "title": "Hautatu instalatu beharreko fitxategiak",
             "extrasGroup": "",
             "loading": "",
             "extrasSummary_one": "",
@@ -2283,18 +2283,18 @@
     },
     "carousel": {
         "slide": "",
-        "show": "",
-        "roleDescription": "",
+        "show": "Erakutsi {{index}}. irudia",
+        "roleDescription": "karrusela",
         "pause": "",
-        "position": "",
+        "position": "{{index}} / {{total}}",
         "play": "",
-        "previous": "",
-        "next": "",
-        "close": "",
-        "loading": "",
-        "expand": ""
+        "previous": "Aurreko irudia",
+        "next": "Hurrengo irudia",
+        "close": "Itxi pantaila osoko ikuspegia",
+        "loading": "Irudia kargatzen",
+        "expand": "Ikusi irudia pantaila osoan"
     },
-    "uncategorized": "",
+    "uncategorized": "Kategoria gabe",
     "humble": {
         "thirty_two_bit": "",
         "no_executable": ""

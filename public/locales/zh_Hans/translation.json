@@ -33,10 +33,10 @@
         "fortnite_linux": {
             "continue_installation": "继续安装",
             "guide": "阅读 Linux 平台上的 Epic 安装指南",
-            "caveat": "",
-            "title": "",
-            "tracker_note": "",
-            "body": ""
+            "caveat": "《堡垒之夜》目前尚不支持 Steam Deck 和 SteamOS。",
+            "title": "Linux 版《堡垒之夜》测试版",
+            "tracker_note": "AreWeAntiCheatYet 可能仍将《堡垒之夜》列为不支持的游戏。",
+            "body": "Epic 已为 Linux 版《堡垒之夜》启用了 Easy Anti-Cheat 反作弊功能。在满足 Epic 下列要求的系统上，《堡垒之夜》可在 Heroic 中通过 Proton 兼容层运行：启用安全启动（使用发行版密钥）、支持 TPM 2.0 以及启用 IOMMU。"
         }
     },
     "box": {
@@ -55,8 +55,8 @@
         "error": {
             "add": {
                 "steam": {
-                    "body": "添加游戏 {{game}} 到 Steam 失败。错误信息：{{newLine}} {{error}}",
-                    "title": "添加错误"
+                    "body": "未能添加游戏 {{game}} 到 Steam 库。{{newLine}} {{error}}",
+                    "title": "添加时出错"
                 }
             },
             "credentials": {
@@ -78,13 +78,13 @@
                 "title": "游戏文件夹似乎已被删除，是否从安装列表中移除该游戏？"
             },
             "generic": {
-                "message": "一般错误信息",
+                "message": "通用错误信息",
                 "title": "选择要执行的 EXE"
             },
-            "launchAborted": "启动已中断",
+            "launchAborted": "启动已中止",
             "title": "错误",
             "uncaught-exception": {
-                "message": "发生了未捕获的异常：{{newLine}}{{error}}{{newLine}}{{newLine}}请在我们的 Github 仓库报告问题。",
+                "message": "发生了未捕获的异常：{{newLine}}{{error}}{{newLine}}{{newLine}}请在我们的 GitHub 仓库报告问题。",
                 "title": "发生了未捕获的异常！"
             },
             "update": {
@@ -100,7 +100,7 @@
                 "message": "Winetricks 在执行期间返回以下错误：{{newLine}}{{error}}",
                 "title": "Winetricks 错误"
             },
-            "moving": "迁移游戏时出错 {{error}}",
+            "moving": "迁移游戏时出错。错误信息：{{error}}",
             "ubisoft-connect": {
                 "message": "在游戏前缀中安装 Ubisoft Connect 失败。查看我们的 wiki 页面 https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/wiki/How-to-install-Ubisoft-Connect-on-Linux-and-Mac 来手动安装它。",
                 "title": "Ubisoft Connect"
@@ -113,11 +113,11 @@
                 "message": "Steam 安装失败！请仔细阅读说明并重试！ {{paragraph}} {{error}}",
                 "title": "Steam 错误",
                 "running": "Steam 正在运行。请退出 Steam 后重试，或者重启一次 Steam，以便 Heroic 在 Steam 运行时管理游戏快捷方式。",
-                "running-gamemode": "Heroic 需要重启一次 Steam 才能管理此设备上的 Steam 快捷方式。请重启 Steam 后重试。",
-                "exe-not-found": "当前路径 {{path}} 未找到游戏可执行文件",
-                "no-windows-build": "未找到启动该 Steam 游戏的任何 Windows 条目。",
+                "running-gamemode": "您需要重启一次 Steam，Heroic 才能管理当前设备的 Steam 快捷方式。请重启 Steam 后重试。",
+                "exe-not-found": "当前路径下未找到游戏的可执行文件，路径：{{path}}",
+                "no-windows-build": "未找到当前 Steam 游戏的任何 Windows 启动方式。",
                 "language-change": "无法更改游戏 {{game}} 的语言设置",
-                "language-change-unknown": "",
+                "language-change-unknown": "Aurelia 未报告具体原因。详情请见 Steam 日志。",
                 "wine-not-ready": "Wine 配置与当前游戏不兼容。"
             },
             "executableNotFound": "未找到可执行文件",
@@ -128,8 +128,8 @@
             },
             "remove": {
                 "steam": {
-                    "body": "从 Steam 移除游戏 {{game}} 失败。错误信息：{{newLine}} {{error}}",
-                    "title": "从 Steam 移除游戏时报错"
+                    "body": "未能从 Steam 库移除游戏 {{game}}。{{newLine}} {{error}}",
+                    "title": "从 Steam 库移除游戏时出错"
                 }
             },
             "steam-running": "Steam 正在运行，请退出 Steam 后重试。",
@@ -141,7 +141,7 @@
         "info": {
             "update": {
                 "changelog": "打开更新日志",
-                "detail": "是否选择后台下载更新？",
+                "detail": "是否允许后台下载更新？",
                 "message": "有新版本可用！",
                 "message-finished": "是否立即重启 Heroic？",
                 "title": "Heroic 游戏启动器",
@@ -172,7 +172,7 @@
         "select": {
             "button": "选择",
             "exe": "选择 EXE",
-            "script": "选择脚本……"
+            "script": "选择脚本…"
         },
         "shortcuts": {
             "message": "已添加到桌面与开始菜单",
@@ -218,8 +218,8 @@
             },
             "itchio": {
                 "installer": {
-                    "message": "Heroic 检测到 {{title}} 为安装版游戏（{{exe}}）。\n\nHeroic 会尝试将游戏静默安装到路径：\n{{path}}\n\n若稍后游戏仍然无法启动，请打开“游戏设置 > 高级 > 备选 EXE 程序”，然后选择正确的游戏可执行文件。\n\n继续安装？",
-                    "title": "检测到安装版游戏"
+                    "message": "Heroic 检测到游戏 {{title}} 还未安装（安装程序：{{exe}}）。\n\nHeroic 会尝试将游戏静默安装到路径：\n{{path}}\n\n若稍后游戏仍然无法启动，请打开“游戏设置 > 高级 > 备选 EXE 程序”，然后为游戏选取正确的可执行文件。\n\n是否继续？",
+                    "title": "检测到安装程序"
                 }
             },
             "steam": {
@@ -230,8 +230,8 @@
         "yes": "是",
         "dontShowAgain": "不再显示",
         "choose-nile-binary": "选择 Nile 二进制文件",
-        "changelog": "更改记录",
-        "postpone": "延迟",
+        "changelog": "更新日志",
+        "postpone": "稍后处理",
         "update": "更新",
         "launchAnyway": "仍要启动游戏",
         "shaderPreCachingDisabledMessage": "Steam 的 Shader 预缓存被禁用。请在桌面模式下于 Steam 设置中启用它确保游戏在 UMU 启动器下正常运行。",
@@ -328,7 +328,7 @@
                 "description": "如有其他文件正在下载，新添加的下载任务将在此排队等待。",
                 "title": "下载队列为空"
             },
-            "current": "此处会显示您的游戏安装/更新进度。"
+            "current": "此处显示您的游戏安装/更新进度。"
         },
         "pageSubtitle": "记录当前正在下载安装、即将进行和已完成的内容",
         "limit": {
@@ -366,7 +366,7 @@
         "unknown-error": "未知错误",
         "download-report": "",
         "install-info": {
-            "trying-again": "正在重试……",
+            "trying-again": "正在重试…",
             "still-unavailable": "仍然不可用。尝试刷新游戏库，或从“更多”页面清理缓存。",
             "description": "Heroic 无法从商店 {{store}} 加载游戏 {{game}} 的安装信息。",
             "title": "安装信息不可用",
@@ -400,7 +400,7 @@
         "show-full-message": "显示完整消息",
         "back-to-library": "返回游戏库",
         "report-issue": "前往 GitHub 反馈",
-        "preparing-report": "准备中……"
+        "preparing-report": "准备中…"
     },
     "favourites": "您的收藏",
     "game": {
@@ -442,7 +442,7 @@
         "platform": "平台",
         "show_all_games": "显示所有游戏",
         "show_available_games": "显示不可用的游戏",
-        "show_favourites_only": "仅显示收藏",
+        "show_favourites_only": "已收藏",
         "show_hidden": "显示隐藏项",
         "store": "过滤商店",
         "filters": "筛选",
@@ -467,9 +467,9 @@
         "filters_applied_other": "{{count}} 条过滤规则已应用",
         "categories_selected_one": "{{count}} 个分类已选中",
         "filters_applied_one": "{{count}} 条过滤规则已应用",
-        "show_bundles_only": "",
+        "show_bundles_only": "Humble Bundle 拥有的游戏",
         "show_free_only": "免费",
-        "show_itchio_software_only": ""
+        "show_itchio_software_only": "itch.io 拥有的游戏"
     },
     "help": {
         "amdfsr": "AMD FSR 1.0 全屏破解仅适用于 X11 下的 GE-Proton/TKG 版本。该功能不适用于 Valve 版 Proton 或上游 Wine 版本，并且不兼容 Wine-Wayland。",
@@ -510,7 +510,7 @@
             "part1": "Heroic 启动器会在以下文件夹中查找现有的 Wine/Proton/CrossOver：",
             "part2": "如果在其它位置，请使用软链接连接到其中一个文件夹"
         },
-        "disable_logs": "复选框切换为“开启”，可禁用大多数的日志信息写入（不包括关键信息）。请务必在上报任何问题之前关闭此设置。",
+        "disable_logs": "若勾选此复选框，可禁用大多数的日志写入操作（但始终会记入关键信息）。请务必在上报任何问题之前关闭此设置。",
         "dxvknvapi": "DXVK-NVAPI 是基于 DXVK 和 linux 原生 NVAPI 构建的 NVAPI 实现，它允许在 Nvidia GPU 上使用 DLSS。",
         "disablePlaytimeSync": "不再与指定游戏商店服务器同步游戏时长",
         "gamescope": {
@@ -522,7 +522,7 @@
             "upscaleHeight": "Gamescope 所设分辨率的高度。假定长宽比为 16:9。",
             "fpsLimiter": "Gamescope 帧率限制（比如 60）",
             "additionalOptions": "传递给 Gamescope 时附加的命令行标志。",
-            "forceGrabCursor": "总是使用相对鼠标模式而不是取决于指针可见性的翻转。（当程序一直失去焦点时有用）",
+            "forceGrabCursor": "始终使用相对鼠标模式，而不是根据光标可见性来切换模式（适用于应用程序频繁失去焦点的场景）。",
             "hdr": "启用 Gamescope 的 HDR 输出。显示器、合成器与游戏都必须支持 HDR。",
             "windowType": "Gamescope 如何显示游戏窗口。",
             "adaptiveSync": "若显示器支持，请启用游戏窗口的可变刷新率（VRR）。"
@@ -552,8 +552,8 @@
         },
         "msync": "Msync 旨在减少 wineserver 在 CPU 消耗巨大的游戏中的开销。开启它可能会改善受支持的 Linux 内核上的性能。",
         "download_proton_steam": "启用后，GE-Proton 将被直接下载到 Steam 兼容性工具目录，而非默认 Heroic 路径。它会使用上方“默认 Steam 路径”设置中设定的 Steam 路径。",
-        "dxfpslimit": "设置基于 DirectX (9-12) 的游戏的帧率上限",
-        "advertiseAvxForRosetta": "在 Apple Silicon Mac 机器上通过 Rosetta 运行 Windows 游戏时启用 AVX 指令集支持。这对于一些需要 AVX 支持的游戏如《死亡搁浅》等来说可能是必需的。",
+        "dxfpslimit": "设置基于 DirectX 的游戏的帧率上限（DirectX 9/10/11/12）",
+        "advertiseAvxForRosetta": "在 Apple Silicon Mac 上通过 Rosetta 运行 Windows 游戏时，启用 AVX 指令集支持。可能用于需要 AVX 支持的游戏（如《死亡搁浅》）。",
         "wine-hdr": "HDR 提供更明亮的高潮和更深的对比增强色彩。要让 HDR 工作，显示器和游戏都必须支持 HDR。",
         "wine-wayland": "Wine-Wayland 驱动支持在 Wayland 显示协议下原生运行游戏。该功能仍处于实验阶段，可能会导致部分游戏无法正常运行。对于 GE-Proton / Proton-CachyOS 版本，使用 `PROTON_ENABLE_WAYLAND` 变量开启功能；Valve 版 Proton 可能会忽略该变量。",
         "analytics": "允许 Heroic 收集所有匿名使用数据，以帮助改进应用。需要重启才能生效。",
@@ -726,11 +726,11 @@
         "moving": "正在迁移游戏",
         "new-heroic-version": "新的 Heroic 版本已发布！",
         "refresh": {
-            "error": "无法从上游获取发布信息，可能是由于 Github API 的限制！请稍后再试。"
+            "error": "无法从上游获取发布信息，可能触发了 GitHub API 请求频率限制！请稍后再试。"
         },
         "uninstalled": "卸载成功",
         "update": {
-            "canceled": "已取消更新",
+            "canceled": "更新已取消",
             "finished": "更新已完成",
             "started": "更新已开始",
             "failed": "更新失败",
@@ -743,8 +743,8 @@
     "offline-message": {
         "hint": "正在测试与下列域名的连通性：{{newline}}github.com{{newline}}gog.com{{newline}}store.epicgames.com{{newline}}cloudflare-dns.com",
         "ignore": "忽略",
-        "offline": "无连接",
-        "offline-retry-in": "无连接。即将在 {{seconds}} 秒后重试。",
+        "offline": "离线",
+        "offline-retry-in": "已离线。即将在 {{seconds}} 秒后重试联网。",
         "retrying": "重试",
         "hint-label": "连通性测试详情"
     },
@@ -829,12 +829,12 @@
     },
     "platforms": {
         "linux": "Linux",
-        "mac": "mac",
+        "mac": "Mac",
         "win": "Windows",
         "browser": "浏览器"
     },
-    "please-wait": "请稍等……",
-    "progress": "Progress",
+    "please-wait": "请稍等…",
+    "progress": "进度",
     "queue": {
         "label": {
             "canceled": "已取消",
@@ -846,7 +846,7 @@
             "remove": "从下载中删除",
             "pause": "暂停下载",
             "resume": "恢复下载",
-            "paused": ""
+            "paused": "已暂停"
         }
     },
     "Recent": "最近游玩",
@@ -878,13 +878,13 @@
         "eosOverlay": {
             "cancelInstall": "取消",
             "checkForUpdates": "检查更新",
-            "checkingForUpdates": "检查更新中...",
+            "checkingForUpdates": "正在检查更新…",
             "currentVersion": "当前版本： {{version}}",
             "disable": "禁用",
             "enable": "启用",
             "install": "安装",
             "installed": "EOS overlay 已安装",
-            "installing": "正在安装 EOS overlay……",
+            "installing": "正在安装 EOS overlay…",
             "latestVersion": "最新版：{{version}}",
             "notInstalled": "EOS overlay 未安装",
             "notInstalledMsg": "EOS overlay 未安装。 是否立即安装？",
@@ -893,7 +893,7 @@
             "removeConfirm": "确认卸载 EOS Overlay？",
             "removeConfirmTitle": "确认删除 EOS overlay",
             "updateNow": "更新",
-            "updating": "更新中...",
+            "updating": "正在更新…",
             "description": "Epic 的游戏内叠加层，某些 Epic 游戏需要它才能查看好友和成就"
         },
         "esync": "启用 Esync (legacy)",
@@ -931,7 +931,7 @@
                 "upload-date": "上传日期",
                 "uploading": {
                     "title": "上传中",
-                    "content": "正在上传日志……"
+                    "content": "正在上传日志…"
                 },
                 "confirm": {
                     "content": "确认上传日志文件“{{name}}”？",
@@ -957,7 +957,7 @@
                 "zoom": "Zoom 日志",
                 "itchio": "itch.io 日志",
                 "steam": "Steam / Aurelia 日志",
-                "humble": ""
+                "humble": "Humble Bundle 日志"
             },
             "show-uploads": "显示已上传的日志文件",
             "error": "读取日志文件时发生内部错误",
@@ -1009,13 +1009,13 @@
         "autodxvknvapi": "自动在前缀中安装并更新 DXVK-NVAPI",
         "experimental_features": {
             "enableNewShinyFeature": "新功能",
-            "enableNewDesign": "新设计",
+            "enableNewDesign": "全新设计",
             "enableHelp": "帮助组件",
             "automaticWinetricksFixes": "自动应用已知的修复",
             "umuSupport": "将 umu 用作 Proton 运行时",
             "cometSupport": "Comet 支持",
             "zoomPlatform": "Zoom 平台支持（仅 Linux）",
-            "steamExperimentalSupport": ""
+            "steamExperimentalSupport": "Steam 集成（实验性）"
         },
         "disablePlaytimeSync": "停用游戏时长同步",
         "gamescope": {
@@ -1048,7 +1048,7 @@
                 "understand": "我明白了",
                 "message": "即使反作弊组件损坏或拒绝，游戏或许仍能运行，但多人模式将无法正常工作。若您在了解相关风险后仍选择安装游戏，您将无法获得后续技术支持。"
             },
-            "label": "允许在反作弊组件或拒绝时安装游戏"
+            "label": "允许在反作弊组件损坏或拒绝时安装游戏"
         },
         "disableUMU": "禁用 UMU",
         "custom_css": {
@@ -1091,7 +1091,7 @@
         "scripts": "脚本",
         "enable-quick-sync-menu": "在游戏页上开启“快速保存—同步”菜单",
         "disable_gog_presence": "禁用 GOG Presence 更新",
-        "start-in-console-mode": "以全屏模式启动",
+        "start-in-console-mode": "以主机模式启动",
         "nvidiaprime": {
             "description": "PRIME GPU 分载（NVIDIA Optimus / AMD 混合显卡）"
         },
@@ -1104,16 +1104,16 @@
         "tools": {
             "open": "打开",
             "selectExe": "选择 EXE",
-            "running": "正在运行……"
+            "running": "正在运行…"
         },
         "minimizeOnLaunch": {
             "description": "游戏启动后，将 Heroic 置于后台运行"
         },
-        "autodxvk-description": "",
+        "autodxvk-description": "将 DirectX 9/10/11 调用转换为 Vulkan 调用，以获得更好的性能",
         "framelessWindow": {
             "description": "隐藏原生标题栏，改用 Heroic 自带的窗口控件"
         },
-        "start-in-console-mode-description": "以全屏模式启动 Heroic（专为控制器打造）",
+        "start-in-console-mode-description": "以主机模式启动 Heroic（专为控制器打造）",
         "msync-description": "使用 macOS 同步原语以加速多线程游戏",
         "winecfg": {
             "description": "打开该前缀的 Wine 配置面板"
@@ -1122,7 +1122,7 @@
             "enableHelp": "显示应用内帮助面板，实时说明鼠标悬停处的设置",
             "cometSupport": "启用 GOG Galaxy 的成就、多人模式等功能",
             "zoomPlatform": "",
-            "steamExperimentalSupport": ""
+            "steamExperimentalSupport": "在 macOS 和 Flatpak 上启用 Steam 集成。目前该功能尚不稳定，可能无法正常工作。"
         },
         "autoUpdateGames-description": "及时下载游戏更新",
         "analytics": {
@@ -1144,17 +1144,17 @@
         "hideChangelogsOnStartup-description": "隐藏 Heroic 更新后的发行日志",
         "disableGOGAffiliate": "停用 GOG 返利链接",
         "allow-broken-anticheat": {
-            "description": "即使已知某些游戏的反作弊系统在此系统上无法正常工作，您也允许安装这些游戏"
+            "description": "您已了解某些游戏的反作弊组件在您的系统上无法正常运行，但您仍然允许安装此类游戏"
         },
-        "autovkd3d-description": "",
+        "autovkd3d-description": "将 DirectX 12 调用转换为 Vulkan 调用",
         "disableController": {
             "description": "禁用 Heroic 游戏手柄输入支持"
         },
         "addgamestosteam-description": "安装游戏时，添加快捷方式到 Steam 库中",
         "mangohud-description": "",
         "advertiseAvxForRosetta-description": "",
-        "ignoreGameUpdates-description": "即使有新版本可用，也绝不允许游戏更新",
-        "autodxvknvapi-description": "",
+        "ignoreGameUpdates-description": "永久忽略游戏更新（即使有新版本可用）",
+        "autodxvknvapi-description": "将 NVIDIA 的 DLSS 等功能开放给通过 DXVK 运行的游戏",
         "disableDiscounts": "停用“优惠”页",
         "exit-to-tray-description": "Heroic 不会退出，而是在系统托盘保持运行",
         "playtimeSync": {
@@ -1173,10 +1173,10 @@
             "description": "停止分享你正在和朋友游玩的 GOG 游戏"
         },
         "enableFSRHack-description": "适用于 DirectX 游戏（仅支持 X11）的传统全屏超分功能",
-        "offlinemode-description": "不连接商店，直接启动游戏",
+        "offlinemode-description": "不连接商店，离线启动游戏",
         "checkForUpdatesOnStartup-description": "每次打开应用时，检查 Heroic 版本更新",
         "disableUMU-description": "不再通过 UMU Launcher 启动，而是直接启动 Proton",
-        "gamemode-description": "要求系统提高游戏运行优先级",
+        "gamemode-description": "请求系统优先处理正在运行的游戏",
         "alt-aurelia-bin": "选择备选 Aurelia 二进制文件",
         "steamLaunchTarget": {
             "downloadBuild": "下载",
@@ -1202,7 +1202,7 @@
             "signInOpened": "请在 Windows Steam 窗口中进行登录。页面将自动更新。",
             "openingFailed": "Windows Steam 启动失败。请查看日志并重试。",
             "signIn": "登录 Windows Steam",
-            "opening": "正在启动 Windows Steam……"
+            "opening": "正在启动 Windows Steam…"
         },
         "disableGOGAffiliateDescription": "若返利链接未停用，您可以通过在 Heroic 中购买 GOG 游戏来支持项目开发。",
         "addgamestosteam-real-description": "添加所有已安装游戏的快捷方式到您的 Steam 库中。",
@@ -1232,7 +1232,7 @@
         "umuGameId": "",
         "maxSaveBackupSize": "备份大小限制",
         "disableGuideButton": {
-            "description": "禁止通过“Guide/PS”键进入全屏模式。您仍然可以从游戏库界面的全屏开关进入全屏模式。"
+            "description": "禁止通过“Guide/PS”键进入主机模式。您仍可以从游戏库中的入口进入主机模式。"
         },
         "backups-empty": "",
         "wineprefix-save-warning": "若更改 Wine 前缀或 Wine/Proton 版本，Heroic 可能丢失游戏数据的保存位置。请在启动游戏前检查“云存档”标签页。",
@@ -1244,20 +1244,20 @@
         "backups-error-failed": "",
         "backupSaves": "每次同步时备份存档",
         "backups-already-current-title": "",
-        "enable-controller-in-console-mode": "总是启用全屏模式中的控制器支持",
+        "enable-controller-in-console-mode": "始终启用主机模式下的控制器支持",
         "backups-already-current-body": "",
         "backups-restored-body": "",
         "gamepad-deadzone": "摇杆死区",
-        "fsr4Upgrade-description": "若游戏支持，游戏的 FSR 3.1 DLL 组件将被替换为 FSR 4 组件",
+        "fsr4Upgrade-description": "若游戏支持，游戏的 FSR 3.1 DLL 将被替换为 FSR 4 DLL",
         "backupSize": "",
-        "dlssUpgrade-description": "",
+        "dlssUpgrade-description": "使用新版 DLSS 和 Streamline DLL，包括多帧生成等功能",
         "backups-error-incomplete": "",
         "backups-restored-title": "",
         "fsr4Upgrade": "将 FSR 3.1 升级到 FSR 4",
         "backupSaves-description": "每次同步时都备份更改过的存档文件",
         "backups-error-location": "",
-        "disable_guide_button": "禁用全屏模式的快捷键",
-        "dlssUpgrade": "",
+        "disable_guide_button": "停用进入主机模式的快捷键",
+        "dlssUpgrade": "升级 DLSS / Streamline",
         "backups-restore-button": "",
         "backups-restore": "",
         "steam_linux_runtime": {
@@ -1268,28 +1268,28 @@
         },
         "windowsSteamRuntime": {
             "openFailed": "Windows Steam 启动失败。",
-            "checking": "检查中……",
+            "checking": "检查中…",
             "loginOpened": "请先在 Windows Steam 窗口中登录，然后刷新此页面。",
             "notInstalled": "Windows Steam 尚未安装。请先完成安装，以便在 macOS 上畅玩受 Steam-DRM 保护的 Windows 游戏。",
             "running": "Windows Steam 已启动。请在对应窗口中进行登录。",
             "notSignedIn": "Windows Steam 已安装，但尚未登录。",
             "install": "安装 Windows Steam",
-            "opening": "正在启动 Steam……",
+            "opening": "正在启动 Windows Steam…",
             "signIn": "登录 Windows Steam",
             "ready": "Windows Steam 已准备就绪。",
             "unsupported": "当前版本的 Aurelia 不支持 Windows Steam。",
             "openingFailed": "Windows Steam 启动失败。请查看日志并重试。",
             "installDone": "Windows Steam 已安装。启动前请先登录。",
             "runnerMissing": "",
-            "wineVersionAutomatic": "",
+            "wineVersionAutomatic": "自动（推荐）",
             "wineVersionDescription": "",
-            "stop": "",
-            "blackWindow": "",
-            "stopped": "",
+            "stop": "停止 Windows Steam",
+            "blackWindow": "若 Steam 窗口保持黑屏状态，请停止 Windows Steam 服务并重试。",
+            "stopped": "Windows Steam 已停止。",
             "wineVersionInstalled": "",
             "runnerSaved": "",
             "wineVersion": "",
-            "prefix": ""
+            "prefix": "前缀：{{path}}"
         },
         "units": "单位",
         "steamPlatformSwitchInstall-description": "若您已指定 Steam 游戏的 Linux 或 Windows 版本，游戏将在您关闭游戏设置时自动开始下载，而不用推迟到下次启动时进行",
@@ -1298,9 +1298,9 @@
         "aureliaLinuxRuntime": {
             "none": "无（在主机运行）",
             "host": "无容器",
-            "label": "",
-            "auto": "",
-            "autoNative": ""
+            "label": "Steam Linux Runtime",
+            "auto": "自动",
+            "autoNative": "自动（{{name}}）"
         },
         "legendary-api-timeout": "Epic API 超时时间（秒）",
         "units-option-mb": "{{unit}}（十进制）",
@@ -1308,18 +1308,18 @@
         "units-option-mib": "{{unit}}（二进制）",
         "units-info": "1 {{mib}} = 1,048,576 字节，而 1 {{mb}} = 1,000,000 字节。因此在相同大小或速度下，以 {{mb}} 显示的数值会高出约 5%。",
         "steamPlatformSwitchInstall": "平台切换时，立即下载 Steam 游戏版本",
-        "aurelia-idle-timeout-description": "",
+        "aurelia-idle-timeout-description": "Aurelia 的后台服务可以保证您的 Steam 会话随时准备就绪，并在闲置时自动停止服务。当有下载或迁移任务时，该服务会保持运行。若服务正在运行，您的更改将在一分钟内生效。若选择“退出 Heroic 时”停止服务，则服务会在您退出 Heroic 时停止运行。",
         "disableHumbleAffiliate": "停用 Humble 返利链接",
-        "aurelia-idle-timeout-minutes_other": "",
-        "aurelia-idle-timeout-heroic": "",
-        "aurelia-idle-timeout-minutes_one": "",
-        "aurelia-idle-timeout": "",
+        "aurelia-idle-timeout-minutes_other": "闲置 {{count}} 分钟后",
+        "aurelia-idle-timeout-heroic": "退出 Heroic 时",
+        "aurelia-idle-timeout-minutes_one": "闲置 {{count}} 分钟后",
+        "aurelia-idle-timeout": "停止 Steam 后台服务的时机",
         "disableHumbleAffiliateDescription": "若返利链接未停用，您可以通过在 Heroic 中购买 Humble Bundle 游戏来支持项目开发。",
-        "aurelia-idle-timeout-never": "从未同步过"
+        "aurelia-idle-timeout-never": "从不停止"
     },
     "settings": {
         "battlEyeRuntime": {
-            "installing": "安装 BattlEye 运行时中...",
+            "installing": "正在安装 BattlEye runtime…",
             "name": "BattlEye 反作弊运行时库（legacy）",
             "hint": ""
         },
@@ -1329,17 +1329,17 @@
         "default_hint": "本小节仅用于更改游戏安装时的默认设置。若您想更改已安装游戏的设置，请前往游戏页面进行设置。",
         "eacRuntime": {
             "gameModeRequired": {
-                "message": "需要 GameMode 才能让 EAC runtime 在 Flatpak 上工作。是否立即启用 GameMode？",
-                "title": "必须启用 GameMode"
+                "message": "为了让 EAC runtime 在 Flatpak 上正常运行，必须启用 GameMode。是否立即启用？",
+                "title": "需要 GameMode"
             },
-            "installing": "安装 EAC 运行时中...",
-            "name": "EasyAntiCheat 运行时库（legacy）",
+            "installing": "正在安装 EAC runtime…",
+            "name": "EasyAntiCheat runtime (legacy)",
             "hint": ""
         },
         "gameMode": {
             "eacRuntimeEnabled": {
-                "message": "EAC 已启用，但其依赖 GameMode 才能正常运行。是否同时禁用 EAC 和 GameMode？",
-                "title": "EAC 运行时已启用"
+                "message": "EAC runtime 已启用，但其依赖 GameMode 才能正常运行。是否同时禁用 EAC runtime 和 GameMode？",
+                "title": "EAC runtime 已启用"
             }
         },
         "log": {
@@ -1403,7 +1403,7 @@
             "searchMsg": "正在搜索 Gamescope 可执行文件。"
         },
         "offline": {
-            "warning": "本游戏未明确允许离线模式，如需开启后果自负。开启后，游戏可能无法正常运行。"
+            "warning": "当前游戏未明确允许离线模式。如需开启，请自行承担风险，游戏也可能无法正常运行。"
         },
         "advanced": {
             "clearCache": {
@@ -1484,7 +1484,7 @@
             "gamescopeLimiter": "帧率限制",
             "legacySync": "同步"
         },
-        "open-game-settings-file-hint": "",
+        "open-game-settings-file-hint": "点击打开游戏设置文件",
         "pageSubtitle": {
             "log": "读取与分享 Heroic 日志",
             "games_settings_defaults": "",
@@ -1499,8 +1499,8 @@
         "gamepad": {
             "button": {
                 "back": "返回",
-                "guide": "全屏模式",
-                "reset": "重设为默认",
+                "guide": "主机模式",
+                "reset": "恢复默认",
                 "prevPage": "上一页",
                 "unbound": "未绑定",
                 "alt": "开始游戏 / 安装游戏",
@@ -1549,7 +1549,7 @@
     "sidebar": {
         "collapse": "收起侧栏",
         "uncollapse": "展开侧栏",
-        "console": "全屏模式",
+        "console": "主机模式",
         "storesLogin": "存储登录信息"
     },
     "status": {
@@ -1611,19 +1611,19 @@
         }
     },
     "wine": {
-        "actions": "动作",
+        "actions": "操作",
         "manager": {
             "link": "Wine 管理器",
             "not-found": "未找到匹配的 Wine 版本，请点击刷新图标重试。",
             "title": "Wine 管理器",
-            "unzipping": "解压",
-            "search": "搜索版本……",
+            "unzipping": "解压中",
+            "search": "查找版本…",
             "loading": "加载中...",
             "open_folder": "打开文件夹",
             "update": "更新",
             "settings": "设置",
             "no-results": "未找到匹配的 Wine 版本。",
-            "subtitle": "下载并管理 Heroic 可以使用的 Wine、Proton 和 CrossOver 构建版本"
+            "subtitle": "下载并管理 Heroic 可用的 Wine/Proton/CrossOver 构建版本"
         },
         "release": "发行日期",
         "size": "大小",
@@ -1654,7 +1654,7 @@
         "search": "搜索字体或组件",
         "nothingYet": "Winetricks 尚未安装任何内容",
         "installed": "已安装组件：",
-        "loading-available": "正在加载可用组件……",
+        "loading-available": "正在加载可用组件…",
         "no-components": "无可用组件"
     },
     "window": {
@@ -1665,16 +1665,16 @@
     },
     "category-settings": {
         "remove-category": "删除分类",
-        "delete-question": "这将永久删除此分类，它将从所有游戏的分类标签中移除。确认继续？",
+        "delete-question": "若继续操作，当前分类将被永久性删除，并从所有游戏的分类标签中移除。确认继续？",
         "new-category": "新分类",
         "add-new-category": "添加新分类",
         "cancel": "取消",
         "warning": "警告"
     },
     "wineExplanation": {
-        "proton-ge": "GE-Proton 是 Glorious Eggroll 创建的 Proton 变体。该变体意在用于 Steam 中，但某些 Steam 之外的游戏也许可以和它更好地配合。它提供大多是用于故障排除的无用日志。",
+        "proton-ge": "GE-Proton 是由 Glorious Eggroll 开发的 Proton 变体。它旨在与 umu launcher（Heroic 默认启动器）配合使用。",
         "gpt": "Game Porting Toolkit 由苹果公司开发，推荐用于搭载 M1+ 芯片的 Apple Silicon Mac，且对于使用 DX12 的新游戏效果最佳。",
-        "wine-crossover": "Wine-Crossover 基于 Crossover 开源 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏。",
+        "wine-crossover": "Wine-Crossover 基于 Crossover 内置的开源 Wine 项目开发，推荐用于 Intel Mac 以及使用 DX11 或更早版本的游戏。",
         "wine-staging-macos": "Wine-Staging-macOS 基于主线 Wine 项目，推荐用于 Intel Mac 以及 DX11 或更早版本的游戏，尤其是与 DXMT 工具配合使用时效果更佳。",
         "proton-cachyos": "Proton-CachyOS 是由 CachyOS 团队维护的 Proton 变体，包含 DXVK-Sarek、D7VK 等额外工具。"
     },
@@ -1689,7 +1689,7 @@
     "adtraction-locked": {
         "dont-show-again": "不再显示",
         "title": "Adtraction 域名被屏蔽",
-        "description": "域名 track.adtraction.com 似乎无法加载或者已被屏蔽。借助 Adtraction 服务，您在 GOG 商店的任何购买行为都将化为对 Heroic 的经济支持。如果您希望贡献一份力量，请考虑解除对此域名的屏蔽。"
+        "description": "看起来无法访问 track.adtraction.com，该域名可能被屏蔽。有了 Adtraction 服务，您在 GOG 商店的每一笔交易都将化为对 Heroic 的经济支持。如果您希望为 Heroic 贡献一份力量，请考虑解除对该域名的屏蔽。"
     },
     "categories-manager": {
         "confirm-rename": "确认将 {{oldName}} 重命名为 {{newName}}",
@@ -1711,32 +1711,32 @@
                 "title": "享受游戏！"
             },
             "filters": "使用这些选项按商店、平台、收藏和更多维度过滤游戏。",
-            "search": "搜索功能会在您输入时筛选游戏库，并按名称给出游戏建议。在游戏库的任意位置按 / 键即可激活，按 Esc 键即可退出。",
+            "search": "“搜索”功能会在您输入时实时筛选游戏库，并按名称推荐游戏。在游戏库的任意位置按 / 键即可激活，按 Esc 键即可退出。",
             "sortInstalled": "按安装状态分类游戏。",
             "sortOptions": "单击此处按字母分类游戏。",
             "welcome": {
                 "intro2": "如果游戏库为空，请用侧边栏的“管理账号”登录你的账号或用上方的“添加游戏”按钮添加自己的游戏。",
                 "title": "欢迎来到 Heroic！",
                 "title2": "管理游戏库！",
-                "intro": "您的游戏库将所有已关联的游戏商店整合在一起。这是您最常用的区域。"
+                "intro": "您的游戏库整合了所有已关联的游戏商店内容。这是您最常用的区域。"
             },
             "viewToggle": "选择游戏视图样式是网格还是列表。",
             "categories": "将游戏分入不同类别保持整洁。",
             "addGame": "单击此处将你自己的游戏或应用添加到库中。基本啥都行，即使是浏览器 URLs。",
             "refresh": "刷新库检查新游戏或更新。",
-            "gameCard": "单击卡片即可打开游戏页面，您可在此安装游戏、启动游戏和调整设置。右键单击卡片可打开快捷菜单，包括安装、编辑、收藏、隐藏等功能。",
+            "gameCard": "单击卡片即可打开游戏页面，您可在此安装游戏、启动游戏和调整设置。右键单击卡片即可打开快捷菜单，包括安装、编辑、收藏、隐藏等功能。",
             "steamInstall": "使用此按钮安装 Windows 版 Steam，并通过 Crossover、Wine 或 GPTK 玩你的 Windows 游戏。",
             "searchTitle": "搜索",
-            "sectionActionsTitle": "全屏模式与添加游戏",
-            "filterControls": "",
+            "sectionActionsTitle": "主机模式与添加游戏",
+            "filterControls": "这里包含了“分类”与“筛选器”的功能区。“分类”区域可以用复选框勾选分类，并显示已选中的数量；“筛选器”区域可以筛选商店、平台和其他内容，并显示已激活的数量。",
             "welcomeTitle": "您的游戏库",
-            "gameCardTitle": "",
+            "gameCardTitle": "游戏卡片",
             "endTitle": "玩得开心！",
-            "sectionActions": "选择“全屏模式”会进入全屏界面（支持控制器）。选择“添加游戏”会启动向导，可以添加侧载应用程序、可执行文件、脚本文件或网页 URL 等。",
-            "filterControlsTitle": "",
-            "actions": "该功能区可以：切换游戏库布局（网格/列表），切换首字母排序，优先显示已安装的游戏，启用首字母筛选，刷新你的游戏库，以及重新开始入门指南。",
-            "empty": "您的游戏库目前为空。请使用侧边栏的“商店”进行登录，或者使用“添加游戏”加载任何您想读取的本地游戏，或者从“设置”里恢复 Heroic 备份数据。",
-            "actionsTitle": "",
+            "sectionActions": "选择“主机模式”会进入全屏界面（支持控制器）。选择“添加游戏”会启动向导，可以添加侧载应用程序、可执行文件、脚本文件或网页 URL 等。",
+            "filterControlsTitle": "分类与筛选器",
+            "actions": "该功能区可以：切换布局（网格/列表），切换首字母排序，置顶显示已安装的游戏，启用首字母筛选，刷新游戏库，以及再来一遍入门指南。",
+            "empty": "您的游戏库目前为空。您可以前往侧边栏的“商店”页面进行登录，或者使用“添加游戏”来侧载您想读取的任何游戏，或者从“设置”里恢复 Heroic 备份数据。",
+            "actionsTitle": "库操作",
             "emptyTitle": "让我们把游戏库填满"
         },
         "sidebar": {
@@ -1759,7 +1759,7 @@
             "generalTitle": "常规",
             "welcomeTitle": "欢迎来到 Heroic",
             "communityIntro": "在“社区”分组可以查看 Heroic 使用文档、Discord 服务器和“支持我们”页面。",
-            "general": "在“常规”分组可以查看游戏库、游戏商店、优惠信息、下载界面、辅助功能以及 Heroic 设置，底部有“退出”按钮。",
+            "general": "在“常规”分组可以查看游戏库、游戏商店（登录也在这里）、优惠信息、下载界面、辅助功能以及 Heroic 设置，底部有“退出”按钮。",
             "versionTitle": "版本更新与帮助",
             "communitySectionTitle": "社区"
         },
@@ -1781,7 +1781,7 @@
             "pt1": "Heroic 会收集所有匿名数据以改进应用。",
             "pt2": "Heroic 采用自托管的开源服务平台 Plausible Analytics 收集基本数据，包括：应用版本、操作系统、系统架构、Linux 分发版本、关联的游戏商店、所在国家/地区。",
             "pt3": "Heroic 从不收集任何个人信息，包括用户名、IP 地址或电子邮箱。",
-            "pt4": "由于资源与用户反馈信息有限，上述数据能帮助我们调整后续开发计划。",
+            "pt4": "由于资源有限以及需要用户反馈，收集上述数据可以帮助我们调整后续开发计划的重点。",
             "pt5": "Plausible Analytics 严格遵守 GDPR、CCPA 和 PECR 的要求。",
             "pt6": "为提升数据透明度，您可以在 Heroic 的日志中查看我们收集的数据。",
             "pt7": "您可以在应用设置中随时更改这一设置。"
@@ -1791,7 +1791,7 @@
     "amazon-luna": "Amazon Luna",
     "zoom-store": "Zoom 商店",
     "launch": {
-        "options": "启动选项..."
+        "options": "启动选项…"
     },
     "discounts": {
         "region": {
@@ -1866,14 +1866,14 @@
             "ratingDesc": "评分（从高到低）",
             "discount": "最大折扣"
         },
-        "noMatches": "",
+        "noMatches": "未找到符合当前筛选条件的游戏。",
         "aria": {
             "pagination": "",
             "rating": "评分 {{rating}}（满分10分）"
         },
         "error": "无法获取优惠信息，请稍后再试。",
         "empty": "目前没有游戏打折。",
-        "loading": "",
+        "loading": "正在加载折扣游戏…",
         "title": "GOG 优惠",
         "pagination": {
             "prev": "上一页"
@@ -1928,7 +1928,7 @@
             "hintSuffix": "持续 3 秒后退出",
             "hintPrefix": "长按"
         },
-        "quit": "退出全屏模式",
+        "quit": "退出主机模式",
         "hints": {
             "launch": "启动",
             "sort": "排序",
@@ -1949,19 +1949,19 @@
         "empty": "暂无已安装的游戏可供显示。请先安装一些游戏。",
         "games": "已安装的游戏",
         "quitApp": "退出应用",
-        "loading": "正在加载游戏库……",
+        "loading": "正在加载游戏库…",
         "cancelInstall": {
             "title": "确认取消安装？",
-            "message": "游戏安装中。是否取消安装？"
+            "message": "游戏正在进行安装。确认取消？"
         },
         "cancelUpdate": {
-            "title": "是否取消更新？",
-            "message": "游戏下载中。是否取消正在进行的更新？"
+            "title": "确认取消更新？",
+            "message": "游戏正在下载。确认取消当前更新？"
         },
         "install": {
             "platform": "平台",
             "title": "安装游戏",
-            "wineLoading": "加载中……",
+            "wineLoading": "加载中…",
             "path": "安装到",
             "wineMissing": "未选择路径",
             "wine": "Wine"
@@ -1970,14 +1970,14 @@
             "message": "这款游戏已在下载队列中。是否从队列里移除？"
         },
         "confirm": {
-            "enter": "进入全屏模式",
-            "message": "全屏模式是一套支持控制器操作的全屏界面。侧边栏与窗口边框将被隐藏。",
-            "title": "确认进入全屏模式？"
+            "enter": "进入主机模式",
+            "message": "主机模式是一套专为控制器打造的全屏界面。侧边栏与窗口边框将被隐藏。",
+            "title": "确认进入主机模式？"
         },
         "launchErrorNotLoggedIn": "游戏启动失败。您必须先登录 Steam。",
         "launchError": "游戏启动失败。请查询日志以了解详情。",
         "launchErrorPrefix": "无法启动游戏：",
-        "quitting": "正在退出全屏模式",
+        "quitting": "正在退出主机模式",
         "close": {
             "hintSuffix": "持续 3 秒后退出游戏"
         },
@@ -2003,12 +2003,12 @@
         "gogPrompt": {
             "title": "通过 GOG 交易来支持 Heroic",
             "toggle": "启用 GOG 返利链接",
-            "description": ""
+            "description": "当您通过 Heroic 访问 GOG 商店时，Heroic 可以提供 GOG 返利链接。您用 Heroic 的链接购买商品后，GOG 会给我们少量佣金——而您无需支付任何额外费用。我们不会查看或追踪您的交易记录（GOG 只知道这笔交易来自 Heroic）。该功能默认关闭，您可以随时在 Heroic 的高级设置中开启。"
         },
         "humblePrompt": {
             "toggle": "启用 Humble Bundle 返利链接",
-            "description": "",
-            "title": ""
+            "description": "当您通过 Heroic 访问 Humble Bundle 商店时，Heroic 可以提供 Humble Bundle 返利链接。您用 Heroic 的链接购买商品后，Humble 会给我们少量佣金——而您无需支付任何额外费用。我们不会查看或追踪您的交易记录。该功能默认关闭，您可以随时在 Heroic 的高级设置中开启。",
+            "title": "通过 Humble 交易来支持 Heroic"
         }
     },
     "Accounts": "",
@@ -2084,7 +2084,7 @@
             "size": "大小",
             "modified": "修改日期"
         },
-        "never": "从未同步过",
+        "never": "未同步",
         "count": {
             "failed_other": "{{count}} 个失败",
             "failed_one": "{{count}} 个失败",
@@ -2094,21 +2094,21 @@
             "skipped_other": "{{count}} 个被跳过"
         },
         "hint": {
-            "checking": "正在检查 Steam 云同步……",
+            "checking": "正在检查 Steam 云同步…",
             "cloudCopy": "{{when}} 的云存档",
             "firstUpload": "创建第一份云存档",
             "replaceCloud": "替换 {{when}} 的云存档",
             "lastSync": "上次同步：{{when}}",
-            "neverSynced": "暂未从 Heroic 同步",
+            "neverSynced": "尚未从 Heroic 同步",
             "discardCloud": "丢弃 {{when}} 的云存档",
             "fileCount_one": "{{count}} 个文件 · {{size}}",
-            "cloudEmpty": "Steam 云端目前为空",
+            "cloudEmpty": "Steam 云端数据目前为空",
             "fileCount_other": "{{count}} 个文件 · {{size}}"
         },
         "state": {
             "ok": "Steam 云存档已是最新",
             "failed": "Steam 云同步失败",
-            "syncing": "正在同步 Steam 云存档……",
+            "syncing": "正在同步 Steam 云存档…",
             "unknown": "Steam 云存档尚未同步",
             "conflicts": "Steam 云存档与本机存档发生冲突",
             "incomplete": "Steam 云同步未完成"
@@ -2157,25 +2157,25 @@
         },
         "step3": {
             "title": "全局设置",
-            "overwrite": "",
+            "overwrite": "覆盖当前全局设置",
             "playtime_one": "",
-            "none": "",
+            "none": "当前备份不包含全局设置。",
             "playtimeHint": "",
-            "categories_other": "",
+            "categories_other": "导入自定义分类 (共 {{count}})",
             "playtime_other": "",
-            "overwriteBody": "",
-            "categoriesHint": "",
+            "overwriteBody": "默认关闭。若开启，Heroic 的当前设置将被替换为备份中的设置。",
+            "categoriesHint": "您当前的自定义分类将被替换为备份中的分类。",
             "toggle": "导入全局设置",
-            "categories_one": ""
+            "categories_one": "导入自定义分类 (共 {{count}})"
         },
         "step4": {
             "selectAll": "全选",
-            "filter": "",
-            "none": "",
+            "filter": "筛选游戏",
+            "none": "未找到符合筛选条件的游戏。",
             "title": "导入游戏设置",
             "selectAllGames": "选择一款游戏：",
-            "selected": "",
-            "deselectAll": ""
+            "selected": "已选择 {{selected}}（共 {{total}}）",
+            "deselectAll": "取消全选"
         },
         "step5": {
             "title": "登录信息",
@@ -2217,7 +2217,7 @@
         "version": "Heroic 版本",
         "wine-versions": "Wine 版本",
         "step7": {
-            "applying": "正在恢复备份数据……",
+            "applying": "正在恢复备份数据…",
             "wine-busy-hint": "请等待 Wine/Proton 安装完毕",
             "queued_one": "{{count}} 款游戏已添加到下载队列。",
             "rollback-hint": "已保存回滚快照。稍后您可以从“设置 > 导入/导出”撤销该导入操作。",
@@ -2276,12 +2276,12 @@
             "hint": "上一次导入过程中保存了回滚快照。使用此按钮可恢复到该状态。",
             "confirm-message": "这将还原上次导入所做的关于设置、登录信息和游戏库的更改。此操作无法撤销。",
             "failed": "回滚失败",
-            "running": "回滚中……"
+            "running": "回滚中…"
         },
         "apply": "从备份中恢复",
         "validating": "正在验证…",
         "wizard-title": "导入 Heroic 备份",
-        "created": "",
+        "created": "已创建",
         "step2": {
             "title": "备份摘要"
         },
@@ -2300,7 +2300,7 @@
             "noBuildHint": "选择其他平台查看相应文件。",
             "title": "选择要安装的文件",
             "extrasGroup": "额外信息",
-            "loading": "加载中……",
+            "loading": "正在加载文件…",
             "extrasSummary_one": "{{count}} 个文件 · {{size}}",
             "selectedTotal": "已选中：{{size}}",
             "selectOne": "请至少选择一个游戏文件以继续。",

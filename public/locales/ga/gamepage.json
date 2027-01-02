@@ -88,7 +88,8 @@
             "cannotUninstallEpic": "Ní féidir cluichí Epic a dhíshuiteáil agus cluiche Epic eile á shuiteáil.",
             "settingcheckbox": "Scrios socruithe agus bain an loga{{newLine}}Nóta: Ní féidir é seo a chealú. Déanfar dearmad ar aon socruithe modhnaithe agus scriosfar an loga.",
             "title": "Díshuiteáil",
-            "shared_prefix_warning": "Úsáideann an cluiche seo an réimír seolta, a d’fhéadfadh a bheith á roinnt le cluichí eile a scanadhadh. Bain an feidhmchlár seolta féin chun an réimír sin a scriosadh."
+            "shared_prefix_warning": "Úsáideann an cluiche seo an réimír seolta, a d’fhéadfadh a bheith á roinnt le cluichí eile a scanadhadh. Bain an feidhmchlár seolta féin chun an réimír sin a scriosadh.",
+            "steam_restart": "Dúnann Steam fad is a bhaintear an cluiche, agus tosaíonn sé arís má bhí sé ag rith."
         },
         "runexe": {
             "title": "Roghnaigh EXE le Rith"
@@ -276,23 +277,23 @@
             "windows-not-installed": "Níl Windows Steam suiteáilte. Suiteáil é chun cluichí Windows a bhfuil DRM Steam acu a imirt ar macOS.",
             "install-steam": "Suiteáil Steam",
             "windows-steam-open": "Tá Steam ar Windows oscailte. Logáil isteach sa fhuinneog sin.",
-            "open-windows-steam": "Ag oscailt Steam do Windows…",
+            "open-windows-steam": "Oscail Steam ar Windows",
             "sign-in-windows-steam": "Logáil isteach i Windows Steam",
-            "checking-windows-steam": "Ag oscailt Steam do Windows…",
+            "checking-windows-steam": "Ag seiceáil Windows Steam…",
             "windows-installed": "Tá Steam do Windows suiteáilte. Logáil isteach ann sula seolann tú é.",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
-            "windows-unsupported": ""
+            "open-settings": "Oscail socruithe Steam",
+            "windows-sign-in-opened": "Logáil isteach i bhfuinneog Steam ar Windows.",
+            "windows-not-signed-in": "Logáil isteach i Windows Steam chun a fhillteáin leabharlainne a aimsiú.",
+            "windows-signed-in": "Táthar sínithe isteach i Steam ar Windows.",
+            "windows-unsupported": "Ní féidir leis an leagan seo de Aurelia Windows Steam a rith."
         },
         "steam-windows-library": "Steam do Windows",
         "humble-windows-warning": {
             "continue": "Lean ar aghaidh",
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": ""
+            "continue-no-again": "Lean ar aghaidh agus ná taispeáin arís",
+            "pick_folder": "Má iarrann an t-suiteálaí fillteán, roghnaigh an cosán cruinn seo ionas gur féidir le Heroic an cluiche a aimsiú ina dhiaidh sin:",
+            "title": "Ar tí cluiche Humble Bundle a shuiteáil",
+            "intro": "D’fhéadfadh sé go dtaispeánfadh suiteálaithe Humble Bundle a n-a draoi socraithe féin, nó go ndéanfadh siad neamhaird den chonair suiteála a roghnaíodh in Heroic."
         }
     },
     "label": {

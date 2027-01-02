@@ -503,7 +503,7 @@
                 "description": ""
             },
             "warning": {
-                "continue": "",
+                "continue": "Continuar igualmente",
                 "cancel": "Cancelar"
             },
             "downloading": "",
@@ -663,7 +663,7 @@
         "status": {
             "free": "",
             "bundle": "",
-            "unowned": ""
+            "unowned": "No adquirido"
         }
     },
     "steam": {

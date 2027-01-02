@@ -12,7 +12,7 @@
             "path": "Auswählen, wohin du es verschieben möchtest",
             "title": "Spieleinstallation verschieben",
             "steamMessage": "Der Speicher-Manager von Steam wird sich öffnen um dieses Spiel auf ein anderes Laufwerk zu verschieben. Heroic führt danach eine Aktualisierung durch.",
-            "steam-warning": "Dies kann eine lange Zeit dauern. Steam muss während dem verschieben geschlossen sein.",
+            "steam-warning": "Dies kann eine lange Zeit dauern. Steam muss während des Verschiebens geschlossen sein.",
             "steam-duplicate": {
                 "keep-destination": "Zielkopie behalten",
                 "keep-source": "Aktuelle Kopie behalten",
@@ -22,8 +22,8 @@
             "steam-source": "Aktuelle Position",
             "steam-confirm": "Verschieben",
             "steam-destination": "Ziel",
-            "steam-close": "Schließe Steam sollte es laufen. Es startet nur wieder falls es lief.",
-            "steam-no-destination": "Es gibt keinen anderen Steam Bibliotheksordner um dieses Spiel dorthin zu verschieben. Füge in Steam zuerst eine Laufwerk hinzu."
+            "steam-close": "Schließe Steam, falls es läuft. Es startet nur wieder falls es lief.",
+            "steam-no-destination": "Es gibt keinen anderen Steam Bibliotheksordner um dieses Spiel dorthin zu verschieben. Füge zuerst eine Laufwerk in Steam hinzu."
         },
         "no": "NEIN",
         "repair": {
@@ -60,7 +60,8 @@
             "dlc": "Möchtest du den DLC „{{title}}“ deinstallieren?",
             "cannotUninstallEpic": "Spiele vom Epic Games Launcher können nicht deinstalliert werden, während ein anderes Spiel von dort installiert wird.",
             "gameIsRunning": "{{title}} wird ausgeführt. Beende das Spiel, um es zu deinstallieren.",
-            "shared_prefix_warning": "Dieses Spiel nutzt das Launcher-Präfix, das von anderen gescannten Spielen geteilt werden kann. Entferne den Launcher, um den Präfix zu löschen."
+            "shared_prefix_warning": "Dieses Spiel nutzt das Launcher-Präfix, das von anderen gescannten Spielen geteilt werden kann. Entferne den Launcher, um den Präfix zu löschen.",
+            "steam_restart": "Steam wird geschlossen, während das Spiel entfernt wird, und startet wieder, wenn es lief."
         },
         "update": {
             "message": "Für dieses Spiel ist eine Aktualisierung verfügbar. Jetzt installieren?",
@@ -182,8 +183,8 @@
         "logoAlt": "{{title}} Logo",
         "backgroundAlt": "{{title}} Bild",
         "showMore": "Mehr anzeigen",
-        "showLess": "",
-        "openStorePage": "",
+        "showLess": "Weniger anzeigen",
+        "openStorePage": "Spielseite öffnen",
         "screenshotAlt": "{{title}} Screenshot {{index}}",
         "screenshots": "Screenshots",
         "coverAlt": "{{title}} Titelbild"
@@ -260,36 +261,36 @@
             "dlcs": "Spieleerweiterung",
             "installation": "Installation abbrechen",
             "wine": "Wine",
-            "components": "",
-            "ariaLabel": ""
+            "components": "Komponenten",
+            "ariaLabel": "Auswahl installieren"
         },
         "components": {
             "required": "Erforderlich"
         },
         "steam-single-library": "Dieses Spiel wird in deiner Steam-Bibliothek installiert",
         "steam": {
-            "install-windows-steam": "",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-installed": "",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
-            "windows-unsupported": "",
-            "windows-steam-open": "",
-            "open-windows-steam": "",
-            "sign-in-windows-steam": "",
-            "checking-windows-steam": "",
-            "windows-installed": "",
+            "install-windows-steam": "Windows-Steam installieren",
+            "open-settings": "Steam-Einstellungen öffnen",
+            "windows-sign-in-opened": "Melde Dich im Windows Steam Fenster an.",
+            "windows-not-installed": "Windows Steam ist nicht installiert. Installiere es um Steam Spiele auf macOS zu spielen.",
+            "windows-not-signed-in": "Melde dich in Windows-Steam an, um seine Bibliotheksordner zu finden.",
+            "windows-signed-in": "Du bist in Windows Steam angemeldet.",
+            "windows-unsupported": "Diese Aurelia Version kann Windows Steam nicht ausführen.",
+            "windows-steam-open": "Windows Steam ist geöffnet, Melde dich in diesem Fenster an.",
+            "open-windows-steam": "Windows Steam öffnen",
+            "sign-in-windows-steam": "In Windows Steam anmelden",
+            "checking-windows-steam": "Durchsuche Windows Steam…",
+            "windows-installed": "Windows Steam ist installiert. Melde dich vor dem Installieren an.",
             "install-steam": "Steam installieren"
         },
         "humble-windows-warning": {
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
+            "continue-no-again": "Fortfahren und nicht erneut anzeigen",
+            "pick_folder": "Wenn die Installationsdatei nach einem Speicherort fragt, verwende exakt diesen Pfad, damit Heroic das Spiel finden kann:",
+            "title": "Humble Bundle-Spiel wird gleich installiert",
             "intro": "Humble Bundle Installationsdateien verwenden eventuell ihren eigene",
             "continue": "Weiter"
         },
-        "steam-windows-library": ""
+        "steam-windows-library": "Windows Steam"
     },
     "label": {
         "game": {
@@ -380,12 +381,12 @@
                 "title": "Keine Abkürzungen gefunden"
             },
             "proton-shortcuts": "Erkannte Programme",
-            "launcher-shortcuts-hint": "",
-            "launcher-exe": "",
-            "launcher-exe-label": "",
-            "launcher-exe-placeholder": "",
-            "game-executable": "",
-            "launcher-shortcuts-title": ""
+            "launcher-shortcuts-hint": "Heroic hat die unten genannte Programmdatei gefunden. Lasse den Launcher ({{title}}) ausgewählt; Programmdateien werden später durch Scanne Spiele hinzugefügt.",
+            "launcher-exe": "Heroic hat die ausführbaren Programmdateien in diesem Präfix identifiziert, aber dieser Eintrag muss den Starter selbst starten ({{title}}). Wähle hier noch keine Spiel Programmdatei aus; installierte Spiele können später mittels Spiele scannen auf der Launcher-Seite hinzugefügt werden.",
+            "launcher-exe-label": "Launcher Programmdatei",
+            "launcher-exe-placeholder": "Launcher Programmdatei",
+            "game-executable": "Spiel Programmdatei",
+            "launcher-shortcuts-title": "Erkannte software — Wähle den launcher"
         },
         "placeholder": {
             "image": "Hier die URL eines Bildes einfügen oder eines auf deinem Computer auswählen",
@@ -421,104 +422,104 @@
         },
         "presets": {
             "step": {
-                "setup-desc": "",
-                "install-desc": "",
-                "install-options": "",
-                "setup": "",
-                "install-options-desc": "",
+                "setup-desc": "Wine Präfix und Version",
+                "install-desc": "Installer herunterladen und ausführen",
+                "install-options": "Installations Optionen",
+                "setup": "Konfiguration",
+                "install-options-desc": "Installation im Hintergrund",
                 "install": "Installation abbrechen",
                 "options": "Optionen",
                 "options-desc": "Programm und Optionen"
             },
             "error": {
-                "description": "",
-                "title": ""
+                "description": "Heroic konnte die Einrichtung von {{title}} nicht beenden . Du kannst es erneut versuchen oder manuell eine Programmdatei auswählen.",
+                "title": "Es ist etwas schief gelaufen"
             },
             "running": {
-                "title": "",
-                "description": "",
+                "title": "Schließe die Installation von {{title}} ab",
+                "description": "Beende den Installer im Fenster, das gerade geöffnet wurde. Wenn der Installer am Ende {{title}} startet, schließen Sie es, damit Heroic weitermachen kann. Du kannst auch jetzt fortfahren und danach die Programmdatei manuell auswählen.",
                 "waiting-log": "Warte auf die Ausgabe des Installationsprogramms…"
             },
             "installed-warning": {
-                "message": "",
-                "title": "",
-                "no-prefix-message": ""
+                "message": "Fortfahren wird das preset nochmal ausführen und eventuell Dateien im {{prefix}} erneut installieren oder überschreiben. Du kannst den Präfix im nächsten Schritt wechseln.",
+                "title": "{{title}} ist bereits installiert",
+                "no-prefix-message": "Fortsetzen wird den Preset erneut ausführen. Du kannst das Setup im nächsten Schritt anpassen."
             },
-            "select-manually": "",
-            "continue": "",
+            "select-manually": "Wähle die Programmdatei manuell aus",
+            "continue": "Trotzdem fortfahren",
             "ea-app": {
-                "description": "",
-                "note": ""
+                "description": "Electronic Arts' Launcher für EA-Spiele.",
+                "note": "Die EA-App braucht eine aktuelle Wine Version. Wenn der Installer abbricht, probiere im Setupschritt eine andere Wine oder Proton Version aus."
             },
-            "scan-platform-note": "",
-            "disclaimer-short": "",
-            "retry-interactive": "",
+            "scan-platform-note": "Das Scannen von installierten Spielen ist derzeit nur unter Linux und macOS verfügbar. Unter Windows, füge Spiele mit dem benutzerdefinierten Ablauf hinzu.",
+            "disclaimer-short": "Presets lädt den offiziellen Installer direkt vom Anbieter herunter. Es wird keine Software von Drittanbietern gebündelt.",
+            "retry-interactive": "Installer interaktiv ausführen",
             "battlenet": {
-                "description": ""
+                "description": "Blizzards Launcher für World of Warcraft, Diablo, Overwatch und weitere."
             },
-            "check-again": "",
-            "macos-requires-crossover": "",
-            "title": "",
+            "check-again": "Prüfe erneut",
+            "macos-requires-crossover": "macOS: dieser Launcher braucht die kommerzielle CrossOver-Version. Freie Wine Versionen können es installieren, aber sein Fenster wird sich nicht öffnen.",
+            "title": "Füg ein Spiel oder eine Anwendung hinzu",
             "custom": {
-                "store-hint": "",
-                "action": "",
-                "title": "",
-                "description": ""
+                "store-hint": "Epic, GOG und Amazon Spiele sollten nach der Anmeldung von Deiner Bibliothek hinzugefügt worden sein, nicht hier.",
+                "action": "Benutzerdefiniert",
+                "title": "Füge eine benutzerdefinierte App, Spiel oder Skript hinzu",
+                "description": "Verwende eine Programmdatei, Skript oder Web URL."
             },
-            "subtitle": "",
-            "badge-web": "",
-            "done": "",
-            "preparing": "",
+            "subtitle": "Starte von einem Preset, oder füge Deine eigene Programmdatei oder Web-URL hinzu.",
+            "badge-web": "Web Anwendung",
+            "done": "Programmdatei gefunden, du kannst die Einrichtung beenden.",
+            "preparing": "Vorbereiten des Installers…",
             "ubisoft-connect": {
-                "description": "",
-                "note": ""
+                "description": "Ubisofts Launcher für Assassin's Creed, Far Cry und weitere.",
+                "note": "Ubisoft Connect kann hinsichtlich der Wine-Versionen sehr wählerisch sein. Falls es nicht startet, schau auf der Wiki-Seite von Heroic zu Ubisoft Connect nach."
             },
             "prefix-warning": {
-                "message": "",
-                "title": ""
+                "message": "Heroic hat einen existierenden Präfix in {{prefix}} gefunden. Fortfahren wird diesen wiederverwenden. Du kannst dies im nächsten Schritt ändern.",
+                "title": "Ein Wine Präfix existiert bereits"
             },
             "closing": {
-                "title": "",
-                "message": "",
-                "continue": "",
+                "title": "Installation läuft noch",
+                "message": "Der Installer läuft noch. Das Fenster trotzdem schließen? Der Installer wird eventuell im Hintergrund weiter laufen.",
+                "continue": "Trotzdem schliessen",
                 "cancel": "Installation fortsetzen"
             },
-            "downloading-hint": "",
-            "detecting": "",
-            "or-use-presets": "",
+            "downloading-hint": "Heroic lädt {{title}} direkt vom offiziellen Anbieter Endpoint herunter. Nichts wird mit der App gebündelt.",
+            "detecting": "Suche nach der installierten Anwendung…",
+            "or-use-presets": "Oder verwende einen unserer Presets",
             "silent-install": {
-                "title": "",
-                "description": ""
+                "title": "Installation im Hintergrund",
+                "description": "Führe den Installer aus, ohne seine Fenster anzuzeigen. Schalte dies aus, wenn die Hintergrund-Installation fehlschlägt."
             },
             "xbox-cloud": {
-                "note": "",
-                "description": ""
+                "note": "Xbox Cloud Gaming wird offiziell in Edge und Chrome unter Windows und macOS unterstützt. Auf Linux kann Microsoft Streaming eventuell blockieren, und Gamepad-Unterstützung ist abhängig von Deinem Setup.",
+                "description": "Streame Xbox-Spiele aus der Cloud in einem eigenem Vollbildfenster."
             },
-            "macos-installer-notice": "",
-            "retry": "",
-            "add-again": "",
-            "next-steps": "",
+            "macos-installer-notice": "macOS: der Installer startet am Ende {{title}}. Dieses Fenster kann leer bleiben, weil der Installer nicht die Grafikeinstellungen von Heroic verwendet. Schließe es, beende das Setup und starte {{title}} mittels Heroic.",
+            "retry": "Versuche es erneut",
+            "add-again": "Erneut hinzufügen",
+            "next-steps": "Öffne {{title}}, melde Dich an, installiere das Spiel, danach kehre zu dieser Seite zurück und verwende \"Scan-Spiele\", um es Heroic hinzuzufügen.",
             "not-found": {
-                "title": "",
-                "description": ""
+                "title": "Wir konnten die installierte Anwendung nicht finden",
+                "description": "Der Installer ist beendete, aber Heroic konnte {{title}} nicht im Wine Präfix finden. Du kannst es nochmal versuchen, oder manuell eine Programmdatei auswählen."
             },
             "warning": {
-                "continue": "",
+                "continue": "Trotzdem fortfahren",
                 "cancel": "Absagen"
             },
-            "downloading": "",
+            "downloading": "Installer wird heruntergeladen…",
             "cancel": "Absagen",
             "installed": "Installiert",
             "add": "Hinzufügen",
             "badge-launcher": "Starten"
         },
         "advanced": {
-            "hint": "",
-            "umu-placeholder": "",
-            "umu-info": "",
-            "umu-id": "",
-            "winetricks": "",
-            "winetricks-description": "",
+            "hint": "Optional. Konfiguriere Wine Abhängigkeiten, die UMU GAMEID und Umgebungsvariablen vor der Installation.",
+            "umu-placeholder": "Leer lassen, um den Standard zu verwenden",
+            "umu-info": "UMU verwendet die GAMEID, um Proton Fixes anzuwenden und Metadaten zu speichern. Setze sie, wenn das Spiel oder der Launcher aus der UMU-Datenbank fehlt.",
+            "umu-id": "UMU GAMEID",
+            "winetricks": "Ausführen von Winetricks",
+            "winetricks-description": "Installiere Wine Abhängigkeiten im ausgewählten Präfix. Sie werden vom Installer und von der App verwendet, nachdem sie hinzugefügt wurden.",
             "title": "Erweitert"
         }
     },
@@ -561,9 +562,9 @@
         "removed": "Entfernen",
         "unavailable": "Keine Spieleerweiterungen verfügbar",
         "moving-short": "Wird verschoben",
-        "moving-preparing": "",
-        "delisted": "",
-        "paused": ""
+        "moving-preparing": "Vorbereiten",
+        "delisted": "Aus dem Handel genommen",
+        "paused": "Pausiert"
     },
     "submenu": {
         "addShortcut": "Verknüpfung hinzufügen",
@@ -652,18 +653,18 @@
         },
         "catalog": {
             "failed": {
-                "title": ""
+                "title": "Konnte nicht zu Deinem Katalog hinzugefügt werden"
             },
             "added": {
-                "title": "",
+                "title": "Zu deinem Katalog hinzugefügt",
                 "message": "Dieses Spiel wurde zu deiner \"heroic\" Sammlung in itch.io hinzugefügt."
             }
         },
         "locked": {
-            "open": "",
-            "title": "",
-            "message": "",
-            "add": ""
+            "open": "Auf itch.io öffnen",
+            "title": "Nicht in Heroic verfügbar",
+            "message": "Heroic kann dieses Spiel nicht installieren, weil du es nicht besitzt und es auf itch.io nicht kostenlos ist. Du kannst es zu deinem itch.io Katalog hinzufügen, um es in dieser Bibliothek zu behalten.",
+            "add": "Zum Katalog hinzufügen"
         }
     },
     "steam": {
@@ -684,43 +685,43 @@
         "agree": "Ich Stimme zu",
         "cancel": "Absagen",
         "title": "Achtung",
-        "removed": "",
-        "delisted": ""
+        "removed": "{{title}} wurde von Steam entfernt.\n\nOnline-Funktionen funktionieren möglicherweise nicht, und das Spiel selbst lässt sich möglicherweise nicht starten.",
+        "delisted": "{{title}} wurde aus dem Steam-Angebot genommen.\n\nDas Spiel sollte weiterhin funktionieren, erhält aber möglicherweise keine Updates mehr."
     },
     "scan-games": {
         "success": {
-            "title": "",
-            "message_other": "",
-            "none": "",
-            "message_one": ""
+            "title": "Hinzugefügt zu Deiner Bibliothek",
+            "message_other": "{{count}}-Spiele wurden Deiner Bibliothek hinzugefügt.",
+            "none": "Es wurden keine neuen Spiele hinzugefügt; sie sind bereits in Deiner Bibliothek.",
+            "message_one": "Das Spiel wurde Deiner Bibliothek hinzugefügt."
         },
-        "empty": "",
+        "empty": "Es wurden keine installierten Spiele gefunden. Installiere ein Spiel durch {{launcher}}, scanne danach erneut.",
         "error": {
-            "title": "",
-            "generic": "",
-            "unsupported-platform": "",
-            "prefix-not-found": "",
-            "registry-not-found": "",
-            "add": ""
+            "title": "Spiele konnten nicht hinzufefügt werden",
+            "generic": "Das Launcher-Präfix konnte nicht gescannt werden:{{error}}",
+            "unsupported-platform": "Installierte Spiele scannen ist nur für Wine/Proton Präfixe verfügbar.",
+            "prefix-not-found": "Das von {{launcher}} genutzte Wine-Präfix wurde nicht gefunden.",
+            "registry-not-found": "Die Wine Registry für dieses Präfix konnte nicht gelesen werden.",
+            "add": "Ausgewählte Spiele konnten nicht hinzugefügt werden:{{error}}"
         },
         "missing": {
-            "removing": "",
-            "remove": "",
-            "banner": "",
-            "title": "",
-            "confirm-message": "",
-            "confirm-title": "",
-            "failed": ""
+            "removing": "Entfernen…",
+            "remove": "Aus Heroic entfernen",
+            "banner": "Noch in deiner Heroic Bibliothek, aber nicht mehr durch {{launcher}} installiert:",
+            "title": "Die Spiele sind nicht mehr installiert",
+            "confirm-message": "Diese Spiele wurden von {{launcher}} entfernt, aber sind noch in deiner Heroic Bibliothek:",
+            "confirm-title": "Von Heroic entfernen?",
+            "failed": "Konnten diese Spiele nicht aus Heroic entfernen: {{error}}"
         },
         "added": "Hinzugefügt",
         "button-short": "Spiele suchen",
-        "rescan": "",
-        "adding": "",
-        "add-selected": "",
-        "select": "",
-        "loading": "",
-        "subtitle": "",
-        "launch-via": "",
+        "rescan": "Erneut scannen",
+        "adding": "Hinzufügen…",
+        "add-selected": "Ausgewählte hinzufügen",
+        "select": "{{title}} auswählen",
+        "loading": "Präfix wird gescannt…",
+        "subtitle": "Spiele installiert von {{launcher}} in diesem Präfix:",
+        "launch-via": "Startet mittels {{launcher}}",
         "launch-direct": "",
         "button": "Nach installierten Spielen suchen",
         "cancel": "Abbrechen",
