@@ -12,18 +12,18 @@
             "path": "Válaszd ki az áthelyezés célját",
             "title": "Játéktelepítés áthelyezése",
             "steamMessage": "Megnyílik a Steam tárhelykezelője, ahol áthelyezheted a játékot egy másik meghajtóra. A Heroic a művelet befejezése után újratölt.",
-            "steam-warning": "",
+            "steam-warning": "Vedd figyelembe, hogy ez hosszú ideig tarthat. Az áthelyezés idejére be kell zárnod a Steamet.",
             "steam-duplicate": {
-                "keep-destination": "",
-                "keep-source": "",
-                "message": "",
-                "title": ""
+                "keep-destination": "A célhelyen lévő példány megtartása",
+                "keep-source": "A jelenlegi példány megtartása",
+                "message": "A(z) {{game}} már telepítve van a célkönyvtárban:\n{{destination}}\n\nMelyik példányt szeretnéd megtartani? A másik törlődik.",
+                "title": "A játék már telepítve van"
             },
-            "steam-source": "",
-            "steam-confirm": "",
-            "steam-destination": "",
-            "steam-close": "",
-            "steam-no-destination": ""
+            "steam-source": "Jelenlegi hely",
+            "steam-confirm": "Áthelyezés",
+            "steam-destination": "Célhely",
+            "steam-close": "A Steam bezárása, ha fut. Csak akkor indul újra, ha előtte is futott.",
+            "steam-no-destination": "Nincs másik Steam-könyvtár, ahová áthelyezhetnéd ezt a játékot. Először adj hozzá egy meghajtót a Steamben."
         },
         "no": "NEM",
         "repair": {
@@ -39,7 +39,7 @@
         },
         "sideload": {
             "exe": "Indítófájl kiválasztása",
-            "launcher-exe": ""
+            "launcher-exe": "Indítóprogram futtatható fájljának kiválasztása"
         },
         "stopInstall": {
             "keepInstalling": "Telepítés folytatása",
@@ -60,7 +60,8 @@
             "dlc": "Eltávolítod a(z) „{{title}}” DLC-t?",
             "cannotUninstallEpic": "Az Epic Games nem távolítható el, amíg egy Epic játék telepítés alatt áll.",
             "gameIsRunning": "A(z) {{title}} játék fut. Az eltávolításához zárd be.",
-            "shared_prefix_warning": ""
+            "shared_prefix_warning": "Ez a játék az indítóprogram környezetét használja, amelyen más felismert játékok is osztozhatnak. A környezet törléséhez magát az indítóprogramot távolítsd el.",
+            "steam_restart": "A Steam bezárul a játék eltávolítása közben, majd újraindul, ha előtte is futott."
         },
         "update": {
             "message": "Frissítés érhető el ehhez a játékhoz, alkalmazod most?",
@@ -94,7 +95,7 @@
         "cancel": "Szüneteltetés/megszakítás",
         "continue": "Letöltés folytatása",
         "finish": "Befejezés",
-        "force_update": "Frissítés kényszerítése, ha lehetséges",
+        "force_update": "Frissítés kényszerítése, ha elérhető",
         "force-innstall": "Telepítés kényszerítése",
         "hide_game": "Játék elrejtése",
         "import": "Játék importálása",
@@ -108,7 +109,7 @@
         "run-exe-first": "Először a telepítő futtatása",
         "running-setup": "Telepítő futtatása…",
         "sideload": {
-            "edit": "Alkalmazás/játék szerkesztése"
+            "edit": "Alkalmazás vagy játék szerkesztése"
         },
         "unhide_game": "Játék felfedése",
         "uninstall": "Eltávolítás",
@@ -143,7 +144,7 @@
     "enabled": "Engedélyezve",
     "game": {
         "downloadSize": "Letöltési méret",
-        "firstPlayed": "Először játszva",
+        "firstPlayed": "Első játék",
         "getting-download-size": "Letöltendő adatmennyiség lekérése",
         "getting-install-size": "Telepítendő adatmennyiség lekérése",
         "installSize": "Telepítési méret",
@@ -184,12 +185,12 @@
         "logoAlt": "{{title}} logója",
         "screenshotAlt": "{{title}} {{index}}. képernyőképe",
         "screenshots": "Képernyőképek",
-        "showMore": "",
-        "showLess": "",
-        "openStorePage": ""
+        "showMore": "Több megjelenítése",
+        "showLess": "Kevesebb megjelenítése",
+        "openStorePage": "Játék adatlapjának megnyitása"
     },
     "gamecard": {
-        "moving": "Áthelyezés",
+        "moving": "Áthelyezés…",
         "repairing": "Javítás"
     },
     "generic": {
@@ -205,7 +206,7 @@
     "howLongToBeat": "Végigjátszás ideje",
     "info": {
         "canRunOffline": "Internetkapcsolat szükséges",
-        "installedPlatform": "Telepített platform",
+        "installedPlatform": "Telepítési platform",
         "path": "Telepítési útvonal",
         "size": "Méret",
         "syncsaves": "Mentések szinkronizálása",
@@ -228,7 +229,7 @@
         "dlcs": "DLC-k",
         "dlc": {
             "enabled": "Engedélyezve – kattints a letiltáshoz",
-            "notBought": "Nincs megvásárolva",
+            "notBought": "Nincs birtokolva",
             "disabled": "Letiltva – kattints az engedélyezéshez"
         },
         "scoreNotAvailable": "Nem érhető el"
@@ -260,34 +261,34 @@
             "dlcs": "DLC-k",
             "installation": "Telepítés",
             "wine": "Wine",
-            "components": "",
-            "ariaLabel": ""
+            "components": "Összetevők",
+            "ariaLabel": "Telepítési szakaszok"
         },
         "components": {
-            "required": ""
+            "required": "Szükséges"
         },
-        "steam-single-library": "",
+        "steam-single-library": "A játék a Steam-könyvtáradba lesz telepítve",
         "steam": {
             "install-windows-steam": "Windowsos Steam telepítése",
-            "open-settings": "",
-            "windows-sign-in-opened": "",
-            "windows-not-installed": "A windowsos Steam nincs telepítve. Telepítsd, hogy Steam-DRM-mel védett Windows-játékokkal játszhass macOS-en.",
-            "windows-not-signed-in": "",
-            "windows-signed-in": "",
+            "open-settings": "Steam beállításainak megnyitása",
+            "windows-sign-in-opened": "Jelentkezz be a megnyíló windowsos Steam ablakában.",
+            "windows-not-installed": "A windowsos Steam nincs telepítve. Telepítsd, hogy steames játékokkal játszhass macOS-en.",
+            "windows-not-signed-in": "Jelentkezz be a windowsos Steambe a könyvtármappák megkereséséhez.",
+            "windows-signed-in": "Bejelentkeztél a windowsos Steambe.",
             "install-steam": "Steam telepítése",
-            "windows-unsupported": "",
+            "windows-unsupported": "Az Aurelia ezen verziója nem képes futtatni a windowsos Steamet.",
             "windows-steam-open": "A windowsos Steam meg van nyitva. Jelentkezz be abban az ablakban.",
-            "open-windows-steam": "Windowsos Steam megnyitása…",
+            "open-windows-steam": "Windowsos Steam megnyitása",
             "sign-in-windows-steam": "Jelentkezz be a windowsos Steambe",
-            "checking-windows-steam": "Windowsos Steam megnyitása…",
-            "windows-installed": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt elindítanád."
+            "checking-windows-steam": "Windowsos Steam ellenőrzése…",
+            "windows-installed": "A windowsos Steam telepítve van. Jelentkezz be, mielőtt telepítenéd."
         },
         "humble-windows-warning": {
-            "continue-no-again": "",
-            "pick_folder": "",
-            "title": "",
-            "intro": "",
-            "continue": "Letöltés folytatása"
+            "continue-no-again": "Folytatás, és ne jelenjen meg újra",
+            "pick_folder": "Ha a telepítő mappát kér, pontosan ezt az elérési utat válaszd, hogy a Heroic később megtalálja a játékot:",
+            "title": "Humble Bundle-játék telepítése előtt",
+            "intro": "A Humble Bundle telepítői saját telepítővarázslót jeleníthetnek meg, vagy figyelmen kívül hagyhatják a Heroicban megadott telepítési útvonalat.",
+            "continue": "Folytatás"
         },
         "steam-windows-library": "Windowsos Steam"
     },
@@ -299,7 +300,7 @@
         "playing": {
             "start": "Játék",
             "stop": "Játékban (leállítás)",
-            "start_with_logs": "Játék naplóval",
+            "start_with_logs": "Indítás naplózással",
             "start_with_logs_hint": "Elindítja a játékot részletes napló készítése mellett, ami hasznos lehet a problémák bejelentésekor"
         },
         "saves": {
@@ -335,7 +336,7 @@
             "select-path": "A Steam telepítési mappájának kiválasztása",
             "specificVersion-pt1": "Ez letölti a Steam egy olyan verzióját az"
         },
-        "releaseDate": "Kiadás dátuma",
+        "releaseDate": "Megjelenés dátuma",
         "steam-family-share": "Steam családi megosztás"
     },
     "launch": {
@@ -349,7 +350,7 @@
         "title": "Nem vagy bejelentkezve",
         "amazon": "Nem vagy Amazon-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
         "zoom": "Nem vagy Zoom-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezz be, kattints helyette erre a gombra:",
-        "humble-bundle": "Nincs Amazon-fiókkal bejelentkezve a Heroicban. Ne az áruházi oldalon jelentkezzen be, kattintson helyette erre a gombra:"
+        "humble-bundle": "Nem vagy bejelentkezve Humble Bundle-fiókkal a Heroicban. A bejelentkezéshez ne az áruház oldalát használd, hanem kattints erre a gombra:"
     },
     "report_problem": "Játék futtatásával kapcsolatos hiba jelentése",
     "sdl": {
@@ -379,12 +380,12 @@
                 "title": "Nem találhatók parancsikonok",
                 "subtitle": "A Heroic nem talált telepített programot. Válaszd ki helyette manuálisan a futtatható fájlt."
             },
-            "launcher-shortcuts-hint": "",
-            "launcher-exe": "",
-            "launcher-exe-label": "",
-            "launcher-exe-placeholder": "",
-            "game-executable": "",
-            "launcher-shortcuts-title": ""
+            "launcher-shortcuts-hint": "A Heroic megtalálta az alábbi futtatható fájlokat. Hagyd kijelölve az indítóprogramot ({{title}}); a játékokat később a Játékok keresése funkcióval adhatod hozzá.",
+            "launcher-exe": "A Heroic felismerte a környezetben található futtatható fájlokat, de ennek a bejegyzésnek magát az indítóprogramot ({{title}}) kell elindítania. Ne válassz itt játékindítófájlt; a telepített játékokat később az indítóprogram oldalán, a Játékok keresése funkcióval adhatod hozzá.",
+            "launcher-exe-label": "Indítóprogram futtatható fájlja",
+            "launcher-exe-placeholder": "Indítóprogram futtatható fájlja",
+            "game-executable": "A Játék futtatható fájlja",
+            "launcher-shortcuts-title": "Felismert szoftver – válaszd ki az indítóprogramot"
         },
         "placeholder": {
             "image": "Ide illeszd be a kép webcímét, vagy válassz egyet a számítógépedről",
@@ -420,12 +421,12 @@
         },
         "advanced": {
             "title": "Speciális",
-            "hint": "",
-            "umu-placeholder": "",
-            "umu-info": "",
-            "umu-id": "",
-            "winetricks": "",
-            "winetricks-description": ""
+            "hint": "Nem kötelező. A telepítés előtt beállíthatod a Wine-függőségeket, az UMU GAMEID értékét és a környezeti változókat.",
+            "umu-placeholder": "Hagyd üresen az alapértelmezett érték használatához",
+            "umu-info": "Az UMU a GAMEID alapján alkalmazza a Proton javításait és tárolja a metaadatokat. Akkor add meg, ha a játék vagy az indítóprogram nem szerepel az UMU adatbázisában.",
+            "umu-id": "UMU GAMEID",
+            "winetricks": "Winetricks futtatása",
+            "winetricks-description": "Wine-függőségek telepítése a kiválasztott környezetbe. Ezeket a telepítő és a hozzáadás után az alkalmazás is használja."
         },
         "presets": {
             "add": "Hozzáadás",
@@ -433,91 +434,91 @@
             "cancel": "Mégse",
             "closing": {
                 "cancel": "Telepítés folytatása",
-                "title": "",
-                "message": "",
-                "continue": ""
+                "title": "A telepítés még folyamatban van",
+                "message": "A telepítő még fut. Ennek ellenére bezárod az ablakot? A telepítő tovább futhat a háttérben.",
+                "continue": "Bezárás mindenképpen"
             },
             "custom": {
                 "action": "Egyéni",
-                "store-hint": "",
-                "title": "",
-                "description": ""
+                "store-hint": "Az Epic-, GOG- és Amazon-játékokat bejelentkezés után a könyvtáradból importáld, ne itt add hozzá őket.",
+                "title": "Egyéni alkalmazás, játék vagy parancsfájl hozzáadása",
+                "description": "Bármilyen futtatható fájlt, parancsfájlt vagy webcímet használhatsz."
             },
             "error": {
                 "title": "Valami elromlott",
-                "description": ""
+                "description": "A Heroic nem tudta befejezni a(z) {{title}} beállítását. Megpróbálhatod újra, vagy manuálisan is kiválaszthatod a futtatható fájlt."
             },
             "installed": "Telepítve",
             "running": {
                 "waiting-log": "Várakozás a telepítő kimenetére…",
-                "title": "",
-                "description": ""
+                "title": "A(z) {{title}} telepítésének befejezése",
+                "description": "Fejezd be a telepítést a most megnyílt ablakban. Ha a telepítő a végén elindítja a(z) {{title}} alkalmazást, zárd be, hogy a Heroic folytathassa a műveletet. Most is folytathatod, és manuálisan kiválaszthatod a futtatható fájlt."
             },
             "step": {
                 "install": "Telepítés",
                 "options": "Beállítások",
                 "options-desc": "Futtatható fájl és indítási beállítások",
-                "install-desc": "",
-                "install-options": "",
-                "install-options-desc": "",
+                "install-desc": "Telepítő letöltése és futtatása",
+                "install-options": "Telepítési beállítások",
+                "install-options-desc": "Csendes telepítés",
                 "setup-desc": "Wine-környzezet és verzió",
                 "setup": "Beállítás"
             },
             "warning": {
                 "cancel": "Mégse",
-                "continue": ""
+                "continue": "Folytatás ennek ellenére"
             },
             "installed-warning": {
-                "message": "",
-                "title": "",
-                "no-prefix-message": ""
+                "message": "A folytatással újra lefuttatod az előbeállítást, ami újratelepítheti a(z) {{prefix}} környezet tartalmát, vagy felülírhatja annak fájljait. A következő lépésben módosíthatod a környezetet.",
+                "title": "A(z) {{title}} már telepítve van",
+                "no-prefix-message": "A folytatással újra lefuttatod az előbeállítást. A következő lépésben módosíthatod a beállításokat."
             },
-            "select-manually": "",
-            "continue": "",
+            "select-manually": "Futtatható fájl manuális kiválasztása",
+            "continue": "Folytatás mindenképpen",
             "ea-app": {
-                "description": "",
-                "note": ""
+                "description": "Az Electronic Arts indítóprogramja az EA-játékokhoz.",
+                "note": "Az EA app újabb Wine-verziót igényel. Ha a telepítő nem működik, próbálj ki egy másik Wine- vagy Proton-verziót a beállítási lépésben."
             },
-            "scan-platform-note": "",
-            "disclaimer-short": "",
-            "retry-interactive": "",
+            "scan-platform-note": "A telepített játékok keresése jelenleg csak Linuxon és macOS-en érhető el. Windowson egyelőre az egyéni hozzáadási folyamatot használhatod.",
+            "disclaimer-short": "Az előbeállítások közvetlenül a gyártó hivatalos telepítőjét töltik le. Nem tartalmaznak harmadik féltől származó szoftvereket.",
+            "retry-interactive": "Telepítő interaktív futtatása",
             "battlenet": {
-                "description": ""
+                "description": "A Blizzard indítóprogramja a World of Warcraft, a Diablo, az Overwatch és más játékok számára."
             },
-            "check-again": "",
-            "macos-requires-crossover": "",
-            "title": "",
-            "subtitle": "",
-            "done": "",
-            "preparing": "",
+            "check-again": "Újraellenőrzés",
+            "macos-requires-crossover": "macOS: ehhez az indítóprogramhoz a CrossOver fizetős verziója szükséges. Az ingyenes Wine-összeállításokkal telepíthető, de az ablaka nem nyílik meg.",
+            "title": "Játék vagy alkalmazás hozzáadása",
+            "subtitle": "Válassz egy előbeállítást, vagy adj hozzá saját futtatható fájlt vagy webcímet.",
+            "done": "Futtatható fájl megtalálva, befejezheted a beállítást.",
+            "preparing": "Telepítő előkészítése…",
             "ubisoft-connect": {
-                "description": "",
-                "note": ""
+                "description": "A Ubisoft indítóprogramja az Assassin's Creed, a Far Cry és más játékok számára.",
+                "note": "A Ubisoft Connect válogatós lehet a Wine-verziókkal kapcsolatban. Ha nem indul el, nézd meg a Heroic wikijének Ubisoft Connectről szóló oldalát."
             },
             "prefix-warning": {
-                "message": "",
-                "title": ""
+                "message": "A Heroic meglévő Wine-környezetet talált itt: {{prefix}}. Folytatás esetén ezt fogja használni. A következő lépésben módosíthatod.",
+                "title": "Már létezik Wine-környezet"
             },
-            "downloading-hint": "",
-            "detecting": "",
-            "or-use-presets": "",
+            "downloading-hint": "A Heroic közvetlenül a gyártó hivatalos letöltési címéről tölti le a(z) {{title}} telepítőjét. Az alkalmazás nem tartalmaz semmilyen további csomagot.",
+            "detecting": "Telepített alkalmazás keresése…",
+            "or-use-presets": "Vagy válassz az előbeállítások közül",
             "silent-install": {
-                "title": "",
-                "description": ""
+                "title": "Csendes telepítés",
+                "description": "A telepítő futtatása az ablakának megjelenítése nélkül. Kapcsold ki ezt a lehetőséget, ha a csendes telepítés nem sikerül."
             },
             "xbox-cloud": {
-                "note": "",
-                "description": ""
+                "note": "Az Xbox Cloud Gaming hivatalosan Windowson és macOS-en támogatott az Edge és a Chrome böngészőben. Linuxon a Microsoft letilthatja a streamelést, a játékvezérlő-támogatás pedig a beállításaidtól függ.",
+                "description": "Xboxos streamelése a felhőből egy külön teljes képernyős ablakban."
             },
-            "macos-installer-notice": "",
+            "macos-installer-notice": "macOS: a telepítő a végén elindítja a(z) {{title}} alkalmazást. Ennek ablaka üres maradhat, mert a telepítő nem használja a Heroic grafikai beállításait. Zárd be az ablakot, fejezd be a telepítést, majd indítsd el a(z) {{title}} alkalmazást a Heroicból.",
             "retry": "Újrapróbálkozás",
-            "add-again": "",
-            "next-steps": "",
+            "add-again": "Ismételt hozzáadás",
+            "next-steps": "Nyisd meg a(z) {{title}} alkalmazást, jelentkezz be, telepíts ott egy játékot, majd térj vissza erre az oldalra, és add hozzá a Heroichoz a Játékok keresése funkcióval.",
             "not-found": {
-                "title": "",
-                "description": ""
+                "title": "Nem található a telepített alkalmazás",
+                "description": "A telepítő befejeződött, de a Heroic nem találta a(z) {{title}} alkalmazást a Wine-környezetben. Megpróbálhatod újra, vagy manuálisan is kiválaszthatod a futtatható fájlt."
             },
-            "downloading": "",
+            "downloading": "Telepítő letöltése…",
             "badge-web": "Webes alkalmazás"
         }
     },
@@ -560,7 +561,7 @@
         "unavailable": "Nem érhető el",
         "delisted": "Már nincs listázva",
         "moving-preparing": "Előkészítés…",
-        "moving-short": "Áthelyezés",
+        "moving-short": "Áthelyezés…",
         "paused": "Szüneteltetve"
     },
     "submenu": {
@@ -645,23 +646,23 @@
         },
         "status": {
             "bundle": "Csomagok",
-            "unowned": "Nincs megvásárolva",
+            "unowned": "Nincs birtokolva",
             "free": "Ingyenes"
         },
         "catalog": {
             "failed": {
-                "title": ""
+                "title": "Nem sikerült hozzáadni a katalógusodhoz"
             },
             "added": {
-                "title": "",
-                "message": ""
+                "title": "Hozzáadva a katalógusodhoz",
+                "message": "A játék hozzáadva a „heroic” gyűjteményedhez itch.io-n."
             }
         },
         "locked": {
-            "open": "",
-            "title": "",
-            "message": "",
-            "add": ""
+            "open": "Megnyitás itch.io-n",
+            "title": "Nem érhető el a Heroicban",
+            "message": "A Heroic nem tudja telepíteni ezt a játékot, mert nem birtoklod, és itch.io-n sem ingyenes. Hozzáadhatod az itch.io-katalógusodhoz, hogy megjelenjen ebben a könyvtárban.",
+            "add": "Hozzáadás a katalógushoz"
         }
     },
     "steam": {
@@ -669,7 +670,7 @@
             "achievements": "Teljesítmények",
             "dlc": "DLC",
             "installInfo": "Letöltési méret",
-            "launchOptions": "Indítási kapcsolók",
+            "launchOptions": "Indítási beállítások",
             "storeInfo": "Áruház adatai"
         },
         "loggedOut": {
@@ -690,38 +691,38 @@
         "cancel": "Mégse",
         "title": "Telepített játékok",
         "success": {
-            "title": "",
-            "message_other": "",
-            "none": "",
-            "message_one": ""
+            "title": "Hozzáadva a könyvtáradhoz",
+            "message_other": "{{count}} játék lett hozzáadva a könyvtáradhoz.",
+            "none": "Nem került sor új játék hozzáadására, mert már mindegyik szerepel a könyvtáradban.",
+            "message_one": "A játék hozzá lett adva a könyvtáradhoz."
         },
-        "empty": "",
+        "empty": "Nem találhatók telepített játékok. Telepíts egy játékot a(z) {{launcher}} segítségével, majd indítsd újra a keresést.",
         "error": {
-            "title": "",
-            "generic": "",
-            "unsupported-platform": "",
-            "prefix-not-found": "",
-            "registry-not-found": "",
-            "add": ""
+            "title": "Nem sikerült hozzáadni a játékokat",
+            "generic": "Nem sikerült átvizsgálni az indítóprogram környezetét: {{error}}",
+            "unsupported-platform": "A telepített játékok keresése csak Wine/Proton-környezetekben érhető el.",
+            "prefix-not-found": "A(z) {{launcher}} által használt Wine-környezet nem található.",
+            "registry-not-found": "Nem sikerült beolvasni a prefix Wine-regisztrációs adatbázisát.",
+            "add": "Nem sikerült hozzáadni a kijelölt játékokat: {{error}}"
         },
         "missing": {
-            "removing": "",
-            "remove": "",
-            "banner": "",
-            "title": "",
-            "confirm-message": "",
-            "confirm-title": "",
-            "failed": ""
+            "removing": "Eltávolítás…",
+            "remove": "Eltávolítás a Heroicból",
+            "banner": "Továbbra is a Heroic-könyvtáradban van, de a(z) {{launcher}} már nem tartja telepítve:",
+            "title": "Már nem telepített játékok",
+            "confirm-message": "Ezeket a játékokat eltávolítottad a(z) {{launcher}} könyvtárából, de továbbra is szerepelnek a Heroic-könyvtáradban:",
+            "confirm-title": "Eltávolítod a Heroicból?",
+            "failed": "Nem sikerült eltávolítani a játékokat a Heroicból: {{error}}"
         },
-        "added": "",
-        "button-short": "",
-        "rescan": "",
-        "adding": "",
-        "add-selected": "",
-        "select": "",
-        "loading": "",
-        "subtitle": "",
-        "launch-via": "",
-        "launch-direct": ""
+        "added": "Hozzáadva",
+        "button-short": "Játékok keresése",
+        "rescan": "Újraellenőrzés",
+        "adding": "Hozzáadás…",
+        "add-selected": "Kijelöltek hozzáadása",
+        "select": "{{title}} kijelölése",
+        "loading": "Környezet átvizsgálása…",
+        "subtitle": "A(z) {{launcher}} által ebbe a környezetbe telepített játékok:",
+        "launch-via": "Indítás a(z) {{launcher}} segítségével",
+        "launch-direct": "Közvetlenül futtatható fájl"
     }
 }
